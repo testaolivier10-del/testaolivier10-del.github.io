@@ -149,7 +149,7 @@
           { value: other, why: 'That is the count of the other kind of pair, and counts are not rates.' }, { value: k, why: 'That is a count of pairs. Divide by how many pairs there are.' },
           { value: M.round(n / k * 100, 1), why: 'Turn it the other way round: the pairs in which both have it, out of all the pairs.' }])));
         p.hints = ['Concordance is the share of pairs in which both twins have it.', k + ' ÷ ' + n];
-        p.solution = ['Identical: ' + kMZ + ' ÷ ' + nMZ + ' = ' + pMZ + '%. Fraternal: ' + kDZ + ' ÷ ' + nDZ + ' = ' + pDZ + '%.', 'The rates are compared, never the counts: there are more pairs of one kind than of the other.', 'The identical rate is the higher one, so genes contribute. It is below 100%, so something other than the DNA they share contributes as well.'];
+        p.solution = ['Identical: ' + kMZ + ' ÷ ' + nMZ + ' = ' + pMZ + '%. Fraternal: ' + kDZ + ' ÷ ' + nDZ + ' = ' + pDZ + '%.', (nMZ === nDZ ? 'The rates are compared, never the counts, because the two groups of pairs need not be the same size.' : 'The rates are compared, never the counts: there are ' + (nMZ > nDZ ? nMZ - nDZ : nDZ - nMZ) + ' more ' + (nMZ > nDZ ? 'identical' : 'fraternal') + ' pairs than the other kind.'), 'The identical rate is the higher one, so genes contribute. It is below 100%, so something other than the DNA they share contributes as well.'];
         return p;
       }
     },

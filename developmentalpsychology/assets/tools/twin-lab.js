@@ -243,12 +243,14 @@
 
     /* ================================================================ Test yourself, on the same picture */
     var Z = { type: '', cur: null, n: 0, right: 0 }, card = el('div', 'tw-q'), det = el('div', 'ls-drill-det'), pick = null;
-    function stOf(p){ var q = p.st || {}; return { c: q.c == null ? 30 : q.c, apart: !!q.apart, food: q.food || 0, towns: !!q.towns }; }
+    /* a problem opens on the street it describes before the change (p.from), and moves to p.st only once it is answered: otherwise
+       a predict problem would show its own answer. */
+    function stOf(p, after){ var q = (after ? p.st : p.from || p.st) || {}; return { c: q.c == null ? 30 : q.c, apart: !!q.apart, food: q.food || 0, towns: !!q.towns }; }
     function show(st){ stop(); S.st = st; settle(); kC.value(st.c); G = null; layout(true); words(); wake(); }
     function btn(t, cls, fn){ var b = el('button', 'tk2-btn' + (cls ? ' ' + cls : ''), t); b.type = 'button'; b.addEventListener('click', fn); return b; }
     function newProblem(seed){ seed = seed || 10000 + Math.floor(Math.random() * 89999); Z.cur = { p: X.generate(M.rng(seed), Z.type || undefined), seed: seed, done: false, tries: 0, first: null }; S.q = Z.cur; openQ(); }
     function openQ(){
-      var q = S.q, p = q.p; if(!q.st) q.st = stOf(p);
+      var q = S.q, p = q.p; if(!q.st) q.st = stOf(p, false);
       s.done(false, 'quiz'); var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0]; s.task({ kicker: ty.label, title: p.text, todo: p.todo }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>';
       card.innerHTML = ''; below.innerHTML = ''; show(q.st);
@@ -272,7 +274,7 @@
         q.done = true; chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); });
         if(inp){ if(shown) inp.value = String(p.key); inp.disabled = true; num.classList.remove('is-no'); num.classList.add('is-ok'); }
         ops.forEach(function(l){ l.inp.disabled = true; l.classList.remove('is-no'); l.classList.add(l.o.key === p.answer ? 'is-ok' : 'is-off'); });
-        if(p.type === 'predict') show(q.st = stOf(p)); Z.n++; if(q.first && !shown) Z.right++;
+        if(p.type === 'predict') show(q.st = stOf(p, true)); Z.n++; if(q.first && !shown) Z.right++;
         var ans = inp ? (p.unit === '%' ? p.key + '%' : X.f2(p.key)) : p.options.filter(function(o){ return o.key === p.answer; })[0].t.replace(/<\/?b>/g, '');
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + ans.charAt(0).toUpperCase() + ans.slice(1) + (/[.”]$/.test(ans) ? '' : '.') + '</span></p>';
         sol.innerHTML = p.solution.map(function(x){ return '<li>' + x + '</li>'; }).join('');

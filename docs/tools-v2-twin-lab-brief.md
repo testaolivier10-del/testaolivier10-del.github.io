@@ -49,10 +49,14 @@ Different problems in 1,500 draws: 1,464, 1,319, 1,475, 1,394, 1,246 and 360.
 
 ## Checks run (2026-12-30)
 - 11 node tests; the validator re-solves 300 problems of each kind from the words alone and re-derives the model in 168 settings; `check-developmentalpsychology-content.mjs` passes.
-- Chrome at 1440, 768, 390 (also reduced motion), 844 by 390, 1024 and 320: drag to both ends, keys, both toggles, every preset, Play, every kind of problem wrong then
-  right. No page errors, no sideways scroll. Seen at 390, 768 and 1440, light and dark.
+- Chrome at 1440 and 390: drag to both ends, keys, both toggles, every preset, Play, every kind of problem answered wrong then right. No page errors, no sideways scroll.
+  844 by 390, 1024 by 768 and 320 by 640 were screenshotted, not driven, and the drive ran before the last scene changes (sky, stacking, scaling).
+- Seen by eye at 1440, 768 and 390 in light and dark, at 844 by 390, and the quiz at 1440 and 390. The cover was rendered and looked at.
+- Two faults found after that first drive and fixed: a predict problem opened on the street **after** the change, which gave the answer away (it now opens on `p.from`
+  and moves to `p.st` once the answer is in), and the concordance solution said there were more pairs of one kind when the two groups can be the same size.
 
 ## Open
+- At 768 and 390 in the two towns preset, the row title, the pole numbers and the average label still crowd each other in the top band.
 - For the reviewer: is "the same pairs in two towns" read as a trick? It is drawn that way on purpose, and the line says so.
 - Fraternal pairs are drawn as two different people of the same age; nothing shows that they are twins beyond the row label.
 - The model file is written to be adapted (nothing in it names a street or this course): Introductory Psychology can mount its own scene on `DvpMath.twinLab`.
