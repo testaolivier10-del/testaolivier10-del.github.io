@@ -46,3 +46,22 @@ Hair cells 3500 and 12,000, no regrowth in mammals: [Wikipedia](https://en.wikip
 [a case for NSTA](https://static.nsta.org/case_study_docs/case_studies/eye.pdf), is also an eye exam but has other questions and no diopter problem. The other sets were not searched.
 
 **Open.** Cornea 43 D, lens under 20 D, 1 mm for 3 D; TRPM8 at 26 °C and TRPV1 at 43 °C (OpenStax says only above 37 °C); fiber speeds; about 400 odorant receptors; taste cells replaced after about 10 days.
+
+## Chapter 8, muscle
+**Changed**
+| Where | Old | New | Source |
+|---|---|---|---|
+| 8.5 set 1, frog fiber (Gordon and others 1966), items 1 and 3 | corners 1.27, 1.67 (84%), 2.00, 2.25, 3.65; key 50% | 2.05, 2.20, 3.65; key 48% (solved again); item 3 now goes from 2.20 to 2.05 | [the paper, abstract only](https://pmc.ncbi.nlm.nih.gov/articles/PMC1357553/): plateau 2.05 to 2.2, steeper below about 1.67. Straight line to zero at 3.65: [PMC2277231](https://pmc.ncbi.nlm.nih.gov/articles/PMC2277231) |
+| 8.5 figure caption | corners "come from" the paper | "simplified from" it. The drawing (flat from 2.0 to 2.25, start at 1.27) was not changed | same |
+| 8.4 set 2, source line | Feinstein 1955 | adds "as listed in Karpati, 2010" | below |
+
+**Softened (no source opened).** Eccentric force "up to about 1.5 times": now "more than" isometric. Safety factor "2 to 5": range cut. ATP used by myosin "two thirds or more": now "most".
+
+**Confirmed.** Motor units: 445 axons and 292,500 fibers, 579 and 946,000, 119 and 40,500, with 1634 fibers a unit in the calf: [Wikipedia](https://en.wikipedia.org/wiki/Motor_unit), which credits Karpati 2010 for Feinstein's counts.
+Neither the paper nor the book was opened, and where the other quoted ratios (562 and 1934) come from is not settled. The keys follow from the table as printed. Sprint shares 53/44/3 and 23/49/28, and an ATP store that never empties: [Baker 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC3005844/).
+Power stroke 10 nm, ATP for a few seconds: [OpenStax 10.3](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation) (it gives phosphocreatine about 15 s; ours says about 10).
+Myasthenia, small response to one vesicle and vesicle release at least normal, as in our written problem: [PMC5790634](https://pmc.ncbi.nlm.nih.gov/articles/PMC5790634).
+
+**Lookalikes.** `frq-muscle-weak-hand`: one search, papers only, no problem like it. `frq-muscle-cyclist-hill`: not searched again (the author's search returned titles only). The data sets were not searched.
+
+**Open.** Malignant hyperthermia and dantrolene, Lambert-Eaton, succinylcholine (health facts, judged right by the reviewer, no page opened); 25 to 30 N/cm²; twitch times; free calcium values; smooth muscle 10 to 100 times slower.
