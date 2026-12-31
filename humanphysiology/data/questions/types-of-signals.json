@@ -393,10 +393,10 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "Nitric oxide has a diffusion coefficient near 3300 μm<sup>2</sup>/s. Using <i>t</i> = <i>x</i><sup>2</sup>/(2<i>D</i>), how long does it take to spread 100 μm into the muscle, in seconds?",
+   "q": "Nitric oxide moves through the wall of an artery with a diffusion coefficient of about 850 μm<sup>2</sup>/s. Using <i>t</i> = <i>x</i><sup>2</sup>/(2<i>D</i>), how long does it take to spread 100 μm into the muscle, in seconds?",
    "stimulus": "types-of-signals-s3",
    "why": {
-    "correct": "10,000 ÷ 6600 = 1.5 s. It lasts only a few seconds in tissue, so its reach is short."
+    "correct": "10,000 ÷ 1700 = 5.9 s. It lasts only a few seconds in tissue, so its reach is short."
    },
    "numeric": {
     "from": {
@@ -413,7 +413,7 @@
        "fn": "mul",
        "args": [
         2,
-        3300
+        850
        ]
       }
      ]
@@ -428,7 +428,7 @@
        "fn": "div",
        "args": [
         100,
-        6600
+        1700
        ]
       },
       "why": "Square the distance first."
@@ -438,10 +438,10 @@
        "fn": "div",
        "args": [
         10000,
-        3300
+        850
        ]
       },
-      "why": "The bottom is 2D, which is 6600."
+      "why": "The bottom is 2D, which is 1700."
      }
     ]
    }
