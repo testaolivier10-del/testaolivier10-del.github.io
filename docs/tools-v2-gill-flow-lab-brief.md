@@ -33,7 +33,7 @@ until a question is answered; where the direction is asked, the red cells stand 
 - **Trout at rest:** Hughes and Shelton 1967 ([J Exp Biol 46:339](https://cob.silverchair.com/jeb/article/46/2/339/21204/The-Exchange-of-Oxygen-and-Carbon-Dioxide-Across), through WebFetch): the blood can carry 0.2 to 0.3 of what the water can;
   blood leaves near full; about 30% of the oxygen is taken at 15 °C and 11% at 5 to 8 °C. The case gives 96% and 24%.
 - **For the lead: the notes say a fish "can take up more than three quarters" of the oxygen.** The same paper calls 70 to 80% a guess for fish in still water. Wood and others 1979
-  ([PDF](https://www.zoology.ubc.ca/~woodcm/Woodblog/wp-content/uploads/2016/06/WOOD-ET-AL-1979-JEB.pdf)) give 67.8% for a flounder and 46.0% for a tench, trout lower. Schmidt-Nielsen's original was not found. Notes not changed.
+  ([PDF](https://www.zoology.ubc.ca/~woodcm/Woodblog/wp-content/uploads/2016/06/WOOD-ET-AL-1979-JEB.pdf)) give 67.8% for a flounder and 46.0% for a tench, trout lower. Schmidt-Nielsen's original was not found. **The notes, lesson, questions and glossary were corrected by the independent review on 2026-12-31: see the end of this file.**
 - Set, and said behind "?": 40 and 5 °C in the leg; oxygen in blood as a straight line; the length of the plate.
 
 ## Checks run (2026-12-31)
@@ -48,3 +48,19 @@ until a question is answered; where the direction is asked, the red cells stand 
 ## Files
 `generalbiology/assets/tools/gill-flow-lab.js`, `.css`, `math/gill-flow-lab.js` (`GbiMath.gillFlowLab`), `generalbiology/data/tools/gill-flow-lab.json`,
 `scripts/lib/generalbiology-tool-checks/gill-flow-lab.mjs`, `scripts/test/generalbiology-tool-gill-flow-lab.test.mjs`, `assets/covers/tools/generalbiology/gill-flow-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+By an agent that built none of these, in Chrome at 390, 768 and 1440 (and 1024 by 768, 844 by 390), light and dark.
+
+- **Model redone.** The two streams were integrated again in Python, with a shooting method for the countercurrent case (the blood's outlet value at the water's inlet end solved by bisection), and every kind re-solved from each problem's own words: **1,800 problems, 300 of each of the six kinds, 0 disagreements**. That covers reading the two profiles (same way or opposite, where the gap is largest), the limits (same-way flow stops halfway between the two inlets; opposite flow can approach the water coming in), the oxygen and heat balances in all five and five wordings, the duck's leg, and the stated before and after values of every "Change one thing" problem, which my own integration reproduces to better than 1.2 points. The suggested way for every "Set the gill" goal meets its limits.
+- **Rule 14 holds, and the staging is right.** Sampled every 20 ms through all five cases at 1440 and 390: while a stream is turning or a knob has moved the line says only what to watch, and the result line appears when the picture stands still: **0 of 296 samples where a stated number differed from the one drawn**.
+- **Rules:** all 15 hold. The trout in its stream with the gill under a magnifier and one plate drawn large, with colour, molecules and curves on the same two profiles, fills the stage at every width in both themes. The first cue is on the first screen and covers nothing at any of the five sizes; no sideways scroll, no control under 36 px, no overlap, no console or page error. All six kinds open and draw. 10 node tests and the content check pass.
+- **Not perfect (not blocking):** at 390 the Check button is about 190 px below the first screen on "Lost and gained" and "Heat in a leg" (page scroll, not an inner box).
+
+### The notes' "more than three quarters" (the lead's task, done)
+The General Biology notes claimed "A fish can take up more than three quarters of the oxygen in the water this way". The measured values in this tool's own sources are lower: about 30% in a resting trout at 15 °C and 11% at 5 to 8 °C (Hughes and Shelton 1967, which calls 70 to 80% a guess for fish in still water), 67.8% for a flounder and 46.0% for a tench (Wood and others 1979). Corrected in this commit:
+- **Notes** (`generalbiology/data/notes/gas-exchange-surfaces.html`): the sentence now reads "about a third to two thirds of the oxygen", with the three measured figures, and says that the higher numbers up to about 80% are estimates for still water, not measurements; the figure's caption now says its numbers are an idealized model and a real gill takes less.
+- **Lesson** (`data/lessons/gas-exchange-surfaces.json`): the summary carries the same range.
+- **Glossary** (`data/glossary/gas-exchange-surfaces.json`): `countercurrent-exchange` now says what it buys, a third to two thirds, where same-way flow could never pass half.
+- **Questions** (`data/questions/gas-exchange-surfaces.json`): the invented run 1 took 75% of the oxygen; it now takes 62% (water 100 to 38, blood 15 to 77, still a balanced pair), and the trout in the second stimulus takes 60% instead of 75%, so it needs 12.5 L of water an hour against the mole's 1.5 L. Five items and their worked answers, mistakes and option reasons were moved with them.
+- `node scripts/check-generalbiology-content.mjs`: 182 topics, 3,165 items, 0 failing.
