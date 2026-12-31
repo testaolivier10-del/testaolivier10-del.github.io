@@ -36,12 +36,12 @@ Softened: CD4 count "500 to 1,500, and labs differ". [MedlinePlus](https://medli
 - Smallpox 1796, 1977, 1980: [CDC](https://www.cdc.gov/smallpox/about/history.html). Boston counts: [Wikipedia](https://en.wikipedia.org/wiki/1721_Boston_smallpox_outbreak) (W). Nobel pages: 1972, 1984, 1996, 2011, 2025 (peripheral immune tolerance). Miller 1961 (W).
 
 ## Lookalike search
-One search per written problem (8). No problem like ours in the result titles, or in the five result pages opened (MIT 2005 midterm, UConn practice final, Northern Arizona antibody quiz, an iatroX question,
-and one abstract page). Nearest: the iatroX question on a painful knee under tocilizumab with a CRP of 3 shares the idea of our IL-6 problem, part d, but not its table or sums. Kept.
+One search per written problem (8). No problem like ours in the result titles, or in the four result pages opened (MIT 2005 midterm, UConn practice final, Northern Arizona antibody quiz, an iatroX
+question). Nearest: the iatroX question on a painful knee under tocilizumab with a CRP of 3 shares the idea of our IL-6 problem, part d, but not its table or sums. Kept.
 
 ## Still open
 1. Data sets on the reviewers' lists were **not** searched: the searches ran out. First: clonal-selection s1 and s2, toll-like-receptors s3, complement-control s1, monoclonal s2, elisa s1.
 2. IL-6 in blood rises under a receptor blocker (IL-6 problem, part c): no opened page states it.
 3. Blood levels and half-lives of the five classes: the paper cited by the author has a garbled table. Half-lives agree with it; levels fit OpenStax only roughly.
-4. Not opened: LPS per cell, methylated CG share, IL-1β size, gut lining and pH values, daily neutrophils and platelets, STAT for each cytokine, 1890, 1942, 1957 (Burnet) and 1975 to 1976, other hospital uses.
+4. Not opened: LPS per cell, methylated CG share, IL-1β size, gut lining and pH values, daily neutrophils and platelets, STAT for each cytokine, 1890, 1942, 1957 (Burnet) and 1975 to 1976.
 5. "A fever needs a doctor at once" for people on a C5 blocker is usual advice; the drug label was not opened.
