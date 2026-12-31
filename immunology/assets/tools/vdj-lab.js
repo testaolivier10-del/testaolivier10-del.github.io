@@ -374,7 +374,7 @@
         vy += 66 + ease2 * 0.6;
       }
       o += '<rect x="' + f1(G.x0 + 6) + '" y="' + f1(vy - 20) + '" width="' + f1(G.x1 - G.x0 - 12) + '" height="48" rx="12" fill="' + (t.shift === 0 ? C.ok : C.stop) + '" opacity=".14"/>';
-      o += tx(cx, vy, G.wide ? 'the gene so far: ' + t.extra + ' bases gained, ' + t.lost + ' lost, and ' + (t.extra - t.lost) + ' divided by 3 leaves ' + t.shift :
+      o += tx(cx, vy, G.wide && G.x1 - G.x0 > 460 ? 'the gene so far: ' + t.extra + ' bases gained, ' + t.lost + ' lost, and ' + (t.extra - t.lost) + ' divided by 3 leaves ' + t.shift :
         t.extra + ' gained, ' + t.lost + ' lost: ' + (t.extra - t.lost) + ' over 3 leaves ' + t.shift, 'vj-en', 'middle');
       o += tx(cx, vy + 20, t.shift === 0 ? (fin ? 'in frame: this gene can be read through' : 'in frame so far') :
         'out of frame by ' + t.shift + (fin ? ': this gene cannot be read through' : ' so far'), 'vj-tt', 'middle');
@@ -631,13 +631,13 @@
       c.fillStyle = S23; c.beginPath(); c.moveTo(0, -q * 0.8); c.lineTo(q * 1.2, 0); c.lineTo(0, q * 0.8); c.closePath(); c.fill(); c.stroke();
       c.restore();
     }
-    function tiles(c, j, x, y, s0, upto){   // the seam: P in green, N in pink, one tile a base
+    function tiles(c, j, x, y, s0, upto, back){   // the seam (mirrored with back, where its row runs right to left): P in green, N in pink, one tile a base
       var seam = j.made.seam, i, tot = seam.length * s0, x0 = x - tot / 2, nP = j.made.pL.length, nN = j.made.n.length;
       for(i = 0; i < seam.length; i++){
-        var isN = i >= nP && i < nP + nN, rank = isN ? (seam.length - nN) + (i - nP) : i < nP ? i : i - nN, k = clamp(upto * (seam.length + 1) - rank, 0, 1); if(k <= 0) continue;
-        var yy = y - (1 - ease(k)) * s0 * 2.4; c.save(); c.globalAlpha *= k; rr(c, x0 + i * s0 + 1, yy - s0 * 0.62, s0 - 2, s0 * 1.24, s0 * 0.2);
+        var isN = i >= nP && i < nP + nN, rank = isN ? (seam.length - nN) + (i - nP) : i < nP ? i : i - nN, k = clamp(upto * (seam.length + 1) - rank, 0, 1), at = back ? seam.length - 1 - i : i; if(k <= 0) continue;
+        var yy = y - (1 - ease(k)) * s0 * 2.4; c.save(); c.globalAlpha *= k; rr(c, x0 + at * s0 + 1, yy - s0 * 0.62, s0 - 2, s0 * 1.24, s0 * 0.2);
         c.fillStyle = isN ? '#D42E7C' : '#1B8A44'; c.fill(); c.strokeStyle = isN ? '#7E0F43' : '#0B4A22'; c.lineWidth = 1.2; c.stroke();
-        c.fillStyle = '#FFFFFF'; c.font = '900 ' + f1(s0 * 0.76) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(seam.charAt(i), x0 + (i + 0.5) * s0, yy + s0 * 0.04); c.restore();
+        c.fillStyle = '#FFFFFF'; c.font = '900 ' + f1(s0 * 0.76) + 'px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(seam.charAt(i), x0 + (at + 0.5) * s0, yy + s0 * 0.04); c.restore();
       }
       return tot;
     }
@@ -744,13 +744,13 @@
             var tx1 = clamp(jx, tw / 2 + 8, w - tw / 2 - 8), ty = mb.y + mb.h / 2 + (big ? 46 : 17);
             if(ty + s1 < h){
               c.beginPath(); c.moveTo(jx - 3, mb.y + mb.h / 2); c.lineTo(jx + 3, mb.y + mb.h / 2); c.lineTo(tx1 + tw / 2, ty - s1 * 0.66); c.lineTo(tx1 - tw / 2, ty - s1 * 0.66); c.closePath(); c.fillStyle = 'rgba(255,255,255,.62)'; c.fill();
-              tiles(c, J, tx1, ty, s1, 1); if(big && ty + 40 < h) pill(c, tx1, ty + s1 * 0.62 + 16, 'the seam', 13, w);
+              tiles(c, J, tx1, ty, s1, 1, mb.dir < 0); if(big && ty + 40 < h) pill(c, tx1, ty + s1 * 0.62 + 16, 'the seam', 13, w);
             }
           }
         }
         // ---- the names
         if(ragSay) pill(c, ragSay[1], ragSay[2], ragSay[0], ragSay[3], w, ragSay[4]);
-        if(big){ pill(c, 92, 58, st.loc.label + ', chromosome ' + st.loc.chrom, 13.5, w, 'left'); if(st.joints.length && !busy) pill(c, w - 70, 132, 'cut out, never copied', 12.5, w); }
+        if(big){ pill(c, 92, 58, st.loc.label + ', chromosome ' + st.loc.chrom, 13.5, w, 'left'); if(st.joints.length && !busy) pill(c, w - 70, 123, 'cut out, never copied', 12.5, w); }
         else if(!ragSay) pill(c, 8, 25, st.loc.label + ', chromosome ' + st.loc.chrom, 11.5, w, 'left');
       } });
 
@@ -808,14 +808,16 @@
     reset.addEventListener('click', function(){ recordTry(); fresh(st.loc.id, true); PRESET = ''; kN.value(st.n); redo(true); say('A fresh chromosome, with the tally kept. ' + cause.text()); });
 
     /* ---- the first cue, the tour, "?" */
-    var cue = K.cue(layer, { key: 'imm-vj', text: 'Tap a segment, then another', side: 'below',
+    function shortStage(){ return !!G && G.box[3] - G.foot < 230; }
+    var cue = K.cue(layer, { key: 'imm-vj', get text(){ return shortStage() ? 'Tap two' : 'Tap a segment, then another'; }, side: 'below',   // on a phone on its side the slider lies right under the last row
+     
       at: function(){
         if(!G) return [0, 0];
-        var w = G.box[2], h = G.box[3] - G.foot, L = lay(w, h), b = L.boxes[0];
+        var w = G.box[2], h = G.box[3] - G.foot, L = lay(w, h), b = L.boxes[0], to = w * (shortStage() ? 0.62 : 0.3);
         // under a segment of the lowest row, never over the segments themselves: with the locus in rows, "below the
         // first segment" would land on the row beneath it and cover the very buttons the cue asks you to tap
-        L.boxes.forEach(function(x){ if(x.u.kind !== 'C' && (x.y > b.y + 1 || (Math.abs(x.y - b.y) < 1 && Math.abs(x.cx - w * 0.3) < Math.abs(b.cx - w * 0.3)))) b = x; });
-        return [G.box[0] + b.cx, G.box[1] + b.y + b.h / 2 + 4];
+        L.boxes.forEach(function(x){ if(x.u.kind !== 'C' && (x.y > b.y + 1 || (Math.abs(x.y - b.y) < 1 && Math.abs(x.cx - to) < Math.abs(b.cx - to)))) b = x; });
+        return [G.box[0] + b.cx + (shortStage() ? 14 : 0), G.box[1] + b.y + b.h / 2 + 4];
       } });
     var tour = K.tour({ key: 'imm-vj', label: 'Show me how', steps: [
       { id: 'pick', text: 'Tap one segment, then another. RAG holds one signal with a 12 spacer and one with a 23, and nothing else: try V to J on the heavy chain and see.', target: function(){ return hits.firstChild; } },

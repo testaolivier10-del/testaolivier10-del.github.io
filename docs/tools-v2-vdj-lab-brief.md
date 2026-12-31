@@ -95,7 +95,7 @@ no touching labels.
 - The seam sequences are invented, so a student cannot look a segment up; "?" says this plainly.
 - The joint's animation is about 3.4 seconds and cannot be replayed except by making another joint.
 
-## Independent review (2026-12-31): BLOCK (one thing: the picture is not at the flagship's level)
+## Independent review (2026-12-31): BLOCK on the picture, then PASS on recheck 1 (at the end)
 By an agent that built none of these, in Chrome at 390, 768 and 1440 (and 320, 1024 by 768, 1280 by 720, 844 by 390), light and dark, motion on and off.
 
 **What blocks.** Rule 12. Side by side with the flagship (`environmental-science/tools/water-pollution.html`, a full-bleed lake with soil, plants and fish), this stage is a schematic: rounded flat boxes in a row, a thin legend and a readout panel. Measured on the stage area at 1440, the three commonest colours cover **86% of it before the first joint and 78% after** (white 45% and the pale grey band 37%), against 25% for the Acid-Base Lab's stage. The band between the locus and the signal legend is empty at every width, and before the first joint the whole right-hand panel holds four lines of text in an otherwise blank card; at 390 the same panel is a 230 px empty box. The brief does not record a side-by-side with the flagship, which rule 12 asks for. Everything else in the tool is sound, so this is a redraw of the stage, not a rebuild: fill the band (the cell or nucleus the locus sits in, the circle that floats off, RAG itself at rest), give the segments material instead of flat fills, and let the readout panel hold something before the first joint.
@@ -112,3 +112,10 @@ By an agent that built none of these, in Chrome at 390, 768 and 1440 (and 320, 1
 
 ### Sources to open (no web calls were allowed in this review)
 The IMGT segment counts, the one in three and 5/9, the TREC ratio, and the 12/23 rule, all cited to the course notes; the sequences are stated to be invented. None looks wrong.
+
+### Recheck 1 after the redraw (2026-12-31): PASS
+Looked at 390, 1440 and 844 by 390, light, dark and motion off; the cue also measured at 320, 768 and 1024.
+- **Rule 12 now holds:** a nucleus with its envelope and chromosome, the locus as one DNA rope, RAG as a protein that holds, loops and cuts, the circle kept in view, and a reader panel that is useful before the first joint.
+- **Fixed:** on a phone on its side the cue covered the TdT slider (it now says "Tap two" and stands clear of it), and the "gene so far" line was cut off at both ends; on rows that run right to left the seam's letters
+  stood the wrong way round against their neighbors and the reader panel; at 1440 "cut out, never copied" lay on a signal's "12".
+- **Rule 14:** 0 frames with the result line before the joint is built. All eight kinds answered wrong, then right, on the page at the three sizes; no page error, no sideways scroll. The model was not changed.
