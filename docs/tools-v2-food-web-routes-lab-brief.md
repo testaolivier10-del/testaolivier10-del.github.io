@@ -1,7 +1,7 @@
 # Tools v2: Ecology Food Web Routes Lab (brief and build notes)
 
 Status file for `ecology/tools/food-web-routes-lab.html` (chapter `food-webs-energy`, topic `indirect-interactions`, also `trophic-cascades`; free: the course's first tool).
-Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 1. Built 2026-12-31; waiting for the independent review.
+Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 1. Built 2026-12-31; reviewed 2026-12-31: PASS.
 
 ## The one main idea
 **A change in one species travels along every route in the web, and routes can disagree.**
@@ -53,3 +53,17 @@ Webs of 4 to 6 species cut out of one meadow of 13. At least 500 different probl
 ## Files
 `ecology/assets/tools/food-web-routes-lab.js`, `.css`, `math/food-web-routes-lab.js` (`EcoMath.foodWebRoutesLab`), `eco-art.js` (shared), `ecology/data/tools/food-web-routes-lab.json`,
 `scripts/lib/ecology-tool-checks/food-web-routes-lab.mjs`, `scripts/test/ecology-tool-food-web-routes-lab.test.mjs`, `assets/covers/tools/ecology/food-web-routes-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+Reviewed by an agent that did not build it, in Chrome at 1440, 1024, 768 and 390, light and dark, motion on and off.
+- **Rules:** all 15 hold. Kelp forest, island, shore and lake stand beside the flagship's picture, and the counts are really drawn.
+- **Fixed, the sentence came a moment early (rule 14).** The tool already waited for the beads, but not for routes too weak to be drawn: "algae spread from 8 to 26" stood there while the plate read 22.
+  It now waits for every route. 80 presses read on five layouts: 0 in conflict (before: 5).
+- **Fixed:** on a phone the dashed rope between two plants had no name in Test yourself; it now says "rivals".
+- **Model:** all 64 settings of the four places redone by letting the model settle in small time steps, and every "from X to Y" compared: 0 disagreements. All six problem kinds solved again from the web
+  as drawn (own route search, every option judged), 600 each: 0 disagreements.
+- **Known faults:** none left. Check is never inside a scroll box; the plus and minus signs on the ropes appear only after an answer.
+- **Not perfect:** the texts of "Follow one route" and "Who to change" repeat (26 and 13 different in 600); the webs behind them differ.
+
+### Sources to open (not opened in this review: no web calls were allowed)
+Webb and Boltt 1990 (86%, 2%, 67%); Estes 1998 (25% a year, kelp 12 times thinner); Roemer 2002 (1,312 to 133 foxes, skunks 17 times); Paine 1966 (15 to 8 species); Lodge 1994. None looks wrong.

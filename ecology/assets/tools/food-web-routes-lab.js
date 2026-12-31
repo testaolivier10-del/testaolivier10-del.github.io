@@ -72,7 +72,7 @@
     function begin(same){ // same: replay the beads, the counts stand
       var v = S.v, w = web(), a = v.lev ? X.act(v.id, v.s, v.lev, v.cut) : null; if(!same){ R.x0 = w.sp.map(function(k, i){ return xNow(i); }); R.list = a ? [{ i: v.s, w: v.lev * X.STEP, t0: 0, d: 0.6 }] : []; }
       R.act = a; R.edges = []; R.hop = 0; if(a) a.routes.forEach(function(q){ if(!same) R.list.push({ i: q.p[q.p.length - 1], w: q.w, t0: 0.35 + (q.p.length - 1) * HOP - 0.12, d: 0.8 }); if(q.small || v.look >= 0 && q.p[q.p.length - 1] !== v.look) return; beads(w, q.p, v.lev); });
-      R.end = a ? 0.35 + R.hop * HOP + 0.8 : 0.6; R.T = K.reduced() ? 99 : 0; R.told = false; sync();
+      R.end = a ? 0.35 + R.hop * HOP + 0.8 : 0.6; if(!same) R.list.forEach(function(q){ R.end = Math.max(R.end, q.t0 + q.d); }); /* also a route too weak to be drawn has to arrive before the sentence gives the counts */ R.T = K.reduced() ? 99 : 0; R.told = false; sync();
       if(R.T < R.end && !same) cause.say(v.lev ? (v.lev > 0 ? 'Many ' : X.mass(w.sp[v.s]) ? 'Little ' : 'Few ') + X.nm(w.sp[v.s]) + '. Watch the change travel.' : 'Back to normal.'); if(R.T >= R.end) told(); run(); paint();
     }
     function beads(w, p, d){ var x = d; for(var i = 1; i < p.length; i++){ var sg = w.e[p[i]][p[i - 1]] > 0 ? 1 : -1, y = x * sg, key = p[i - 1] + '>' + p[i] + ':' + i + ':' + x; if(!R.edges.some(function(q){ return q.key === key; })) R.edges.push({ key: key, a: p[i - 1], b: p[i], x: x, y: y, sg: sg, t0: 0.35 + (i - 1) * HOP }); R.hop = Math.max(R.hop, i); x = y; } }
@@ -206,7 +206,7 @@
       if(focus) R.edges.forEach(function(e){ lit[key(e.a, e.b)] = 1; }); if(q) (q.lit || []).forEach(function(p){ for(i = 1; i < p.length; i++) lit[key(p[i - 1], p[i])] = 1; });
       G.rope.forEach(function(r){ rope(c, r, lit[key(r.a, r.b)], focus && !lit[key(r.a, r.b)]); });
       if(!ex) G.node.forEach(function(n, j){ var sw = n.sw; c.fillStyle = 'rgba(28,60,20,.22)'; c.beginPath(); c.ellipse(n.x, n.y + n.bh / 2 - 27, sw * 0.44, sw * 0.08, 0, 0, 7); c.fill(); sprite(c, n.k, n.x, n.y + n.bh / 2 - 27, sw, j + 1, false); });
-      G.rope.forEach(function(r){ if(!r.l[4] || !ex && G.nar) return; var p = r.at(0.5), px = G.nar ? 11.5 : 13, hor = Math.abs(r.at(1)[0] - r.at(0)[0]) > Math.abs(r.at(1)[1] - r.at(0)[1]); pill(c, r.l[4], p[0] + (hor ? 0 : G.nar ? 0 : 0), p[1] + (hor ? 26 : 25), px, 'rgba(255,253,244,.95)', INK, '#6B5A3C'); });
+      G.rope.forEach(function(r){ if(!r.l[4]) return; var p = r.at(0.5); if(!ex && G.nar){ pill(c, 'rivals', p[0], p[1] - 19, 10.5, 'rgba(255,253,244,.95)', INK, '#6B5A3C'); return; } var px = G.nar ? 11.5 : 13, hor = Math.abs(r.at(1)[0] - r.at(0)[0]) > Math.abs(r.at(1)[1] - r.at(0)[1]); pill(c, r.l[4], p[0] + (hor ? 0 : G.nar ? 0 : 0), p[1] + (hor ? 26 : 25), px, 'rgba(255,253,244,.95)', INK, '#6B5A3C'); });
       var E = R.edges || []; E.forEach(function(e){ var u = (R.T - e.t0) / HOP; if(u > 0.36 && !(q && !q.done && q.p.type !== 'x')) knot(c, ropeOf(e.a, e.b), e, u > 0.4 && u < 0.62, E.some(function(z){ return z.a === e.b && z.b === e.a; })); });
       E.forEach(function(e){ var u = (R.T - e.t0) / HOP; if(u > 0 && u < 1) bead(c, ropeOf(e.a, e.b), e, u); });
       if(ex && S.v.id === 'lake') cutWords(c); plateText();

@@ -9,7 +9,7 @@ LevlPrep's own tools were compared by reading their code and briefs, not by driv
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| `food-web-routes-lab` | Built 2026-12-31; waiting for the independent review. `docs/tools-v2-food-web-routes-lab-brief.md` |
+| `food-web-routes-lab` | Built 2026-12-31; independent review 2026-12-31: **PASS**. `docs/tools-v2-food-web-routes-lab-brief.md` |
 | `crowding-lab` | Built 2026-12-31 (Premium); waiting for the independent review. `docs/tools-v2-crowding-lab-brief.md` |
 | `pool-lab` | Built 2026-12-31 (Premium); waiting for the independent review. `docs/tools-v2-pool-lab-brief.md` |
 | `competition-lab` | Built 2026-12-31 (Premium); waiting for the independent review. `docs/tools-v2-competition-lab-brief.md` |
