@@ -341,7 +341,26 @@
     }
 
     /* ---- the molecules */
-    function protein(c, x, y, r, turn){
+    /* stamps: a molecule is painted once, at the size and sharpness in use, and then only copied each frame */
+    var STAMP = {}, STAMPS = 0;
+    function stamp(c, key, x, y, turn, hw, up, down, paint){
+      var d = Math.max(2, Math.abs(c.getTransform().a) || 1); key = key + '|' + f1(d * 10) + '|' + f1(hw * 4);
+      var sp = STAMP[key];
+      if(!sp){
+        if(STAMPS > 220){ STAMP = {}; STAMPS = 0; }
+        sp = STAMP[key] = document.createElement('canvas'); STAMPS++;
+        sp.width = Math.ceil(hw * 2 * d); sp.height = Math.ceil((up + down) * d);
+        var b = sp.getContext('2d'); b.scale(d, d); b.translate(hw, up); b.lineJoin = 'round'; paint(b);
+      }
+      if(turn){ c.save(); c.translate(x, y); c.rotate(turn); c.drawImage(sp, -hw, -up, sp.width / d, sp.height / d); c.restore(); }
+      else c.drawImage(sp, x - hw, y - up, sp.width / d, sp.height / d);
+    }
+    function protein(c, x, y, r, turn){ stamp(c, 'pr', x, y, turn, r * 1.5, r * 1.5, r * 1.5, function(b){ protein0(b, 0, 0, r, 0); }); }
+    function peptide(c, x, y, r, turn){ stamp(c, 'pe', x, y, turn, r * 3.4, r * 1.8, r * 1.8, function(b){ peptide0(b, 0, 0, r, 0); }); }
+    function mhc(c, x, y, h, cl, load){ stamp(c, 'm' + cl + (load || ''), x, y, 0, h * 0.62, h * 1.02, h * 0.24, function(b){ mhc0(b, 0, 0, h, cl, load); }); }
+    function vesicle(c, x, y, r, cl, load){ stamp(c, 'v' + cl + (load || ''), x, y, 0, r * 1.25, r * 1.25, r * 1.25, function(b){ vesicle0(b, 0, 0, r, cl, load); }); }
+    function barrel(c, x, y, h, rot, gone){ stamp(c, 'b' + (gone ? 1 : 0), x, y, 0, h * 0.8, h * 0.8, h * 0.8, function(b){ barrel0(b, 0, 0, h, rot, gone); }); }
+    function protein0(c, x, y, r, turn){
       // a whole protein: one chain folded on itself
       c.save(); c.translate(x, y); c.rotate(turn || 0);
       oval(c, 0, 0, r * 1.02, r * 0.86, 'rgba(38,92,72,.22)');
@@ -355,7 +374,7 @@
       });
       c.restore();
     }
-    function peptide(c, x, y, r, turn, col){
+    function peptide0(c, x, y, r, turn, col){
       // a cut piece: a short string of beads
       var i; c.save(); c.translate(x, y); c.rotate(turn || 0);
       for(i = -1.5; i < 2; i++){ oval(c, i * r * 1.15, Math.sin(i * 2) * r * 0.25, r, r, col || '#8B4DF0', col ? '#5E6B74' : '#4A1793', Math.max(0.8, r * 0.3)); }
@@ -363,7 +382,7 @@
     }
     /* an MHC molecule standing on a membrane at (x, y), h tall. Class I: one long chain and its small partner, a
        groove shut at both ends. Class II: two chains of a kind, a groove open at both ends, the peptide hanging over. */
-    function mhc(c, x, y, h, cl, load, turn){
+    function mhc0(c, x, y, h, cl, load, turn){
       var A = cl === 1 ? ['#A9C6FF', '#2F62E3', '#12338F'] : ['#FFD0AE', '#E0662A', '#7A2A08'],
         B = cl === 1 ? ['#F1F6FF', '#9FC0F7', '#3A62AE'] : ['#FFE7D3', '#F3A26C', '#9A4A1B'], lw = Math.max(1, h * 0.035), i;
       c.save(); c.translate(x, y); if(turn) c.rotate(turn);
@@ -384,10 +403,10 @@
       else { dom(-h * 0.25, -h * 0.7, h * 0.14, h * 0.07, A, 0.1); dom(h * 0.25, -h * 0.7, h * 0.14, h * 0.07, B, -0.1); }
       c.restore();
     }
-    function vesicle(c, x, y, r, cl, load){
+    function vesicle0(c, x, y, r, cl, load){
       oval(c, x, y, r, r, 'rgba(255,255,255,.82)', cl === 1 ? '#3A62AE' : '#9A4A1B', Math.max(1.3, r * 0.15));
       oval(c, x, y, r * 0.8, r * 0.8, null, 'rgba(90,120,140,.35)', Math.max(0.6, r * 0.05));
-      mhc(c, x, y + r * 0.66, r * 1.42, cl, load);
+      mhc0(c, x, y + r * 0.66, r * 1.42, cl, load);
     }
     function cross(c, x, y, r){
       c.save(); c.lineCap = 'round';
@@ -398,7 +417,7 @@
       c.restore();
     }
     /* the proteasome: four stacked rings of balls with a cap at the mouth. Taken out, only its empty outline is left */
-    function barrel(c, x, y, h, rot, gone){
+    function barrel0(c, x, y, h, rot, gone){
       var w = h * 0.56, i, j; c.save(); c.translate(x, y); c.rotate(rot);
       if(gone){
         c.setLineDash([5, 4]); c.strokeStyle = C.stop; c.lineWidth = 2; rr(c, -w / 2, -h / 2, w, h, w * 0.3); c.fillStyle = 'rgba(255,255,255,.45)'; c.fill(); c.stroke(); c.restore(); return;
@@ -428,9 +447,10 @@
       c.restore();
     }
     /* a T cell leaning in from outside: a rough skin, a large nucleus, its receptors pointing at the surface */
-    function tcell(c, x, y, r, cl, reads, still){
+    function tcell(c, x, y, r, cl, reads){ stamp(c, 't' + cl + (reads ? 1 : 0) + FONT.length, x, y, 0, r * 1.6, r * 1.6, r * 1.6, function(b){ tcell0(b, 0, 0, r, cl, reads); }); }
+    function tcell0(c, x, y, r, cl, reads){
       var P1 = cl === 1 ? { l: '#EAF2FF', m: '#A9C4F2', e: '#4469B0', n: '#3D63B8', nd: '#1D3570', rc: '#1E3A72' }
-        : { l: '#FFF3E8', m: '#F3C49E', e: '#B0683A', n: '#C06A35', nd: '#6B2E0B', rc: '#7C3D11' }, i, a, br = still ? 0 : Math.sin(clk * 1.6 + cl) * 0.012;
+        : { l: '#FFF3E8', m: '#F3C49E', e: '#B0683A', n: '#C06A35', nd: '#6B2E0B', rc: '#7C3D11' }, i, a, br = 0;
       c.save();
       if(reads){   // a cell that has read its peptide lights up
         var gl = c.createRadialGradient(x, y, r * 0.9, x, y, r * 1.55); gl.addColorStop(0, 'rgba(255,226,120,.85)'); gl.addColorStop(1, 'rgba(255,226,120,0)');
@@ -462,7 +482,8 @@
       c.font = '700 ' + (f - 1) + 'px ' + FONT; var w2 = sub ? c.measureText(sub).width : 0, ww = Math.max(w1, w2) + pad * 2;
       var h = sub ? f * 2.5 : f * 1.56;
       x = clamp(x, ww / 2 + 4, V.w - ww / 2 - 4); y = clamp(y, h / 2 + 3, V.h - h / 2 - 3);
-      c.save(); c.shadowColor = 'rgba(11,27,51,.28)'; c.shadowBlur = 5; c.shadowOffsetY = 1.5; c.fillStyle = PAPER; rr(c, x - ww / 2, y - h / 2, ww, h, Math.min(h / 2, 10)); c.fill(); c.restore();
+      stamp(c, 'pill' + PAPER + f1(h), x, y, 0, Math.ceil(ww / 2) + 8, h / 2 + 8, h / 2 + 8, function(b){ var w2 = Math.ceil(ww / 2) * 2, sd = Math.abs(b.getTransform().a);
+        b.shadowColor = 'rgba(11,27,51,.28)'; b.shadowBlur = 5 * sd; b.shadowOffsetY = 1.5 * sd; b.fillStyle = PAPER; rr(b, -w2 / 2, -h / 2, w2, h, Math.min(h / 2, 10)); b.fill(); });
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillStyle = col || INK; c.font = '900 ' + f + 'px ' + FONT; c.fillText(text, x, y + (sub ? -f * 0.52 : 0.5));
       if(sub){ c.fillStyle = INK; c.font = '700 ' + (f - 1) + 'px ' + FONT; c.fillText(sub, x, y + f * 0.64); }
