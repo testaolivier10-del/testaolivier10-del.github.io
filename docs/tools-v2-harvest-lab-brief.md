@@ -52,3 +52,13 @@ Cod, herring or snapper. More than 1,300 different problems of each kind in 1,50
 ## Files
 `ecology/assets/tools/harvest-lab.js`, `.css`, `math/harvest-lab.js` (`EcoMath.harvestLab`), cod, herring and snapper in `eco-art.js` (shared), `ecology/data/tools/harvest-lab.json`,
 `scripts/lib/ecology-tool-checks/harvest-lab.mjs`, `scripts/test/ecology-tool-harvest-lab.test.mjs`, `assets/covers/tools/ecology/harvest-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+By an agent that built none of these, in Chrome at 390, 768 and 1440 (and 1024 by 768, 844 by 390), light and dark.
+
+- **Model redone.** dN/dt = rN(1 − N/K) − H or − EN was integrated again in Python (my own stepper) and every kind re-solved from each problem's own words: **2,100 problems, 300 of each of the seven kinds, 0 disagreements**. That includes both balance points of a quota from the quadratic (and my own long runs ending exactly on the upper one), the tipping point, the largest share of a stock a bad year may kill, all four MSY wordings (the share r/2, the catch rK/4, the stock K/2 and K from a stated MSY), the fixed share settling at K(1 − E/r) with its catch, which of the two bays still has fish after a bad year (run out over 600 years in my own code), and the four book-keeping wordings.
+- **Fixed, rule 14: the sentence lagged the moving bay.** The line was rewritten at most every 0.09 s while the simulation runs years in a second, so it could state "the stock adds 5 t a year" beside a picture drawing 27 t of young fish (103 of 135 samples differed at 1440, worst 11 t; 69 of 319 at 390, worst 22 t). It is now rewritten every frame the bay moves: **0 of 237 samples differ at 1440 and 0 of 219 at 390**, and nothing ever ran ahead of the picture, before or after.
+- **Rules:** all 15 hold. The bay in section with a turning shoal, young fish in the eelgrass and crates on the quay in the same unit, beside the growth curve and the catch line, is at the flagship's level and fills the stage at every width in both themes. The first cue is on the first screen everywhere and covers no control; no sideways scroll, no control under 36 px, no overlap, no console or page error. All seven kinds open and draw, and Check is on the first screen at 1440 and 390 for every one of them. 10 node tests and the content check pass.
+
+### Sources to open (no web calls were allowed in this review)
+Moxnes 1998 (83 people, 60% too much capacity, 15% below the best stock), the Oxford and Kansas State teaching applets, and the Newfoundland cod history as the notes tell it. The bay's own numbers are the notes' mussels and are said to be invented. Nothing looks wrong: the 35% bad year and the 300 t tipping point in the brief reproduce from the model.

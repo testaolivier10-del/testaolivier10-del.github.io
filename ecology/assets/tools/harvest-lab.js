@@ -70,7 +70,7 @@
       P.t += d; P.L.push([P.t, P.N]); if(P.L.length > 1500){ var a = P.t - WIN * 1.1; P.L = P.L.filter(function(v){ return v[0] > a; }); } }
     function tick(t){
       raf = 0; if(!G || stage.hidden) return; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016, still = K.reduced(); last = t; if(!still) now0 += dt;
-      if(!S.q && !still && !P.pause){ if(P.loss) kill(dt); else { if(P.cold > 0) P.cold = Math.max(0, P.cold - dt / 1.3); P.rest = st() === 'eq' ? P.rest + dt : 0; if(P.rest < 3 && !P.cold) step(dt * PACE); } var q = st(); P.tell = (P.tell || 0) + dt; if(q !== P.st || P.tell > 0.09 && P.rest < 3){ P.st = q; P.tell = 0; tell(); aria(); } }
+      if(!S.q && !still && !P.pause){ if(P.loss) kill(dt); else { if(P.cold > 0) P.cold = Math.max(0, P.cold - dt / 1.3); P.rest = st() === 'eq' ? P.rest + dt : 0; if(P.rest < 3 && !P.cold) step(dt * PACE); } var q = st(); P.tell = (P.tell || 0) + dt; if(q !== P.st || P.rest < 3){ P.st = q; P.tell = 0; tell(); aria(); }  /* every frame while the bay moves, so the sentence never names a number the picture has left behind */ }
       if(S.q) S.q.t += dt; paint(); if(seen && !document.hidden && !still) raf = requestAnimationFrame(tick); }
     function run(){ if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
     A.onload(function(){ if(G) paint(); });

@@ -13,7 +13,7 @@ LevlPrep's own tools were compared by reading their code and briefs, not by driv
 | `crowding-lab` | Built 2026-12-31 (Premium); independent review 2026-12-31: **PASS**. `docs/tools-v2-crowding-lab-brief.md` |
 | `pool-lab` | Built 2026-12-31 (Premium); independent review 2026-12-31: **PASS**. `docs/tools-v2-pool-lab-brief.md` |
 | `competition-lab` | Built 2026-12-31 (Premium); independent review 2026-12-31: **PASS**. `docs/tools-v2-competition-lab-brief.md` |
-| `harvest-lab` | Built 2026-12-31 (Premium); waiting for the independent review. `docs/tools-v2-harvest-lab-brief.md` |
+| `harvest-lab` | Built 2026-12-31 (Premium). Independent review 2026-12-31: **PASS** (model integrated again and all seven kinds redone over 2,100 problems, 0 disagreements; one fix by the reviewer: the sentence lagged the moving bay by up to 22 t and is now rewritten every frame). `docs/tools-v2-harvest-lab-brief.md` |
 | `predator-prey-lab` | Built 2026-12-31 (Premium). Independent review 2026-12-31: **PASS** (3,500 problems solved again, 0 wrong; labels that lay on each other fixed). `docs/tools-v2-predator-prey-lab-brief.md` |
 | `life-stage-lab` | Built 2026-12-31 (Premium). Independent review 2026-12-31: **PASS** (three faults in the questions and the overlapping turtles fixed). Rates checked against the 1987 paper. `docs/tools-v2-life-stage-lab-brief.md` |
 
