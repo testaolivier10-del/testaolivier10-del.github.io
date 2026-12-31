@@ -6,7 +6,11 @@ Every patient is invented and says so. No tool asks for the reader's own numbers
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| all seven | Planned |
+| 1 `blood-flow-lab` (free) | Built 2026-12-31, waiting for the independent review: `docs/tools-v2-blood-flow-lab-brief.md` |
+| 4 `blood-pressure-lab` (Premium) | Built 2026-12-31, waiting for the independent review: `docs/tools-v2-blood-pressure-lab-brief.md` |
+| 2, 3, 5, 6, 7 | Planned |
+
+**For the next builder of this course** (first builder, 2026-12-31). The forked `scripts/preview-humanphysiology.sh` needed the same two fixes as the other courses of this round: an empty `assets/path/humanphysiology.json` written before the build, and `build-paths` and `build-videos` allowed to stop without killing the run. Its published argument takes **chapter** ids (`blood-vessels`), not topic ids. The forked adapter (`HphTools`, `HphMath`, `HphCalc`, the Tool Studio and `LevlKit2`) needed no change at all: `T.mount`, `T.studioOf`, `s.task`, `s.hints`, `s.done`, `T.record` and `T.dataTable` all work as in Nutrition and Genetics. New shared drawings live in `humanphysiology/assets/tools/hph-body.js` (a heart that beats, lungs, six organs, an arteriole whose muscle thickens as it tightens, red cells, a round gauge); a tool page loads it with `"body": true` in `humanphysiology/data/pages.json` (the generator was given that one line). The sweep harness is `scripts/tools-v2/hph-sweep-lib.mjs`, forked from Introductory Psychology's with a `number()` helper for a typed answer; run it with `SITE=/tmp/prev-<slug>/site node scripts/tools-v2/<slug>-sweep.mjs 390,1440 [--dark|--reduced|--land]`.
 
 ## The picks, in build order
 
