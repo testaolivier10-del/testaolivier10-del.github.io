@@ -50,3 +50,12 @@ Hares and lynx, or rabbits and foxes in a meadow. More than 1,100 different prob
 ## Files
 `ecology/assets/tools/predator-prey-lab.js`, `.css`, `math/predator-prey-lab.js` (`EcoMath.predatorPreyLab`), hare, lynx and willow in `eco-art.js` (shared), `ecology/data/tools/predator-prey-lab.json`,
 `scripts/lib/ecology-tool-checks/predator-prey-lab.mjs`, `scripts/test/ecology-tool-predator-prey-lab.test.mjs`, `assets/covers/tools/ecology/predator-prey-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+By an agent that did not build it, in Chrome at 390 (touch), 1024 (dark) and 1440, motion on and off.
+- **Model redone** with separate code: balances, the fate of the swings (sign of the trace of the Jacobian) and 200 year walks for all eight sets of food and refuge. All match the brief (1600: 86 to 548 hares; 2000: 12 to 1,140; period 9.0 and 10.4 years; lynx 2.0 years late).
+- **3,500 problems, 500 of each kind, solved from their words and from waves integrated again: 0 wrong keys**, one right option each, no named slip accepted as right.
+- **Fixed, words on words:** the name of a wave lay on its number ("hares" on "500"); "hares stand still" lay on its own line and on "lynx follow"; "hares recover" crossed the lynx line; the dark word of now was covered by the point.
+- **Fixed, rule 14:** in questions with many predators one fox drawn stood for 2 or 5 and nothing said so. The picture now gives the scale of both animals.
+- Used: drag by mouse and touch, arrow keys, Home and End, no lynx, no animals, all three steps of "Show me how", "?", all seven kinds blank, wrong and right twice at three widths (42 runs). Check on the first screen every time, no sideways scroll, no page error.
+- Not blocking: near rest a sign can read "steady" while the sentence still says which way the last bit goes; the lag tag may cover the end of the hare wave for a moment.
