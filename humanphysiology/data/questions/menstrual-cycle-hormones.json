@@ -74,46 +74,46 @@
   },
   "menstrual-cycle-hormones-s3": {
    "kind": "quantitative",
-   "title": "The same push on four days",
-   "text": "Invented volunteers with natural cycles got the same small dose of GnRH on different days of the cycle. The rise of LH over the next half hour shows how sensitive the pituitary is. The numbers follow the known biology in outline.",
+   "title": "What brings on the surge?",
+   "text": "Invented volunteers in the first days of the cycle wore patches that release estradiol. One group also took progesterone. LH was followed for four days. The numbers follow the known biology in outline.",
    "invented": true,
    "table": {
-    "caption": "Answer of the pituitary to one dose of GnRH (invented data for practice)",
+    "caption": "LH after patches with estradiol (invented data for practice)",
     "cols": [
-     "Cycle day",
+     "Group",
      "Estradiol (pmol/L)",
-     "Estradiol has been at this level for",
+     "Estradiol stayed at this level for",
      "Progesterone (nmol/L)",
-     "Rise of LH (IU/L)"
+     "Highest LH (IU/L)"
     ],
     "rows": [
      [
-      "3",
+      "A",
       "130",
-      "several days",
+      "3 days",
       "0.4",
-      "4"
+      "6"
      ],
      [
-      "11",
-      "760",
+      "B",
+      "900",
       "10 hours",
       "0.4",
       "7"
      ],
      [
-      "13",
+      "C",
       "900",
-      "2 days",
-      "0.8",
+      "3 days",
+      "0.4",
       "46"
      ],
      [
-      "21",
-      "760",
-      "5 days",
+      "D",
+      "900",
+      "3 days",
       "42",
-      "12"
+      "5"
      ]
     ]
    }
@@ -417,22 +417,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What does estradiol need in order to make the pituitary much more sensitive?",
+   "q": "What does estradiol need in order to bring on a surge of LH?",
    "stimulus": "menstrual-cycle-hormones-s3",
    "options": [
     "A high level, for however short a time",
     "A high level over enough time",
     "A long time, at whatever level",
-    "A sudden fall after a long high level"
+    "A sudden fall after a high level"
    ],
    "correct": 1,
    "why": {
     "correct": "In women the rough rule is above 200 pg/mL (about 730 pmol/L) for about two days. Only a ripe follicle can do that.",
     "options": [
-     "On day 11 the level was high, but only for 10 hours.",
+     "In group B the level was high, but only for 10 hours.",
      "Right: level and duration both matter.",
-     "On day 3 it had been at a low level for days, and the answer was weak.",
-     "On day 13 the level was still high."
+     "Group A had a low level for 3 days, and LH hardly moved.",
+     "In group B the level fell after 10 hours, and no surge came."
     ]
    }
   },
@@ -444,20 +444,20 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "On day 21 estradiol has been high for days as well. Why is the answer so much smaller than on day 13?",
+   "q": "In group D estradiol was as high as in group C, and for as long. Why is there no surge in D?",
    "stimulus": "menstrual-cycle-hormones-s3",
    "options": [
     "The pituitary has used up its LH for this month",
-    "The follicles take up the GnRH before it can reach the pituitary",
-    "Progesterone is high, and it holds the pituitary back",
-    "Estradiol acts on the uterus alone after ovulation"
+    "The follicles take up the LH before it can reach the blood",
+    "Progesterone is high, and it blocks the positive feedback",
+    "Estradiol acts on the uterus alone when progesterone is there"
    ],
    "correct": 2,
    "why": {
-    "correct": "This is why high estradiol in the luteal phase does not make a woman ovulate twice.",
+    "correct": "This is why high estradiol in the luteal phase does not make a woman ovulate twice. Progesterone seems to act mostly on the brain: given GnRH in the middle of the luteal phase, the pituitary answers well.",
     "options": [
-     "It goes on making LH, and LH rose here as well.",
-     "GnRH acts on the pituitary. Follicles do not remove it.",
+     "No surge came before, so the store of LH is still there.",
+     "LH goes from the pituitary straight into the blood.",
      "Right: the corpus luteum makes both hormones, and progesterone blocks a second surge.",
      "It still acts on brain and pituitary, and with progesterone it is a brake."
     ]
@@ -471,13 +471,13 @@
    "practice": "6",
    "level": "apply",
    "diff": 3,
-   "q": "A woman takes a combined pill with an estrogen and a progesterone-like drug (a progestin). She gets the same dose of GnRH after 13 days of pills. What rise of LH do you expect?",
+   "q": "A woman takes a combined pill each day, with an estrogen and a progesterone-like drug (a progestin). What do you expect of her LH in the middle of the month?",
    "stimulus": "menstrual-cycle-hormones-s3",
    "options": [
-    "A small one, since the progestin acts as on day 21",
-    "About 46 IU/L, because the pill contains an estrogen as well",
-    "None at all, because the pill destroys the cells that make LH",
-    "More than 46 IU/L, because no follicle has ripened"
+    "It stays low, since the progestin acts like the progesterone in group D",
+    "It climbs to about 46 IU/L, because the pill contains an estrogen as well",
+    "It is gone for good, because the pill destroys the cells that make LH",
+    "It climbs above 46 IU/L, because no follicle has ripened"
    ],
    "correct": 0,
    "why": {
@@ -486,7 +486,7 @@
      "Right: with a progestin on board, the switch to positive feedback does not come.",
      "An estrogen without a progestin might do that. Here both are given.",
      "The cells stay. Cycles return when the pills are stopped.",
-     "Without a ripe follicle her own estradiol stays low, and so does the sensitivity."
+     "Without a ripe follicle her own estradiol stays low, and nothing calls for a surge."
     ]
    }
   },
