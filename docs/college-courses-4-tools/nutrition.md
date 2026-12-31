@@ -11,6 +11,7 @@ sets a target, ranks bodies, or counts calories.
 | `requirement-lab` | Built and reviewed 2026-12-30: PASS (`docs/tools-v2-requirement-lab-brief.md`) |
 | `risk-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-risk-lab-brief.md`) |
 | `confounder-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-confounder-lab-brief.md`) |
+| `protein-pairs-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-protein-pairs-lab-brief.md`). Real USDA profiles and the published FAO/WHO patterns; the lesson's worked example disagrees, see the brief |
 | `danger-zone-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-danger-zone-lab-brief.md`). Growth and cooling parameters sourced and checked against ComBase: see the brief |
 
 **For the next builder.** `ntr-tools.js`, `ntr-tool-math.js`, `ntr-plot.js` and the validator frame were compared with Evolution's line by line: they work as forked and needed no change. Fixed:

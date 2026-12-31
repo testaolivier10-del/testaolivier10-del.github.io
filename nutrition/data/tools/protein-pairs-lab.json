@@ -1,0 +1,16 @@
+{
+ "slug": "protein-pairs-lab",
+ "kind": "simulator",
+ "topic": "protein-quality",
+ "intro": "<p>A barrel holds water only to its shortest stave. The indispensable amino acids work the same way: the one in shortest supply decides how much your cells can build. Here each stave is one amino acid of a real food, measured against a published scoring pattern. Move the share of the protein that comes from the second food and watch which stave is shortest.</p><p>Nobody has to pair foods at a meal: for healthy adults variety over the day is enough. This tool never asks what you eat.</p>",
+ "howItWorksTitle": "How the tool works it out",
+ "howItWorks": "<p><b>The staves.</b> Each food's amino acids come from USDA FoodData Central (SR Legacy), turned into milligrams in one gram of its protein. A stave's height is that amount as a percent of the pattern.</p><p><b>The mix.</b> Amino acids are averaged by how much protein each food brings, then the mix is scored. Averaging the two scores instead is the classic slip, and it gives the wrong answer.</p><p><b>The pattern.</b> Two published patterns can be used: the preschool child pattern, which PDCAAS uses, and the FAO/WHO/UNU 2007 adult pattern. The same food scores differently against each.</p>",
+ "contexts": [
+  { "id": "limit", "types": ["limit"], "topic": "protein-quality" },
+  { "id": "one", "types": ["one"], "topic": "protein-quality" },
+  { "id": "mix", "types": ["mix"], "topic": "protein-quality" },
+  { "id": "least", "types": ["least"], "topic": "protein-quality" },
+  { "id": "pdcaas", "types": ["pdcaas"], "topic": "protein-quality" },
+  { "id": "read", "types": ["read"], "topic": "vegetarian-diets" }
+ ]
+}
