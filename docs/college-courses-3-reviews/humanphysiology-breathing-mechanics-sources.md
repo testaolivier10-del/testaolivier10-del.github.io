@@ -18,3 +18,19 @@ Pages were read through the fetch tool, which returns a summary of a page (often
 
 **Lookalike search.** One search each for `frq-lungs-ventilator-settings` and `frq-lungs-stiff-or-narrow`. Titles were read; the nearest two were opened: [MIT HST.542J quiz 3](https://ocw.mit.edu/courses/hst-542j-quantitative-physiology-organ-transport-systems-spring-2004/7adf67d8e4952f6e338d0da2b30ba3d7_quiz3.pdf)
 and [Northwestern ventilator cases](https://www.feinberg.northwestern.edu/sites/simulation/docs/mechanical-ventilation-case-examples1.pdf). Neither has our design or numbers. Not searched: the three people with equal minute ventilation, the two model alveoli, the helium set.
+
+## 15 Gas exchange and transport
+| Where | Old | New | Source |
+|---|---|---|---|
+| 15.7 notes, extra oxygen in long-standing lung disease | less drive from the carotid bodies named first, weights open | blood flow first, then the Haldane effect, less drive a smaller part | [PMC3682248](https://pmc.ncbi.nlm.nih.gov/articles/PMC3682248/) |
+| 15.7 notes and one feedback line, central share of the CO2 response | 70 to 80% | about 80% | [LITFL](https://partone.litfl.com/control_of_breathing.html): peripheral about 20% |
+| 15.4 notes, hypoxic vasoconstriction strong | below 60 to 70 mmHg | below about 70 mmHg | [PMC11192587](https://pmc.ncbi.nlm.nih.gov/articles/PMC11192587): starts near 95, half of the maximum at 73, full at 37 |
+| 15.6 notes, venous pH | 7.36 to 7.37 | about 7.37 | [Univ. of Michigan table](https://www.pathology.med.umich.edu/static/apps/handbook/Tables/BloodGasRefRange.pdf): venous 7.32 to 7.42 (does not say mixed venous) |
+
+**Confirmed.** Carbon monoxide half-life 4.5 and 1.5 hours, finger clip reads falsely high: [Merck](https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/carbon-monoxide-poisoning). Top of the lung 132 mmHg and just under 30, bottom 89:
+[Virginia Tech, ch. 13](https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=51). A–a 5 to 10 in the young: [ch. 14](https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=53); limit age/4 + 4: [Merck](https://www.merckmanuals.com/professional/pulmonary-disorders/tests-of-pulmonary-function-pft/measurement-of-gas-exchange).
+
+**Still open (no source opened).** V/Q "about 3" and "0.6" (sources give only the direction; [Loyola](https://www.lumen.luc.edu/lumen/meded/medicine/pulmonar/physio/pf9.htm) has 0.5 to 5); normal shunt "under about 5%"; DLCO near 25 (used only as a given value).
+
+**Lookalike search.** One search per written problem. Opened: [Sacramento State sheet](https://www.csus.edu/college/natural-sciences-mathematics/internal/_internal/_documents/pal/worksheets/bio-26/bio-26-pal-week-7-sheet-2.pdf) (Mont Blanc, no contents),
+[Univ. of Washington case 6](https://courses.washington.edu/med610/abg/case6answers.html) (Everest gas), [Virginia Tech, ch. 15](https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=55) (shunt 20, 18, 14; ours 19.6, 17.0, 13.0). None close. Not searched: the four data sets the review lists.
