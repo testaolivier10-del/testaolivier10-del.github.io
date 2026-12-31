@@ -73,7 +73,8 @@
     function stop(){ if(play){ play = 0; sync(); } }
     function label(b, k, h, a, on){ b.classList.toggle('is-on', !!on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); if(b.dataset.k === k) return; b.dataset.k = k; b.innerHTML = h; b.setAttribute('aria-label', a); }
     function sync(){
-      var st = S.st, q = S.q; pre.hidden = !!q; if(kC.value() !== st.c) kC.value(st.c);
+      var st = S.st, q = S.q; pre.hidden = !!q; if(kC.value() !== st.c) kC.value(st.c); kC.el.hidden = !!st.mix; // a study with its own split has no homes to drag
+      care.textContent = (q && /^(conc|broken|gap)$/.test(q.p.type) ? 'The street is an example with its own numbers, not the study in the question. ' : q && st.mix ? 'The street is dealt with the numbers of this study. ' : '') + X.CARE;
       label(bApart, 'a', '<span class="tw-long">Raised apart</span><span class="tw-short">Apart</span>', st.apart ? 'Put each pair back in one home' : 'Raise each twin in a different home', st.apart);
       label(bFood, 'f', '<span class="tw-long">Better food for all</span><span class="tw-short">Food</span>', st.food ? 'Take the better food away again' : 'Give every home better food', st.food);
       [].forEach.call(pre.children, function(b){ var on = b.dataset.id === PRESET; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -94,9 +95,9 @@
       font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
       var nar = W < 620, low = H < 420, g = { W: W, H: H, nar: nar, low: low, inBar: bar.parentNode === layer.el };
-      g.split = low ? 80 : nar ? 104 : 118; g.floor = H - g.split; g.ay = H - (low ? 15 : 19); g.lab = nar ? 54 : W < 900 ? 128 : 160;
+      g.split = low ? 87 : nar ? 112 : 126; g.floor = H - g.split; g.ay = H - (low ? 22 : 27); g.lab = nar ? 54 : W < 900 ? 128 : 160;
       g.x0 = (nar ? 12 : 22) + g.lab; g.x1 = W - (nar ? 12 : 22); g.trk = [g.x0, g.ay, g.x1, g.ay]; kC.place(g.trk);
-      g.rowH = (g.floor - (g.inBar ? 46 : 8)) / 2; g.top = g.inBar ? 46 : 8;
+      g.rowH = (g.floor - (g.inBar ? 54 : 8)) / 2; g.top = g.inBar ? 54 : 8;
       G = g; bg = null; SPR = {}; sync(); paint(); if(cue.active()) cue.place();
     }
 
@@ -156,33 +157,36 @@
         c.fillStyle = '#7E6246'; c.fillRect(tx - 1.2, hz - th * 0.45, 2.4, th * 0.45); c.fillStyle = ['#5E8A52', '#6FA05E', '#4F7A47'][i % 3]; c.beginPath(); c.arc(tx + sw, hz - th * 0.62, th * 0.42, 0, 7); c.fill(); c.beginPath(); c.arc(tx - th * 0.26 + sw, hz - th * 0.45, th * 0.3, 0, 7); c.fill(); c.beginPath(); c.arc(tx + th * 0.26 + sw, hz - th * 0.46, th * 0.28, 0, 7); c.fill(); }
     }
     function street(c){
-      var st = S.st, w = X.world({ c: V.c, apart: V.apart > 0.5, food: V.food > 0.5, towns: V.towns > 0.5 }), P = X.people({ c: V.c, apart: V.apart > 0.5, food: V.food > 0.5, towns: V.towns > 0.5 }, w), i, k;
-      var rows = [['mz', 'Identical pairs: the same DNA', P.mz], ['dz', 'Fraternal pairs: like any brother or sister', P.dz]];
-      rows.forEach(function(R, ri){
-        var all = R[2], top0 = G.top + ri * G.rowH, two = V.towns > 0.5, stack = two && (G.W - 16) / all.length < 115; // on a phone the two towns stand one above the other, so the people stay big enough to compare
-        var bands = stack ? [all.filter(function(p){ return !p.town; }), all.filter(function(p){ return p.town; })] : [all], bh0 = G.rowH / bands.length;
-        text(c, G.nar ? (ri ? 'Fraternal pairs' : 'Identical pairs') : R[1], 10, top0 + (G.low ? 9 : 12), G.nar ? 11 : 13.5, '#3B4A3B', 'left', 900);
+      var set = function(ap){ return { c: V.c, apart: ap, food: V.food, towns: V.towns > 0.5, mix: S.st.mix }; }, w = X.world(set(V.apart >= 1)), P = X.people(set(V.apart >= 1), w), two = V.towns > 0.5, W = G.W - 16, hd = G.low ? 18 : 24, ft = G.low ? 10 : 14;
+      if(V.apart > 0 && V.apart < 1){ // on the way between one home and two, people and numbers move together
+        var Q = X.people(set(true)); ['mz', 'dz'].forEach(function(k){ P[k].forEach(function(p, n){ p.h = p.h.map(function(h, q){ return mix(h, Q[k][n].h[q], V.apart); }); }); });
+        w.shown.rMZ = X.corr(P.mz, two); w.shown.rDZ = X.corr(P.dz, two); w.shown.h2 = 2 * (w.shown.rMZ - w.shown.rDZ); w.shown.c2 = 2 * w.shown.rDZ - w.shown.rMZ; w.shown.e2 = 1 - w.shown.rMZ;
+      }
+      var fit = function(h, n){ return Math.min((h - hd - ft) / 200, W / n / 130); }, n1 = P.mz.length, stack = two && (G.W < 340 || fit(G.rowH / 2, n1 / 2) > fit(G.rowH, n1)); // two towns: one above the other or side by side, whichever keeps the people larger
+      c.save(); c.globalAlpha = clamp(Math.abs(V.towns - 0.5) * 2, 0, 1); // the second town fades in and out
+      [['mz', 'Identical pairs: the same DNA', P.mz], ['dz', 'Fraternal pairs: like any brother or sister', P.dz]].forEach(function(R, ri){
+        var all = R[2], top0 = G.top + ri * G.rowH, bands = stack ? [0, 1].map(function(k){ return all.filter(function(p){ return !p.town === !k; }); }) : [all], bh0 = G.rowH / bands.length, fs = G.nar ? 11 : 13.5, ps = G.nar ? 10 : 12;
         bands.forEach(function(list, bi){
-          var n = list.length, top = top0 + bi * bh0, base = top + bh0 - (G.low ? 12 : 16), hh = bh0 - (bi || !stack ? (G.low ? 26 : 34) : 16), cell = (G.W - 16) / n, scale = Math.min(hh / 198, cell / 185), i;
-          sky(c, top, base, ri + bi);
-          var mids = two && !stack ? [[6, G.W / 2 - 4, w.mean], [G.W / 2 + 4, G.W - 6, w.mean - w.gap]] : [[6, G.W - 6, w.mean - (stack && bi ? w.gap : 0)]]; // each town's own average, so the gap is seen and not guessed
-          mids.forEach(function(m){ var mid = Math.round(m[2]), gy = base - mid * scale; c.strokeStyle = 'rgba(70,90,70,.32)'; c.setLineDash([2, 6]); c.lineWidth = 1.4; c.beginPath(); c.moveTo(m[0], gy); c.lineTo(m[1], gy); c.stroke(); c.setLineDash([]); var lft = mids.length > 1 || stack, ly = gy - top < 26 ? gy + (G.low ? 8 : 10) : gy - (G.low ? 7 : 9);
-            text(c, (G.nar ? '' : 'average ') + mid + ' cm', lft ? m[0] + (stack ? 62 : 4) : m[1] - 2, ly, G.nar ? 9.5 : 11, '#4A5A4A', lft ? 'left' : 'right', 700); });
-          if(two && !stack && n > 1){ var midx = 8 + cell * (n / 2); c.strokeStyle = 'rgba(90,110,90,.55)'; c.setLineDash([4, 4]); c.lineWidth = 2; c.beginPath(); c.moveTo(midx, top + 2); c.lineTo(midx, base + 6); c.stroke(); c.setLineDash([]); }
-          if(two && (stack ? ri === 0 : ri === 0)){ var tx = stack ? G.W - 8 : 8 + cell * (n / 2), tn = stack ? [bi ? 'Town B: lead in the water' : 'Town A'] : null;
-            if(stack) pill(c, tn[0], tx, top + (G.low ? 9 : 12), bi ? '#8A5A1F' : '#3E6B4F', 'right', G.nar ? 10 : 12);
-            else { pill(c, 'Town A', tx - 8, top + (G.low ? 9 : 12), '#3E6B4F', 'right', G.nar ? 10 : 12); pill(c, 'Town B: lead in the water', tx + 8, top + (G.low ? 9 : 12), '#8A5A1F', 'left', G.nar ? 10 : 12); } }
-          if(two && stack && ri === 1) pill(c, bi ? 'Town B' : 'Town A', G.W - 8, top + (G.low ? 9 : 12), bi ? '#8A5A1F' : '#3E6B4F', 'right', G.nar ? 10 : 12);
+          var n = list.length, top = top0 + bi * bh0, base = top + bh0 - ft, cell = W / n, scale = fit(bh0, n), hy = top + hd / 2, i, tight = two && !stack && G.nar, tl = tight ? (ri ? 'Fraternal' : 'Identical') : G.nar || two && G.W < 1200 ? (ri ? 'Fraternal pairs' : 'Identical pairs') : R[1];
+          sky(c, top + hd - 8, base, ri + bi);
+          var towns = !two ? [[6, G.W - 6, w.mean, null]] : stack ? [[6, G.W - 6, w.mean - (bi ? w.gap : 0), bi]] : [[6, G.W / 2 - 4, w.mean, 0], [G.W / 2 + 4, G.W - 6, w.mean - w.gap, 1]];
+          if(!bi) text(c, tl, 10, hy, fs, '#3B4A3B', 'left', 900);
+          towns.forEach(function(m){ // each town's own average: the dashed line at its height, and its number in the head line, clear of the people
+            var mid = Math.round(m[2]), gy = base - m[2] * scale, x = m[1] - 4, t = (tight ? '' : 'average ') + mid + ' cm'; c.strokeStyle = 'rgba(50,70,50,.5)'; c.setLineDash([2, 6]); c.lineWidth = 1.4; c.beginPath(); c.moveTo(m[0], gy); c.lineTo(m[1], gy); c.stroke(); c.setLineDash([]);
+            if(m[3] != null) x = pill(c, m[3] ? (ri ? 'Town B' : tight ? 'Town B: lead' : 'Town B: lead in the water') : 'Town A', x, hy, m[3] ? '#8A5A1F' : '#3E6B4F', 'right', ps)[0] - 8;
+            text(c, t, x, hy, G.nar ? 10 : 12, '#3B4A3B', 'right', 800); if(tight) return; var tx = x - tw(c, t, G.nar ? 10 : 12, 800) - 6; c.strokeStyle = 'rgba(50,70,50,.7)'; c.setLineDash([2, 4]); c.beginPath(); c.moveTo(tx - 16, hy); c.lineTo(tx, hy); c.stroke(); c.setLineDash([]);
+          });
+          if(two && !stack){ var midx = 8 + cell * (n / 2); c.strokeStyle = 'rgba(90,110,90,.55)'; c.setLineDash([4, 4]); c.lineWidth = 2; c.beginPath(); c.moveTo(midx, top + 2); c.lineTo(midx, base + 6); c.stroke(); c.setLineDash([]); }
           for(i = 0; i < n; i++){
-            var p = list[i], x = 8 + cell * i, hw = Math.min(cell * (G.nar ? 0.34 : 0.40), 170 * scale), hhh = Math.min(hh * 0.34, 155 * scale);
-            house(c, x + cell * 0.02, base - hh * 0.05, hw, hhh, p.home[0], p.i, 1);
-            var px = x + cell * (G.nar ? 0.60 : 0.64), gap = cell * 0.19, who = WHO[p.i % WHO.length], who2 = R[0] === 'mz' ? who : WHO[(p.i + 3) % WHO.length], col = SHIRT[p.i % SHIRT.length], col2 = R[0] === 'mz' ? col : SHIRT[(p.i + 4) % SHIRT.length];
-            if(i === 0 || two && !stack && i === n / 2) pole(c, x + cell * (G.nar ? 0.02 : 0.26), base, scale, !G.nar);
-            person(c, who, col, px - gap / 2, base, p.h[0], scale * (G.nar ? 0.95 : 1)); person(c, who2, col2, px + gap / 2, base, p.h[1], scale * (G.nar ? 0.95 : 1));
+            var p = list[i], x = 8 + cell * i, hw = Math.min(cell * 0.42, 170 * scale), hhh = Math.min((bh0 - hd - ft) * 0.42, 155 * scale, hw * 1.1);
+            house(c, x + cell * 0.02, base - bh0 * 0.03, hw, hhh, p.home[0], p.i, 1);
+            var px = x + cell * 0.62, gap = Math.max(cell * (stack || !two && W / n > 160 ? 0.15 : 0), 38 * scale), who = WHO[p.i % WHO.length], who2 = R[0] === 'mz' ? who : WHO[(p.i + 3) % WHO.length], col = SHIRT[p.i % SHIRT.length], col2 = R[0] === 'mz' ? col : SHIRT[(p.i + 4) % SHIRT.length];
+            if(i === 0 || two && !stack && i === n / 2) pole(c, x + cell * 0.02, base, scale, !G.nar && scale > 0.5);
+            person(c, who, col, px - gap / 2, base, p.h[0], scale); person(c, who2, col2, px + gap / 2, base, p.h[1], scale);
           }
         });
       });
-      return w;
+      c.restore(); return w;
     }
     /* the split bar and the two likeness numbers */
     function split(c, w){
@@ -191,16 +195,19 @@
       lab('How alike the pairs are', 'Alike', y0 + 9);
       var a = X.f2(w.shown.rMZ), b = X.f2(w.shown.rDZ), q = x0;
       q = pill(c, (G.nar ? '' : 'identical ') + a, q, y0 + 9, '#1F5C8C', 'left', px)[1] + 8; pill(c, (G.nar ? '' : 'fraternal ') + b, q, y0 + 9, '#7A5A1F', 'left', px);
-      if(!G.nar) text(c, 'heritability = 2 × (' + a + ' − ' + b + ') = ' + X.f2(w.shown.h2), x1, y0 + 9, px, '#4A4458', 'right', 800);
+      var ask = S.q && !S.q.done && S.q.p.type === 'shares'; // the split is the question: it stays shut until the answer
+      if(!G.nar && !ask) text(c, 'heritability = 2 × (' + a + ' − ' + b + ') = ' + X.f2(w.shown.h2), x1, y0 + 9, px, '#4A4458', 'right', 800);
       var by = y0 + (G.low ? 20 : 30), parts = [[w.shown.h2, GENES, 'genes'], [Math.max(0, w.shown.c2), HOME, G.nar ? 'home' : 'shared home'], [Math.max(0, w.shown.e2), REST, G.nar ? 'rest' : 'everything else']], tot = parts.reduce(function(s, p){ return s + p[0]; }, 0) || 1, x = x0;
       lab('The differences', 'Split', by + bh / 2);
-      parts.forEach(function(p, i){
+      if(ask){ c.fillStyle = '#E4DAC2'; round(c, x0, by, W, bh, 5); c.fill(); text(c, G.nar ? 'genes, home, rest: ?' : 'genes, shared home, everything else: ?', x0 + W / 2, by + bh / 2 + 0.5, px, '#4A4458', 'center', 900); }
+      else parts.forEach(function(p, i){
         var wd = W * p[0] / tot; c.fillStyle = p[1]; round(c, x, by, Math.max(2, wd), bh, 5); c.fill();
         var full = p[2] + ' ' + Math.round(p[0] / tot * 100) + '%', shortt = Math.round(p[0] / tot * 100) + '%';
         if(tw(c, full, px, 900) + 10 < wd) text(c, full, x + wd / 2, by + bh / 2 + 0.5, px, '#fff', 'center', 900);
         else if(tw(c, shortt, G.nar ? 10 : 11.5, 900) + 6 < wd) text(c, shortt, x + wd / 2, by + bh / 2 + 0.5, G.nar ? 10 : 11.5, '#fff', 'center', 900);
         x += wd;
       });
+      if(S.st.mix) return;
       var ty = G.ay; c.fillStyle = '#D8CDB4'; round(c, x0 - 5, ty - 5, W + 10, 10, 5); c.fill();
       lab('How different the homes are', 'Homes', ty);
       text(c, 'all alike', x0, ty + (G.low ? 13 : 15), G.nar ? 10 : 11.5, '#6B6256', 'left', 700); text(c, 'very unequal', x1, ty + (G.low ? 13 : 15), G.nar ? 10 : 11.5, '#6B6256', 'right', 700);
@@ -213,6 +220,7 @@
     /* ---- words */
     function words(){
       var st = S.st, w = X.world(st), t = 'Identical pairs are alike by ' + X.f2(w.shown.rMZ) + ', fraternal pairs by ' + X.f2(w.shown.rDZ) + '. Of the differences: genes ' + X.pc(w.shown.h2) + ', shared home ' + X.pc(Math.max(0, w.shown.c2)) + ', everything else ' + X.pc(Math.max(0, w.shown.e2)) + '.';
+      if(S.q && !S.q.done && S.q.p.type === 'shares') t = t.split(' Of the differences')[0]; // never the answer, not even to a screen reader
       if(!S.q){ cause.say(X.line(st)); t = cause.text(); }
       cv.setAttribute('aria-label', 'A street of houses with a pair of twins at each door, and below it the split of the differences. ' + t); say(t);
     }
@@ -245,7 +253,7 @@
     var Z = { type: '', cur: null, n: 0, right: 0 }, card = el('div', 'tw-q'), det = el('div', 'ls-drill-det'), pick = null;
     /* a problem opens on the street it describes before the change (p.from), and moves to p.st only once it is answered: otherwise
        a predict problem would show its own answer. */
-    function stOf(p, after){ var q = (after ? p.st : p.from || p.st) || {}; return { c: q.c == null ? 30 : q.c, apart: !!q.apart, food: q.food || 0, towns: !!q.towns }; }
+    function stOf(p, after){ var q = (after ? p.st : p.from || p.st) || {}; return { c: q.c == null ? 30 : q.c, apart: !!q.apart, food: q.food || 0, towns: !!q.towns, mix: q.mix || null }; }
     function show(st){ stop(); S.st = st; settle(); kC.value(st.c); G = null; layout(true); words(); wake(); }
     function btn(t, cls, fn){ var b = el('button', 'tk2-btn' + (cls ? ' ' + cls : ''), t); b.type = 'button'; b.addEventListener('click', fn); return b; }
     function newProblem(seed){ seed = seed || 10000 + Math.floor(Math.random() * 89999); Z.cur = { p: X.generate(M.rng(seed), Z.type || undefined), seed: seed, done: false, tries: 0, first: null }; S.q = Z.cur; openQ(); }

@@ -1,7 +1,7 @@
 # Tools v2: Developmental Psychology First Weeks Lab (brief and build notes)
 
 Status file for `developmentalpsychology/tools/first-weeks-lab.html` (Chapter 4, topic teratogens, Premium). Standard:
-`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 5. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 5. Built 2026-12-30; reviewed 2026-12-30: PASS.
 
 ## The one main idea
 **Each part of the body is built on its own days, many of them before a pregnancy is noticed.** So timing says what could be disturbed, and never what was.
@@ -44,8 +44,16 @@ Different problems in 1,500 draws: clock 832, forming 232, could about 1,390, fo
   no sideways scroll at any of them. Seen by eye at 1440 light and dark, 390 light, 768 dark, 844 by 390, 1024, and the quiz at 1440 and 390; the last label changes
   were not shot again.
 
+## Independent review, 2026-12-30: PASS
+- Driven at 1440, 768 and 390, light and dark (one screen at 320): a slow drag to both ends (it never stopped when the sentence grew a line), keys, presets, Play, every problem kind wrong then right. Next to the flagship the picture holds.
+- Embryo, days 22 to 36, against UNSW's Carnegie table and its pages for stages 12 to 14: length, somites, both ends of the tube, eye, ear and hand plate fit. **Fixed in the model and rendered again:** arm and leg buds showed on day 24, before
+  their stage (arms now from about day 26, legs from about day 28), and the gill arches were too faint. The yolk sac is still only a stump. This was a check against tables, not by an embryologist.
+- Fixed: at 768 the two views of days 22 to 30 were too wide (the embryo was cut off and labels lay on it); on a phone the lowest of five labels lay under the ruler; Check sat in a scroll box under 1000 px.
+- 4,000 problems each of clock, forming, could and folic solved again from the words: 0 disagreements. Order was left to the validator; shape or growth was read. No blame found in the texts: every "could it" answer still ends with the kind sentence.
+- Opened: MMWR 57(1) (2,003 women, 32%, 61%, 6%), CDC on folic acid (400 micrograms, a month before), MotherToBaby (the number; that it is free was not on the page seen). UNSW gives day 23 for the first heartbeat in its timeline, the tool about day 22.
+
 ## Open
-- For the reviewer: someone who knows embryology should look at the model of day 22 to 36 (gill arches are small, the yolk sac is only a stump of the stalk).
+- For the reviewer: someone who knows embryology should look at the model of day 22 to 36 (the yolk sac is only a stump of the stalk).
 - The calendar's person is one person with one kind of day. On a phone on its side the road starts at the fold. No real phone, screen reader or student.
 
 ## Files

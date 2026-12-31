@@ -43,6 +43,7 @@
   /* the share (per cent) that has reached it by this age; null outside the published window, where the study says nothing */
   function share(m, months){
     var p = typeof m === 'string' ? part(m) : m, d = months * DAY, i;
+    for(i = 0; i < PCT.length; i++) if(Math.abs(mo(p.days[i]) - months) < 1e-9) return PCT[i]; // an age WHO prints is its percentile, although the printed month is rounded
     if(d < p.days[0] - 1e-6) return 0; if(d > p.days[10] + 1e-6) return 100; if(d <= p.days[0]) return PCT[0];
     for(i = 1; i < PCT.length; i++) if(d <= p.days[i]) return Math.round((PCT[i - 1] + (PCT[i] - PCT[i - 1]) * (d - p.days[i - 1]) / (p.days[i] - p.days[i - 1])) * 1e9) / 1e9;
     return 100;
@@ -95,21 +96,21 @@
   var NAMES = ['Ilias', 'Noor', 'Mira', 'Tobi', 'Ava', 'Kiran', 'Samu', 'Lea', 'Oskar', 'Nia', 'Idris', 'Mei'];
 
   var GEN = {
-    /* only at a published percentile: in between, the study does not say */
-    /* only at a published percentile: in between, the study does not say */
+    /* only at a published percentile: in between, the study does not say. The room holds two babies who never crawl, so it is not asked about the last crawlers. */
     share: function(r){
-      var p = r.pick(P), k = r.int(0, 10), pct = PCT[k], months = mo(p.days[k]), ask = r.pick(['have', 'have', 'not', 'room', 'age']), who = r.pick(NAMES);
+      var p = r.pick(P), k = r.int(0, 10), pct = PCT[k], months = mo(p.days[k]), ask = r.pick(p.skip && k > 8 ? ['have', 'not'] : ['have', 'have', 'not', 'room', 'age']);
       var lab = { have: 'Of 100 babies', not: 'Of 100 babies', room: 'Of the 50 in the room', age: 'Age' }[ask], unit = ask === 'age' ? 'months' : ask === 'room' ? 'of 50' : 'of 100';
       var key = ask === 'have' ? pct : ask === 'not' ? 100 - pct : ask === 'room' ? Math.round(N * pct / 100) : Math.round(months * 10) / 10;
       var txt = ask === 'age' ? 'By which age have ' + pct + ' of 100 healthy babies reached ' + p.name.toLowerCase() + '? Drag until the count fits, and read the age.'
         : 'The WHO study puts ' + p.name.toLowerCase() + ' at ' + f1(months) + ' months for the ' + ord(pct) + ' percentile. ' + { have: 'Of 100 healthy babies, how many have reached it by then?', not: 'Of 100 healthy babies, how many have <b>not</b> reached it by then?', room: 'Of the 50 babies in this room at that age, how many have reached it?' }[ask];
-      var q = base('share', mixIn({ at: months, part: p.id, pct: pct, ask: ask, free: true, text: txt, todo: ask === 'age' ? 'The percentile is the count; find its age.' : 'A percentile is a place in line.' }, typed(key, unit, lab, [
+      var q = base('share', mixIn({ at: ask === 'age' ? 3 : months, goal: months,  part: p.id, pct: pct, ask: ask, free: true, text: txt, todo: ask === 'age' ? 'In this room of 50 that is ' + (pct === 1 ? 'the first baby' : 'about ' + Math.round(N * pct / 100) + ' babies') + '.' : 'A percentile is a place in line.' }, typed(key, unit, lab, [
         { value: ask === 'not' ? pct : 100 - pct, why: ask === 'not' ? 'That is how many have reached it. The question asks for the others.' : 'That is how many have not reached it yet.' },
         { value: ask === 'room' ? pct : Math.round(N * pct / 100), why: ask === 'room' ? 'That is out of 100. The room holds 50 babies.' : 'That is the count in a room of 50, not of 100.' },
         { value: Math.round(months * 10) / 10, why: 'That is the age in months, not a count of babies.' }, { value: 50, why: 'The middle is the 50th percentile; this one is the ' + ord(pct) + '.' }])));
+      if(ask === 'room') q.tol = N * pct / 100 % 1 ? 1 : 0.001; if(ask === 'age') q.tol = 0.2; q.slips = q.slips.filter(function(z){ return Math.abs(z.value - q.key) > q.tol + 1e-9; }); // half a baby may be rounded either way; an age read off the picture need not match to the tenth
       q.hints = [ask === 'age' ? 'Which published percentile is ' + pct + '?' : 'The percentile <b>is</b> the number of babies in 100.', ask === 'age' ? 'The ' + ord(pct) + ' percentile of this milestone.' : 'The ' + ord(pct) + ' percentile means ' + pct + ' of 100 by that age.'];
       q.solution = ['A percentile is a place in line: the ' + ord(pct) + ' percentile is the age by which ' + pct + ' of 100 have reached the milestone.',
-        'At ' + f1(months) + ' months, ' + pct + ' of 100 ' + verb(p) + ', ' + (100 - pct) + ' do not yet, and in a room of 50 that is ' + Math.round(N * pct / 100) + '.',
+        'At ' + f1(months) + ' months, ' + pct + ' of 100 can do it and ' + (100 - pct) + ' cannot yet; in a room of 50, the number who can is ' + Math.round(N * pct / 100) + '.',
         'Only the eleven published percentiles are exact. Between them the picture interpolates, and outside ' + f1(mo(p.days[0])) + ' to ' + f1(mo(p.days[10])) + ' months the study says nothing.'];
       return q;
     },
@@ -119,10 +120,10 @@
       if(inside) months = Math.round((lo + (hi - lo) * (0.25 + r() * 0.7)) * 2) / 2; else months = Math.round((hi + 0.6 + r() * 3) * 2) / 2;
       var pct = inside ? Math.round(share(p, months)) : null;
       var right = inside ? 'Inside the window: ' + pct + ' of 100 have reached it, and ' + (100 - pct) + ' have not' : 'Outside the window: worth asking a nurse or doctor to take a look';
-      var bad = [[inside ? 'Outside the window: there is something wrong' : 'Inside the window: nothing to think about', 'Read the bar: the published window for this one runs from ' + f1(lo) + ' to ' + f1(hi) + ' months.'],
+      var bad = [[inside ? 'Outside the window: ask for a check' : 'Inside the window: nothing to think about', 'Read the bar: the published window for this one runs from ' + f1(lo) + ' to ' + f1(hi) + ' months.'],
         ['Late, because most babies do it earlier', 'Earlier than most is not late. The window is wide on purpose.'],
         [inside ? 'Too early to be healthy' : 'Nothing can be said about this', inside ? 'Early is as healthy as late inside the window.' : 'Something can be said: this is past the published window, so a check is sensible.'],
-        ['It depends on what the neighbour’s baby did', 'One other child is no yardstick. The window is.']];
+        ['It depends on what the neighbor’s baby did', 'One other child is no yardstick. The window is.']];
       return base('window', mixIn(choose(r, right, bad), { at: Math.min(months, 19), part: p.id, inside: inside, practice: '4', level: 'analyze', diff: 3, text: who + ' is ' + f1(months) + ' months old and does not yet ' + bare(p) + '. What does the window say?', todo: 'Find the bar and read where ' + f1(months) + ' months falls.',
         hints: ['The published window runs from the 1st to the 99th percentile.', 'For ' + p.name.toLowerCase() + ': ' + f1(lo) + ' to ' + f1(hi) + ' months.'],
         solution: ['The window for ' + p.name.toLowerCase() + ' runs from ' + f1(lo) + ' to ' + f1(hi) + ' months (1st to 99th percentile).', f1(months) + ' months falls ' + (inside ? 'inside it: ' + pct + ' of 100 have reached it, so ' + (100 - pct) + ' of 100 healthy babies have not.' : 'past it, which is a reason to have it checked. It is not a diagnosis, and early help does not wait for one.'), inside ? 'Watch the path as well: a baby who is pulling up is on the way.' : 'Losing a skill, or using one side of the body much more than the other, is always checked, whatever the age.'] }));
@@ -136,7 +137,7 @@
         p99: ['By which age have 99 of 100 healthy babies reached ' + p.name.toLowerCase() + '?', m99 + ' months', [[m50 + ' months', 'That is the middle: half are later.'], [m1 + ' months', 'That is the 1st percentile, the earliest few.'], [f1(mo(p.mean)) + ' months, the average', 'The average is close to the middle, not to the last.']]],
         p50: ['At ' + m50 + ' months, what share of healthy babies ' + verb(p) + '?', 'About half', [['Nearly all', 'Nearly all is the 99th percentile, about ' + m99 + ' months.'], ['About three in four', 'That is the 75th percentile, which comes later.'], ['Only the earliest few', 'The earliest few are the 1st percentile, about ' + m1 + ' months.']]] ,
         range: ['Which pair of ages is the published window for ' + p.name.toLowerCase() + '?', m1 + ' to ' + m99 + ' months', [[m50 + ' to ' + m99 + ' months', 'That starts at the middle, so half of the healthy babies would fall outside it.'], [m1 + ' to ' + m50 + ' months', 'That ends at the middle, so half would fall outside it.'], [f1(mo(p.days[2])) + ' to ' + f1(mo(p.days[8])) + ' months', 'That is the 5th to the 95th percentile: 1 in 10 healthy babies falls outside.']]],
-        skip: ['In the WHO study, about 4 in 100 children never crawled on hands and knees. What follows for a baby who does not crawl?', 'Crawling can be skipped; what matters is the rest of the path', [['Crawling must be taught before walking', 'Those children walked without it.'], ['It is a sign that something is wrong', 'Not on its own. About 4 in 100 of the healthy children in the study never crawled.'], ['The other milestones will be late as well', 'They were not, for the children who skipped it.']]] }[k];
+        skip: ['In the WHO study, about 4 in 100 children never crawled on hands and knees. What follows for a baby who does not crawl?', 'Crawling can be skipped; what matters is the rest of the path', [['Crawling must be taught before walking', 'Those children walked without it.'], ['It needs a check for that alone', 'Not on its own. About 4 in 100 of the healthy children in the study never crawled.'], ['The other milestones will be late as well', 'Skipping one says nothing about the ages of the others. Each has its own window.']]] }[k];
       return base('which', mixIn(choose(r, Q[1], Q[2]), { at: mo(p.days[5]), part: p.id, kind: k, practice: '2', text: Q[0], todo: 'Three numbers: the earliest few, the middle, and nearly all.', hints: ['The window runs from the 1st percentile to the 99th; the middle is the 50th.', 'For ' + p.name.toLowerCase() + ': ' + m1 + ', ' + m50 + ' and ' + m99 + ' months.'],
         solution: ['1st percentile ' + m1 + ' months, middle ' + m50 + ', 99th ' + m99 + '.', k === 'cdc' ? 'A checklist age is not the average: it is set so that about three in four children are past it (CDC, revised 2022).' : 'The middle says half and half; nearly all is the 99th percentile.', 'So an age on a list is never a deadline for one child.'] }));
     },
@@ -154,8 +155,8 @@
       var txt = lost ? who + ' sat without support and pulled up to stand at ' + a1 + ' months. At ' + a2 + ' months ' + who + ' no longer pulls up and sits less steadily.' : who + ' did not ' + bare(p) + ' at ' + a1 + ' months. At ' + a2 + ' months ' + who + ' still does not, but now ' + verb(q) + ' and moves about.';
       var inside = inWindow(p, a2);
       var right = lost ? 'A lost skill is checked, whatever the age' : inside ? 'Still inside the window, and the path is going forward: keep watching' : 'Past the window: worth having it checked';
-      var bad = [[lost ? 'Wait and see: skills come and go' : 'Nothing has changed, so something is wrong', lost ? 'Losing a skill is one of the signs that is always checked.' : 'Something has changed: ' + who + ' has moved on to another skill.'],
-        [lost ? 'Compare with the neighbour’s baby' : 'Compare with the neighbour’s baby', 'One other child is no yardstick, at either visit.'],
+      var bad = [[lost ? 'Wait and see: skills come and go' : 'Nothing has changed since the first visit', lost ? 'Losing a skill is one of the signs that is always checked.' : 'Something has changed: ' + who + ' has moved on to another skill.'],
+        ['Compare with the neighbor’s baby', 'One other child is no yardstick, at either visit.'],
         [lost ? 'It is inside the window, so it is fine' : inside ? 'Past the window: have it checked' : 'Still inside the window, so keep watching', lost ? 'Windows are about reaching a skill, not about losing one.' : inside ? 'Read the bar again: ' + f1(a2) + ' months is still inside ' + f1(mo(p.days[0])) + ' to ' + f1(mo(p.days[10])) + '.' : 'Read the bar again: ' + f1(a2) + ' months is past ' + f1(mo(p.days[10])) + '.'],
         ['Start the skill with a walker', 'A seat on wheels does not teach walking, and babies in them sat, crawled and walked later. They also cause falls on stairs.']];
       return base('visit', mixIn(choose(r, right, bad), { at: Math.min(a2, 19), part: p.id, lost: lost, practice: '4', level: 'analyze', diff: 3, text: txt + ' What now?', todo: 'Look at the path between the two visits, not only at one day.',
@@ -165,7 +166,7 @@
 
     parent: function(r){
       var p = r.pick([part('walk'), part('crawl'), part('walk'), part('standalone'), part('walkhelp')]), months = Math.round((mo(p.days[5]) + r() * 2) * 2) / 2, who = r.pick(NAMES), nb = r.pick(NAMES);
-      var right = p.id === 'crawl' ? 'Some healthy children never crawl on hands and knees at all' : f1(months) + ' months is inside the window, and ' + Math.round(100 - share(p, months)) + ' of 100 healthy babies have not got there either';
+      var right = p.id === 'crawl' ? 'Some healthy children never crawl on hands and knees at all' : f1(months) + ' months is inside the window, and ' + Math.round(100 - share(p, months)) + ' of 100 healthy babies have not reached it either';
       var bad = [['Nothing to worry about, every baby is different', 'True but empty. Give the window and the number, and say what would be checked.'],
         ['It would be a worry, so try harder with practice', 'Practice does change some ages, and this is not a reason to push: it is inside the window.'],
         [nb + '’s baby did it earlier, so this one is behind', 'One other child is no yardstick.'],

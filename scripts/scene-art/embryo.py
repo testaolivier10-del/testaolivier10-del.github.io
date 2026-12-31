@@ -77,9 +77,10 @@ def scene(P, d):
             m = np.array([1, 1, z, 1], 'f4')
             if arches > 0 and d >= 24:
                 for i, (u, r) in enumerate(((.22, .036), (.52, .030), (.78, .025))):
-                    q = P['jaw'] * (1 - u) + P['neck'] * u; D = smin(D, tube(p, np.array([q[0] + .03, q[1] + .035, z * .072, r * .8], 'f4'), np.array([q[0] - .025, q[1] - .035, z * .055, r * .7], 'f4')) + (1 - arches) * .05 + .03 * (1 - sm(25, 30, d)), .014)
-            D = smin(D, tube(p, P['sh'] * m, P['el'] * m), .03); D = smin(D, tube(p, P['el'] * m, P['wr'] * m), .02); D = smin(D, tube(p, P['wr'] * m, P['pa'] * m * np.array([1, 1, 1, .86])), .02)
-            D = smin(D, tube(p, P['hip'] * m, P['kn'] * m), .04); D = smin(D, tube(p, P['kn'] * m, P['an'] * m), .02); D = smin(D, tube(p, P['an'] * m, P['fo'] * m * np.array([1, 1, 1, .8])), .016)
+                    q = P['jaw'] * (1 - u) + P['neck'] * u; D = smin(D, tube(p, np.array([q[0] + .03, q[1] + .035, z * .088, r * .92], 'f4'), np.array([q[0] - .025, q[1] - .035, z * .072, r * .82], 'f4')) + (1 - arches) * .05 + .03 * (1 - sm(23, 27, d)), .013)
+            la, ll = .07 * (1 - sm(24, 28, d)), .07 * (1 - sm(26, 30, d))  # no bud before its stage (arms 12, days 26 to 30; legs 13, days 28 to 32)
+            D = smin(D, tube(p, P['sh'] * m, P['el'] * m) + la, .03); D = smin(D, tube(p, P['el'] * m, P['wr'] * m) + la, .02); D = smin(D, tube(p, P['wr'] * m, P['pa'] * m * np.array([1, 1, 1, .86])) + la, .02)
+            D = smin(D, tube(p, P['hip'] * m, P['kn'] * m) + ll, .04); D = smin(D, tube(p, P['kn'] * m, P['an'] * m) + ll, .02); D = smin(D, tube(p, P['an'] * m, P['fo'] * m * np.array([1, 1, 1, .8])) + ll, .016)
         # the plates of the near hand and foot are flat, then the web between the fingers goes
         for a, b in dg: D = smin(D, tube(p, a, b), .006 + .02 * web)
         if so:

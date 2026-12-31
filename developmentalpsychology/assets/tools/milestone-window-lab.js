@@ -58,7 +58,7 @@
   T.mount(SLUG, function(app, data){
     var s = T.studioOf(app);
     if(!s || !K) return;
-    var PRE = [['sit', 'All sitting', 'Sitting', 6.5], ['spread', 'The widest spread', 'Spread', 9.5], ['first', 'The first walkers', 'First', 8.2], ['most', 'Half of them walking', 'Half', 12], ['last', 'The last walkers', 'Last', 17.6]];
+    var PRE = [['sit', 'Half of them sitting', 'Sitting', 5.9], ['spread', 'The widest spread', 'Spread', 9.5], ['first', 'The first walkers', 'First', 9], ['most', 'Half of them walking', 'Half', 12], ['last', 'The last walkers', 'Last', 17.6]];
     var EX = { age: 9.5 }, PRESET = '', S = { mode: 'explore', q: null, st: EX }, G = null, dpr = 1, font = 'sans-serif', bg = null, V = { age: 9.5 }, play = 0, P0 = 0;
 
     var stage = el('div', 'mw-stage'), head = K.head({ purpose: 'Same age, same room, and all of them healthy', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
@@ -68,7 +68,7 @@
     var row = el('div', 'mw-row'); row.appendChild(pre); row.appendChild(bar);
     var scene = el('div', 'mw-scene', '<svg class="mw-size" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg><canvas class="mw-cv" role="img"></canvas>');
     var size = scene.querySelector('svg'), cv = scene.querySelector('canvas'), cx = cv.getContext('2d'), layer = K.layer(scene);
-    var cause = K.cause({ label: 'What the room shows' }), why = el('div', 'mw-why'); why.appendChild(cause.el); var care = el('p', 'mw-care', 'The dark part of a bar is the share of the fifty who have reached that milestone; the pale part is the rest of the published window. ' + esc(X.CARE));
+    var cause = K.cause({ label: 'What the room shows' }), why = el('div', 'mw-why'); why.appendChild(cause.el); var care = el('p', 'mw-care', 'Each bar runs from the age of the earliest 1 in 100 children to the age of the latest 1 in 100, and the white mark is the middle. ' + esc(X.CARE));
     var below = el('div', 'mw-below'); below.hidden = true; var live = el('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite');
     [head.el, row, scene, below, why, care, live].forEach(function(x){ stage.appendChild(x); });
     var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 450); }
@@ -99,7 +99,7 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
       var nar = W < 620, low = H < 430, g = { W: W, H: H, nar: nar, low: low, inBar: bar.parentNode === layer.el };
       g.bh = low ? 11 : nar ? 13 : 16; g.gap = low ? 4 : 6; g.lab = nar ? 96 : W < 900 ? 150 : 192;
-      g.strip = X.P.length * (g.bh + g.gap) + (low ? 38 : 54); g.floor = H - g.strip; g.ay = H - (low ? 13 : 17);
+      g.strip = X.P.length * (g.bh + g.gap) + (low ? 46 : 64); g.floor = H - g.strip; g.ay = H - (low ? 21 : 27);
       g.x0 = g.lab + (nar ? 8 : 14); g.x1 = W - (nar ? 40 : 56); g.trk = [g.x0, g.ay, g.x1, g.ay]; kA.place(g.trk);
       g.top = g.inBar ? 46 : 6;
       // the babies: a grid that fills the room
@@ -130,7 +130,8 @@
     function drawBg(){
       var v = document.createElement('canvas'), c = v.getContext('2d'), W = G.W, F = G.floor, i; v.width = cv.width; v.height = cv.height; c.scale(dpr, dpr);
       c.fillStyle = lin(c, 0, 0, 0, F, ['#FDF3E3', '#F3E4CE']); c.fillRect(0, 0, W, F);
-      var wall = G.top + (G.floor - G.top) * 0.30; c.fillStyle = '#E9D3B4'; c.fillRect(0, wall - 6, W, 6);
+      var wall = Math.min(G.top + (G.floor - G.top) * 0.30, G.top + (G.inBar && G.nar ? 44 : 0) + (G.low ? 14 : 22) + G.rh * 0.9 - G.babyH * 0.22); // the first row stands on the floor, never on the wall
+      c.fillStyle = '#E9D3B4'; c.fillRect(0, wall - 6, W, 6);
       c.fillStyle = lin(c, 0, wall, 0, F, ['#E7C79B', '#D7B184']); c.fillRect(0, wall, W, F - wall); // floor
       c.strokeStyle = 'rgba(140,100,60,.25)'; c.lineWidth = 1; for(i = 0; i < 14; i++){ c.beginPath(); c.moveTo(W * i / 13 - 60, wall); c.lineTo(W * i / 13 + 40, F); c.stroke(); }
       c.fillStyle = 'rgba(214,170,180,.5)'; c.beginPath(); c.ellipse(W * 0.5, F - (F - wall) * 0.12, W * 0.42, (F - wall) * 0.34, 0, 0, 7); c.fill();
@@ -156,7 +157,7 @@
     function windows(c){
       var y0 = G.floor + (G.low ? 6 : 18), st = G.bh + G.gap, R = X.room(V.age), i, px = G.nar ? 11 : 13;
       X.P.forEach(function(p, j){
-        var y = y0 + j * st, a = xa(X.mo(p.days[0])), b = xa(X.mo(p.days[10])), mid = xa(X.mo(p.days[5])), col = COL[p.id], got = R.counts[p.id], part = clamp(X.share(p, V.age) / 100, 0, 1);
+        var y = y0 + j * st, a = xa(X.mo(p.days[0])), b = xa(X.mo(p.days[10])), mid = xa(X.mo(p.days[5])), col = COL[p.id], got = R.counts[p.id], part = clamp((xa(V.age) - a) / (b - a), 0, 1); // dark up to today, so the bar, the line and the white mark tell one story
         c.fillStyle = 'rgba(90,80,60,.10)'; round(c, G.x0, y, G.x1 - G.x0, G.bh, G.bh / 2); c.fill();
         c.fillStyle = hex(col, '#FFFFFF', 0.74); round(c, a, y, b - a, G.bh, G.bh / 2); c.fill();
         c.save(); c.beginPath(); if(c.roundRect) c.roundRect(a, y, b - a, G.bh, G.bh / 2); else c.rect(a, y, b - a, G.bh); c.clip(); c.fillStyle = col; c.fillRect(a, y, (b - a) * part, G.bh); c.restore();
@@ -165,7 +166,7 @@
         c.font = (got ? 900 : 700) + ' ' + lpx + 'px ' + font; if(c.measureText(lnm).width > G.lab - 14) lnm = p.short;   // never clipped: the short name when the long one will not fit
         text(c, lnm, G.lab - 8, y + G.bh / 2 + 0.5, lpx, got ? hex(col, '#000000', 0.2) : '#5A5364', 'right', got ? 900 : 700);
         text(c, got + '/50', G.x1 + 6, y + G.bh / 2 + 0.5, G.low ? 10.5 : G.nar ? 11 : 12.5, got ? hex(col, '#000000', 0.2) : '#7A7488', 'left', 900);
-        if(!j && !G.low && b - a > 230){ text(c, 'earliest 1 in 100', a + 2, y - 7, G.nar ? 9 : 10.5, '#6B6256', 'left', 700); text(c, 'middle', mid, y - 7, G.nar ? 9 : 10.5, '#6B6256', 'center', 700); text(c, G.nar ? 'latest 1' : 'latest 1 in 100', b - 2, y - 7, G.nar ? 9 : 10.5, '#6B6256', 'right', 700); }
+        if(!j && !G.low && b - a > 270){ text(c, 'earliest 1 in 100', a + 2, y - 7, G.nar ? 9 : 10.5, '#6B6256', 'left', 700); text(c, 'middle', mid, y - 7, G.nar ? 9 : 10.5, '#6B6256', 'center', 700); text(c, G.nar ? 'latest 1' : 'latest 1 in 100', b - 2, y - 7, G.nar ? 9 : 10.5, '#6B6256', 'right', 700); }
       });
       var ay = G.ay, end = y0 + X.P.length * st; c.fillStyle = '#D8CDB4'; round(c, G.x0 - 5, ay - 5, G.x1 - G.x0 + 10, 10, 5); c.fill();
       var tx = xa(V.age); c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(tx, y0 - 4); c.lineTo(tx, ay); c.stroke();
@@ -196,9 +197,9 @@
     function refHtml(){
       ref.innerHTML = '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>' +
         '<p class="mw-careref"><b>' + esc(X.CARE) + '</b> A check begins with a short screening test, and early help works: it does not have to wait for a name.</p>' +
-        '<h3 class="ls-title-l">What a window is</h3><p>Each bar runs from the age of the earliest 1 in 100 children to the age of the latest 1 in 100, with the middle marked. The dark part is the share who have reached it at the age on the screen, and the number on the right is how many of the fifty babies in the room.</p>' +
+        '<h3 class="ls-title-l">What a window is</h3><p>Each bar runs from the age of the earliest 1 in 100 children to the age of the latest 1 in 100, with the middle marked. The dark part is the ages already behind these babies, and the number on the right says how many of the fifty have reached it.</p>' +
         T.dataTable(['Milestone', 'Earliest 1 in 100', 'Middle', 'Latest 1 in 100'], X.P.map(function(p){ return [p.name, X.f1(X.mo(p.days[0])) + ' months', X.f1(X.mo(p.days[5])), X.f1(X.mo(p.days[10]))]; }), 'WHO windows of achievement, in months') +
-        '<h3 class="ls-title-l">Where the numbers come from</h3><ul><li>WHO Multicentre Growth Reference Study, “Percentiles and mean in days and months for six gross motor milestones” (who.int): eleven percentiles for each milestone, from 816 children in Ghana, India, Norway, Oman and the United States, visited every month in the first year and every two months in the second (Acta Paediatrica 2006, PubMed 16817682).</li><li>4.3 in 100 of those children never crawled on hands and knees, so two of the fifty babies here never do.</li><li>A checklist age, such as the CDC’s (revised 2022), is a different number: the age by which about three in four children can do it.</li></ul>' +
+        '<h3 class="ls-title-l">Where the numbers come from</h3><ul><li>WHO growth reference study, “Percentiles and mean in days and months for six gross motor milestones” (who.int): eleven percentiles for each milestone, from 816 children in Ghana, India, Norway, Oman and the United States, visited every month in the first year and every two months in the second (Acta Paediatrica 2006, PubMed 16817682).</li><li>4.3 in 100 of those children never crawled on hands and knees, so two of the fifty babies here never do.</li><li>A checklist age, such as the CDC’s (revised 2022), is a different number: the age by which about three in four children can do it.</li></ul>' +
         '<h3 class="ls-title-l">What is simplified</h3><ul><li>Fifty invented babies stand for the published spread. Between the eleven percentiles the share is interpolated, and outside the window the study says nothing, so nothing is drawn there.</li><li>Which baby is early at one milestone and late at another is dealt, not measured; only the counts are the study’s.</li><li>A baby who skips crawling goes from sitting to pulling up, as those children did.</li><li>After an early birth, corrected age is used until about 2. This room has no early births in it.</li></ul>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
@@ -234,6 +235,7 @@
         q.done = true; chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); });
         if(inp){ if(shown) inp.value = String(p.key); inp.disabled = true; num.classList.remove('is-no'); num.classList.add('is-ok'); }
         ops.forEach(function(l){ l.inp.disabled = true; l.classList.remove('is-no'); l.classList.add(l.o.key === p.answer ? 'is-ok' : 'is-off'); });
+        if(p.goal != null){ q.st.age = p.goal; kA.value(p.goal); } // a problem that asks for an age opens away from it and goes there once it is answered
         Z.n++; if(q.first && !shown) Z.right++;
         var ans = inp ? p.key + ' ' + p.unit : p.options.filter(function(o){ return o.key === p.answer; })[0].t.replace(/<\/?b>/g, '');
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + ans.charAt(0).toUpperCase() + ans.slice(1) + (/[.”]$/.test(ans) ? '' : '.') + '</span></p>';

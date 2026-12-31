@@ -1,7 +1,7 @@
 # Tools v2: Developmental Psychology Twin Lab (brief and build notes)
 
 Status file for `developmentalpsychology/tools/twin-lab.html` (Chapter 3, topic twin-adoption-studies, Premium). Standard:
-`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 6. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 6. Built 2026-12-30; reviewed 2026-12-30: PASS.
 
 ## The one main idea
 **A heritability is the genetic share of the differences in one group as it lives now.** Change the homes and it moves, while no gene changes. It is never a share of one
@@ -29,7 +29,7 @@ d. Ours has no heritability knob at all: the student changes the homes, and the 
   everyone, Two towns, Raised apart. Play runs the homes from alike to unequal.
 - **Under the picture:** the two likeness numbers, the formula with today's numbers, and one bar split into genes, shared home and everything else.
 - **Two towns** draws the same pairs twice, the second town 9 cm shorter because of its water: each town keeps its own heritability, and the gap sits between the dashed
-  averages. Where a cell would be under 115 px the towns stack, so the people stay large enough to compare.
+  averages. The towns stand side by side or one above the other, whichever keeps the people larger.
 - **Motion.** People grow and shrink, gardens fill in, the bar slides, clouds drift, trees sway. Reduced motion: a fade and a still picture; Play steps.
 
 ## Test yourself (seeded, no limit)
@@ -55,9 +55,17 @@ Different problems in 1,500 draws: 1,464, 1,319, 1,475, 1,394, 1,246 and 360.
 - Two faults found after that first drive and fixed: a predict problem opened on the street **after** the change, which gave the answer away (it now opens on `p.from`
   and moves to `p.st` once the answer is in), and the concordance solution said there were more pairs of one kind when the two groups can be the same size.
 
+## Independent review, 2026-12-30: PASS after fixes
+- Driven at 1440, 768 and 390, light and dark, and at 1024, 844 by 390 and 320 in part: a slow drag (never stopped by a growing sentence), keys, presets, Play, every problem kind wrong then right.
+- **Fixed in the picture:** the crowded top band (each row now has a head line with its name, the average and the town; nothing lies on the people); people larger at every width; two towns stand side by side or stacked, whichever keeps people
+  larger, and fade in; better food and raised apart now move the people instead of jumping; the words under the homes' track were cut off.
+- **Fixed in Test yourself:** a change problem could offer "falls, from 30% to 0%" and "goes to zero" together, both right; "raised apart" could start from homes that were all alike, where its reason was false; growth of 8 cm was asked about sleep or
+  memory; the placement case measured any trait after musical homes. In Three shares and What may you say? the street is now dealt with the numbers of the question (`st.mix`) and the split stays shut until the answer; in the others a line says that the street is an example.
+- 4,000 problems each of shares, change the homes and yes or no traits solved again from the words: 0 disagreements after the fixes. The other three kinds were read, not computed.
+- "The same pairs in two towns" does not read as a trick; its sentence is shorter now.
+- Opened: Batzli 2014, Jelenkovic 2016, Haworth 2010; all match. Polderman 2015 was found but not opened.
+
 ## Open
-- At 768 and 390 in the two towns preset, the row title, the pole numbers and the average label still crowd each other in the top band.
-- For the reviewer: is "the same pairs in two towns" read as a trick? It is drawn that way on purpose, and the line says so.
 - Fraternal pairs are drawn as two different people of the same age; nothing shows that they are twins beyond the row label.
 - The model file is written to be adapted (nothing in it names a street or this course): Introductory Psychology can mount its own scene on `DvpMath.twinLab`.
 - No real student, phone or screen reader has seen it.

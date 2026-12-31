@@ -1,7 +1,7 @@
 # Tools v2: Calculus Cross Product Lab (brief and build notes)
 
 Status file for `collegecalculus/tools/cross-product-lab.html` (chapter `three-dimensions`, topic `cross-product`; the plane problems belong to `lines-planes`). Premium. Standard: `docs/tools-v2-standard.md`; plan and
-evidence: `docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; waiting for the independent review.
+evidence: `docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; reviewed 2026-12-30: PASS.
 
 ## The one main idea
 **The product stands at a right angle to both vectors, its length is the area between them, and the order picks the side.**
@@ -45,6 +45,13 @@ determinant); change the vectors (b × a, 3a × b, a × (b + 2a), (a + b) × (a 
 - `scripts/tools-v2/ccl-tools-sweep.mjs`: 3,724 drawn states at 320 to 1920 and 844 by 390, light and dark: no label over another or over the knob, no sideways scroll, no console errors.
 - By script at 1440 and 390: b carried most of the way around a, swap, From above, Undo, keys, turn, a wrong and then a right typed answer, motion off. Looked at 390, 768, 1024 and 1440, light and dark, next to the flagship.
 - Frames without a graphics chip, on a busy machine: 33 ms while dragging at 1440 (95th percentile 67), 17 at 390.
+
+## Independent review, 2026-12-30: PASS
+- Driven at 1440 and 390 light and 768 dark: pole b carried around a (the drag never stopped), swap, every case, all seven problem kinds wrong then right. The picture stands next to the flagship; the drawn hand is a right hand in both orders.
+- Fixed: the frame's 62% scroll box for the question under 1000 px is off, so Check cannot hide in it.
+- 4,000 problems of each of the seven kinds solved again from the words with own code, the plane answer typed as minus three times the equation: 0 disagreements.
+- Opened (page summaries): Barniol and Zavala (423 students, 77%, 57%, 57%) and arXiv 1507.02364 (27 students, swapped order the most common uncorrected error). Both match.
+- Not blocking: on a phone the first cue covers "From above" until the first touch. The two existing tools were not used again by the reviewer.
 
 ## Open
 - When the mast points almost straight at you (From above) it is only a point; its name and the hand still say which way it goes.

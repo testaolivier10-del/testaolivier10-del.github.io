@@ -1,7 +1,7 @@
 # Tools v2: Developmental Psychology Milestone Window Lab (brief and build notes)
 
 Status file for `developmentalpsychology/tools/milestone-window-lab.html` (Chapter 4, topic `infant-motor`, Premium). Standard:
-`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 7. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 7. Built 2026-12-30; reviewed 2026-12-30: PASS.
 
 ## Built, not dropped: what it does that the notes' bar chart cannot
 The plan said to build it only if it teaches clearly more than the chart in `infant-motor` (four bars: sitting 3.8 to 9.2, crawling 5.2 to 13.5, standing alone 6.9 to
@@ -33,8 +33,8 @@ d. Ours is a room of fifty healthy babies of one age; drag the age and they sit,
 - **Picture.** A playroom seen from above and in front: a window, a low table, toys, and fifty babies, each drawn in the pose of the last milestone it has reached (lying,
   sitting, crawling, pulling up, cruising, standing, walking). Under it, the six published windows as bars, with the middle marked and the count of the fifty at the right.
 - **Main control.** The age of every baby in the room, 3 to 19 months, dragged along the bars' own axis, so the "today" line moves through all six windows at once.
-- **Presets.** All sitting; The widest spread; The first walkers; Half of them walking; The last walkers. Play runs the age from 3 to 19 months.
-- **Under the picture:** one sentence that counts the room at this age, then the caption that says what the dark part of a bar means and that a child outside a window is a
+- **Presets.** Half of them sitting; The widest spread; The first walkers; Half of them walking; The last walkers. Play runs the age from 3 to 19 months.
+- **Under the picture:** one sentence that counts the room at this age, then the caption that says what a bar runs from and to and that a child outside a window is a
   reason to ask a nurse or doctor, never a diagnosis.
 - **Motion.** Babies change pose one at a time as the age passes their own date, with a small bob and swing; the bars fill; reduced motion gets a still room, and Play steps.
 
@@ -62,9 +62,16 @@ milestones by six question kinds): it asks for the published numbers themselves,
   wrong then right. No page errors, no sideways scroll at any of them.
 - Looked at by eye: 1440, 768 and 390 in light and dark, 1024 light, 320 light, and the quiz at 390 and 1440.
 
+## Independent review, 2026-12-30: PASS after fixes
+- Driven at 1440, 768 and 390, light and dark: a slow drag (never stopped by a growing sentence), keys, presets, Play, every problem kind wrong then right; one step with reduced motion.
+- **Fixed, the builder's question:** the dark part of a bar was a share drawn on an age axis, so it ran past or stopped short of today's line. It now ends at today's line; the count at the right gives the share, and line on white mark means half.
+- **Fixed:** "All sitting" showed 34 of 50 and "The first walkers" 0 of 50 (now Half of them sitting, 5.9 months, and 9 months with 2 walkers); the first row floated on the wall; the ages under the track were cut off.
+- **Fixed in Test yourself:** a problem that asks for an age opened on that age; an age had to match to the tenth (now 0.2 either way); half a baby in the room of 50 may be rounded either way; at a printed month the room could differ from the
+  answer by a baby (a printed month now counts as its percentile); no room question about the last crawlers, since two never crawl.
+- **Softer for a worried parent:** no option says that something is wrong any more ("Outside the window: ask for a check", "Nothing has changed since the first visit", "It needs a check for that alone"). American spellings.
+- All 66 published ages match WHO's table, opened again; the study's 816 children and 4.3% match its abstract. 4,000 problems each of five kinds solved again: 0 disagreements. Which number is it? was read.
+
 ## Open
-- For the reviewer: is the dark part of a bar (the share) read as the age instead? The caption under the picture now says what it is; before it, it could be misread.
-- The distractor "Outside the window: there is something wrong" is a misconception on purpose; its reason corrects it. A reviewer may want it softer.
 - 844 by 390 and 1024 by 768 were screenshotted, not driven.
 - No real student, phone or screen reader has seen it.
 

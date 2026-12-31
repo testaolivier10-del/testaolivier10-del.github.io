@@ -32,3 +32,6 @@
 .ls-root .ls-task-t math{font-size:.9em;} .ls-root .cq-op math{font-size:1em;}
 /* The three parts of a vector stand side by side. */
 .ls-root .cq-form:has(> .cq-num:nth-child(3)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;} .ls-root .cq-form:has(> .cq-num:nth-child(3)) .cq-check{grid-column:1 / -1;justify-self:start;} .ls-root .cq-num:nth-child(1):nth-last-child(4) input,.ls-root .cq-num:nth-child(2):nth-last-child(3) input,.ls-root .cq-num:nth-child(3):nth-last-child(2) input{width:100% !important;padding:6px 8px;}
+
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, which hides Check behind four answers. */
+@media (max-width: 999px){ .tk2-qs .ls-dock{ max-height: none; } }

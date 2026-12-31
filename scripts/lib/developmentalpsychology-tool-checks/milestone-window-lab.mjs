@@ -25,7 +25,7 @@ export const WHOMO = {
 };
 /* the share who have reached a milestone by an age, worked out here from WHO straight */
 export function shareOf(id, months) {
-  const d = months * 30.4375, a = WHO[id];
+  const d = months * 30.4375, a = WHO[id], at = WHOMO[id].indexOf(months); if (at >= 0) return PCTS[at]; // a printed month is its percentile
   if (d <= a[0]) return d < a[0] ? 0 : 1; if (d >= a[10]) return 100;
   for (let i = 1; i < a.length; i++) if (d <= a[i]) return PCTS[i - 1] + (PCTS[i] - PCTS[i - 1]) * (d - a[i - 1]) / (a[i] - a[i - 1]);
   return 100;
@@ -49,7 +49,7 @@ export function recheck(p, w, errs) {
     if (Math.abs(p.key - key) > 1e-9) bad(`key ${p.key}, solved ${key}`);
     for (const s of [String(p.key), 'about ' + p.key]) if (!X.check(p, s).ok) bad(`${s} is graded wrong`);
     if (!X.check(p, '').blank || !X.check(p, 'most').blank) bad('an empty box or a word is graded');
-    for (const d of [2, 9]) if (X.check(p, String(p.key + d)).ok) bad('a wrong number passes');
+    for (const d of [-2, 2, 9]) if (X.check(p, String(p.key + d)).ok) bad('a wrong number passes');
     for (const s of p.slips) { const g = X.check(p, String(s.value)); if (g.ok || !g.why[0]) bad(`slip ${s.value}`); }
   };
   const part = id => X.P.find(q => q.id === id), days = id => WHO[id];

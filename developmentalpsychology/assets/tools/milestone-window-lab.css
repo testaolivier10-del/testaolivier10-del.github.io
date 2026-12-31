@@ -53,3 +53,6 @@
 }
 @media (max-width:379px){ .ls-root .mw-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .mw-why .tk2-cause{gap:4px;} .mw-b{padding:0 8px;font-size:12.5px;gap:4px;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root .mw-scene{min-height:0;flex:none;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .mw-stage > .tk2-head{display:none;} .mw-long{display:none;} .mw-short{display:inline;} .mw-p{padding:0 10px;} .mw-row .mw-pre{gap:5px;flex-wrap:nowrap;} .mw-row .mw-b{padding:0 10px;font-size:14px;} .mw-care{display:none;} }
+
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, which hides Check behind four answers. */
+@media (max-width: 999px){ .tk2-qs .ls-dock{ max-height: none; } }
