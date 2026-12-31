@@ -9,7 +9,7 @@ Planned 2026-12-30. **Seven picks** in build order; the first is free, the rest 
 | `random-walk-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-random-walk-lab-brief.md` |
 | `sugar-flow-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-sugar-flow-lab-brief.md` |
 | `cell-identity-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-cell-identity-lab-brief.md` |
-| `water-pull-lab` | Planned | |
+| `water-pull-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-water-pull-lab-brief.md` |
 | `gill-flow-lab` | Planned | |
 | `life-cycle-lab` | Planned | |
 
