@@ -11,7 +11,7 @@ Planned 2026-12-30. **Seven picks** in build order; the first is free, the rest 
 | `cell-identity-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-cell-identity-lab-brief.md` |
 | `water-pull-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-water-pull-lab-brief.md` |
 | `gill-flow-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-gill-flow-lab-brief.md` |
-| `life-cycle-lab` | Planned | |
+| `life-cycle-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-life-cycle-lab-brief.md` |
 
 **For the next builder.** The forked adapter works unchanged (`GbiTools.mount`, `GbiMath.<camelSlug>`, records, the `generalbiology-*` events; compared with Developmental Psychology's, only names differ).
 `scripts/preview-generalbiology.sh` is fixed: it stopped because the course has no path file yet. Name chapter ids: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug>/site scripts/preview-generalbiology.sh photosynthesis`;
