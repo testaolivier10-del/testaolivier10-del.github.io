@@ -23,3 +23,14 @@ WebFetch returns a summary of a page, not the page. "Abstract" means only the ab
   (https://en.wikipedia.org/wiki/Squid_giant_axon).
 - **Softened**: squid axons "taken for blood vessels" by early anatomists had no source: now "you can see them without a microscope". Cockroach "about 50 thousandths of a second" is now "a fraction of a second".
 - Four of these Wikipedia pages (Molaison, Octopus, list of neurons, squid axon) were opened by a typed address, against the brief; they opened without a prompt. Not done again.
+
+## Chapter 32, senses-movement
+- **Wrong, fixed** (`skeletons-locomotion` notes): "a soaring condor spends less per meter than a swimming swan". The swan in the study flies: it flaps 99% of its flight time, the condor 0.1%, and the condor uses 79% less energy. Now "about a
+  fifth of the energy of a swan of the same weight, which flaps nearly all the time. That is even less than swimming costs" (https://www.mpg.de/27019921/wild-birds-rewrite-rules-for-travel,
+  https://www.eurekalert.org/news-releases/1146835; the paper itself was not opened).
+- **Confirmed**: olfactory receptors, about 370 to 400 kinds in people and 1,000 in mice, and 25 bitter receptors (PMC4932117; OpenStax gives 350 and 1,300). Cats without a sweet receptor, 50 to 150 cells in a taste bud
+  (https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/chapter/chemical-senses/). Middle ear: area 17 times, lever 1.3, so about 20 (https://www.cns.nyu.edu/~david/courses/perception/outlines/outline-soundandtheear.html).
+  High pitch at the narrow, stiff base (https://openstax.org/books/biology-2e/pages/36-4-hearing-and-vestibular-sensation). Capsaicin opens heat channels (OpenStax 36.2).
+- **Softened, no page found**: "above about 43 °C" is "in painful heat"; scallops "up to 200" eyes are "dozens"; fast fibers "two to three times faster" are "fast"; Kreidl "1893" is "the 1890s"; optic nerve "about 1.1 million axons" is now
+  "suppose 1.1 million" (key 88 unchanged).
+- **Still open**: rods 92 million and cones 4.6 million (author read the Curcio 1990 summary; not reopened), red-green color blindness 8% and 0.5%, birds that do not feel capsaicin.
