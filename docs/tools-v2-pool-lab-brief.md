@@ -1,7 +1,7 @@
 # Tools v2: Ecology Pool Lab (brief and build notes)
 
 Status file for `ecology/tools/pool-lab.html` (chapter `nutrient-cycles`, topic `pools-fluxes-water-cycle`, also `carbon-cycle-ecology`, `decomposition-stoichiometry`; Premium).
-Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 3. Built 2026-12-31; waiting for the independent review.
+Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 3. Built 2026-12-31; reviewed 2026-12-31: PASS.
 
 ## The one main idea
 **A pool rises as long as more comes in than goes out, even while the inflow is falling.**
@@ -50,3 +50,19 @@ More than 1,000 different problems of each kind in 1,500 draws. `?seed=77&type=p
 ## Files
 `ecology/assets/tools/pool-lab.js`, `.css`, `math/pool-lab.js` (`EcoMath.poolLab`), `ecology/data/tools/pool-lab.json`, `scripts/lib/ecology-tool-checks/pool-lab.mjs`, `scripts/test/ecology-tool-pool-lab.test.mjs`,
 `assets/covers/tools/ecology/pool-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+Reviewed by an agent that did not build it, in Chrome at 1440, 1024, 768 and 390, light and dark, motion on and off.
+- **Rules:** all 15 hold. The lake in section with its jets and the forest floor stand beside the flagship's picture; in, out and pool move under the student's hand.
+- **The sentence keeps pace (rule 14) with motion on:** 2,190 states read over three layouts while dragging, during the falls and after each switch: 0 in conflict with the signs.
+- **Fixed with motion off:** while the knob was still held, the old sentence stood beside the new numbers; and the first cue sat 50 px below its knob.
+- **Fixed on a phone:** the sentence was below the first screen (the picture is now a little lower, and it fits at 390 by 844); "1,000,000" touched the edge of the card; the label "in" lay on the chart's title.
+- **Fixed:** the labels "in" and "out" lay on each other near zero.
+- **Fixed, wrong labels (rule 15):** the sign said "The lake holds" for a pond or a reservoir, and the chart said "year 20" for a pool counted in months or days.
+- **Model:** the three falls redone in steps of 0.0005 years: highest at year 3.25 (753,800 m³), 3.67 and 22.0, as the tool says. All seven kinds solved from their own words or lines with separate code, 600 each:
+  0 disagreements.
+- **Known faults:** none left. Check is never inside a scroll box; the pool stays "?" until the answer.
+- **Climate wording:** states what is measured and what is simplified, says that it is no forecast, and names no policy.
+
+### Sources to open (not opened in this review: no web calls were allowed)
+Global Carbon Budget 2025 (425.6 ppm, 2.124 GtC per ppm, uptake 3.2 and 2.4); the UC Davis litter table (4.0 and 0.4 years); Raupach 2014 (the share taken up down by a third); Sterman and Booth Sweeney (82% of 85). None looks wrong.
