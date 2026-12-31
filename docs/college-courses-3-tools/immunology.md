@@ -1,6 +1,6 @@
 # Immunology (`immunology`, `imm`): tools plan
 
-Planned 2026-12-30 under "Planner" in `docs/college-courses-3-tools.md`. Eight picks. Rule 10 a to c is **done** for this plan: every tool named under "Opened" below was driven in the cloud
+Planned 2026-12-30 under "Planner" in `docs/college-courses-3-tools.md`. Eight picks, of which the eighth (`elisa-lab`) was dropped on 2026-12-31. Rule 10 a to c is **done** for this plan: every tool named under "Opened" below was driven in the cloud
 browser (`mcp__remote-browser__*`), not read about. Our own nearest tools were opened too, in a throwaway copy of the site with its own port, and are described from their screens.
 The builder still writes a to d in the tool's own brief and may change a design here if a tool opened then shows something better.
 
@@ -14,7 +14,9 @@ plain. Add to those: every Kd, rate and count in a tool is sourced on "?" or mar
 | 2 `two-signal-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-two-signal-lab-brief.md`. 11 node tests and the content check pass; waiting for the independent review |
 | 3 `mhc-presentation-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-mhc-presentation-lab-brief.md`. 11 node tests and the content check pass; waiting for the independent review |
 | 4 `vdj-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-vdj-lab-brief.md`. 10 node tests and the content check pass; waiting for the independent review |
-| 5 to 8 | Planned |
+| 5 `transplant-match-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-transplant-match-lab-brief.md`. 9 node tests and the content check pass; waiting for the independent review |
+| 6, 7 | Planned |
+| 8 `elisa-lab` | **Dropped 2026-12-31**: its evidence is thin (one classroom report by the instructors, 64 AP® students, no scores; the topic study that carries the other picks does not list assays), and the plan already named it first to go. Not built; the pick below is kept as a record |
 
 ### For the next builder (the first builder's notes, 2026-12-31)
 - **The forked adapter needed nothing.** `immunology/assets/tools/imm-tools.js`, `imm-tool-math.js` and `imm-plot.js`
@@ -46,7 +48,7 @@ plain. Add to those: every Kd, rate and count in a tool is sourced on "?" or mar
 | 5 | `transplant-match-lab` | `hla-matching-crossmatch` (`hla-genetics`, `graft-rejection`) | A match counts genes, a crossmatch looks for antibody, and only the second can stop an operation | Strong | Strong |
 | 6 | `flow-gating-lab` | `flow-cytometry` (`t-cell-assays`, `scid-t-cell-defects`) | A percentage means nothing until you say what it is a percentage of | Fair, self-report | Strong |
 | 7 | `avidity-lab` | `affinity-avidity` (`antibody-isotypes`, `agglutination-precipitation`) | Affinity is one site; avidity needs two sites to reach two epitopes at once, so spacing decides it | Thin | Strong |
-| 8 | `elisa-lab` | `elisa-assay` (`monoclonal-polyclonal-antibodies`) | Coat with the opposite of what you are looking for, and read the plate against its own controls | Thin | Good |
+| 8, dropped | `elisa-lab` | `elisa-assay` (`monoclonal-polyclonal-antibodies`) | Coat with the opposite of what you are looking for, and read the plate against its own controls | Thin | Good |
 
 If time is short, build 1 to 5. Drop 8 first, then 7.
 
@@ -357,7 +359,7 @@ cut-off, so the far end of our curve is extrapolated and marked as such. Simplif
 
 **Care.** The ten-arm molecule has higher **avidity**, not higher affinity; the notes make that a named slip and the labels must never blur it. Nothing here is advice about any antibody drug.
 
-## 8. `elisa-lab`
+## 8. `elisa-lab` (dropped 2026-12-31, evidence thin; kept as a record)
 
 **Evidence, thin, and said so.** [Brokaw and Cobb 2009, BAMBED 37:243](https://pmc.ncbi.nlm.nih.gov/articles/PMC2915469) (opened): 64 AP Biology students in three sections; the authors report
 that most understood the binding and the colour chemistry, but that students "initially did not appreciate" the controls and the washing, and that some struggled with the chemistry, especially
