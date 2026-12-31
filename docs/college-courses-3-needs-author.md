@@ -32,8 +32,7 @@
 - 21.5 preeclampsia limits (140/90 after week 20) and 19.3 order of the defenses against low glucose: health facts, no source opened.
 
 ## General Biology chapters 17 to 23 (source check, 2026-12-31)
-- 17.2 gecko set: sea level about 120 m lower 20,000 years ago. The keys use it and no source was opened.
-- 20.3 worked problem: *P. falciparum* has 14 chromosomes. No source was opened.
+- Settled 2026-12-31: sea level (17.2) and the 14 chromosomes of *P. falciparum* (20.3), see `college-courses-3-reviews/generalbiology-second-pass-a-sources.md`.
 - 19.5 lesson: who first gave *Shigella* its four resistance genes. The hook now only says that the package can pass between species.
 
 ## Ecology chapters 15 to 19 (source check, 2026-12-31)
@@ -48,7 +47,7 @@
 - If Odum 1957 is at hand: the real Silver Springs table (20,810/8,833, 3,368/1,478, 383/67, 21/6) can replace the invented one in 36.1.
 
 ## General Biology chapters 9 to 16 (source check, 2026-12-31)
-- 10.3 and 10.4: compare Mendel's counts (705:224, 428:152, 787:277, 315:108:101:32) with a copy of the 1866 paper; no copy opened for the checker.
+- 10.4: compare Mendel's two-trait counts (315:108:101:32) with a copy of the 1866 paper; no copy opened for the checker. The counts of 10.3 match OpenStax.
 - 15.4: editing inside the body was "under review in the US" in late 2026. Update the row when the FDA decides.
-- Lookalike searches not done for five written problems and the data sets: see `college-courses-3-reviews/generalbiology-signaling-division-sources.md`.
+- Lookalike searches not done for the jellyfish samples, rabbit testcross, glowworm thread, duckling salt glands and bat roost problems, and the data sets: see `college-courses-3-reviews/generalbiology-second-pass-a-sources.md`.
 - Ecology chapters 1 to 7: the facts that keys lean on were settled in a second pass (`college-courses-3-reviews/ecology-biostatistics-second-pass-sources.md`). Lower-risk facts still not opened: `college-courses-3-reviews/ecology-ecology-science-sources.md`.
