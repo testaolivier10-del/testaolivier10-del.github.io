@@ -51,7 +51,7 @@ math.imm-m mtext{font-family:var(--font-body,inherit);}
 :root[data-theme="dark"] .imm-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
 :root[data-theme="dark"] .imm-plot .imm-plot-pt.s1:not(.is-open){fill:#E5B8F2;} :root[data-theme="dark"] .imm-plot .imm-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
 :root[data-theme="dark"] .imm-plot text.s1{fill:#E5B8F2;} :root[data-theme="dark"] .imm-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .imm-plot text.s3{fill:#52CFA6;}
-/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+/* Series strokes are for paths, lines and points: a label in a series color keeps a plain glyph. */
 .imm-plot text.s4,.imm-plot text.s5,:root[data-theme="dark"] .imm-plot text.s1,:root[data-theme="dark"] .imm-plot text.s2,:root[data-theme="dark"] .imm-plot text.s3,:root[data-theme="dark"] .imm-plot text.s4,:root[data-theme="dark"] .imm-plot text.s5{stroke:none;}
 /* A typed expression: the box, its left-hand side and the live preview. */
 .imm-expr{display:grid;gap:6px;}
@@ -367,7 +367,7 @@ body.imm .table-wrap table.compare{display:table;overflow:visible;}
 .imm-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
 .imm-hero{padding-top:22px;}
 
-/* Answer marks: a word as well as a colour (A&P decision 81). */
+/* Answer marks: a word as well as a color (A&P decision 81). */
 .imm-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
 .imm-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
 .imm-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
@@ -392,7 +392,7 @@ table.imm-data thead th{background:var(--ctint);color:var(--cink);}
 table.imm-data td{font-variant-numeric:tabular-nums;}
 
 /* Charts drawn by the generator (scripts/lib/immunology-build.mjs chartSvg).
-   Series differ by colour AND marker shape, in light and dark. */
+   Series differ by color AND marker shape, in light and dark. */
 :root{--imm-s1:#0072B2;--imm-s2:#D55E00;--imm-s3:#009E73;--imm-s4:#CC79A7;--imm-s5:#5E5E5E;}
 :root[data-theme="dark"]{--imm-s1:#6CB8EC;--imm-s2:#FF9A5C;--imm-s3:#4FD1AA;--imm-s4:#E7A5CA;--imm-s5:#C9C9C9;}
 .imm-chart{margin:4px 0;}
@@ -426,7 +426,7 @@ table.imm-data td{font-variant-numeric:tabular-nums;}
 .imm-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
 .imm-num-notes li{margin:2px 0;}
 /* "Make it specific" builders, slot by slot (specific items in imm-questions.js and the
-   "Make it specific" builder in pages/justify.js): one labelled select per
+   "Make it specific" builder in pages/justify.js): one labeled select per
    slot, stacked, full width so long wordings stay readable at phone width. */
 .imm-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
 .imm-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}

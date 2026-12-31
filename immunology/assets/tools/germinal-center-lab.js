@@ -21,7 +21,7 @@
   function rnd(i, s){ return frac(Math.sin(i * 127.1 + s * 311.7) * 43758.5453); }
   function d0(t){ return String(Math.round(t)); }
   function hex(a, b, t){ var o = '#', i; for(i = 1; i < 7; i += 2) o += ('0' + Math.round(mix(parseInt(a.substr(i, 2), 16), parseInt(b.substr(i, 2), 16), clamp(t, 0, 1))).toString(16)).slice(-2); return o; }
-  /* pale = a weak grip, deep teal = a tight one: the one colour this tool uses for affinity, everywhere */
+  /* pale = a weak grip, deep teal = a tight one: the one color this tool uses for affinity, everywhere */
   function col(g){
     var t = clamp((g == null ? 0 : g) / CEIL, 0, 1);
     return t < 0.5 ? hex('#DCE7EC', '#4FB3A6', t * 2) : hex('#4FB3A6', '#07484F', (t - 0.5) * 2);
@@ -56,7 +56,7 @@
     [head.el, scene, cause.el, ctl, live].forEach(function(x){ stage.appendChild(x); });
     var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = String(t).replace(/<[^>]*>/g, ''); }, 200); }
 
-    /* ---- the settings: five cases, and a fresh centre */
+    /* ---- the settings: five cases, and a fresh center */
     var PRE = [
       { id: 'scarce', t: 'Antigen running out', short: 'Scarce', set: { u: uOf(1), aid: 1, help: 1, fade: 0 } },
       { id: 'plenty', t: 'Antigen flooded', short: 'Flooded', set: { u: uOf(10000), aid: 1, help: 1, fade: 0 } },
@@ -64,13 +64,13 @@
       { id: 'noaid', t: 'No AID', short: 'No AID', set: { u: uOf(1), aid: 0, help: 1, fade: 0 } },
       { id: 'nohelp', t: 'No T cell help', short: 'No help', set: { u: uOf(1), aid: 1, help: 0.05, fade: 0 } }
     ];
-    var pre = el('div', 'gc-pre'); pre.setAttribute('role', 'group'); pre.setAttribute('aria-label', 'Five centres to try');
+    var pre = el('div', 'gc-pre'); pre.setAttribute('role', 'group'); pre.setAttribute('aria-label', 'Five centers to try');
     PRE.forEach(function(p){
       var b = el('button', 'gc-p', '<span class="gc-long">' + p.t + '</span><span class="gc-short">' + p.short + '</span>');
       b.type = 'button'; b.setAttribute('data-id', p.id); b.setAttribute('aria-label', p.t);
       b.addEventListener('click', function(){ preset(p.id); }); pre.appendChild(b);
     });
-    var again = el('button', 'gc-again', 'Another centre'); again.type = 'button';
+    var again = el('button', 'gc-again', 'Another center'); again.type = 'button';
     again.setAttribute('aria-label', 'Run another germinal center with the same setting');
     again.addEventListener('click', function(){
       st.seed = 1 + (st.seed * 7 + 13) % 9973; play.stop(); st.r = 0; rf = 0; fresh();
@@ -179,7 +179,7 @@
         o += '<rect x="' + f1(bx) + '" y="' + f1(by) + '" width="' + f1(bw) + '" height="' + f1(bh) + '" class="gc-node"/>';
         var fx = Math.min(bw * 0.49, G.grx * 1.4), fy = Math.min((bh - (G.wide ? 84 : 78)) * 0.49, G.gry * 1.34);
         o += '<ellipse cx="' + f1(G.gx) + '" cy="' + f1(G.gy) + '" rx="' + f1(fx) + '" ry="' + f1(fy) + '" fill="url(#gcFoll)"/>';
-        // the ring of resting B cells pushed aside round the centre
+        // the ring of resting B cells pushed aside round the center
         var i, n = 56;
         for(i = 0; i < n; i++){
           var a = i / n * 6.283, rr = 1 + rnd(i, 7) * 0.12;
@@ -235,7 +235,7 @@
       for(i = 0; i <= RR; i++){ var q3 = D.rounds[i]; if(q3.med != null){ d += (n++ ? 'L' : 'M') + f1(xo(i)) + ' ' + f1(yo(q3.med)); } }
       if(n) o += '<path class="gc-line" d="' + d + '"/>';
       if(n === 1) o += '<circle class="gc-dot" cx="' + f1(xo(0)) + '" cy="' + f1(yo(0)) + '" r="5"/>';
-      // where the centre died out, if it did
+      // where the center died out, if it did
       var gone = -1;
       for(i = 0; i <= RR; i++) if(D.rounds[i].n === 0){ gone = i; break; }
       if(gone > 0) o += '<path class="gc-gone" d="M' + f1(xo(gone)) + ' ' + f1(G.y0) + 'V' + f1(G.y1) + '"/>' +
@@ -252,7 +252,7 @@
       var g = cur.med;
       var fo = g == null ? null : X.fold(g);
       read.innerHTML = '<b>' + (fo == null ? 'none left' : (fo < 0.95 ? X.num(fo, 2) : X.com(fo)) + '\u00d7') + '</b>' +
-        '<span>' + (fo == null ? 'the centre is empty' : fo < 0.95 ? 'of the grip it started with' : 'tighter than the cell it started from') +
+        '<span>' + (fo == null ? 'the center is empty' : fo < 0.95 ? 'of the grip it started with' : 'tighter than the cell it started from') +
         ', round ' + d0(st.r) + ' of ' + R + '</span>' +
         '<i>Kd ' + (cur.kd == null ? '\u2014' : X.kdText(cur.kd)) + '</i>' +
         '<i>' + X.com(cur.n) + ' cells, ' + X.com(cur.dead) + ' died this round</i>';
@@ -264,12 +264,12 @@
     function paintCause(){
       var a = aOf(st.u), g = cur.med, r = st.r;
       if(!st.aid) return cause.say(r === 0
-        ? 'This centre has no [[ag|AID]], so nothing in the receptor genes will change. Drag the antigen or press Play and watch the line stay flat.'
+        ? 'This center has no [[ag|AID]], so nothing in the receptor genes will change. Drag the antigen or press Play and watch the line stay flat.'
         : 'With no [[ag|AID]] the cells still divide and are still picked, but every daughter is a copy. After ' + r + ' round' + (r === 1 ? '' : 's') + ' the middle cell binds ' + X.foldText(g) + '.');
       if(st.help < 0.5) return cause.say(cur.n === 0
-        ? 'With no T cell help nothing survives the light zone, and by round ' + d0(firstGone()) + ' the centre is empty.'
-        : 'With no T cell help only ' + X.com(cur.n) + ' of the ' + X.com(cur.grown) + ' daughters found a Tfh cell, so the centre is emptying.');
-      if(r === 0) return cause.say('The antigen on the arms is ' + aWord(a) + ' (' + X.kdText(a) + '). Press Play, or drag the round, to let the centre run.');
+        ? 'With no T cell help nothing survives the light zone, and by round ' + d0(firstGone()) + ' the center is empty.'
+        : 'With no T cell help only ' + X.com(cur.n) + ' of the ' + X.com(cur.grown) + ' daughters found a Tfh cell, so the center is emptying.');
+      if(r === 0) return cause.say('The antigen on the arms is ' + aWord(a) + ' (' + X.kdText(a) + '). Press Play, or drag the round, to let the center run.');
       var tight = g != null && g > 0.35;
       cause.say('Antigen is ' + aWord(a) + ', so ' + (tight
         ? 'only the cells with the [[tight|tightest grip]] gathered enough to be helped'
@@ -283,7 +283,7 @@
       if(S.q) t = qAria(S.q.p);
       else t = 'A germinal center cut open: a dark zone of dividing B cells on the left and a light zone on the right, where follicular dendritic cells hold ' +
         aWord(aOf(st.u)) + ' antigen on their arms. Beside it, how tightly the living cells bind, round by round. At round ' + d0(st.r) + ' of ' + R +
-        ' there are ' + X.com(cur.n) + ' cells and the middle one binds ' + (cur.med == null ? 'nothing: the centre is empty' : X.foldText(cur.med) + ' than a naive cell') + '.';
+        ' there are ' + X.com(cur.n) + ' cells and the middle one binds ' + (cur.med == null ? 'nothing: the center is empty' : X.foldText(cur.med) + ' than a naive cell') + '.';
       svg.setAttribute('aria-label', t);
     }
 
@@ -368,7 +368,7 @@
             if(cl.ch < 1){ cl.ch = Math.min(1, cl.ch + dt * 1.6); cl.g = mix(cl.from == null ? cl.g : cl.from, cl.to, ease(cl.ch)); if(cl.ch >= 1) cl.alive = cl.aim; }
             cl.fall = clamp(cl.fall + (cl.aim ? -1 : 1) * dt * 1.1, 0, 1);
           }
-          // the dark zone is the crowded left half of the centre, the light zone the roomier right half.
+          // the dark zone is the crowded left half of the center, the light zone the roomier right half.
           // Each half gets an even spread (a sunflower), so no corner is left bare and none is a clump.
           var dark = i < DARK, k = dark ? i : i - DARK, m = dark ? DARK : NC - DARK;
           var ang = (dark ? 1.5708 : -1.5708) + (frac(k * 0.6180339 + (dark ? 0.11 : 0.37)) * 0.88 + 0.06) * 3.1416;
@@ -488,9 +488,9 @@
     function takeaway(){
       var q = X.at(D, R), a = aOf(st.u);
       if(!st.aid) return cause.take('Mutation is the half that was missing: with no AID there is nothing for the contest to choose between, so ' + R + ' rounds of dividing and picking leave the receptor where it started.');
-      if(st.help < 0.5) return cause.take('Dividing and mutating are not enough: with no help in the light zone every daughter dies, and the centre is empty by round ' + d0(firstGone()) + '.');
-      if(q.med == null) return cause.take('The centre ran out of cells.');
-      if(q.med > 0.7) return cause.take('Random change plus a contest for scarce antigen: after ' + R + ' rounds the middle cell binds ' + X.foldText(q.med) + ' than the cell this centre started from, and the best of them ' + X.foldText(q.best) + '.');
+      if(st.help < 0.5) return cause.take('Dividing and mutating are not enough: with no help in the light zone every daughter dies, and the center is empty by round ' + d0(firstGone()) + '.');
+      if(q.med == null) return cause.take('The center ran out of cells.');
+      if(q.med > 0.7) return cause.take('Random change plus a contest for scarce antigen: after ' + R + ' rounds the middle cell binds ' + X.foldText(q.med) + ' than the cell this center started from, and the best of them ' + X.foldText(q.best) + '.');
       if(a >= 3000) return cause.take('With the arms flooded the contest sorts nobody, so affinity stays where it started' + (q.med < -0.05 ? ' or slips, because most changes make binding worse and nothing is weeding them out' : '') + '. The same mutations are being made either way.');
       return cause.take('After ' + R + ' rounds the middle cell binds ' + X.foldText(q.med) + '. Take the antigen further down and the contest gets stricter.');
     }
@@ -511,7 +511,7 @@
       ref.innerHTML = (S.q ? '' : '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>') +
         '<h3 class="ls-title-l">What the picture shows</h3>' +
         '<p>One germinal center, cut open inside a follicle of a lymph node. On the left is the dark zone, where B cells divide and their receptor genes pick up changes. On the right is the light zone, where follicular dendritic cells (cream, with long arms) hold whole antigen (violet) and B cells pull off what their receptors can grab. The violet pieces beside a cell are what it has gathered. Orange cells are Tfh cells, and the dashed line is the help going to the cells that showed the most peptide. Brown cells at the rim are macrophages, full of the cells that found no help. The small cells in a ring outside are resting B cells, pushed aside.</p>' +
-        '<p>A B cell\u2019s colour is how tightly it binds: pale is a weak grip, deep teal a tight one. The graph beside the picture is how much tighter the living cells bind than the cell this centre started from, round by round: the line is the middle cell and the band holds the middle eight tenths of them.</p>' +
+        '<p>A B cell\u2019s color is how tightly it binds: pale is a weak grip, deep teal a tight one. The graph beside the picture is how much tighter the living cells bind than the cell this center started from, round by round: the line is the middle cell and the band holds the middle eight tenths of them.</p>' +
         '<p>The picture draws ' + P.SHOW + ' cells whatever the real number is, and the real counts are in the box on the graph. A round is drawn as one step; at a division every 4 to 12 hours a round is roughly half a day.</p>' +
         '<h3 class="ls-title-l">What the model does each round</h3>' +
         T.dataTable(['Step', 'What happens'], [
@@ -520,12 +520,12 @@
           ['Gather', 'a cell pulls off A / (A + Kd) of what it could hold, where A is the antigen left on the arms'],
           ['Be helped', 'the best gatherers, with a little noise, fill the ' + X.com(P.N0) + ' places; the rest die and are swallowed']], 'One round in the model') +
         '<h3 class="ls-title-l">Where the numbers come from</h3><ul class="ls-ul">' +
-        '<li>The V exons of the heavy and light chains hold about 700 base pairs together, and in a germinal center they pick up about 10<sup>\u22123</sup> mutations per base pair per division, against about 10<sup>\u22129</sup> elsewhere in the genome. Two divisions a round; 1,000 cells entering and 1,000 of the 4,000 picked is what holds a centre\u2019s size, so three quarters can die in every round with no loss at all. B cells gain almost nothing below a Kd of about 0.1 nM, because the receptor is taken into the cell before it would let go: the course notes, <i>Somatic hypermutation and affinity maturation</i> and <i>Germinal centers and plasma cells</i>.</li>' +
+        '<li>The V exons of the heavy and light chains hold about 700 base pairs together, and in a germinal center they pick up about 10<sup>\u22123</sup> mutations per base pair per division, against about 10<sup>\u22129</sup> elsewhere in the genome. Two divisions a round; 1,000 cells entering and 1,000 of the 4,000 picked is what holds a center\u2019s size, so three quarters can die in every round with no loss at all. B cells gain almost nothing below a Kd of about 0.1 nM, because the receptor is taken into the cell before it would let go: the course notes, <i>Somatic hypermutation and affinity maturation</i> and <i>Germinal centers and plasma cells</i>.</li>' +
         '<li>The naive clone binds at about 40 nM, and the landscape the mutations are drawn from was measured on 1,272 replacements a single base change can reach: 400 of them (31.4%) lose at least 0.3 log<sub>10</sub> of affinity or expression and 55 (4.3%) gain at least 0.3, about ten bad for every good one; the best is +0.91 and the worst \u22123.0 log<sub>10</sub>; three or four of the good ones reach the top of the measured range, and a matured Fab bound at 6.2 \u00d7 10<sup>\u221211</sup> M: <i>Replaying germinal center evolution on a quantified affinity landscape</i> (PMC12258878).</li>' +
         '<li>Up to half of all germinal center B cells are replaced every six hours in mice, and a dark zone B cell can divide every 4 to 12 hours: the course notes, <i>Germinal centers and plasma cells</i>.</li></ul>' +
         '<h3 class="ls-title-l">What is simplified</h3>' +
-        '<p>One germinal center with one epitope and one pool of Tfh cells, holding ' + X.com(P.N0) + ' cells rather than the thousands a real one holds; a real centre is started by many different clones, and this one follows a single clone. Nothing leaves as a memory cell or a plasma cell inside a run: that half is the <i>Antibody Lab</i> in Microbiology. There is no cost to moving between the zones, and no check against binding the body itself.</p>' +
-        '<p>Chosen for this tool, not measured: that a quarter of the mutations are silent and about two in five land in a CDR, how much noise there is in who is picked, the rule that a replacement costing 2 log<sub>10</sub> or more is read as a spoiled fold, and the size of the centre. They change how fast the line climbs, not which way it goes. Every cell, Kd and patient in this tool is invented; nothing here is about any real person, and none of it is medical advice.</p>';
+        '<p>One germinal center with one epitope and one pool of Tfh cells, holding ' + X.com(P.N0) + ' cells rather than the thousands a real one holds; a real center is started by many different clones, and this one follows a single clone. Nothing leaves as a memory cell or a plasma cell inside a run: that half is the <i>Antibody Lab</i> in Microbiology. There is no cost to moving between the zones, and no check against binding the body itself.</p>' +
+        '<p>Chosen for this tool, not measured: that a quarter of the mutations are silent and about two in five land in a CDR, how much noise there is in who is picked, the rule that a replacement costing 2 log<sub>10</sub> or more is read as a spoiled fold, and the size of the center. They change how fast the line climbs, not which way it goes. Every cell, Kd and patient in this tool is invented; nothing here is about any real person, and none of it is medical advice.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
 
@@ -682,9 +682,9 @@
       return drawLadder();
     }
     function qAria(p){
-      if(p.type === 'grip') return 'One follicular dendritic arm with antigen on it, and two B cells reaching for it, labelled with their Kd values.';
+      if(p.type === 'grip') return 'One follicular dendritic arm with antigen on it, and two B cells reaching for it, labeled with their Kd values.';
       if(p.type === 'hold' || p.type === 'switch') return 'One round drawn in three steps: cells entering the dark zone, the same cells after dividing, and the light zone where some are picked.';
-      if(p.type === 'order') return 'Four B cells of one clone in a row, each labelled with the mutations it carries and its Kd.';
+      if(p.type === 'order') return 'Four B cells of one clone in a row, each labeled with the mutations it carries and its Kd.';
       if(p.type === 'trace' || p.type === 'count') return 'A V exon drawn as a bar, with the three CDRs marked off from the framework, and the mutations as ticks along it.';
       if(p.ask === 'enh') return 'A hundred squares, one for each measured replacement: a few that bind better, about a third that bind worse, and the rest hardly changed.';
       return 'A ladder of Kd values from 1 micromolar down to 10 picomolar, with the band where affinity maturation levels off marked.';

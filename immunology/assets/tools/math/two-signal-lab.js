@@ -28,7 +28,7 @@
      The two Kd values measured: soluble CD80 bound CTLA-4 with a Kd of 0.42 µM and CD28 with 4 µM at 37 °C by
      surface plasmon resonance. van der Merwe, Bodian, Daenke, Linsley and Davis, J Exp Med 1997;185(3):393.
    Chosen for this tool, not measured: the two thresholds, how fast CTLA-4 takes B7 away, the division time, the size
-   of the contraction, and how much a PD-1 blocker gives back. They are named on "?". Every T cell, tumour and
+   of the contraction, and how much a PD-1 blocker gives back. They are named on "?". Every T cell, tumor and
    patient here is invented, and none of it is advice.
 
      run(o) -> { o, ev, at(t) } through at(run, t) -> { b7, free, occ28, occCt, il2, n, state, pdl1, kill }
@@ -68,7 +68,7 @@
     for(k in DEF) o[k] = DEF[k];
     for(k in opt || {}) if(opt[k] != null) o[k] = opt[k];
     var L0 = o.tissue === 'none' ? 0 : b7Of(o.alarm), s1 = o.peptide;
-    // a tissue cell or a tumour cell shows the peptide and never puts up B7
+    // a tissue cell or a tumor cell shows the peptide and never puts up B7
     var out = { o: o, L0: L0, s1: s1, start: null, anergy: null, ctla: null, peak: null, kill: null, later: o.later };
     // a second meeting: a dendritic cell that has sensed a microbe arrives at hour `later` with B7 up
     out.put = function(t){ return o.later != null && t >= o.later ? Math.max(L0, b7Of(1)) : L0; };
@@ -135,7 +135,7 @@
     // what reaches the tissue, and what the tissue does about it
     var pdl1 = 0, work = 0, kill = null;
     if(state === 'effector' && r.o.tissue !== 'none'){
-      pdl1 = r.o.tissue === 'tumour' ? 1 : ramp((t - r.start - P.OUT) / 24) * 0.5;
+      pdl1 = r.o.tissue === 'tumor' ? 1 : ramp((t - r.start - P.OUT) / 24) * 0.5;
       var brake = pdl1 * P.PDL1 * (r.o.blocker ? 1 - P.BLOCK : 1);
       work = (t - (r.start + P.OUT)) * (1 - brake) / P.KILL;
       if(work >= 1) kill = t;
@@ -143,7 +143,7 @@
     return { t: t, b7: r.L0, free: free, occ28: o28, occCt: oct, il2: il2, steady: steady(q.prod, q.half), n: n, state: state, silenced: silenced,
       pdl1: pdl1, work: clamp(work, 0, 1), kill: kill, reading: reading, both: both };
   }
-  /* the first hour the tissue or tumour cell is cleared, or null */
+  /* the first hour the tissue or tumor cell is cleared, or null */
   function killTime(r){
     for(var t = 0; t <= P.END; t += 0.5) if(at(r, t).work >= 1) return t;
     return null;
@@ -168,7 +168,7 @@
     { value: 'brake', label: 'Which brake, and where' },
     { value: 'effector', label: 'What an effector needs' },
     { value: 'anergy', label: 'Anergic, exhausted or naive' },
-    { value: 'tumour', label: 'Will a checkpoint blocker help' }
+    { value: 'tumor', label: 'Will a checkpoint blocker help' }
   ];
   function base(type, topic, practice, level){ return { type: type, topic: topic, practice: practice, level: level, hints: [], solution: [] }; }
   function shuffle(r, list){ var a = list.slice(), i, j, z; for(i = a.length - 1; i > 0; i--){ j = r.int(0, i); z = a[i]; a[i] = a[j]; a[j] = z; } return a; }
@@ -423,42 +423,42 @@
     return pickOk(q);
   }
 
-  /* 7. the notes' three tumour samples */
+  /* 7. the notes' three tumor samples */
   function genTumour(r){
-    var q = base('tumour', 'checkpoint-inhibitors', '5', 'analyze');
+    var q = base('tumor', 'checkpoint-inhibitors', '5', 'analyze');
     var kind = r.pick(['good', 'nob2m', 'cold']);
     var muts = kind === 'cold' ? r.int(8, 40) : r.int(300, 1400);
     q.kind = kind; q.muts = muts;
     var about = {
-      good: 'CD8 T cells inside the tumour, PD-L1 high on the tumour cells, ' + com(muts) + ' mutations, and MHC class I present',
-      nob2m: 'CD8 T cells inside the tumour, PD-L1 high, ' + com(muts) + ' mutations, but both copies of the beta-2 microglobulin gene are broken',
-      cold: 'no T cells inside the tumour, PD-L1 low, and ' + com(muts) + ' mutations'
+      good: 'CD8 T cells inside the tumor, PD-L1 high on the tumor cells, ' + com(muts) + ' mutations, and MHC class I present',
+      nob2m: 'CD8 T cells inside the tumor, PD-L1 high, ' + com(muts) + ' mutations, but both copies of the beta-2 microglobulin gene are broken',
+      cold: 'no T cells inside the tumor, PD-L1 low, and ' + com(muts) + ' mutations'
     };
-    q.text = 'An invented tumour sample is described: ' + about[kind] + '. Is a PD-1 blocker on its own likely to help this one?';
+    q.text = 'An invented tumor sample is described: ' + about[kind] + '. Is a PD-1 blocker on its own likely to help this one?';
     q.todo = 'Choose the best reading of this sample.';
     q.options = opts(r, [
       { t: 'Yes: there is something to see, it can be shown, and T cells are there and being held back', ok: kind === 'good',
-        why: 'That needs all three: neoantigens, class I to show them on, and T cells already in the tumour.' },
+        why: 'That needs all three: neoantigens, class I to show them on, and T cells already in the tumor.' },
       { t: 'No: without beta-2 microglobulin there is no class I, so nothing can be shown to a T cell', ok: kind === 'nob2m',
         why: 'Beta-2 microglobulin is part of every class I molecule. Without it the peptides never reach the surface.' },
       { t: 'No: with few mutations and no T cells there is little to see and nobody there to hold back', ok: kind === 'cold',
         why: 'A blocked brake helps only if T cells are already pushing.' },
-      { t: 'It cannot be told from a tumour sample at all', ok: false,
+      { t: 'It cannot be told from a tumor sample at all', ok: false,
         why: 'These three signs do raise or lower the odds, even though none of them decides it on its own.' }
     ]);
     q.hints = ['Ask three questions in order: is there something to see, can it be shown, and is anyone being held back?',
       'A checkpoint blocker takes a foot off a brake. It cannot push.'];
     q.solution = ['<b>Something to see:</b> ' + (kind === 'cold' ? com(muts) + ' mutations is few, so there are few neoantigens.' : com(muts) + ' mutations gives plenty of neoantigens.'),
       '<b>Can it be shown:</b> ' + (kind === 'nob2m' ? 'no. Both copies of beta-2 microglobulin are broken, so there is no MHC class I.' : 'yes, class I is there.'),
-      '<b>Is anyone held back:</b> ' + (kind === 'cold' ? 'no T cells are in the tumour at all.' : 'T cells are inside and meeting PD-L1.'),
-      '<b>So:</b> ' + ({ good: 'the best odds of the three. PD-L1 is a weak sign on its own: some tumours without it respond, and many with it do not.',
-        nob2m: 'a PD-1 blocker alone is unlikely to help. Such a tumour may need NK cells, or an antibody that brings T cells without class I.',
+      '<b>Is anyone held back:</b> ' + (kind === 'cold' ? 'no T cells are in the tumor at all.' : 'T cells are inside and meeting PD-L1.'),
+      '<b>So:</b> ' + ({ good: 'the best odds of the three. PD-L1 is a weak sign on its own: some tumors without it respond, and many with it do not.',
+        nob2m: 'a PD-1 blocker alone is unlikely to help. Such a tumor may need NK cells, or an antibody that brings T cells without class I.',
         cold: 'a PD-1 blocker alone is unlikely to help. This one needs new T cells first.' })[kind],
       '<b>Invented:</b> this sample is made up for the question. Nothing here is advice about any real patient.'];
     return pickOk(q);
   }
 
-  var GEN = { cases: genCases, il2: genIl2, ligand: genLigand, brake: genBrake, effector: genEffector, anergy: genAnergy, tumour: genTumour };
+  var GEN = { cases: genCases, il2: genIl2, ligand: genLigand, brake: genBrake, effector: genEffector, anergy: genAnergy, tumor: genTumour };
   function generate(r, type){ return GEN[type](r); }
 
   function grade(p, a){

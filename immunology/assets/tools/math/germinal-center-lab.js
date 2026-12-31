@@ -143,7 +143,7 @@
     var gs = [], tot = 0, broken = 0, i;
     for(i = 0; i < pn; i++){ tot += pm[i]; if(pb[i]) broken++; else gs.push(pg[i]); }
     gs.sort(function(a, b){ return a - b; });
-    var med = pct(gs, 0.5);                                 // null once the centre has emptied: the line stops there
+    var med = pct(gs, 0.5);                                 // null once the center has emptied: the line stops there
     return { r: r, A: A, n: pn, grown: grown, places: places, picked: pn, dead: dead || 0,
       med: med, p10: pct(gs, 0.1), p90: pct(gs, 0.9), best: gs.length ? gs[gs.length - 1] : null,
       kd: med == null ? null : kd(med), fold: med == null ? null : fold(med),
@@ -181,7 +181,7 @@
   /* ---------------------------------------------------------------- problems */
   var TYPES = [
     { value: 'grip', label: 'Which cell gets the help' },
-    { value: 'hold', label: 'Does the centre hold its size' },
+    { value: 'hold', label: 'Does the center hold its size' },
     { value: 'switch', label: 'Turn one part off' },
     { value: 'order', label: 'Put the mutations in order' },
     { value: 'trace', label: 'Replacement or silent, CDR or framework' },
@@ -231,7 +231,7 @@
     return pickOk(q);
   }
 
-  /* 2. the notes' worked problem, generated fresh: does the centre hold its size */
+  /* 2. the notes' worked problem, generated fresh: does the center hold its size */
   function genHold(r){
     var q = base('hold', 'germinal-centers', '4', 'apply');
     var n0 = r.pick([400, 500, 800, 1000, 1200, 2000]), div = r.pick([2, 2, 2, 3]), grown = n0 * Math.pow(2, div);
@@ -243,7 +243,7 @@
         '. In the light zone some are picked and go round again. What share of them has to be picked for the number of cells to stay the same?';
       q.todo = 'Type the share that has to be picked, as a percent.';
       q.hints = ['Work out how many cells there are after the divisions first.',
-        'The centre holds its size when the number picked equals the number that came in: ' + com(n0) + ' of ' + com(grown) + '.'];
+        'The center holds its size when the number picked equals the number that came in: ' + com(n0) + ' of ' + com(grown) + '.'];
       q.solution = ['<b>After ' + (div === 2 ? 'two divisions' : div + ' divisions') + ':</b> ' + com(n0) + ' \u00d7 ' + Math.pow(2, div) + ' = ' + com(grown) + ' cells.',
         '<b>Steady number:</b> ' + com(n0) + ' of ' + com(grown) + ' have to be picked, which is ' + num(q.key, 1) + '%.',
         '<b>Read it:</b> ' + num(100 - q.key, 1) + '% can die in every round with no loss of size at all. Heavy losses and fast division go together.'];
@@ -259,11 +259,11 @@
       'One round multiplies the number by ' + Math.pow(2, div) + ' \u00d7 ' + num(share / 100, 2) + ' = ' + num(mult, 2) + '. Do that ' + rounds + ' times.'];
     q.solution = ['<b>One round:</b> ' + Math.pow(2, div) + ' \u00d7 ' + num(share / 100, 2) + ' = ' + num(mult, 2) + ' times as many.',
       '<b>' + rounds + ' rounds:</b> ' + com(n0) + ' \u00d7 ' + num(mult, 2) + '<sup>' + rounds + '</sup> = ' + com(end) + ' cells.',
-      '<b>Read it:</b> the centre ' + (mult > 1.02 ? 'grows' : mult < 0.98 ? 'shrinks' : 'holds its size') + ' at this share. The picking is what decides it, not the dividing.'];
+      '<b>Read it:</b> the center ' + (mult > 1.02 ? 'grows' : mult < 0.98 ? 'shrinks' : 'holds its size') + ' at this share. The picking is what decides it, not the dividing.'];
     return q;
   }
 
-  /* 3. turn one part off and say what the centre does */
+  /* 3. turn one part off and say what the center does */
   function genSwitch(r){
     var q = base('switch', 'somatic-hypermutation', '6', 'analyze');
     var kind = r.pick(['aid', 'help', 'plenty', 'fade']);
@@ -273,23 +273,23 @@
       aid: ['A germinal center is watched ' + lead + ', in a person whose B cells cannot make AID. Antigen is scarce and T cell help is normal. What happens to the affinity of the cells in it?',
         'AID is missing from the B cells of a germinal center seen ' + lead + '. Everything else works: they divide, they compete for scarce antigen, the best are helped. After ' + days + ' rounds, what has affinity done?'],
       help: ['A germinal center is watched ' + lead + ', in a person whose T cells carry no CD40 ligand, so no B cell gets help in the light zone. Antigen is scarce. What happens over ' + days + ' rounds?',
-        'The Tfh cells are taken out of a germinal center ' + lead + '. The dark zone still divides and still mutates. What happens to the centre over ' + days + ' rounds?'],
+        'The Tfh cells are taken out of a germinal center ' + lead + '. The dark zone still divides and still mutates. What happens to the center over ' + days + ' rounds?'],
       plenty: ['A germinal center runs ' + lead + ' with the dendritic arms flooded: far more antigen than any cell\u2019s receptors can hold, for ' + days + ' rounds. Mutation and help are normal. What happens to the middle of the population?',
         'Antigen on the arms is kept far above the Kd of every cell in a germinal center ' + lead + ', for ' + days + ' rounds. Nothing else is changed. Where does the middle of the population end up?'],
       fade: ['The antigen on the dendritic arms of a germinal center fades round by round ' + lead + '. Mutation and help are normal. What happens to affinity?',
         'A germinal center runs ' + lead + ' while the antigen held on the arms gets scarcer every round. What happens to affinity over ' + days + ' rounds?']
     };
     q.text = r.pick(texts[kind]);
-    q.todo = 'Choose what the centre does.';
+    q.todo = 'Choose what the center does.';
     var right = {
       aid: { t: 'Affinity hardly moves: the cells divide and are picked, but nothing new is tried',
-        why: 'That is a centre with no mutation: selection has nothing new to choose between.' },
-      help: { t: 'The centre empties: cells divide, find no help and die',
+        why: 'That is a center with no mutation: selection has nothing new to choose between.' },
+      help: { t: 'The center empties: cells divide, find no help and die',
         why: 'That is what happens when the help is missing. Cells are still made and still mutate, but nothing survives the light zone.' },
       plenty: { t: 'Affinity stalls, and the middle can even drift down: with plenty for everyone the contest sorts nobody',
-        why: 'That is a flooded centre: every receptor is nearly full whatever its grip, so nothing is sorted, and most replacements make binding worse.' },
+        why: 'That is a flooded center: every receptor is nearly full whatever its grip, so nothing is sorted, and most replacements make binding worse.' },
       fade: { t: 'Affinity climbs, and goes on climbing as the antigen gets scarcer',
-        why: 'That is a centre whose antigen is running out: the contest gets stricter, so the climb continues.' }
+        why: 'That is a center whose antigen is running out: the contest gets stricter, so the climb continues.' }
     };
     var pool = ['aid', 'help', 'plenty', 'fade'].filter(function(k){ return k !== kind; });
     var wrong = shuffle(r, pool).slice(0, 3).map(function(k){ return { t: right[k].t, ok: false, why: right[k].why }; });
@@ -300,11 +300,11 @@
       '<b>What is changed:</b> ' + ({ aid: 'the enzyme that writes the changes is gone.', help: 'the cells that give help are gone.',
         plenty: 'the antigen is flooded for several rounds.', fade: 'the antigen is running out.' })[kind],
       '<b>Which half that is:</b> ' + ({ aid: 'change. Selection still runs, but every cell is the same as its parent.',
-        help: 'neither half: the cells are made and mutated, but no cell survives being picked, so the centre runs out of cells.',
+        help: 'neither half: the cells are made and mutated, but no cell survives being picked, so the center runs out of cells.',
         plenty: 'choice. Mutation still runs, but A / (A + Kd) is near 1 for everybody, so the contest cannot tell them apart, and about seven replacements lose affinity for every one that gains.',
         fade: 'choice, getting stricter. A smaller A makes the gap between two grips wider.' })[kind],
       '<b>So:</b> ' + ({ aid: 'random change plus a contest raises affinity. Take the change away and the contest has nothing to work on.',
-        help: 'the cells die in the light zone, and the centre empties. Lasting, well-fitting IgG is what is missing in such a person.',
+        help: 'the cells die in the light zone, and the center empties. Lasting, well-fitting IgG is what is missing in such a person.',
         plenty: 'selection is not a polish applied at the end. Without a contest the population stops improving, and can get worse.',
         fade: 'the contest gets harder as the prize gets scarcer, so the climb keeps going until the ceiling.' })[kind]];
     return pickOk(q);

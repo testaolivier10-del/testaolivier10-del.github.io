@@ -61,10 +61,10 @@ test('CTLA-4 takes the B7 away, so CD28 empties and the message falls', () => {
 
 test('an effector needs no B7, and PD-L1 is what stops one', () => {
   const tissue = X.killTime(X.run({ alarm: 1 }));
-  const tumour = X.killTime(X.run({ alarm: 1, tissue: 'tumour' }));
-  const blocked = X.killTime(X.run({ alarm: 1, tissue: 'tumour', blocker: 1 }));
+  const tumor = X.killTime(X.run({ alarm: 1, tissue: 'tumor' }));
+  const blocked = X.killTime(X.run({ alarm: 1, tissue: 'tumor', blocker: 1 }));
   assert.ok(tissue != null, 'a tissue cell that never showed B7 is still cleared');
-  assert.equal(tumour, null, 'a tumour showing PD-L1 is not cleared inside the week');
+  assert.equal(tumor, null, 'a tumor showing PD-L1 is not cleared inside the week');
   assert.ok(blocked != null && blocked < tissue, 'blocking PD-1 clears it');
 });
 

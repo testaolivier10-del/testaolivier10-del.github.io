@@ -17,7 +17,7 @@
      - beta measured on rods with a set epitope spacing: 16.8 at 6 nm, a maximum of 30 at 13 nm and 12.8 at 20 nm,
        with a monovalent Kd of 340 nM at pH 5.8 (PMC8209022).
      - the window in which two arms can reach at all, measured on DNA origami: bivalent binding from about 3 to
-       17 nm, best near 16 nm, a tenfold worse Kd one nanometer further out, and monovalent behaviour again by
+       17 nm, best near 16 nm, a tenfold worse Kd one nanometer further out, and monovalent behavior again by
        29 nm; monomeric IgM still bivalent out to 29 nm (PMC6420075).
      - the two viruses: influenza about 450 spikes a particle, 10 nm apart or less; HIV about 14 (4 to 35), usually
        more than 20 nm apart; both particles about 120 nm across; the two binding sites of an IgG about 10 to 15 nm

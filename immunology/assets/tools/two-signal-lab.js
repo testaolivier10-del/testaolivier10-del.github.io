@@ -20,9 +20,9 @@
   function frac(x){ return x - Math.floor(x); }
   function rnd(i, s){ return frac(Math.sin(i * 127.1 + s * 311.7) * 43758.5453); }
   function d0(t){ return String(Math.round(t)); }
-  /* one colour per idea, the same here as in the CSS and the cause line */
+  /* one color per idea, the same here as in the CSS and the cause line */
   var C = { b7: '#C2410C', cd28: '#15803D', ctla: '#B91C1C', pep: '#6D28D9', il2: '#1D4ED8', pd: '#7C3AED',
-    dc: '#E8D2B4', tcell: '#BFE3D4', tissue: '#F2D9C9', tumour: '#D9C2E8' };
+    dc: '#E8D2B4', tcell: '#BFE3D4', tissue: '#F2D9C9', tumor: '#D9C2E8' };
   var ALARM = 100;
 
   T.mount(SLUG, function(app, data){
@@ -51,8 +51,8 @@
       { id: 'one', t: 'Signal 1 alone', short: 'Signal 1', set: { alarm: 0, later: null, tissue: 'healthy', blocker: 0, ctla4: 1 } },
       { id: 'later', t: 'Silenced, then both signals', short: 'Then both', set: { alarm: 0, later: 48, tissue: 'healthy', blocker: 0, ctla4: 1 } },
       { id: 'nobrake', t: 'The same, with no CTLA-4', short: 'No brake', set: { alarm: ALARM, later: null, tissue: 'healthy', blocker: 0, ctla4: 0 } },
-      { id: 'tumour', t: 'A tumour showing PD-L1', short: 'Tumour', set: { alarm: ALARM, later: null, tissue: 'tumour', blocker: 0, ctla4: 1 } },
-      { id: 'blocker', t: 'The tumour, with a PD-1 blocker', short: 'Blocker', set: { alarm: ALARM, later: null, tissue: 'tumour', blocker: 1, ctla4: 1 } }
+      { id: 'tumor', t: 'A tumor showing PD-L1', short: 'Tumor', set: { alarm: ALARM, later: null, tissue: 'tumor', blocker: 0, ctla4: 1 } },
+      { id: 'blocker', t: 'The tumor, with a PD-1 blocker', short: 'Blocker', set: { alarm: ALARM, later: null, tissue: 'tumor', blocker: 1, ctla4: 1 } }
     ];
     var pre = el('div', 'ts-pre'); pre.setAttribute('role', 'group'); pre.setAttribute('aria-label', 'Six cases to try');
     PRE.forEach(function(p){
@@ -230,7 +230,7 @@
     function dayWord(t){ return t < 48 ? 'hour ' + d0(t) : 'day ' + X.num(t / 24, t % 24 ? 1 : 0); }
     function paintKey(){
       key.innerHTML = '<span class="is-pep">peptide</span><span class="is-b7">B7</span><span class="is-cd28">CD28</span>' +
-        '<span class="is-ctla">CTLA-4</span><span class="is-il2">IL-2</span>' + (st.tissue === 'tumour' ? '<span class="is-pd">PD-L1</span>' : '');
+        '<span class="is-ctla">CTLA-4</span><span class="is-il2">IL-2</span>' + (st.tissue === 'tumor' ? '<span class="is-pd">PD-L1</span>' : '');
     }
     function paintCause(){
       var t = st.t;
@@ -238,9 +238,9 @@
         d0(D.anergy) + ' this T cell was silenced' + (D.later != null && t >= D.later ? ': the fully alarmed cell that arrived on hour ' + d0(D.later) + ' gets no answer out of it.' : '. A later meeting with both signals will get nothing out of it.'));
       if(D.start == null) return cause.say('Nothing is read here: no peptide this receptor fits.');
       if(t < D.start) return cause.say('The dendritic cell shows the [[pep|peptide]] and has [[b7|B7]] up. Press Play, or drag the time, and watch what the T cell does.');
-      if(st.tissue === 'tumour' && cur.state === 'effector')
-        return cause.say('The effector cells reached the tumour, which shows [[pd|PD-L1]]' + (st.blocker ? ', but the PD-1 blocker takes that brake off: the tumour cell is cleared on ' + dayWord(X.killTime(D)) + '.' :
-          ': PD-1 damps them, and by the end of the week the tumour cell is still there.'));
+      if(st.tissue === 'tumor' && cur.state === 'effector')
+        return cause.say('The effector cells reached the tumor, which shows [[pd|PD-L1]]' + (st.blocker ? ', but the PD-1 blocker takes that brake off: the tumor cell is cleared on ' + dayWord(X.killTime(D)) + '.' :
+          ': PD-1 damps them, and by the end of the week the tumor cell is still there.'));
       if(D.ctla != null && t >= D.ctla)
         return cause.say('[[ctla|CTLA-4]] reached the surface on hour ' + d0(D.ctla) + ' and is taking B7 off the dendritic cell, so [[cd28|CD28]] is down to ' +
           X.pc(cur.occ28) + ' filled and the IL-2 message has fallen to ' + X.com(cur.il2) + ' copies.');
@@ -253,7 +253,7 @@
       var t;
       if(S.q) t = qAria(S.q.p);
       else t = 'A lymph node paracortex: a dendritic cell on the left showing peptide and ' + (cur.free > 0.5 ? 'B7' : 'no B7') +
-        ', one T cell in the middle and a ' + (st.tissue === 'tumour' ? 'tumour' : 'tissue') + ' cell on the right showing the same peptide. Beside it, the IL-2 message in that T cell over a week. At ' +
+        ', one T cell in the middle and a ' + (st.tissue === 'tumor' ? 'tumor' : 'tissue') + ' cell on the right showing the same peptide. Beside it, the IL-2 message in that T cell over a week. At ' +
         dayWord(st.t) + ' there are ' + X.com(cur.il2) + ' copies and ' + X.com(cur.n) + ' T cells' + (cur.silenced ? '; the cell has been silenced' : '') + '.';
       svg.setAttribute('aria-label', t);
     }
@@ -337,8 +337,8 @@
           c.beginPath(); c.arc(tx2 + Math.cos(aa) * tr * (1 + k * 1.3), mid + Math.sin(aa) * tr * (1 + k * 1.3), Math.max(1.6, tr * 0.075), 0, 7); c.fill();
           c.globalAlpha = 1;
         }
-        // ---- the tissue cell, or the tumour cell
-        var sr = R * 0.78, tum = st.tissue === 'tumour', sy = mid + R * 0.2, cleared = cur.work >= 1;
+        // ---- the tissue cell, or the tumor cell
+        var sr = R * 0.78, tum = st.tissue === 'tumor', sy = mid + R * 0.2, cleared = cur.work >= 1;
         c.save();
         if(cleared){
           // the cell is gone: its outline is left, broken, where it was
@@ -348,11 +348,11 @@
           for(i = 0; i < nb; i++){
             var ba2 = i / nb * 6.283 + (still ? 0 : clk * 0.2), bd = sr * (1.25 + (i % 3) * 0.2);
             c.beginPath(); c.arc(sx + Math.cos(ba2) * bd, sy + Math.sin(ba2) * bd * 0.8, sr * 0.1, 0, 7);
-            c.fillStyle = tum ? C.tumour : C.tissue; c.fill();
+            c.fillStyle = tum ? C.tumor : C.tissue; c.fill();
           }
           c.globalAlpha = 1;
         } else {
-          cellBody(c, sx, sy, sr, tum ? C.tumour : C.tissue, tum ? '#7A569C' : '#C28D6A');
+          cellBody(c, sx, sy, sr, tum ? C.tumor : C.tissue, tum ? '#7A569C' : '#C28D6A');
           ring(c, sx, sy, sr, 3, -2.9, -1.9, function(px, py, pa){ stick(c, px, py, pa, sr * 0.22, C.pep, 'fork'); });
           if(cur.pdl1 > 0.05) ring(c, sx, sy, sr, Math.round(1 + cur.pdl1 * 3), -1.7, -0.5, function(px, py, pa){ stick(c, px, py, pa, sr * 0.22, C.pd, 'bar'); });
         }
@@ -377,7 +377,7 @@
         var two = G.wide;
         var names = [[dx, two ? 'Dendritic cell' : 'Dendritic', cur.free > 0.5 ? 'it has sensed a microbe' : 'it has sensed nothing'],
           [tx2, 'T cell', cur.silenced ? 'silenced' : cur.n >= 2 ? X.com(cur.n) + ' of them now' : 'naive, waiting'],
-          [sx, two ? (tum ? 'Tumour cell' : 'Tissue cell') : (tum ? 'Tumour' : 'Tissue'), cleared ? 'cleared on ' + dayWord(X.killTime(D)) : 'shows the same peptide']];
+          [sx, two ? (tum ? 'Tumor cell' : 'Tissue cell') : (tum ? 'Tumor' : 'Tissue'), cleared ? 'cleared on ' + dayWord(X.killTime(D)) : 'shows the same peptide']];
         names.forEach(function(z){
           var ty = Math.min(h - 26, mid + R * 1.5 + 22), pad = 7;
           var f1s = two ? 13 : 11.5, f2s = 11.5;
@@ -431,10 +431,10 @@
       var e = X.at(D, END);
       if(e.silenced) return cause.take('Signal 1 without signal 2 is not nothing: this T cell was silenced, and a week later a dendritic cell with both signals still gets no IL-2 out of it. That is how a T cell the thymus missed is held back.');
       if(D.start == null) return cause.take('Nothing here fits this T cell\u2019s receptor, so nothing happened at all.');
-      if(st.tissue === 'tumour') return cause.take(st.blocker
-        ? 'The same cells, with the PD-1 brake blocked: they cleared the tumour cell on ' + dayWord(X.killTime(D)) + '. A blocked brake helps only because T cells were already pushing.'
-        : 'The cells started properly and reached the tumour, but PD-L1 there holds them back, and the tumour cell is still there at the end of the week.');
-      if(st.tissue !== 'tumour' && X.killTime(D) != null) return cause.take('Both signals, and the whole week: ' + X.com(X.steady(P.P1, P.H1)) +
+      if(st.tissue === 'tumor') return cause.take(st.blocker
+        ? 'The same cells, with the PD-1 brake blocked: they cleared the tumor cell on ' + dayWord(X.killTime(D)) + '. A blocked brake helps only because T cells were already pushing.'
+        : 'The cells started properly and reached the tumor, but PD-L1 there holds them back, and the tumor cell is still there at the end of the week.');
+      if(st.tissue !== 'tumor' && X.killTime(D) != null) return cause.take('Both signals, and the whole week: ' + X.com(X.steady(P.P1, P.H1)) +
         ' copies of the IL-2 message became ' + X.com(X.steady(P.P2, P.H2)) + ', the clone reached ' + X.com(X.peakN(D)) +
         ' cells by day 5, CTLA-4 brought the message down again, and the effectors cleared a tissue cell that never showed any B7.');
       if(!st.ctla4) return cause.take('With no CTLA-4 the IL-2 message stays at ' + X.com(e.il2) + ' copies all week. The brake is what normally brings it down, by taking B7 off the other cell.');
@@ -457,7 +457,7 @@
     function refHtml(){
       ref.innerHTML = (S.q ? '' : '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>') +
         '<h3 class="ls-title-l">What the picture shows</h3>' +
-        '<p>The paracortex of a lymph node, where naive T cells meet dendritic cells. On the left a dendritic cell with its veils: violet forks are peptide on MHC (signal 1) and orange bars are CD80 and CD86, the B7 molecules it puts up only once its pattern recognition receptors have sensed a microbe (signal 2). In the middle one naive T cell: green knobs are CD28, red knobs are CTLA-4 once it reaches the surface, and the blue dots are IL-2 leaving the cell. On the right a tissue cell, or a tumour cell, showing the same peptide and never any B7; purple bars on it are PD-L1.</p>' +
+        '<p>The paracortex of a lymph node, where naive T cells meet dendritic cells. On the left a dendritic cell with its veils: violet forks are peptide on MHC (signal 1) and orange bars are CD80 and CD86, the B7 molecules it puts up only once its pattern recognition receptors have sensed a microbe (signal 2). In the middle one naive T cell: green knobs are CD28, red knobs are CTLA-4 once it reaches the surface, and the blue dots are IL-2 leaving the cell. On the right a tissue cell, or a tumor cell, showing the same peptide and never any B7; purple bars on it are PD-L1.</p>' +
         '<p>The graph is the number of copies of the IL-2 message inside that T cell, hour by hour for a week, with the two steady numbers the course notes work out drawn as faint lines: ' +
         X.com(X.steady(P.P1, P.H1)) + ' copies on signal 1 alone, and ' + X.com(X.steady(P.P2, P.H2)) + ' once CD28 is in.</p>' +
         '<h3 class="ls-title-l">What the model does</h3>' +
@@ -477,7 +477,7 @@
         '<li>Checkpoint inhibitors, with their first approvals in the United States: ipilimumab (CTLA-4) in 2011, pembrolizumab and nivolumab (PD-1) in 2014, atezolizumab (PD-L1) in 2016, and relatlimab (LAG-3) with nivolumab in 2022: the course notes, <i>Checkpoint inhibitors</i>. What raises the odds that a blocker helps, and what a broken beta-2 microglobulin gene does, are from the same notes.</li></ul>' +
         '<h3 class="ls-title-l">What is simplified</h3>' +
         '<p>One T cell, one dendritic cell and one tissue cell, with no signal 3: which kind of effector the cell becomes is its own topic. The thresholds, how fast CTLA-4 takes B7 away, the division time, the size of the contraction and how much a PD-1 blocker gives back are chosen for this tool, not measured, and they set how steep the picture is, not which way it goes. Real responses differ widely between people and between microbes.</p>' +
-        '<p>Every T cell, tumour and patient in this tool is invented. Nothing here is about any real person, no dose or treatment is given, and none of it is medical advice: what a person should be given, and when, is a question for a doctor.</p>';
+        '<p>Every T cell, tumor and patient in this tool is invented. Nothing here is about any real person, no dose or treatment is given, and none of it is medical advice: what a person should be given, and when, is a question for a doctor.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
 
@@ -555,7 +555,7 @@
     }
     function drawTumour(p){
       var o = '', cx = (G.x0 + G.x1) / 2, y = (G.y0 + G.y1) / 2, r = clamp(Math.min((G.x1 - G.x0) * 0.13, (G.y1 - G.y0) * 0.28), 30, 88), i;
-      o += cellSvg(cx + r * 0.9, y, r, C.tumour, '#7A569C', 'the tumour cell', '');
+      o += cellSvg(cx + r * 0.9, y, r, C.tumor, '#7A569C', 'the tumor cell', '');
       if(p.kind !== 'nob2m'){
         for(i = 0; i < 3; i++) o += stickSvg(cx + r * 0.9 - Math.cos((i - 1) * 0.4) * r, y + Math.sin((i - 1) * 0.4) * r, Math.PI + (i - 1) * 0.4, r * 0.26, C.pep, 'fork');
       } else o += tx(cx + r * 0.9, y - r - 22, 'no class I: nothing can be shown', 'ts-en is-bad', 'middle');
@@ -564,20 +564,20 @@
         o += tx(cx - r * 1.3, y + r * 1.8, 'T cells are inside', 'ts-zs', 'middle');
         for(i = 0; i < 2; i++) o += stickSvg(cx + r * 0.9 - Math.cos(2.4 + i * 0.5) * r, y + Math.sin(2.4 + i * 0.5) * r, Math.PI + 2.4 + i * 0.5, r * 0.24, C.pd, 'bar');
       } else o += tx(cx - r * 0.9, y, 'no T cells inside', 'ts-en is-bad', 'middle');
-      o += tx(cx, G.y0 + 10, 'an invented tumour sample', 'ts-tt', 'middle') +
+      o += tx(cx, G.y0 + 10, 'an invented tumor sample', 'ts-tt', 'middle') +
         tx(cx, G.y1 - 8, p.muts >= 300 ? X.com(p.muts) + ' mutations: plenty of neoantigens' : X.com(p.muts) + ' mutations: few neoantigens', 'ts-zs', 'middle');
       return o;
     }
     function drawQ(p){
       if(p.type === 'il2') return drawIl2(p);
       if(p.type === 'ligand') return drawCompete(p);
-      if(p.type === 'tumour') return drawTumour(p);
+      if(p.type === 'tumor') return drawTumour(p);
       return drawMeeting(p);
     }
     function qAria(p){
-      if(p.type === 'il2') return 'Two T cells side by side: one on signal 1 alone and one with CD28, each labelled with how fast it makes the IL-2 message and how long a copy lasts.';
-      if(p.type === 'ligand') return 'A dendritic cell with CD80 on it facing a T cell that carries both CD28 and CTLA-4, each labelled with its Kd.';
-      if(p.type === 'tumour') return 'An invented tumour sample drawn as a tumour cell with or without class I and with or without T cells beside it.';
+      if(p.type === 'il2') return 'Two T cells side by side: one on signal 1 alone and one with CD28, each labeled with how fast it makes the IL-2 message and how long a copy lasts.';
+      if(p.type === 'ligand') return 'A dendritic cell with CD80 on it facing a T cell that carries both CD28 and CTLA-4, each labeled with its Kd.';
+      if(p.type === 'tumor') return 'An invented tumor sample drawn as a tumor cell with or without class I and with or without T cells beside it.';
       return 'Two cells facing each other, with the peptide and any B7 molecules drawn on the surfaces the question describes.';
     }
 

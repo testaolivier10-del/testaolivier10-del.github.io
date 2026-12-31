@@ -65,8 +65,8 @@ export function modelErrs() {
   for (const seed of [1, 2, 3]) {
     const run = X.run({ a: 1, help: 0.05, seed });
     const gone = run.rounds.findIndex(q => q.n === 0);
-    if (!(gone > 0 && gone <= 7)) say(`with no T cell help the centre should empty within a few rounds, it emptied at ${gone}`);
-    if (run.rounds[gone].med !== null) say('an empty centre must report no middle cell at all');
+    if (!(gone > 0 && gone <= 7)) say(`with no T cell help the center should empty within a few rounds, it emptied at ${gone}`);
+    if (run.rounds[gone].med !== null) say('an empty center must report no middle cell at all');
   }
   // the scarcer the antigen, the stricter the contest
   const byA = [10000, 1000, 100, 10, 1].map(a => med({ a, seed: 3 }));
@@ -82,7 +82,7 @@ export function modelErrs() {
     if (q.p10 != null && !(q.p10 <= q.med && q.med <= q.p90 && q.p90 <= q.best)) say(`round ${i}: the spread is out of order`);
     if (q.sample.length && q.sample.length !== P.SHOW) say(`round ${i}: ${q.sample.length} cells drawn, the picture takes ${P.SHOW}`);
   }
-  if (run.rounds[0].n !== P.N0 || run.rounds[0].med !== 0) say('a centre starts with N0 naive cells at no gain at all');
+  if (run.rounds[0].n !== P.N0 || run.rounds[0].med !== 0) say('a center starts with N0 naive cells at no gain at all');
   // the same seed gives the same run
   const a = X.run({ a: 1, seed: 8 }).rounds.map(q => q.med).join(','), b = X.run({ a: 1, seed: 8 }).rounds.map(q => q.med).join(',');
   if (a !== b) say('the same seed must give the same run');
@@ -137,10 +137,10 @@ export function recheck(p, w, errs) {
     // the model itself has to agree with the option that is marked right
     const o = { aid: { a: 1, aid: 0 }, help: { a: 1, help: 0.05 }, plenty: { a: 10000 }, fade: { a: 1000, fade: 1 } }[p.kind];
     const run = X.run({ ...o, seed: 4 }), last = run.rounds[run.rounds.length - 1], gone = run.rounds.findIndex(q => q.n === 0);
-    const words = { aid: /Affinity hardly moves: the cells divide/, help: /centre empties/, plenty: /plenty for everyone/, fade: /goes on climbing/ };
+    const words = { aid: /Affinity hardly moves: the cells divide/, help: /center empties/, plenty: /plenty for everyone/, fade: /goes on climbing/ };
     if (!words[p.kind].test(right)) bad(`the right option does not fit "${p.kind}": ${right}`);
     if (p.kind === 'aid' && last.med !== 0) bad('the model moves with AID off');
-    if (p.kind === 'help' && !(gone > 0)) bad('the model does not empty the centre with no help');
+    if (p.kind === 'help' && !(gone > 0)) bad('the model does not empty the center with no help');
     if (p.kind === 'plenty' && !(last.med < 0.1)) bad(`the model climbs ${last.med.toFixed(2)} when the arms are flooded`);
     if (p.kind === 'fade' && !(last.med > 1)) bad(`the model climbs only ${last.med.toFixed(2)} as the antigen fades`);
   } else if (p.type === 'order') {

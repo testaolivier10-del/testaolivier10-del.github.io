@@ -47,12 +47,12 @@ test('no cell passes the ceiling, and the ceiling is a Kd of about 0.1 nM', () =
   }
 });
 
-test('with no T cell help the centre empties, whatever the antigen', () => {
+test('with no T cell help the center empties, whatever the antigen', () => {
   for (const a of [0.1, 1, 100, 10000]) {
     const r = X.run({ a, help: 0.05, seed: 3 });
     const gone = r.rounds.findIndex(q => q.n === 0);
-    assert.ok(gone > 0 && gone <= 7, `at ${a} nM the centre emptied at round ${gone}`);
-    assert.equal(r.rounds[gone].med, null, 'an empty centre reports no middle cell');
+    assert.ok(gone > 0 && gone <= 7, `at ${a} nM the center emptied at round ${gone}`);
+    assert.equal(r.rounds[gone].med, null, 'an empty center reports no middle cell');
   }
 });
 
@@ -68,7 +68,7 @@ test('a round is 1,000 in, four times as many, and the places that help allows',
   assert.equal(X.P.N0 / (X.P.N0 * Math.pow(2, X.P.DIV)), 0.25);
 });
 
-test('the same seed gives the same centre, and another seed gives another one', () => {
+test('the same seed gives the same center, and another seed gives another one', () => {
   const a = X.run({ a: 1, seed: 12 }).rounds.map(q => q.med).join(',');
   assert.equal(a, X.run({ a: 1, seed: 12 }).rounds.map(q => q.med).join(','));
   assert.notEqual(a, X.run({ a: 1, seed: 13 }).rounds.map(q => q.med).join(','));

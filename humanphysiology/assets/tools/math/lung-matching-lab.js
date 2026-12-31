@@ -221,7 +221,7 @@
     cause: function(r){
       var k = r.pick(['shunt', 'dead', 'shunt', 'dead']), w = who(r), pct = r.int(16, 48), f = pct / 100;
       var st = state(k === 'shunt' ? { v: 0, q: f } : { v: 1 - f, q: 1 }), o = blood(st);
-      var cause2 = (k === 'shunt' ? r.pick(['a plug of mucus closes the airways of part of the lung', 'part of the lung is filled with fluid', 'part of the lung has collapsed', 'a tumour has closed off a bronchus'])
+      var cause2 = (k === 'shunt' ? r.pick(['a plug of mucus closes the airways of part of the lung', 'part of the lung is filled with fluid', 'part of the lung has collapsed', 'a tumor has closed off a bronchus'])
         : r.pick(['a clot blocks the artery to part of the lung', 'the blood vessels of part of the lung are cut off', 'a clot has stopped the blood to part of the lung'])) + ', and ' + pct + '% of the ' + (k === 'shunt' ? 'blood now passes alveoli with no air' : 'breathing now goes to alveoli with no blood');
       var L = [['shunt', 'A shunt: blood without air', ''], ['dead', 'Dead space: air without blood', ''],
         ['diff', 'A diffusion problem: the wall is too thick to cross', 'Nothing here has changed the wall; the air or the blood has been stopped.'],

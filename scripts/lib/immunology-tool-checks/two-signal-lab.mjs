@@ -70,11 +70,11 @@ export function modelErrs() {
   // 6. the clone, and what the effectors do
   if (!(X.peakN(loud) > 500 && X.peakN(loud) < 5000)) say(`the clone peaks at ${X.peakN(loud).toFixed(0)} cells, which is outside what the notes describe`);
   if (!(X.at(loud, 168).n < X.peakN(loud) / 2)) say('the contraction after the peak is missing');
-  const kTissue = X.killTime(loud), kTum = X.killTime(X.run({ alarm: 1, tissue: 'tumour' })), kBlock = X.killTime(X.run({ alarm: 1, tissue: 'tumour', blocker: 1 }));
+  const kTissue = X.killTime(loud), kTum = X.killTime(X.run({ alarm: 1, tissue: 'tumor' })), kBlock = X.killTime(X.run({ alarm: 1, tissue: 'tumor', blocker: 1 }));
   if (kTissue == null) say('effector cells must clear a tissue cell that shows the peptide, with no B7 anywhere');
-  if (kTum != null) say('a tumour showing PD-L1 should not be cleared inside the week');
-  if (kBlock == null || !(kBlock < kTissue)) say(`with the PD-1 brake blocked the tumour should be cleared (it was ${kBlock})`);
-  if (!(X.at(X.run({ alarm: 1, tissue: 'tumour' }), 120).pdl1 > 0.5)) say('a tumour must show PD-L1 once effectors reach it');
+  if (kTum != null) say('a tumor showing PD-L1 should not be cleared inside the week');
+  if (kBlock == null || !(kBlock < kTissue)) say(`with the PD-1 brake blocked the tumor should be cleared (it was ${kBlock})`);
+  if (!(X.at(X.run({ alarm: 1, tissue: 'tumor' }), 120).pdl1 > 0.5)) say('a tumor must show PD-L1 once effectors reach it');
   return errs;
 }
 
@@ -141,12 +141,12 @@ export function recheck(p, w, errs) {
   } else if (p.type === 'anergy') {
     const words = { anergic: /^Anergic/, exhausted: /^Exhausted/, naive: /^Still naive/ };
     if (!words[p.kind].test(right)) bad(`the right option does not fit "${p.kind}": ${right}`);
-  } else if (p.type === 'tumour') {
+  } else if (p.type === 'tumor') {
     const words = { good: /^Yes/, nob2m: /beta-2 microglobulin/, cold: /few mutations and no T cells/ };
     if (!words[p.kind].test(right)) bad(`the right option does not fit "${p.kind}": ${right}`);
-    if (p.kind === 'cold' && p.muts > 100) bad('a cold tumour in this question should have few mutations');
-    if (p.kind !== 'cold' && p.muts < 200) bad('a hot tumour in this question should have many mutations');
-    if (!/invented/i.test(p.solution.join(' '))) bad('a tumour sample must be marked as invented');
+    if (p.kind === 'cold' && p.muts > 100) bad('a cold tumor in this question should have few mutations');
+    if (p.kind !== 'cold' && p.muts < 200) bad('a hot tumor in this question should have many mutations');
+    if (!/invented/i.test(p.solution.join(' '))) bad('a tumor sample must be marked as invented');
   }
 }
 
