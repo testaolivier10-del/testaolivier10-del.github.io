@@ -248,7 +248,8 @@
     function fresh(seed){ var p = X.generate(M.rng(seed), Z.type || undefined); p.live = false; p.blind = p.type === 'cut'; return { p: p, seed: seed, done: false, tries: 0, first: null }; }
     function newProblem(seed){ Z.cur = fresh(seed || 10000 + Math.floor(Math.random() * 89999)); S.q = Z.cur; openQ(); }
     function openQ(){
-      var q = S.q, p = q.p; S.st = p.st ? X.state(q.done ? p.st : { push: p.st.push, v: p.st.v }) : X.state();   // which nerve is cut is the answer: it is not on the picture until Check S.s = { xf: X.B.x0, xs: X.B.x0 }; S.t = 0; S.hist = []; S.off = []; if(K.reduced()) fill();
+      var q = S.q, p = q.p; S.st = p.st ? X.state(q.done ? p.st : { push: p.st.push, v: p.st.v }) : X.state();   // which nerve is cut is the answer: it is not on the picture until Check
+      S.s = { xf: X.B.x0, xs: X.B.x0 }; S.t = 0; S.hist = []; S.off = []; if(K.reduced()) fill();
       s.done(false, 'quiz'); var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0]; s.task({ kicker: ty.label, title: p.text, todo: p.todo }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>'; card.innerHTML = ''; below.innerHTML = ''; sync(); layout(true); words(); run();
       var form = el('form', 'bp-form'), msg = el('div', 'bp-msg'), sol = el('ol', 'bp-sol'), act = el('div', 'bp-act'), ops = [], inp = null, num = null; form.setAttribute('novalidate', ''); msg.setAttribute('role', 'status');
