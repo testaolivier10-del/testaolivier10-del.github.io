@@ -1,0 +1,46 @@
+/* Visual Field Lab (intropsychology/assets/tools/visual-field-lab.js). OWNED BY THIS TOOL ONLY.
+   Blue is the left side of the view and the right hemisphere, gold the right side and the left hemisphere. */
+.vf-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .vf-stage{flex:1;}
+.vf-stage [hidden]{display:none !important;}
+.vf-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#22313F;font-family:var(--font-ui);}
+.vf-svg{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.vf-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* the row above the picture: cases, then two switches */
+.vf-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;flex:none;} .vf-pre,.vf-opt{display:flex;flex-wrap:wrap;gap:7px;}
+.vf-b,.vf-t{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 15px;margin:0;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:900 14.5px/1.1 var(--font-ui);cursor:pointer;touch-action:manipulation;} .vf-b:hover,.vf-t:hover{border-color:var(--cink);} .vf-b:focus-visible,.vf-t:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.vf-b[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);color:var(--cink);}
+.vf-t{border-color:transparent;background:transparent;padding:0 8px;} .vf-t i{position:relative;flex:none;width:40px;height:24px;border-radius:999px;background:#8593A3;transition:background .2s;} .vf-t i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;} .vf-t[aria-checked="true"] i{background:var(--cink);} .vf-t[aria-checked="true"] i::after{transform:translateX(16px);} :root[data-theme="dark"] .vf-t[aria-checked="true"] i::after{background:#101722;}
+/* on the picture: an eye is a button, and so is each pair of scissors. They keep the colors of the picture */
+.vf-eye{position:absolute;padding:0;margin:0;border:2.5px dashed rgba(255,249,234,.95);border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation;} .vf-eye:hover{background:rgba(255,255,255,.18);} .vf-eye:focus-visible,.vf-cut:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #0B1B33;}
+.vf-cut{position:absolute;display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;padding:0 8px;margin:0;border:2px solid #FFF9EA;border-radius:12px;background:#FFF9EA;color:#1B2230;font:900 14px/1.05 var(--font-ui);cursor:pointer;pointer-events:auto;touch-action:manipulation;box-shadow:0 2px 7px rgba(0,0,0,.4);} .vf-cut svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;} .vf-cut:hover{background:#fff;} .vf-cut.is-on{background:#B3261E;border-color:#FFD9D4;color:#fff;}
+.vf-why{flex:none;min-height:43px;} .vf-why .is-R{--cz-ink:#1656A0;} .vf-why .is-L{--cz-ink:#805300;}
+:root[data-theme="dark"] .vf-why .is-R{--cz-ink:#9CCBFF;} :root[data-theme="dark"] .vf-why .is-L{--cz-ink:#FFD479;}
+/* Test yourself */
+.vf-q,.vf-form,.vf-msg,.vf-act{display:flex;flex-direction:column;gap:12px;}
+.vf-msg:empty,.vf-act:empty,.vf-sol:empty,.vf-q:empty,.vf-below:empty{display:none;}
+.vf-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.vf-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.vf-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.vf-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.vf-op:hover{border-color:var(--cink);} .vf-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .vf-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.vf-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .vf-op input{color-scheme:dark;}
+.vf-op.is-no{border-color:var(--bad);} .vf-op.is-ok{border-color:var(--good);} .vf-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.vf-below .tk2-ok-t{margin-top:4px;} .vf-below .vf-msg:has(.tk2-ok-t) ~ .vf-form .vf-ops{display:none;}
+.vf-check{align-self:flex-start;min-width:130px;} .vf-check[hidden]{display:none;}
+.vf-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .vf-msg .tk2-ok-t{margin:0;}
+.vf-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.vf-act .tk2-btn{align-self:stretch;} .vf-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.vf-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.vf-ref p{margin:0 0 10px;} .vf-ref h3{margin:16px 0 8px;}
+@media (max-width:1279px) and (min-width:641px){ .vf-row{gap:6px 8px;} .vf-pre{gap:5px;} .vf-b{padding:0 10px;font-size:13.5px;} .vf-t{padding:0 4px;gap:6px;font-size:13.5px;} .vf-opt{gap:4px;} }
+@media (min-width:1000px) and (max-height:820px){ .ls-root .vf-scene{min-height:430px;} }
+@media (min-width:641px){ .vf-cut{white-space:nowrap;} }
+@media (max-width:640px){
+  .vf-scene{border-radius:14px;min-height:0;} .vf-row{gap:4px;} .vf-pre{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1 1 100%;} .vf-b{padding:2px 6px;font-size:13px;border-radius:14px;} .vf-opt{flex:1 1 100%;justify-content:space-around;} .vf-t{font-size:14px;}
+  .vf-cut{flex-direction:column;gap:2px;padding:0 2px;font-size:12px;border-radius:10px;text-align:center;} .vf-cut svg{width:16px;height:16px;} .vf-why{min-height:86px;}
+}
+@media (max-width:379px){ .vf-opt{justify-content:space-between;} .vf-t{padding:0 2px;gap:6px;font-size:13px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
