@@ -121,7 +121,8 @@
     { value: 'tests', label: 'Which test, what it says' }
   ];
   function base(type, topic, practice, level){ return { type: type, topic: topic, practice: practice, level: level, hints: [], solution: [] }; }
-  function opts(r, list){ return M.shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.why, ok: !!o.ok }; }); }
+  // a why is the reason an option is wrong, so the right one never carries one (it would read as its opposite)
+  function opts(r, list){ return M.shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.ok ? '' : o.why, ok: !!o.ok }; }); }
   function pickOk(q){ q.answer = q.options.filter(function(o){ return o.ok; })[0].id; return q; }
   function list(a){ return a.length < 2 ? (a[0] || 'none') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function rows(p){ return LOCI.map(function(l){ var t = typesAt(p, l); return t.length > 1 ? t.join(', ') : t[0] + ' (both copies)'; }).join('; '); }
