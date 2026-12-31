@@ -1,0 +1,52 @@
+# Tools v2: Developmental Psychology First Weeks Lab (brief and build notes)
+
+Status file for `developmentalpsychology/tools/first-weeks-lab.html` (Chapter 4, topic teratogens, Premium). Standard:
+`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 5. Built 2026-12-30; waiting for the independent review.
+
+## The one main idea
+**Each part of the body is built on its own days, many of them before a pregnancy is noticed.** So timing says what could be disturbed, and never what was.
+
+## Why people struggle (check 1): strong for timing, in women aged 18 to 24
+- CDC 2008 (MMWR 57(1), opened): 2,003 US women, 2007, by telephone (32% answered). Of those aged 18 to 24, 61% had heard of folic acid and 6% knew that it is taken before a pregnancy.
+- PubMed 11267734 (risk of drugs rated above what is known) could not be opened, twice. It is not used. No study tested students of this course.
+
+## Research (rule 10), 2026-12-30
+| a. Existing | b. Smart | c. Confusing or missing |
+|---|---|---|
+| MotherToBaby, Critical Periods of Pregnancy (opened; the neural tube bar tapped, no dates typed) | A color for shape and another for working; "all or none"; says that dates are estimates | Asks for a real person's dates; 15 bars over 40 weeks; tapping gives a paragraph; no embryo at work |
+| mysimulator.uk teratogen explorer (worked by the planner; its page was gone and its search did not load for the builder) | Drag a week and windows light up | A "cumulative risk" number that means nothing, no embryo, no clock named |
+| UNSW Embryology, stages (tables read; the site was shut down for service in the browser) | Real stages by day | Tables and photographs for medical students |
+
+d. Ours shows the embryo building itself while an ordinary calendar shows nothing, on both clocks at once.
+
+## The design
+- **Picture.** Left, a kitchen: a real month's calendar, a person, a test, a tree in the window that comes into leaf. Right, the embryo of that day beside a ruler. Below, one road of 12 weeks with a bar per part and both clocks.
+- **Main control.** The day, 0 to 84. Quiet: Mark an exposure. Presets: Before anyone knows; The neural tube closes; Hands take shape; A late exposure; Folic acid at the test.
+- **The embryo is our own 3D model** (`scripts/scene-art/embryo.py`, spheres and tubes placed by hand for seven days after the Carnegie stages; 24 rendered frames, 140 KB). Its back, day 17 to 30, is lit live from a height map,
+  so the zipper closes smoothly. Cells, ball and layers are painted. Rerunning the script also writes the frame places the page holds as `STRIP`.
+- **Motion.** Cells divide, the ball sinks in, the tube zips shut from the middle, the heart beats, limbs grow, calendar pages turn, the person takes the test and calls. Reduced motion: a fade, a still heart, Play steps a week.
+- **Safety.** A line under the picture in both modes sends people to a doctor or midwife; "?" names MotherToBaby. No date is asked for. No risk number, tested in every text. Every "could it" answer ends with the kind sentence.
+
+## Test yourself (seeded, no limit)
+Change the clock (typed, five forms), What is being built?, Does the timing fit?, Folic acid and the tube (typed and choices), Shape or growth, What comes first? The road is the instrument: it starts at day 0 and the student drags.
+Different problems in 1,500 draws: clock 832, forming 232, could about 1,390, folic 613, kind 344, order 358. In the clock kind the doctor's row is hidden until the answer.
+
+## Model and accuracy
+- Days and lengths: Carnegie stage table and timeline (UNSW), length after day 56 from its fetal table. Windows: the course chart and Moore's chart in LifeMap's table, which differ by days. Problems use only days on which
+  they agree (`core`, `past`), never a day near an edge.
+- "n weeks" is n full weeks on either clock, so the tube closes at 4 weeks, or 6 weeks pregnant, as in the notes.
+- The brain is never an answer to "already formed". Eyes and ears are never called finished for an exposure problem before their bar has ended.
+- Said on "?": an invented 28 day cycle, sizes on screen, a slow heart, exceptions to all or none.
+
+## Checks run (2026-12-30)
+- 10 node tests; the validator solves 300 problems of each kind again from their words; `check-developmentalpsychology-content.mjs` passes.
+- Chrome at 1440, 390 (also reduced motion), 844 by 390, 1024 and 320: drag to both ends, keys, presets, mark, Play, every kind wrong then right. No page errors, no sideways scroll. Seen at 390, 768 and 1440, light and dark.
+
+## Open
+- For the reviewer: someone who knows embryology should look at the model of day 22 to 36 (gill arches are small, the yolk sac is only a stump of the stalk).
+- The calendar's person is one person with one kind of day. On a phone on its side the road starts at the fold. No real phone, screen reader or student.
+
+## Files
+`developmentalpsychology/assets/tools/first-weeks-lab.js`, `.css`, `first-weeks-embryo.webp`, `math/first-weeks-lab.js` (`DvpMath.firstWeeksLab`), `developmentalpsychology/data/tools/first-weeks-lab.json`,
+`scripts/scene-art/embryo.py`, `scripts/lib/developmentalpsychology-tool-checks/first-weeks-lab.mjs`, `scripts/test/developmentalpsychology-tool-first-weeks-lab.test.mjs`,
+`assets/covers/tools/developmentalpsychology/first-weeks-lab.svg`.
