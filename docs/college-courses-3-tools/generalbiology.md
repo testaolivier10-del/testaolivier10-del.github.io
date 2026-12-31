@@ -5,13 +5,18 @@ Planned 2026-12-30. **Seven picks** in build order; the first is free, the rest 
 ## Status (builder and reviewer write one line per tool)
 | Tool | State | Brief |
 |---|---|---|
-| `plant-mass-lab` | Planned | |
+| `plant-mass-lab` | Built 2026-12-30, waiting for review | `docs/tools-v2-plant-mass-lab-brief.md` |
 | `random-walk-lab` | Planned | |
 | `sugar-flow-lab` | Planned | |
 | `cell-identity-lab` | Planned | |
 | `water-pull-lab` | Planned | |
 | `gill-flow-lab` | Planned | |
 | `life-cycle-lab` | Planned | |
+
+**For the next builder.** The forked adapter works unchanged (`GbiTools.mount`, `GbiMath.<camelSlug>`, records, the `generalbiology-*` events; compared with Developmental Psychology's, only names differ).
+`scripts/preview-generalbiology.sh` is fixed: it stopped because the course has no path file yet. Name chapter ids: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug>/site scripts/preview-generalbiology.sh photosynthesis`;
+its line about `build-paths` is harmless. Plant art (leaf, bean plant, seedling, seed, roots) is `generalbiology/assets/tools/gbi-plant.js`: put `"plant": true` in the tool's `pages.json` entry to load it.
+A room lit by one drawn lamp, molecules on glows and a marked atom: copy from `plant-mass-lab.js`.
 
 | # | Slug | Topic (also) | The one idea | Evidence |
 |---|---|---|---|---|

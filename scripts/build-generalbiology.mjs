@@ -782,7 +782,7 @@ ${tail({ depth, section: 'exams', extra: ['gbi-expr.js', 'gbi-math.js', 'gbi-cal
     // Shared helpers, then this tool's own model (GbiMath.<camelSlug>),
     // then the framework and the tool (docs/generalbiology-architecture.md, Tools).
     const lib = f => existsSync(join(ROOT, 'generalbiology', 'assets', f)) ? [f] : [];
-    const extra = ['gbi-questions.js', ...lib('tools/gbi-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/gbi-tools.js', ...lib('tools/gbi-plot.js'), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
+    const extra = ['gbi-questions.js', ...lib('tools/gbi-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/gbi-tools.js', ...lib('tools/gbi-plot.js'), ...(t.plant ? lib('tools/gbi-plant.js') : []), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
     const body = `
 ${bodyOpen(` data-app="tool-${t.slug}"`)}
 ${toolBand({ key: 'generalbiology', up: '../../', slug: t.slug, title: t.name, hand: esc(t.lede || t.tag || t.blurb), lede: esc(t.desc), backHref: '../tools.html',
