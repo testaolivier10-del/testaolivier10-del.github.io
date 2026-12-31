@@ -42,3 +42,30 @@ Confirmed: Laron syndrome in Ecuador, one cancer and no diabetes among 90 ([PMC3
 ([Merck](https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/electrolyte-disorders/overview-of-disorders-of-calcium-concentration)); PTH gone in minutes (Endotext), range 10 to 65 in [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK499940/), so our 15 to 65 is one lab's range and no key turns on it.
 Not opened: growth hormone half-life, osteocytes over 90%, T-score limit, the 0.8 albumin correction (given in the question's stem), growth at the lower thigh bone, surgery in the 1880s.
 Lookalikes, chapters 19 and 20: one grouped search; a physiology quiz and a Montana State review sheet opened. See the end of this file.
+
+## Chapter 21, reproductive-physiology
+**Wrong mechanism, set rewritten:** 21.4 set 3 gave a dose of GnRH on four days and had progesterone hold the *pituitary* back on day 21. In women the pituitary answer to GnRH is high in the middle of the luteal phase, as in the late
+follicular phase ([PMC301734](https://pmc.ncbi.nlm.nih.gov/articles/PMC301734), abstract; [PMC3410261](https://pmc.ncbi.nlm.nih.gov/articles/PMC3410261)). The set is now estradiol patches, with and without progesterone, and the peak of LH. Items 8, 9 and 10
+reworded and solved again; the letters of the keys are the same, item 9's key now says that progesterone blocks the positive feedback. Progesterone blocks the surge: shown in rats, with sheep, monkeys and women cited
+([PMC5556103](https://pmc.ncbi.nlm.nih.gov/articles/PMC5556103)). "Mostly on the brain" rests on that rat paper and is worded with "seems".
+Changed: 21.9 first period, "between 12 and 13" is now near 12 in the United States, median 11.9 in 2013 to 2017 ([CDC](https://www.cdc.gov/nchs/data/nhsr/nhsr146-508.pdf)).
+Confirmed: cycle medians, all twelve ([PMC8042396](https://pmc.ncbi.nlm.nih.gov/articles/PMC8042396/)); failure rates ([Guttmacher, April 2020](https://www.guttmacher.org/fact-sheet/contraceptive-effectiveness-united-states); [CDC](https://www.cdc.gov/contraception/about/index.html) agrees);
+breastfeeding, under 2% in six months (Guttmacher; conditions, CDC); follicles 300,000, 12% at 30, 3% at 40, 1,000 at about 50 ([PMC2811725](https://pmc.ncbi.nlm.nih.gov/articles/PMC2811725/)); menopause at 52 ([NIA](https://www.nia.nih.gov/health/menopause/what-menopause));
+levonorgestrel works before the LH peak and not once ovulation and fertilization have happened ([AAFP 2014](https://www.aafp.org/pubs/afp/issues/2014/0401/p545.html)).
+Not opened: preeclampsia limits (140/90 after week 20), open foramen ovale in one of four (NHLBI page refused), ductus times (the author read PMC9496432), 200 pg/mL for two days, hot flashes in three of four, bone loss 2% a year,
+testosterone 100 times blood, oxytocin receptors a hundredfold.
+
+## Chapter 22, integrative-physiology
+Changed: 22.4 oxygen limit 1.4 to 1.6 atm is now about 1.4 ([Merck](https://www.merckmanuals.com/professional/injuries-poisoning/injury-during-diving-or-work-in-compressed-air/gas-toxicity-during-diving): 1.3 to 1.4). 22.6 blood loss table is now called the older, classic table: its pulse
+limits match the 2008 course ([PMC10241213](https://pmc.ncbi.nlm.nih.gov/articles/PMC10241213/table/t0001)), and an 11th edition came out in 2025, whose table was not seen.
+Softened: plasma lost at altitude, "10 to 20%" is now "a tenth or more". 22.7 "the last four groups lengthen life" is now "are all proven to help": [PMC8420965](https://pmc.ncbi.nlm.nih.gov/articles/PMC8420965/) calls all of them effective, but no page opened gives deaths by group.
+Confirmed: Dallas, 3.3 to 2.4 L/min and 27% lower after 40 years ([PMC2655009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2655009/)); mountain sickness, a quarter above 2,450 m, 2 to 12 hours ([CDC](https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html));
+64 million with heart failure and the 40, 41 to 49 and 50% classes ([PMC9254673](https://pmc.ncbi.nlm.nih.gov/articles/PMC9254673/)); in orbit, plasma 17% lower in a day, bone 1 to 2% a month, one in four faint on landing ([PMC2696527](https://pmc.ncbi.nlm.nih.gov/articles/PMC2696527/)); narcosis from 30 m (Merck).
+Not opened: hemoglobin of Tibetan and Andean people, central venous pressure in flight, fewer hospital stays with SGLT2 inhibitors at a preserved ejection fraction, cold water times, creatinine clearance in Baltimore.
+
+## Lookalike search
+All 15 searches are used, three of them for lookalikes, grouped (chapter 18; 19 and 20 together; 21 and 22 together). Opened besides those above: Brown University heart exams of
+[1998](https://www.brown.edu/Courses/Bio_281-cardio/cardio/Exam98.htm) and [2004](https://www.brown.edu/Courses/Bio_281-cardio/cardio/2004Exam.htm), a [thermal physiology quiz](https://cdn.goconqr.com/quiz/11115763/phsi3011-12-2-comparative-physiology-and-thermal-2),
+a [Montana State review](https://www.montana.edu/screel/teaching/bioe-370/documents/phys%20ecol%20review.pdf). No match in setting, numbers and parts. **Not done one by one**, as the brief asks: the ten written problems and the data sets listed in the five reports.
+
+Checks: content, written problem and map checks clean for the whole course. No figure changed. Notes were read for numbers, dates and claims; questions were searched for real data, not all reread.
