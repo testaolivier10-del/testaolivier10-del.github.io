@@ -83,13 +83,16 @@
       var z = parseFloat(getComputedStyle(scene).getPropertyValue('--ls-zoom')) || 1, W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight); if(W < 240 || H < 160) return; if(!force && G && G.W === W && G.H === H) return;
       font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
       var ph = W < 560, g = { W: W, H: H, ph: ph, q: !!S.q };
-      g.bar = S.q ? 10 : 54; g.foot = S.q ? 0 : (ph ? 52 : 56);
-      g.table = H - g.foot - (ph ? 18 : 26);                               // the top of the table the barrel stands on
-      g.plateW = Math.min(ph ? 58 : 120, W * (ph ? 0.145 : 0.15));                        // the two foods, one at each side
-      var x0 = g.plateW + (ph ? 6 : 16), x1 = W - g.plateW - (ph ? 6 : 16);
-      var ratio = ph ? 1.15 : 1.5;
-      g.barrel = { x: (x0 + x1) / 2, w: Math.min(x1 - x0, (g.table - g.bar - (ph ? 44 : 58)) * ratio), top: 0, h: 0 };
-      g.barrel.h = Math.min(g.barrel.w / ratio, g.table - g.bar - (ph ? 40 : 54));
+      /* The barrel is the picture, so it takes the width between the two foods and the height the row of names leaves.
+         (It used to be tied to its height by a fixed 1.5 ratio, which left it on a third of a wide stage, with names
+         and percents too small to read. The pattern control moved to the top row, which gave the staves 56 px more.) */
+      g.bar = S.q ? 10 : 54; g.foot = S.q ? 0 : (ph ? 12 : 16);
+      g.table = H - g.foot - (ph ? 26 : 34);                               // the top of the table the barrel stands on
+      g.plateW = Math.min(ph ? 68 : 200, W * (ph ? 0.17 : 0.17));                        // the two foods, one at each side
+      var x0 = g.plateW + (ph ? 4 : 14), x1 = W - g.plateW - (ph ? 4 : 14);
+      var free = g.table - g.bar - (ph ? 36 : 50);                         // what is left between the top row and the names
+      g.barrel = { x: (x0 + x1) / 2, w: clamp(x1 - x0, 120, free * (ph ? 1.5 : 1.9)), top: 0, h: 0 };
+      g.barrel.h = clamp(free, 90, g.barrel.w / (ph ? 0.9 : 1.05));
       g.barrel.top = g.table - g.barrel.h;
       G = g; bg = null; paintBar(); paintFoot(); makeShare(); paint(); if(cue.active()) cue.place();
     }
@@ -163,6 +166,14 @@
         for(i = 0; i < 6; i++){ var t = K.reduced() ? 0.5 : (now0 * 0.3 + i / 6) % 1; c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(x0, waterY + 8 + i * (base - waterY) / 6 + Math.sin(now0 * 1.2 + i) * 1.6, B.w, 2); }
         c.fillStyle = 'rgba(255,255,255,.65)'; c.fillRect(x0, waterY - 1.5, B.w, 3); c.restore();
       }
+      /* The names under the staves and the percents over them, sized from the stave itself and never smaller than 11 px.
+         Where a name is wider than the pitch, the row is staggered and each name carries a tick up to its stave. */
+      var labF = clamp(Math.round(sw * 0.3), g.ph ? 11 : 12, 17), pctF = clamp(Math.round(sw * 0.27), g.ph ? 10.5 : 11.5, 15);
+      var shortN = function(a){ return a.short.replace('Met+Cys', 'M+C').replace('Phe+Tyr', 'P+T'); };
+      var labs = X.AAS.map(function(a){ return sw < 46 ? shortN(a) : a.short; }), wide = 0;
+      labs.forEach(function(t){ c.font = '900 ' + labF + 'px ' + font; wide = Math.max(wide, c.measureText(t).width); });
+      if(wide + 3 > pitch && labs[4] !== 'M+C'){ labs = X.AAS.map(shortN); wide = 0; labs.forEach(function(t){ c.font = '900 ' + labF + 'px ' + font; wide = Math.max(wide, c.measureText(t).width); }); }
+      var stag = wide + 3 > pitch, chipY = Math.max(g.bar + 16, inTop - (g.ph ? 24 : 30));   // where the score chip sits, so no percent is drawn into it
       // the staves
       for(i = 0; i < n; i++){
         var aa = X.AAS[i], pct = S.hide ? 100 : R[aa.id], x = x0 + i * pitch + (pitch - sw) / 2, top = yOf(pct), isLow = !S.hide && aa.id === s.aa;
@@ -173,9 +184,16 @@
         c.lineWidth = 1.4; c.strokeStyle = 'rgba(70,42,14,.6)'; rr(c, x, top, sw, base - top + 4, 3); c.stroke();
         c.fillStyle = isLow ? '#B3451F' : '#A77C45'; rr(c, x - 1, top - 3, sw + 2, 5, 2.5); c.fill();   // the cut end of the stave
         if(isLow){ c.lineWidth = 2.6; c.strokeStyle = LOW; rr(c, x - 2, top - 5, sw + 4, base - top + 10, 4); c.stroke(); }
-        var lab = g.ph || sw < 30 ? aa.short.replace('Met+Cys', 'M+C').replace('Phe+Tyr', 'P+T') : aa.short;
-        text(c, lab, x + sw / 2, base + (g.ph ? 13 : 16), g.ph ? 9.5 : sw < 42 ? 10.5 : 12, isLow ? LOW : '#6B5B3A', 'center', 900, 'rgba(255,245,225,.9)');
-        if(!S.hide && (!g.ph || isLow)) text(c, Math.round(pct) + '%', x + sw / 2, Math.max(g.bar + 30, top - (g.ph ? 14 : 11)), g.ph ? 9.5 : 11.5, isLow ? LOW : '#7A6540', 'center', 900, 'rgba(255,245,225,.92)');
+        var row = stag && i % 2 ? labF + 7 : 0, ly = base + (g.ph ? 12 : 15) + row;
+        if(row){ c.strokeStyle = 'rgba(120,80,35,.45)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x + sw / 2, base + 5); c.lineTo(x + sw / 2, ly - labF * 0.6); c.stroke(); }
+        text(c, labs[i], x + sw / 2, ly, labF, isLow ? LOW : '#6B5B3A', 'center', 900, 'rgba(255,245,225,.9)');
+        if(!S.hide && (isLow || pitch > 34)){
+          // over the stave where there is room, otherwise on the wood just below its cut end, so a tall stave never pushes its percent into the shelf
+          var pTop = top - (g.ph ? 13 : 12);
+          var inside = pTop < g.bar + 16 || (!S.hide && Math.abs(x + sw / 2 - B.x) < (g.ph ? 58 : 92) && Math.abs(pTop - chipY) < (g.ph ? 22 : 30));
+          if(!inside && Math.abs(pTop - yOf(100)) < pctF * 0.9) pTop -= pctF * 0.9;   // never sitting on the pattern's dashed line
+          text(c, Math.round(pct) + '%', x + sw / 2, inside ? top + pctF * 0.95 + 3 : pTop, pctF, inside ? '#FFF3DC' : isLow ? LOW : '#7A6540', 'center', 900, inside ? 'rgba(80,50,18,.75)' : 'rgba(255,245,225,.92)');
+        }
       }
       // the two hoops, over the staves
       [0.22, 0.62].forEach(function(f){ var y = base - (base - inTop) * f, hh = Math.max(5, B.h * 0.028);
@@ -183,8 +201,10 @@
         c.fillStyle = 'rgba(40,25,8,.18)'; c.fillRect(x0 - 4, y + hh, B.w + 8, 2); });
       // the line of the pattern
       var py = yOf(100); c.setLineDash([6, 5]); c.lineWidth = 2; c.strokeStyle = 'rgba(70,45,15,.8)'; c.beginPath(); c.moveTo(x0 - 10, py); c.lineTo(B.x + B.w / 2 + 10, py); c.stroke(); c.setLineDash([]);
-      var pl = 'the pattern', plw = width(c, pl, g.ph ? 9.5 : 11.5);
-      text(c, pl, Math.min(B.x + B.w / 2 + 12, g.W - plw), py, g.ph ? 9.5 : 11.5, '#6B5B3A', 'left', 900, 'rgba(247,231,210,.95)');
+      // beside the line where the table is free, otherwise just above its right end: the wider barrel reaches the foods
+      var plf = g.ph ? 10.5 : 12.5, pl = 'the pattern', plw = width(c, pl, plf), pr = B.x + B.w / 2 + 12;
+      if(pr + plw < g.W - g.plateW - 4) text(c, pl, pr, py, plf, '#6B5B3A', 'left', 900, 'rgba(247,231,210,.95)');
+      else text(c, pl, B.x + B.w / 2 - 4, py - plf - 7, plf, '#6B5B3A', 'right', 900, 'rgba(247,231,210,.95)');
       // the water spilling over the shortest stave
       if(!S.hide && !K.reduced() && lowPct > 2 && lowPct < MAXP){
         var ix = X.AAS.map(function(x2){ return x2.id; }).indexOf(s.aa), sx = x0 + ix * pitch + pitch / 2, right = sx > B.x;
@@ -216,7 +236,8 @@
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
 
     /* ---- cue, tour, "?" */
-    var cue = K.cue(layer, { key: 'ntr-pp', text: 'Drag in the second food', side: 'above', at: function(){ return [G ? G.barrel.x : 40, G ? G.H - (G.ph ? 6 : 10) : 40]; } });
+    // over the water, just above the table: at the foot it covered the pattern buttons, and then the row of names
+    var cue = K.cue(layer, { key: 'ntr-pp', text: 'Drag in the second food', side: 'above', at: function(){ return [G ? G.barrel.x : 40, G ? G.table + 2 : 40]; } });
     var tour = K.tour({ key: 'ntr-pp', label: 'Show me how', steps: [
       { id: 'share', text: 'Drag the share of the protein that comes from the second food. Watch the shortest stave.', target: function(){ return share ? share.el : scene; } },
       { id: 'pair', text: 'Try wheat and peanuts. Both are short of the same amino acid, so nothing is filled in.', target: function(){ return bar; } },

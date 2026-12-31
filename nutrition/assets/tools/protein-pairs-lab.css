@@ -11,8 +11,10 @@
 .pp-chip,.pp-sel{min-height:44px;min-width:44px;padding:0 13px;margin:0;border:2px solid #5A6670;border-radius:999px;background:#fff;color:#22303A;font:900 14px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(10,20,30,.3);touch-action:manipulation;}
 .pp-sel{padding:0 10px 0 14px;color-scheme:light;max-width:62vw;} .pp-chip:hover{background:#EEF3F6;} .pp-chip[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;}
 .pp-chip:focus-visible,.pp-sel:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
-.pp-foot{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;align-items:center;gap:8px;z-index:3;} .pp-foot[hidden]{display:none;}
+/* The pattern sits in the top row, at the right: at the foot it took 56 px from the barrel and the first cue covered it. */
+.pp-foot{position:absolute;right:12px;top:8px;display:flex;justify-content:flex-end;align-items:center;gap:8px;z-index:3;} .pp-foot[hidden]{display:none;}
 .pp-lab{font:900 15px/1 var(--font-ui);color:#4A3A1C;}
+@media (max-width:860px){ .pp-foot{right:6px;} .pp-lab{display:none;} }
 .pp-pat{min-height:44px;margin:0;padding:0 15px;border:2px solid #8A6A3E;border-radius:999px;background:#FFFDF6;color:#4A3A1C;font:900 14.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 2px 5px rgba(60,40,10,.2);touch-action:manipulation;}
 .pp-pat[aria-pressed="true"]{background:#5B4420;border-color:#5B4420;color:#fff;} .pp-pat:hover{background:#F3E8D4;}
 .pp-pat:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}

@@ -91,3 +91,21 @@ problems**: 0 disagreements. Nothing in them asks what the reader eats or says t
 limited by lysine, with a note that the peak is near 93% where tryptophan takes over, and a pointer to this tool. The question bank's "Flour and
 beans" table stays invented (generic foods, a good set of items keyed to it), but its text now says plainly that the pattern in it is invented too
 and gives the published figure. `node scripts/check-nutrition-content.mjs`: 0 failing.
+
+## The picture lifted, 2026-12-30 (lead: it was below the other 33 tools at 1440)
+Model, problems and the "?" sheet are untouched; only the layout and the drawing changed. Looked at at 390, 768 and 1440 in light and dark,
+at 0%, 50% and 100% of the second food, and on the first visit with the cue showing.
+- **The barrel takes the stage.** It is no longer tied to its height by a fixed 1.5 ratio: it now spans the table between the two foods, capped
+  at 1.9 times its height. At 1440 it went from 504 px wide to 790 (of a 1344 px stage), at 768 to 434, at 390 to 244.
+- **The pattern buttons moved to the top row, at the right** ("Compare with" hides under 860 px), which gave the staves 56 px more height and
+  freed the foot of the stage.
+- **Names and percents are sized from the stave** (names 12 to 17 px, percents 11.5 to 15, never under 11): readable at 1440, and at 390 the row
+  staggers into two lines with a tick from each name up to its stave when the names are wider than the pitch.
+- **A percent never lands on something.** Over the stave where there is room; on the wood just under its cut end when the stave reaches the top
+  of the barrel or when it would run into the score chip; nudged clear of the pattern's dashed line.
+- **The two foods are half as big again** (the board is 17% of the width, up to 200 px): rice grains and lentils are plain at a glance.
+- **The cue sits over the water**, above the table and clear of every button and label; at the foot it covered "Compare with", and at the names
+  it covered two of them.
+- Checked again after the change: 7/7 tests, content check 0 failing, one unbroken drag runs 0 to 100% at 390, 768, 1280 and 1440, no console
+  errors at any width, and Check stays out of the dock's scroll box under 1000 px.
+
