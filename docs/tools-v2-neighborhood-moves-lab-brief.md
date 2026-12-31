@@ -1,7 +1,7 @@
 # Tools v2: Neighborhood Moves Lab (brief and build notes)
 
 Status file for `sociology/tools/neighborhood-moves-lab.html` (Chapter 11, `race-ethnicity`, topic `segregation`, Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 6. Built 2026-12-30; not reviewed yet.
+Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 6. Built 2026-12-30; reviewed 2026-12-30: **PASS** (see Review).
 
 ## The one main idea
 **A divided map does not tell you its cause.** Mild wishes can draw one, and so can a rule that shuts a door. In US cities laws, deeds and lenders did much of it.
@@ -22,7 +22,7 @@ d. Ours runs one town twice, by wishes and by a closed door, so the student sees
 - One town of 144 houses from above: 126 households, each a flag (blue or orange), 18 empty houses with a sign. A household travels by van; its old house goes dark. No people are drawn, so nobody stands for a group.
 - **1, Wishes:** drag how many like neighbors each household wants (none to half), then Let them move. Boxes on the lawn mark who wants to go. Four towns, one of them sorted with the wishes gone. Tap a house to count its neighbors.
 - **2, A closed door:** nobody wishes anything. Deeds (papers on the lawns, more each year), lenders (a red line around Mill Side), a city law (barriers) or no rule. Drag 0 to 40 years. The rule stays, ends in year 20, or ends while a money gap stays.
-- **The board at the foot of the picture:** on tab 1 "Wishes are only one part. In US cities laws, deeds and lenders drew much of the map", with a button to tab 2. On tab 2 the real case with its dates for the rule that is chosen.
+- **The board on the picture** (at its foot, on a phone on top): on tab 1 "This town has only wishes. In US cities laws, deeds and lenders kept Black families out of most areas for decades", with a button to tab 2. On tab 2 the real case with its dates for the rule that is chosen.
 - On a phone the town is drawn turned, so every house keeps its neighbors.
 - Under the picture a plain sentence (`K.cause().say`), no pills; said when all vans have arrived.
 
@@ -49,9 +49,18 @@ with other years and towns, and **Same map, which cause?** draws on 16 findings.
   both knobs, 18 problems wrong then right. The share is counted again from the picture at every look, the board must be there and cover no house. No page errors, no sideways scroll, no problems left.
 - Shots looked at: 390, 768, 1440 light and dark, 1024 and a phone on its side, beside the flagship's. Found that way or by the sweep and fixed: flags hidden behind the next house, the board growing over the last row, vans that jumped when the sentence got a line longer, a label off the edge on a phone on its side.
 
+## Review (independent, 2026-12-30): PASS
+- Model written again and run on other towns: 50, 53, 57, 77, 82, 87% for the six wishes (the tool: 50, 53, 57, 76, 81, 86) and all twelve pairs of rule and ending within 3 points. 12,200 problems: every one with a town, a table or a number solved again from its words, 0 disagreements; the history cases read by hand.
+- **History on the picture:** on a phone the board lay under the fold, so the first screen showed wishes only. It now stands on top of the picture there. Its text on tab 1 said that laws, deeds and lenders "drew much of the map"; it now
+  says "This town has only wishes. In US cities laws, deeds and lenders kept Black families out of most areas for decades." No share is given, since the studies give none.
+- Fixed: "Real cities did not [mix again]" stood beside a board that says 73, then 55. Now "Real cities mix far more slowly".
+- **Dates opened** (page summaries): Baltimore 1910 and Richmond 1911 (Bill of Rights Institute), Buchanan v. Warley, 5 November 1917 (Justia; the case itself came from Louisville), covenants against Black, Asian, Jewish and other buyers, not enforced after Shelley
+  v. Kraemer 1948 (University of Washington), the FHA from 1934 until the 1960s and the Fair Housing Act of 1968 (Federal Reserve History), 72.7 and 55.2 (Logan and Stults, table 4). All stand.
+- Vans drive on when the line grows (45 px, three widths), and the years knob stays under the finger. The phone picture is 748 px tall now.
+
 ## Open
 - No real phone, screen reader or student. Tapping a house to count is for pointer and touch only.
-- On a phone a house is about 40 by 24 px: colors and lawns read well, single houses are small. On a phone the picture is 700 px tall, so the sentence can lie under the fold.
+- On a phone a house is about 40 by 24 px: colors and lawns read well, single houses are small. On a phone the picture is 748 px tall, so the sentence can lie under the fold.
 - Violence is named behind "?" and in the board for "No rule at all", not drawn.
 
 ## Files

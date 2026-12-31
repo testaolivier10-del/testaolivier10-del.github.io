@@ -1,7 +1,7 @@
 # Tools v2: Introductory Psychology Visual Field Lab (brief and build notes)
 
 Status file for `intropsychology/tools/visual-field-lab.html` (Chapter 3, topic split-brain, also seeing-light; Premium). Standard:
-`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 3. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 3. Built 2026-12-30; reviewed 2026-12-30: **PASS** (see Review).
 
 ## The one main idea
 **The brain sorts by side of the view, not by eye.**
@@ -39,6 +39,14 @@ the hand's own side, crossing and bridge on one level, gray for what is really n
 - `scripts/tools-v2/visual-field-lab-sweep.mjs`: 320, 390, 768, 1024 and 1440, a phone on its side (844 and 667), 390 and 1440 dark with motion off: every drag, case, eye, cut and switch, keys, three problems of each kind. An early run with motion off found a crash on a very low picture; fixed and run again.
   No page errors, no sideways scroll; while the light is on its way the line gives no verdict; before Check the picture's label holds nothing of the answer.
 - Looked at: 390, 768 and 1440 in light and dark, also 320 and 1024.
+
+## Review (independent, 2026-12-30): PASS
+- Model written again from the retina up: 90,624 states (every cover, cut and degree, eyes still and free) and 18,000 problems solved again, 0 disagreements.
+- Fixed: the line under the picture was wrong when a thing stood on the dot and a cut or cover took one half of it (it said "is on the left" or "on the right", "the nose blocks the other one"),
+  and with two things, one of them on the dot ("both things stand on the same side"). 9,216 two-thing states read again: none left.
+- Slow drags across the whole desk in all six cases at 390, 768 and 1440: the candle stays under the finger, and the light runs on when the line grows. Shots at three widths, light and dark, seen: a real scene, at the flagship's level.
+- Sources opened (as page summaries): NBK220 (90 and 100 degrees outward, 60 past the nose, the outer 30 one eye only), the Michigan page, Pinto 2017. They say what the tool says.
+- Not blocking: on a phone the first cue covers the left eye until the candle is touched.
 
 ## Open
 - No real phone, screen reader or student. On a phone the picture is about 640 px tall.

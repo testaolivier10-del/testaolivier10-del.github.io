@@ -72,7 +72,7 @@
     if(!t) return 'Nobody here cares who lives next door. But [[d|' + D + ']]. Let the years pass.';
     if(end === 'stays' || t <= END) return 'After ' + t + (t === 1 ? ' year ' : ' years ') + a + ' share a flag, and nobody wished for it. [[d|' + { law: 'The law', deed: 'The deeds', loan: 'The lenders' }[door] + ']] let orange flags leave Oak Side but not come back.';
     var now = 'The rule ended in year 20, at ' + pct(s20) + '. In year ' + t + ' it is ' + a + '. '; if(end === 'gap') return now + 'Orange families could not buy when Oak Side was cheap. Now few can pay, so the map outlives the rule.';
-    return now + (s < s20 - 0.03 ? 'With no wishes and no money gap a town mixes again. Real cities did not, so more than the old rule held them.' : 'Few have moved since, so the map changes slowly.');
+    return now + (s < s20 - 0.03 ? 'With no wishes and no money gap a town mixes again. Real cities mix far more slowly, so more than the old rule holds them.' : 'Few have moved since, so the map changes slowly.');
   }
 
   /* ================================================================ Test yourself */

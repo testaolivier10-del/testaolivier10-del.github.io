@@ -56,7 +56,7 @@
   var DATA = {
     flicker: { none: 0.9, main: 4.7, back: 10.9, who: 'Rensink, O’Regan and Clark, 1997' },
     beck: { who: 'Beck, Levin and Angelone, 2007', a: 'Not told to look for a change', say: 83, do: 38 },
-    told: { who: 'Beck, Levin and Angelone, 2007', a: 'Told to look for a change', say: 71, do: 78 },
+    told: { who: 'Beck, Levin and Angelone, 2007', a: 'Told to look: share of the changes', say: 71, do: 78 } /* shares of trials, not of people: 20 of 22 people (91%) were right on most of their trials */,
     levin: { who: 'Levin and others, 2000', a: 'Changes in short films and real life', say: 83, do: 11 }
   };
 
@@ -128,7 +128,7 @@
       else if(k === 'plain'){ A = cap(L(c)) + ' changes in plain sight, right where the action is'; B = cap(L(m)) + ' changes in plain sight, in the background'; win = 2; S2 = [c, m]; sol = ['Nothing covers either change, so each one pulls the eyes at once.', 'In the 1997 study both took about 0.9 s, with no clear difference.']; }
       else if(k === 'told'){ A = 'During a blink, ' + L(any) + ' changes, and the viewer was told to watch it'; B = 'During a blink, ' + L(any) + ' changes, and the viewer was told nothing about where'; win = 0; sol = ['Both are covered by the blink.', 'Whoever knows where to look has attention there already.']; }
       else if(k === 'fade'){ A = cap(L(any)) + ' changes in plain sight, all at once'; B = cap(L(any)) + ' changes in plain sight, slowly, over 12 seconds'; win = 0; sol = ['A sudden change makes a jump that pulls the eyes.', 'A slow one makes no jump, so it can be missed though nothing covers it.']; }
-      else { A = 'Viewers are told that something will change, and look for it'; B = 'Viewers are told nothing about a change'; win = 0; sol = ['Looking for a change helps a lot.', 'In a 2007 study 78% found it when they looked for it, and 38% when nobody had told them.']; }
+      else { A = 'Viewers are told that something will change, and look for it'; B = 'Viewers are told nothing about a change'; win = 0; sol = ['Looking for a change helps a lot.', 'In a 2007 study 91% of the people who looked for it found it on most tries. Of those nobody had told, 38% did.']; }
       if(flip){ var z = A; A = B; B = z; S2 = [S2[1], S2[0]]; if(win < 2) win = 1; }
       var key = ['a', 'b', 'same'][win], aim = k === 'aim';
       return base('faster', { answer: key, practice: '3', level: 'apply', diff: 2, factor: k, spots: S2, demo: 'pair', text: (aim ? 'Who notices the change more often?' : 'Which change do people find sooner, on average?'), todo: 'Two cases, one difference between them.',
@@ -137,14 +137,14 @@
         hints: ['What is the one difference between the two cases?', 'A sudden change in plain sight pulls the eyes. Everything else needs a search, and a search starts with what seems important.'], solution: sol });
     },
     chart: function(r){
-      var k = r.pick(['gap', 'gap', 'count', 'count', 'miss', 'more', 'times', 'times']), d = r.pick(['beck', 'levin', 'told']), D = DATA[d], N = r.pick([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]), key, text, unit, slips, sol, F = DATA.flicker, board;
+      var k = r.pick(['gap', 'gap', 'count', 'count', 'miss', 'more', 'times', 'times']), d = r.pick(['beck', 'levin', 'told']), D = DATA[d], N = r.pick([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1200, 1500, 2000]), key, text, unit, slips, sol, F = DATA.flicker, board; if(d === 'told' && k !== 'gap'){ d = 'beck'; D = DATA[d]; }
       if(k === 'times'){
         var p = r.pick([['back', 'none'], ['main', 'none'], ['back', 'main']]), nm = { none: 'with nothing hiding the change', main: 'with a blink, for the main things', back: 'with a blink, for the background' }, a = F[p[0]], b = F[p[1]], sub = r() < 0.4;
         board = { title: 'Average time to find the change', who: F.who, unit: 's', max: 12, bars: [{ t: 'Nothing hides it', v: F.none }, { t: 'A blink, main thing', v: F.main }, { t: 'A blink, background', v: F.back }] };
         key = sub ? +(a - b).toFixed(1) : Math.round(a / b * 10) / 10; unit = sub ? 'seconds' : 'times'; text = sub ? 'How many seconds longer did viewers need ' + nm[p[0]] + ' than ' + nm[p[1]] + '?' : 'How many times as long did viewers need ' + nm[p[0]] + ' as ' + nm[p[1]] + '? Round to one decimal.';
         slips = [{ v: sub ? Math.round(a / b * 10) / 10 : +(a - b).toFixed(1), w: sub ? 'That is how many times as long. The question asks for the difference.' : 'That is the difference in seconds. For “times as long”, divide.' }, { v: a, w: 'That is the longer time itself. Compare it with the other one.' }, { v: Math.round(b / a * 10) / 10, w: 'You divided the shorter time by the longer one. Turn it around.' }]; sol = [sub ? M.fixed(a, 1) + ' − ' + M.fixed(b, 1) + ' = ' + M.fixed(key, 1) + ' seconds.' : M.fixed(a, 1) + ' ÷ ' + M.fixed(b, 1) + ' is about ' + M.fixed(key, 1) + '.', 'The things were easy to see. What took time was the search.'];
       } else {
-        board = { title: D.a, who: D.who, unit: '%', max: 100, bars: [{ t: 'Said they would notice', v: D.say }, { t: 'Did notice', v: D.do }] };
+        board = { title: D.a, who: D.who, unit: '%', max: 100, bars: d === 'told' ? [{ t: 'Expected to find', v: D.say }, { t: 'Did find', v: D.do }] : [{ t: 'Said they would notice', v: D.say }, { t: 'Did notice', v: D.do }] };
         var hi = Math.max(D.say, D.do), lo = Math.min(D.say, D.do), over = D.say > D.do;
         if(k === 'gap'){ key = hi - lo; unit = 'points'; text = 'By how many percentage points did people ' + (over ? 'expect too much of themselves?' : 'do better than they expected?'); slips = [{ v: Math.round(100 * (hi - lo) / lo), w: 'That is a change in percent. Percentage points are a plain difference.' }, { v: hi + lo, w: 'You added the two. The question asks how far apart they are.' }]; sol = [hi + '% − ' + lo + '% = ' + key + ' points.', over ? 'People expect to notice far more than they do.' : 'When people look for a change, what they expect and what happens are close.']; }
         else if(k === 'count'){ key = D.do * N / 100; unit = 'people'; text = 'If ' + N + ' people had taken part and the same share noticed, how many would have noticed the change?'; slips = [{ v: D.say * N / 100, w: 'That is how many would say they would notice. Take the other bar.' }, { v: (100 - D.do) * N / 100, w: 'That is how many would miss it.' }]; sol = [D.do + '% of ' + N + ' is ' + M.fixed(D.do / 100, 2) + ' × ' + N + ' = ' + key + '.', 'The other ' + (N - key) + ' would miss it.']; }

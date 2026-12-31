@@ -1,7 +1,7 @@
 # Tools v2: Introductory Psychology Change Blindness Lab (brief and build notes)
 
 Status file for `intropsychology/tools/change-blindness-lab.html` (Chapter 4, topic attention-perception; Premium). Standard:
-`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 4. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 4. Built 2026-12-30; reviewed 2026-12-30: **PASS** (see Review).
 
 ## The one main idea
 **We miss big changes when something hides the moment of change.**
@@ -49,6 +49,14 @@ Ours, not measured: which things count as main and which as background; the wago
 - `scripts/tools-v2/change-blindness-lab-sweep.mjs`: 320, 390, 768, 1024 and 1440, 768 dark, a phone on its side (844 and 667), 390 and 1440 dark with motion off: 1,386 checks, no problems.
   Every cover, taps beside and on the thing, keys, the calm version, three problems of each kind. No page errors, no sideways scroll.
 - Looked at: 390, 768 and 1440 in light and dark, also 320 and 1024.
+
+## Review (independent, 2026-12-30): PASS
+- **Flashes measured again** with the reviewer's own code: the page's clock stepped by hand, each frame at 30 a second read on 2,160 fields, luminance change of 0.1 or more with the darker side under 0.8, and saturated red apart; every
+  changing thing under nothing, blink and cut (every fifth one under wagon and fade), 390 and 1440. Most in any second: nothing 1, blink 2, wagon 2, cut 1.5, fade 1, the card 1 in a single field. The limit is 3.
+- Fixed: a reader who tapped six times a second on all the buttons could make 4 flashes, and a held Enter key could do more. The buttons now take four taps a second at most; measured again at 2.5 to 15 taps a second: 3 at most.
+- Fixed: Beck 2007's 71 and 78% are shares of trials, not of people (of people, 20 of 22 were right on most tries: 91%). The board says so, the number is no longer turned into people, and "What is found faster?" compares 91% with 38%.
+- 15,000 problems solved again: 0 disagreements. Rensink 1997, Simons 2000, Beck 2007 and WCAG 2.3.1 opened (as page summaries): all other numbers stand. The round, its clock and its thing survive a line that grows.
+- Thin, not blocking: "What would help?" has 10 cases, "Read the results" about 47 different problems.
 
 ## Open
 - No person has tried it. How long real readers take in our street is unknown. The sweep cannot judge how hard a change is.

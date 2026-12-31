@@ -113,6 +113,8 @@
     var cause = K.cause({ label: 'What happened' }), why = el('div', 'cb-why'); why.appendChild(cause.el);
     var live = el('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite');
     [head.el, row, scene, below, why, live].forEach(function(x){ stage.appendChild(x); });
+    // SAFETY: each of these buttons can brighten or dim the street, so they answer at most four times a second (a held Enter key repeats 30 times)
+    var taps = []; stage.addEventListener('click', function(e){ if(!e.target.closest('.cb-sb, .cb-t, .cb-p')) return; var n = performance.now(); taps = taps.filter(function(t){ return n - t < 1000; }); if(taps.length > 3){ e.stopPropagation(); e.preventDefault(); return; } taps.push(n); }, true);
     var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 300); }
     function use(w){ T.event('intropsychology-tool-use', { tool: SLUG, what: w }); }
 

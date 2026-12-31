@@ -7,8 +7,8 @@
 | `crime-count-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (one small fix) (`docs/tools-v2-crime-count-lab-brief.md`) |
 | `third-variable-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (three small fixes) (`docs/tools-v2-sgy-third-variable-lab-brief.md`) |
 | `income-wealth-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (five fixes) (`docs/tools-v2-income-wealth-lab-brief.md`) |
-| `mobility-ladder-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-mobility-ladder-lab-brief.md`) |
-| `neighborhood-moves-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-neighborhood-moves-lab-brief.md`) |
+| `mobility-ladder-lab` | Built 2026-12-30, reviewed 2026-12-30: **PASS** (`docs/tools-v2-mobility-ladder-lab-brief.md`) |
+| `neighborhood-moves-lab` | Built 2026-12-30, reviewed 2026-12-30: **PASS**, history now on the first screen of a phone too (`docs/tools-v2-neighborhood-moves-lab-brief.md`) |
 
 **For the next builder.** `sgy-tools.js`, `sgy-tool-math.js` and the validator frame work as forked; nothing in them needed a change. Fixed: `scripts/preview-sociology.sh` (its default
 chapter was one of Genetics, and it stopped because an unpublished course has no path file). Added: `"cast": true` on a tool in `sociology/data/pages.json` loads `assets/course/people/cast.js`, so a tool can
