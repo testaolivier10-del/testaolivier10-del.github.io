@@ -782,7 +782,7 @@ ${tail({ depth, section: 'exams', extra: ['hph-expr.js', 'hph-math.js', 'hph-cal
     // Shared helpers, then this tool's own model (HphMath.<camelSlug>),
     // then the framework and the tool (docs/humanphysiology-architecture.md, Tools).
     const lib = f => existsSync(join(ROOT, 'humanphysiology', 'assets', f)) ? [f] : [];
-    const extra = ['hph-questions.js', ...lib('tools/hph-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/hph-tools.js', ...lib('tools/hph-plot.js'), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
+    const extra = ['hph-questions.js', ...lib('tools/hph-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/hph-tools.js', ...lib('tools/hph-plot.js'), ...(t.body ? lib('tools/hph-body.js') : []), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
     const body = `
 ${bodyOpen(` data-app="tool-${t.slug}"`)}
 ${toolBand({ key: 'humanphysiology', up: '../../', slug: t.slug, title: t.name, hand: esc(t.lede || t.tag || t.blurb), lede: esc(t.desc), backHref: '../tools.html',

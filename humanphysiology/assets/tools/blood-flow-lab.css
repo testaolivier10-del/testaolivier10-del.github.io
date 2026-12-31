@@ -1,0 +1,47 @@
+/* Blood Flow Lab (humanphysiology/assets/tools/blood-flow-lab.js). OWNED BY THIS TOOL ONLY.
+   Red is arteries and bright blood, blue is veins and dark blood; gold is more than usual, light blue less. */
+.bf-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .bf-stage{flex:1;}
+.bf-stage [hidden]{display:none !important;}
+.bf-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#22313F;font-family:var(--font-ui);}
+.bf-svg{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.bf-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.bf-row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;flex:none;} .bf-pre{display:flex;flex-wrap:wrap;gap:7px;} .bf-hold{display:flex;align-items:center;gap:6px;}
+.bf-hl{font:800 14.5px var(--font-ui);color:var(--ink);margin-right:4px;}
+.bf-b,.bf-h{min-height:44px;padding:0 15px;margin:0;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:900 14.5px/1.1 var(--font-ui);cursor:pointer;touch-action:manipulation;} .bf-b:hover,.bf-h:hover{border-color:var(--cink);} .bf-b:focus-visible,.bf-h:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bf-b[aria-pressed="true"],.bf-h[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);color:var(--cink);}
+/* a knob on its rail, one for each organ: white in both themes, as the picture keeps its colors */
+.bf-scene .bf-knob.is-quiet .tk2-dot{width:27px;height:27px;background:#fff;color:#7A2430;box-shadow:0 0 0 3px #7A2430,0 2px 7px rgba(0,0,0,.5);} .bf-scene .bf-knob .tk2-dot .tk2-i{width:15px;height:15px;} .bf-scene .bf-knob.is-quiet .tk2-ar{display:block;} .bf-scene .bf-knob.is-focus .tk2-dot{box-shadow:0 0 0 3px #7A2430,0 0 0 6px #fff;}
+/* Test yourself */
+.bf-num{display:flex;flex-direction:column;gap:5px;} .bf-l{font:800 14px var(--font-ui);color:var(--ink);}
+.bf-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.bf-in input{width:140px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.bf-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .bf-num.is-no input{border-color:var(--bad);} .bf-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.bf-q,.bf-form,.bf-msg,.bf-act{display:flex;flex-direction:column;gap:12px;}
+.bf-msg:empty,.bf-act:empty,.bf-sol:empty,.bf-q:empty,.bf-below:empty{display:none;}
+.bf-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.bf-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.bf-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.bf-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.bf-op:hover{border-color:var(--cink);} .bf-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .bf-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.bf-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .bf-op input{color-scheme:dark;}
+.bf-op.is-no{border-color:var(--bad);} .bf-op.is-ok{border-color:var(--good);} .bf-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.bf-below .tk2-ok-t{margin-top:4px;} .bf-below .bf-msg:has(.tk2-ok-t) ~ .bf-form .bf-ops{display:none;}
+.bf-check{align-self:flex-start;min-width:130px;} .bf-check[hidden]{display:none;}
+.bf-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .bf-msg .tk2-ok-t{margin:0;}
+.bf-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.bf-act .tk2-btn{align-self:stretch;} .bf-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.bf-ref p{margin:0 0 10px;} .bf-ref h3{margin:16px 0 8px;}
+.bf-why{flex:none;min-height:66px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .bf-why .is-r{--cz-ink:#A8321A;} .bf-why .is-p{--cz-ink:#B1121C;} .bf-why .is-o{--cz-ink:#7A5200;}
+:root[data-theme="dark"] .bf-why .is-r{--cz-ink:#FFB59E;} :root[data-theme="dark"] .bf-why .is-p{--cz-ink:#FF9FA6;} :root[data-theme="dark"] .bf-why .is-o{--cz-ink:#FFD479;}
+@media (max-width:1279px) and (min-width:641px){ .bf-row{gap:6px 8px;} .bf-pre{gap:5px;} .bf-b,.bf-h{padding:0 11px;font-size:13.5px;} .bf-hl{font-size:13.5px;} }
+@media (min-width:1000px){ .ls-root .bf-scene{min-height:500px;} }
+@media (min-width:1000px) and (max-height:820px){ .ls-root .bf-scene{min-height:400px;} }
+@media (max-width:640px){
+  .bf-scene{border-radius:14px;min-height:0;} .bf-pre{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;flex:1 1 100%;} .bf-b{padding:2px 4px;font-size:13.5px;border-radius:14px;grid-column:span 2;} .bf-b:nth-child(n+4){grid-column:span 3;} .bf-hold{flex:1 1 100%;} .bf-h{flex:1 1 auto;padding:0 8px;font-size:13.5px;} .bf-hl{font-size:13px;margin-right:0;} .bf-why{min-height:132px;}
+}
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and four answers hid the Check button in it. */
+@media (max-width:999px){ .tk2-qs .ls-dock{max-height:none;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

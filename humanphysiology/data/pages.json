@@ -1,5 +1,5 @@
 {
- "about": "The Human Physiology app pages. scripts/build-humanphysiology.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in humanphysiology/assets/<script>, which mounts into #app. premium names the Premium feature (HphCore gates it). tools[] are the trainers of docs/humanphysiology-spec.md section 5: page humanphysiology/tools/<slug>.html, script humanphysiology/assets/tools/<slug>.js, model humanphysiology/assets/tools/math/<slug>.js (HphMath.<camelSlug>), content humanphysiology/data/tools/<slug>.json, validator scripts/lib/humanphysiology-tool-checks/<slug>.mjs, test scripts/test/humanphysiology-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; cross-builder and chi-square-lab carry none and are free (spec section 5).",
+ "about": "The Human Physiology app pages. scripts/build-humanphysiology.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in humanphysiology/assets/<script>, which mounts into #app. premium names the Premium feature (HphCore gates it). tools[] are the trainers of docs/humanphysiology-spec.md section 5: page humanphysiology/tools/<slug>.html, script humanphysiology/assets/tools/<slug>.js, model humanphysiology/assets/tools/math/<slug>.js (HphMath.<camelSlug>), content humanphysiology/data/tools/<slug>.json, validator scripts/lib/humanphysiology-tool-checks/<slug>.mjs, test scripts/test/humanphysiology-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; blood-flow-lab carries none and is free. \"body\": true loads the shared drawings, assets/tools/hph-body.js.",
  "apps": [
   {
    "slug": "practice",
@@ -83,5 +83,19 @@
    "css": "pages/pages.css"
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "slug": "blood-flow-lab",
+   "kind": "simulator",
+   "name": "Blood Flow Lab",
+   "title": "Blood Flow Lab",
+   "topic": "blood-flow-resistance",
+   "blurb": "Open or shut one organ’s arterioles and watch all the others.",
+   "lede": "Open or shut one organ’s arterioles and watch all the others.",
+   "desc": "See why one organ changes the whole circulation: open or shut the arterioles of six organs side by side, watch resistance, pressure and output follow, then practice.",
+   "studio": true,
+   "kit2": true,
+   "body": true
+  }
+ ]
 }
