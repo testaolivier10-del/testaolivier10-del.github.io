@@ -19,3 +19,8 @@
 ## Immunology chapters 6 to 9 (source checker, 2026-12-30)
 - `il2-clonal-expansion` 14 says "low dose" rapamycin gave more memory T cells in mice. A review confirms the effect, not the dose: check the abstract of Araki 2009 (Nature).
 - `b-cell-development-stages` notes: B cells "less than about 2%" of lymphocytes without BTK. Check NCBI Bookshelf NBK549865, which blocked the checker.
+
+## Human Physiology chapters 10 to 13 (source check, 2026-12-30)
+- 10.4 set 3 (Eli): ACTH recovers before cortisol after a year of treatment. No human source was opened that states the order; confirm it, or reword items 9 and 10.
+- 10.2 set 2 (rats): vasopressin back at 75% two months after the posterior lobe was removed. Invented data on a real effect; no source opened.
+- 11.7 ABO mismatch in pregnancy: "mostly mild" here, "does not cause" the disease in the Merck Manual. Choose the wording.
