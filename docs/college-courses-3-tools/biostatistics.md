@@ -11,7 +11,7 @@ All patients, animals and studies in the tools are invented and "?" says so. No 
 | `shuffle-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (every deal of all five examples enumerated again and matched to the digit; 2,400 problems re-solved with 0 disagreements; sweep 2,160 checks and 9 tests pass). Brief: `docs/tools-v2-shuffle-lab-brief.md` |
 | `odds-lab` | Built 2026-12-31; independent review 2026-12-31: **PASS** (all seven kinds redone over 2,800 problems, 0 disagreements; two fixes by the reviewer: the labels, pills, pegs and line ran ahead of the birds, and a wrong-answer reason that answered another question). Brief: `docs/tools-v2-odds-lab-brief.md` |
 | `cutoff-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS** (4,000 problems solved again; one key and one kind of feedback fixed). Brief: `docs/tools-v2-cutoff-lab-brief.md` |
-| `many-tests-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-many-tests-lab-brief.md` |
+| `many-tests-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS** (3,500 problems solved again, no wrong key; two small faults fixed). Brief: `docs/tools-v2-many-tests-lab-brief.md` |
 | `f-ratio-lab`, `interaction-lab` | **Dropped 2026-12-31** (lead's decision): the evidence that students struggle is thin for the first and mixed for the second, where a study found moving graphs no easier. Their plans stay below in case better evidence turns up |
 
 All six picks that stand are built. `cutoff-lab.js` has rendered people with dyed shirts and an outline, and a ROC curve; `many-tests-lab.js` has drawers, stakes under a beam, a field of 100 plants, and real buttons laid over a canvas.

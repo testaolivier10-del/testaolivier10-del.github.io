@@ -47,3 +47,12 @@ All data invented. “?” says that real tests are often linked, which lowers t
 ## Files
 `biostatistics/assets/tools/many-tests-lab.js`, `.css`, `math/many-tests-lab.js`, `biostatistics/data/tools/many-tests-lab.json`, `scripts/lib/biostatistics-tool-checks/many-tests-lab.mjs`,
 `scripts/test/biostatistics-tool-many-tests-lab.test.mjs`, `scripts/tools-v2/many-tests-lab-sweep.mjs`, `assets/covers/tools/biostatistics/many-tests-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+By an agent that did not build it, in Chrome at 390 (touch, light and dark) and 1440 (light and dark).
+- **Model redone** with separate code: the t-test of 780 drawers with an own t distribution (largest difference 3e-11), 5.2% of 7,980 null p-values below 0.05, Bonferroni, Holm and Benjamini-Hochberg on 4,000 random lists and on the four examples: 0 disagreements.
+- **3,500 problems, 500 of each kind, solved from their words: no wrong key.** One fault fixed: in *At least one* with few tests or a small α, adding up α came so close (10 against 9.75%) that this very mistake was marked right. Such numbers are no longer drawn.
+- **Fixed, rule 14:** after *What is on the list?* the legend counted plants (30 found, 3 false alarms) while the solution counted tests (60 and 5). It counts tests now.
+- `many-tests-lab-sweep.mjs`: 390 and 1440, light, and dark with reduced motion: 1,274 checks each, 0 problems. The 8 tests pass. All four steps of the tour, a drawer by touch and by Enter.
+- The picture is at the level of the flagship; the headline, then "every pot got plain water", is the idea in one act.
+- Not blocking: on a phone the "false alarm" band covers the name of that drawer.
