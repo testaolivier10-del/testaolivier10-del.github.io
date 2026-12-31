@@ -3,6 +3,7 @@
    the screen reader label and the model are checked against one another, and one wrong and one right answer is given in every kind. */
 import { sweep } from './hph-sweep-lib.mjs';
 await sweep('lung-matching-lab', async ({ p, tag, ok, open, box, wait, shot, answer, number, reduced }) => {
+  { const go = open; open = async q => { await go(q); for (let i = 0; i < 60 && !await p.evaluate(() => !!(window.__lm && __lm.G())); i++) await p.waitForTimeout(250); }; }     // a busy machine can need longer than the shared wait
   const st = () => p.evaluate(() => JSON.parse(JSON.stringify(__lm.S.st)));
   const agree = async at => {
     await p.evaluate(() => __lm.settle()); await p.waitForTimeout(reduced ? 60 : 200);

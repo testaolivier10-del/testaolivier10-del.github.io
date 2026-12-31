@@ -45,10 +45,12 @@ Oxygen content (both ways round), mix two streams, the mixture's saturation, how
 - `node scripts/check-humanphysiology-content.mjs`: 0 failing for this tool (the only failure in the course is another builder's `heart-loop-lab`, whose validator is not written yet).
 - Screenshots at 390, 768 and 1440 in light and dark, looked at: `/tmp/lm-shots`, `/tmp/lm-dark`, `/tmp/lm-red`, `/tmp/lm-land`.
 
+## Redrawn 2026-12-31
+The scene was redrawn (model, problems and controls unchanged): two drawn lungs in a chest that breathe, each cut open over one cluster of air sacs with a capillary along the walls whose tint and cells brighten as they pass, a plug of mucus or a clot where the case has one, and one vein where the two colors mix; an oxygen pair in the sacs is 10 mmHg, and twice the blood is twice the cells. The curve's names hang below it on leader lines, and the cue sits beside its knob. Sweep at 390, 768, 1024, 1440, dark, reduced and a phone on its side: 0 problems.
+
 ## Open
 - Two halves only. A third would show the spread of a real lung but would crowd the picture and double the controls.
 - In Test yourself the picture keeps the student's own case (with a pill that says so) except where the problem carries a lung of its own.
-- The first cue sits over the arterial reading on a phone until the first touch.
 - No real phone, no screen reader, no student.
 
 ## Files
