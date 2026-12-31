@@ -1,7 +1,7 @@
 # Tools v2: Biostatistics Shuffle Lab (brief and build notes)
 
 Status file for `biostatistics/tools/shuffle-lab.html` (Chapter 10, topic permutation-tests, also p-value-meaning and p-value-misreadings; Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-3-tools/biostatistics.md`, pick 3. Built 2026-12-31; waiting for the independent review.
+Plan and evidence: `docs/college-courses-3-tools/biostatistics.md`, pick 3. Built 2026-12-31. **Independent review 2026-12-31: PASS**, no fixes needed (see "Independent review" below).
 
 ## The one main idea
 **A p-value is how often chance alone does this well.**
@@ -40,6 +40,25 @@ The student drags what the feed adds, not single plants: the same plants then sh
 ## Open
 - No real phone, screen reader or student. On a phone tiles of a full pile are about 3 px wide.
 - "Which pile" shows idealized piles, not counted ones; the real pile appears after the answer.
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS, no fixes needed
+Driven as a new student at 320, 390, 768, 1024, 1440 and a phone on its side: Shuffle, 100 more, Every deal, Start over, the feed knob, both ways and only taller,
+all five examples and all six question kinds. No page or console error, nothing scrolls sideways, the first cue touches no control at any width, and Check sits on
+the first screen in every kind. The tool's own sweep (2,160 checks at 390, 768, 1024 and 1440) and its 9 tests pass.
+
+**Model redone.** The reviewer listed every deal independently (C(16,8) = 12,870 of them, and C(6,3) = 20 for the small example) and got each of the brief's five
+examples to the digit: the feed that adds 4 cm gives 414 hits of 12,870, p = 0.032; the same plants with no feed 0.888; wild scatter at the same 4.4 cm gap 0.348;
+three against three 0.100, which is the smallest it can be; one odd plant 0.719. The picture agrees with that count: the gates stand at ±4.4 cm and the tails it
+colours hold the 414.
+
+**Problems redone.** 2,400 problems were re-solved from their own data with separate code: p from the pile, the exact p with every deal enumerated (`all`), the
+smallest possible p as 2/C(n, n₁) two-sided and 1/C one-sided (`least`), the gap and SD behind each drawn pile (`which`), the one right sentence about what p means
+(`mean`), and the direction each change moves p (`change`). 0 disagreements.
+
+**Sources to open.** None opened by the reviewer tonight (no page reads were available). StatKey, Rossman/Chance, Windish 2007 and Tintle 2012 are taken on the
+builder's and planner's word; no number in the tool rests on them, and the notes' own two examples (snails 4/20, hens 8/462) are pinned by the tests.
+
+**Not blocking, for a later round.** The pile of a full deal set is about 3 px a tile on a phone, as the brief says; "Which pile" still shows idealised piles.
 
 ## Files
 `biostatistics/assets/tools/shuffle-lab.js`, `.css`, `math/shuffle-lab.js`, `biostatistics/data/tools/shuffle-lab.json`, `scripts/lib/biostatistics-tool-checks/shuffle-lab.mjs`,

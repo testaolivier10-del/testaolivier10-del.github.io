@@ -8,7 +8,7 @@ All patients, animals and studies in the tools are invented and "?" says so. No 
 | --- | --- |
 | `survival-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (KM, median, shortcuts and expected share re-implemented and about 2,200 problems re-solved with 0 disagreements; sweep 748 checks and 11 tests pass). Brief: `docs/tools-v2-survival-lab-brief.md` |
 | `true-n-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (its table simulated again from scratch and reproduced cell by cell; 1,272 problems re-solved with 0 disagreements; sweep 1,004 checks and 10 tests pass). Brief: `docs/tools-v2-true-n-lab-brief.md` |
-| `shuffle-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-shuffle-lab-brief.md` |
+| `shuffle-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (every deal of all five examples enumerated again and matched to the digit; 2,400 problems re-solved with 0 disagreements; sweep 2,160 checks and 9 tests pass). Brief: `docs/tools-v2-shuffle-lab-brief.md` |
 | `odds-lab` | Built 2026-12-31; independent review 2026-12-31: **PASS** (all seven kinds redone over 2,800 problems, 0 disagreements; two fixes by the reviewer: the labels, pills, pegs and line ran ahead of the birds, and a wrong-answer reason that answered another question). Brief: `docs/tools-v2-odds-lab-brief.md` |
 | `cutoff-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-cutoff-lab-brief.md` |
 | `many-tests-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-many-tests-lab-brief.md` |
