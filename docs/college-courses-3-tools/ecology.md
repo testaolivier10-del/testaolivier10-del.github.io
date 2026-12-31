@@ -11,7 +11,8 @@ LevlPrep's own tools were compared by reading their code and briefs, not by driv
 | --- | --- |
 | `food-web-routes-lab` | Built 2026-12-31; waiting for the independent review. `docs/tools-v2-food-web-routes-lab-brief.md` |
 | `crowding-lab` | Built 2026-12-31 (Premium); waiting for the independent review. `docs/tools-v2-crowding-lab-brief.md` |
-| the other five | Planned |
+| `pool-lab` | Built 2026-12-31 (Premium); waiting for the independent review. `docs/tools-v2-pool-lab-brief.md` |
+| the other four | Planned |
 
 ## The picks, in build order
 
