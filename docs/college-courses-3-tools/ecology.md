@@ -10,7 +10,7 @@ LevlPrep's own tools were compared by reading their code and briefs, not by driv
 | Tool | State |
 | --- | --- |
 | `food-web-routes-lab` | Built 2026-12-31; waiting for the independent review. `docs/tools-v2-food-web-routes-lab-brief.md` |
-| `crowding-lab` | In work |
+| `crowding-lab` | Built 2026-12-31 (Premium); waiting for the independent review. `docs/tools-v2-crowding-lab-brief.md` |
 | the other five | Planned |
 
 ## The picks, in build order
@@ -155,9 +155,9 @@ ended about 15% below the best stock. The author puts it down to misread feedbac
   `ecology/assets/eco.css` still had the Genetics color (slate mauve) on every page and in every plot; it is now the course's own teal, as in `assets/theme.css`. `eco-tools.js`, `eco-plot.js` and `eco-tool-math.js`
   are the same as Evolution's and needed nothing. `eco-pedigree.js` stays: the content check and `ecology-mathlib.mjs` load it, tool pages do not.
 - **New: `ecology/assets/tools/eco-art.js`** (`EcoArt`): 28 animals and plants on a canvas (otter, urchin, kelp, fish, eagle, hawk, skunk, sea star, mussel, seaweed, limpet, crayfish, snail, pondweed,
-  algae, snake, frog, rabbit, mouse, grasshopper, spider, grass, clover, berries, and the rendered fox, deer, wolf and pig). `"art": true` in the tool's `pages.json` entry loads it.
+  algae, snake, frog, rabbit, mouse, grasshopper, spider, grass, clover, berries, and the rendered fox, deer, wolf and pig). Added with tool 2: sparrow, flying sparrow, nest bush. `"art": true` in the tool's `pages.json` entry loads it.
 - Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-ecology.sh food-webs-energy,population-growth`, then copy changed files under `ecology/assets/tools/` into that folder; rebuild only when data or `pages.json` change.
-- Tools 2, 4, 5 and 6 share one habit: let go and the state walks to where the rates push it. Build it well in `crowding-lab` and copy it.
+- Tools 2, 4, 5 and 6 share one habit: let go and the state walks to where the rates push it. It is in `crowding-lab.js`: `step` and `letGo` (drag, let go, exact curve in between, a pause after arrow keys, motion off jumps).
 - Animals: `docs/scene-fx.md` and `scripts/scene-art/animals.py` first; draw only what is missing.
 - Never state the answer in a preset's name inside Test yourself (presets such as "both stay" belong to Explore).
 
