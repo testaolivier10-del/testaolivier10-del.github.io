@@ -354,6 +354,8 @@
       if(!j) return cause.say(st.pick ? 'You have hold of [[v|' + st.pick + ']]. Tap a second segment, and RAG will take the two signals if one has a spacer of 12 and the other 23.' :
         'The locus as you inherited it: V, D and J segments, each with its own signal, and the constant exons at the end. Tap one segment, then another.');
       var made = j.made;
+      // while the cut, the circle and the seam are still being drawn, the line says only what is happening
+      if(st.anim) return cause.say('RAG has hold of the two signals of [[v|' + j.left + ']] and [[v|' + j.right + ']]: it is cutting, the DNA between them is leaving as a circle, and the seam is being built base by base.');
       var line = 'RAG held the two signals, the DNA between them left as a circle, and ' + j.left + ' was joined to ' + j.right + '. ' +
         (made.pL || made.pR ? 'The untrimmed end' + (made.pL && made.pR ? 's gave ' : ' gave ') + '[[p|' + (made.pL + made.pR).length + ' P nucleotides]], ' : 'Both ends were trimmed, so there are [[p|no P nucleotides]], ') +
         (made.n.length ? 'TdT added [[n|' + made.n.length + ']], ' : 'TdT added [[n|none]], ') +
@@ -418,7 +420,7 @@
         var L = lay(w, h), boxes = L.boxes;
         var now = performance.now ? performance.now() : Date.now();
         var ph = st.anim ? clamp((now - st.animAt) / (still ? 1 : 2200), 0, 1) : 1;
-        if(st.anim && ph >= 1){ st.anim = 0; }
+        if(st.anim && ph >= 1){ st.anim = 0; if(!S.q) paintCause(); }   // the result line waits for the joint to be built (rule 14)
         if(st.anim && !still) FC.kick();
         // ---- the chromosome this stretch was cut out of, with the zoom lines down to the locus
         if(L.rows === 1 && L.y - L.uh > 78 && w > 420){
@@ -597,8 +599,11 @@
     var cue = K.cue(layer, { key: 'imm-vj', text: 'Tap a segment, then another', side: 'below',
       at: function(){
         if(!G) return [0, 0];
-        var w = G.box[2], h = G.box[3] - G.foot, L = lay(w, h), b = L.boxes[0];
-        return [G.box[0] + b.cx, G.box[1] + b.y + b.h / 2];
+        var w = G.box[2], h = G.box[3] - G.foot, L = lay(w, h), b = L.boxes[0], low = 0;
+        // under the lowest row, never over the segments themselves: on a narrow screen the locus wraps and "below the
+        // first segment" used to land on the row beneath it, covering the very buttons the cue asks you to tap
+        L.boxes.forEach(function(x){ low = Math.max(low, x.y + x.h); });
+        return [G.box[0] + b.cx, G.box[1] + low + 2];
       } });
     var tour = K.tour({ key: 'imm-vj', label: 'Show me how', steps: [
       { id: 'pick', text: 'Tap one segment, then another. RAG holds one signal with a 12 spacer and one with a 23, and nothing else: try V to J on the heavy chain and see.', target: function(){ return hits.firstChild; } },

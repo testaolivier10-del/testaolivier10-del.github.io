@@ -162,7 +162,8 @@
   ];
   function base(type, topic, practice, level){ return { type: type, topic: topic, practice: practice, level: level, hints: [], solution: [] }; }
   function shuffle(r, list){ var a = list.slice(), i, j, z; for(i = a.length - 1; i > 0; i--){ j = r.int(0, i); z = a[i]; a[i] = a[j]; a[j] = z; } return a; }
-  function opts(r, list){ return shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.why, ok: !!o.ok }; }); }
+  // a why is the reason an option is wrong, so the right one never carries one (it would read as its opposite)
+  function opts(r, list){ return shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.ok ? '' : o.why, ok: !!o.ok }; }); }
   function pickOk(q){ q.answer = q.options.filter(function(o){ return o.ok; })[0].id; return q; }
 
   /* a legal pair to build a joint from: kappa joins V to J, the heavy chain joins V to D or D to J */
@@ -245,11 +246,11 @@
     q.unit = ask === 'count' ? 'cells' : '%'; q.tol = 0.02;
     q.text = 'A developing cell can try its locus on one chromosome and, if that fails, on the other. Count a joint as good if it is in frame, which happens one time in three. ' +
       (ask === 'count' ? 'Of ' + com(cells) + ' developing cells, how many end up with a good joint after ' + (n === 1 ? 'one try' : n + ' tries') + '?' :
-        n === 1 ? 'What share of cells gets a good joint on a single try?' :
+        n === 1 ? (ask === 'fail' ? 'What share of cells fails on a single try?' : 'What share of cells gets a good joint on a single try?') :
         'With ' + n + ' tries, what share of cells ' + (ask === 'share' ? 'ends up with a good joint' : 'fails every time') + '?');
     q.todo = ask === 'count' ? 'Type how many cells.' : 'Type the share, as a percent.';
     q.hints = ['One try works one time in three, so it fails two times in three.',
-      n === 1 ? 'One try is just 1/3.' : 'Every try must fail for the cell to fail: (2/3)' + (n > 1 ? ' multiplied by itself ' + n + ' times' : '') + '.'];
+      n === 1 ? (ask === 'fail' ? 'One try fails two times in three.' : 'One try is just 1/3.') : 'Every try must fail for the cell to fail: (2/3)' + (n > 1 ? ' multiplied by itself ' + n + ' times' : '') + '.'];
     q.solution = ['<b>Count the failures:</b> a try fails 2 times in 3, so ' + n + ' tr' + (n === 1 ? 'y fails' : 'ies all fail') +
       ' (2/3)' + (n > 1 ? '^' + n : '') + ' = ' + num(Math.pow(2 / 3, n) * 100, 1) + '% of the time.',
       '<b>So a good joint comes:</b> ' + num(good * 100, 1) + '% of the time.' + (n === 2 ? ' That is the notes\u2019 5/9: 1/3 on the first try, plus 2/3 x 1/3 = 2/9 on the second.' : ''),
