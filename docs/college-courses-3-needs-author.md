@@ -40,7 +40,9 @@
 - Update once a year: Global Carbon Budget 2026 is a preprint (two keys in `carbon-cycle-ecology` s1); check the final paper.
 
 ## Biostatistics chapters 1 to 9 (source check, 2026-12-31)
-- Lookalike searches still to do for park ticks, apple grafts, the anemia test and dust masks, and for the data sets: `college-courses-3-reviews/ecology-biostatistics-second-pass-sources.md`.
+- Lookalike searches for all written problems on the list are done, about half judged by result titles only: `college-courses-3-reviews/lookalikes-b-sources.md`. Most data sets are still not searched.
+- `predictive-values` s1 uses a sensitivity of 90%, a specificity of 95% and a prevalence of 1%, probably the numbers of many published examples. Decide whether to change them (a notes figure or questions may lean on them).
+- Read the new problem `frq-recorders-in-a-marsh` once; nobody but its writer has.
 
 ## General Biology chapters 31 to 36 (source checker, 2026-12-31)
 - Carbon stores and water flows in the two figures of 36.2, and three values of the plant production table in 36.1, are still from memory. List: `generalbiology-nervous-system-sources.md`.
