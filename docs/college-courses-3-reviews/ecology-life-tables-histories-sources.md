@@ -50,12 +50,44 @@ One search, for `frq-skinks-and-a-new-predator`. Four results opened (sharks, sh
 the author had searched each by setting, titles only. None of the data sets on the accuracy reports' lists was searched.
 
 ## Still open
-- Keys that rest on what the author read, not opened again: Hanski 464 and 5, growth peak of 2.3% (a page opened here says only "over 2%" in 1963), Stuart 0.091, Messier's 0.46, the ten Fiume values,
-  killifish 47 of 91 and 1 of 50, Jones 335, 60.3% and 71.8%, IronEx II, Humphreys 1979, Harvey 1950, the howler, rodent, iguana and ant numbers, Santa Cruz trapping success.
-- Same, in notes only: cod at 1% of the peak and overestimated in the 1980s, Brashares, 1.7 Earths, Lindström, Sinclair, Agrawal, Young and Okello, Kessler and Baldwin, Toju and Sota, Palmer, myxoma, Carpenter 2001, Orwig.
-- From memory and still without a source: Murie's skulls, Great Cumbrae in the 1950s, Connell 1980, Berger's 50 years (seen by the author in a later abstract), white-nose near Albany, wildebeest and rinderpest, the 2004 index,
-  tree seedlings planted beside shrubs, Whittaker's expectation, 3.4‰ and 16 N to 1 P (standard textbook values), the ranges in the efficiency table of 14.4.
-- Would not open: the Heritage Newfoundland page on the moratorium, Wikipedia on the Lotka-Volterra equations, PubMed (browser check).
+See the second pass below, which replaces the first list.
 
 ## Checks
 Content check clean for the eight topics changed, map check clean, `checkFrq` run on all eight written problems (none changed). No figure changed.
+
+# Second pass (2026-12-31)
+15 more web searches, all used. Pages read through WebFetch, as summaries.
+
+## Keys confirmed (every real-data key that the first pass left open; none had to be relabeled)
+- 9 Hanski: 464 and 5, through 2010. [Hanski 2011](https://www.reed.edu/biology/courses/BIO431S05_2013/suggested_reading/PNAS-2011-Hanski-14397-404.pdf)
+- 9 Growth: peak in 1963 at 2.3%. [Our World in Data](https://ourworldindata.org/data-insights/global-population-growth-peaked-six-decades-ago)
+- 10 Anoles: 0.091 per generation, 20 generations, raised alike in the lab. [Stuart 2014, manuscript](https://dash.harvard.edu/bitstream/1/22907490/1/140822_Science_manuscript_revision_withSM_forRefs.pdf)
+- 11 Fiume: all ten values. [arXiv reprint](https://arxiv.org/pdf/2611.24855); the reader called the table's text messy. Messier's 0.46: [an Alces paper that cites it](https://www.adfg.alaska.gov/static/home/library/pdfs/wildlife/research_pdfs/alces/690.pdf), not Messier's own page
+- 12 Killifish: 47 of 91, 1 of 50, 31 times by simulation. [Lafferty and Morris 1996](https://parasitology.msi.ucsb.edu/sites/default/files/docs/publications/Altered%20Behavior.pdf)
+- 12 Jones 2008: 335, 60.3%, 71.8%. [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC5960580)
+- 14 IronEx II: 225, 112 and 112 kg, 72 km², chlorophyll 0.15 to 0.20, near 4 on day 9, 0.30 on day 17. [Coale 1996](https://ftp.soest.hawaii.edu/dkarl/misc/dave/Oxford/14-Microbial%20Dynamics%20in%20Time%20and%20Space%20-%20Selected%20Case%20Studies/1996Nature383-495-501-Coale.pdf)
+- 14 Humphreys: 1.29, 1.51, 9.77, 40.7. [Table 7](https://library.museum.wa.gov.au/internaldocs/71795/Humphreys1979ProdRespAnimPops.pdf)
+- 14 Harvey: 4, 1.5, 1.8 + 1 to 1.25 (fish), 17; 0.4 to 0.5 and 0.15 a day. [Harvey 1950](https://plymsea.ac.uk/id/eprint/1402/1/On_the_production_of_living_matter_in_the_sea_off_Plymouth.pdf)
+- 14 Venezuelan islands: 1,000 against 20 to 40, 35, 10 and 100 times, 1986. [Duke 2001](https://today.duke.edu/2001/11/guri1101.html)
+- 14 Santa Cruz: 28.3 to 4.3 and 0.8 to 13.9, 1993 and 1999. [Roemer 2002](https://pmc.ncbi.nlm.nih.gov/articles/PMC117384/)
+- 10, notes: Connell on Great Cumbrae, and the ghost of competition past, 1980. [Wikipedia](https://en.wikipedia.org/wiki/Ecological_niche)
+
+## Changed and softened
+- 12 `parasites-parasitoids` 3: the explanation said that the authors "allowed for fish that died in other ways" to get 30 times. The counts already allow for that; the 31 comes from a simulation. Key unchanged.
+- No source opened, so made vaguer: 8 the years of Murie's skulls and "a few years later"; 10 "in the 1950s" for Connell (now 1961, the paper); 12 "winter of 2006 to 2007, near Albany" (now the 2000s, New York State),
+  that vaccination ended rinderpest in wildebeest, and seedlings "often" planted beside shrubs; 13 what Whittaker expected; 14 the percents for consumption and assimilation efficiency; 14 3.4‰ is now "a value often used".
+
+## Lookalike search
+- Searched once each, none is ours: `frq-abalone-on-a-reef-chain` (two results opened), `frq-a-virus-among-island-foxes` (two), `frq-a-vine-and-its-ants` (one, a real study of another plant with other numbers),
+  `frq-weasels-on-a-farm-island` (two exams). The rest of the results were judged by title only.
+- Not searched, because the 15 searches were used: `frq-two-crabs-in-the-mangroves`, `frq-raked-beach`, `frq-herons-at-the-ditch`. The two exams opened for the weasels hold nothing like them.
+- No data set from the accuracy reports' lists was searched.
+
+## Still open
+- Notes only, read by the author while writing (often an abstract) and not opened again: cod at 1% of the peak and overestimated in the 1980s, Brashares, 1.7 Earths, Berger's 50 years, Lindström, Sinclair, Agrawal,
+  Young and Okello, Kessler and Baldwin, Toju and Sota, Palmer, myxoma, Carpenter 2001, Orwig, Whittaker in the late 1940s.
+- From memory: that Murie collected the skulls and Deevey used them, white-nose in New York, the 2004 index, 16 N to 1 P and 3.4‰ (standard textbook values).
+- Not opened: the Heritage Newfoundland page on the moratorium and a PBS page on wildebeest (permission prompt), Sinclair 2003 (blocked).
+
+## Checks
+Content check clean for the eight topics changed, map check clean, `checkFrq` clean on all eight written problems. No key and no figure changed.
