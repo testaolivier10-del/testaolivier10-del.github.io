@@ -74,3 +74,38 @@ Softened
 - 3,000 mmol of glucose a day and the goldfish's 30 mL are now "Suppose ..." (no source opened).
 
 Not opened: water per gram of nitrogen (500 and 50 mL; given in the item), adult clawed frogs and ammonia, surface factors 1.6, 6.5 and 13, the older 200 to 300 m².
+
+## Chapter 29, immune-system
+Confirmed
+- Rh: first baby usually safe, IgG in later pregnancies, injections during pregnancy and after birth. [MedlinePlus](https://medlineplus.gov/ency/article/001600.htm), [28 weeks and within 72 hours](https://en.wikipedia.org/wiki/Rhesus_disease)
+- Measles: one case can infect up to 18 others. [WHO, 27 November 2026](https://who.int/en/news-room/fact-sheets/detail/measles). At least 95% with two doses. [WHO, 28 November 2025](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge). Two doses 97%: CDC, 10 December 2026, linked in the Immunology report.
+- Smallpox: estimates of 250 to 500 million deaths in the twentieth century; declared gone in 1980. [Wikipedia](https://en.wikipedia.org/wiki/Smallpox), [WHO](https://www.who.int/health-topics/smallpox). Jenner 1796, boy exposed weeks later. [Wikipedia](https://en.wikipedia.org/wiki/Edward_Jenner)
+- Receptors on a B cell: 50,000 to 100,000; IgG crosses the placenta; IgA in milk. [Wikipedia](https://en.wikipedia.org/wiki/Antibody)
+
+Changed (the 2024 figures were a year old; WHO fact sheet above)
+- Deaths 95,000 in 2024 is now 72,000 in 2025; lives saved "nearly 59 million" is "more than 60 million from 2000 to 2025"; two-dose coverage 76% in 2024 is 77% in 2025.
+
+Not opened: Landsteiner in the 1930s, foals (the set is marked invented; its 16 g/L is part of it), antibodies released per second (given in the problem), about 30 complement proteins.
+
+## Chapter 30, reproduction-development
+Confirmed
+- 400 micrograms of folic acid for anyone who could become pregnant. [CDC, 18 September 2026](https://www.cdc.gov/ncbddd/folicacid/about.html)
+- Typical use rates (implant 0.1, vasectomy 0.15, copper IUD 0.8, pill 7, male condom 13, spermicide 21): the [CDC page](https://www.cdc.gov/contraception/about/index.html) was opened early in this check and agreed; not opened again. No method 85%. [Wikipedia](https://en.wikipedia.org/wiki/Contraception), whose older table has pill 9 and condom 18. Condoms lower the risk of infection. [CDC 2016](https://www.cdc.gov/mmwr/volumes/65/rr/rr6503a1.htm)
+- Miscarriage in 10 to 25% of known pregnancies, mostly from chromosome problems. [MedlinePlus](https://medlineplus.gov/ency/article/001488.htm). 40 weeks, fetus from week 10. [Wikipedia](https://en.wikipedia.org/wiki/Pregnancy). Menopause at 51 in the United States. [Wikipedia](https://en.wikipedia.org/wiki/Menopause)
+- First child after in vitro fertilization, England, July 1978. [Wikipedia](https://en.wikipedia.org/wiki/In_vitro_fertilization). Sperm: over 100 million a day, more than two months, 1 to 3 mm a minute, about 5 days of life. [Wikipedia](https://en.wikipedia.org/wiki/Spermatogenesis), [Wikipedia](https://en.wikipedia.org/wiki/Sperm)
+
+Changed
+- `gbi-organs-pattern-formation-13`: the trial's split (6 of 593, 21 of 602) was not on any page I could open. It is now an invented 6 of 600 and 21 of 600, said to be built on the 1991 trial, whose fall of 70% is in the [MMWR](https://www.cdc.gov/mmwr/preview/mmwrhtml/00019479.htm). Key solved again: 71%, unchanged.
+- Common cycle lengths "24 to 38 days" is now "21 to 35", the range on the [opened page](https://en.wikipedia.org/wiki/Menstrual_cycle).
+
+Softened
+- Whiptail lizards "double their chromosomes before meiosis" is now "the eggs keep the full number". The ram's 50 days is now "Suppose".
+
+Not opened: implantation 6 to 12 days after ovulation (the 1999 paper would not open; [one page](https://en.wikipedia.org/wiki/Implantation_(human_embryo)) puts it on days 5 to 9 after fertilization), hCG peak near week 10, the week when the placenta takes over progesterone.
+
+## Lookalike search
+15 of 15 searches used. The pier, ditch, vole, pond, turtle and trout problems were each searched once; no result title was a problem like ours. Opened: a pier dissection handout (no table of unknown animals) and a study of how leatherback turtles lose salt, whose real values (96% water, 1,000 mOsm, tears near 1,800) are close to our invented ones, as they should be. The rest were judged by title only.
+Not searched: **the goat problem** (the last search went to measles) and every data set.
+
+## Checks
+Content check clean for each changed topic, map check clean, `checkFrq` clean for the seven written problems. No figure changed.

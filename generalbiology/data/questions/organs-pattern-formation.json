@@ -491,9 +491,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In a large trial published in 1991, women who had already had a pregnancy with a neural tube defect took folic acid (4 mg a day) or not. The defect came back in 6 of 593 pregnancies with folic acid and in 21 of 602 without. By what percent did folic acid lower the risk?",
+   "q": "A trial with invented numbers is built on a real one from 1991. Women who had already had a pregnancy with a neural tube defect took folic acid (4 mg a day) or not. The defect came back in 6 of 600 pregnancies with folic acid and in 21 of 600 without. By what percent did folic acid lower the risk?",
    "why": {
-    "correct": "Risks: $\\frac{6}{593} = 0.0101$ and $\\frac{21}{602} = 0.0349$. The fall is $\\frac{0.0349 - 0.0101}{0.0349} = 0.71$, or 71%."
+    "correct": "Risks: $\\frac{6}{600} = 0.010$ and $\\frac{21}{600} = 0.035$. The fall is $\\frac{0.035 - 0.010}{0.035} = 0.71$, or 71%. The real trial found a fall of about 70%."
    },
    "numeric": {
     "from": {
@@ -511,14 +511,14 @@
            "fn": "div",
            "args": [
             6,
-            593
+            600
            ]
           },
           {
            "fn": "div",
            "args": [
             21,
-            602
+            600
            ]
           }
          ]
