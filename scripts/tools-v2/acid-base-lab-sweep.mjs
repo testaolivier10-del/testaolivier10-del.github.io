@@ -4,6 +4,7 @@
    wrong and one right answer in every kind. */
 import { sweep } from './hph-sweep-lib.mjs';
 await sweep('acid-base-lab', async ({ p, tag, ok, open, box, wait, shot, answer, number, reduced }) => {
+  { const go = open; open = async q => { await go(q); for (let i = 0; i < 60 && !await p.evaluate(() => !!window.__ab); i++) await p.waitForTimeout(250); }; }     // a busy machine can need longer than the shared wait
   const st = () => p.evaluate(() => JSON.parse(JSON.stringify(__ab.S.st)));
   const agree = async at => {
     await p.evaluate(() => __ab.settle()); await p.waitForTimeout(reduced ? 60 : 200);

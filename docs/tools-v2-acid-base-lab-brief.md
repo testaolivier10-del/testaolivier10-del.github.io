@@ -46,6 +46,9 @@ pH from the two values (three ways round), name the first disorder, the expected
 - `node scripts/check-humanphysiology-content.mjs`: 0 failing.
 - Screenshots at 390, 768 and 1440 in light and dark, looked at: `/tmp/ab-shots`, `/tmp/ab-dark`, `/tmp/ab-red`, `/tmp/ab-land`.
 
+## Picture repaired 2026-12-31
+The first cue sits beside its knob and covers no label; every small gray label is larger and light on dark (or dark on paper); names on the map stand on their own patch, off the points, the lines' numbers and each other; First hours / After days moved over the kidneys, off the windpipe; the map sits beside the room on a low, wide screen. After Check the pill says "this problem's blood" only when the picture shows it (the anion gap keeps your own case). Sweep at 390, 768, 1024, 1440, dark, reduced and a phone on its side: 0 problems.
+
 ## Open
 - The picture in Test yourself shows the student's own Explore case until Check, with a pill that says so. A reviewer may prefer it blank.
 - The size of each cause is fixed by its case; there is no second knob for how big the trouble is.

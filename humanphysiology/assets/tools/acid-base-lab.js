@@ -81,14 +81,14 @@
     /* ================================================================ layout */
     function vis(){ return window.innerWidth || 1024; }
     function narrow(){ return vis() < 1000; }
-    function fitHeight(){ var w = scene.clientWidth || vis(); if(!narrow()){ scene.style.height = ''; return; } scene.style.height = (w < 620 ? 560 : 540) + 'px'; }
+    function fitHeight(){ var w = scene.clientWidth || vis(); if(!narrow()){ scene.style.height = ''; return; } scene.style.height = (w < 620 ? 560 : 600) + 'px'; }
     function layout(force){
       if(stage.hidden || !scene.isConnected) return; if(dragging && !force) return; fitHeight();
       var z = parseFloat(getComputedStyle(scene).getPropertyValue('--ls-zoom')) || 1, W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight); if(W < 240 || H < 160) return; if(!force && G && G.W === W && G.H === H) return;
       font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-      var ph = W < 620, wide = W >= 1000, g = { W: W, H: H, ph: ph, wide: wide };
-      if(wide){ var px = Math.round(W * 0.40); g.pw = px; g.map = { x: W - px + 16, y: 44, w: px - 32, h: Math.min(360, H * 0.62) }; g.room = { x: 0, y: 0, w: W - px, h: H - 54 }; }
-      else { g.pw = 0; g.map = { x: 10, y: H - (ph ? 186 : 200), w: W - 20, h: ph ? 150 : 164 }; g.room = { x: 0, y: 0, w: W, h: g.map.y - 46 }; }
+      var ph = W < 620, wide = W >= 1000 || !ph && H < 540, g = { W: W, H: H, ph: ph, wide: wide };
+      if(wide){ var px = Math.round(W * 0.40); g.pw = px; g.map = { x: W - px + 16, y: 18, w: px - 32, h: Math.min(390, H * 0.66) }; g.room = { x: 0, y: 0, w: W - px, h: H - 54 }; }
+      else { g.pw = 0; g.map = { x: 10, y: H - (ph ? 186 : 174), w: W - 20, h: ph ? 150 : 164 }; g.room = { x: 0, y: 0, w: W, h: g.map.y - 46 }; }
       var ry = Math.min(g.room.y + g.room.h + 24, H - 22); g.rail = [g.room.x + 30, ry, g.room.x + g.room.w - 30, ry];
       g.k = Math.min(g.room.w / 620, g.room.h / 430);
       // the room in bands, so nothing can land on anything else: organs, their labels, the blood, the balance, the pans' labels, the pH line
@@ -98,12 +98,12 @@
       g.orgLab = at(0.41);
       g.vein = at(0.465);
       g.top = at(ph ? 0.50 : 0.525); g.bot = at(ph ? 0.80 : wide ? 0.86 : 0.82); g.tubeLab = at(ph ? 0.875 : wide ? 0.89 : 0.885);                 // the two tubes of this blood, on one ruler
-      g.tube = [R.x + R.w * (ph ? 0.44 : 0.46), R.x + R.w * (ph ? 0.64 : 0.62)];
+      g.tube = [R.x + R.w * (ph ? 0.455 : 0.46), R.x + R.w * (ph ? 0.65 : 0.62)];
       g.tw = Math.min(40, R.w * (ph ? 0.075 : 0.055));
-      g.lens = [R.x + R.w * (ph ? 0.85 : 0.80), at(ph ? 0.655 : 0.70), Math.min(ph ? 46 : 62, R.w * (ph ? 0.13 : 0.085))];   // the magnifier over the acid tube
-      g.phc = R.x + (ph ? 32 : 52);                                             // the pH scale, standing up at the left
+      g.lens = [R.x + R.w * (ph ? 0.85 : 0.80), at(ph ? 0.655 : 0.70), Math.min(ph ? 46 : 62, R.w * (ph ? 0.13 : 0.085), R.h * (wide ? 1 : 0.14))];   // the magnifier over the acid tube
+      g.phc = R.x + (ph ? 38 : 56);                                             // the pH scale, standing up at the left
       G = g; bg = null; knob.place([g.rail[0], g.rail[1], g.rail[2], g.rail[3]], 'up');
-      times.style.left = (g.room.x + (ph ? 6 : 12)) + 'px'; times.style.top = (g.room.y + (ph ? 6 : 10)) + 'px';
+      times.style.left = 'auto'; times.style.right = (W - g.room.x - g.room.w + (ph ? 6 : 12)) + 'px'; times.style.top = (g.room.y + (ph || !wide ? 5 : 10)) + 'px';     // over the kidneys, whose answer takes the time, and off the windpipe
       paint(); if(cue.active()) cue.place();
     }
 
@@ -136,7 +136,7 @@
         var px = x + a * u, py = ty - 22 * k - u * Math.max(10, ty - g.room.y - 30 - 22 * k);
         c.globalAlpha = (1 - u) * 0.8; dot(c, px, py, (5 + 8 * u) * k, (4 + 7 * u) * k, GAS); c.globalAlpha = 1;
       }
-      if(!K.reduced() && !S.q) txt(c, 'CO\u2082 out', x + 66 * k, ty + 6 * k, g.ph ? 10 : 11.5, 'rgba(199,224,243,.9)', 'left', 800);
+      if(!K.reduced() && !S.q) txt(c, 'CO\u2082 out', x + 66 * k, ty + (g.ph ? 6 : -10) * k, g.ph ? 11.5 : 13, '#E3F1FB', 'left', 800);
       var lab = hideNums() ? 'Lungs: CO\u2082 out' : 'Lungs: PCO\u2082 ' + X.num(o.PCO) + ' mmHg';
       B.pill(c, lab, clamp(x, g.room.x + 78, g.room.x + g.room.w - 78), g.orgLab, g.ph ? 10.5 : 12, '#0E2334', '#CFE4F5', 'center', font);
     }
@@ -163,8 +163,8 @@
       // the ruler both tubes are read on
       var rx = g.tube[0] - w / 2 - 10;
       line(c, [[rx, y0], [rx, y1]], 2, 'rgba(255,246,230,.45)');
-      [0, 12, 24, 36, 48].forEach(function(v){ var y = lev(v); line(c, [[rx - 6, y], [g.tube[1] + w / 2 + 6, y]], v ? 1 : 1.6, v ? 'rgba(255,246,230,.16)' : 'rgba(255,246,230,.4)'); line(c, [[rx - 6, y], [rx, y]], 2, 'rgba(255,246,230,.45)'); txt(c, String(v), rx - 9, y, g.ph ? 9.5 : 10.5, 'rgba(255,246,230,.7)', 'right', 800); });
-      if(!g.ph) txt(c, 'one ruler, mmol/L', rx - 9, y0 - 15, 10.5, 'rgba(255,246,230,.55)', 'right', 800);
+      [0, 12, 24, 36, 48].forEach(function(v){ var y = lev(v); line(c, [[rx - 6, y], [g.tube[1] + w / 2 + 6, y]], v ? 1 : 1.6, v ? 'rgba(255,246,230,.16)' : 'rgba(255,246,230,.4)'); line(c, [[rx - 6, y], [rx, y]], 2, 'rgba(255,246,230,.45)'); txt(c, String(v), rx - 9, y, g.ph ? 11 : 12.5, '#FFF6E6', 'right', 800); });
+      if(g.room.w > 640){ txt(c, 'one ruler,', rx - 34, lev(36) - 8, 12.5, '#F1E8D8', 'right', 800); txt(c, 'mmol/L', rx - 34, lev(36) + 8, 12.5, '#F1E8D8', 'right', 800); }
       function glass(x, top){ B.rr(c, x - w / 2, y0, w, h, w * 0.42); c.fillStyle = 'rgba(206,232,255,.12)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(214,238,255,.55)'; c.stroke();
         c.save(); B.rr(c, x - w / 2, y0, w, h, w * 0.42); c.clip(); c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(x - w / 2 + 3, y0, 4, h); c.restore(); }
       function fluid(x, v, col, bub){
@@ -182,7 +182,8 @@
       // the ratio between them, which is what the pH follows
       var mx = (g.tube[0] + g.tube[1]) / 2, my = y0 + h * 0.30;
       B.pill(c, hid ? 'ratio ?' : X.num(o.HCO, 1) + ' \u00f7 ' + X.num(o.PCO * 0.03, 2) + ' = ' + X.num(o.HCO / (o.PCO * 0.03)), mx, my, g.ph ? 10.5 : 12.5, '#1B2230', '#FFF0C2', 'center', font);
-      txt(c, 'base \u00f7 acid', mx, my + (g.ph ? 15 : 17), g.ph ? 9 : 10, 'rgba(255,240,194,.8)', 'center', 800);
+      var bpx = g.ph ? 11 : 12.5, bw = B.wid(c, 'base \u00f7 acid', bpx, font) + 10; B.rr(c, mx - bw / 2, my + (g.ph ? 17 : 20) - bpx * 0.72, bw, bpx * 1.44, 5); c.fillStyle = 'rgba(18,34,46,.78)'; c.fill();
+      txt(c, 'base \u00f7 acid', mx, my + (g.ph ? 17 : 20), g.ph ? 11 : 12.5, '#FFF0C2', 'center', 800);
       // the magnifier: the bottom of the acid tube, enlarged, because the acid is a twentieth of the base
       var L = g.lens, r = L[2], top3 = 3;
       line(c, [[g.tube[1] + w / 2, y1 - 12], [L[0] - r * 0.72, L[1] + r * 0.5]], 3, 'rgba(226,236,245,.35)');
@@ -193,11 +194,11 @@
       c.save(); B.rr(c, ix - iw / 2 + 1.5, iy0 + 1.5, iw - 3, ih - 3, iw * 0.38); c.clip(); c.fillStyle = GAS; c.fillRect(ix - iw / 2, ily, iw, iy1 - ily + 2);
       if(!K.reduced()) for(i = 0; i < 5; i++){ var u2 = ((clock * 0.6 + i / 5) % 1); dot(c, ix + ((i % 3) - 1) * iw * 0.2, iy1 - u2 * (iy1 - ily + 6), 2, 2, 'rgba(255,255,255,.6)'); }
       c.restore();
-      [0, 1, 2, 3].forEach(function(v){ var y = iy1 - v / top3 * ih; line(c, [[ix - iw / 2 - 7, y], [ix - iw / 2 - 1, y]], 1.6, 'rgba(255,246,230,.5)'); txt(c, String(v), ix - iw / 2 - 9, y, g.ph ? 8.5 : 9.5, 'rgba(255,246,230,.75)', 'right', 800); });
+      [0, 1, 2, 3].forEach(function(v){ var y = iy1 - v / top3 * ih; line(c, [[ix - iw / 2 - 7, y], [ix - iw / 2 - 1, y]], 1.6, 'rgba(255,246,230,.5)'); txt(c, String(v), ix - iw / 2 - 9, y, g.ph ? 10.5 : 12, '#FFF6E6', 'right', 800); });
       c.restore();
       c.beginPath(); c.arc(L[0], L[1], r, 0, 2 * PI); c.lineWidth = 5; c.strokeStyle = '#C3D0DA'; c.stroke(); c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,.5)'; c.stroke();
       line(c, [[L[0] + r * 0.72, L[1] + r * 0.72], [L[0] + r * 1.3, L[1] + r * 1.3]], 7, '#8E9BA8');
-      txt(c, 'the acid, enlarged', L[0], L[1] - r - 9, g.ph ? 9 : 10, 'rgba(226,236,245,.85)', 'center', 800);
+      txt(c, 'the acid, enlarged', Math.min(L[0], g.room.x + g.room.w - 58), L[1] - r - (g.ph ? 10 : 12), g.ph ? 11 : 12.5, '#EDF4FA', 'center', 800);
       // what each tube is
       B.pill(c, (hid ? 'Bicarbonate' : 'Bicarbonate ' + X.num(o.HCO, 1)), clamp(g.tube[0], g.room.x + 72, g.room.x + g.room.w - 72), g.tubeLab, g.ph ? 10 : 11.5, '#07261F', '#B9EAD9', 'center', font);
       B.pill(c, (hid ? 'Dissolved CO\u2082' : 'Dissolved CO\u2082 ' + X.num(o.PCO * 0.03, 2)), clamp(g.tube[1] + (g.ph ? 56 : 78), g.room.x + 92, g.room.x + g.room.w - 92), g.tubeLab, g.ph ? 10 : 11.5, '#0E2334', '#CFE4F5', 'center', font);
@@ -208,13 +209,14 @@
       var at = function(p){ return y1 - clamp((p - 6.95) / (7.85 - 6.95), 0, 1) * (y1 - y0); };
       B.rr(c, x - w / 2, y0, w, y1 - y0, w / 2); c.fillStyle = 'rgba(255,246,230,.22)'; c.fill();
       c.save(); B.rr(c, x - w / 2, y0, w, y1 - y0, w / 2); c.clip(); c.fillStyle = GOOD; c.fillRect(x - w / 2, at(7.45), w, at(7.35) - at(7.45)); c.restore();
-      [6.95, 7.2, 7.4, 7.6, 7.85].forEach(function(p){ txt(c, p.toFixed(2).replace(/0$/, ''), x - w / 2 - 5, at(p), g.ph ? 9 : 10, 'rgba(255,246,230,.65)', 'right', 800); });
+      [6.95, 7.2, 7.4, 7.6, 7.85].forEach(function(p){ txt(c, p.toFixed(2).replace(/0$/, ''), x - w / 2 - 5, at(p), g.ph ? 11 : 12.5, '#FFF6E6', 'right', 800); });
       txt(c, 'pH', x, g.ph ? y1 + 16 : y0 - 14, g.ph ? 11 : 12.5, CREAM, 'center');
-      txt(c, 'healthy', x + w / 2 + 5, at(7.4), g.ph ? 8.5 : 9.5, '#9FE8C8', 'left', 800);
+      if(hid || (g.ph ? at(7.4) - at(o.pH) > 27 || at(o.pH) - at(7.4) > 17 : Math.abs(at(o.pH) - at(7.4)) > 20)) txt(c, 'healthy', x + w / 2 + 7, at(7.4), g.ph ? 11 : 12.5, '#A9F0D0', 'left', 800);
       if(hid){ B.pill(c, 'pH ?', x + (g.ph ? 34 : 44), at(7.4) + (g.ph ? 24 : 28), g.ph ? 11 : 13, '#2A1736', '#F0CBE0', 'center', font); return; }
-      var my = at(o.pH);
+      var my = at(o.pH), word = o.pH < 7.35 ? 'acidemia' : o.pH > 7.45 ? 'alkalemia' : 'healthy';
       B.rr(c, x - w / 2 - 5, my - 2.5, w + 10, 5, 2.5); c.fillStyle = PLUM; c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#4A0F28'; c.stroke();
-      B.pill(c, X.num(o.pH, 2) + (o.pH < 7.35 ? ', acidemia' : o.pH > 7.45 ? ', alkalemia' : ', healthy'), x + (g.ph ? 46 : 58), clamp(my, g.top - 4, g.bot), g.ph ? 10.5 : 12.5, '#2A1736', '#F7D6E6', 'center', font);
+      if(g.ph){ var py = clamp(my, g.top + 2, g.bot - 14); B.pill(c, X.num(o.pH, 2), x + w / 2 + 7, py, 11.5, '#2A1736', '#F7D6E6', 'left', font); txt(c, word, x + w / 2 + 9, py + 17, 11, '#F9DCEA', 'left', 800); }
+      else B.pill(c, X.num(o.pH, 2) + ', ' + word, x + w / 2 + 7, clamp(my, g.top - 4, g.bot), 12.5, '#2A1736', '#F7D6E6', 'left', font);
     }
     /* ---- the map: bicarbonate against pH, with the path this blood has taken */
     function map(c, o){
@@ -222,40 +224,45 @@
       c.fillStyle = g.wide ? '#FFFDF6' : 'rgba(255,253,246,.96)'; B.rr(c, R.x, R.y, R.w, R.h, 12); c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#E2D7BE'; c.stroke();
       var x0 = R.x + pad.l, x1 = R.x + R.w - pad.r, y0 = R.y + pad.t, y1 = R.y + R.h - pad.b;
       var X1 = function(p){ return mix(x0, x1, clamp((p - 6.95) / (7.85 - 6.95), 0, 1)); }, Y1 = function(h){ return mix(y1, y0, clamp(h / 48, 0, 1)); };
-      txt(c, 'Bicarbonate against pH', (x0 + x1) / 2, R.y + (g.ph ? 13 : 14), g.ph ? 10.5 : 12, '#5B4A28', 'center');
-      [0, 12, 24, 36, 48].forEach(function(h){ var y = Y1(h); line(c, [[x0, y], [x1, y]], 1, 'rgba(120,100,60,.15)'); txt(c, String(h), x0 - 5, y, g.ph ? 9.5 : 10.5, '#6B5B3A', 'right', 800); });
-      [7.0, 7.2, 7.4, 7.6, 7.8].forEach(function(p){ txt(c, p.toFixed(1), X1(p), y1 + (g.ph ? 10 : 11), g.ph ? 9.5 : 10.5, '#6B5B3A', 'center', 800); });
+      txt(c, 'Bicarbonate against pH', (x0 + x1) / 2, R.y + (g.ph ? 13 : 14), g.ph ? 11.5 : 13.5, '#4A3A1C', 'center');
+      [0, 12, 24, 36, 48].forEach(function(h){ var y = Y1(h); line(c, [[x0, y], [x1, y]], 1, 'rgba(120,100,60,.15)'); txt(c, String(h), x0 - 5, y, g.ph ? 10.5 : 12, '#5B4A28', 'right', 800); });
+      [7.0, 7.2, 7.4, 7.6, 7.8].forEach(function(p){ txt(c, p.toFixed(1), X1(p), y1 + (g.ph ? 10 : 11), g.ph ? 10.5 : 12, '#5B4A28', 'center', 800); });
+      var used = [];                                                   // where a name already stands
       // lines of equal PCO2: the same ratio drawn out
       [20, 40, 60, 80].forEach(function(P){ var pts = [], p; for(p = 6.95; p <= 7.86; p += 0.05){ var h = X.B.s * P * Math.pow(10, p - X.B.pK); if(h <= 50) pts.push([X1(p), Y1(h)]); }
-        if(pts.length > 1){ line(c, pts, 1.2, 'rgba(143,182,214,.75)'); var e2 = pts[pts.length - 1]; txt(c, P + '', e2[0] - 4, e2[1] + 8, g.ph ? 9 : 10, '#5D7F9E', 'right', 800); } });
-      txt(c, 'PCO\u2082 lines', x1 - 4, y0 + 8, g.ph ? 9 : 10, '#5D7F9E', 'right', 800);
+        if(pts.length > 1){ line(c, pts, 1.2, 'rgba(143,182,214,.75)'); var e2 = pts[pts.length - 1]; txt(c, R.w < 430 && P === 40 ? 'PCO\u2082 40' : P + '', e2[0] - 4, e2[1] + 8, g.ph ? 10.5 : 12, '#3E6283', 'right', 800); used.push([e2[0] - (P === 40 && R.w < 430 ? 24 : 12), e2[1] + 8, P === 40 && R.w < 430 ? 26 : 10]); } });
+      if(R.w >= 430) txt(c, 'PCO\u2082 lines', x1 - 4, y0 + 8, g.ph ? 10.5 : 12, '#3E6283', 'right', 800);
       line(c, [[X1(7.35), y0], [X1(7.35), y1]], 1.2, 'rgba(29,107,79,.35)'); line(c, [[X1(7.45), y0], [X1(7.45), y1]], 1.2, 'rgba(29,107,79,.35)');
-      if(hid){ txt(c, 'The map fills in when you check', (x0 + x1) / 2, (y0 + y1) / 2, g.ph ? 11 : 12.5, '#8A7A58', 'center', 800); return; }
+      if(hid){ var hw2 = B.wid(c, 'The map fills in when you check', g.ph ? 11.5 : 13, font) / 2 + 8; B.rr(c, (x0 + x1) / 2 - hw2, (y0 + y1) / 2 - 11, hw2 * 2, 22, 6); c.fillStyle = '#FFFDF6'; c.fill(); txt(c, 'The map fills in when you check', (x0 + x1) / 2, (y0 + y1) / 2, g.ph ? 11.5 : 13, '#5B4A28', 'center', 800); return; }
+      // a name on the map: on its own patch of paper, inside the frame, and off the names before it
+      var tag = function(w0, x, y, col, up){ var px = g.ph ? 10.5 : 12, w2 = B.wid(c, w0, px, font) / 2 + 4, i; x = clamp(x, x0 + w2 + 2, x1 - w2); y = clamp(y, y0 + 8, y1 - 8);
+        for(i = 1; i < 14 && used.some(function(u){ return Math.abs(u[0] - x) < u[2] + w2 && Math.abs(u[1] - y) < px * 1.35; }); i++) y = clamp(y + (up || 1) * (i % 2 ? 1 : -1) * i * px * 0.6, y0 + 8, y1 - 8); used.push([x, y, w2]);
+        B.rr(c, x - w2, y - px * 0.65, w2 * 2, px * 1.3, 4); c.fillStyle = 'rgba(255,253,246,.9)'; c.fill(); txt(c, w0, x, y + 0.5, px, col, 'center', 900); };
       var pt = function(p, h, col, r2, ring){ var x2 = X1(p), y2 = Y1(h); if(ring){ c.beginPath(); c.arc(x2, y2, r2, 0, 2 * PI); c.lineWidth = 2.4; c.strokeStyle = col; c.stroke(); } else dot(c, x2, y2, r2, r2, col); return [x2, y2]; };
       if(!S.free){
         var raw = X.blood(S.st, X.rest(S.st)), e = X.expect(S.st), b1 = X.blood(S.st, e.lo), b2 = X.blood(S.st, e.hi);
         var a = pt(7.4, 24, '#6B5B3A', 5, true);
-        if(S.st.v > 0){ var b = [X1(raw.pH), Y1(raw.HCO)]; c.setLineDash([5, 4]); line(c, [a, b], 1.6, '#9A8769'); c.setLineDash([]); pt(raw.pH, raw.HCO, '#9A8769', 4.4); 
+        if(S.st.v > 0){ var b = [X1(raw.pH), Y1(raw.HCO)]; used.push([a[0], a[1], 6], [b[0], b[1], 6], [X1(o.pH), Y1(o.HCO), 7], [(X1(b1.pH) + X1(b2.pH)) / 2, (Y1(b1.HCO) + Y1(b2.HCO)) / 2, 10]); c.setLineDash([5, 4]); line(c, [a, b], 1.6, '#9A8769'); c.setLineDash([]); pt(raw.pH, raw.HCO, '#9A8769', 4.4); 
           var g1 = [X1(b1.pH), Y1(b1.HCO)], g2 = [X1(b2.pH), Y1(b2.HCO)]; line(c, [g1, g2], 7, 'rgba(29,107,79,.45)');
           var cur = [X1(o.pH), Y1(o.HCO)]; line(c, [b, cur], 2.4, PLUM); dot(c, cur[0], cur[1], 5.4, 5.4, PLUM);
-          txt(c, 'the rule’s band', clamp((g1[0] + g2[0]) / 2, x0 + 36, x1 - 36), (g1[1] + g2[1]) / 2 - 12, g.ph ? 9 : 10, GOOD, 'center', 800);
-          txt(c, 'no answer yet', clamp(b[0], x0 + 34, x1 - 34), b[1] + 15, g.ph ? 9 : 10, '#8A7558', 'center', 800);
-        } else { txt(c, 'Pick a case to start the path here', a[0] + 8, a[1] - 12, g.ph ? 9.5 : 11, '#8A7A58', 'left', 800); }
-      } else { var cur2 = pt(o.pH, o.HCO, PLUM, 5.4); pt(7.4, 24, '#6B5B3A', 5, true); txt(c, 'this problem', clamp(cur2[0], x0 + 34, x1 - 34), cur2[1] - 13, g.ph ? 9 : 10, '#9B3A66', 'center', 800); }
+          tag('the rule’s band', (g1[0] + g2[0]) / 2, (g1[1] + g2[1]) / 2 - (g.ph ? 15 : 18), GOOD, -1);
+          tag('no answer yet', b[0], b[1] + (g.ph ? 16 : 20), '#6E5A3C', 1);
+        } else { tag('Pick a case: its path starts here', a[0], a[1] + (g.ph ? 18 : 24), '#5B4A28'); }
+      } else { var cur2 = pt(o.pH, o.HCO, PLUM, 5.4); used.push([X1(7.4), Y1(24), 7]); pt(7.4, 24, '#6B5B3A', 5, true); tag('this problem', cur2[0], cur2[1] - (g.ph ? 14 : 18), '#9B3A66', -1); }
     }
     /* ---- how much of the pH change the answer has taken out (wide screens) */
     function split(c){
       var g = G, V = X.verdict(S.st), x = g.map.x + 6, w = g.map.w - 12, y = g.map.y + g.map.h + 34, h = 26;
       if(hideNums() || S.free) return;
       txt(c, 'This change in pH, taken out and left', x, y - 14, 12.5, '#5B4A28', 'left');
-      if(S.st.v === 0){ txt(c, 'Pick a case, then answer with the other organ.', x, y + h / 2, 12.5, '#8A7A58', 'left', 700); return; }
+      if(S.st.v === 0){ txt(c, 'Pick a case, then answer with the other organ.', x, y + h / 2, 12.5, '#6B5B3A', 'left', 700); return; }
       var f = clamp(V.took, 0, 1);
       B.rr(c, x, y, w, h, 8); c.fillStyle = '#E9DCC2'; c.fill();
       c.save(); B.rr(c, x, y, w, h, 8); c.clip(); c.fillStyle = GOOD; c.fillRect(x, y, w * f, h); c.fillStyle = '#B3124A'; c.fillRect(x + w * f, y, w * (1 - f), h); c.restore();
       if(w * f > 86) txt(c, Math.round(f * 100) + '% taken out', x + 8, y + h / 2, 12, '#FFFFFF', 'left'); if(w * (1 - f) > 54) txt(c, Math.round((1 - f) * 100) + '% left', x + w - 8, y + h / 2, 12, '#FFFFFF', 'right');
       var e = X.expect(S.st);
-      txt(c, 'The rule for this disorder asks for ' + (e.of === 'PCO2' ? 'a PCO\u2082 of ' + X.num(e.want, 1) + ' mmHg' : 'a bicarbonate of ' + X.num(e.want, 1) + ' mmol/L') + ' \u00b1 ' + X.BAND + '.', x, y + h + 15, 12, '#6B5B3A', 'left', 700);
-      if(e.capped) txt(c, e.capped, x, y + h + 33, 12, '#6B5B3A', 'left', 700);
+      txt(c, (w > 420 ? 'The rule for this disorder asks for ' : 'The rule asks for ') + (e.of === 'PCO2' ? 'a PCO\u2082 of ' + X.num(e.want, 1) + ' mmHg' : 'a bicarbonate of ' + X.num(e.want, 1) + ' mmol/L') + ' \u00b1 ' + X.BAND + '.', x, y + h + 15, 12, '#6B5B3A', 'left', 700);
+      if(e.capped && w > 420) txt(c, e.capped, x, y + h + 33, 12, '#6B5B3A', 'left', 700);
     }
     function paint(){
       if(!G) return; var c = cx, g = G, t = target(), o = { HCO: S.show ? S.show.HCO : t.HCO, PCO: S.show ? S.show.PCO : t.PCO };
@@ -267,10 +274,10 @@
       var sm = B.smooth(pts); B.tube(c, sm, 11 * k, '#6E1B22', BLOOD);
       var P = B.long(sm);
       for(var i = 0; i < 9; i++){ var u = K.reduced() ? (i + 0.5) / 9 : ((clock * 0.1 + i / 9) % 1); var p = B.at(P, u * P.all); B.cell(c, p[0], p[1], 5.6 * k, 0.75); }
-      if(!g.ph) txt(c, 'blood', mix(g.tube[1], g.kid[0], 0.42), g.vein + 22 * k, g.ph ? 9.5 : 11, 'rgba(255,214,206,.85)', 'center', 800);
+      if(g.room.w > 700 && g.wide) txt(c, 'blood', mix(g.tube[1], g.kid[0], 0.42), g.vein + 25 * k, 13, '#FFDDD5', 'center', 800);
       lungs(c, o); kidney(c, o); tubes(c, o); phLine(c, o);
-      if(S.q && S.q.done) B.pill(c, 'The picture: this problem\u2019s blood', g.room.x + g.room.w / 2, g.room.y + 16, g.ph ? 10 : 11.5, '#2A1736', '#F0CBE0', 'center', font);
-      else if(S.q) B.pill(c, 'The picture: your own case, numbers hidden', g.room.x + g.room.w / 2, g.room.y + 16, g.ph ? 10 : 11.5, '#102030', '#D8E3EE', 'center', font);
+      if(S.q && S.q.done && S.free) B.pill(c, 'The picture: this problem\u2019s blood', g.room.x + g.room.w / 2, g.room.y + 16, g.ph ? 10 : 11.5, '#2A1736', '#F0CBE0', 'center', font);
+      else if(S.q) B.pill(c, 'The picture: your own case' + (hideNums() ? ', numbers hidden' : ''), g.room.x + g.room.w / 2, g.room.y + 16, g.ph ? 10 : 11.5, '#102030', '#D8E3EE', 'center', font);
       c.restore();
       map(c, o); if(g.wide) split(c);
     }
@@ -285,7 +292,7 @@
     }
 
     /* ---- cue, tour, "?" */
-    var cue = K.cue(layer, { key: 'hph-ab', text: 'Drag to answer with the other organ', side: 'above', at: function(){ if(!G) return [40, 40]; return [clamp(mix(G.rail[0], G.rail[2], toPct(S.st.ans) / 100), G.room.x + 130, G.room.x + G.room.w - 130), G.rail[1] - 24]; } });
+    var cue = K.cue(layer, { key: 'hph-ab', get text(){ return G && G.room.w < 760 ? 'Drag to answer' : 'Drag to answer with the other organ'; }, side: 'right', at: function(){ if(!G) return [40, 40]; return [clamp(mix(G.rail[0], G.rail[2], toPct(S.st.ans) / 100), G.rail[0], G.room.x + G.room.w - (G.room.w < 760 ? 185 : 360)), G.rail[1]]; } });
     var tour = K.tour({ key: 'hph-ab', label: 'Show me how', steps: [
       { id: 'case', text: 'Pick a case: each one moves one of the two values and leaves the other to you.', target: function(){ return pre; } },
       { id: 'knob', text: 'Drag the knob. The organ that did not cause the trouble moves its value, and the balance tips back.', target: function(){ return knob.el.querySelector('.tk2-knob'); } },
