@@ -11,6 +11,7 @@ courses on the same idea. Each pick says who was tested. A builder repeats that 
 - `sudden-confusion-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-sudden-confusion-lab-brief.md`.
 - `cohort-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-cohort-lab-brief.md`.
 - `first-weeks-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-first-weeks-lab-brief.md`.
+- `twin-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-twin-lab-brief.md`. Its model is scene free, for Introductory Psychology to adapt.
 
 **For the next builder.** The forked adapter works unchanged: `DvpTools.mount`, `DvpMath.<camelSlug>`, page keys, records and the `developmentalpsychology-*` events (compared line by line with Evolution's on
 2026-12-30). What needed a fix was `scripts/preview-developmentalpsychology.sh`: it stopped because an unpublished course has no path file; it now starts from an empty one, and a line about
