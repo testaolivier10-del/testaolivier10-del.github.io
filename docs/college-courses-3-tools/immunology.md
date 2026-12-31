@@ -15,7 +15,8 @@ plain. Add to those: every Kd, rate and count in a tool is sourced on "?" or mar
 | 3 `mhc-presentation-lab` (Premium) | Built 2026-12-31. Independent review 2026-12-31: **PASS** after one fix by the reviewer ("Run the day" crawled at about a hundredth of its speed); 3,200 problems re-solved with 0 disagreements, every route and knockout driven: `docs/tools-v2-mhc-presentation-lab-brief.md` |
 | 4 `vdj-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-vdj-lab-brief.md`. 10 node tests and the content check pass; waiting for the independent review |
 | 5 `transplant-match-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-transplant-match-lab-brief.md`. 9 node tests and the content check pass; waiting for the independent review |
-| 6, 7 | Planned |
+| 6 `flow-gating-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-flow-gating-lab-brief.md`. 9 node tests and the content check pass; waiting for the independent review |
+| 7 | Planned |
 | 8 `elisa-lab` | **Dropped 2026-12-31**: its evidence is thin (one classroom report by the instructors, 64 AP® students, no scores; the topic study that carries the other picks does not list assays), and the plan already named it first to go. Not built; the pick below is kept as a record |
 
 ### For the next builder (the first builder's notes, 2026-12-31)
