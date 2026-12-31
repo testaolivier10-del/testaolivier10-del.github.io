@@ -56,3 +56,24 @@ Penicillin recovered from urine, probenecid: [Wikipedia](https://en.wikipedia.or
 **Lookalike search.** One search per written problem. New drug: the MSOE key has one drug at one level (clearance 200), and a [Univ. of Washington page](https://courses.washington.edu/pbio375/clearance/clearance.html) only inulin and creatinine; not close.
 Two blockers: [Ohnishi, JCI](https://pmc.ncbi.nlm.nih.gov/articles/PMC288462) (abstract) really gave healthy men a V2 blocker or furosemide. They were hydrated, and its numbers differ; ours is a dry night. Same idea, not a copied problem.
 Not searched: the names Torvan and Nelvan against real brands, and the data sets.
+
+## 17 Fluid and acid-base balance
+| Where | Old | New | Source |
+|---|---|---|---|
+| 17.4 notes, lesson, glossary, primary hypertension | 90 to 95% | 85 to 95% | [Merck, 2026](https://www.merckmanuals.com/professional/cardiovascular-disorders/hypertension/hypertension): secondary 5 to 15% |
+| 17.4 notes, hypertension under control | about one in five | fewer than one in four | [WHO, 2025](https://www.who.int/news-room/fact-sheets/detail/hypertension): 23% |
+| 17.2 notes, sodium eaten in the US | about 3400 mg, 148 mmol | more than 3300 mg, about 145 mmol | [CDC, 2026](https://www.cdc.gov/salt/about/index.html) |
+| 17.3 lesson hook, baked potato | twice the potassium of all plasma | more than all plasma | [NIH ODS](https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/): 610 mg (flesh), about 16 mmol against 12 |
+| 17.5 notes, thiazide | 5 to 8% of filtered sodium | 5 to 10% | [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK557838/) |
+
+**Confirmed.** 1.4 billion aged 30 to 79 in 2024, limit 140/90: WHO, above. US pressure classes: Merck, above. Sodium limits: CDC (2300 mg) and [WHO](https://www.who.int/news-room/fact-sheets/detail/sodium-reduction) (2000 mg).
+Kidney disease 14%, 87% unaware, 2021 to 2023: [CDC, 2026](https://www.cdc.gov/kidney-disease/php/data-research/index.html). Stages, causes, SGLT2 blockers, dialysis at 10 to 15 or below: [Merck](https://www.merckmanuals.com/professional/genitourinary-disorders/chronic-kidney-disease/chronic-kidney-disease).
+ADH and thirst thresholds 284 and 285: [PMC5763530](https://pmc.ncbi.nlm.nih.gov/articles/PMC5763530/). Loop drugs about 25%, potassium-sparing about 3%, their effects on potassium and calcium: StatPearls, above. Banana 422 mg, about 11 mmol: NIH ODS.
+
+**Still open (textbook values, no source opened that states them).** 98% of potassium in cells and 3500 mmol in all; 90% of potassium leaving in urine; insensible loss; European guidelines at 140/90; anion gap 2.5 lower per g/dL of albumin.
+
+**Lookalike search.** One search per written problem. Drained juice: a [Loyola case](https://www.meddean.luc.edu/lumen/meded/mech/cases/case26/case1qa.htm) of long diarrhea has the same kind of disorder (136, 112, 14, PCO2 27) but another setting, numbers and parts. Water pill:
+[PMC5685178](https://pmc.ncbi.nlm.nih.gov/articles/PMC5685178) has no such table; a Tufts file on sodium handling was not opened. Not searched: the data sets the review lists.
+
+## Checks
+Content check 0 failing (it runs `checkFrq` on every written problem), map check clean. No key, data set or figure changed.
