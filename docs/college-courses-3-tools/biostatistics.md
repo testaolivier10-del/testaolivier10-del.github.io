@@ -7,12 +7,14 @@ All patients, animals and studies in the tools are invented and "?" says so. No 
 | Tool | State |
 | --- | --- |
 | `survival-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (KM, median, shortcuts and expected share re-implemented and about 2,200 problems re-solved with 0 disagreements; sweep 748 checks and 11 tests pass). Brief: `docs/tools-v2-survival-lab-brief.md` |
-| `true-n-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-true-n-lab-brief.md` |
+| `true-n-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (its table simulated again from scratch and reproduced cell by cell; 1,272 problems re-solved with 0 disagreements; sweep 1,004 checks and 10 tests pass). Brief: `docs/tools-v2-true-n-lab-brief.md` |
 | `shuffle-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-shuffle-lab-brief.md` |
 | `odds-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-odds-lab-brief.md` |
 | `cutoff-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-cutoff-lab-brief.md` |
-| `many-tests-lab` | Planned, not built |
+| `many-tests-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-many-tests-lab-brief.md` |
 | `f-ratio-lab`, `interaction-lab` | **Dropped 2026-12-31** (lead's decision): the evidence that students struggle is thin for the first and mixed for the second, where a study found moving graphs no easier. Their plans stay below in case better evidence turns up |
+
+All six picks that stand are built. `cutoff-lab.js` has rendered people with dyed shirts and an outline, and a ROC curve; `many-tests-lab.js` has drawers, stakes under a beam, a field of 100 plants, and real buttons laid over a canvas.
 
 **For the next builder.** The forked adapter works unchanged (`BstTools.mount`, `BstMath.<camelSlug>`, records, page events `biostatistics-*`; compared line by line with Introductory Psychology's). `BstCalc` (t, chi-square,
 normal, log-rank, pooled t) is already on every tool page: use it, do not write statistics again. Fixed: `scripts/preview-biostatistics.sh` (it stopped on an unpublished course and named a Genetics chapter) and the Genetics

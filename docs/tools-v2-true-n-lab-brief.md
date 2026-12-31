@@ -1,7 +1,7 @@
 # Tools v2: Biostatistics True n Lab (brief and build notes)
 
 Status file for `biostatistics/tools/true-n-lab.html` (Chapter 3, topic randomization-replication, also nested-random-effects; Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-3-tools/biostatistics.md`, pick 2. Built 2026-12-31; waiting for the independent review.
+Plan and evidence: `docs/college-courses-3-tools/biostatistics.md`, pick 2. Built 2026-12-31. **Independent review 2026-12-31: PASS**, no fixes needed (see "Independent review" below).
 
 ## The one main idea
 **n counts what got the treatment, not what was measured.**
@@ -38,6 +38,26 @@ study would be fooled 6 times in 10; "Grow again" shows that.
 ## Open
 - No real phone, screen reader or student. "New animal or same again" has only 20 items. "How often fooled" has few different questions (about 50); its pictures differ.
 - On a phone the pups and the fish are small. With one unit a side the right tray stays empty.
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS, no fixes needed
+Driven as a new student at 320, 390, 768, 1024, 1440 and a phone on its side: the chamber knob along its stops, the scatter knob, all six examples, Grow again,
+"Run it 100 times", and all seven question kinds. No page or console error, nothing scrolls sideways, the first cue touches no control at any width, and Check sits
+on the first screen in every kind. The tool's own sweep (1,004 checks at 390, 768, 1024 and 1440) and its 10 tests pass.
+
+**The statistics redone.** The reviewer wrote a separate simulation of the design (chamber part plus individual part, pooled t, two-sided p from the t distribution)
+and ran 6,000 studies in each cell. It reproduces this tool's table cell by cell. Counting plants: 33.5% against the tool's 34 at one chamber with ICC 0.1, 22.8
+against 21 at two, 11.4 against 11 at five; 59.8 against 59 at one chamber with ICC 0.3, 42.9 against 42, 23.0 against 22; and 5.0 against 5 with one plant per
+chamber. Counting chambers it stays at 5.0 to 5.6% everywhere, which is the brief's 4.7 to 5.2. So the one idea the tool teaches holds at the sizes it shows.
+The tool's own `many()` was run in batches of 100 as well (five seeds a cell): 52 to 66 at one chamber, 18 to 27 at five, 3 to 8 with one plant per chamber.
+
+**Problems redone.** 1,272 problems were re-solved from their words with separate code: the unit count in `what`; t, the standard error and the degrees of freedom
+on chamber means in `avg` (280 of them); the best plan in `pay`, re-derived by minimising Vu/k + Ve/(k·m); and `alarm` against the simulated table. 0 disagreements.
+
+**Sources to open.** None opened by the reviewer tonight (no page reads were available). BEDCI 2014 and Lazic 2018 are taken on the planner's word. The tool's
+numbers do not rest on them, and the table it does rest on was simulated again here.
+
+**Not blocking, for a later round.** `rep` has 20 different items and `alarm` about 93, the two thinnest kinds (the brief says so). On a 320 px phone and on a phone
+on its side the first cue sits below the fold, because the picture starts below it.
 
 ## Files
 `biostatistics/assets/tools/true-n-lab.js`, `.css`, `math/true-n-lab.js`, `biostatistics/data/tools/true-n-lab.json`, `scripts/lib/biostatistics-tool-checks/true-n-lab.mjs`,
