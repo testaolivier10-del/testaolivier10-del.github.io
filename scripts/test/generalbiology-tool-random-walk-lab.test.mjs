@@ -44,7 +44,7 @@ test('time grows with the square of the distance; the numbers agree with the not
 
 test('the lines under the picture are whole, and give no molecule a wish', () => {
   const ok = t => { const p = t.replace(/\[\[\w+\|([^\]]+)\]\]/g, '$1'); assert.doesNotMatch(p, /undefined|NaN|[[\]|→—]|wants?\b|seeks?\b|tr(y|ies)\b/); assert.ok(p.length < 190, p); return p; };
-  for (let n = 1; n <= 40; n += 3) for (let l = 0; l <= n; l++) for (const t of [1, 20]) for (const two of [false, true]) for (const pore of [0, X.PORE.wide]) { const p = ok(X.line({ left: l, right: n - l, win: { r: l % 9, l: n % 7 }, pore, t, two, from: [n, 0] })); if (/More leave the (left|right)/.test(p)) assert.equal(/leave the left/.test(p), l > n - l); if (/not because they aim/.test(p)) assert.ok((l % 9 - n % 7) * (2 * l - n) > 0, p); if (/about even/.test(p)) assert.ok(Math.abs(2 * l - n) <= Math.max(2, Math.sqrt(n))); }
+  for (let n = 1; n <= 40; n += 3) for (let l = 0; l <= n; l++) for (const t of [1, 20]) for (const two of [false, true]) for (const pore of [0, X.PORE.wide]) { const p = ok(X.line({ left: l, right: n - l, win: { r: l % 9, l: n % 7 }, pore, t, two, from: [n, 0] })); if (/(More went from|more leave) the (left|right)/.test(p)) assert.equal(/(from|leave) the left/.test(p), l > n - l); if (/not because they aim/.test(p)) assert.ok((l % 9 - n % 7) * (2 * l - n) > 0, p); if (/about even/.test(p)) assert.ok(Math.abs(2 * l - n) <= Math.max(2, Math.sqrt(n))); }
   for (const a of X.STOPS) for (const b of [0, ...X.STOPS]) ok(X.farLine({ um: a, was: b }));
 });
 

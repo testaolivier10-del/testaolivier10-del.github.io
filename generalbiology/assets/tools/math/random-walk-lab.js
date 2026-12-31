@@ -19,7 +19,7 @@
 
   /* ================================================================ the tank */
   function sim(r, o){
-    var P = [], t = 0, log = [], crossed = { r: 0, l: 0 }, pore = o.pore == null ? PORE.wide : o.pore;
+    var P = [], t = 0, log = [], more = [], crossed = { r: 0, l: 0 }, pore = o.pore == null ? PORE.wide : o.pore;
     function turn(p){ var a = r() * 2 * Math.PI; p.vx = Math.cos(a) * SPEED; p.vy = Math.sin(a) * SPEED; p.t = -Math.log(1 - r()) / TURN; }
     function put(p, side){ p.s = side; p.x = (0.08 + 0.88 * r()) * side; p.y = (0.05 + 0.9 * r()) * H; }
     (o.groups || []).forEach(function(g, k){ for(var i = 0; i < g.left + g.right; i++){ var p = { k: k, id: P.length, n: 0 }; put(p, i < g.left ? -1 : 1); turn(p); P.push(p); } });
@@ -37,10 +37,10 @@
     }
     return {
       P: P, crossed: crossed,
-      step: function(dt){ t += dt; P.forEach(function(p){ move(p, dt); }); while(log.length && log[0].t < t - WIN) log.shift(); },
+      step: function(dt){ t += dt; P.forEach(function(p){ move(p, dt); }); more.push([t, P.reduce(function(s, p){ return s - p.s; }, 0)]); while(log.length && log[0].t < t - WIN) log.shift(); while(more.length && more[0][0] < t - WIN) more.shift(); },
       pore: function(v){ if(v != null) pore = v; return pore; }, time: function(){ return t; },
       at: function(k, side){ return P.filter(function(p){ return (k == null || p.k === k) && p.s === side; }).length; },
-      win: function(k){ var a = log.filter(function(e){ return k == null || e.k === k; }); return { r: a.filter(function(e){ return e.d > 0; }).length, l: a.filter(function(e){ return e.d < 0; }).length }; }
+      win: function(k){ var a = log.filter(function(e){ return k == null || e.k === k; }); return { r: a.filter(function(e){ return e.d > 0; }).length, l: a.filter(function(e){ return e.d < 0; }).length, d: more.length ? more.reduce(function(s, m){ return s + m[1]; }, 0) / more.length : 0 }; } // d: left minus right, on average over the same seconds
     };
   }
   function wobble(n){ return Math.sqrt(n) / 2; } // the usual distance of one side's count from n / 2 at equilibrium
@@ -60,22 +60,23 @@
 
   /* ---- words */
   function many(n){ return n === 0 ? 'none' : String(n); }
-  /* the line under the tank. o: { left, right, win: { r, l }, pore, t, two, from: [left, right] at the start } */
+  /* the line under the tank. o: { left, right, win: { r, l, d }, pore, t, two, from: [left, right] at the start }. The crossings are
+     explained by who was where while they happened (win.d), not by who is where now. */
   function line(o){
-    var n = o.left + o.right, d = o.left - o.right, w = o.win, near = Math.abs(d) <= Math.max(2, 2 * wobble(n)), more = d > 0 ? 'left' : 'right', few = n <= 8;
+    var n = o.left + o.right, w = o.win, d = w.d == null ? o.left - o.right : w.d, near = Math.abs(d) <= Math.max(2, 2 * wobble(n)), more = d > 0 ? 'left' : 'right', few = n <= 8;
     if(!o.pore) return 'The wall is shut, so nothing crosses. The molecules [[tag|still wander]] all the time.';
     if(o.two) return 'Each dye spreads by its own numbers, as if the other were not there. No molecule of either one aims for a side.';
     if(o.t < 4) return (o.from[0] === o.from[1] ? 'Both sides started equal.' : !o.from[1] ? 'All ' + n + ' started on the left.' : !o.from[0] ? 'All ' + n + ' started on the right.' : 'It started with ' + o.from[0] + ' on the left and ' + o.from[1] + ' on the right.') + ' Each molecule [[tag|wanders with no aim]]. Watch who crosses.';
     var c = 'In the last 10 seconds [[left|' + many(w.r) + ' crossed to the right]] and [[right|' + many(w.l) + ' to the left]]. ';
     if(few) return c + 'With so few molecules the numbers jump about. Chance has no plan.';
     if(near) return c + 'The sides are about even: molecules keep crossing, but net movement is near zero.';
-    if((w.r - w.l) * d <= 0) return c + (w.r + w.l ? 'That is chance. ' : '') + 'On average more leave the ' + more + ', because more are there.';
-    return c + 'More leave the ' + more + ' because more are there, not because they aim.';
+    if((w.r - w.l) * d <= 0) return c + (w.r + w.l ? 'That is chance. ' : '') + 'On average more leave the ' + more + ', because more were there.';
+    return c + 'More went from the ' + more + ' because more were there, not because they aim.';
   }
   /* the line under the road. o: { um, was } */
   function farLine(o){
     var t = say(time(o.um)), body = o.um < 100 ? ' That is fast enough for a cell.' : o.um <= 1000 ? ' Flatworms, which have no blood, are about this thin.' : ' A body this size needs flow, such as blood.', k = o.was ? o.um / o.was : 1;
-    if(k === 1) return 'To wander ' + dist(o.um) + ', a sugar molecule in water typically takes [[time|' + t + ']].' + body;
+    if(k === 1) return 'To wander ' + dist(+o.um.toPrecision(2)) + ', a sugar molecule in water typically takes [[time|' + t + ']].' + body;
     var a = k > 1 ? k : 1 / k, f = +(a * a).toPrecision(2); return 'You made the distance ' + big(a) + ' times ' + (k > 1 ? 'longer' : 'shorter') + ', so the wait is about ' + big(f) + ' times ' + (k > 1 ? 'longer' : 'shorter') + ': [[time|' + t + ']].' + body;
   }
   function num(v){ return String(Math.round(v * 100) / 100); }

@@ -1,7 +1,7 @@
 # Tools v2: General Biology Random Walk Lab (brief and build notes)
 
 Status file for `generalbiology/tools/random-walk-lab.html` (Membranes and transport, topic diffusion-channels, Premium).
-Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-3-tools/generalbiology.md`, pick 2. Built 2026-12-31, waiting for review.
+Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-3-tools/generalbiology.md`, pick 2. Built 2026-12-31, reviewed 2026-12-31: PASS.
 
 ## The one main idea
 **No molecule aims anywhere. The crowd spreads because each one wanders.** Second tab: over a long way, wandering takes very long.
@@ -47,8 +47,22 @@ One molecule, Net movement, At equilibrium, Several substances, How long, how fa
 
 ## Open
 - No real phone, screen reader or student. On a phone on its side the pore buttons and the paper's foot are below the fold.
-- While the road zooms (under half a second) the sentence below already gives the final time.
 
 ## Files
 `generalbiology/assets/tools/random-walk-lab.js`, `.css`, `math/random-walk-lab.js` (`GbiMath.randomWalkLab`), `generalbiology/data/tools/random-walk-lab.json`,
 `scripts/lib/generalbiology-tool-checks/random-walk-lab.mjs`, `scripts/test/generalbiology-tool-random-walk-lab.test.mjs`, `assets/covers/tools/generalbiology/random-walk-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+Reviewed by an agent that did not build it, in Chrome at 1440, 1024, 768 and 390, light and dark, motion on and off.
+- **Rules:** all 15 hold. The tank and the road (cell, ant, apple) stand beside the flagship's picture.
+- **Fixed, a wrong reason.** The line explained the crossings of the last ten seconds by who is on each side *now*. After the crowd had moved over it could say "10 to the left. That is chance",
+  when ten had crossed because more had been on the right. It now uses the average difference over the same ten seconds (`win().d`) and says "more were there".
+- **Fixed, the sentence ran ahead (rule 14).** On the road the line gave the final time while the picture still zoomed; it now reads the road as drawn.
+- **Fixed:** at 1024 the line grew by a row and moved the picture under the drag (room is kept); "?" now says that one drawn shape stands for every substance (O₂ is drawn with three balls).
+- **Model:** the counts at the pore and the line agree in every state read. All six kinds solved from their own words with separate code, 600 each: 0 disagreements. "Set the start" was solved for every
+  possible start and has exactly one answer. Different problems in 600 draws: 333 (At equilibrium) to 600.
+- **Known faults:** none left. Check is never inside a scroll box; no figure shows an answer.
+- **Not perfect:** "Several substances" uses invented levels (12 mM O₂ in a cell is far above any real one); they are sums to compare, not claims.
+
+### Sources to open (not opened in this review: no web calls were allowed)
+D of glucose in water, 600 µm² per second (BioNumbers 104089; about 670 at 25 °C is also common); flatworms thin and without blood; the sizes of the six things. None looks wrong.
