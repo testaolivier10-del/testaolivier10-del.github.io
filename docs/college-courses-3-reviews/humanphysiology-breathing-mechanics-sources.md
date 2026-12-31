@@ -34,3 +34,25 @@ and [Northwestern ventilator cases](https://www.feinberg.northwestern.edu/sites/
 
 **Lookalike search.** One search per written problem. Opened: [Sacramento State sheet](https://www.csus.edu/college/natural-sciences-mathematics/internal/_internal/_documents/pal/worksheets/bio-26/bio-26-pal-week-7-sheet-2.pdf) (Mont Blanc, no contents),
 [Univ. of Washington case 6](https://courses.washington.edu/med610/abg/case6answers.html) (Everest gas), [Virginia Tech, ch. 15](https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=55) (shunt 20, 18, 14; ours 19.6, 17.0, 13.0). None close. Not searched: the four data sets the review lists.
+
+## 16 Kidney physiology
+**Filtration fraction, the open question: the table is right.** Afferent narrowing lowers GFR and plasma flow and leaves the filtration fraction unchanged; efferent narrowing raises it: [StatPearls, Renal Blood Flow and Filtration](https://www.statpearls.com/sp/np/195/800/). "About the same" stays.
+The page does not discuss widening; those two rows are the same reasoning in reverse.
+
+| Where | Old | New | Source |
+|---|---|---|---|
+| 16.5 notes and lesson, glucose maximum | 375 for men, around 300 for women (lesson 300 to 375) | 300 to 380 mg/min in adults | [AMBOSS](https://www.amboss.com/us/knowledge/Physiology_of_the_kidney) 380; PMC3781482 (opened by the author) 300 to 350. No page opened gives men and women apart. Problems and figure keep 375 as a given value |
+| 16.4 notes and lesson, creatinine clearance above GFR | 10 to 20% in healthy people | 5 to 25% on average in the groups studied | [PMC7104490](https://pmc.ncbi.nlm.nih.gov/articles/PMC7104490/) (5% in donors, 13 to 25% in the other groups) |
+| 16.8 notes, bladder | first notice 150 to 200 mL, strong urge 300 to 400 | first notice 100 to 200, clear urge 200 to 400 | [Queen's Univ.](https://meds.queensu.ca/central/assets/modules/ts-urinary-catheterization/storage_of_urine_and_micturition.html) 100 to 150, 200 to 300, full 400 to 500; [Wikipedia](https://en.wikipedia.org/wiki/Urination) reflex at 300 to 400. The figure (150 and 350) still fits |
+
+**Softened.** Urine left behind "less than about 50 mL": now "very little". A baby's reflex: "newer work suggests the brainstem" is now "books differ" ([PMC3718009](https://pmc.ncbi.nlm.nih.gov/articles/PMC3718009) does not settle it).
+
+**Confirmed.** Autoregulation 80 to 180 mmHg, filtration fraction about 20%: StatPearls, above. PAH extraction about 0.92: [Wikipedia](https://en.wikipedia.org/wiki/Aminohippuric_acid); 0.90 used in an [MSOE key](https://faculty-web.msoe.edu/tritt/bi374/hw.renalcalckey.pdf).
+Juxtamedullary nephrons about 15%: [Wikipedia](https://en.wikipedia.org/wiki/Nephron). CKD-EPI 2021 without race: [NIDDK](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults).
+Penicillin recovered from urine, probenecid: [Wikipedia](https://en.wikipedia.org/wiki/Penicillin) (the summary did not name the decade).
+
+**Still open.** Frog micropuncture in the 1920s; blood leaving the vasa recta near 325; pressure while emptying 45 to 50 cm H2O; mice without the descending limb water channel (question 5 of the loop topic).
+
+**Lookalike search.** One search per written problem. New drug: the MSOE key has one drug at one level (clearance 200), and a [Univ. of Washington page](https://courses.washington.edu/pbio375/clearance/clearance.html) only inulin and creatinine; not close.
+Two blockers: [Ohnishi, JCI](https://pmc.ncbi.nlm.nih.gov/articles/PMC288462) (abstract) really gave healthy men a V2 blocker or furosemide. They were hydrated, and its numbers differ; ours is a dry night. Same idea, not a copied problem.
+Not searched: the names Torvan and Nelvan against real brands, and the data sets.
