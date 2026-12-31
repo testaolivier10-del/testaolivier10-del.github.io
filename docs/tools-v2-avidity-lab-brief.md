@@ -82,3 +82,5 @@ By an agent that did not build it. As built it was **below the visual standard a
 - Not opened again (no web in this review): the four papers.
 
 **Redrawn again 2026-12-31 after the review (pictures only; the model, the problems and the reviewer's geometry untouched).** Plasma instead of black, a particle that carries as many spikes as the spacing gives (1,500 drawn at most), a two layered skin and three part spikes in the close up, every protein lobe lit, and on a wide screen the antibody in use drawn large with its parts named. The first cue stands above the ruler, where the scene no longer cuts it off. The question pictures use the same art.
+
+**Second redraw looked at by the reviewer (same day): still PASS.** Both ends of the ruler with all three antibodies, free antigens, all eight kinds at 390 and 1440, 844 by 390: no error, geometry intact. Fixed: the key of the curves was hard to read in the dark theme. Not blocking: at 40 nm the bracket is faint on the skin.
