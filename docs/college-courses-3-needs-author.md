@@ -1,5 +1,5 @@
 # Points for a person (General Biology, Biostatistics, Human Physiology, Ecology, Immunology)
-- Evolution `species-interactions` s2 (live) gives −1.02 SD for males in the 2004 drought (Grant and Grant 2006). The Ecology author read −0.77 in the same paper. Check which trait each number belongs to; Ecology no longer uses it.
+- Settled 2026-12-31: Evolution `species-interactions` s2 (live) is right. Grant and Grant 2006, Table 2: −1.02 (males) and −0.92 (females) are for overall beak size in 2004; the 0.77 the Ecology author read is the mean for males over six traits. Nothing to change.
 
 ## Immunology chapters 12 and 15 (author, 2026-12-29)
 - 12.2, 12.7 and 12.8 (smallpox memory, 2025 Nobel Prize, 2025 device): settled 2026-12-30, see `college-courses-3-reviews/immunology-effector-t-nk-cells-sources.md`.
