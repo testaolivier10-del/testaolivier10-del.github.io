@@ -139,7 +139,7 @@
     { value: 'doublet', label: 'Two cells at once' }
   ];
   function base(type, topic, practice, level){ return { type: type, topic: topic, practice: practice, level: level, hints: [], solution: [] }; }
-  function opts(r, list){ return M.shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.why, ok: !!o.ok }; }); }
+  function opts(r, list){ return M.shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.ok ? '' : o.why, ok: !!o.ok }; }); }   // a why says what is wrong with a choice, so the right one carries none
   function pickOk(q){ q.answer = q.options.filter(function(o){ return o.ok; })[0].id; return q; }
 
   /* 1. the notes' own problem: the same cells are 12% and 3% */
@@ -220,7 +220,7 @@
     var ids = M.shuffle(r, Object.keys(K2)); q.right = r.pick(ids); q.ids = ids;
     q.plots = ids.map(function(id){ return mix(r, K2[id].p, 230); });
     q.text = K2[q.right].x + ' Which plot is this sample?'; q.todo = 'Read the four plots, then choose one. The corner percentages are hidden.';
-    q.options = ids.map(function(id, i){ return { id: 'o' + i, t: 'Plot ' + (i + 1), ok: id === q.right, why: 'That plot shows ' + K2[id].d + '.' }; });
+    q.options = ids.map(function(id, i){ return { id: 'o' + i, t: 'Plot ' + (i + 1), ok: id === q.right, why: id === q.right ? '' : 'That plot shows ' + K2[id].d + '.' }; });
     q.hints = q.set === 'tb' ? ['T cells carry CD3, so they sit to the right. B cells carry CD19, so they sit at the top.', 'Natural killer cells carry neither, so they sit low on the left.'] :
       ['Helper T cells carry CD4, so they sit to the right. Killer T cells carry CD8, so they sit at the top.', 'B cells and natural killer cells carry neither, so they stay low on the left.'];
     q.solution = ['<b>What the plot must show:</b> ' + K2[q.right].d + '.', '<b>Where to look:</b> ' + q.ch[0] + ' runs across and ' + q.ch[1] + ' runs up. A cell without either stays in the lower left corner.',

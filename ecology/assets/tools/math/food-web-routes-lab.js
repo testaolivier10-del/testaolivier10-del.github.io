@@ -144,7 +144,9 @@
   };
   function deg(w, s){ return w.sp.filter(function(k, j){ return j !== s && w.e[j][s]; }).length; }
   function minus(w, p){ var m = 0; for(var i = 1; i < p.length; i++) if(w.e[p[i]][p[i - 1]] < 0) m++; return m === 0 ? 'no minus link' : m === 1 ? 'one minus link' : ['', '', 'two', 'three', 'four', 'five'][m] + ' minus links, ' + (m % 2 ? 'an odd number' : 'which cancel in pairs'); }
-  function generate(r, type){ var t = type || r.pick(['chain', 'routes', 'net', 'net', 'decide', 'help', 'type']); return GEN[t](r); }
+  /* a why says what is wrong with a choice, so the right one never carries one */
+  function clean(p){ if(!p.options || !p.whys) return p; var w = {}; Object.keys(p.whys).forEach(function(k){ if(k !== p.answer) w[k] = p.whys[k]; }); p.whys = w; return p; }
+  function generate(r, type){ var t = type || r.pick(['chain', 'routes', 'net', 'net', 'decide', 'help', 'type']); return clean(GEN[t](r)); }
   function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var m = s.replace(/\s/g, '').replace(/^(\d{1,3}),(\d{3})$/, '$1$2').replace(',', '.').match(/^[^\d.\-]*(\d*\.?\d+)(?:\/(\d*\.?\d+))?/); return m ? +m[1] / (m[2] ? +m[2] : 1) : NaN; }
   function check(p, a){
     if(p.type === 'chain'){ a = a || []; if(p.key.some(function(k, i){ return !a[i]; })) return { ok: false, blank: true, why: ['Choose for every species on the route.'] }; for(var i = 0; i < p.key.length; i++) if(a[i] !== p.key[i]) return { ok: false, at: i, why: [(i ? 'Right up to the ' + nm(p.web.sp[p.path[i]]) + '. ' : '') + p.whys[i].replace(/, so there.*$/, '. What does that do to the ' + nm(p.web.sp[p.path[i + 1]]) + '?').replace(/ feed (more|fewer|less) .*$/, ' ' + 'are food for the ' + nm(p.web.sp[p.path[i + 1]]) + '. What does that do to them?')] }; return { ok: true, why: [] }; }

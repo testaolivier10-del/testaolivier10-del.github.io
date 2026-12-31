@@ -220,7 +220,9 @@
         solution: [{ first: 'Vagal firing drops and the heart speeds up within a beat or two.', later: 'Sympathetic nerves narrow the arterioles and tighten the veins over 5 to 20 seconds.', order: 'The vagus works through a fast channel on the pacemaker, so letting go of it changes the very next beat.' }[k], 'The reflex has a fast half and a slow half, which is why the trace dips first and then climbs most of the way back.'] };
     }
   };
-  function generate(r, type){ var t = type || r.pick(TYPES).value; return GEN[t](r); }
+  /* a why says what is wrong with a choice, so the right one never carries one */
+  function clean(p){ if(!p.options || !p.whys) return p; var w = {}; Object.keys(p.whys).forEach(function(k){ if(k !== p.answer) w[k] = p.whys[k]; }); p.whys = w; return p; }
+  function generate(r, type){ var t = type || r.pick(TYPES).value; return clean(GEN[t](r)); }
   function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var m = /^(?:about|=|~|≈)?\s*([-−]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)\s*(mmhg|l|liters?|litres?|ml|%)?(?:\s*(?:\/|per|a)\s*(?:min(?:ute)?|l\/min).*)?\.?$/i.exec(s); if(!m || !/\d/.test(m[1])) return NaN; return { v: +m[1].replace(/,/g, '').replace('−', '-'), u: (m[2] || '').toLowerCase() }; }
   function check(p, a){
     if(p.options){ if(!a) return { blank: true, why: ['Choose an answer.'] }; return a === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[a] || 'Not this one.'] }; }

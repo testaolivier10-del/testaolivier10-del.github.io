@@ -130,7 +130,9 @@
       }
     }
   };
-  function generate(r, type){ return GEN[type || r.pick(['conv', 'table', 'table', 'back', 'head', 'head', 'may', 'move', 'logit'])](r); }
+  /* a why says what is wrong with a choice, so the right one never carries one */
+  function clean(p){ if(!p.options || !p.whys) return p; var w = {}; Object.keys(p.whys).forEach(function(k){ if(k !== p.answer) w[k] = p.whys[k]; }); p.whys = w; return p; }
+  function generate(r, type){ return clean(GEN[type || r.pick(['conv', 'table', 'table', 'back', 'head', 'head', 'may', 'move', 'logit'])](r)); }
   function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var q = /(\d*[.,]?\d+)\s*(?:\/|÷|:|to|of)\s*(\d*[.,]?\d+)/.exec(s); if(q){ var d = parseFloat(q[2].replace(',', '.')); return d ? parseFloat(q[1].replace(',', '.')) / d : NaN; } var m = /\d*[.,]?\d+/.exec(s); return m ? parseFloat(m[0].replace(',', '.')) : NaN; }
   function check(p, x){
     if(p.options){ if(!x) return { ok: false, blank: true, why: ['Choose an answer first.'] }; return x === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[x] || 'Look again.'] }; }

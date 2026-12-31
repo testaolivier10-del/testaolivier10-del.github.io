@@ -168,7 +168,9 @@
         solution: by ? ['It counts what got the treatment, so it is fooled about 5 times in 100, as α says.', 'Counting ' + W.ts + ' here would be fooled about ' + ALARM[Math.round(q.icc * 10)][KS.indexOf(q.k)] + ' times.'] : alike ? ['With ' + W.us + ' that are exactly alike, ' + W.ts + ' in one ' + W.u + ' have nothing special in common.', 'So the count happens to be fair: about 5 in 100. In life you cannot count on that.'] : q.k === N ? ['Each ' + W.t + ' is a unit here, so the count is fair: about 5 in 100.'] : ['About ' + ALARM[Math.round(q.icc * 10)][KS.indexOf(q.k)] + ' in 100, instead of 5.', 'The test takes 30 ' + W.ts + ' for 30 pieces of news. But there ' + (q.k === 1 ? 'is only one ' + W.u : 'are only ' + q.k + ' ' + W.us) + ' a side.'] });
     }
   };
-  function generate(r, type){ return GEN[type || r.pick(['what', 'what', 'can', 'avg', 'pay', 'rep', 'slip', 'alarm'])](r); }
+  /* a why says what is wrong with a choice, so the right one never carries one */
+  function clean(p){ if(!p.options || !p.whys) return p; var w = {}; Object.keys(p.whys).forEach(function(k){ if(k !== p.answer) w[k] = p.whys[k]; }); p.whys = w; return p; }
+  function generate(r, type){ return clean(GEN[type || r.pick(['what', 'what', 'can', 'avg', 'pay', 'rep', 'slip', 'alarm'])](r)); }
   function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var m = /[-−–]?\s*\d*[.,]?\d+/.exec(s); return m ? Math.abs(parseFloat(m[0].replace(/[−–]/, '-').replace(',', '.').replace(/\s+/g, ''))) : NaN; }
   function check(p, x){
     if(p.options){ if(!x) return { ok: false, blank: true, why: ['Choose an answer first.'] }; return x === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[x] || 'Look again.'] }; }

@@ -172,7 +172,9 @@
       }
     }
   };
-  function generate(r, type){ return GEN[type || r.pick(['risk', 'step', 'step', 'read', 'median', 'change', 'shortcut', 'match', 'share'])](r); }
+  /* a why says what is wrong with a choice, so the right one never carries one */
+  function clean(p){ if(!p.options || !p.whys) return p; var w = {}; Object.keys(p.whys).forEach(function(k){ if(k !== p.answer) w[k] = p.whys[k]; }); p.whys = w; return p; }
+  function generate(r, type){ return clean(GEN[type || r.pick(['risk', 'step', 'step', 'read', 'median', 'change', 'shortcut', 'match', 'share'])](r)); }
   function readNum(s, whole){ // 0.54, .54, 54%, 0,54, 5/9; a bare 54 is a percent unless whole numbers are asked for
     s = String(s == null ? '' : s).trim(); if(!s) return null; var q = /(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/.exec(s), n = function(x){ return parseFloat(x.replace(',', '.')); }; if(q) return n(q[2]) ? n(q[1]) / n(q[2]) : NaN; var m = /\d*[.,]?\d+/.exec(s); if(!m) return NaN; var v = n(m[0]); if(whole) return v; return /%|percent/i.test(s) || v > 1.5 ? v / 100 : v;
   }

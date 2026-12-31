@@ -140,7 +140,9 @@
   };
   function X0(x){ return String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, ','); }
   function f5(x){ return String(+x.toPrecision(3)); }
-  function generate(r, type){ return GEN[type || r.pick(['any', 'expect', 'mark', 'mark', 'adjust', 'adjust', 'which', 'hidden', 'share'])](r); }
+  /* a why says what is wrong with a choice, so the right one never carries one */
+  function clean(p){ if(!p.options || !p.whys) return p; var w = {}; Object.keys(p.whys).forEach(function(k){ if(k !== p.answer) w[k] = p.whys[k]; }); p.whys = w; return p; }
+  function generate(r, type){ return clean(GEN[type || r.pick(['any', 'expect', 'mark', 'mark', 'adjust', 'adjust', 'which', 'hidden', 'share'])](r)); }
   function readNum(s){ s = String(s == null ? '' : s).trim().replace(/(\d),(\d{3})(?!\d)/g, '$1$2'); if(!s) return null; var q = /(\d*[.,]?\d+)\s*(?:\/|÷|:|of|in)\s*(\d*[.,]?\d+)/.exec(s); if(q){ var d = parseFloat(q[2].replace(',', '.')); return d ? parseFloat(q[1].replace(',', '.')) / d : NaN; } var m = /\d*[.,]?\d+(?:e-?\d+)?/i.exec(s); return m ? parseFloat(m[0].replace(',', '.')) : NaN; }
   function check(p, x){
     if(p.options){ if(!x) return { ok: false, blank: true, why: ['Choose an answer first.'] }; return x === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[x] || 'Look again.'] }; }

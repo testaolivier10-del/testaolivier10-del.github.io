@@ -198,7 +198,7 @@
   ];
   function base(type, topic, practice, level){ return { type: type, topic: topic, practice: practice, level: level, hints: [], solution: [] }; }
   function shuffle(r, list){ var a = list.slice(), i, j, z; for(i = a.length - 1; i > 0; i--){ j = r.int(0, i); z = a[i]; a[i] = a[j]; a[j] = z; } return a; }
-  function opts(r, list){ return shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.why, ok: !!o.ok }; }); }
+  function opts(r, list){ return shuffle(r, list).map(function(o, i){ return { id: 'o' + i, t: o.t, why: o.ok ? '' : o.why, ok: !!o.ok }; }); }   // a why says what is wrong with a choice, so the right one carries none
   function pickOk(q){ q.answer = q.options.filter(function(o){ return o.ok; })[0].id; return q; }
 
   var VIRUS = ['influenza', 'a measles virus', 'a herpes virus', 'a cold virus', 'a hepatitis virus'];
