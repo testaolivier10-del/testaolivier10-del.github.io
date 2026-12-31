@@ -1,7 +1,7 @@
 # Tools v2: Income and Wealth Lab (brief and build notes)
 
 Status file for `sociology/tools/income-wealth-lab.html` (Chapter 9, `social-class`, topic `income-wealth`, Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 4. Built 2026-12-30; not reviewed yet.
+Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 4. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **Income flows in, wealth is what has piled up, so the same pay can sit on very different ground.**
@@ -35,8 +35,7 @@ or an invented country), Compare two households (one true statement of four). Th
 - Months = bank money ÷ spending, day by day in the test. Unemployment pay ($2,000 a month for six months) is invented.
 - **Income shares, 2024:** 3.1, 8.2, 13.9, 22.6, 52.2 ([Census Bureau, P60-286, figure 3](https://www2.census.gov/programs-surveys/demo/tables/p60/286/figure3.pdf)), as in the lesson. Shares for 2025 (P60-289) were not found in a readable file.
 - **Wealth shares, third quarter of 2026:** 2.5, 29.9, 38.6, 29.0, worked out from the [Fed's table](https://www.federalreserve.gov/releases/z1/dataviz/dfa/distribute/table/) (4.67, 55.61, 71.78, 23.96 + 29.98 trillion dollars). Coins 2, 30, 39, 29.
-- **They differ from the lesson on purpose.** The lesson has 32.5% for the top 1% and 2.3% for the bottom half (second quarter of 2026, coins 33, 36, 29, 2). On December 18, 2026 the Fed put in the 2025 survey and
-  [revised the quarters after 2022](https://www.federalreserve.gov/releases/z1/dataviz/dfa/announcements/): the same second quarter is now 29.1% and 2.4%. "?" says so. **For the lead:** the notes, lesson, questions and the figure `hundred-households-hundred-coins` need the new numbers.
+- On December 18, 2026 the Fed put in the 2025 survey and [revised the quarters after 2022](https://www.federalreserve.gov/releases/z1/dataviz/dfa/announcements/): the top 1% in the second quarter of 2026 went from 32.5% to 29.1%. The lesson had the old figures; it was brought up to date in the review.
 - Three months of expenses: 55% of adults, 21% under $25,000, 75% at $100,000 or more ([Fed survey for 2025](https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm)), only behind "?".
 - No personal numbers are asked for, and nothing is advice.
 
@@ -48,6 +47,15 @@ Three tabs instead of two: the layoff got its own, since "how long it lasts" is 
 - `scripts/tools-v2/sgy-income-wealth-lab-sweep.mjs`: 320, 390, 768, 1024, 1440, a phone on its side (844), 1440 dark, 390 with motion off. Real drags to both ends for all eight pairs, Play and Stop, keys, the line in
   three views, 18 problems wrong then right; the tanks as drawn worked out again at every step. No page errors, no sideways scroll. Found by looking at the shots and fixed: a new pair kept the old pair's picture (now checked), and a ruler gone wild on a net worth below zero.
 - Shots looked at: 390, 768, 1440, light and dark; also 320, 1024 and a phone on its side.
+
+## Independent review (2026-12-30): PASS, after five fixes made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 4,000 seeds of each kind solved from their words and tables, savings spent day by day, wealth year by year, 0 disagreements; Income or wealth? was read.
+- Fixed: (1) **the picture gave the answer away**: in "How much has to be in the bank" the tank showed the amount before the answer (and the text for screen readers told it); it now shows "?"; (2) the first cue hid "began with nothing", the point of the first pair: it now stands beside the knob;
+  (3) at 768 the Check button of Compare two households sat in a scroll box; (4) "?" no longer says that our notes differ; (5) Next in the tour, without opening the third tab, led to a step that pointed at nothing: it now opens the tab.
+- Sources opened: the Fed's own table in the browser, as dollars and as shares (third quarter of 2026: 12.9 + 16.1, 38.6, 29.9, 2.5; second quarter now 12.9 + 16.2 and 2.4), its announcement of December 18, 2026, Census figure 3, the Fed's survey for 2025 (55, 21, 75%), Eriksson and Simpson (61.4%, 58%). All match.
+- The topic `income-wealth` now has the same numbers: notes, lesson, question 14, figure and its text. `check-sociology-content.mjs`: 144 topics, 0 failing. The glossary names no share and needed nothing.
+- Not blocking: Income or wealth? has only 26 things.
 
 ## Open
 - No real phone, screen reader or student. On a phone the first cue covers the name of Apartment 1 until the first drag.

@@ -1,7 +1,7 @@
 # Tools v2: Nutrition Confounder Lab (brief and build notes)
 
 Status file for `nutrition/tools/confounder-lab.html` (Chapter 1, topic nutrition-research, Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-4-tools/nutrition.md`, pick 4. Built 2026-12-30; waiting for the independent review.
+Plan and evidence: `docs/college-courses-4-tools/nutrition.md`, pick 4. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **A habit that goes with both the food and the disease can make a link that the food did not cause. Compare like with like, or let chance choose.**
@@ -45,6 +45,13 @@ Find the hidden habit (sort freely, then answer; may be none), Risk inside a gro
   20,000 shuffles; 500 problems of each kind solved again. It found trials that said "less than once in 1,000" when luck gives such a gap about 13 times in 1,000; fixed.
 - Chrome at 320, 390, 768, 1024 (reduced motion), 1440 and a phone on its side, light and dark: every sort of every study and every trial size, with shirts, caps and sides counted from the picture against the bars; keys; every kind
   of problem wrong then right at 390 and 1440; "?" and the tour. No errors, no sideways scroll.
+
+## Independent review (2026-12-30): PASS, after one small fix made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 4,000 seeds of each of the six kinds; people, tables and ratios counted again, the chance of luck worked out exactly: 0 wrong keys. In 2 of 4,000 Find problems a harmless habit moves the ratio by more than an eighth through small numbers; the gap is still there in both rows, and the key is right.
+- Fixed: at 768 a table with four answers hid the Check button in a scroll box.
+- Source opened (page summary): Seifert 2022 (97 students, 34% with only one other theory). It matches.
+- Not blocking: Confounder or not and Cause or luck are long to read; before the answer the orange shirts can be counted.
 
 ## Open
 - Before the answer the orange shirts are already there, so a patient student could count them.

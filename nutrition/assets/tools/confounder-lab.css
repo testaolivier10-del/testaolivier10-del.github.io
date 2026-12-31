@@ -50,3 +50,5 @@
 @media (max-width:640px){ .cf-scene{border-radius:14px;min-height:0;} .cf-bar{left:6px;} }
 @media (max-width:379px){ .cf-sel{font-size:13px;padding:0 4px 0 9px;max-width:150px;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .cf-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and a table with four or five answers hid the Check button in it. */
+@media (max-width: 999px){ .tk2-qs .ls-dock{ max-height: none; } }

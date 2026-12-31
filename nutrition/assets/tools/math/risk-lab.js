@@ -48,7 +48,7 @@
     if(r === 1) return 'A risk ratio of 1: [[any|' + num(b) + ' in 1,000]] get ' + c.dis + ' with or without ' + c.food + '. Nobody extra steps forward.';
     var lead = 'If ' + c.food + ' ' + be + ' the cause, “' + quote(r) + '” means that ', from = '[[any|' + num(b) + ']]', to = '[[' + (r > 1 ? 'ext' : 'any') + '|' + about(L.y) + ']]';
     if(d < 1 - 1e-9) return lead + from + ' in 1,000 becomes ' + to + '. That is ' + (Math.abs(d * 10 - Math.round(d * 10)) > 1e-6 ? 'about ' : '') + num(d * 10, 0) + (Math.round(d * 10) === 1 ? ' case ' : ' cases ') + (r > 1 ? 'more' : 'fewer') + ' in 10,000 people, too few to draw here.';
-    return lead + from + ' in 1,000 becomes ' + to + '. That is [[' + (r > 1 ? 'ext|' : 'spa|') + (L.whole ? '' : about(d) === n1(d) ? '' : 'about ') + n1(d) + (r > 1 ? ' extra ' : ' fewer ') + (n1(d) === '1' ? 'person' : 'people') + ']]' + (Math.abs(L.y - b) < 0.1 * N ? ', and ' + num(N - Math.abs(L.any + L.ext - b)) + ' see no difference.' : '. The headline looks the same as for a rare disease.');
+    return lead + from + ' in 1,000 becomes ' + to + '. That is [[' + (r > 1 ? 'ext|' : 'spa|') + (L.whole ? '' : about(d) === n1(d) ? '' : 'about ') + n1(d) + (r > 1 ? ' extra ' + (n1(d) === '1' ? 'person' : 'people') : ' fewer ' + (n1(d) === '1' ? 'case' : 'cases')) + ']]' + (Math.abs(L.y - b) < 0.1 * N ? ', and ' + num(N - Math.abs(L.any + L.ext - b)) + ' see no difference.' : '. The headline looks the same as for a rare disease.');
   }
 
   /* ================================================================ Test yourself */

@@ -163,7 +163,7 @@
       if(!G || !A.P) return; var c = cx; if(!bg) bg = drawBg(); if(!still && A.P[0][0].h) bake(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(still || bg, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0); clouds(c); if(still) A.M.forEach(function(p, i){ one(c, p, i); });
       if(old && old.c.width === cv.width && old.c.height === cv.height){ var fy = Math.round((G.yT - G.h * 1.1) * dpr), fh = Math.round((G.yB + 4) * dpr) - fy; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = clamp(old.a, 0, 1); c.drawImage(old.c, 0, fy, cv.width, fh, 0, fy, cv.width, fh); c.globalAlpha = 1; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
       papers(c); labels(c);
-      if(G.axis){ var x = xOf(cur().b), px = G.ph ? 12.5 : 14, t = 'Starting risk: ' + X.num(cur().b) + ' in 1,000', w = width(c, t, px); chip(c, t, clamp(x - w / 2, 4, G.W - w - 4), G.fy, ANY, px, true); }
+      if(G.axis){ var x = xOf(cur().b), px = G.ph ? 12.5 : 14, t = 'Starting risk: ' + X.num(cur().b) + ' in 1,000', w = width(c, t, px); chip(c, t, clamp(x - w / 2, 4, G.W - w - (S.q && window.innerWidth >= 1000 ? 48 : 4)), G.fy, ANY, px, true); }
     }
     function labels(c){
       var C = crowds(), px = G.ph ? 12.5 : G.W < 900 ? 13 : 15.5; C.forEach(function(o, j){ var x = G.box[j] + (G.ph ? 2 : 0), y = G.cy, e = chip(c, fitT(c, o.name, G.w - 8, px), x, y, INK, px) + 6; if(G.ph || G.W < 820){ e = x; y += px * 1.72 + 4; if(!G.ph && G.W >= 560) { e = x; } }

@@ -1,7 +1,7 @@
 # Tools v2: Calculus Mixing Tank Lab (brief and build notes)
 
 Status file for `collegecalculus/tools/mixing-tank-lab.html` (chapter `differential-equations`, topic `mixing-cooling`, also `linear-first-order`). Premium. Standard: `docs/tools-v2-standard.md`;
-plan and evidence: `docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; waiting for the independent review.
+plan and evidence: `docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **The amount changes at rate in minus rate out, and only the rate out depends on what is in the tank.**
@@ -43,6 +43,13 @@ The picture gives only what the words give; after the answer the tank runs. `?se
 - `scripts/tools-v2/ccl-tools-sweep.mjs`: 2,674 drawn states at 320 to 1920 and 844 by 390, light and dark, none with a problem at the end. By script: drag, keys, pause, time knob, taps, Undo, full, empty, motion off.
   Cubes in the tank were within one of the amount each time. Looked at 390, 768, 1024 and 1440, light and dark.
 - Frames without a graphics chip: 17 ms at 1440 and at 390 while running.
+
+## Independent review (2026-12-30): PASS, after two small fixes made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 1,500 seeds of each of the seven kinds, the tank read from the words and stepped with the reviewer's own Runge-Kutta, equations and formulas evaluated from their printed TeX: 0 disagreements.
+- Fixed: (1) at 390 the first cue ran to the edge and at 768 out of the picture; it now stands above the knob below 1000 px; (2) while time ran, the sentence lagged the plates by a hundredth (0.55 against 0.56).
+- Rowland and Jovanoski 2004 was searched once and not found in the open; the evidence stays the planner's.
+- Not blocking: when a tank is full or empty, the finished picture shows "stopped" on both pipes, so a rate that was asked for is seen only while it runs.
 
 ## Open
 - On a phone the three taps start at the bottom edge of the first screen; the equation and sentence are one short scroll down.

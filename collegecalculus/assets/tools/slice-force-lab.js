@@ -79,7 +79,7 @@
     }
     function scales(){ // one height scale for the picture and the paper; the width scale is smaller where the figure would not fit
       if(!G) return; var g = G, F = fig(A.ext), hi = pump() ? F.h + F.o : F.h + F.s, a0, a1, w = 0, i; g.F = F; g.hi = hi; g.k = (g.bot - g.top) / hi; g.Y = function(t){ return g.bot - t * g.k; }; g.Ti = function(y){ return (g.bot - y) / g.k; };
-      if(pump()){ a0 = g.nar ? 44 : 84; a1 = g.zw - (g.nar ? 30 : 74); } else { a0 = g.sec + (g.nar ? 40 : 84); a1 = g.zw - (g.nar ? 8 : 26); } for(i = 0; i <= 20; i++) w = Math.max(w, X.wide(F, F.h * i / 20)); g.dx = F.kind === 'trough' || F.kind === 'box' ? (g.nar ? 18 : 54) : 0; g.dy = g.dx * 0.32; g.kx = Math.min(g.k, (a1 - a0 - g.dx) / w); g.cx = (a0 + a1 - g.dx) / 2; g.wm = w * g.kx / 2; if(pump()) g.wm = Math.max(g.wm, 1);
+      if(pump()){ a0 = g.nar ? 44 : 84; a1 = g.zw - (g.nar ? 30 : 74); } else { a0 = g.sec + (g.nar ? 40 : 84); a1 = g.zw - (g.nar ? 8 : 26); } for(i = 0; i <= 20; i++) w = Math.max(w, X.wide(F, F.h * i / 20)); g.dx = F.kind === 'trough' || F.kind === 'box' ? (g.nar ? 18 : 54) : 0; g.dy = g.dx * 0.32; g.kx = (a1 - a0 - g.dx) / w; if(F.kind === 'half' || F.kind === 'disk' || F.kind === 'bowl') g.k = Math.min(g.k, (g.nar && F.kind !== 'disk' ? 1.9 : 1.35) * g.kx); /* a circle must still look like one */ g.kx = Math.min(g.k, g.kx); g.cx = (a0 + a1 - g.dx) / 2; g.wm = w * g.kx / 2; if(pump()) g.wm = Math.max(g.wm, 1);
       g.max = 0; for(i = 0; i < N; i++) g.max = Math.max(g.max, X.one(F, i, N)); g.max *= 1.06; g.u = X.units(F); g.Bx = function(v){ return g.px0 + (g.px1 - g.px0) * v / g.max; };
     }
     function hw(t){ return X.wide(G.F, t) * G.kx / 2; }
@@ -208,7 +208,7 @@
     }
 
     /* ---- cue, tour, "?" */
-    var cue = K.cue(layer, { key: 'ccl-sf-slice', text: 'Drag up or down, then let go', side: 'right', at: function(){ return [G.px0, G.Y(A.pos)]; } });
+    var cue = K.cue(layer, { key: 'ccl-sf-slice', text: 'Drag up or down, then let go', side: window.innerWidth < 1000 ? 'above' : 'right', at: function(){ return [G.px0, G.Y(A.pos) - (window.innerWidth < 1000 ? 24 : 0)]; } }); // beside the knob it would be cut off on a phone
     var tour = K.tour({ key: 'ccl-sf', label: 'Show me how', steps: [{ id: 'slice', text: 'Drag the slice up or down and let go. Its bar drops onto the paper.', target: function(){ return W.knob; } }, { id: 'all', text: 'Add all ten slices and compare the sum with the integral.', target: function(){ return go1; } }, { id: 'ext', text: 'Move the outlet or the water level. The width stays, the distance changes.', target: function(){ return tap; } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ cue.hide(false); tour.start(true); }
     var ref = el('div', 'sf-ref'), refT = 0; function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 250); }

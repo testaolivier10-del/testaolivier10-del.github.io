@@ -1,7 +1,7 @@
 # Tools v2: Developmental Psychology Sudden Confusion Lab (brief and build notes)
 
 Status file for `developmentalpsychology/tools/sudden-confusion-lab.html` (Chapter 18, topic dementia, Premium). Standard:
-`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 3. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 3. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **How fast it began, and whether it swings within a day, tell delirium from dementia.** Sudden confusion needs medical care now.
@@ -46,6 +46,13 @@ Different problems in 1,500 draws: at least 350 courses, 400 moments, 500 to 1,2
 - 11 node tests; the validator reads each course again from its rows and each written case from its words, 300 of each kind; `check-developmentalpsychology-content.mjs` passes.
 - Chrome at 1440, 390 (also reduced motion), 844 by 390, 1024, 320, 768 and 1920: drag to both ends, keys, Play, all presets, every kind of problem wrong then right. No page errors, no sideways scroll.
   Seen at 390, 768 and 1440 in both themes.
+
+## Independent review (2026-12-30): PASS, after three small fixes made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 4,000 seeds of Which course is it? and Find the moment read back from the rows, 0 disagreements; the picture's state matches the words in Which sign, New or usual?, What to report and What to do. The answers of the written kinds were read, not computed.
+- Fixed: (1) after Which course is it? the picture stayed at "2 years ago, awake and calm" beside the answer "delirium"; it now goes to the visit that proves it; (2) notes "from the night shift" told of breakfast and lunch: now "from the ward"; (3) "Four courses" stood over a table of three.
+- Sources opened (page summaries): Fick 2007 (29 nurses: 83, 41 and 21%), PMC8327864 ("I don't know" answers, short history), Merck (hours to days, minutes to hours, worse at night, quiet in the very old), NHS (stay, short sentences, medicines, few questions, do not stop them moving). All match.
+- Not blocking: every patient is a man; on a phone the first cue's arrow points a little right of the knob.
 
 ## Open
 - Every patient is a man: the rendered people include only one older person who can sit. An older woman needs a new render (`scripts/people/cast.py`).

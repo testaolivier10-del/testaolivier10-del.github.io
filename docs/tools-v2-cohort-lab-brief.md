@@ -1,7 +1,7 @@
 # Tools v2: Developmental Psychology Cohort Lab (brief and build notes)
 
 Status file for `developmentalpsychology/tools/cohort-lab.html` (Chapter 1, topic development-designs, Premium). Standard:
-`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 4. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 4. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **A gap between ages can come from birth year and not from growing older.** Second tab, its own idea: when the weaker ones leave, the mean hides the loss.
@@ -43,6 +43,13 @@ Different problems in 1,500 draws: over 1,000 for the two number kinds and the c
 - 10 node tests, the worked repair problem of the notes among them; the validator solves 300 problems of each kind again from the words, the cells or the balloons; `check-developmentalpsychology-content.mjs` passes.
 - Chrome at 1440, 390 (also reduced motion), 844 by 390, 1024 and 320: drag to both ends, keys, tap a person, the list, all presets, both tabs, Play, every kind of problem wrong then right. No page errors, no sideways scroll.
   Seen at 390, 768 and 1440, light and dark.
+
+## Independent review (2026-12-30): PASS, after one fix made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 4,000 seeds each of Age or birth year?, Name the design, Split the gap and Who came back? from the scores, the cells or the words, 0 disagreements. What may you say?, Choose a design and Repair the study were read, not computed.
+- Fixed (rule 14): while Play ran, the picture said "Snapshot of 1984" and the line under it "In 1983", and in the club the mean and the loss ran ahead of the sentence. Both now read the same year or age.
+- Sources opened (page summaries): Salthouse 2013 (0.11 to 0.17 z units on five of six measures, 0.04 and not significant on spatial; the other way round among the young) and 2014 (practice more than cohort; vocabulary to the seventies). Both match "?".
+- Not blocking: "snapshot" is clear beside "cross-sectional", which "?" ties to the white line. One more search found no address for the DDQX page, and the CTMA app was not used, so rule 10 a still rests on the planner.
 
 ## Open
 - For the reviewer: use the two existing tools yourself, and read Salthouse 2013 and 2014 in full. Is the word "snapshot" clear enough beside "cross-sectional"?

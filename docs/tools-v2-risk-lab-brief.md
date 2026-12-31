@@ -1,7 +1,7 @@
 # Tools v2: Nutrition Risk Lab (brief and build notes)
 
 Status file for `nutrition/tools/risk-lab.html` (Chapter 1, topic evaluating-claims, Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-4-tools/nutrition.md`, pick 3. Built 2026-12-30; waiting for the independent review.
+Plan and evidence: `docs/college-courses-4-tools/nutrition.md`, pick 3. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **A percent in a headline means little until you know the risk it starts from.**
@@ -37,6 +37,13 @@ to treat or harm, only from trials), What is left out, Rewrite the headline (tap
   problems of each kind solved again from their words. It found trays with the same number twice; fixed.
 - Chrome: both knobs dragged to both ends, keys, every kind wrong then right, "?", the tour, reduced motion (a cross fade). Shirts counted in the picture against the labels. Looked at 320, 390, 768, 1024,
   1440 and a phone on its side, light and dark. No errors, no sideways scroll. 60 frames a second at phone size without a graphics card; about 20 with the processor slowed four times.
+
+## Independent review (2026-12-30): PASS, after two small fixes made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 4,000 seeds of each of the seven kinds solved from their words and all 1,647 settings of Explore, 0 disagreements.
+- Fixed: "18 fewer people" (fewer people of what?) is now "18 fewer cases"; in Set it yourself the full screen button covered the end of "Starting risk: 200 in 1,000".
+- Sources opened (page summaries): IARC press release 240 (18% for each 50 g a day, risk for one person "remains small") and SEER (3.9%, data of 2021 to 2023). Both match.
+- **Open:** Sheridan and Pignone 2002 did not open (three tries, the fetch service was at its limit); it still rests on the planner's reading.
 
 ## Open
 - On a phone one person is about 18 px tall: a crowd, not faces. No real phone, screen reader or student.

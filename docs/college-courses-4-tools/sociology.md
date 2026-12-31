@@ -5,8 +5,8 @@
 |---|---|
 | `job-chairs-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (three small fixes) (`docs/tools-v2-job-chairs-lab-brief.md`) |
 | `crime-count-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (one small fix) (`docs/tools-v2-crime-count-lab-brief.md`) |
-| `third-variable-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-sgy-third-variable-lab-brief.md`) |
-| `income-wealth-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-income-wealth-lab-brief.md`) |
+| `third-variable-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (three small fixes) (`docs/tools-v2-sgy-third-variable-lab-brief.md`) |
+| `income-wealth-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (five fixes) (`docs/tools-v2-income-wealth-lab-brief.md`) |
 | `mobility-ladder-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-mobility-ladder-lab-brief.md`) |
 | `neighborhood-moves-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-neighborhood-moves-lab-brief.md`) |
 
@@ -15,7 +15,7 @@ chapter was one of Genetics, and it stopped because an unpublished course has no
 draw the rendered people sitting, writing, pointing. `job-chairs-lab.js` has code to copy: `frame()` and `dye()` (one person in one pose on a canvas, shirt recolored), `person()` with a walk made from the
 standing picture. Give named people in problems a look from the seed, never a fixed one.
 Sweeps of this course share `scripts/tools-v2/sgy-sweep-lib.mjs`. The preview needs the real chapter ids (`social-class`, `sociology-research`, `deviance-crime`). A drawing kept for reuse must be thrown away when the case changes. In Test yourself
-the full screen button covers the picture's bottom right corner from 1000 px up. **Lesson `income-wealth`:** its wealth shares are out of date since the Fed's release of December 18, 2026 (see the lab's brief).
+the full screen button covers the picture's bottom right corner from 1000 px up. The lesson `income-wealth` was brought to the Fed's release of December 18, 2026 in the lab's review.
 All six picks are built. In a tool whose stage grows and shrinks with the sentence below it, a new layout must not end a movement (`layout()` in the last two tools).
 
 **Six picks, not eight.** Each passes both checks, the last one only just (its student evidence is thin and says so). Topic ids are from `docs/sociology-dependency-map.json`.

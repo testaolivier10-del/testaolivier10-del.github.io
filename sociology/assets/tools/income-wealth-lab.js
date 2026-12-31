@@ -164,7 +164,7 @@
     }
     function layers(h){ // what stands in the tank now: from the floor up
       var v = S.v, t = D.t, o = D.open; if(v.kind === 'years'){ var p = X.wealth(h, t, v.rate), k = X.kept(h) * t, e = p - h.w0 - k; if(p < 0) return { debt: -p * o, list: [] }; if(h.w0 < 0) return { debt: 0, list: [[p * o, C2, 'saved']] }; return { debt: 0, list: [[h.w0 * o, C1, 'from the start'], [k * o, C2, 'saved from pay'], [e * o, C3, 'earned by itself']].filter(function(q){ return q[0] > 0.5; }) }; }
-      if(v.kind === 'stop') return { debt: 0, list: [[h.house, 'brick', 'in the house'], [X.cash(h, t) * o, C2, 'in the bank']].filter(function(q){ return q[0] > 0.5; }) };
+      if(v.kind === 'stop' && !v.hide) return { debt: 0, list: [[h.house, 'brick', 'in the house'], [X.cash(h, t) * o, C2, 'in the bank']].filter(function(q){ return q[0] > 0.5; }) };
       if(v.kind === 'spots') return { debt: 40, list: [[70, C2, '']] }; if(v.hide) return { debt: 0, list: [], ask: 1 }; return h.w < 0 ? { debt: -h.w * o, list: [] } : { debt: 0, list: [[h.w * o, C2, '']] };
     }
     function bricks(c, x, y, w, h, u){ c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = '#B9694D'; c.fillRect(x, y, w, h); c.fillStyle = 'rgba(255,235,220,.26)'; var r = 0, yy; for(yy = y + h; yy > y; yy -= u){ c.fillRect(x, yy - 1.4, w, 1.4); for(var q = x + (r % 2 ? u : 0); q < x + w; q += u * 2) c.fillRect(q, yy - u, 1.4, u); r++; } c.restore(); }
@@ -245,7 +245,7 @@
     }
 
     /* ---- words */
-    function aria(){ var v = S.v, m = ''; if(v.kind === 'line') m = 'A hundred households in line, poorest first, and a hundred coins in heaps behind them. ' + v.g.map(function(q){ return q[0] + ' households: ' + X.pc(q[1]); }).join(', ') + '.'; else if(v.kind === 'years') m = 'Two apartments with a tank of wealth under each. Year ' + v.t + ': ' + G_ap().map(function(h){ return X.near(X.wealth(h, S.q && !S.q.done ? 0 : v.t, v.rate)); }).join(' and ') + '.'; else if(v.kind === 'stop') m = 'The pay has stopped. Money in the bank after ' + X.mon(S.q && !S.q.done ? 0 : v.t) + ': ' + G_ap().map(function(h){ return X.near(X.cash(h, S.q && !S.q.done ? 0 : v.t)); }).join(' and ') + '.'; else m = 'An apartment with a pipe for income, a pipe for spending, a tank for what is owned and a pit for what is owed.'; cv.setAttribute('aria-label', m); }
+    function aria(){ var v = S.v, m = ''; if(v.kind === 'line') m = 'A hundred households in line, poorest first, and a hundred coins in heaps behind them. ' + v.g.map(function(q){ return q[0] + ' households: ' + X.pc(q[1]); }).join(', ') + '.'; else if(v.kind === 'years') m = 'Two apartments with a tank of wealth under each. Year ' + v.t + ': ' + G_ap().map(function(h){ return X.near(X.wealth(h, S.q && !S.q.done ? 0 : v.t, v.rate)); }).join(' and ') + '.'; else if(v.kind === 'stop' && v.hide) m = 'The pay has stopped. How much must be in the bank is the question.'; else if(v.kind === 'stop') m = 'The pay has stopped. Money in the bank after ' + X.mon(S.q && !S.q.done ? 0 : v.t) + ': ' + G_ap().map(function(h){ return X.near(X.cash(h, S.q && !S.q.done ? 0 : v.t)); }).join(' and ') + '.'; else m = 'An apartment with a pipe for income, a pipe for spending, a tank for what is owned and a pit for what is owed.'; cv.setAttribute('aria-label', m); }
     function G_ap(){ return S.v.L.b ? [S.v.L.a, S.v.L.b] : [S.v.L.a]; }
     function narrow(){ return window.innerWidth < 1000; }
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
@@ -253,16 +253,17 @@
     /* ---- cue, tour, "?" */
     function at(n){ var r = n.getBoundingClientRect(), z = scene.getBoundingClientRect(), k = z.width / (G ? G.W : 1) || 1; return [(r.left + r.width / 2 - z.left) / k, (r.bottom - z.top) / k - 4]; }
     function knob(){ var v = S.v.kind; return (v === 'line' ? kL.el : v === 'stop' ? kM.el : kT.el).querySelector('.tk2-knob'); }
-    var cueT = K.cue(layer, { key: 'sgy-iw-time', text: 'Drag: let time pass', side: 'below', at: function(){ return at(knob()); } }), cueL = K.cue(layer, { key: 'sgy-iw-line', text: 'Drag along the line', side: 'above', at: function(){ var p = at(knob()); return [p[0], p[1] - 44]; } });
+    var cueT = K.cue(layer, { key: 'sgy-iw-time', text: 'Drag: let time pass', side: 'right', at: function(){ var p = at(knob()), h = knob().getBoundingClientRect().height / 2 - 4; return [p[0], p[1] - h * (G ? G.W : 1) / (scene.clientWidth || 1)]; } }), cueL = K.cue(layer, { key: 'sgy-iw-line', text: 'Drag along the line', side: 'above', at: function(){ var p = at(knob()); return [p[0], p[1] - 44]; } });
     function theCue(){ return S.v.kind === 'line' ? cueL : cueT; }
     var cue = { hide: function(u){ if(u) theCue().hide(true); else { cueT.hide(false); cueL.hide(false); } }, show: function(){ theCue().show(); }, active: function(){ return theCue().active(); }, place: function(){ theCue().place(); } };
+    var led = false; // Next, without opening the tab, opens it once: the step after it would point at nothing
     var tour = K.tour({ key: 'sgy-iw', label: 'Show me how', steps: [
       { id: 't', text: 'Let the years pass. Both get the same pay. Watch the two tanks.', target: knob },
       { id: 'tab', text: 'Now open “A hundred households”.', target: function(){ return tabs.el.querySelectorAll('.tk2-tab')[2]; } },
-      { id: 'seg', text: 'Turn income into wealth. Where do the coins go?', target: function(){ return seg; } },
+      { id: 'seg', text: 'Turn income into wealth. Where do the coins go?', target: function(){ if(!led && !S.q && EX.tab !== 'line'){ led = true; goTab('line'); cue.hide(false); } return seg; } },
       { id: 'line', text: 'Drag along the line, from the poorest to the richest, and read what they hold together.', target: knob }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     tabs.el.addEventListener('click', function(){ if(EX.tab === 'line') tour.did('tab'); });
-    function startTour(){ cue.hide(false); if(!S.q){ EX.years.L = X.LIVES[0]; EX.years.t = 0; EX.line.what = 'income'; EX.line.g = X.GROUPS.income; EX.line.n = 20; goTab('years'); cue.hide(false); } tour.start(true); }
+    function startTour(){ led = false; cue.hide(false); if(!S.q){ EX.years.L = X.LIVES[0]; EX.years.t = 0; EX.line.what = 'income'; EX.line.g = X.GROUPS.income; EX.line.n = 20; goTab('years'); cue.hide(false); } tour.start(true); }
     var ref = el('div', 'iw-ref'), refT = 0; function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 200); }
     function refHtml(){
       var v = S.v, o = ''; if(!S.q){ o = '<p><button type="button" class="tk2-link" data-how>Show me how</button></p><h3 class="ls-title-l">The numbers on the picture</h3>';
@@ -270,7 +271,7 @@
         else if(v.kind === 'stop') o += T.dataTable(['', 'Apartment 1', 'Apartment 2'], [['Spending a month', X.usd(v.L.a.spend), X.usd(v.L.b.spend)], ['In the bank at the start', X.usd(v.L.a.cash), X.usd(v.L.b.cash)], ['In the house', X.usd(v.L.a.house), X.usd(v.L.b.house)], ['The bank money lasts', X.mon(X.lasts(v.L.a)), X.mon(X.lasts(v.L.b))]]);
         else o += T.dataTable(['Households in 100', 'Share', 'Coins'], v.g.map(function(q, i){ return [q[0], X.pc(q[1]), X.coins(v.g)[i]]; })); }
       ref.innerHTML = o + '<h3 class="ls-title-l">The words</h3><p><b>Income</b> flows in over time: wages, rent, interest, a pension. <b>Wealth</b>, or net worth, is there at one moment: all that is owned minus all that is owed. Income becomes wealth only if some of it is kept.</p>' +
-        '<h3 class="ls-title-l">Where the shares come from</h3><p>Income: US Census Bureau, report P60-286, money income before taxes in 2024. Wealth: Federal Reserve, Distributional Financial Accounts, third quarter of 2026, published on December 18, 2026. That release was the first to use the 2025 Survey of Consumer Finances, and it changed the estimates for earlier quarters too. That is why older texts, and our notes, may give the top 1% nearly a third. The shares are rounded to whole coins on the picture.</p><p>The line is sorted again for each view. The household with the most income is not always the one with the most wealth. For a curve of the same shares, see the notes on the Lorenz curve.</p>' +
+        '<h3 class="ls-title-l">Where the shares come from</h3><p>Income: US Census Bureau, report P60-286, money income before taxes in 2024. Wealth: Federal Reserve, Distributional Financial Accounts, third quarter of 2026, published on December 18, 2026. That release was the first to use the 2025 Survey of Consumer Finances, and it changed the estimates for earlier quarters too. That is why older texts may give the top 1% nearly a third. The shares are rounded to whole coins that add up to 100.</p><p>The line is sorted again for each view. The household with the most income is not always the one with the most wealth. For a curve of the same shares, see the notes on the Lorenz curve.</p>' +
         '<h3 class="ls-title-l">How many could last three months?</h3><p>In a Federal Reserve survey for 2025, 55% of adults said that they had set aside money for three months of expenses. Among those with a family income under $25,000 it was 21%, and at $100,000 or more it was 75%.</p>' +
         '<h3 class="ls-title-l">What is simplified</h3><p>The households are invented. Wealth earns 4% a year after prices, and a debt costs the same 4%. Real returns jump up and down, and many debts cost more. Pay and spending stay the same for 30 years. Nobody falls ill, moves in or out, or pays tax on what the wealth earns.</p><p>The tool does not say how much inequality is fair, and it is not advice about money. The notes cover why wealth differs between groups, and what law and history had to do with it.</p>';
     }
@@ -282,7 +283,7 @@
     function newProblem(seed){ seed = seed || 10000 + Math.floor(Math.random() * 89999); Z.cur = { p: X.generate(M.rng(seed), Z.type || undefined), seed: seed, done: false, tries: 0, first: null }; S.q = Z.cur; openQ(); }
     function viewOf(p){ // the picture of a problem, before the answer
       if(p.pic === 'line') return { kind: 'line', what: p.kind, g: p.groups, n: p.at }; if(p.pic === 'spots') return { kind: 'spots', L: { a: { pay: 60000, spend: 48000 } }, t: 0 };
-      if(p.pic === 'tank') return { kind: 'tank', L: { a: { w: p.w } }, t: 0, hide: true }; if(p.pic === 'stop') return { kind: 'stop', L: { a: p.h }, t: 0, max: Math.max(1, p.m) };
+      if(p.pic === 'tank') return { kind: 'tank', L: { a: { w: p.w } }, t: 0, hide: true }; if(p.pic === 'stop') return { kind: 'stop', hide: p.ask === 'need', L: { a: p.h }, t: 0, max: Math.max(1, p.m) };
       if(p.pic === 'two') return { kind: 'two', hide: true, t: 0, L: { a: { pay: p.a.pay, spend: p.a.spend, w: p.a.cash + p.a.house - p.a.owe }, b: { pay: p.b.pay, spend: p.b.spend, w: p.b.cash + p.b.house - p.b.owe } } };
       var h = p.h; return p.ask === 'gap' ? { kind: 'years', rate: p.rate, t: 0, max: p.n, L: { a: { pay: h.pay, spend: h.spend, w0: 0, tag: 'starts with nothing' }, b: { pay: h.pay, spend: h.spend, w0: h.w0, tag: 'starts with ' + X.usd(h.w0) } } } : { kind: 'years', rate: p.rate, t: 0, max: p.n, L: { a: h } };
     }
@@ -306,7 +307,7 @@
       function finish(shown){
         q.done = true; chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); }); if(inp){ if(shown) inp.value = p.unit === 'dollars' ? X.usd(p.key).replace('$', '') : X.num(p.key); inp.disabled = true; num.classList.remove('is-no'); num.classList.add('is-ok'); }
         ops.forEach(function(l){ l.inp.disabled = true; l.classList.remove('is-no'); l.classList.add(l.o.key === p.answer ? 'is-ok' : 'is-off'); }); Z.n++; if(q.first && !shown) Z.right++;
-        q.place(); var v = S.v; if(v.kind === 'years') v.t = p.n; else if(v.kind === 'stop') v.t = p.m; else if(v.hide){ v.hide = false; if(!K.reduced()) D.open = 0; } if(v.kind === 'line' && !K.reduced()) D.veil = 0; // the picture plays the answer: time passes, a tank fills, the line lights up
+        q.place(); var v = S.v; if(v.kind === 'years') v.t = p.n; else if(v.kind === 'stop'){ v.t = p.m; v.hide = false; } else if(v.hide){ v.hide = false; if(!K.reduced()) D.open = 0; } if(v.kind === 'line' && !K.reduced()) D.veil = 0; // the picture plays the answer: time passes, a tank fills, the line lights up
         G = null; layout(true); change();
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + (p.options ? p.options.filter(function(o){ return o.key === p.answer; })[0].t : word(p.key)) + '.</span></p>';
         sol.innerHTML = p.solution.map(function(x){ return '<li>' + nb(x) + '</li>'; }).join('');

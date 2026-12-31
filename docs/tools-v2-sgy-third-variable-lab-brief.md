@@ -1,7 +1,7 @@
 # Tools v2: Sociology Third Variable Lab (brief and build notes)
 
 Status file for `sociology/tools/third-variable-lab.html` (Chapter 2, topic `variables-causation-soc`; problems also on `reading-tables-soc` and `social-epidemiology`; Premium).
-Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 2. Built 2026-12-30; not reviewed yet.
+Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 2. Built 2026-12-30; reviewed the same day: PASS.
 (`docs/tools-v2-third-variable-lab-brief.md` is Introductory Psychology's tool of the same name.)
 
 ## The one main idea
@@ -46,6 +46,13 @@ town's weights). The picture plays each answer. Over 1,400 different problems in
 - `scripts/tools-v2/sgy-third-variable-lab-sweep.mjs`: 320, 390, 768, 1024, 1440, a phone on its side (844 and 667), dark, motion off. Real drags to both ends in all five towns, keys, 18 problems wrong then right; at every
   moment the people in each crowd were counted and no result was given while anyone walked. No page errors, no sideways scroll. (First run: the line was read too strictly at 55%, and motion off lost the "you changed the mix" sentence; both fixed. Looking at the shots found the halls' signs left over from the town before; fixed, and now checked.)
 - Shots looked at: 390, 768, 1024, 1440, light and dark.
+
+## Independent review (2026-12-30): PASS, after three small fixes made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 4,000 seeds each of Which percent?, Find the gap, What happens to the gap? and Compare two towns fairly from their tables, 0 disagreements. Name the third variable and What explains the link? were read, not computed.
+- Fixed: (1) "Percent who voted" stood on the clock tower: the clock moved into the gable; (2) long ticket names were printed at about 9 px, and cut off at the edge of a phone: now two rows, inside; (3) at 768 five answers hid the Check button in a scroll box.
+- Sources opened (page summaries): Seifert 2022 (34%, 1.68 to 2.44, then 2.40). Berkeley: the abstract of Bickel, Hammel and O'Connell (the gap goes away by department, a small one in favor of women is left) and a University of Pennsylvania page with 8,442 and 4,321 applicants, 44 and 35%. The paper's full text was not open.
+- Not blocking: the two kinds in words repeat soonest.
 
 ## Open
 - No real phone, screen reader or student. On a phone the first cue covers the knob until the first tap.

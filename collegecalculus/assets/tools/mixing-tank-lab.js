@@ -120,10 +120,9 @@
       var V = { ri: num(S.tank.ri) + ' L/min', c: num(S.tank.c) + ' kg/L', ro: num(S.tank.ro) + ' L/min' }; if(!S.q) Object.keys(TB).forEach(function(k){ TB[k].v.textContent = V[k]; TB[k].dn.disabled = S.tank[k] <= X.STEPS[k][0]; TB[k].up.disabled = S.tank[k] >= X.STEPS[k][1]; });
     }
     function run(){ if(!G) return; if(K.reduced()){ A.m = 1; read(); grains(count(), true); paint(); return; } if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
-    var wordT = 0;
     function tick(t){
       raf = 0; if(!G || stage.hidden) return; var d = last ? Math.min(0.05, (t - last) / 1000) : 0.016, sp = G.T / (S.q ? 7 : SECS), fl = flowing(), was = A.m; last = t; if(A.m < 1) A.m = Math.min(1, A.m + d / 0.5);
-      if(S.play && A.m >= 1){ S.t = Math.min(stopT(), S.t + d * sp); if(S.t >= stopT() - 1e-9){ S.play = false; S.hold = stopT() < T1() - 1e-9; if(S.hold) A.held = true; buttons(); words(); } H.value(S.t); wordT += d; if(wordT > 0.12){ wordT = 0; words(true); } }
+      if(S.play && A.m >= 1){ S.t = Math.min(stopT(), S.t + d * sp); if(S.t >= stopT() - 1e-9){ S.play = false; S.hold = stopT() < T1() - 1e-9; if(S.hold) A.held = true; buttons(); words(); } H.value(S.t); words(true); }
       read(); var frozen = !S.play && !fl && A.m >= 1 && !W.dragging() && S.t > 0 && !over() && !hush(); A.flow = fl && A.m >= 1 ? Math.min(1, A.flow + d * 5) : Math.max(0, A.flow - d * 5); if(!frozen) A.stir += d; A.still = frozen;
       // cubes that come and go at the two rates; the rest is set right against the amount
       if(fl && A.m >= 1){ A.ai += X.inn(S.tank) * sp * d / G.u; A.ao += A.ro * A.co * sp * d / G.u; while(A.ai >= 1){ A.ai--; GR.push(grain('in')); } while(A.ao >= 1){ A.ao--; var L = GR.filter(function(q){ return q.st === 'tank'; }); if(L.length){ var o = L[(gid * 7 + L.length * 3) % L.length]; o.at = orbit(o); o.st = 'out'; o.p = 0; } } if(Math.abs(inside().length - count()) > 1) grains(count()); }
@@ -230,7 +229,7 @@
     }
 
     /* ---- cue, tour, "?" */
-    var cue = K.cue(layer, { key: 'ccl-mt-start', text: 'Drag the salt at the start', side: 'right', at: function(){ return [G.px0, G.Y(S.tank.A0)]; } });
+    var cue = K.cue(layer, { key: 'ccl-mt-start', text: 'Drag the salt at the start', side: narrow() ? 'above' : 'right', at: function(){ return [G.px0, G.Y(S.tank.A0) - (narrow() ? 24 : 0)]; } }); // beside the knob it would be cut off on a phone
     var tour = K.tour({ key: 'ccl-mt', label: 'Show me how', steps: [
       { id: 'start', text: 'Drag up or down to choose the salt at the start. Let go, and time runs.', target: function(){ return W.knob; } }, { id: 'run', text: 'Stop time or run it again. Compare the gauges: salt in and salt out.', target: function(){ return go1; } }, { id: 'taps', text: 'Change a flow or the strength of the inflow. See where the tank settles now.', target: function(){ return taps; } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ cue.hide(false); tour.start(true); }

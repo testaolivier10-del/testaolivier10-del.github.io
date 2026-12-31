@@ -8,8 +8,8 @@ courses on the same idea. Each pick says who was tested. A builder repeats that 
 **Status (one line per tool).**
 - `growth-chart-lab`: Built 2026-12-30, reviewed 2026-12-30: PASS. `docs/tools-v2-growth-chart-lab-brief.md`.
 - `positive-screen-lab`: Built 2026-12-30, reviewed 2026-12-30: PASS (five small fixes; Snijders 1995 still not opened). `docs/tools-v2-positive-screen-lab-brief.md`.
-- `sudden-confusion-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-sudden-confusion-lab-brief.md`.
-- `cohort-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-cohort-lab-brief.md`.
+- `sudden-confusion-lab`: Built 2026-12-30, reviewed 2026-12-30: PASS (three small fixes). `docs/tools-v2-sudden-confusion-lab-brief.md`.
+- `cohort-lab`: Built 2026-12-30, reviewed 2026-12-30: PASS (one fix). `docs/tools-v2-cohort-lab-brief.md`.
 - `first-weeks-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-first-weeks-lab-brief.md`. Its embryo is rendered, not drawn: `scripts/scene-art/embryo.py` writes the 24 frame sprite sheet `developmentalpsychology/assets/tools/first-weeks-embryo.webp` and the frame places to `/tmp/first-weeks-embryo.json`, which are pasted into the page as `STRIP`. Rerun it only if the model changes.
 - `twin-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-twin-lab-brief.md`. Its model is scene free, for Introductory Psychology to adapt.
 - `milestone-window-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-milestone-window-lab-brief.md`. Judged against the notes' bar chart and built, not dropped: WHO publishes eleven percentiles per milestone, so the tool can say how many of fifty healthy babies have reached each one at any age, and show all six at once on the same babies; the chart has two ends, four milestones and no people. The full paper was not needed: the ages between the published points are interpolated and nothing is read outside a window.

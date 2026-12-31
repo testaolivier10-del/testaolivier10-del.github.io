@@ -1,7 +1,7 @@
 # Tools v2: Calculus Slice and Add Lab (brief and build notes)
 
 Status file for `collegecalculus/tools/slice-force-lab.html` (chapter `physical-applications`, topics `work-pumping` and `hydrostatic-force`). Premium. Standard: `docs/tools-v2-standard.md`;
-plan and evidence: `docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; waiting for the independent review.
+plan and evidence: `docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **Cut where one factor is constant, build the product for one slice, then add.**
@@ -44,6 +44,14 @@ A number within half a percent counts as right, because three digits are asked f
 - `scripts/tools-v2/ccl-tools-sweep.mjs`: 3,108 drawn states at 320 to 1920 and 844 by 390, light and dark, none with a problem at the end. By script: drag, drop, keys, Add them all, outlet, Undo, tabs, motion off.
   Looked at 390, 768, 1024 and 1440, light and dark.
 - Frames without a graphics chip: 17 ms at 390; 17 (95th percentile 33) at 1440, also while layers fly.
+
+## Independent review (2026-12-30): PASS, after four fixes made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024 and 844 by 390, motion off), beside the flagship: real drags, every preset and tab, keys, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone: 1,500 seeds of each of the seven kinds. The figure was read from the words, cut into thin slices by the reviewer's code, and every printed integral of Pick the integral and Move the zero evaluated from its TeX: exactly one right in each, 0 disagreements.
+- Fixed: (1) a half disk was drawn twice as deep as wide, like a parabola; circles now keep nearly their shape (a phone still draws a half ball or half disk narrower); (2) on a phone the first cue was cut off after "Drag up"; (3) for the barrel and the rectangle "thinner layers close in on" the
+  same number that stood before it: the line now says that ten slices are already exact, and why; (4) Compute it now explains why the picture's ten slices give another total than the answer.
+- arXiv 2501.04219 opened: it reports Sealey 2014 as the brief says (the product is the most complex part). Sealey itself is still unread.
+- The course sweep was run again after the fixes: 666 states at 390, 768 and 1440, dark, 0 with a problem.
 
 ## Open
 - On a phone a wide figure is drawn narrower than it is ("?" says so), and the second sentence ends below the first screen.
