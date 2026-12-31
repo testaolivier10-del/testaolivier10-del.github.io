@@ -85,12 +85,12 @@
     if(st.Pbs > B.Pbs0 + 1) a = 'With urine backed up behind a block the capsule pushes back at ' + num(st.Pbs) + ' mmHg instead of ' + num(B.Pbs0);
     else if(Math.abs(st.C - B.C0) > 0.2) a = 'With the plasma proteins down to ' + num(st.C, 1) + ' g/dL their pull is only ' + num(o.piA) + ' mmHg instead of ' + num(oncotic(B.C0));
     else if(Math.abs(st.Pa - B.Pa0) > 1) a = 'Arterial pressure is ' + num(st.Pa) + ' mmHg' + (st.autoreg ? ', and the kidney has set its own afferent arteriole to ' + num(auto(st.Pa), 2) + ' of its usual radius' : ', with autoregulation switched off');
-    else if(Math.abs(st.re - 1) > 0.004) a = 'You ' + (st.re < 1 ? 'squeezed' : 'opened') + ' the efferent arteriole to ' + num(st.re, 2) + ' of its radius, which is the tap after the filter';
+    else if(Math.abs(st.re - 1) > 0.004 && !(st.tap === 'afferent' && Math.abs(st.ra - 1) > 0.004)) a = 'You ' + (st.re < 1 ? 'squeezed' : 'opened') + ' the efferent arteriole to ' + num(st.re, 2) + ' of its radius, which is the tap after the filter';
     else if(Math.abs(st.ra - 1) > 0.004) a = 'You ' + (st.ra < 1 ? 'squeezed' : 'opened') + ' the afferent arteriole to ' + num(st.ra, 2) + ' of its radius, which is the tap before the filter';
     else a = 'The two taps are at their usual width';
     var b = '. Plasma flow is [[f|' + num(o.RPF) + ' mL]] a minute' + (Math.abs(dF) < 8 ? '' : ', ' + num(Math.abs(dF)) + ' ' + (dF > 0 ? 'more' : 'less') + ' than at rest') +
       ', the glomerulus sits at [[p|' + num(o.Pg) + ' mmHg]], and ' + (o.GFR < 1 ? 'nothing is filtered at all: the push cannot beat the ' + num(st.Pbs) + ' mmHg of the capsule and the ' + num(o.piA) + ' mmHg of the proteins'
-        : '[[g|' + num(o.GFR) + ' mL]] a minute is filtered' + (Math.abs(dG) < 3 ? ', about as much as at rest' : ', ' + num(Math.abs(dG)) + ' ' + (dG > 0 ? 'more' : 'less') + ' than at rest') + '. That is ' + num(o.FF * 100) + '% of the plasma that came past');
+        : '[[g|' + num(o.GFR) + ' mL]] a minute is filtered' + (Math.abs(dG) < 3 ? ', about as much as at rest' : ', ' + num(Math.abs(dG)) + ' ' + (dG > 0 ? 'more' : 'less') + ' than at rest') + ', or ' + num(o.FF * 100) + '% of the plasma that came past');
     return a + b + '.';
   }
 
@@ -121,13 +121,13 @@
           : [{ value: GFR / Pg, why: 'Divide by the net pressure, not by the capillary pressure alone.' }, { value: net / GFR, why: 'Upside down: the coefficient is a flow per mmHg.' }]),
         hints: ['Net pressure = capillary − capsule − proteins.', ask === 'kf' ? 'Net pressure is ' + num(net) + ' mmHg, and GFR = Kf × net pressure.' : Pg + ' − ' + Pbs + ' − ' + pi2 + ' = ' + num(net) + ' mmHg.'],
         solution: ['Net pressure: ' + Pg + ' − ' + Pbs + ' − ' + pi2 + ' = ' + num(net) + ' mmHg.',
-          ask === 'net' ? 'That small difference is what drives 180 litres a day through both kidneys.' : ask === 'gfr' ? 'GFR: ' + num(Kf2, 1) + ' × ' + num(net) + ' = ' + num(key) + ' mL/min.' : 'Kf: ' + num(GFR) + ' ÷ ' + num(net) + ' = ' + num(key, 1) + ' mL/min per mmHg.',
+          ask === 'net' ? 'Differences this small drive some 180 liters a day into the tubules of both kidneys.' : ask === 'gfr' ? 'GFR: ' + num(Kf2, 1) + ' × ' + num(net) + ' = ' + num(key) + ' mL/min.' : 'Kf: ' + num(GFR) + ' ÷ ' + num(net) + ' = ' + num(key, 1) + ' mL/min per mmHg.',
           'The net pressure is small, so a few mmHg either way changes the filtrate a lot.'] };
     },
     // which tap moved, from the flow and the filtrate
     tap: function(r){
       var k = r.pick(['affDown', 'affUp', 'effDown', 'effUp']), w = who(r);
-      var st = state(k === 'affDown' ? { ra: 0.92 } : k === 'affUp' ? { ra: 1.1 } : k === 'effDown' ? { re: 0.88 } : { re: 1.12 });
+      var j = r.int(0, 60) / 1000, st = state(k === 'affDown' ? { ra: 0.9 + j } : k === 'affUp' ? { ra: 1.05 + j } : k === 'effDown' ? { re: 0.88 + j } : { re: 1.06 + j });
       var o = solve(st), R = REST;
       var L = [['affDown', 'The afferent arteriole narrowed'], ['affUp', 'The afferent arteriole widened'], ['effDown', 'The efferent arteriole narrowed'], ['effUp', 'The efferent arteriole widened']];
       var WHY = { affDown: 'A narrower afferent arteriole lowers the flow and the pressure in the glomerulus, so both the flow and the filtrate fall.',
@@ -151,7 +151,7 @@
       return { type: 'ff', topic: T0, practice: '2', level: 'apply', diff: 1, ask: ask, GFR: GFR, FF: FF, key: key, tol: tol, unit: ask === 'ff' ? '%' : 'mL/min', lab: ask === 'ff' ? 'Filtration fraction' : ask === 'rpf' ? 'Renal plasma flow' : 'GFR',
         text: text, todo: 'The filtration fraction is the filtrate over the plasma that passed.',
         slips: slips(key, tol, ask === 'ff' ? [{ value: RPF / GFR, why: 'Upside down: the fraction is the small flow over the large one.' }, { value: GFR / (RPF - GFR) * 100, why: 'The share is of all the plasma that came past, not only of what went on.' }]
-          : ask === 'rpf' ? [{ value: GFR * FF, why: 'The plasma flow is larger than the filtrate: divide, do not multiply.' }, { value: GFR / (FF * 100), why: 'Use the fraction, not the percentage, or divide by 100 first.' }] : [{ value: RPF / FF, why: 'The filtrate is the smaller flow: multiply by the fraction.' }, { value: RPF * FF * 100, why: 'The percentage has already been turned into a fraction here.' }]),
+          : ask === 'rpf' ? [{ value: GFR * FF, why: 'The plasma flow is larger than the filtrate: divide, do not multiply.' }, { value: GFR / (FF * 100), why: 'Use the fraction, not the percentage, or divide by 100 first.' }] : [{ value: RPF / FF, why: 'The filtrate is the smaller flow: multiply by the fraction.' }, { value: RPF * FF * 100, why: 'A percentage is a share of a hundred: divide by 100 first.' }]),
         hints: ['Filtration fraction = GFR ÷ renal plasma flow.', ask === 'ff' ? GFR + ' ÷ ' + num(RPF) + '.' : ask === 'rpf' ? 'Plasma flow = GFR ÷ the fraction.' : 'GFR = plasma flow × the fraction.'],
         solution: [ask === 'ff' ? GFR + ' ÷ ' + num(RPF) + ' = ' + num(FF, 2) + ', or ' + num(key, 1) + '%.' : ask === 'rpf' ? GFR + ' ÷ ' + num(FF, 2) + ' = ' + num(key) + ' mL/min.' : num(RPF) + ' × ' + num(FF, 2) + ' = ' + num(key) + ' mL/min.',
           'About a fifth is the usual share; the rest flows on to the capillaries around the tubules.'] };
@@ -159,15 +159,15 @@
     // how much of a solute enters the tubules each minute
     load: function(r){
       var GFR = r.int(85, 160), name = r.pick([['sodium', 140, 'mmol/L', 'mmol/min'], ['glucose', 5.5, 'mmol/L', 'mmol/min'], ['urea', 5, 'mmol/L', 'mmol/min'], ['calcium', 1.2, 'mmol/L', 'mmol/min']]);
-      var P = name[1], ask = r.pick(['min', 'min', 'day']);
-      var perMin = GFR / 1000 * P, key = ask === 'min' ? perMin : perMin * 1440, tol = ask === 'min' ? Math.max(0.02, perMin * 0.012) : Math.max(20, perMin * 1440 * 0.012);
-      return { type: 'load', topic: T1, practice: '2', level: 'apply', diff: 2, ask: ask, GFR: GFR, P: P, sub: name[0], key: key, tol: tol, unit: ask === 'min' ? name[3] : 'mmol/day', lab: 'Filtered load of ' + name[0],
+      var P = name[1], ask = r.pick(['min', 'min', 'day']), BACK = name[0] === 'urea' ? 'Only about half of the urea is taken back; the rest leaves in the urine.' : 'Nearly all of it is taken back again further down the tubule.';
+      var perMin = GFR / 1000 * P, key = ask === 'min' ? perMin : perMin * 1440, tol = Math.max(0.0051, perMin * 0.015) * (ask === 'min' ? 1 : 1440), dp = perMin < 10 ? 3 : 1;
+      return { type: 'load', topic: T1, practice: '2', level: 'apply', diff: 2, ask: ask, GFR: GFR, P: P, sub: name[0], key: key, tol: tol, dec: ask === 'min' ? dp : 0, unit: ask === 'min' ? name[3] : 'mmol/day', lab: 'Filtered load of ' + name[0],
         text: 'An invented person has a GFR of ' + GFR + ' mL/min, and the free ' + name[0] + ' in their plasma is ' + num(P, P < 10 ? 1 : 0) + ' ' + name[2] + '. How much ' + name[0] + ' is filtered ' + (ask === 'min' ? 'each minute' : 'in a day') + '?',
         todo: 'Filtered load = GFR × the concentration in plasma, with the units matched.',
-        slips: slips(key, tol, [{ value: GFR * P, why: 'Match the units: a GFR in mL a minute and a plasma value per litre.' }, { value: ask === 'day' ? perMin : perMin * 1440, why: 'That is the other time: a minute against a day.' }, { value: GFR / P, why: 'A load is a flow times a concentration, not a ratio.' }]),
+        slips: slips(key, tol, [{ value: GFR * P, why: 'Match the units: a GFR in mL a minute and a plasma value per liter.' }, { value: ask === 'day' ? perMin : perMin * 1440, why: 'That is the other time: a minute against a day.' }, { value: GFR / P, why: 'A load is a flow times a concentration, not a ratio.' }]),
         hints: [GFR + ' mL/min is ' + num(GFR / 1000, 3) + ' L/min.', num(GFR / 1000, 3) + ' × ' + num(P, P < 10 ? 1 : 0) + (ask === 'day' ? ', then × 1,440 minutes.' : '.')],
-        solution: ['Match the units: ' + GFR + ' mL/min = ' + num(GFR / 1000, 3) + ' L/min.', num(GFR / 1000, 3) + ' × ' + num(P, P < 10 ? 1 : 0) + ' = ' + num(perMin, 2) + ' mmol a minute.',
-          ask === 'day' ? 'In a day: ' + num(perMin, 2) + ' × 1,440 = ' + num(key) + ' mmol. Nearly all of it is taken back again.' : 'Nearly all of it is taken back again further down the tubule.'] };
+        solution: ['Match the units: ' + GFR + ' mL/min = ' + num(GFR / 1000, 3) + ' L/min.', num(GFR / 1000, 3) + ' × ' + num(P, P < 10 ? 1 : 0) + ' = ' + num(perMin, dp) + ' mmol a minute.',
+          ask === 'day' ? 'In a day: ' + num(perMin, dp) + ' × 1,440 = ' + num(key) + ' mmol. ' + BACK : BACK] };
     },
     // the notes' table, one row at a time
     table: function(r){
@@ -180,7 +180,9 @@
       var what = { flow: 'the plasma flow through the glomerulus', press: 'the pressure in the glomerulus', gfr: 'the GFR', ff: 'the filtration fraction' }[q];
       var move = { affDown: 'The afferent arteriole narrows a little', affUp: 'The afferent arteriole widens a little', effDown: 'The efferent arteriole narrows a little', effUp: 'The efferent arteriole widens a little' }[k];
       var L = [['up', 'It rises'], ['down', 'It falls'], ['same', 'It stays about the same'], ['both', 'It rises at first and then falls below where it started']];
-      var WHY = { up: 'Here it does not rise.', down: 'Here it does not fall.', same: 'Here it does move.', both: 'Nothing here turns round: a small squeeze of the efferent arteriole raises the GFR and only a hard one turns it back down.' };
+      var HOW = { flow: 'Both taps stand in one line, so a narrower one lets less through and a wider one more.', press: 'Pressure builds up before a narrow place and is lower behind it. Is the glomerulus before this tap or behind it?',
+        gfr: 'The filtrate follows the pressure in the glomerulus. Which way did this tap move that?', ff: 'The fraction is the filtrate over the flow. Which way did each of them go?' }[q];
+      var WHY = { up: HOW, down: HOW, same: HOW, both: 'Nothing here turns round: a small squeeze of the efferent arteriole raises the GFR and only a hard one turns it back down.' };
       L = L.map(function(x){ return x[0] === dir ? x : x.concat([WHY[x[0]]]); });
       return { type: 'table', topic: T0, practice: '3', level: 'analyze', diff: 2, kind: k, q: q, answer: dir, key: dir,
         text: move + ' in an invented kidney, with nothing else changed. What happens to ' + what + '?',
@@ -188,7 +190,7 @@
         options: opts(r, L), whys: whys(L),
         hints: ['Both taps are in the same line, so narrowing either lowers the flow through it.', 'The pressure in the glomerulus sits between them: a squeeze before it lets less pressure through, a squeeze after it holds pressure back.'],
         solution: [move.replace('The', 'When the').replace(' narrows', ' narrows') + ', the flow ' + ({ affDown: 'falls', affUp: 'rises', effDown: 'falls', effUp: 'rises' }[k]) + ' and the pressure in the glomerulus ' + ({ affDown: 'falls', affUp: 'rises', effDown: 'rises', effUp: 'falls' }[k]) + '.',
-          'So ' + what + ' ' + (dir === 'up' ? 'rises' : dir === 'down' ? 'falls' : 'stays about the same') + '. With the afferent tap the flow and the filtrate move together, so their ratio hardly changes; with the efferent tap they move apart, so the fraction moves with the filtrate.'] };
+          'So ' + what + ' ' + (dir === 'up' ? 'rises' : dir === 'down' ? 'falls' : 'stays about the same') + '. With the afferent tap the flow and the filtrate move the same way; with the efferent tap they move apart, so the fraction moves with the filtrate.'] };
     },
     // the notes' worked problem: a few mmHg of glomerular pressure
     change: function(r){

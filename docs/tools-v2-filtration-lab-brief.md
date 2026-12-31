@@ -61,10 +61,10 @@ open, and the picture moves to the problem's own kidney at Check; the knobs are 
   those three numbers opened today**, so "?" calls them a model; they give 25.6 mmHg at the usual 7 g/dL and 36 mmHg at the 8.75 g/dL
   of blood that has given up a fifth of its plasma, which are this course's own figures.
 - Directions, checked in the test against [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK482248/) (read: afferent constriction lowers GFR and plasma flow; efferent constriction
-  raises GFR, lowers flow and raises the fraction): afferent 0.92 gives 452 mL/min and 58 filtered; efferent 0.9 gives 515 and 146;
+  raises GFR, lowers flow and raises the fraction): afferent 0.9 gives 452 mL/min and 58 filtered; efferent 0.9 gives 515 and 146;
   efferent 0.85 peaks at 150 and 0.7 falls back to 126, the turn the notes describe.
 - **One disagreement with the notes**, logged in `docs/college-courses-3-needs-author.md` and said under "?": the notes' table says the
-  filtration fraction stays about the same when the afferent arteriole narrows; here it falls a little (20% to 17% at 0.9), because
+  filtration fraction stays about the same when the afferent arteriole narrows; here it falls (20% to 13% at 0.9; the reviewer corrected the number), because
   the net pressure is small and the filtrate falls faster than the flow. Test yourself does not ask that row.
 - Autoregulation is one switch that sets the kidney's own afferent arteriole to hold the filtrate at 120 mL/min; it manages that from
   80 to 180 mmHg and not at 60, as the notes have it. Simplified, and said under "?": one glomerulus for two million, the pressure
