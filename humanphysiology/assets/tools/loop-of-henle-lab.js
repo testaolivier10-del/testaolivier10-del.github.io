@@ -36,7 +36,10 @@
       // a case sets the whole machine, so two cases never add up; the gradient already built stays, unless the case starts fresh
       var o = { len: p.s.len || S.st.len, pumps: p.s.pumps !== false, fast: !!p.s.fast, adh: p.s.adh !== false, leaky: false };
       if(!p.fresh && o.len === S.st.len){ o.I = S.st.I; o.A = S.st.A; o.D = S.st.D; o.rounds = S.st.rounds; o.phase = S.st.phase; o.left = S.st.left; }
-      S.st = X.state(o); EX = S.st; S.shown = null; S.anim = 1; sync(); words(); layout(true); run();
+      // with nothing built yet there is nothing to wash away: the pumps, the blood and ADH are tried on a loop that has been running
+      if(!p.fresh && X.fresh(S.st)){ var u = X.steady(X.state({ len: o.len }), 400); o.I = u.I; o.A = u.A; o.D = u.D; o.rounds = 60; o.phase = u.phase; o.left = u.left; }
+      S.shown = p.fresh ? null : snap(); if(S.shown && S.shown.I.length !== X.B.LEN[o.len]) S.shown = null;
+      S.st = X.state(o); EX = S.st; S.kind = ''; S.anim = S.shown && !K.reduced() ? 0 : 1; sync(); words(); layout(true); run();
     }
 
     /* ---- the one main control: the lever. Up is a pump, letting go is a flow. */
@@ -44,6 +47,8 @@
       valuetext: function(v){ return v >= 60 ? 'Pumping' : 'The fluid moves on'; }, tag: function(v){ return v >= 60 ? 'Pump' : 'Flow'; }, tagSide: 'right',
       onInput: function(v){ first(); if(v >= 60) doPump(); else if(v <= 20) doFlow(); if(!lever.said){ lever.said = 1; use('lever'); } tour.did('lever'); } });
     lever.el.classList.add('lh-lever');
+    // one key press is one move: up pumps, down lets the fluid move on
+    lever.el.addEventListener('keydown', function(e){ var up = /^Arrow(Up|Right)$/.test(e.key), dn = /^Arrow(Down|Left)$/.test(e.key); if(!up && !dn) return; e.preventDefault(); e.stopPropagation(); first(); lever.value(up ? 100 : 0, false); if(up) doPump(); else doFlow(); tour.did('lever'); }, true);
     var leaky = el('button', 'lh-what', 'What if: water out of the rising limb too'); leaky.type = 'button';
     leaky.addEventListener('click', function(){ first(); S.st = X.state({ len: S.st.len, pumps: S.st.pumps, fast: S.st.fast, adh: S.st.adh, leaky: !S.st.leaky, I: S.st.I, A: S.st.A, D: S.st.D, rounds: S.st.rounds, phase: S.st.phase, left: S.st.left }); EX = S.st; sync(); words(); run(); use('leaky'); });
     row.appendChild(leaky);
@@ -68,7 +73,7 @@
     function tick(t){
       raf = 0; if(!G || stage.hidden) return;
       var dt = last ? Math.min(0.06, (t - last) / 1000) : 0.016; last = t; clock += dt;
-      if(S.anim < 1){ S.anim = Math.min(1, S.anim + dt * 2.4); if(S.anim >= 1) words(); }
+      if(S.anim < 1){ S.anim = Math.min(1, S.anim + dt * 2.4); words(); }
       paint(); if(seen && !document.hidden && (!K.reduced() || S.anim < 1)) raf = requestAnimationFrame(tick);
     }
     // what the picture draws now: the state eased from the one before the move
@@ -229,7 +234,7 @@
       var ly = g.top - (g.ph ? 22 : 30), lp = g.ph ? 10.5 : 13, P2 = function(t0, x, a, b0){ B.pill(c, t0, x, ly, lp, a, b0, 'center', font); };
       P2(g.ph ? 'Down' : 'Falling limb', g.dx, '#0E2334', '#D6E9F8'); P2(g.ph ? 'Up' : 'Rising limb', g.ax, '#07261F', '#BFEEDD'); P2(g.kid.w < 860 ? 'Duct' : 'Collecting duct', g.cd, '#2B2113', '#FBE3A8'); P2('Tissue', g.tx, '#3A0F26', '#F7D3DD'); P2(g.kid.w < 860 ? 'Blood' : 'Blood vessels', (g.v0 + g.v1) / 2 + (g.ph ? 2 : 0), '#3A0E12', '#FFCFC6');
       arrow(c, g.dx, g.top - 4, 1); arrow(c, g.ax, g.top - 5, -1); arrow(c, g.cd, g.top - 4, 1);
-      if(!hid) B.pill(c, 'leaves at ' + X.num(out), g.ax, ly - (g.ph ? 21 : 27), lp, '#07261F', '#9FE8C8', 'center', font);
+      if(!hid) B.pill(c, 'ends at ' + X.num(out), g.ax, ly - (g.ph ? 21 : 27), lp, '#07261F', '#9FE8C8', 'center', font);
       if(!hid) B.pill(c, 'urine ' + X.num(du), g.cd + (g.ph ? 12 : 16), dy + (g.ph ? 0 : 2), g.ph ? 11.5 : 14, '#2B2113', URINE, 'left', font);
       if(!st.pumps) B.pill(c, 'pumps blocked', g.ph ? g.ax + 4 : g.ax, g.top + g.h, lp, '#5A0B22', '#FFD6DF', 'center', font);
       if(!g.ph) { txt(c, 'cortex', g.kid.x + 20, g.top + 10, 13, 'rgba(70,20,34,.85)', 'left'); if(g.kid.w > 760) txt(c, 'tip of the medulla', (g.ax + g.cd) / 2 + 2, g.tip - 14, 13, D.I[n - 1] > 760 ? '#FFEFE4' : '#4A1524', 'center'); }
@@ -241,17 +246,17 @@
       if(G.n !== S.st.n){ layout(true); return; }
       if(!bg) bg = drawBg(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bg, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
       loop(c, D); scale(c);
-      var cnt = S.st.rounds === 0 ? 'Nothing has moved yet' : X.num(S.st.rounds) + ' round' + (S.st.rounds === 1 ? '' : 's') + ', ' + (S.st.phase === 'pump' ? 'just pumped' : 'just flowed');
+      var cnt = X.fresh(S.st) ? 'Nothing has moved yet' : S.st.rounds === 0 ? 'First pump' : S.st.rounds > 200 ? 'Left to run' : S.q ? (S.st.phase === 'pump' ? 'Just pumped' : 'Just flowed') : X.num(S.st.rounds) + ' round' + (S.st.rounds === 1 ? '' : 's') + ', ' + (S.st.phase === 'pump' ? 'just pumped' : 'just flowed');
       B.pill(c, cnt, g.kid.x + (g.ph ? 2 : g.kid.w * 0.16), g.H - (g.ph ? 17 : 19), g.ph ? 10.5 : 13, '#102030', '#E2ECF5', 'left', font);
-      if(S.q) B.pill(c, S.q.done ? 'The picture: this problem’s loop' : 'The picture: your own loop' + (hideNums() ? ', numbers hidden' : ''), g.ph ? 8 : 14, g.ph ? 14 : 20, g.ph ? 10.5 : 12.5, '#2A1736', '#F0CBE0', 'left', font);
+      if(S.q) B.pill(c, S.q.done ? (S.q.own || 'A fresh loop') : 'A fresh loop' + (hideNums() ? ', numbers hidden' : ''), g.ph ? 8 : 14, g.ph ? 14 : 20, g.ph ? 10.5 : 12.5, '#2A1736', '#F0CBE0', 'left', font);
     }
 
     /* ---- words */
     function words(){
-      var st = S.st;
+      var st = S.st, D = drawn();
       cv.setAttribute('aria-label', 'A slice of an invented kidney from the cortex to the tip, with one loop of Henle, its blood vessels and a collecting duct in it. ' + (hideNums() ? 'The numbers are hidden while the question is open.'
         : 'After ' + X.num(st.rounds) + ' rounds the tissue runs from ' + X.num(st.I[0]) + ' in the cortex to ' + X.num(X.tip(st)) + ' milliosmoles per liter at the tip, and the urine is ' + X.num(X.urine(st)) + '.'));
-      if(S.q) return; cause.say(X.says(st)); say(cause.el.textContent); refLater();
+      if(S.q) return; cause.say(X.says(st, S.anim < 1 ? D : null)); say(cause.el.textContent); refLater();
     }
 
     /* ---- cue, tour, "?" */
@@ -277,6 +282,7 @@
     function newProblem(seed){ Z.cur = fresh(seed || 10000 + Math.floor(Math.random() * 89999)); S.q = Z.cur; openQ(); }
     function openQ(){
       var q = S.q, p = q.p;
+      S.st = X.state(); S.shown = null; S.anim = 1;                           // a question stands beside a fresh loop, which gives nothing away
       s.done(false, 'quiz'); var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0]; s.task({ kicker: ty.label, title: p.text, todo: p.todo }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>'; card.innerHTML = ''; below.innerHTML = ''; sync(); layout(true); words(); run();
       var form = el('form', 'lh-form'), msg = el('div', 'lh-msg'), sol = el('ol', 'lh-sol'), act = el('div', 'lh-act'), ops = [], inp = null, num = null; form.setAttribute('novalidate', ''); msg.setAttribute('role', 'status');
@@ -298,7 +304,9 @@
         act.innerHTML = ''; act.appendChild(btn('Next problem', 'tk2-btn-pri', function(){ newProblem(); focusTask(); })); if(Z.n > 1) act.appendChild(el('p', 'lh-tally', Z.right + ' of ' + Z.n + ' right on the first try'));
         T.record(SLUG, [{ id: SLUG + ':' + p.type + ':answer', correct: !!q.first && !shown, topic: p.topic, practice: p.practice, level: p.level, diff: p.diff, group: p.type }]); T.event('humanphysiology-drill-check', { tool: SLUG, type: p.type, correct: q.first && !shown ? 1 : 0, total: 1 });
         // the picture ends at the loop the problem was about
-        if(p.show) S.st = X.state(p.show);                                             // the loop with the numbers of the words, worked out in the model
+        // after Check: the loop with the numbers of the words, or the change it asked about, left to run
+        var RUN = { pump: { pumps: false }, fast: { fast: true }, short: { len: 'short' }, long: { len: 'long' }, leak: { leaky: true } }[p.kind];
+        if(p.show){ S.st = X.state(p.show); q.own = p.type === 'leaves' ? 'A usual loop' : 'This problem’s loop'; } else if(p.type !== 'next'){ S.st = X.steady(X.state(RUN || {}), 400); q.own = RUN ? 'This change, left to run' : 'A usual loop, left to run'; }
         S.shown = null; S.anim = 1;
         q.place(); sync(); layout(true); words(); run(); seeTop(); var f = msg.querySelector('.tk2-ok-t'); try{ f.focus({ preventScroll: true }); }catch(e){}
       }
@@ -322,7 +330,7 @@
     window.addEventListener('resize', function(){ setTimeout(function(){ if(S.q && S.q.place) S.q.place(); layout(); }, 60); }); if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layout(true); }); document.addEventListener('visibilitychange', function(){ if(!document.hidden) run(); });
 
     // read by the checks, never by the page
-    window.__lh = { walls: function(){ return WALLS && WALLS.key; }, S: S, G: function(){ return G; }, now: function(){ return { I: S.st.I.slice(), A: S.st.A.slice(), rounds: S.st.rounds, phase: S.st.phase, urine: X.urine(S.st), out: X.out(S.st) }; },
+    window.__lh = { drawn: drawn, walls: function(){ return WALLS && WALLS.key; }, S: S, G: function(){ return G; }, now: function(){ return { I: S.st.I.slice(), A: S.st.A.slice(), rounds: S.st.rounds, phase: S.st.phase, urine: X.urine(S.st), out: X.out(S.st) }; },
       set: function(o){ S.st = X.state(o); EX = S.st; S.shown = null; S.anim = 1; sync(); layout(true); words(); run(); }, round: function(n){ for(var i = 0; i < (n || 1); i++) X.round(S.st); S.shown = null; S.anim = 1; sync(); words(); paint(); }, mode: function(m){ go(m, false); } };
   });
 })();

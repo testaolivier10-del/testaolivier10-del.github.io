@@ -2,7 +2,7 @@
 
 Status file for `humanphysiology/tools/loop-of-henle-lab.html` (chapter `kidney-physiology`, topic `loop-of-henle-countercurrent`,
 also `adh-urine-concentration`; Premium). Standard: `docs/tools-v2-standard.md`. Plan and evidence:
-`docs/college-courses-3-tools/humanphysiology.md`, pick 6. Built 2026-12-31; waiting for the independent review.
+`docs/college-courses-3-tools/humanphysiology.md`, pick 6. Built and redrawn 2026-12-31. **Independent review 2026-12-31: PASS**, with the fixes below; where the review and the notes under it differ, the review is current.
 
 ## The one main idea
 **A small step at every level, repeated while the fluid turns back on itself, adds up to a large gradient, and that gradient is what
@@ -81,6 +81,30 @@ picture moves to the problem's own loop at Check; the lever is not live in Test 
 
 ## Scene redrawn 2026-12-31 (reviewer: this is a new picture, not the one built first)
 Model, controls, numbers and problems unchanged. A drawn slice of medulla in a cut kidney, with a small kidney that marks where it comes from. Walls are made of cells: thin and flat down, thick with mitochondria and a pump at every level up, square with ADH's water channels in the collecting duct. Tissue and fluid share one color scale (100 to 1300 mOsm/L) and one count: a green grain is 100 mOsm/L. In a pump, salt leaves through the pumps and water through the falling limb (and the duct with ADH); in a flow, every number rides on by one place round the bend (it used to slide the wrong way). The vasa recta run alongside, faster in Fast blood flow, and the duct ends in a drop of urine that deepens with its concentration. Pump and Flow are written on the lever's plate instead of a tag that covered a number. The sweep now also checks that the painted walls belong to the layout shown.
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS
+Driven after the redraw at 320, 390, 768, 1024, 1280 and 1440, light and dark, motion off, by mouse (held and let go), touch events and keys. Sweeps after the
+fixes: 1,734 checks, 0 problems. The machine rebuilt by the reviewer settles at the same 879 mOsm/L from cortex to tip. Problems solved again from their
+words by the reviewer's own code: "next", "after", "urine" and "flat" by calculation, "leaves" and "dilute" by reading every text: 0 disagreements after the fixes.
+
+**Problems that could not be solved from their words, or had two answers, fixed.**
+1. "How far it has climbed" needed the model's tuned blood loss, which no student has, and its second hint gave the answer away. Now "Pump, flow, pump again":
+   the two deepest levels, four numbers, worked on paper.
+2. Urine without ADH: the key took off 50 mOsm/L that the words never named, and refused the number they gave. The words name it now. Half the problems go on
+   to the liters a day's solute needs.
+3. "What flattens it": with the pumps blocked, "the rising limb never goes dilute" was true too. Reworded; two changes that raise the gradient added.
+4. "Where is it most dilute" had two problems in all, and the picture printed the answer. It now has its own numbers, and loops where the answer is nowhere.
+
+**Wrong science or words, fixed.** The vessels "take up salt and water together on the way down": on the way down blood loses water and gains salt, on the way up the
+reverse (problems and "?"). The sentence claimed a step of 200 with the pumps blocked or the limb leaking, said "everything is at 300" after the first pump,
+and said "still climbing" for ever at the top of a pump. "Leaves at 100" stood over a fresh loop at 300, and "112 left" over a box of 200: it now says where the
+box ends, and why.
+
+**Behavior, fixed.** Blocked pumps, fast blood and ADH off did nothing on a fresh loop; they now start from a loop that has been running. One arrow key is one move
+(it took twelve). The sentence follows the numbers as they ease; the sweep checks it. A question stands beside a fresh loop, and Check shows the loop of
+the words. The sentence outgrew its room at 320, 390 and 768.
+
+**Not blocking.** Just after a flow the rising limb can read saltier than the tissue beside it: that is the paper model's half step, as in the notes.
 
 ## Open
 - The tissue column repeats the duct's numbers while ADH is on, because that is what equilibrium means; a reviewer may prefer one of them.

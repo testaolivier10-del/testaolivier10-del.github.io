@@ -106,6 +106,8 @@ another side was still described as the case. The knob was dark on the cream plo
 **Picture, redrawn.** Lungs behind, the uncut right side, atrium with veins, one lining round chamber and both doors, cords and papillary muscles on the wall,
 leaflets and cusps that open, and an aorta that arches over and pours into the measuring glass, so what is ejected is seen arriving.
 
+The later change to the plot's lettering (ffc071432) was swept again: still PASS.
+
 **Not blocking.** Filling only reaches 94 to 140 mL, because the filling curve is steep and the knob stops at 20 mmHg.
 
 ## Plot labels, 2026-12-31 (after the review)

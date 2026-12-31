@@ -39,7 +39,7 @@
 .lh-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
 .lh-act .tk2-btn{align-self:stretch;} .lh-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
 .lh-ref p{margin:0 0 10px;} .lh-ref h3{margin:16px 0 8px;}
-.lh-why{flex:none;min-height:112px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .lh-why .is-t{--cz-ink:#8A5A12;} .lh-why .is-u{--cz-ink:#9B2457;} .lh-why .is-s{--cz-ink:#0F6B55;}
+.lh-why{flex:none;min-height:126px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .lh-why .is-t{--cz-ink:#8A5A12;} .lh-why .is-u{--cz-ink:#9B2457;} .lh-why .is-s{--cz-ink:#0F6B55;}
 :root[data-theme="dark"] .lh-why .is-t{--cz-ink:#F2CE86;} :root[data-theme="dark"] .lh-why .is-u{--cz-ink:#FFA8C8;} :root[data-theme="dark"] .lh-why .is-s{--cz-ink:#7FE4C6;}
 @media (max-width:1279px) and (min-width:641px){ .lh-row{gap:6px;} .lh-pre{gap:5px;} .lh-b{padding:0 10px;font-size:13.5px;} }
 @media (min-width:1000px){ .ls-root .lh-scene{min-height:560px;} }
@@ -50,3 +50,7 @@
 /* On a tablet the frame gives the question a scroll box of 62% of the screen, and four answers hid the Check button in it. */
 @media (max-width:999px){ .tk2-qs .ls-dock{max-height:none;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+@media (max-width:640px){ .lh-stage .lh-why{min-height:172px;} }
+@media (max-width:360px){ .lh-stage .lh-why{min-height:212px;} }
+@media (min-width:1000px){ .lh-stage .lh-why{min-height:104px;} }
+@media (min-width:1280px){ .lh-stage .lh-why{min-height:82px;} }

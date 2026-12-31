@@ -19,7 +19,10 @@ await sweep('loop-of-henle-lab', async ({ p, tag, ok, open, box, wait, shot, ans
   // one pull of the lever: up (pump), then let go (flow)
   const pull = async () => { const k = await p.$('.lh-lever .tk2-knob'), z = await p.$('.lh-lever .tk2-groove'); await k.scrollIntoViewIfNeeded();
     const r = await k.boundingBox(), g = await z.boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2, dy = g.y + 6 - y;
-    await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(x, y + dy * i / 6); await p.waitForTimeout(reduced ? 40 : 160); await p.mouse.up(); await p.waitForTimeout(reduced ? 40 : 240); };
+    await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(x, y + dy * i / 6); await p.waitForTimeout(reduced ? 40 : 100);
+    // in the middle of a move the sentence gives the tissue that is drawn
+    if (!reduced) for (let j = 0; j < 3; j++) { const o = await p.evaluate(() => new Promise(k => requestAnimationFrame(() => { const d = __lh.drawn().I; k({ v: [d[0], d[d.length - 1]].map(Math.round), t: document.querySelector('.lh-why').textContent }); }))), n = (o.t.replace(/,/g, '').match(/\d+/g) || []).map(Number); ok(o.v.every(v => n.some(x => Math.abs(x - v) <= 1)), `${tag}: while it moves the tissue is ${o.v}, the line says "${o.t}"`); }
+    await p.mouse.up(); await p.waitForTimeout(reduced ? 40 : 240); };
   await open(); const H = await p.evaluate(() => document.querySelector('.lh-scene').clientHeight);
   await box('start', '.lh-stage', '.lh-row button, .lh-what'); await box('on the picture', '.lh-scene', '.lh-lever .tk2-knob'); await agree('start'); await shot('start');
   const cue = await p.evaluate(() => { const c = document.querySelector('.tk2-cue'), k = document.querySelector('.lh-lever .tk2-dot'), s = document.querySelector('.lh-scene').getBoundingClientRect(); if (!c || !c.offsetParent) return ''; const a = c.getBoundingClientRect(), b = k.getBoundingClientRect();
