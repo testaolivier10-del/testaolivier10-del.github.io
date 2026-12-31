@@ -46,3 +46,31 @@ Changed
 - "1 in 9 adults has diabetes (IDF 2025)" is now 537 million people in 2021 (IDF, through [Wikipedia](https://en.wikipedia.org/wiki/Type_2_diabetes)); the federation's own page did not open.
 
 Not opened: milk fever, the size of the TSH answer to TRH (both sets are marked as invented), Blagden 1775, Cushing 1909.
+
+## Chapter 27, circulation-gas-exchange
+Confirmed
+- Blood pressure: under 120/80 normal and 130/80 high in the US guideline, 140/90 in Europe. [Wikipedia, with both guidelines](https://en.wikipedia.org/wiki/Hypertension). Heart disease leads the causes of death: [CDC](https://www.cdc.gov/heart-disease/data-research/facts-stats/index.html), opened early in this check and not noted in detail.
+- Carbon dioxide 70, 23 and 7%, white cells 4,000 to 11,000. [Wikipedia](https://en.wikipedia.org/wiki/Blood). Red cells 5 million, 2.4 million made a second, 100 to 120 days. [Wikipedia](https://en.wikipedia.org/wiki/Red_blood_cell)
+- Fishes without hemoglobin: all four outputs (17.6, 29.6, 77.0, 80.5), the names, and "less than a tenth". [Sidell and O'Brien 2006](https://cob.silverchair.com/jeb/article/209/10/1791/16041/When-bad-things-happen-to-good-fish-the-loss-of)
+- Oxygen: 210 mL in a liter of air, about 8 mL in fresh water (the notes say about 7 for cool water, not opened), up to 90% taken by gills. [Wikipedia](https://en.wikipedia.org/wiki/Gill). Alveoli 300 to 500 million, 70 to 145 m². [Wikipedia](https://en.wikipedia.org/wiki/Lung)
+
+Changed
+- Hemoglobin in a red cell "250 million" is now "270 million" (notes, item). Red blood cell page above.
+- Carbon monoxide "about 200 times as tightly" is now "more than 200 times" (sources differ up to 250). [Wikipedia](https://en.wikipedia.org/wiki/Hemoglobin)
+
+## Chapter 28, digestion-excretion
+Confirmed
+- Lind 1747: twelve sailors in six pairs; after six days one of the citrus pair was fit for duty. [Wikipedia](https://en.wikipedia.org/wiki/James_Lind). Thirteen vitamins; A and D build up. [Wikipedia](https://en.wikipedia.org/wiki/Vitamin). Guinea pigs need vitamin C. [Wikipedia](https://en.wikipedia.org/wiki/Vitamin_C)
+- Taurine: cats cannot make it and can go blind; most dogs can. [Wikipedia](https://en.wikipedia.org/wiki/Taurine). Grains limited by lysine, legumes by methionine. [Wikipedia](https://en.wikipedia.org/wiki/Essential_amino_acid)
+- Inner surface of the gut near 30 m². [Wikipedia, citing Helander and Fändriks](https://en.wikipedia.org/wiki/Small_intestine)
+- Filtration near 125 mL a minute. [Wikipedia](https://en.wikipedia.org/wiki/Glomerular_filtration_rate). Urine 1 to 2 quarts a day. [NIDDK](https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work). NIDDK says 150 quarts are filtered; the notes keep the textbook 180 L, which is 125 mL a minute.
+- Hopping mouse urine near 9,000 mOsm/L. [Wikipedia](https://en.wikipedia.org/wiki/Loop_of_Henle)
+
+Changed
+- "Your kidneys clean your blood ... 60 times a day" is now "the liquid part of your blood" (180 L against 3 L of plasma).
+- "Ship's doctor" Lind is "ship's surgeon".
+
+Softened
+- 3,000 mmol of glucose a day and the goldfish's 30 mL are now "Suppose ..." (no source opened).
+
+Not opened: water per gram of nitrogen (500 and 50 mL; given in the item), adult clawed frogs and ammonia, surface factors 1.6, 6.5 and 13, the older 200 to 300 m².
