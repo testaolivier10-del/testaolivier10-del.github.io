@@ -73,7 +73,7 @@
     var again = el('button', 'gc-again', 'Another centre'); again.type = 'button';
     again.setAttribute('aria-label', 'Run another germinal center with the same setting');
     again.addEventListener('click', function(){
-      st.seed = 1 + (st.seed * 7 + 13) % 9973; play.stop(); st.r = 0; fresh();
+      st.seed = 1 + (st.seed * 7 + 13) % 9973; play.stop(); st.r = 0; rf = 0; fresh();
       say('Another germinal center, with the same setting. ' + cause.text());
     });
     ctl.appendChild(pre); ctl.appendChild(again);
@@ -89,14 +89,14 @@
       if(!p) return;
       PRESET = id; cue.hide(true); play.stop();
       for(var k in p.set) st[k] = p.set[k];
-      kA.value(st.u); st.r = 0; fresh(); tour.did('preset');
+      kA.value(st.u); st.r = 0; rf = 0; fresh(); tour.did('preset');
       say(p.t + '. ' + cause.text());
       if(!K.reduced() && scene.animate) scene.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
     }
 
     /* ================================================================ the model as drawn */
     var D = null, cur = null;
-    function build(){ D = X.run(optOf()); if(st.r > R) st.r = R; cur = X.at(D, st.r); }
+    function build(){ D = X.run(optOf()); if(st.r > R){ st.r = R; rf = R; } cur = X.at(D, st.r); }
     function fresh(){ build(); paintCtl(); layout(true); render(); refLater(); }
 
     /* ================================================================ layout */
@@ -273,7 +273,7 @@
       var tight = g != null && g > 0.35;
       cause.say('Antigen is ' + aWord(a) + ', so ' + (tight
         ? 'only the cells with the [[tight|tightest grip]] gathered enough to be helped'
-        : 'nearly every cell gathered enough to be helped, whatever its grip') +
+        : 'the cells still gather much alike, so which of them is helped is close to chance') +
         '. After ' + r + ' round' + (r === 1 ? '' : 's') + ' the middle cell binds ' + X.foldText(g) +
         (g != null ? ' (Kd ' + X.kdText(cur.kd) + ')' : '') + '.');
     }
@@ -459,6 +459,7 @@
       if(qraf) return;
       qraf = requestAnimationFrame(function(){ qraf = 0; build(); paintCtl(); render(); refLater(); });
     }
+    var rf = 0;                       // where the player stands between rounds; st.r is the whole round that is drawn
     var hR = K.handle(layer, { key: 'imm-gc-r', label: 'Round', value: 0, min: 0, max: R, step: 1, quiet: false, chip: false,
       at: function(v){ var q = D ? X.at(D, v) : null; return G && q ? [xo(v), yo(q.med == null ? 0 : q.med)] : [0, 0]; },
       pick: function(x){ return Math.round(rOf(x)); },
@@ -466,7 +467,7 @@
       tag: function(v){ return 'round ' + d0(v); }, tagSide: function(v){ return v > R * 0.7 ? 'left' : 'up'; },
       valuetext: function(v){ var q = D ? X.at(D, v) : null; return 'round ' + d0(v) + (q && q.med != null ? ', the middle cell binds ' + X.foldText(q.med) : ', no cells left'); },
       onStart: function(){ play.stop(); cue.hide(true); },
-      onInput: function(v){ st.r = v; tour.did('round'); render(); },
+      onInput: function(v){ st.r = v; rf = v; tour.did('round'); render(); },
       onEnd: function(){ say(cause.text()); refLater(); } });
     svg.addEventListener('pointerdown', function(e){
       if(!G || S.q || G.plain) return;
@@ -475,8 +476,10 @@
       hR.grab(e);
     });
     var play = K.player({ min: 0, max: R, speed: 1.6, labels: { play: 'Play the rounds', again: 'Run it again' },
-      get: function(){ return st.r; },
-      set: function(v){ st.r = clamp(Math.round(v), 0, R); hR.value(st.r); render(); },
+      // the player keeps its own place between whole rounds (rf): reading st.r back would round every frame's
+      // step of 0.03 of a round down to nothing, and the rounds would never move
+      get: function(){ return rf; },
+      set: function(v){ rf = clamp(v, 0, R); var n = clamp(Math.round(v), 0, R); if(n !== st.r){ st.r = n; hR.value(n); render(); } },
       stops: function(){ var a = [], i; for(i = 0; i <= R; i++) a.push(i); return a; },
       hold: 0.22,
       before: function(){ cue.hide(true); tour.did('round'); return true; },
@@ -774,7 +777,7 @@
       if(!quiz && S.mode === 'quiz') S.q = null;
       cue.hide(false); tour.stop(); play.stop(); S.mode = m; if(s.mode() !== m) s.mode(m); dress(quiz);
       if(quiz){ KEEP = { r: st.r }; if(Z.cur && !Z.cur.done){ S.q = Z.cur; openQ(); } else newProblem(); }
-      else { s.root.classList.remove('gc-done'); if(KEEP) st.r = KEEP.r; paintCtl(); layout(true); render(); cue.show(); }
+      else { s.root.classList.remove('gc-done'); if(KEEP){ st.r = KEEP.r; rf = KEEP.r; } paintCtl(); layout(true); render(); cue.show(); }
       refHtml(); if(user) T.event('immunology-tool-mode', { tool: SLUG, mode: m });
     }
 
@@ -800,7 +803,7 @@
     // read by the checks, never by the page
     window.__gc = { st: function(){ return st; }, G: function(){ return G; }, q: function(){ return S.q; }, cur: function(){ return cur; },
       run: function(){ return D; }, cause: function(){ return cause.text(); }, preset: preset, antigen: function(u){ kA.value(u, true); },
-      round: function(r){ st.r = clamp(r, 0, R); hR.value(st.r); render(); },
+      round: function(r){ st.r = clamp(r, 0, R); rf = st.r; hR.value(st.r); render(); },
       problem: function(sd2, t){ Z.type = t || ''; newProblem(sd2); }, mode: function(m){ go(m, true); } };
   });
 })();

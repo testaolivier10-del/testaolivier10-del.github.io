@@ -162,6 +162,14 @@
     if(v >= 0.1) return num(v, 2) + ' nM';
     return num(v * 1000, 0) + ' pM';
   }
+  /* the Kd a cell is shown with, so that every number in a problem's words is the number its key is worked out from
+     (kdText prints 12.5 nM as "13 nM", and the fold question used to divide by the 12.5) */
+  function snapKd(v){
+    if(v >= 10) return Math.round(v);
+    if(v >= 1) return Math.round(v * 10) / 10;
+    if(v >= 0.1) return Math.round(v * 100) / 100;
+    return Math.round(v * 1000) / 1000;
+  }
   function foldText(g){
     var f = fold(g);
     if(f < 0.85) return num(1 / f, 1) + ' times weaker than the start';
@@ -316,7 +324,7 @@
     var kds = [kd0, 0, 0, 0], i, cur = kd0, gains = [], used = 0;
     for(i = 0; i < 3; i++){
       var gain = i === silent ? 1 : (used++ === 0 ? f1 : f2);
-      cur = Math.round(cur / gain * 10) / 10; kds[i + 1] = cur; gains.push(gain);
+      cur = snapKd(cur / gain); kds[i + 1] = cur; gains.push(gain);
     }
     q.kds = kds; q.gains = gains;
     // the four cells are read in a random order, so the lineage has to come from what they share, not from the row
@@ -398,13 +406,13 @@
       var part = r.pick(['cdr', 'fw']);
       q.part = part;
       q.text = 'A single base change lands in the ' + (part === 'cdr' ? 'CDR' : 'framework') +
-        ' of a germinal center B cell\u2019s heavy chain V exon and changes an amino acid. What is the likeliest outcome for that cell?';
-      q.todo = 'Choose the likeliest outcome.';
+        ' of a germinal center B cell\u2019s heavy chain V exon and changes an amino acid. What does that change chiefly do to the cell\u2019s chances?';
+      q.todo = 'Choose what the change chiefly does.';
       q.options = opts(r, [
         { t: 'It changes what the receptor binds, and the cell is kept only if it binds better', ok: part === 'cdr',
           why: 'The CDRs are the loops that touch the antigen, so a change there is read by the contest in the light zone.' },
-        { t: 'It spoils the fold, so the receptor is missing or broken and the cell dies', ok: part === 'fw',
-          why: 'The framework holds the shape of the domain. Most replacements there cost the cell its receptor.' },
+        { t: 'It risks spoiling the fold, so the cell can lose its receptor and die', ok: part === 'fw',
+          why: 'The framework holds the shape of the domain, and a replacement there often costs the cell its receptor.' },
         { t: 'Nothing at all: the receptor is unchanged', ok: false,
           why: 'That is a silent mutation. This one changes an amino acid.' },
         { t: 'The cell switches to another class of antibody', ok: false,
@@ -413,8 +421,8 @@
       q.hints = ['Ask what that part of the receptor is for.',
         'The CDRs make the binding site; the framework holds the fold that carries them.'];
       q.solution = ['<b>Where it landed:</b> the ' + (part === 'cdr' ? 'CDRs, the loops that touch the antigen.' : 'framework, which holds the fold.'),
-        '<b>What a replacement does there:</b> ' + (part === 'cdr' ? 'it changes the grip, up or down, and the light zone judges it.' : 'it usually spoils the fold, and a cell with no working receptor gathers nothing and dies.'),
-        '<b>Read it:</b> about ten replacements lose affinity or expression for every one that gains, which is why most daughters die.'];
+        '<b>What a replacement does there:</b> ' + (part === 'cdr' ? 'it changes the grip, up or down, and the light zone judges it.' : 'it can spoil the fold, and a cell with no working receptor gathers nothing and dies. That risk is why replacements are rare in the framework among the survivors.'),
+        '<b>Read it:</b> about seven replacements lose affinity or expression for every one that gains, which is why most daughters die.'];
       return pickOk(q);
     }
     q.text = 'A silent mutation is found in nearly all the late cells of one clone. It changes no amino acid. Why is it there?';
@@ -548,7 +556,7 @@
     return { ok: false, why: ['Not yet. Check the two numbers you are comparing.'] };
   }
 
-  M.register('germinalCenterLab', { P: P, DEF: DEF, ROUNDS: ROUNDS, run: run, at: at, kd: kd, fold: fold,
+  M.register('germinalCenterLab', { snapKd: snapKd, P: P, DEF: DEF, ROUNDS: ROUNDS, run: run, at: at, kd: kd, fold: fold,
     antigenAt: antigenAt, mutate: mutate, poisson: poisson, num: num, com: com, kdText: kdText, foldText: foldText,
     TYPES: TYPES, generate: generate, grade: grade });
 })(typeof window !== 'undefined' ? window : globalThis);

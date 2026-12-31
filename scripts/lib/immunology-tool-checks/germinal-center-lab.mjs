@@ -147,7 +147,7 @@ export function recheck(p, w, errs) {
     const kds = p.kds, names = p.names;
     for (let i = 0; i < 3; i++) {
       const want = i === p.silent ? kds[i] : kds[i] / p.gains[i];
-      if (Math.abs(kds[i + 1] - Math.round(want * 10) / 10) > 1e-9) bad(`step ${i} does not follow its gain`);
+      if (Math.abs(kds[i + 1] - X.snapKd(want)) > 1e-9) bad(`step ${i} does not follow its gain`);
     }
     if (kds[p.silent + 1] !== kds[p.silent]) bad('the silent step changes the Kd');
     const counts = names.map(n => p.cells.filter(c => c.has.includes(n)).length);
@@ -162,7 +162,7 @@ export function recheck(p, w, errs) {
       if (!/selected on how well they bind/.test(right)) bad(`the right option does not read the pattern: ${right}`);
     } else if (p.ask === 'where') {
       if (p.part === 'cdr' && !/changes what the receptor binds/.test(right)) bad('a CDR replacement changes what is bound');
-      if (p.part === 'fw' && !/spoils the fold/.test(right)) bad('a framework replacement spoils the fold');
+      if (p.part === 'fw' && !/spoil(s|ing) the fold/.test(right)) bad('a framework replacement spoils the fold');
     } else if (!/carried along/.test(right)) bad(`the silent answer must be about hitchhiking: ${right}`);
   } else if (p.type === 'count') {
     const rate = p.ask === 'normal' ? X.P.BG : X.P.AID, key = p.ask === 'normal' ? p.bp * rate * p.div : Math.round(p.bp * rate * p.div * 100) / 100;
