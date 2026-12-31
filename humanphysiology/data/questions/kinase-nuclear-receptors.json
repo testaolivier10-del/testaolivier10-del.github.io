@@ -173,10 +173,10 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Selvone turns on a gene that is 27,000 bases long. RNA is made at about 30 bases per second. How many minutes does one copy take?",
+   "q": "Selvone turns on a gene that is 27,000 bases long. RNA is made at about 60 bases per second. How many minutes does one copy take?",
    "stimulus": "kinase-nuclear-receptors-s1",
    "why": {
-    "correct": "27,000 ÷ 30 = 900 s, which is 15 minutes. Processing the RNA, making protein and building up enough of it add more time."
+    "correct": "27,000 ÷ 60 = 450 s, which is 7.5 minutes. Processing the RNA, making protein and building up enough of it add more time."
    },
    "numeric": {
     "from": {
@@ -186,7 +186,7 @@
        "fn": "div",
        "args": [
         27000,
-        30
+        60
        ]
       },
       60
@@ -198,7 +198,7 @@
     "tol": 0.2,
     "mistakes": [
      {
-      "value": 900,
+      "value": 450,
       "why": "That is in seconds. Divide by 60."
      }
     ]
