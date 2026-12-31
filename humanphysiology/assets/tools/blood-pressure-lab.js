@@ -45,7 +45,7 @@
     var dragging = false; window.addEventListener('pointerdown', function(e){ if(e.target.closest && e.target.closest('.bp-knob')) dragging = true; }, true); ['pointerup', 'pointercancel'].forEach(function(t){ window.addEventListener(t, function(){ if(dragging){ dragging = false; layout(); } }); });
     function sync(){
       var P = X.push(S.st.push), w = X.which(S.st), on = !S.q || S.q.p.live;
-      knob.hide(!on); chips.hidden = !on; X.CUTS.forEach(function(q){ var b = cuts[q.id], y = S.st.cut[q.id]; b.hidden = !on; b.classList.toggle('is-on', y); b.lastChild.textContent = (y ? 'mend ' : 'cut ') + (G && G.ph ? q.short.replace(/ nerves?$/, '') : q.short); b.setAttribute('aria-label', (y ? 'Mend: ' : 'Cut: ') + q.name); });
+      knob.hide(!on); chips.hidden = !on; X.CUTS.forEach(function(q){ var b = cuts[q.id], y = S.st.cut[q.id]; b.hidden = !on; b.classList.toggle('is-on', y); b.lastChild.textContent = (y ? 'mend ' : 'cut ') + ((G ? G.ph : vis() < 660) ? q.short.replace(/ nerves?$/, '') : q.short); b.setAttribute('aria-label', (y ? 'Mend: ' : 'Cut: ') + q.name); });
       X.PUSH.forEach(function(p){ p.b.setAttribute('aria-pressed', p.id === S.st.push ? 'true' : 'false'); }); X.PRESETS.forEach(function(p){ p.b.setAttribute('aria-pressed', p.id === w ? 'true' : 'false'); });
       knob.value(toPct(Math.min(S.st.v, P.max)));
     }
@@ -74,7 +74,7 @@
       if(stage.hidden || !scene.isConnected) return; if(dragging && !force) return; fitHeight();
       var z = parseFloat(getComputedStyle(scene).getPropertyValue('--ls-zoom')) || 1, W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight); if(W < 240 || H < 160) return; if(!force && G && G.W === W && G.H === H) return;
       font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-      var ph = W < 620, wide = W >= 1000, g = { W: W, H: H, ph: ph, wide: wide };
+      var ph = W < 620, wide = W >= 1000 || !ph && H < 540, g = { W: W, H: H, ph: ph, wide: wide };
       g.bar = ph ? 44 : 50;                                     // the push chips
       if(wide){ var px = Math.round(W * 0.42); g.pw = px; g.gr = { x: W - px + 14, y: 16, w: px - 30, h: Math.min(250, H * 0.46) }; g.room = { x: 0, y: g.bar, w: W - px, h: H - g.bar - 52 }; }
       else { g.pw = 0; g.gr = { x: 8, y: H - (ph ? 150 : 162), w: W - 16, h: ph ? 142 : 154 }; g.room = { x: 0, y: g.bar, w: W, h: g.gr.y - g.bar - 48 }; }
@@ -101,9 +101,31 @@
     function txt(c, t, x, y, px, col, al, w){ B.text(c, t, x, y, px, col, al, font, w); }
     function drawBg(){
       var v = document.createElement('canvas'), c = v.getContext('2d'), g = G, W = g.W, H = g.H; v.width = cv.width; v.height = cv.height; c.scale(dpr, dpr);
-      c.fillStyle = B.lin(c, 0, 0, W, H, ['#20364A', '#132536', '#0E1C2B']); c.fillRect(0, 0, W, H);
-      var fy = g.room.y + g.room.h; c.fillStyle = 'rgba(255,255,255,.035)'; c.fillRect(g.room.x, fy - 2, g.room.w, H - fy + 2);
-      for(var i = 0; i < 26; i++){ var x = g.room.x + i * 34; c.fillStyle = 'rgba(255,255,255,.03)'; c.fillRect(x, g.room.y, 17, g.room.h); }
+      // a clinic room by day: wall, window, curtain, cabinet with a sink, chart of the eye test, floor
+      var r = g.room, fy = r.y + r.h, x0 = r.x, w = r.w, u = Math.min(w / 780, (r.h + r.y) / 490), i, x, y, sk = fy - 58 * u;
+      c.fillStyle = '#5F717B'; c.fillRect(0, 0, W, H); c.save(); c.beginPath(); c.rect(x0, 0, w, g.wide ? H : g.gr.y - 4); c.clip();
+      c.fillStyle = B.lin(c, 0, 0, 0, fy, ['#DCE8E8', '#CFDFE0', '#BFD2D5']); c.fillRect(x0, 0, w, fy); c.fillStyle = '#A9C2C5'; c.fillRect(x0, sk, w, fy - sk); c.fillStyle = '#EEF4F2'; c.fillRect(x0, sk - 5 * u, w, 5 * u);
+      c.fillStyle = B.lin(c, 0, fy - 2, 0, H, ['#7C8D94', '#5A6B74', '#4A5A63']); c.fillRect(x0, fy - 2, w, H - fy + 4); c.fillStyle = '#F4F7F5'; c.fillRect(x0, fy - 9 * u, w, 7 * u); c.fillStyle = 'rgba(30,50,60,.25)'; c.fillRect(x0, fy - 2, w, 2);
+      for(i = 0; i < 9; i++) line(c, [[x0 + w * (i / 8), fy], [x0 + w * (0.5 + (i / 8 - 0.5) * 1.5), fy + 60]], 1, 'rgba(255,255,255,.12)');
+      // the window, with trees and hills outside and light falling on the wall
+      var wx = x0 + w * (g.ph ? 0.36 : 0.30), wy = r.y + (g.ph ? 40 : 26 * u), ww = g.ph ? w * 0.32 : 250 * u, wh = g.ph ? r.h * 0.36 : 176 * u;
+      c.save(); c.shadowColor = 'rgba(40,60,70,.35)'; c.shadowBlur = 10; c.shadowOffsetY = 3; c.fillStyle = '#FBFCFA'; c.fillRect(wx - 9 * u, wy - 9 * u, ww + 18 * u, wh + 18 * u); c.restore();
+      c.save(); c.beginPath(); c.rect(wx, wy, ww, wh); c.clip(); c.fillStyle = B.lin(c, 0, wy, 0, wy + wh, ['#8EC5EA', '#CBE7F5', '#EAF5EE']); c.fillRect(wx, wy, ww, wh);
+      [[0.22, 0.2, 1], [0.7, 0.32, 0.8]].forEach(function(q){ [[-16, 2, 11], [0, -3, 15], [16, 2, 11]].forEach(function(e){ dot(c, wx + ww * q[0] + e[0] * u * q[2], wy + wh * q[1] + e[1] * u * q[2], e[2] * u * q[2], e[2] * 0.7 * u * q[2], 'rgba(255,255,255,.9)'); }); });
+      dot(c, wx + ww * 0.25, wy + wh * 1.12, ww * 0.55, wh * 0.45, '#A9CDA0'); dot(c, wx + ww * 0.85, wy + wh * 1.14, ww * 0.5, wh * 0.42, '#8FBD8B');
+      for(i = 0; i < 9; i++){ x = wx + ww * (i + 0.5) / 9; y = wy + wh * (0.9 - 0.06 * rnd(i, 2)); line(c, [[x, y], [x, wy + wh]], 3 * u, '#7A5A3C'); dot(c, x, y - 8 * u, (11 + 5 * rnd(i, 1)) * u, (13 + 6 * rnd(i, 3)) * u, i % 2 ? '#5E9A62' : '#6FAB6C'); } c.restore();
+      c.fillStyle = '#FBFCFA'; c.fillRect(wx + ww / 2 - 3 * u, wy, 6 * u, wh); c.fillRect(wx, wy + wh * 0.45, ww, 5 * u); c.fillRect(wx - 14 * u, wy + wh + 7 * u, ww + 28 * u, 8 * u); c.fillStyle = 'rgba(60,80,90,.22)'; c.fillRect(wx - 14 * u, wy + wh + 15 * u, ww + 28 * u, 3 * u);
+      // a curtain on its rail at the left, behind the scissors
+      var cw = w * (g.ph ? 0.3 : 0.215); line(c, [[x0, r.y + 6], [x0 + cw + 24 * u, r.y + 6]], 4 * u, '#8FA0A6'); for(i = 0; i < 9; i++){ x = x0 + cw * i / 9; c.fillStyle = B.lin(c, x, 0, x + cw / 9, 0, ['#8CBFC0', '#B4DBD8', '#7FB3B6']); c.beginPath(); c.moveTo(x, r.y + 9); c.lineTo(x + cw / 9 + 1, r.y + 9); c.lineTo(x + cw / 9 + 1, fy - 40 * u); c.quadraticCurveTo(x + cw / 18, fy - 32 * u, x, fy - 40 * u); c.closePath(); c.fill(); dot(c, x + cw / 18, r.y + 8, 3 * u, null, '#6F8188'); }
+      // a cabinet with a sink, gloves and a soap bottle at the right
+      var bx = x0 + w * (g.ph ? 0.80 : 0.785), bw = x0 + w - bx + 4, bt = fy - 118 * u; c.fillStyle = '#F3F1EA'; c.fillRect(bx, bt, bw, fy - bt - 3); c.fillStyle = '#8A9AA0'; c.fillRect(bx, fy - 10 * u, bw, 8 * u); c.fillStyle = '#6F8A93'; c.fillRect(bx - 7 * u, bt - 9 * u, bw + 7 * u, 10 * u);
+      [0, 1].forEach(function(j){ c.lineWidth = 1.5; c.strokeStyle = '#C9C6BA'; c.strokeRect(bx + 8 * u + j * bw / 2, bt + 10 * u, bw / 2 - 14 * u, 88 * u); line(c, [[bx + bw / 2 + (j ? 9 : -9) * u, bt + 42 * u], [bx + bw / 2 + (j ? 9 : -9) * u, bt + 60 * u]], 3.4 * u, '#8A9AA0'); });
+      if(g.wide || g.ph){                                                           // on a tablet the readings hang here instead
+      line(c, B.smooth([[bx + bw * 0.66, bt - 8 * u], [bx + bw * 0.66, bt - 44 * u], [bx + bw * 0.56, bt - 50 * u], [bx + bw * 0.49, bt - 36 * u]]), 5 * u, '#8FA0A8'); c.fillStyle = '#DDE7EA'; c.fillRect(bx + bw * 0.36, bt - 13 * u, bw * 0.42, 5 * u);
+      B.rr(c, bx + 8 * u, bt - 39 * u, 34 * u, 30 * u, 3 * u); c.fillStyle = '#5B9BC8'; c.fill(); c.fillStyle = '#FFFFFF'; c.fillRect(bx + 14 * u, bt - 32 * u, 22 * u, 7 * u); dot(c, bx + 25 * u, bt - 39 * u, 9 * u, 4 * u, '#CFE6F5');
+      B.rr(c, bx + bw * 0.83, bt - 34 * u, 14 * u, 25 * u, 4 * u); c.fillStyle = '#F2B96B'; c.fill(); c.fillStyle = '#7A6A58'; c.fillRect(bx + bw * 0.83 + 5 * u, bt - 43 * u, 4 * u, 9 * u);
+      }
+      c.restore();
       if(g.wide){ c.fillStyle = B.lin(c, g.gr.x - 10, 0, W, 0, ['#EFE4D0', '#F8F0E1']); c.fillRect(g.gr.x - 10, 0, W - g.gr.x + 10, H); c.fillStyle = '#8C6F52'; c.fillRect(g.gr.x - 10, 0, 5, H); }
       return v;
     }
@@ -112,13 +134,20 @@
       var g = G, k = g.k, at = g.at, pool = clamp(o.pooled / 0.7, 0, 1), i;
       function P(L){ return L.map(function(q){ return at(q[0], q[1]); }); }
       function limb(pts, w, col, cap){ line(c, B.smooth(P(pts)), w * k, col, cap); }
+      var fy = g.room.y + g.room.h - 6;
+      // what has been lost, in a bag on a stand behind the table
+      if(o.bled > 0.001){ var bg2 = at(150, -150), bw = 40 * k, bh = 62 * k, px0 = bg2[0] + bw * 0.95; line(c, [[bg2[0], bg2[1] - bh / 2 - 9 * k], [bg2[0], bg2[1] - bh / 2]], 2.4 * k, '#5C6E79'); line(c, [[bg2[0], bg2[1] - bh / 2 - 9 * k], [px0, bg2[1] - bh / 2 - 9 * k], [px0, fy]], 4 * k, '#71838D'); line(c, [[px0 - 20 * k, fy], [px0 + 20 * k, fy]], 5 * k, '#5C6E79'); c.save(); c.translate(bg2[0], bg2[1]);
+        B.rr(c, -bw / 2, -bh / 2, bw, bh, 8 * k); c.fillStyle = 'rgba(255,255,255,.72)'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#6C7F8B'; c.stroke();
+        var f = clamp(o.bled / 1.2, 0, 1); c.save(); B.rr(c, -bw / 2 + 2, -bh / 2 + 2, bw - 4, bh - 4, 6 * k); c.clip(); c.fillStyle = '#8E1D23'; c.fillRect(-bw / 2, bh / 2 - f * (bh - 4), bw, f * bh + 4); c.restore(); c.restore();
+        if(!S.q || S.q.done) B.pill(c, Math.round(o.bled * 1000) + ' mL lost', clamp(bg2[0], g.room.x + 60, g.room.x + g.room.w - 60), clamp(bg2[1] + bh * 0.8, g.room.y + 14, g.room.y + g.room.h - 8), g.ph ? 10 : 11.5, '#2A0F12', '#F3C9C2', 'center', font);
+      }
       // the tilt table, with its post and foot
       var t0 = at(-26, -6), t1 = at(548, -6), t2 = at(548, -30), t3 = at(-26, -30);
       c.beginPath(); c.moveTo(t0[0], t0[1]); c.lineTo(t1[0], t1[1]); c.lineTo(t2[0], t2[1]); c.lineTo(t3[0], t3[1]); c.closePath(); c.fillStyle = '#48596B'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#2B3845'; c.stroke();
-      var h0 = at(0, -18), fy = g.room.y + g.room.h - 6;
+      var h0 = at(0, -18);
       line(c, [[h0[0], h0[1]], [h0[0], fy]], 9 * k, '#3B4A58'); line(c, [[h0[0] - 42 * k, fy], [h0[0] + 42 * k, fy]], 7 * k, '#3B4A58');
       dot(c, h0[0], h0[1], 7 * k, 7 * k, '#8C9AA8');                                    // the hinge at the feet
-      c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(g.room.x, fy + 3, g.room.w, 3);
+      dot(c, (at(20, 0)[0] + at(540, 0)[0]) / 2, fy + 3, Math.max(60, Math.abs(at(540, 0)[0] - at(20, 0)[0]) * 0.55), 6 * k, 'rgba(20,35,45,.22)');
       // legs: the far one first, then the near one, each with its vein
       [[-62, '#33587A', '#1C2E4C'], [-30, '#3E6B8E', '#24395F']].forEach(function(q, n){
         var y = q[1];
@@ -133,7 +162,7 @@
       limb([[368, -22], [300, -12], [246, -16]], 22, '#D9D2C2'); var hand = at(232, -18); dot(c, hand[0], hand[1], 11 * k, 9 * k, '#E3AD88');
       // the glass window over the chest, with the heart beating inside
       var ch = at(332, -58); c.save(); c.translate(ch[0], ch[1]); c.rotate(g.tilt);
-      c.beginPath(); c.ellipse(0, 0, 58 * k, 40 * k, 0, 0, 2 * PI); c.fillStyle = 'rgba(206,235,255,.22)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(214,238,255,.5)'; c.stroke();
+      c.beginPath(); c.ellipse(0, 0, 58 * k, 40 * k, 0, 0, 2 * PI); c.fillStyle = 'rgba(206,235,255,.22)'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = 'rgba(120,160,190,.8)'; c.stroke();
       var beat = K.reduced() ? 0 : Math.pow(Math.max(0, Math.sin(clock * o.HR / 60 * 2 * PI)), 1.6);
       B.heart(c, 0, 2 * k, 0.3 * k * (1 + 0.05 * (o.SV / 80 - 1)), beat); c.restore();
       // neck and head, lying face up: the nose points away from the table
@@ -146,12 +175,6 @@
       c.fillStyle = '#C98B6A'; c.beginPath(); c.ellipse(-26 * k, 14 * k, 12 * k, 10 * k, 0, 0, 2 * PI); c.fill(); c.restore();        // the ear side in shadow
       dot(c, -4 * k, -18 * k, 3.4 * k, 3.4 * k, '#3A2A20'); line(c, [[-20 * k, 20 * k], [-4 * k, 22 * k]], 2.4 * k, '#B9775B');        // eye and mouth
       c.restore();
-      // what has been lost, in a bag on a stand
-      if(o.bled > 0.001){ var bg2 = at(150, -150), bw = 40 * k, bh = 62 * k; c.save(); c.translate(bg2[0], bg2[1]);
-        B.rr(c, -bw / 2, -bh / 2, bw, bh, 8 * k); c.fillStyle = 'rgba(255,255,255,.22)'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#D8E6F2'; c.stroke();
-        var f = clamp(o.bled / 1.2, 0, 1); c.save(); B.rr(c, -bw / 2 + 2, -bh / 2 + 2, bw - 4, bh - 4, 6 * k); c.clip(); c.fillStyle = '#8E1D23'; c.fillRect(-bw / 2, bh / 2 - f * (bh - 4), bw, f * bh + 4); c.restore(); c.restore();
-        if(!S.q || S.q.done) B.pill(c, Math.round(o.bled * 1000) + ' mL lost', clamp(bg2[0], g.room.x + 60, g.room.x + g.room.w - 60), clamp(bg2[1] + bh * 0.8, g.room.y + 14, g.room.y + g.room.h - 8), g.ph ? 10 : 11.5, '#2A0F12', '#F3C9C2', 'center', font);
-      }
       if(pool > 0.03 && (!S.q || S.q.done)){ var lb = at(110, -34); B.pill(c, Math.round(o.pooled * 1000) + ' mL in the legs', clamp(lb[0], g.room.x + 70, g.room.x + g.room.w - 70), clamp(lb[1] + 34 * k, g.room.y + 14, g.room.y + g.room.h - 8), g.ph ? 10 : 11.5, '#10243A', '#BBD3F2', 'center', font); }
     }
     /* ---- the nerves, with their pulses */
@@ -159,7 +182,7 @@
       var g = G, at = g.at, k = g.k, fire = X.firing(o.Pc, S.st), symp = clamp((S.s.xs - 0.1) / 0.9, 0, 1), sympF = clamp((S.s.xf - 0.1) / 0.9, 0, 1);
       var up = B.long(B.smooth([at(404, -74), at(424, -84), at(446, -82)])), toH = B.long(B.smooth([at(450, -74), at(420, -62), at(386, -58), at(344, -58)])), toV = B.long(B.smooth([at(450, -70), at(400, -44), at(320, -36), at(230, -34), at(150, -36)]));
       var W = [[up, NERVE, fire, S.st.cut.sensor, 'sensor'], [toH, SYMP, sympF, S.st.cut.heart, 'heart'], [toV, SYMP, symp, S.st.cut.vessel, 'vessel']];
-      if(g.cutAt && (!S.q || S.q.p.live)) W.forEach(function(q, i){ var a = g.cutAt[i], b = B.at(q[0], q[0].all * 0.52); c.setLineDash([4, 4]); line(c, [[a[0] + 2, a[1]], [b[0], b[1]]], 1.5, q[3] ? 'rgba(255,180,190,.75)' : 'rgba(255,246,230,.4)'); c.setLineDash([]); if(q[3]){ var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } });
+      if(g.cutAt && (!S.q || S.q.p.live)) W.forEach(function(q, i){ var a = g.cutAt[i], b = B.at(q[0], q[0].all * 0.52); c.setLineDash([4, 4]); line(c, [[a[0] + 2, a[1]], [b[0], b[1]]], 1.5, q[3] ? 'rgba(170,30,60,.85)' : 'rgba(30,52,70,.6)'); c.setLineDash([]); if(q[3]){ var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } });
       W.forEach(function(q){ line(c, q[0], 7 * k, 'rgba(10,20,32,.55)'); line(c, q[0], 4.6 * k, q[3] ? OFFC : q[1]); });
       // the carotid sinus: a bulge in the artery of the neck, drawn stretched by the pressure it feels
       var nk = at(392, -62), sn = at(400, -74); c.save(); c.translate(sn[0], sn[1]); c.rotate(g.tilt);
@@ -172,8 +195,16 @@
       var br = at(470, -82); c.save(); c.translate(br[0], br[1]); c.rotate(g.tilt); dot(c, 0, 0, 17 * k, 13 * k, '#C98274'); c.lineWidth = 1.6; c.strokeStyle = '#8A3B47'; c.stroke(); for(i = 0; i < 4; i++) line(c, [[-11 * k, (-5 + i * 3.4) * k], [11 * k, (-6 + i * 3.4) * k]], 1.2 * k, 'rgba(110,40,46,.6)'); c.restore();
       if(!S.q || S.q.done){
         var sens = S.st.cut.sensor ? 'Sensors: not reporting' : 'Sensors firing ' + (fire < 0.3 ? 'slowly' : fire > 0.66 ? 'fast' : 'at a middling rate');
-        var lab = g.ph ? [[[g.room.x + g.room.w / 2, g.room.y + 14], sens, S.st.cut.sensor ? '#E6EDF5' : '#FFECB8']] : [[at(470, -118), 'Medulla', '#E6EDF5'], [at(330, -128), sens, S.st.cut.sensor ? '#E6EDF5' : '#FFECB8']];
-        lab.forEach(function(q){ var w2 = B.wid(c, q[1], g.ph ? 10 : 11.5, font) / 2 + 12, x = clamp(q[0][0], g.room.x + w2, g.room.x + g.room.w - w2), y = clamp(q[0][1], g.room.y + 12, g.room.y + g.room.h - 10); B.pill(c, q[1], x, y, g.ph ? 10 : 11.5, '#102030', q[2], 'center', font); });
+        var px = g.ph ? 11 : 12.5, tilt = Math.abs(Math.sin(g.tilt)), sbg = S.st.cut.sensor ? '#E6EDF5' : '#FFECB8';
+        if(g.ph) B.pill(c, sens, g.room.x + g.room.w - 6, g.dial[1] + g.dial[2] + 54, px, '#102030', sbg, 'right', font);        // under the readings, where the head never comes
+        else {
+          // each name stands clear of the body, on the side the table tips away from, with a line to what it names; the second keeps off the first and off the buttons
+          var h = px * 1.7, boxes = g.cutAt && (!S.q || S.q.p.live) ? g.cutAt.map(function(q){ return [q[0] - 65, q[1], 65, 19]; }) : []; boxes.push([g.dial[0], g.dial[1], g.dial[2] + 4, g.dial[2] + 24]);
+          [['Medulla', at(474, -132), at(470, -84), '#E6EDF5'], [sens, at(386, -166), sn, sbg]].forEach(function(q){
+            var w2 = B.wid(c, q[0], px, font) / 2 + px * 0.6, x = clamp(q[1][0] - w2 * tilt, g.room.x + w2 + 4, g.room.x + g.room.w - w2 - 4), y = clamp(q[1][1], g.room.y + 14, g.room.y + g.room.h - 12), hit = function(yy){ return boxes.some(function(b){ return Math.abs(x - b[0]) < w2 + b[2] + 5 && Math.abs(yy - b[1]) < h / 2 + b[3] + 4; }); };
+            for(var j = 0; j < 40 && hit(y); j++) y += (j % 2 ? 1 : -1) * 6 * (j + 1);
+            y = clamp(y, g.room.y + 14, g.room.y + g.room.h - 12); boxes.push([x, y, w2, h / 2]); line(c, [[x + w2 * 0.8 * tilt, y], q[2]], 1.6, '#24394B'); dot(c, q[2][0], q[2][1], 2.6, null, '#24394B'); B.pill(c, q[0], x, y, px, '#102030', q[3], 'center', font); });
+        }
       }
     }
     /* ---- the trace of mean pressure */
@@ -181,27 +212,27 @@
       var g = G, R = g.gr, hid = hideNums(), pad = { l: g.ph ? 34 : 40, r: 10, t: g.ph ? 24 : 26, b: g.ph ? 20 : 22 }, i;
       c.fillStyle = g.wide ? '#FFFDF6' : 'rgba(255,253,246,.96)'; B.rr(c, R.x, R.y, R.w, R.h, 12); c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#E2D7BE'; c.stroke();
       var x0 = R.x + pad.l, x1 = R.x + R.w - pad.r, y0 = R.y + pad.t, y1 = R.y + R.h - pad.b, yOf = function(p){ return mix(y1, y0, clamp((p - 30) / 110, 0, 1)); };
-      [40, 60, 80, 100, 120].forEach(function(p){ var y = yOf(p); line(c, [[x0, y], [x1, y]], 1, 'rgba(120,100,60,.17)'); txt(c, String(p), x0 - 5, y, g.ph ? 9.5 : 10.5, '#6B5B3A', 'right', 800); });
-      line(c, [[x0, yOf(X.REST.MAP)], [x1, yOf(X.REST.MAP)]], 1.6, 'rgba(10,107,74,.5)'); txt(c, 'lying still', x1 - 3, yOf(X.REST.MAP) - 8, g.ph ? 9.5 : 10.5, '#0A6B4A', 'right', 800);
-      txt(c, 'Mean arterial pressure, mmHg', (x0 + x1) / 2, R.y + (g.ph ? 12 : 13), g.ph ? 10.5 : 12, '#5B4A28', 'center');
-      var n = S.hist.length; if(!n || hid){ if(hid) txt(c, 'The trace is hidden while the question is open', (x0 + x1) / 2, (y0 + y1) / 2, g.ph ? 11 : 12.5, '#8A7A58', 'center', 800); return; }
+      [40, 60, 80, 100, 120].forEach(function(p){ var y = yOf(p); line(c, [[x0, y], [x1, y]], 1, 'rgba(120,100,60,.17)'); txt(c, String(p), x0 - 5, y, g.ph ? 10.5 : 12, '#5B4A28', 'right', 800); });
+      line(c, [[x0, yOf(X.REST.MAP)], [x1, yOf(X.REST.MAP)]], 1.6, 'rgba(10,107,74,.5)'); txt(c, 'lying still', x1 - 3, yOf(X.REST.MAP) - 8, g.ph ? 10.5 : 12, '#0A6B4A', 'right', 800);
+      txt(c, 'Mean arterial pressure, mmHg', (x0 + x1) / 2, R.y + (g.ph ? 12 : 13), g.ph ? 11.5 : 13.5, '#4A3A1C', 'center');
+      var n = S.hist.length; if(!n || hid){ if(hid) txt(c, 'The trace is hidden while the question is open', (x0 + x1) / 2, yOf(50), g.ph ? 11 : 12.5, '#8A7A58', 'center', 800); return; }
       var span = HIST, tOf = function(t){ return mix(x0, x1, clamp((t + 2) / (span + 2), 0, 1)); }, st = Math.max(1, Math.floor(n / 300)), shown = Math.min(S.t, span);
       line(c, [[tOf(-2), yOf(X.REST.MAP)], [tOf(0), yOf(X.REST.MAP)]], g.ph ? 2.6 : 3.2, TRACE);
       [[S.off, OFFC, 2, true], [S.hist, TRACE, g.ph ? 2.6 : 3.2, false]].forEach(function(q){ var P = [], L = q[0], m = L.length - 1 || 1; for(i = 0; i <= m; i += st) P.push([tOf(i / m * shown), yOf(L[i])]); if(P.length < 2) P.push([tOf(shown), yOf(L[m])]);
         if(q[3]) c.setLineDash([5, 4]); line(c, P, q[2], q[1]); c.setLineDash([]); if(P.length) dot(c, P[P.length - 1][0], P[P.length - 1][1], q[3] ? 3 : 4.4, null, q[1]); });
-      var lx = x0 + 6; txt(c, 'with the reflex', lx, y0 + 4, g.ph ? 9.5 : 11, TRACE, 'left', 800); if(!S.st.cut.sensor) txt(c, 'with it off', lx, y0 + (g.ph ? 16 : 18), g.ph ? 9.5 : 11, '#6E7A88', 'left', 800);
-      for(i = 0; i <= 30; i += 10){ var x = tOf(i); if(x < x1 - 8) txt(c, i + ' s', x, y1 + (g.ph ? 10 : 11), g.ph ? 9.5 : 10.5, '#6B5B3A', 'center', 800); }
+      var lx = x0 + 6; txt(c, 'with the reflex', lx, y0 + 4, g.ph ? 10.5 : 12, '#C93A28', 'left', 800); if(!S.st.cut.sensor) txt(c, 'with it off', lx, y0 + (g.ph ? 16 : 19), g.ph ? 10.5 : 12, '#56616E', 'left', 800);
+      for(i = 0; i <= 30; i += 10){ var x = tOf(i); if(x < x1 - 8) txt(c, i + ' s', x, y1 + (g.ph ? 10 : 11), g.ph ? 10.5 : 12, '#5B4A28', 'center', 800); }
     }
     /* the push split in two: what the reflex took out, and what is left */
     function split(c){
-      var g = G, d = X.split(S.st), push = d.push, left = d.left, x = g.gr.x + 6, w = g.gr.w - 12, y = g.gr.y + g.gr.h + 32 + 4 * 25 + 18, h = 26;
+      var g = G, d = X.split(S.st), push = d.push, left = d.left, x = g.gr.x + 6, w = g.gr.w - 12, y = g.gr.y + g.gr.h + 40 + 4 * 25 + 14, h = 26;
       if(hideNums()) return;
       txt(c, 'This push, taken out and left' + (d.neck ? ', where the sensors sit' : ''), x, y - 14, 12.5, '#5B4A28', 'left');
       if(Math.abs(push) < 1.2){ txt(c, 'Push the pressure with the knob to see this.', x, y + h / 2, 12.5, '#8A7A58', 'left', 700); return; }
       var f = d.took; B.rr(c, x, y, w, h, 8); c.fillStyle = '#E9DCC2'; c.fill();
       c.save(); B.rr(c, x, y, w, h, 8); c.clip(); c.fillStyle = '#1D6B4F'; c.fillRect(x, y, w * f, h); c.fillStyle = '#B3124A'; c.fillRect(x + w * f, y, w * (1 - f), h); c.restore();
       var tookW = w * f; if(tookW > 76) txt(c, Math.round(f * 100) + '% taken out', x + 8, y + h / 2, 12, '#FFFFFF', 'left'); if(w - tookW > 54) txt(c, Math.round((1 - f) * 100) + '% left', x + w - 8, y + h / 2, 12, '#FFFFFF', 'right');
-      txt(c, 'The whole push is ' + X.num(Math.abs(push)) + ' mmHg' + (S.st.cut.sensor ? ', and with the sensors cut off nothing is taken out.' : d.full ? ', and at the heart it is all taken back.' : ', so the gain is ' + X.num(d.gain, 1) + '.'), x, y + h + 15, 12, '#6B5B3A', 'left', 700);
+      if(w > 400) txt(c, 'The whole push is ' + X.num(Math.abs(push)) + ' mmHg' + (S.st.cut.sensor ? ', and with the sensors cut off nothing is taken out.' : d.full ? ', and at the heart it is all taken back.' : ', so the gain is ' + X.num(d.gain, 1) + '.'), x, y + h + 15, 12, '#6B5B3A', 'left', 700);
     }
     function hideNums(){ return !!(S.q && !S.q.done && S.q.p.blind); }
     function paint(){
@@ -209,14 +240,15 @@
       if(!bg) bg = drawBg(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bg, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.save(); c.beginPath(); c.rect(g.room.x, g.room.y, g.room.w, g.room.h + 44); c.clip(); body(); person(c, o); nerves(c, o); c.restore();
       B.dial(c, g.dial[0], g.dial[1], g.dial[2], o.MAP, { max: 160, step: 40, rest: X.REST.MAP, unit: 'mmHg', font: font, hide: hid });
-      txt(c, 'Mean pressure', g.dial[0], g.dial[1] - g.dial[2] - (g.ph ? 10 : 14), g.ph ? 11 : 13, CREAM, 'center');
+      txt(c, 'Mean pressure', g.dial[0], g.dial[1] - g.dial[2] - (g.ph ? 10 : 14), g.ph ? 11.5 : 13.5, INK, 'center');
       var rows = [['Rate', hid ? '?' : Math.round(o.HR) + ' a minute'], ['Stroke volume', hid ? '?' : Math.round(o.SV) + ' mL'], ['Output', hid ? '?' : X.num(o.CO, 1) + ' L/min'], ['Resistance', hid ? '?' : X.num(o.TPR, 1)]];
       if(g.ph) rows = [['Rate', hid ? '?' : Math.round(o.HR) + '/min'], ['Resistance', hid ? '?' : X.num(o.TPR, 1)]];
-      var wr = g.wide, ry = wr ? g.gr.y + g.gr.h + 32 : g.dial[1] + g.dial[2] + (g.ph ? 14 : 22), rx = wr ? g.gr.x + 6 : g.room.x + g.room.w - (g.ph ? 6 : 10), px = g.ph ? 11 : wr ? 14 : 12.5;
-      if(wr) txt(c, 'Where it stands now', rx, g.gr.y + g.gr.h + 10, 12.5, '#5B4A28', 'left');
+      var wr = g.wide, ry = wr ? g.gr.y + g.gr.h + 40 : g.dial[1] + g.dial[2] + (g.ph ? 14 : 22), rx = wr ? g.gr.x + 6 : g.room.x + g.room.w - (g.ph ? 6 : 10), px = g.ph ? 11 : wr ? 14 : 12.5;
+      if(wr) txt(c, 'Where it stands now', rx, g.gr.y + g.gr.h + 17, 13, '#5B4A28', 'left');
+      if(!wr && !g.ph){ B.rr(c, rx - 158, ry - 13, 164, rows.length * 18 + 8, 10); c.fillStyle = 'rgba(255,255,255,.9)'; c.fill(); }
       rows.forEach(function(q, i){ var y = ry + i * (g.ph ? 16 : wr ? 25 : 18);                           // on a narrow screen they hang from the right edge, so nothing is cut off
         if(wr){ txt(c, q[0], rx, y, px, '#5B4A28', 'left', 800); txt(c, q[1], rx + 132, y, px, INK, 'left'); }
-        else { txt(c, q[1], rx, y, px, CREAM, 'right'); txt(c, q[0], rx - B.wid(c, q[1], px, font) - 8, y, px, 'rgba(255,246,230,.75)', 'right', 800); } });
+        else { txt(c, q[1], rx, y, px, INK, 'right'); txt(c, q[0], rx - B.wid(c, q[1], px, font) - 8, y, px, '#30455A', 'right', 800); } });
       chart(c, o); if(g.wide) split(c);
     }
 

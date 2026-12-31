@@ -3,6 +3,7 @@
    checked against one another at every stop; the answer is never on the picture before Check; one wrong and one right answer in every kind. */
 import { sweep } from './hph-sweep-lib.mjs';
 await sweep('blood-pressure-lab', async ({ p, tag, ok, open, box, wait, shot, answer, number, reduced }) => {
+  { const go = open; open = async q => { await go(q); for (let i = 0; i < 60 && !await p.evaluate(() => !!window.__bp); i++) await p.waitForTimeout(250); }; }     // a busy machine can need longer than the shared wait
   const st = () => p.evaluate(() => JSON.parse(JSON.stringify(__bp.S.st)));
   const agree = async at => {
     await p.evaluate(() => __bp.wait()); await p.waitForTimeout(reduced ? 60 : 260);

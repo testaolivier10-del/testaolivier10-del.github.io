@@ -56,6 +56,9 @@ All seven problem kinds were generated 1,500 times each (10,500 problems) and ev
 
 **Not blocking, for a later round.** The bar "This push, taken out and left" shows the settled split while the trace is still climbing, so for the first seconds it reports an answer the picture has not reached yet; it would read better held back until the trace levels, or labelled "when it settles". On a 320 px phone and on a phone on its side the cue sits below the fold, because the picture itself starts below it.
 
+## Picture repaired 2026-12-31
+The empty striped wall is now a clinic room by day (window, curtain, sink); "Medulla" and the sensors' label have leader lines and never touch each other, the scissors or the dial, lying or standing; the blood bag hangs on a stand; the knob is white in the dark theme; a low, wide screen puts the trace beside the room. Sweep at 390, 768, 1024, 1440, dark, reduced and a phone on its side: 0 problems.
+
 ## Open
 - One signal for the whole body, so no organ is served differently (Blood Flow Lab is where organs differ); no beat in the pressure, so no pulse pressure and no firing pulse by pulse; no muscle pump, no breathing, no hormones, no kidneys.
 - "Which link is cut" has about 330 different problems, the narrowest kind.
