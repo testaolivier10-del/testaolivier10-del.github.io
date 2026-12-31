@@ -41,10 +41,13 @@
   function num(v){ return String(Math.round(v * 100) / 100); }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   function an(w){ return (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w; }
-  /* the line under the picture. o: { kind, a, b, did: 'a up' | 'a down' | 'b up' | 'b down' | null, id: preset or null } */
+  /* the line under the picture. o: { kind, a, b, did: 'a up' | 'a down' | 'b up' | 'b down' | null, id: preset or null,
+     now: [pressure at A, at B] while the needles still move, so that the line gives what the gauges show } */
   function line(o){
-    var q = state(o.kind, o.a, o.b), d = Math.abs(q.d), n, p, lead = '', end;
-    if(!o.did && o.id){
+    var q = state(o.kind, o.a, o.b), d, n, p, lead = '', end;
+    if(o.now){ q.pA = o.now[0]; q.pB = o.now[1]; q.d = q.pA - q.pB; if(Math.abs(q.d) < 0.05) q.d = 0; q.v = q.cut ? 0 : K * q.d; q.to = q.d > 0 ? q.B : q.A; }
+    d = Math.abs(q.d);
+    if(!o.did && o.id && !o.now){
       if(o.id === 'sun') return 'The leaf loads [[sugar|sugar]], [[wat|water]] follows, and the pressure there is [[pres|' + mpa(d) + ' higher]] than at the fruit. That difference [[flow|pushes the sap]] to the fruit.';
       if(o.id === 'high') return 'Both ends are at [[pres|' + mpa(q.pA) + ']], a very high pressure. There is no difference between them, so [[flow|the sap stands still]].';
       if(o.id === 'spring') return 'No leaves yet. The root gives back last year’s [[sugar|sugar]], so its [[pres|pressure is ' + mpa(d) + ' higher]], and [[flow|sap runs up]] to the opening bud.';
@@ -143,7 +146,7 @@
         half = v * a2 / a; c = choose(r, num(v2) + ' m/h', [[num(half) + ' m/h', 'That follows the pressure at the leaf alone. The sink pushes back, so use the difference.'], [num(v) + ' m/h', 'The tube is the same, but the push has changed from ' + f1(d) + ' to ' + mpa(d2) + '.'], [num(v * d / d2) + ' m/h', 'That is upside down. A larger difference gives a faster stream.'], [num(v * (a2 + b2) / (a + b)) + ' m/h', 'Adding the two pressures makes no sense here: they push against each other.'], [num(v2 * 2) + ' m/h', 'Check the two differences: ' + f1(d) + ' MPa before and ' + f1(d2) + ' MPa now.']]);
         o.nums = [v, a, b, a2, b2]; o.tubes = [tube('leaf', 'sink', { pA: a2, pB: b2 })]; o.hints = ['Find both differences.', 'Before: ' + mpa(d) + '. Now: ' + mpa(d2) + '. The speed changes by the same factor.']; o.solution = ['Before: ' + f1(a) + ' − ' + f1(b) + ' = ' + mpa(d) + '. Now: ' + f1(a2) + ' − ' + f1(b2) + ' = ' + mpa(d2) + '.', num(v) + ' × ' + f1(d2) + ' ÷ ' + f1(d) + ' = ' + num(v2) + ' m/h.'];
       } else {
-        var x = tenth(r, 1, 1.8), y = tenth(r, 0.3, r1(x - 0.3)), up = tenth(r, 0.2, 0.5), up2; do { up2 = tenth(r, 0.1, 0.5); } while(y - up2 < 0.1 && up2 > 0.1); var sk = r.pick(['fruit', 'root', 'flower', 'young leaf']), faster = r() < 0.55, dd = r1(x - y); o.todo = 'Choose the one change that does it.'; o.up = up; o.dn = up2;
+        var x = tenth(r, 1, 1.8), y = tenth(r, 0.3, r1(x - 0.3)), up = tenth(r, 0.2, 0.5), up2; do { up2 = tenth(r, 0.1, 0.5); } while(up2 > 0.1 && (y - up2 < 0.1 || up2 > x - y - 0.05)); /* never so much that the sap turns around */ var sk = r.pick(['fruit', 'root', 'flower', 'young leaf']), faster = r() < 0.55, dd = r1(x - y); o.todo = 'Choose the one change that does it.'; o.up = up; o.dn = up2;
         o.text = 'A sieve tube of ' + an(F) + ' plant is at ' + f1(x) + ' MPa at the leaf and ' + f1(y) + ' MPa at the ' + sk + '. Which change makes the sap run ' + (faster ? 'faster' : 'slower') + '?';
         var both = ['Both ends rise by ' + mpa(up), 'Then the difference stays ' + mpa(dd) + ', and so does the speed.'], lowB = ['The ' + sk + ' takes sugar out faster, and its end falls by ' + mpa(up2), 'That makes the difference larger, ' + mpa(r1(dd + up2)) + ', so the sap runs faster.'], upA = ['The leaf loads more sugar, and its end rises by ' + mpa(up), 'That makes the difference larger, ' + mpa(r1(dd + up)) + ', so the sap runs faster.'], upB = ['The ' + sk + ' takes out less sugar, and its end rises by ' + mpa(up2), 'That end then pushes back harder. The difference falls by ' + mpa(up2) + ', so the sap runs slower.'], dnA = ['A cloud passes, and the leaf end falls by ' + mpa(up2), 'That leaves a smaller push, so the sap runs slower.'], same = ['Both ends fall by ' + mpa(0.1), 'Then the difference stays ' + mpa(dd) + ', and so does the speed.'];
         var ok = faster ? r.pick([lowB, upA]) : r.pick([upB, dnA]); c = choose(r, ok[0], faster ? [both, r.pick([upB, dnA]), same] : [both, r.pick([lowB, upA]), same]); o.faster = faster; o.tubes = [tube('leaf', sk, { pA: x, pB: y, still: 1 })]; o.hints = ['The difference is ' + mpa(dd) + ' now. It has to get ' + (faster ? 'larger' : 'smaller') + '.', 'If both ends change by the same amount, the difference stays.']; o.solution = ['Now: ' + f1(x) + ' − ' + f1(y) + ' = ' + mpa(dd) + '.', ok[1].replace(/, so the sap runs (faster|slower)/, '').replace(/\.$/, '') + ', so the sap runs ' + (faster ? 'faster' : 'slower') + '.'];

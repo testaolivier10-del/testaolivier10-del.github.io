@@ -91,10 +91,11 @@
     function speed(){ return X.CASES[S.st.kind || 'tomato'].cut || S.q && S.st.view === 'plant' && !S.q.done ? 0 : X.K * (V.pA - V.pB); }
     function fade(){ scene.classList.remove('is-fade'); void scene.offsetWidth; scene.classList.add('is-fade'); }
     function burst(w, up){ if(K.reduced()) return; for(var i = 0; i < 5; i++) BU.push({ w: w, up: up, t: -i * 0.07, k: i, i: Math.floor(Math.random() * 99) }); if(BU.length > 40) BU.splice(0, BU.length - 40); } // sugar pumped in or taken out, and the water that follows it
+    var was = false; function moving(){ var q = goal(); return !K.reduced() && (V.pA !== q.pA || V.pB !== q.pB); }
     function run(){ if(K.reduced()){ cut(); BU = []; paint(); return; } if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(t){
       raf = 0; if(!G || stage.hidden) return; if(K.reduced()){ run(); return; } var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; clock += dt;
-      if(S.st.view === 'plant'){ var q = goal(), k1 = 1 - Math.exp(-dt * 13), k2 = 1 - Math.exp(-dt * 7); V.a += (q.a - V.a) * k1; V.b += (q.b - V.b) * k1; V.pA += (q.pA - V.pA) * k2; V.pB += (q.pB - V.pB) * k2; ['a', 'b', 'pA', 'pB'].forEach(function(n){ if(Math.abs(V[n] - q[n]) < 0.004) V[n] = q[n]; }); off[0] += speed() * dt * PX(); }
+      if(S.st.view === 'plant'){ var q = goal(), k1 = 1 - Math.exp(-dt * 13), k2 = 1 - Math.exp(-dt * 7); V.a += (q.a - V.a) * k1; V.b += (q.b - V.b) * k1; V.pA += (q.pA - V.pA) * k2; V.pB += (q.pB - V.pB) * k2; ['a', 'b', 'pA', 'pB'].forEach(function(n){ if(Math.abs(V[n] - q[n]) < 0.004) V[n] = q[n]; }); var mv = moving(); if(!S.q && (mv || was)) words(); was = mv; off[0] += speed() * dt * PX(); }
       else S.q.p.tubes.forEach(function(tb, i){ off[i] += tubeV(tb) * dt * PX(); });
       xoff += dt * 26; BU = BU.filter(function(b){ b.t += dt / 0.8; return b.t < 1; }); paint(); if(seen && !document.hidden) raf = requestAnimationFrame(tick);
     }
@@ -232,7 +233,7 @@
       // the stream: an arrow along the tube and its speed
       var sp = G.sp, a = Math.abs(v), px = n ? 13 : 16.5; if(wait) pill(c, 'sap: press Check', sp.x, sp.y, FLOW, 'center', px * 0.92); else if(a < 0.02) pill(c, n ? 'no flow' : C.cut ? 'nothing gets across' : 'the sap stands still', sp.x, sp.y, '#4A5B66', 'center', px); else { pill(c, M.fixed(a, 2) + ' m/h', sp.x, sp.y, FLOW, 'center', px); var L = (n ? 44 : 74) + a * (n ? 14 : 34), z = v > 0 ? 1 : -1, ay = sp.y + (n ? 27 : 34); if(n) arrow(c, sp.x, z > 0 ? sp.y + 17 : sp.y + 55, sp.x, z > 0 ? sp.y + 55 : sp.y + 17, 6 + Math.min(8, a * 6), FLOW); else arrow(c, sp.x - z * L / 2, ay - z * L * 0.18, sp.x + z * L / 2, ay + z * L * 0.18, 8 + a * 11, FLOW); }
       // names of the two tubes, on the picture
-      if(!n){ [['phloem', 0.80, -G.w * 0.95 - 17, SUG], ['xylem', 0.93, G.w * 0.84 + 17, WAT]].forEach(function(z){ q = at(P, z[1], z[2]); pill(c, z[0], q[0], q[1], z[3], 'center', 14); }); } else { pill(c, 'phloem', W1(0.86), sp.y + 74, SUG, 'center', 11.5); pill(c, 'xylem', W1(0.22), G.gB.y - 44, WAT, 'center', 11.5); }
+      if(!n){ [['phloem', 0.80, -G.w * 0.95 - 17, SUG], ['xylem', 0.93, G.w * 0.84 + 17, WAT]].forEach(function(z){ q = at(P, z[1], z[2]); pill(c, z[0], q[0], q[1], z[3], 'center', 14); }); } else { [[W1(0.86), sp.y + 74, 0.74, -G.w * 0.36, SUG], [W1(0.22), G.gB.y - 44, 0.60, G.w * 0.42, WAT]].forEach(function(z){ q = at(P, z[2], z[3]); c.strokeStyle = '#fff'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(z[0], z[1]); c.lineTo(q[0], q[1]); c.stroke(); c.strokeStyle = z[4]; c.lineWidth = 2; c.stroke(); ball(c, q[0], q[1], 3.5, z[4]); }); pill(c, 'phloem', W1(0.86), sp.y + 74, SUG, 'center', 11.5); pill(c, 'xylem', W1(0.22), G.gB.y - 44, WAT, 'center', 11.5); }
       if(!S.q || S.st.view === 'plant') slope(c);
     }
     function W1(f){ return G.W * f; }
@@ -257,7 +258,7 @@
     function words(){
       var st = S.st, q = S.q, o; if(st.view === 'tubes'){ cv.setAttribute('aria-label', 'A sieve tube beside xylem, drawn straight. ' + q.p.tubes.map(function(t){ return t.A + (t.pA != null ? ' at ' + f1(t.pA) + ' MPa' : '') + (t.B ? ', ' + t.B + (t.pB != null ? ' at ' + f1(t.pB) + ' MPa' : '') : ''); }).join('. ') + '.'); return; }
       o = X.state(st.kind, st.a, st.b); cv.setAttribute('aria-label', 'A plant cut open along one sieve tube. ' + cap(o.A) + ': ' + f1(o.pA) + ' MPa. ' + cap(o.B) + ': ' + f1(o.pB) + ' MPa. ' + (q && !q.done ? 'The sap waits for Check.' : o.v ? 'Sap runs to the ' + o.to + ' at ' + M.fixed(Math.abs(o.v), 2) + ' meters an hour.' : 'The sap does not move.'));
-      if(!q){ cause.say(X.line(st)); say(cause.text()); }
+      if(!q){ if(moving()){ cause.say(X.line({ kind: st.kind, a: st.a, b: st.b, did: st.did, id: st.id, now: [V.pA, V.pB] })); return; } cause.say(X.line(st)); say(cause.text()); }
     }
     function narrow(){ return window.innerWidth < 1000; }
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
