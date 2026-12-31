@@ -62,6 +62,6 @@ WebFetch returns a summary of a page, not the page. "Abstract" means only the ab
   roe deer (Plard 2014), bumblebees (Kerr 2015), Global Carbon Budget 2025, orange peel, adders (20 males, 2006, three quarters).
 - From memory, not confirmed and not softened: carbon stores 450, 1,700 and 38,000 (figure), water flows 413, 373, 113, 73, 40 (figure), rain forest, temperate forest and desert values of the NPP table, Mauna Loa means, 1985 ozone paper, 1987 Montreal,
   mosquito day length 2001, 2 and 9 million species.
-- **Lookalike search not done**, for the seven written problems and the data sets: the 15 searches went to facts.
+- **Lookalike search not done**, for the eight written problems and the data sets: the 15 searches went to facts.
 
 Checks: every topic touched passes the content check, and the map check is clean. Two figures changed and looked at (Thailand, Krakatau).

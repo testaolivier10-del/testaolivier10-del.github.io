@@ -45,7 +45,7 @@
 - Lookalike searches for all written problems but the coral one are still to do: `college-courses-3-reviews/biostatistics-data-samples-sources.md`.
 
 ## General Biology chapters 31 to 36 (source checker, 2026-12-31)
-- Carbon stores and water flows in the two figures of 36.2, and three values of the plant production table in 36.1, are still from memory. The lookalike search for the seven written problems is not done. List: `generalbiology-nervous-system-sources.md`.
+- Carbon stores and water flows in the two figures of 36.2, and three values of the plant production table in 36.1, are still from memory. The lookalike search for the eight written problems is not done. List: `generalbiology-nervous-system-sources.md`.
 - If Odum 1957 is at hand: the real Silver Springs table (20,810/8,833, 3,368/1,478, 383/67, 21/6) can replace the invented one in 36.1.
 
 ## General Biology chapters 9 to 16 (source check, 2026-12-31)
