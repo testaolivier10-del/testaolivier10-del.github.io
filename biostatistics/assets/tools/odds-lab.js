@@ -84,6 +84,10 @@
     }
     function lx(v){ var a = Math.log(0.15), b = Math.log(13); return mix(G.l0, G.l1, clamp((Math.log(clamp(v, 0.01, 100)) - a) / (b - a), 0, 1)); }
     function count(j){ return j ? [S.t.c, S.t.d] : [S.t.a, S.t.b]; }
+    // what the picture is showing at this moment: while the birds are still sitting down, the labels and the line read these,
+    // so nothing on screen names a number the flock has not reached yet (rule 14)
+    function drawnCount(j){ var L = A.b[j].filter(function(b){ return !b.out && b.al > 0.5; }), ill = 0; L.forEach(function(b){ if(b.ill >= 0.5) ill++; }); return [ill, L.length - ill]; }
+    function moving(){ return !K.reduced() && !!A.g && !settled(); }
     function grid(){ // one bird size for both flocks: as large as the larger flock allows. Column by column, the ill first
       var n = Math.max(S.t.a + S.t.b, S.one ? 1 : S.t.c + S.t.d, S.one ? 1 : 40), f = G.f[0], w = f[2] - (G.nar ? 12 : 34), h = f[3] - G.hh - (G.nar ? 6 : 14), best = null; for(var r = 1; r <= 14; r++){ var co = Math.ceil(n / r), z = Math.min(w / co / 1.02, h / r / 0.98); if(!best || z > best.z) best = { z: z, r: r, co: co }; } best.z = Math.min(best.z, 74); best.dx = Math.min(w / best.co, best.z * 1.35); best.dy = Math.min(h / best.r, best.z * 1.3); best.w = w; best.h = h; return best;
     }
@@ -103,12 +107,28 @@
     function jump(){ if(!G) return; aim(true); move(1, true); }
     function kick(){ if(!G) return; if(K.reduced()) jump(); else aim(); Object.keys(R).forEach(function(id){ R[id].h.place(); }); run(); }
     function run(){ if(K.reduced()){ paint(); return; } if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
-    function tick(t){ raf = 0; if(!G || stage.hidden) return; if(K.reduced()){ jump(); paint(); return; } if(last && settled() && t - last < 32){ raf = requestAnimationFrame(tick); return; } var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; now0 += dt; move(Math.min(1, dt * 7), false); paint(); if(seen && !document.hidden) raf = requestAnimationFrame(tick); }
+    function tick(t){ raf = 0; if(!G || stage.hidden) return; if(K.reduced()){ jump(); paint(); return; } if(last && settled() && t - last < 32){ raf = requestAnimationFrame(tick); return; } var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; now0 += dt; move(Math.min(1, dt * 7), false); if(tag() !== lineTag) words(); paint();
+      if(seen && !document.hidden) raf = requestAnimationFrame(tick); }
+    var lineTag = '';
+    function tag(){ var q0 = drawnCount(0), q1 = drawnCount(1); return [q0[0], q0[1], q1[0], q1[1], settled()].join(','); }
 
     /* ---- words and controls */
     function words(){
-      if(!S.q){ cause.say(S.tab === 'cases' ? X.sayCases(S.a, S.k) : X.sayFlock(S.p / 100, X.orAt(S.or))); say(cause.el.textContent); }
-      var L = [0].concat(S.one ? [] : [1]).map(function(j){ var q = count(j); return (j ? S.off : S.on) + ': ' + (S.hide[j] ? q[0] + q[1] + ' ' + S.kind + ', not said how many are ill' : q[0] + ' ill and ' + q[1] + ' well'); }); cv.setAttribute('aria-label', L.join('. ') + '.' + (S.full && !S.one ? ' ' + (S.cases ? '“Risk” ratio' : 'Risk ratio') + ' ' + X.r2(S.v.rr) + ', odds ratio ' + X.r2(S.v.or) + '.' : ''));
+      var mov = moving(); lineTag = tag();
+      if(!S.q){ cause.say(mov ? busyLine() : S.tab === 'cases' ? X.sayCases(S.a, S.k) : X.sayFlock(S.p / 100, X.orAt(S.or))); if(!mov) say(cause.el.textContent); }
+      var L = [0].concat(S.one ? [] : [1]).map(function(j){ var q = mov ? drawnCount(j) : count(j); return (j ? S.off : S.on) + ': ' + (S.hide[j] ? q[0] + q[1] + ' ' + S.kind + ', not said how many are ill' : q[0] + ' ill and ' + q[1] + ' well'); }); cv.setAttribute('aria-label', L.join('. ') + '.' + (S.full && !S.one && !mov ? ' ' + (S.cases ? '“Risk” ratio' : 'Risk ratio') + ' ' + X.r2(S.v.rr) + ', odds ratio ' + X.r2(S.v.or) + '.' : ''));
+    }
+    // while the flocks are changing the line says only what is happening, with the birds that are drawn
+    function busyLine(){
+      var q0 = drawnCount(0), q1 = S.one ? null : drawnCount(1);
+      if(S.hide[0] && S.hide[1]) return 'The birds are gathering on the shore.';
+      var a = S.hide[0] ? null : q0[0], b = q1 && !S.hide[1] ? q1[0] : null;
+      if(a == null && b == null) return 'The birds are gathering on the shore.';
+      var t = 'The flocks are changing: ';
+      if(a != null) t += S.on + ', ' + a + ' ill of ' + (q0[0] + q0[1]);
+      if(a != null && b != null) t += '; ';
+      if(b != null) t += S.off + ', ' + b + ' ill of ' + (q1[0] + q1[1]);
+      return t + '.';
     }
     function sync(){
       if(S.q) return; var sets = X.SETS[S.tab], cur = sets.filter(function(k){ return S.tab === 'cases' ? k.a === S.a && k.k === S.k : k.p === S.p && k.or === S.or; })[0], id = cur ? cur.id : '', foc = pre.contains(document.activeElement); pre.innerHTML = '';
@@ -128,8 +148,8 @@
     }
     function pill(c, t, x, y, px, col, al){ var w = wid(c, t, px) + px * 1.1, h = px * 1.62; rr(c, x, y - h / 2, w, h, h / 2, '#FFFDF6'); c.lineWidth = 1.6; c.strokeStyle = col; c.stroke(); text(c, t, x + w / 2, y + 0.7, px, col, 'center'); return w; }
     function headOf(c, j){
-      var f = G.f[j], q = count(j), n = q[0] + q[1], hid = S.hide[j], p = j ? S.v.p0 : S.v.p1, x = f[0] + (G.nar ? 8 : 16), y = f[1] + (G.nar ? 13 : 18), px = G.nar ? 13.5 : 16, t = S.cases ? q[0] + ' ill, ' + q[1] + ' healthy' : S.q ? hid ? 'how many are ill?' : q[0] + ' ill, ' + q[1] + ' well' : '100 birds'; text(c, j ? S.off : S.on, x, y, px, '#0E2A3A', 'left', 'rgba(255,255,255,.55)'); var w0 = wid(c, j ? S.off : S.on, px); text(c, t, x + w0 + 10, y + 0.5, fit(c, t, f[2] - w0 - (G.nar ? 24 : 40), px * 0.86), '#0E2A3A', 'left', 'rgba(255,255,255,.55)');
-      if(!S.full || p == null) return; var y2 = f[1] + (G.nar ? 32 : 43), p2 = G.nar ? 11.5 : 13.5, a = X.inHundred(p), b = X.inHundred(1 - p), t1 = S.cases ? '“risk” ' + q[0] + ' of ' + n + ' = ' + X.f(p) : 'risk ' + a + ' of 100 = ' + X.f(p), t2 = 'odds ' + (S.cases ? q[0] + ' to ' + q[1] : a + ' to ' + b) + ' = ' + X.f(X.odds(p)); if(S.one || S.q && !S.cases && !S.q.p.pic.exact) { t1 = 'risk ' + q[0] + ' of ' + n + ' = ' + X.f(p); t2 = 'odds ' + q[0] + ' to ' + q[1] + ' = ' + X.f(X.odds(p)); }
+      var mov = moving(), f = G.f[j], q = mov ? drawnCount(j) : count(j), n = q[0] + q[1], hid = S.hide[j], p = mov ? (n ? q[0] / n : 0) : (j ? S.v.p0 : S.v.p1), x = f[0] + (G.nar ? 8 : 16), y = f[1] + (G.nar ? 13 : 18), px = G.nar ? 13.5 : 16, t = S.cases ? q[0] + ' ill, ' + q[1] + ' healthy' : S.q ? hid ? 'how many are ill?' : q[0] + ' ill, ' + q[1] + ' well' : '100 birds'; text(c, j ? S.off : S.on, x, y, px, '#0E2A3A', 'left', 'rgba(255,255,255,.55)'); var w0 = wid(c, j ? S.off : S.on, px); text(c, t, x + w0 + 10, y + 0.5, fit(c, t, f[2] - w0 - (G.nar ? 24 : 40), px * 0.86), '#0E2A3A', 'left', 'rgba(255,255,255,.55)');
+      if(!S.full || p == null || (mov && !n)) return; var y2 = f[1] + (G.nar ? 32 : 43), p2 = G.nar ? 11.5 : 13.5, a = X.inHundred(p), b = X.inHundred(1 - p), t1 = S.cases ? '“risk” ' + q[0] + ' of ' + n + ' = ' + X.f(p) : 'risk ' + a + ' of 100 = ' + X.f(p), t2 = 'odds ' + (S.cases ? q[0] + ' to ' + q[1] : a + ' to ' + b) + ' = ' + X.f(X.odds(p)); if(S.one || S.q && !S.cases && !S.q.p.pic.exact) { t1 = 'risk ' + q[0] + ' of ' + n + ' = ' + X.f(p); t2 = 'odds ' + q[0] + ' to ' + q[1] + ' = ' + X.f(X.odds(p)); }
       var full = wid(c, t1 + t2, p2) + p2 * 2.2 + 8, k = Math.min(1, (f[2] - (G.nar ? 14 : 30)) / full); var w1 = pill(c, t1, x, y2, p2 * k, S.cases ? '#4C5A66' : RISK); pill(c, t2, x + w1 + 8, y2, p2 * k, ODDS);
     }
     function ruler(c){
@@ -137,7 +157,7 @@
       if(A.show > 0){ var a = lx(Math.exp(A.or)), b = lx(Math.exp(A.rr)); c.globalAlpha = A.show; }
       c.globalAlpha = 1; rr(c, G.l0 - 14, m - h / 2 + 2, G.l1 - G.l0 + 28, h, 6, 'rgba(60,40,10,.25)'); rr(c, G.l0 - 14, m - h / 2, G.l1 - G.l0 + 28, h, 6, '#E2B975'); rr(c, G.l0 - 14, m - h / 2, G.l1 - G.l0 + 28, 5, 3, '#F0D29C'); if(A.show > 0){ c.globalAlpha = 0.5 * A.show; box(c, Math.min(a, b), m - h / 2, Math.abs(a - b), h, '#FFF6DC'); c.globalAlpha = 1; }
       [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(function(v){ var x = lx(v), big = /^(0.2|0.5|1|2|5|10)$/.test(v); box(c, x - 0.7, m - h / 2, 1.4, big ? 6 : 5, '#7A5520'); box(c, x - 0.7, m + h / 2 - (big ? 4 : 5), 1.4, big ? 4 : 5, '#7A5520'); if(big) text(c, String(v), x, m + 1.5, 12.5, '#4A3210', 'center'); });
-      if(A.show > 0){ c.globalAlpha = A.show; peg(c, a, m - h / 2, -1, 'odds ratio ' + X.r2(S.v.or), ODDS, px); peg(c, b, m + h / 2, 1, (S.cases ? '“risk” ratio ' : 'risk ratio ') + X.r2(S.v.rr), S.cases ? '#4C5A66' : RISK, px); c.globalAlpha = 1; }
+      if(A.show > 0){ c.globalAlpha = A.show; peg(c, a, m - h / 2, -1, 'odds ratio ' + X.r2(Math.exp(A.or)), ODDS, px); peg(c, b, m + h / 2, 1, (S.cases ? '“risk” ratio ' : 'risk ratio ') + X.r2(Math.exp(A.rr)), S.cases ? '#4C5A66' : RISK, px); c.globalAlpha = 1; }
       else text(c, 'odds ratio and risk ratio go on this ruler', G.W / 2, y + 16, fit(c, 'odds ratio and risk ratio go on this ruler', G.W - 20, 12.5), '#6B5A35', 'center'); if(!G.nar || A.show === 0) text(c, '1 = no difference', lx(1), m + h / 2 + 17, 12, A.show > 0 && Math.abs(b - lx(1)) < 150 ? 'rgba(0,0,0,0)' : '#6B5A35', 'center');
     }
     function peg(c, x, y, up, t, col, px){ poly(c, [x, y, x - 6, y + up * 9, x + 6, y + up * 9], col); var w = wid(c, t, px) + 14, h = px * 1.5, bx = clamp(x - w / 2, 4, G.W - w - 4), by = up < 0 ? y - 8 - h : y + 8; rr(c, bx, by, w, h, 5, col); text(c, t, bx + w / 2, by + h / 2 + 0.8, px, '#fff', 'center'); }
