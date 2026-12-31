@@ -26,7 +26,7 @@ Changed:
 | Where | Old | New | Source |
 |---|---|---|---|
 | 19.3 set "The first eight hours", stem and why line of item 12 | no potassium until hour 4, with no comment (it reads like normal care) | says this is late: guidelines add it below 5.0 mEq/L. Table and keys unchanged | [2024 consensus report](https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900) |
-| 19.2 long fast | ketone bodies 5 to 7 mM; brain uses 40 g glucose | 6 to 8 mM; 25 to 45 g | [Owen 1967, paper](https://dm5migu4zj3pb.cloudfront.net/manuscripts/105000/105650/JCI67105650.pdf): three people, 38 to 41 days, ketone bodies about 7.8 mM together, brain 110 to 145 g before and 24 to 33 g after. The 45 is memory (later Cahill figures) |
+| 19.2 long fast | ketone bodies 5 to 7 mM; brain uses 40 g glucose | 6 to 8 mM; 25 to 35 g after six weeks | [Owen 1967, paper](https://dm5migu4zj3pb.cloudfront.net/manuscripts/105000/105650/JCI67105650.pdf): three people, 38 to 41 days, ketone bodies about 7.8 mM together, brain 110 to 145 g before and 24 to 33 g after. The invented set keeps 45 g at three weeks |
 | 19.2 item 12 | stays near 6 mM | near 6 to 8 mM; key unchanged | same |
 | 19.6 lesson opening | staff thought the mouse was pregnant | cut; described in 1950 | two Coleman histories opened do not have the story ([PMC4218972](https://pmc.ncbi.nlm.nih.gov/articles/PMC4218972)) |
 

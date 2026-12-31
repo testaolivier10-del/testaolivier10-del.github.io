@@ -24,3 +24,9 @@
 - 10.4 set 3 (Eli): ACTH recovers before cortisol after a year of treatment. No human source was opened that states the order; confirm it, or reword items 9 and 10.
 - 10.2 set 2 (rats): vasopressin back at 75% two months after the posterior lobe was removed. Invented data on a real effect; no source opened.
 - 11.7 ABO mismatch in pregnancy: "mostly mild" here, "does not cause" the disease in the Merck Manual. Choose the wording.
+
+## Human Physiology chapters 18 to 22 (source check, 2026-12-31)
+- 22.6 blood loss table: the pulse limits are those of the 2008 US trauma course. Someone with the 11th edition manual (2025) should compare and choose.
+- 21.4 set 3 (estradiol patches, rewritten): that progesterone blocks the surge mostly through the brain rests on a rat paper. A physiologist should read items 8 to 10.
+- 22.7 heart failure: "all proven to help" replaces "lengthen life" for four drug groups, since no page opened gave deaths by group. Restore it with a guideline at hand.
+- 21.5 preeclampsia limits (140/90 after week 20) and 19.3 order of the defenses against low glucose: health facts, no source opened.
