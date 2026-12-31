@@ -37,7 +37,7 @@
 - 19.5 lesson: who first gave *Shigella* its four resistance genes. The hook now only says that the package can pass between species.
 
 ## Ecology chapters 15 to 19 (source check, 2026-12-31)
-- Not confirmed because the searches ran out: bald eagles 417 and 9,789 (`toxins-ozone` 14, a key) and lupine seedlings 52% and 4.3% (`succession-mechanisms` s2, a key). Full list and the open lookalike searches: `college-courses-3-reviews/ecology-disturbance-succession-sources.md`.
+- Bald eagle pairs in 1963: the Fish and Wildlife Service says 417 in its 2007 news, 487 in its 2007 rule. We use 417 (`toxins-ozone` 14, a key, r = 0.073; with 487 it is 0.070; also `endangered-species-protection` notes). Choose one. Other open points: `college-courses-3-reviews/ecology-disturbance-succession-sources.md`.
 - Update once a year: Global Carbon Budget 2026 is a preprint (two keys in `carbon-cycle-ecology` s1); check the final paper.
 
 ## Biostatistics chapters 1 to 9 (source check, 2026-12-31)

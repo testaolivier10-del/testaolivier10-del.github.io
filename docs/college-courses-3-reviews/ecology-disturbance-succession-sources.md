@@ -41,3 +41,34 @@ All other named studies rest on the pages the author read (self reports) or on m
    reserves, Kissimmee, Elwha (32 m may be 33 m), sand below Glen Canyon Dam, New York's water, sulfur dioxide and sulfate trends, carbon pools. Decade shares of ocean and land, 49% together: the budget 2025 has 50% for 2015 to 2024.
 4. Not opened: the WMO report of 2025 itself (the read stalled) and the IPCC PDF at ipcc.ch (error).
 5. Lookalike search: none done; the searches went to the dated figures first. All seven written problems and the data sets on the five accuracy lists are left.
+
+# Second pass (2026-12-31, another checker; 15 more searches, all used)
+This section replaces points 1 and 5 of "Still open" above. WebFetch returns a summary of a page, so the numbers below come from summaries, not from the raw pages.
+
+## Changed
+- `toxins-ozone` 14 (key stays 0.073): "By 2006 there were 9,789" was too exact. The figure was published in 2007 and rests on surveys of about 2004 to 2006. The question now says so and tells students to take 43 years.
+- `toxins-ozone` s3: "around 1970 the usual value was about 300" found no source. 300 is now called a round value for comparison. No key rests on it.
+- `greenhouse-climate-change` s2: the source line now says that the values other than air are rounded for practice. No source was found for volcanoes (−5) or the sea (0 to +2). Question 7 needs only their order.
+
+## Confirmed: keys and data sets
+- Bald eagles: 417 pairs in 1963 and 9,789 in 2007, DDT ban 1972: [FWS](https://www.fws.gov/story/2007-06/bald-eagle-soars-endangered-species-list-secretary-kempthorne-eagle-has-returned-0); data of "2004 or later": [FWS, May 2007](https://www.fws.gov/story/2007-05/bald-eagle-numbers-soaring-0); "2004-2006", with 416 for 1963: [Center for Biological Diversity](https://biologicaldiversity.org/campaigns/esa_works/profile_pages/AmericanBaldEagle.html).
+  Conflict: the [2007 rule](https://www.federalregister.gov/documents/2007/07/09/07-4302/endangered-and-threatened-wildlife-and-plants-removing-the-bald-eagle-in-the-lower-48-states-from) gives 487 for 1963 (r would be 0.070). See needs-author.
+- Lupines, 52% of mounds and 4.3% of living lupines, and the conclusion: [Wood and del Moral 1993](https://faculty.washington.edu/moral/publications/RDM_Wood1993JVS.pdf).
+- Tropical plots, all six counts, 50 to 52 ha, within 16°: [PLOS ONE table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4146472/table/pone-0103268-t002). The 1 cm limit is not on that page.
+- Water fluxes: ocean rain 372.8, land rain 112.6, land evaporation 72.6, runoff 40.0: [Trenberth 2007](https://acomstaff.acom.ucar.edu/lsmith/GEWEX-JHydroMet8.pdf). Ocean evaporation of 413 stands in a figure that could not be read; it equals 372.8 + 40.0.
+- δ¹³C of the air, −6.6 (1850) and −8.4 (2015); fossil fuel −28 to −24: [Graven 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7757245).
+- Cane toads, 1935, about 10 and more than 50 km a year: [Phillips 2006](https://www.nature.com/articles/439803a).
+- Pimm 2014, every number in s1, 49 for birds named before 1900, background 0.1: [Table 1](https://www.aoml.noaa.gov/ftp/od/library/biodiversity-pimm.pdf).
+- Doherty 2016, 142, 58%, 87, 45, 10, 124, cats 63, rodents 75: [PMC5056110](https://pmc.ncbi.nlm.nih.gov/articles/PMC5056110).
+- Ricketts 2004, 46 and 111 ha, 1 km, 20.8%, $62,000, 7%, years: [PMC515099](https://pmc.ncbi.nlm.nih.gov/articles/PMC515099).
+- Moreno-Mateos 2012, 621 sites, 26%, 23%, what recovers faster: [PMC3265451](https://pmc.ncbi.nlm.nih.gov/articles/PMC3265451).
+- IPBES 2023, second hand: the four counts and shares: [CSIRO](https://www.csiro.au/en/news/all/news/2023/september/expert-commentary-invasive-alien-species); 37,000, 200 a year, 3,500, 60%, 16%, 88%, over 60%: [Carbon Brief](https://www.carbonbrief.org/?p=47934).
+
+## Lookalike search: one each for six of the seven written problems
+Landslides, cemeteries, rail line, beavers, beetle and ant, oysters: the result titles show research papers and teaching pages, none a problem with our setting and question. This was judged from titles.
+Only one result was opened, a [2020 final exam at UBC](https://www.zoology.ubc.ca/~jankowsk/BIOL413-FinalExam-2020.pdf) for the beetle problem: nothing alike.
+
+## Still open
+1. No lookalike search: `frq-toads-beside-a-new-road` (the last search went to the Pimm table, which carries keys) and all the data sets on the five accuracy lists.
+2. Points 2 to 4 of "Still open" above were not reached: named studies, dated places and counts. This includes "June 1982" and "16,000 plants" for the first lupine, which the 1993 paper does not mention.
+3. Not opened: the IPBES media release (the read stopped at a permission prompt) and the IPBES fact sheet (unreadable file).
