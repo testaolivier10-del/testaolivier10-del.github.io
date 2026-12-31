@@ -14,7 +14,7 @@ Seven picks in build order, the first free. 24 web searches. Rules: `docs/colleg
 an unpublished course and is fixed. Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-intropsychology.sh research-methods`. Sweeps share `scripts/tools-v2/ips-sweep-lib.mjs` (server, real drags,
 overlap checks, wrong then right answers). In Test yourself from 1000 px up the frame's full screen button covers the picture's bottom right corner: keep labels out of it.
 
-Next: `regression-mean-lab`, then `false-memory-lab`. Several builders share this checkout: before a commit look at `git diff` of the shared files (owner log, `course-homes.json`) and stage only your own lines.
+All seven tools of this course are built. Several builders share this checkout: before a commit look at `git diff` of the shared files (owner log, `course-homes.json`) and stage only your own lines.
 
 **The AP® Psychology tools were opened first** (run from this repo, with the statistics and evolution ones named below): Conditioning, Memory, Sensation, Neuron, Brain map and Stats lab
 already do classical conditioning, schedules, reinforcement and punishment, signal detection, Weber, cones and afterimages, the action potential, spacing and interference well. None of
