@@ -36,7 +36,7 @@ the hand's own side, crossing and bridge on one level, gray for what is really n
 
 ## Checks run (2026-12-30)
 - `scripts/test/intropsychology-tool-visual-field-lab.test.mjs` (7 tests): all 512 combinations at 13 angles against a separate table of the fibers; every sentence against what is said and drawn. The validator: 200 problems of each kind solved again.
-- `scripts/tools-v2/visual-field-lab-sweep.mjs`: 320, 390, 768, 1024 and 1440, a phone on its side (844 and 667), 390 and 1440 dark with motion off: every drag, case, eye, cut and switch, keys, three problems of each kind.
+- `scripts/tools-v2/visual-field-lab-sweep.mjs`: 320, 390, 768, 1024 and 1440, a phone on its side (844 and 667), 390 and 1440 dark with motion off: every drag, case, eye, cut and switch, keys, three problems of each kind. An early run with motion off found a crash on a very low picture; fixed and run again.
   No page errors, no sideways scroll; while the light is on its way the line gives no verdict; before Check the picture's label holds nothing of the answer.
 - Looked at: 390, 768 and 1440 in light and dark, also 320 and 1024.
 

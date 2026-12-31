@@ -5,10 +5,13 @@ Seven picks in build order, the first free. 24 web searches. Rules: `docs/colleg
 - `third-variable-lab`: Built and reviewed 2026-12-30: PASS. Brief: `docs/tools-v2-third-variable-lab-brief.md` (its "Model" section is for Sociology and Nutrition).
 - `two-draws-lab`: Built and reviewed 2026-12-30: PASS. Brief: `docs/tools-v2-two-draws-lab-brief.md`.
 - `visual-field-lab`: Built 2026-12-30, waiting for review. Brief: `docs/tools-v2-visual-field-lab-brief.md`.
+- `change-blindness-lab`: Built 2026-12-30, waiting for review. Brief: `docs/tools-v2-change-blindness-lab-brief.md` (safety limits and how they are measured).
 
 **For the next builder.** The forked adapter works unchanged (`IpsTools.mount`, `IpsMath.<camelSlug>`, records, page events `intropsychology-*`). `scripts/preview-intropsychology.sh` did not run on
 an unpublished course and is fixed. Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-intropsychology.sh research-methods`. Sweeps share `scripts/tools-v2/ips-sweep-lib.mjs` (server, real drags,
 overlap checks, wrong then right answers). In Test yourself from 1000 px up the frame's full screen button covers the picture's bottom right corner: keep labels out of it.
+
+Next: `regression-mean-lab`, then `false-memory-lab`. Several builders share this checkout: before a commit look at `git diff` of the shared files (owner log, `course-homes.json`) and stage only your own lines.
 
 **The AP® Psychology tools were opened first** (run from this repo, with the statistics and evolution ones named below): Conditioning, Memory, Sensation, Neuron, Brain map and Stats lab
 already do classical conditioning, schedules, reinforcement and punishment, signal detection, Weber, cones and afterimages, the action potential, spacing and interference well. None of
