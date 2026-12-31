@@ -43,3 +43,13 @@
 ## Biostatistics chapters 1 to 9 (source check, 2026-12-31)
 - Not opened: the US population of 334,914,895 for July 2023 (`vital-statistics-adjusted-rates` s1, a key) and the rule that one review board member comes from outside (45 CFR 46.107).
 - Lookalike searches for all written problems but the coral one are still to do: `college-courses-3-reviews/biostatistics-data-samples-sources.md`.
+
+## General Biology chapters 31 to 36 (source checker, 2026-12-31)
+- Carbon stores and water flows in the two figures of 36.2, and three values of the plant production table in 36.1, are still from memory. The lookalike search for the seven written problems is not done. List: `generalbiology-nervous-system-sources.md`.
+- If Odum 1957 is at hand: the real Silver Springs table (20,810/8,833, 3,368/1,478, 383/67, 21/6) can replace the invented one in 36.1.
+
+## General Biology chapters 9 to 16 (source check, 2026-12-31)
+- 10.3 and 10.4: compare Mendel's counts (705:224, 428:152, 787:277, 315:108:101:32) with a copy of the 1866 paper; no copy opened for the checker.
+- 15.4: editing inside the body was "under review in the US" in late 2026. Update the row when the FDA decides.
+- Lookalike searches not done for five written problems and the data sets: see `college-courses-3-reviews/generalbiology-signaling-division-sources.md`.
+- Ecology chapters 1 to 7: the source check of 2026-12-31 is not complete. Open first, because keys or figures lean on them: Kolbe 2012 (46% fewer variants), Bowen 2003 (gray seals 12.8%), the kangaroo rat water budget, Hargreaves 2014 (what the 26% means). Full list: `docs/college-courses-3-reviews/ecology-ecology-science-sources.md`.
