@@ -23,7 +23,7 @@ d. Ours shows the embryo building itself while an ordinary calendar shows nothin
 - **Picture.** Left, a kitchen: a real month's calendar, a person, a test, a tree in the window that comes into leaf. Right, the embryo of that day beside a ruler. Below, one road of 12 weeks with a bar per part and both clocks.
 - **Main control.** The day, 0 to 84. Quiet: Mark an exposure. Presets: Before anyone knows; The neural tube closes; Hands take shape; A late exposure; Folic acid at the test.
 - **The embryo is our own 3D model** (`scripts/scene-art/embryo.py`, spheres and tubes placed by hand for seven days after the Carnegie stages; 24 rendered frames, 140 KB). Its back, day 17 to 30, is lit live from a height map,
-  so the zipper closes smoothly. Cells, ball and layers are painted. Rerunning the script also writes the frame places the page holds as `STRIP`.
+  so the zipper closes smoothly. Cells, ball and layers are painted. Rerunning the script also writes the frame places to `/tmp/first-weeks-embryo.json`, which is pasted into the page as `STRIP`.
 - **Motion.** Cells divide, the ball sinks in, the tube zips shut from the middle, the heart beats, limbs grow, calendar pages turn, the person takes the test and calls. Reduced motion: a fade, a still heart, Play steps a week.
 - **Safety.** A line under the picture in both modes sends people to a doctor or midwife; "?" names MotherToBaby. No date is asked for. No risk number, tested in every text. Every "could it" answer ends with the kind sentence.
 
@@ -40,7 +40,9 @@ Different problems in 1,500 draws: clock 832, forming 232, could about 1,390, fo
 
 ## Checks run (2026-12-30)
 - 10 node tests; the validator solves 300 problems of each kind again from their words; `check-developmentalpsychology-content.mjs` passes.
-- Chrome at 1440, 390 (also reduced motion), 844 by 390, 1024 and 320: drag to both ends, keys, presets, mark, Play, every kind wrong then right. No page errors, no sideways scroll. Seen at 390, 768 and 1440, light and dark.
+- Chrome at 1440, 390 (also reduced motion), 844 by 390, 1024 and 320 by 640: drag to both ends, keys, presets, mark, Play, every kind wrong then right. No page errors,
+  no sideways scroll at any of them. Seen by eye at 1440 light and dark, 390 light, 768 dark, 844 by 390, 1024, and the quiz at 1440 and 390; the last label changes
+  were not shot again.
 
 ## Open
 - For the reviewer: someone who knows embryology should look at the model of day 22 to 36 (gill arches are small, the yolk sac is only a stump of the stalk).
