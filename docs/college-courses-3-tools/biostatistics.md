@@ -9,13 +9,15 @@ All patients, animals and studies in the tools are invented and "?" says so. No 
 | `survival-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-survival-lab-brief.md` |
 | `true-n-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-true-n-lab-brief.md` |
 | `shuffle-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-shuffle-lab-brief.md` |
-| 4 to 8 | Planned, not built |
+| `odds-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-odds-lab-brief.md` |
+| 5 to 8 | Planned, not built |
 
 **For the next builder.** The forked adapter works unchanged (`BstTools.mount`, `BstMath.<camelSlug>`, records, page events `biostatistics-*`; compared line by line with Introductory Psychology's). `BstCalc` (t, chi-square,
 normal, log-rank, pooled t) is already on every tool page: use it, do not write statistics again. Fixed: `scripts/preview-biostatistics.sh` (it stopped on an unpublished course and named a Genetics chapter) and the Genetics
 words in `biostatistics/data/pages.json`. Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-biostatistics.sh survival-analysis,study-design`; its lines about `build-paths` are harmless. Sweeps share
 `scripts/tools-v2/bst-sweep-lib.mjs`. `K.handle`'s `keys()` must return a value, not null, or arrows and space scroll the page. `survival-lab.js` has code to copy: walking, sitting and leaving people from the cast strips, a stone wall. `true-n-lab.js` has plants, fish, mice and lab things drawn on canvas, a layout that fits any number of boxes and things, and trays that fill with 100 studies.
-`shuffle-lab.js` has a pile of tiles on a scale with gates, things that fly from place to place, and one shared pile code for counted and exact results. The preview needs the tool's own chapter in its list (`assumptions-nonparametric`, `rates-risk-screening`), or the page is not built. With motion off, call `jump()` in `layout()` and `run()`, or a resize leaves old sizes.
+`shuffle-lab.js` has a pile of tiles on a scale with gates, things that fly from place to place, and one shared pile code for counted and exact results. The preview needs the tool's own chapter in its list (`assumptions-nonparametric`, `rates-risk-screening`), or the page is not built. With motion off, call `jump()` in `layout()` and `run()`, or a resize leaves old sizes. `odds-lab.js` has two flocks (gulls, terns, ducks) that sit down, fly in and leave, one bird size for both groups, a log ruler with pegs, and four knobs over two tabs.
+A full sweep of one tool takes 15 to 25 minutes: run it in the background, `--reduced` is about four times as fast. Commit the shared `scripts/lib/course-homes.json` with your own entry only (`git update-index --cacheinfo`), others edit it too.
 
 ## The picks, in build order
 | # | Slug | Topic (also) | The one idea | Students struggle? | Teaches by doing? |
