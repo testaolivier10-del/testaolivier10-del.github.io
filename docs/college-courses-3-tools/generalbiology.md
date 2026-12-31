@@ -5,7 +5,7 @@ Planned 2026-12-30. **Seven picks** in build order; the first is free, the rest 
 ## Status (builder and reviewer write one line per tool)
 | Tool | State | Brief |
 |---|---|---|
-| `plant-mass-lab` | Built 2026-12-30, waiting for review | `docs/tools-v2-plant-mass-lab-brief.md` |
+| `plant-mass-lab` | Built 2026-12-30; independent review 2026-12-31: **PASS** | `docs/tools-v2-plant-mass-lab-brief.md` |
 | `random-walk-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-random-walk-lab-brief.md` |
 | `sugar-flow-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-sugar-flow-lab-brief.md` |
 | `cell-identity-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-cell-identity-lab-brief.md` |

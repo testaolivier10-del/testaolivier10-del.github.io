@@ -41,7 +41,7 @@
   function times(n){ return n >= 1.95 ? 'about ' + (Math.abs(n - Math.round(n)) < 0.06 ? Math.round(n) : f1(n)) + ' times as much CO₂]] as' : 'more CO₂]] than'; }
   /* the line under the picture. o: { kind, L, day, did: 'lamp up' | 'lamp down' | 'day' | null } */
   function line(o){
-    var q = read(o.kind, o.L, o.day), d = Math.round(o.day), t = trend(o.L), lead = o.did === 'lamp up' ? 'You turned the lamp up. ' : o.did === 'lamp down' ? (o.L ? 'You turned the lamp down. ' : 'You turned the lamp off. ') : '';
+    var q = read(o.kind, o.L, o.day), d = o.day * 2 % 1 ? Math.round(o.day) : o.day, t = trend(o.L), lead = o.did === 'lamp up' ? 'You turned the lamp up. ' : o.did === 'lamp down' ? (o.L ? 'You turned the lamp down. ' : 'You turned the lamp off. ') : '';
     if(o.kind === 'seed'){
       if(d === 0) return 'A dry bean seed on day 0. Everything it needs for the first days is stored inside it.';
       if(d < 4) return 'It sprouts, but it has [[in|no open leaves yet]]. It burns its store and [[out|breathes out CO₂]], so it gets [[mass|lighter as it grows]].';

@@ -1,7 +1,7 @@
 # Tools v2: General Biology Plant Mass Lab (brief and build notes)
 
 Status file for `generalbiology/tools/plant-mass-lab.html` (Photosynthesis, topic calvin-cycle, free: the course's first tool).
-Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-3-tools/generalbiology.md`, pick 1. Built 2026-12-30, waiting for review.
+Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-3-tools/generalbiology.md`, pick 1. Built 2026-12-30, reviewed 2026-12-31: PASS.
 
 ## The one main idea
 **A plant's dry mass comes from CO2 and water, and leaves again as CO2 and water.** The soil adds about 4%. Respiration never stops, in the light either.
@@ -50,8 +50,22 @@ problems of each kind in 1,500 draws. `?seed=102&type=set` opens one.
 
 ## Open
 - No real phone, screen reader or student. On a phone on its side the scale is below the fold; lamp and plant are on the first screen.
-- For about a third of a second after the lamp moves, the line below already gives the end values while the scale still turns.
 
 ## Files
 `generalbiology/assets/tools/plant-mass-lab.js`, `.css`, `gbi-plant.js`, `math/plant-mass-lab.js` (`GbiMath.plantMassLab`), `generalbiology/data/tools/plant-mass-lab.json`,
 `scripts/lib/generalbiology-tool-checks/plant-mass-lab.mjs`, `scripts/test/generalbiology-tool-plant-mass-lab.test.mjs`, `assets/covers/tools/generalbiology/plant-mass-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+Reviewed by an agent that did not build it, in Chrome at 1440, 1024, 768, 390 and 844 by 390, light and dark, motion on and off.
+- **Rules:** all 15 hold. The picture stands beside the flagship's: a real plant, pot, scale and lamp, full width, no empty band. First move clear within seconds.
+- **Fixed, the sentence ran ahead (rule 14).** The brief said a third of a second; measured, it was about a second: after a drag the line said 0.65 g while the scale still showed 2.41 g.
+  The line is now written from the state being drawn. Read frame by frame: 1,616 frames over six layouts, 0 off by more than a rounding step (before: 11 of 158 at 1440).
+- **Fixed:** on half days the day tag and the line rounded the day but not the mass; at 1024 the line grew by a row and moved the picture (room is now kept);
+  the first cue lay on the "CO₂ out" label at 1024, 768 and 390; with motion off the day knob was missing until the first change.
+- **Model:** redone from molar masses and with an RK4 plant. All six kinds solved from their own words with separate code, 600 problems each, every lamp setting tried for "Set the lamp": 0 disagreements;
+  at least 577 of 600 different in every kind.
+- **Known faults:** none left. Check is never inside a scroll box; no preset or figure shows an answer (the scale says "?" until Check); wrong answers get a reason.
+- **Not perfect:** on a phone on its side the scale is still below the fold (the lamp, the plant's top and the record are on the first screen).
+
+### Sources to open (not opened in this review: no web calls were allowed)
+Van Helmont's 5, 169 and 200 pounds and 2 ounces; 45, 45, 6 and 4% (LibreTexts Botany); sunflower leaves balancing near 2% of full sun (PMC4701145). None looks wrong.

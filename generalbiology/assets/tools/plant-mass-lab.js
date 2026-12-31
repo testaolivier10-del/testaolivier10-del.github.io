@@ -45,7 +45,7 @@
       onInput: function(v){ var st = S.st, L = LIGHTS[v], up = L > st.L; first(); stopFilm(); unfollow(); st.L = L; st.id = null; st.did = up ? 'lamp up' : 'lamp down'; if(S.q) S.q.touched(); tour.did('lamp'); words(); syncPre(); run(); } });
     kL.el.classList.add('is-lamp');
     var kD = K.handle(layer, { key: 'gbi-pm-day', label: 'Day', min: 0, max: X.DAYS, step: 0.5, value: 10, quiet: true, chip: false, at: function(){ return G && G.ch ? [chX(V.day), chY(now().mass)] : [NaN, NaN]; }, pick: function(x){ return G && G.ch ? clamp(Math.round((x - G.ch.x) / G.ch.w * X.DAYS * 2) / 2, 0, X.DAYS) : null; },
-      valuetext: function(v){ return 'day ' + v + ', ' + g2(X.read(S.st.kind, S.st.L, v).mass) + ' dry mass'; }, tag: function(){ return film ? '' : 'day ' + Math.round(V.day); }, tagSide: function(){ return G && G.ch && chY(now().mass) - G.ch.y < 40 ? 'down' : 'up'; }, bounds: function(){ return G && G.ch ? [G.ch.cx + 4, 0, G.ch.cx + G.ch.cw - 4, G.H] : [0, 0, 1e4, 1e4]; },
+      valuetext: function(v){ return 'day ' + v + ', ' + g2(X.read(S.st.kind, S.st.L, v).mass) + ' dry mass'; }, tag: function(){ return film ? '' : 'day ' + Math.round(V.day * 2) / 2; }, tagSide: function(){ return G && G.ch && chY(now().mass) - G.ch.y < 40 ? 'down' : 'up'; }, bounds: function(){ return G && G.ch ? [G.ch.cx + 4, 0, G.ch.cx + G.ch.cw - 4, G.H] : [0, 0, 1e4, 1e4]; },
       onInput: function(v){ first(); stopFilm(); unfollow(); S.st.day = v; S.st.did = 'day'; V.day = v; tour.did('day'); words(); run(); } });
     bPlay.addEventListener('click', function(){ first(); tour.did('play'); play(); });
     bTag.addEventListener('click', function(){ first(); tour.did('tag'); follow(); });
@@ -87,18 +87,19 @@
     function now(){ return X.run(V.kind, V.G, V.day, V.m0); }
 
     /* ================================================================ motion */
-    var raf = 0, last = 0, clock = 0, seen = true, film = null, F = null, P = [], acc = { in: 0, out: 0, o2: 0, wat: 0 };
+    var raf = 0, was = false, last = 0, clock = 0, seen = true, film = null, F = null, P = [], acc = { in: 0, out: 0, o2: 0, wat: 0 };
     function peak(){ var a = X.run(V.kind, V.G, X.DAYS, V.m0).mass; return Math.max(a, V.m0) * 1.18; }
     function still(v){ return Math.abs(v) < 1e-4; }
+    function moving(){ return !K.reduced() && (V.G !== X.gross(S.st.L) || V.day !== S.st.day); }
     function cut(){ var st = S.st; V.kind = st.kind; V.G = X.gross(st.L); V.lit = glow(st.L); V.day = st.day; V.m0 = st.m0; V.ymax = peak(); }
     function fade(){ scene.classList.remove('is-fade'); void scene.offsetWidth; scene.classList.add('is-fade'); }
-    function run(){ if(K.reduced()){ if(!film) cut(); paint(); return; } if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
+    function run(){ if(K.reduced()){ if(!film) cut(); paint(); if(G && G.ch) kD.value(V.day); return; } if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(t){
       raf = 0; if(!G || stage.hidden) return; if(K.reduced()){ cut(); paint(); return; }
       var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016, st = S.st, k = 1 - Math.exp(-dt * 7); last = t; clock += dt;
       V.G += (X.gross(st.L) - V.G) * k; if(still(V.G - X.gross(st.L))) V.G = X.gross(st.L); V.lit += (glow(st.L) - V.lit) * k; 
       if(film){ film.t += dt; V.day = Math.min(film.to, film.t * film.v); if(!S.q) words(V.day); if(V.day >= film.to){ film.hold = (film.hold || 0) + dt; if(film.hold > 0.25) endFilm(); } }
-      else V.day += (st.day - V.day) * k, still(V.day - st.day) && (V.day = st.day);
+      else { V.day += (st.day - V.day) * k; if(still(V.day - st.day)) V.day = st.day; } var mv = moving(); if(!film && !S.q && (mv || was)) words(); was = mv;
       var y = peak(); V.ymax += (y - V.ymax) * k; if(G.rec) { paint(); return; } drift(dt); if(F) F.t += dt;
       paint(); if(S.st.view === 'all') kD.value(V.day); if(seen && !document.hidden) raf = requestAnimationFrame(tick);
     }
@@ -248,7 +249,7 @@
     }
     function flows(c, r){ // the two labels: CO2 in, CO2 out
       if(S.q && S.q.p.view !== 'lamp'){ var sc = S.q.p.scene || {}, e = G.nar ? 12.5 : 15, yy = G.lampY + G.lh + (G.nar ? 6 : 14); if(sc.a) pill(c, 'CO₂ in ' + sc.a, G.nar ? 6 : 22, yy, IN, 'left', e); if(sc.b) pill(c, 'CO₂ out ' + sc.b, G.W - (G.nar ? 6 : 22), yy + (G.nar && sc.a ? 27 : 0), OUT, 'right', e); return; }
-      var n = G.nar, px = n ? 12 : 15, k = V.m0 >= 1 || r.inDay > 0.1 ? 1 : 1, y = G.lampY + G.lh + (n ? 8 : 20), u = n ? ' g/day' : ' g a day', ri = r.inDay * k, ro = r.outDay; pill(c, 'CO₂ in ' + (ri < 0.0005 ? '0' : M.fixed(ri, ri < 0.1 ? 3 : 2)) + u, n ? 5 : G.side ? G.px - G.span - 30 : 20, y, IN, 'left', px); pill(c, 'CO₂ out ' + M.fixed(ro, ro < 0.1 ? 3 : 2) + u, n ? G.W - 5 : G.side ? Math.min(G.px + G.span + 40, G.ch.cx - 12) : G.W - 20, y, OUT, 'right', px);
+      var n = G.nar, px = n ? 12 : 15, k = V.m0 >= 1 || r.inDay > 0.1 ? 1 : 1, y = G.lampY + G.lh + (n ? 42 : G.W > 1100 ? 20 : 38), u = n ? ' g/day' : ' g a day', ri = r.inDay * k, ro = r.outDay; pill(c, 'CO₂ in ' + (ri < 0.0005 ? '0' : M.fixed(ri, ri < 0.1 ? 3 : 2)) + u, n ? 5 : G.side ? G.px - G.span - 30 : 20, y, IN, 'left', px); pill(c, 'CO₂ out ' + M.fixed(ro, ro < 0.1 ? 3 : 2) + u, n ? G.W - 5 : G.side ? Math.min(G.px + G.span + 40, G.ch.cx - 12) : G.W - 20, y, OUT, 'right', px);
     }
     function rec(c){
       var q = G.rec, p = S.q.p, n = G.nar, px = n ? 12 : 14, i, lo = Math.min.apply(null, p.pts.map(function(a){ return a[1]; })), hi = Math.max.apply(null, p.pts.map(function(a){ return a[1]; })), big = hi - lo > 190 ? 50 : hi - lo > 80 ? 20 : 10; lo = Math.floor((lo - 4) / big) * big; hi = Math.ceil((hi + 4) / big) * big; function x(h){ return q.x + q.w * h / 48; } function y(m){ return q.y + q.h * (1 - (m - lo) / (hi - lo)); }
@@ -275,7 +276,7 @@
     /* ---- words */
     function words(d){
       var st = S.st, q = S.q; if(q){ cv.setAttribute('aria-label', q.p.view === 'rec' ? 'A record of dry mass in milligrams over 48 hours. ' + q.p.pts.filter(function(a, i){ return i !== 3; }).map(function(a){ return 'Hour ' + a[0] + ': ' + a[1]; }).join('. ') + '.' : q.p.view === 'lamp' ? 'A plant under a lamp you can drag. CO₂ in is ' + M.fixed(X.gross(st.L) / X.R, 1) + ' times CO₂ out.' : 'A plant on a potting bench under a lamp.'); return; }
-      var t = X.line({ kind: st.kind, L: st.L, day: d == null ? Math.round(st.day) : d, did: d == null && !film ? st.did : null }); cause.say(t); var r = X.read(st.kind, st.L, st.day);
+      var mv = d == null && !film && moving(), t = X.line({ kind: st.kind, L: mv ? X.HALF * V.G / (X.GMAX - V.G) : st.L, day: mv ? V.day : d == null ? st.day : d, did: d == null && !film ? st.did : null }); cause.say(t); if(mv) return; /* while the picture still turns, the line says what it shows now */ var r = X.read(st.kind, st.L, st.day);
       cv.setAttribute('aria-label', 'A potting bench at night. A ' + (st.kind === 'seed' ? 'bean seedling' : 'bean plant') + ' in a glass pot on a brass scale under a lamp at ' + st.L + '% of full sun. Day ' + st.day + ': dry mass ' + g2(r.mass) + ', soil ' + M.fixed(r.soil, 1) + ' g. CO₂ in ' + M.fixed(r.inDay, 2) + ' g a day, CO₂ out ' + M.fixed(r.outDay, 2) + ' g a day.'); if(!film) say(cause.text()); refLater();
     }
     function narrow(){ return window.innerWidth < 1000; }
