@@ -7,12 +7,13 @@ All patients, animals and studies in the tools are invented and "?" says so. No 
 | Tool | State |
 | --- | --- |
 | `survival-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-survival-lab-brief.md` |
-| 2 to 8 | Planned, not built |
+| `true-n-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-true-n-lab-brief.md` |
+| 3 to 8 | Planned, not built |
 
 **For the next builder.** The forked adapter works unchanged (`BstTools.mount`, `BstMath.<camelSlug>`, records, page events `biostatistics-*`; compared line by line with Introductory Psychology's). `BstCalc` (t, chi-square,
 normal, log-rank, pooled t) is already on every tool page: use it, do not write statistics again. Fixed: `scripts/preview-biostatistics.sh` (it stopped on an unpublished course and named a Genetics chapter) and the Genetics
 words in `biostatistics/data/pages.json`. Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-biostatistics.sh survival-analysis,study-design`; its lines about `build-paths` are harmless. Sweeps share
-`scripts/tools-v2/bst-sweep-lib.mjs`. `K.handle`'s `keys()` must return a value, not null, or arrows and space scroll the page. `survival-lab.js` has code to copy: walking, sitting and leaving people from the cast strips, a stone wall.
+`scripts/tools-v2/bst-sweep-lib.mjs`. `K.handle`'s `keys()` must return a value, not null, or arrows and space scroll the page. `survival-lab.js` has code to copy: walking, sitting and leaving people from the cast strips, a stone wall. `true-n-lab.js` has plants, fish, mice and lab things drawn on canvas, a layout that fits any number of boxes and things, and trays that fill with 100 studies.
 
 ## The picks, in build order
 | # | Slug | Topic (also) | The one idea | Students struggle? | Teaches by doing? |
