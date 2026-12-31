@@ -1,7 +1,7 @@
 # Tools v2: Calculus Surface Slices Lab (brief and build notes)
 
 Status file for `collegecalculus/tools/surface-slices-lab.html` (chapter `three-dimensions`, topic `quadric-surfaces`). Premium. Standard: `docs/tools-v2-standard.md`; plan and evidence:
-`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; waiting for the independent review.
+`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; reviewed 2026-12-30: **PASS** (see Review).
 
 ## The one main idea
 **Hold one letter still, and the surface becomes a curve you know.**
@@ -46,6 +46,12 @@ Simplified: endless surfaces are cut off; one unit up may be drawn longer or sho
 - `scripts/tools-v2/ccl-tools-sweep.mjs`: 3,780 drawn states at 320 to 1920 and 844 by 390, light and dark: no label over another or over the knob, no sideways scroll, no console errors.
 - By script: drag, keys, Undo, Hold, turn, scan, a typed answer, motion off. Looked at 390, 768, 1024 and 1440, light and dark.
 - Frames without a graphics chip, on a busy machine: 17 ms (95th percentile 50) while dragging at 1440, about 67 while scanning there, 17 at 390.
+
+## Review (independent, 2026-12-30): PASS, nothing had to be changed
+- The reviewer's own reader of the printed formulas (coefficients measured from the equation on the page, the curve named from them): 1,464 light positions, every drawn point and every printed slice equation, and 28,000 problems (4,000 of
+  each kind) solved again, typed answers in another form and wrong ones too: 0 disagreements.
+- Driven at 390, 768 and 1440, light and dark: the light follows the finger on all eight surfaces and goes on when the line under the picture grows, in a drag and in a scan. Wrong, right and Next problem work. Label sweep run again at four widths: 2,160 states, no problem.
+- Trigueros and Martínez-Planell 2010 opened (page summary): nine students, one flexible, the filled disc and the remark on "cutting" are there.
 
 ## Open
 - It does not use `surface()` of `ccl-solid.js`: the shell has to be cut at the light. `partial-slopes-lab` does.

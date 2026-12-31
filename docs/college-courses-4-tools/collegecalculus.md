@@ -9,8 +9,8 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 | `shells-washers-lab` | Built and reviewed 2026-12-30: PASS | `docs/tools-v2-shells-washers-lab-brief.md` |
 | `mixing-tank-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (two small fixes) | `docs/tools-v2-mixing-tank-lab-brief.md` |
 | `slice-force-lab` (shown as Slice and Add Lab) | Built 2026-12-30, reviewed 2026-12-30: PASS (four fixes) | `docs/tools-v2-slice-force-lab-brief.md` |
-| `surface-slices-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-surface-slices-lab-brief.md` |
-| `partial-slopes-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-partial-slopes-lab-brief.md` |
+| `surface-slices-lab` | Built and reviewed 2026-12-30: PASS | `docs/tools-v2-surface-slices-lab-brief.md` |
+| `partial-slopes-lab` | Built and reviewed 2026-12-30: PASS | `docs/tools-v2-partial-slopes-lab-brief.md` |
 | `cross-product-lab` | Built 2026-12-30; reviewed 2026-12-30: PASS | `docs/tools-v2-cross-product-lab-brief.md` |
 | `implicit-curve-lab` | Dropped 2026-12-30 (reason in section 8) | none |
 

@@ -1,7 +1,7 @@
 # Tools v2: Calculus Partial Slopes Lab (brief and build notes)
 
 Status file for `collegecalculus/tools/partial-slopes-lab.html` (chapter `three-dimensions`, topic `first-partial-derivatives`). Premium. Standard: `docs/tools-v2-standard.md`; plan and evidence:
-`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; waiting for the independent review.
+`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; reviewed 2026-12-30: **PASS** (see Review).
 
 ## The one main idea
 **At one spot a surface has a slope for each direction; a partial derivative holds the other letter still.**
@@ -47,6 +47,13 @@ side views in Explore have equal units both ways, so a slope of −2 looks like 
   apart at 641 to 1180, none over the side views.
 - By script: drag from the side and from above, walk to the edge, keys, Undo, turn, a typed answer, motion off. Looked at 390, 768, 1024 and 1440, light and dark.
 - Frames without a graphics chip, on a busy machine: 17 ms while dragging at 1440 (95th percentile about 100).
+
+## Review (independent, 2026-12-30): PASS
+- Slopes measured by small steps on the reviewer's own six landscapes at 2,646 spots (numbers, words, tangent planes, contour lines), and 28,000 problems (4,000 of each kind) solved again from their printed text: 0 disagreements.
+- Fixed: contour lines that cross (rolling hills, twisted field) had small chipped corners where they meet; they now cross cleanly. "For one more extra car per minute" is now "for one more car per minute".
+- Driven at 390, 768 and 1440, light and dark: the hiker follows the finger on all six landscapes; a walk and a drag go on when the line grows. Label sweep run again at four widths: 1,872 states, no problem.
+- Trigueros, Martínez-Planell and McGee opened (page summary): 26 students, 19 took the differential for a slope or derivative, few saw the plane as a stand in for the surface.
+- Not blocking: with the finger beyond the far edge of the land, the hiker waits at the nearest edge and can change edges when the finger goes on.
 
 ## Open
 - `surface()` draws well: 900 faces, no holes; lines on it need a lift of about 0.1, or the faces cover parts of them (noted for tool 7).

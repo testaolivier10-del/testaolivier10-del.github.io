@@ -84,7 +84,7 @@
     var V = D3.view({ far: 6 }), HOME = [-0.62, 0.52], U = { yaw: HOME[0], pitch: HOME[1] }, GC = {};
     function geometry(){
       var F = fig(), g = G, k = S.q ? 'q' + S.q.seed + S.q.p.type : S.id, c = GC[k]; g.F = F; g.zs = X.span(F); if(!S.q && !F.S) F.S = g.zs; var H = g.zs[1] - g.zs[0], q = !!S.q, sx = q ? 3.8 / (F.X[1] - F.X[0]) : 1, sy = q ? 3.8 / (F.Y[1] - F.Y[0]) : 1; g.sc = [sx, sy, q ? 1.9 / H : 0.62]; g.zb = g.zs[0] - 0.42 / g.sc[2]; g.dx = (F.X[1] - F.X[0]) / N; g.dy = (F.Y[1] - F.Y[0]) / N;
-      if(!c){ var Z = [], i, j; for(i = 0; i <= N; i++){ Z.push([]); for(j = 0; j <= N; j++) Z[i].push(X.val(F, F.X[0] + i * g.dx, F.Y[0] + j * g.dy)); } c = { Z: Z, L: X.contours(F, 40, q ? 9 : 0) }; if(q) GC = {}; GC[k] = c; } g.Z = c.Z; g.L = c.L; g.box = 1;
+      if(!c){ var Z = [], i, j; for(i = 0; i <= N; i++){ Z.push([]); for(j = 0; j <= N; j++) Z[i].push(X.val(F, F.X[0] + i * g.dx, F.Y[0] + j * g.dy)); } c = { Z: Z, L: X.contours(F, F.n || 40, q ? 9 : 0) }; if(q) GC = {}; GC[k] = c; } g.Z = c.Z; g.L = c.L; g.box = 1;
 var pts = [], hk = (q ? 0.25 : 0.42) / g.sc[2]; [0, 1].forEach(function(a){ [0, 1].forEach(function(b){ pts.push(w3([F.X[a], F.Y[b], g.zb - 0.1 / g.sc[2]])); }); }); for(var u = 0; u <= N; u += 5) for(var v = 0; v <= N; v += 5) pts.push(w3([F.X[0] + u * g.dx, F.Y[0] + v * g.dy, g.Z[u][v] + hk])); g.pts = pts; aim();
     }
     function w3(p){ var f = G.sc; return [p[0] * f[0], p[2] * f[2], -p[1] * f[1]]; }
