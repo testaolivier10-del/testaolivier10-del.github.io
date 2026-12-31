@@ -782,7 +782,7 @@ ${tail({ depth, section: 'exams', extra: ['eco-expr.js', 'eco-math.js', 'eco-cal
     // Shared helpers, then this tool's own model (EcoMath.<camelSlug>),
     // then the framework and the tool (docs/ecology-architecture.md, Tools).
     const lib = f => existsSync(join(ROOT, 'ecology', 'assets', f)) ? [f] : [];
-    const extra = ['eco-questions.js', ...lib('tools/eco-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/eco-tools.js', ...lib('tools/eco-plot.js'), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
+    const extra = ['eco-questions.js', ...lib('tools/eco-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/eco-tools.js', ...lib('tools/eco-plot.js'), ...(t.art ? lib('tools/eco-art.js') : []), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
     const body = `
 ${bodyOpen(` data-app="tool-${t.slug}"`)}
 ${toolBand({ key: 'ecology', up: '../../', slug: t.slug, title: t.name, hand: esc(t.lede || t.tag || t.blurb), lede: esc(t.desc), backHref: '../tools.html',

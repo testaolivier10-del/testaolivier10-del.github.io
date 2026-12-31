@@ -5,14 +5,12 @@
    what this course adds: stimulus panels and sets, numeric answers, charts,
    unit pages, the printable unit sheet and the course home.
 
-   The course color: slate mauve on every page (body.eco; docs/ecology-spec.md decision 5, provisional), the
-   same values as body[data-course="ecology"] in assets/theme.css and IDENTITY.accent in
-   scripts/lib/ecology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
-   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   The course color: a deep teal on every page (body.eco), the same values as body[data-course="ecology"] in
+   assets/theme.css and IDENTITY.accent in scripts/lib/ecology-build.mjs.
    Then the math layer: formulas (MathML from eco-math.js), data figures (eco-plot.js), pedigrees
    (eco-pedigree.js), typed setups and numbers. */
-body.eco{--ctint:#F0EBF2;--cink:#574A5E;}
-:root[data-theme="dark"] body.eco{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+body.eco{--ctint:#E3F2F3;--cink:#1D6A73;}
+:root[data-theme="dark"] body.eco{--ctint:rgba(110,200,210,0.12);--cink:#A6DEE4;}
 
 /* ============================================================ 0. Math */
 /* Formulas: MathML, in a math font where the device has one. Display
@@ -44,16 +42,16 @@ math.eco-m mtext{font-family:var(--font-body,inherit);}
 .eco-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
 .eco-plot .eco-plot-legend .eco-plot-bar{fill-opacity:.5;}
 .eco-plot text.eco-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
-.eco-plot .s1{stroke:#574A5E;color:#574A5E;} .eco-plot .s2{stroke:#0072B2;color:#0072B2;} .eco-plot .s3{stroke:#009E73;color:#009E73;}
+.eco-plot .s1{stroke:#1D6A73;color:#1D6A73;} .eco-plot .s2{stroke:#0072B2;color:#0072B2;} .eco-plot .s3{stroke:#009E73;color:#009E73;}
 .eco-plot .s4{stroke:#D55E00;color:#D55E00;} .eco-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
-.eco-plot .eco-plot-pt.s1:not(.is-open){fill:#574A5E;} .eco-plot .eco-plot-pt.s2:not(.is-open){fill:#0072B2;} .eco-plot .eco-plot-pt.s3:not(.is-open){fill:#009E73;}
+.eco-plot .eco-plot-pt.s1:not(.is-open){fill:#1D6A73;} .eco-plot .eco-plot-pt.s2:not(.is-open){fill:#0072B2;} .eco-plot .eco-plot-pt.s3:not(.is-open){fill:#009E73;}
 .eco-plot .eco-plot-pt.s4:not(.is-open){fill:#D55E00;} .eco-plot .eco-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
-.eco-plot text.s1{fill:#574A5E;stroke:none;} .eco-plot text.s2{fill:#0072B2;stroke:none;} .eco-plot text.s3{fill:#00805C;stroke:none;}
-:root[data-theme="dark"] .eco-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .eco-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+.eco-plot text.s1{fill:#1D6A73;stroke:none;} .eco-plot text.s2{fill:#0072B2;stroke:none;} .eco-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .eco-plot .s1{stroke:#A6DEE4;color:#A6DEE4;} :root[data-theme="dark"] .eco-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
 :root[data-theme="dark"] .eco-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .eco-plot .s4{stroke:#F29A5C;color:#F29A5C;}
 :root[data-theme="dark"] .eco-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
-:root[data-theme="dark"] .eco-plot .eco-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .eco-plot .eco-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
-:root[data-theme="dark"] .eco-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .eco-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .eco-plot text.s3{fill:#52CFA6;}
+:root[data-theme="dark"] .eco-plot .eco-plot-pt.s1:not(.is-open){fill:#A6DEE4;} :root[data-theme="dark"] .eco-plot .eco-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .eco-plot text.s1{fill:#A6DEE4;} :root[data-theme="dark"] .eco-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .eco-plot text.s3{fill:#52CFA6;}
 /* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
 .eco-plot text.s4,.eco-plot text.s5,:root[data-theme="dark"] .eco-plot text.s1,:root[data-theme="dark"] .eco-plot text.s2,:root[data-theme="dark"] .eco-plot text.s3,:root[data-theme="dark"] .eco-plot text.s4,:root[data-theme="dark"] .eco-plot text.s5{stroke:none;}
 /* A typed expression: the box, its left-hand side and the live preview. */

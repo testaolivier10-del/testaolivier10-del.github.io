@@ -1,5 +1,5 @@
 {
- "about": "The Ecology app pages. scripts/build-ecology.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in ecology/assets/<script>, which mounts into #app. premium names the Premium feature (EcoCore gates it). tools[] are the trainers of docs/ecology-spec.md section 5: page ecology/tools/<slug>.html, script ecology/assets/tools/<slug>.js, model ecology/assets/tools/math/<slug>.js (EcoMath.<camelSlug>), content ecology/data/tools/<slug>.json, validator scripts/lib/ecology-tool-checks/<slug>.mjs, test scripts/test/ecology-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; cross-builder and chi-square-lab carry none and are free (spec section 5).",
+ "about": "The Ecology app pages. scripts/build-ecology.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in ecology/assets/<script>, which mounts into #app. premium names the Premium feature (EcoCore gates it). tools[] are the trainers of docs/ecology-spec.md section 5: page ecology/tools/<slug>.html, script ecology/assets/tools/<slug>.js, model ecology/assets/tools/math/<slug>.js (EcoMath.<camelSlug>), content ecology/data/tools/<slug>.json, validator scripts/lib/ecology-tool-checks/<slug>.mjs, test scripts/test/ecology-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; food-web-routes-lab carries none and is free. \"art\": true loads the shared animals (tools/eco-art.js).",
  "apps": [
   {
    "slug": "practice",
@@ -83,5 +83,19 @@
    "css": "pages/pages.css"
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "slug": "food-web-routes-lab",
+   "kind": "simulator",
+   "name": "Food Web Routes Lab",
+   "title": "Food Web Routes Lab",
+   "topic": "indirect-interactions",
+   "blurb": "Make one species rare or common and follow the change along every route.",
+   "lede": "Make one species rare or common and follow the change along every route.",
+   "desc": "Follow a change through a food web: make otters, eagles or crayfish rare or common, see every route it takes, and solve problems on indirect effects.",
+   "studio": true,
+   "kit2": true,
+   "art": true
+  }
+ ]
 }

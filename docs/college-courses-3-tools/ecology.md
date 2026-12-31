@@ -2,14 +2,16 @@
 
 Planned 2026-12-30 under "Planner" in `docs/college-courses-3-tools.md`. Seven picks, not eight: nothing else passed both checks.
 
-**Open before building: rule 10 is not finished.** The cloud browser had no window left for the planner, so **no outside tool was used for this plan**. Each pick names the
-tools to open. The builder uses 2 or 3 of them first, writes a to d in the tool's own brief, and changes the design here if they show something better.
+**Rule 10:** done in the cloud browser on 2026-12-30 for picks 1 and 2 only (parts a to d in each brief). For 3 to 7 no outside tool has been used yet: the builder opens 2 or 3 of the tools
+named in the pick first, writes a to d in the tool's own brief, and changes the design here if they show something better.
 LevlPrep's own tools were compared by reading their code and briefs, not by driving them.
 
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| all seven | Planned |
+| `food-web-routes-lab` | Built 2026-12-31; waiting for the independent review. `docs/tools-v2-food-web-routes-lab-brief.md` |
+| `crowding-lab` | In work |
+| the other five | Planned |
 
 ## The picks, in build order
 
@@ -149,8 +151,12 @@ ended about 15% below the best stock. The author puts it down to misread feedbac
 | Succession | "Balance of nature" beliefs are real, but a replay of stages is watching, not doing | None |
 
 ## For the builders
-- `scripts/preview-ecology.sh` still defaults to a Genetics chapter (`mendel-probability`): always pass a chapter id, and see the note on path files in `docs/college-courses-3-tools.md`.
-- `ecology/assets/tools/` is forked from Genetics (it still has `eco-pedigree.js`). `EcoPlot` is there for the graphs. Compare the shared files with Evolution's before the first tool.
+- **Fixed by the first builder (2026-12-31):** `scripts/preview-ecology.sh` opens Chapter 14, starts from an empty path file and goes on when another unpublished course stops `build-paths`.
+  `ecology/assets/eco.css` still had the Genetics color (slate mauve) on every page and in every plot; it is now the course's own teal, as in `assets/theme.css`. `eco-tools.js`, `eco-plot.js` and `eco-tool-math.js`
+  are the same as Evolution's and needed nothing. `eco-pedigree.js` stays: the content check and `ecology-mathlib.mjs` load it, tool pages do not.
+- **New: `ecology/assets/tools/eco-art.js`** (`EcoArt`): 28 animals and plants on a canvas (otter, urchin, kelp, fish, eagle, hawk, skunk, sea star, mussel, seaweed, limpet, crayfish, snail, pondweed,
+  algae, snake, frog, rabbit, mouse, grasshopper, spider, grass, clover, berries, and the rendered fox, deer, wolf and pig). `"art": true` in the tool's `pages.json` entry loads it.
+- Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-ecology.sh food-webs-energy,population-growth`, then copy changed files under `ecology/assets/tools/` into that folder; rebuild only when data or `pages.json` change.
 - Tools 2, 4, 5 and 6 share one habit: let go and the state walks to where the rates push it. Build it well in `crowding-lab` and copy it.
 - Animals: `docs/scene-fx.md` and `scripts/scene-art/animals.py` first; draw only what is missing.
 - Never state the answer in a preset's name inside Test yourself (presets such as "both stay" belong to Explore).
