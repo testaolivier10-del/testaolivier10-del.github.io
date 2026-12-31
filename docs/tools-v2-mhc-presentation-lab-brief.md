@@ -101,6 +101,8 @@ Driven as a new student at 320, 390, 768, 1024, 1280, 1440 and a phone on its si
 - `route` and `mice` have 49 and 35 different problems and one answer is right about half the time in each; `parts` has nine, as the brief says.
 - At 1024 by 768 a `route` question leaves 64 px of its options under the frame's "More below".
 
+**Redrawn 2026-12-31 (pictures only; model, problems and checks untouched).** A cell in section: drawn bilayer with a pit where a protein is taken in, rough ER with folds and ribosomes, Golgi, nucleus, vesicles on the route, drawn proteasome, TAP, cathepsins, HLA-DM and MHC molecules (class I groove shut, class II open at both ends), two T cells that glow when they can read. A part taken out leaves its empty outline; with no invariant chain class II goes past the endosome; the ready-cut peptide is now seen arriving. The slider moved down in its strip so the first cue covers nothing, and the question pictures use the same art.
+
 ## Weak points for the reviewer
 
 - The pipeline rates are invented; the shapes of the two curves are therefore illustrative, and only the supply
