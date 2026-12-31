@@ -113,6 +113,21 @@ TGN1412 is not in the tool: it is a real harm to six named men, and the notes ca
 - The IL-2 message is integrated hour by hour rather than jumping to its steady number, so the graph shows the rise
   and the fall. The steady numbers the notes work out are drawn as reference lines, and the test pins them.
 
+## Independent review, 2026-12-31 (reviewer did not build it): PASS, no fixes needed
+Driven as a new student at 320, 390, 768, 1024, 1280, 1440 and a phone on its side, light and dark, with motion off: the dial to both ends, all six cases played through the whole week, the time handle, and all seven question kinds at 390, 1024 and 1440. No page or console error at any width, nothing scrolls sideways, the two numeric kinds have Check on the first screen everywhere, the five choice kinds answer on a tap, and with motion off Play steps the week instead of running it.
+
+**Model and problems redone.** All seven kinds were generated 600 times each (4,200 problems) and re-solved from the words alone with the reviewer's own code: **0 disagreements** (the two numeric kinds re-derived from L / (L + Kd) with the right Kd for each molecule, and the three sample kinds re-decided from their own facts, including every tumour whose beta-2 microglobulin is broken). The numbers the brief rests on come out exactly: signal 1 alone settles at 144 copies, CD28 at 1,731, the fold is 12.0, and the Kd pair is 0.42 and 4 µM, so CTLA-4 is 70% filled where CD28 is 20%. Each of the six cases was watched through a whole week in the browser and each ends where the brief says: both signals climb and then fall as CTLA-4 strips the B7 (CD28 down to 26% by hour 143), signal 1 alone is silenced by hour 18 and gets nothing from a fully alarmed cell on hour 48, the effectors clear a tissue cell that never shows B7 on day 4.7, the tumour cell is still there at the end of the week, and with the PD-1 brake blocked it is cleared on day 4.2.
+
+**Nothing found that needs fixing.** The care rules hold: every cell, tumour and patient is called invented, no dose or schedule appears, and the checkpoint drugs are named only with target and first approval.
+
+**Sources to open.** None opened by the reviewer tonight (no page reads were available), so van der Merwe 1997 and the course notes are taken on the builder's word. The two Kd values are used consistently everywhere in the tool, and the IL-2 arithmetic matches the notes' own worked numbers.
+
+**Not blocking, for a later round.**
+- The first cue's bubble covers the top 10 px of the knob it points at (7 px at 1024). It is its own knob and it goes on first use, but it would be better clear of it.
+- `ligand` gives 35 different problems in 600 seeds, `effector` and `anergy` 42, and in `effector` the right answer is always the same sentence (shuffled among four). The brief says 35 to 277; it is the thin end of "endless".
+- At 1024 by 768 a `tumour` question leaves 64 px of its options below the fold, under the frame's "More below".
+- On the graph, "it starts" and "CTLA-4 is up" sit close together near day 1 and the second label runs over the top gridline.
+
 ## Not done, and what a reviewer should look at
 
 - No signal 3: which kind of effector the cell becomes is its own topic, and "?" says so.
