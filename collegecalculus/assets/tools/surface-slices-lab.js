@@ -249,7 +249,7 @@
     // read by the checks (scripts/tools-v2/ccl-tools-sweep.mjs), never by the page
     function problem(seed, t){ quiz.type(t || ''); if(S.mode !== 'quiz') go('quiz', true); quiz.next(seed); }
     function set(id, i, f, scan){ if(S.mode !== 'explore') go('explore', true); S.id = id; S.i = i; var r = X.range(fig(), i); S.c = snap(r[0] + (r[1] - r[0]) * f); S.scan = {}; if(scan) S.scan[i] = 1; geometry(); change(); }
-    window.CclCheck = { S: S, A: A, U: U, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, paint: paint, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.slice(); },
+    window.__cclss = { S: S, A: A, U: U, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, paint: paint, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.slice(); },
       states: [].concat.apply([], X.CASES.map(function(f){ return [].concat.apply([], [0, 1, 2].map(function(i){ return [0, 0.35, 0.5, 0.8, 1].map(function(v){ return [f.id, i, v, 0]; }).concat([[f.id, i, 0.6, 1]]); })); })) };
   });
 })();

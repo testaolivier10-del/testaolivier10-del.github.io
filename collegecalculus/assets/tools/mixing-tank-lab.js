@@ -267,7 +267,7 @@
     // read by the checks (scripts/tools-v2/ccl-tools-sweep.mjs), never by the page
     function problem(seed, t){ quiz.type(t || ''); if(S.mode !== 'quiz') go('quiz', true); quiz.next(seed); }
     function set(id, A0, f, o){ if(S.mode !== 'explore') go('explore', true); cue.hide(false); S.id = id; S.tank = copy(X.CASES.filter(function(q){ return q.id === id; })[0].S); if(A0 != null) S.tank.A0 = A0; for(var i in o || {}){ S.tank[i] = o[i]; S.id = 'own'; } S.play = false; S.t = f * T1(); A.m = 1; S.seen = f > 0.5; change(); read(); grains(count(), true); paint(); }
-    window.CclCheck = { S: S, A: A, G: function(){ return G; }, GR: function(){ return GR; }, inside: function(){ return inside().length; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
+    window.__cclmt = { S: S, A: A, G: function(){ return G; }, GR: function(){ return GR; }, inside: function(){ return inside().length; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
       states: [].concat.apply([], X.CASES.map(function(q){ return [].concat.apply([], [0, 45, 100].map(function(a){ return [0, 0.1, 0.45, 1].map(function(f){ return [q.id, a, f]; }); })); })).concat([['brine', 10, 0.5, { ri: 40, ro: 40, c: 0.1 }], ['brine', 100, 1, { ri: 40, ro: 5, c: 0.1 }], ['brine', 100, 0.9, { ri: 5, ro: 40, c: 0.1 }], ['brine', 0, 1, { ri: 5, ro: 5, c: 0.01 }], ['fill', 100, 0.99, { ri: 40, ro: 5, c: 0.1 }]]) };
   });
 })();

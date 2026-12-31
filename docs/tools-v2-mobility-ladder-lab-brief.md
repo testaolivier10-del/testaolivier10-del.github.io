@@ -43,7 +43,7 @@ questions on one set of numbers), Whose move, and which way? (one life or two ge
 - Node test (8) and validator (300 problems of each kind solved again from their words and tables, child by child; wrong keys put in on purpose were all caught), `check-sociology-content.mjs`.
 - `scripts/tools-v2/sgy-mobility-ladder-lab-sweep.mjs`: 320, 390, 768, 1024, 1440, a phone on its side (844), 390, 768 and 1440 dark, 390 with motion off. Every country from every landing, growth to both ends, shared alike and all to the top, every town, the edge of the hill
   dragged to both ends, 18 problems wrong then right. The children on the picture are counted again from where they stand and the heights from the incomes. No page errors, no sideways scroll, no problems left.
-- Shots looked at: 390, 768, 1440 light and dark, 1024 and a phone on its side, beside the flagship's. Found by looking and fixed: counters off the edge at 768, boards with three lines cut off at 1024 and on a phone on its side, a line name cut at the edge, homes too small to see.
+- Shots looked at: 390, 768, 1440 light and dark, 1024 and a phone on its side, beside the flagship's. Found by looking and fixed: counters off the edge at 768, boards with three lines cut off at 1024 and on a phone on its side, a line name cut at the edge, homes too small to see. Later: a sentence that lost a line changed the height of the picture and cut the walk short; the sweep now checks that the children walk.
 
 ## Open
 - No real phone, screen reader or student. On a phone the crowds hide most of the homes and workshops, and a green or violet strip shows its number only.

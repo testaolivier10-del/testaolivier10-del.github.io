@@ -246,7 +246,7 @@ var pts = [], hk = (q ? 0.25 : 0.42) / g.sc[2]; [0, 1].forEach(function(a){ [0, 
     // read by the checks (scripts/tools-v2/ccl-tools-sweep.mjs), never by the page
     function problem(seed, t){ quiz.type(t || ''); if(S.mode !== 'quiz') go('quiz', true); quiz.next(seed); }
     function set(id, fx, fy, top, board){ if(S.mode !== 'explore') go('explore', true); S.id = id; var F = fig(); S.x = +(F.X[0] + Math.round((F.X[1] - F.X[0]) * fx * 10) / 10).toFixed(1) + 0; S.y = +(F.Y[0] + Math.round((F.Y[1] - F.Y[0]) * fy * 10) / 10).toFixed(1) + 0; S.top = !!top; S.board = !!board; geometry(); change(); }
-    window.CclCheck = { S: S, A: A, U: U, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, paint: paint, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
+    window.__cclps = { S: S, A: A, U: U, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, paint: paint, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
       states: [].concat.apply([], X.LAND.map(function(f){ return [].concat.apply([], [[0, 0], [0.5, 0.5], [0.8, 0.75], [0.3, 0.8], [1, 1], [0.7, 0.2]].map(function(p){ return [[f.id, p[0], p[1], 0, 0], [f.id, p[0], p[1], 1, 0], [f.id, p[0], p[1], 0, 1]]; })); })) };
   });
 })();

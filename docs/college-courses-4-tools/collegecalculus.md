@@ -11,6 +11,8 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 | `slice-force-lab` (shown as Slice and Add Lab) | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-slice-force-lab-brief.md` |
 | `surface-slices-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-surface-slices-lab-brief.md` |
 | `partial-slopes-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-partial-slopes-lab-brief.md` |
+| `cross-product-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-cross-product-lab-brief.md` |
+| `implicit-curve-lab` | Dropped 2026-12-30 (reason in section 8) | none |
 
 ## For the next builder on this course (first builder's notes, 2026-12-30)
 - The forked adapter `CclTools` works as it is: `T.mount`, `T.studioOf`, `T.record`, model `CclMath.<camelSlug>`. `CclCas` (typed answers) and `CclTex` are on every tool page. Fixed: the checks' `runtime(slug)` now
@@ -23,12 +25,14 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
   `surface()` for z = f(x, y) (tools 5 and 6) with the course's axes (z up, y away from you). Read its header: faces are sorted by depth, and `layer` and `radial` are for where that is not enough.
   Paint what always lies behind (a table, a wheel) first, in its own `paint()`. `surface()` has a unit test and no tool yet: look at it closely the first time.
 - The greek table of `CclCas` has no ε: `field()` in the Epsilon-Delta model turns ε, e and epsilon into a variable E first.
-- Give the scene `window.CclCheck` (see the end of `epsilon-delta-lab.js`) and run `node scripts/tools-v2/ccl-tools-sweep.mjs <page url>`: overlaps, overflow and errors at 7 sizes in both themes.
+- Give the scene its own `window.__ccl` and two letters (ed, sw, mt, sf, ss, ps, cp; see the end of `epsilon-delta-lab.js`; one shared name fails `check-site`) and run `node scripts/tools-v2/ccl-tools-sweep.mjs <page url>`: overlaps, overflow and errors at 7 sizes in both themes.
 - With motion off, `.tk2-cue`, `.tk2-tag` and `.tk2-knob` measure one frame late (a kit bug): copy the last rule of `epsilon-delta-lab.css`.
 - Second builder (tools 3 and 4): add your cue key to the `localStorage` line of `ccl-tools-sweep.mjs`, or the cue hides labels. In the test, read every printed integral of Explore back from its TeX: that
   caught a wrong formula the picture did not show. Long formulas in a problem's title need a smaller `math` size (last rule of `slice-force-lab.css`).
 - Third builder (tools 5 and 6): `surface()` works; draw lines on it with `lift` about 0.1. A surface that must be cut exactly at a plane is cut face by face (`clip` in `surface-slices-lab.js`), with a `layer` on each side. For a knob
   that moves two ways, code both letters into one value (`enc`, `dec` in `partial-slopes-lab.js`). Letters x, y, z have the same colors in both tools' pictures only where the brief says so: 5 uses red, green, blue; 6 uses orange, blue.
+- Fourth builder (tool 7): long arrows in `ccl-solid.js` are cut into pieces so that a surface can cover a part of them; the dark edge of a piece needs `cap: 'butt'`, or it shows as beads (`shaft` in `cross-product-lab.js`). Three typed
+  parts of a vector: three `fields`, side by side by the last rule of `cross-product-lab.css`. The drawn right hand (`handPane`) can serve any tool with a turn or a thumb.
 The AP® Calculus tools already do limits by closing in, slope, rules, Riemann sums, accumulation, discs and washers, optimization, series, Taylor and polar well. These eight go where those stop.
 
 | # | Slug | Topic (also) | The one idea | Evidence |
@@ -169,6 +173,11 @@ Right hand rule study ([arXiv 1507.02364](https://arxiv.org/pdf/1507.02364)), 27
 **Nearest.** Vectors and matrices (AP® Precalculus) has the dot product as a shadow and a 2D determinant as an area. No third dimension, no direction.
 
 ## 8. `implicit-curve-lab` (last)
+**Dropped 2026-12-30.** The rule was: read the study in full or drop the tool. Its full text is behind a paywall (Springer; no open copy found), so it was not read. The open abstract says that students "can be expected to have
+difficulty" without special activities, but gives no counts and does not say where they fail. Other sources opened: a teaching experiment with four students (Jeppson 2019, BYU; read in part) says research on this topic is largely
+missing; an Indonesian study of 46 future teachers names obstacles without numbers. None shows that students miss the reason behind the extra dy/dx, which was this tool's whole idea, and Rule drills (AP®) already drills the skill.
+It can come back if someone reads the paper and it shows that. The entry below is kept for that case.
+
 **Evidence.** Borji and Martínez-Planell 2020 ([abstract](https://link.springer.com/article/10.1007/s10649-020-09991-y)), 25 students just past calculus: without special activities they will likely struggle, and need the chain rule and the idea of an implicit function to connect. No rates in the part read, and one study only. **Builder: read the paper or drop the tool.**
 **Rule 10**
 - a. [GeoGebra hubgngby](https://www.geogebra.org/material/show/id/hubgngby), driven (the slider from 3.5 to −2.3); [GeoGebra ggyqsxqe](https://www.geogebra.org/m/ggyqsxqe), opened, not driven.

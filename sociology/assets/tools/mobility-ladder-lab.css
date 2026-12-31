@@ -16,7 +16,7 @@
 /* the picture keeps its colors in both themes, and so does its knob */
 .ml-scene .tk2-drag,.ml-scene .tk2-handle{--white:#fff;--card:#fff;--cink:#2A4B9B;} :root[data-theme="dark"] .ml-scene .tk2-dot{background:#fff;} .ml-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(15,45,60,.65) 0 6px,transparent 6px 10px);}
 /* why */
-.ml-why{flex:none;min-height:43px;} .ml-why .is-a{--cz-ink:#8A5A00;} .ml-why .is-r{--cz-ink:#2A4B9B;} .ml-why .is-s{--cz-ink:#23693E;} .ml-why .is-x{--cz-ink:#7A4596;}
+.ml-why{flex:none;min-height:43px;} @media (min-width:1000px){ .ml-why{min-height:58px;} } .ml-why .is-a{--cz-ink:#8A5A00;} .ml-why .is-r{--cz-ink:#2A4B9B;} .ml-why .is-s{--cz-ink:#23693E;} .ml-why .is-x{--cz-ink:#7A4596;}
 :root[data-theme="dark"] .ml-why .is-a{--cz-ink:#FFD489;} :root[data-theme="dark"] .ml-why .is-r{--cz-ink:#B3C8FF;} :root[data-theme="dark"] .ml-why .is-s{--cz-ink:#9FE0B4;} :root[data-theme="dark"] .ml-why .is-x{--cz-ink:#E0BDF5;}
 /* Test yourself */
 .ml-num{display:flex;flex-direction:column;gap:5px;} .ml-lab{font:800 14px var(--font-ui);color:var(--ink);}

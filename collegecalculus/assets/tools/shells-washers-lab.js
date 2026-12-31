@@ -261,7 +261,7 @@
     // read by the checks (scripts/tools-v2/ccl-tools-sweep.mjs), never by the page
     function problem(seed, t){ quiz.type(t || ''); if(S.mode !== 'quiz') go('quiz', true); quiz.next(seed); }
     function set(id, ax, w, f, mode){ if(S.mode !== 'explore') go('explore', true); S.id = id; S.ax = ax; S.way = w; var q = reg()[w]; S.t = snap(q.a + (q.b - q.a) * f); S.built = mode === 'build'; S.flat = mode === 'flat'; axes(); if(G) G.v0 = 0; frameAll(); change(); }
-    window.CclCheck = { S: S, A: A, U: U, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
+    window.__cclsw = { S: S, A: A, U: U, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
       states: [].concat.apply([], X.REG.map(function(r){ return [].concat.apply([], r.axes.map(function(a, i){ return [].concat.apply([], ['up', 'level'].map(function(w){ return [0.06, 0.4, 0.92].map(function(f){ return [r.id, i, w, f, 'one']; }).concat([[r.id, i, w, 0.4, 'flat'], [r.id, i, w, 0.4, 'build']]); })); })); })) };
   });
 })();

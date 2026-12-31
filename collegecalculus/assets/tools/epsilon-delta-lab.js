@@ -254,7 +254,7 @@
     // read by the checks (scripts/tools-v2/ccl-tools-sweep.mjs), never by the page
     function problem(seed, t){ quiz.type(t || ''); if(S.mode !== 'quiz') go('quiz', true); quiz.next(seed); }
     function set(id, i, d){ if(S.mode !== 'explore') go('explore', true); open0(id); S.i = i || 0; S.d = d == null ? Math.min(kase().d0, dmax()) : d; change(true); }
-    window.CclCheck = { S: S, A: A, G: function(){ return G; }, busy: busy, quiz: quiz, problem: problem, set: set, Xp: Xp, types: X.TYPES.map(function(t){ return t.value; }),
+    window.__ccled = { S: S, A: A, G: function(){ return G; }, busy: busy, quiz: quiz, problem: problem, set: set, Xp: Xp, types: X.TYPES.map(function(t){ return t.value; }),
       states: [].concat.apply([], X.CASES.map(function(k){ return [0, 1, 2, 3, 5, 8].reduce(function(o, i){ return o.concat([0.12, 0.45, 0.92].map(function(f){ return [k.id, i, +(k.hx / X.demand(k, i).z * f).toPrecision(3)]; })); }, []); })), tags: function(){ return A.tags.filter(Boolean); } };
   });
 })();

@@ -244,7 +244,7 @@
     // read by the checks (scripts/tools-v2/ccl-tools-sweep.mjs), never by the page
     function problem(seed, t){ quiz.type(t || ''); if(S.mode !== 'quiz') go('quiz', true); quiz.next(seed); }
     function set(tab, id, ext, i, got){ if(S.mode !== 'explore') go('explore', true); cue.hide(false); S.tab = tab; S.id[tab] = id; S.ext[tab] = ext; S.i = i; S.got = {}; S.all = false; A.fly = []; for(var k = 0; k < got; k++) S.got[N - 1 - k] = 1; change(true); A.fade = 1; paint(); }
-    window.CclCheck = { S: S, A: A, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
+    window.__cclsf = { S: S, A: A, G: function(){ return G; }, quiz: quiz, problem: problem, set: set, busy: function(){ return !!raf; }, types: X.TYPES.map(function(t){ return t.value; }), tags: function(){ return A.tags.filter(function(t){ return !t[4]; }); },
       states: [].concat.apply([], ['pump', 'gate'].map(function(t){ return [].concat.apply([], X.CASES[t].map(function(k){ return [].concat.apply([], [0, X.EXTRA[t].step, X.EXTRA[t].max].map(function(e){ return [[t, k.id, e, 0, 0], [t, k.id, e, 5, 3], [t, k.id, e, 9, 0], [t, k.id, e, 4, 10]]; })); })); })) };
   });
 })();

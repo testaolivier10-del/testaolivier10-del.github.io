@@ -154,7 +154,7 @@
         var inc = v.inc, sum = inc.reduce(function(a, b){ return a + b; }, 0), hi = v.kind === 'life' ? inc[4] : ex ? inc[4] + sum * X.HI / 100 : v.solo ? Math.max(inc[4] * (100 + Math.max(0, v.g1)) / 100, inc[4]) : v.lift ? inc[4] * (100 + X.HI) / 100 : inc[4]; g.k = (g.y0 - g.top - g.head - g.h * 1.3 - g.dep) / hi;
         cells.style.left = g.x0 + 'px'; cells.style.top = (H - g.foot - g.cell) + 'px'; cells.style.height = g.cell + 'px'; cells.classList.toggle('is-low', !!g.cell && g.cell < 70 || g.lw < 100); cell.forEach(function(b, i){ b.style.left = (landX(i, g)[0] - g.x0 - g.st * 0.35) + 'px'; b.style.width = (g.lw + g.st * 0.7) + 'px'; });
       }
-      G = g; bg = null; ART = {}; place(); targets(true); paint();
+      var going = G && G.W === W && (walking() || D.back < 1); G = g; bg = null; ART = {}; place(); if(!going) targets(true); paint(); // a line more or less under the picture changes its height: whoever walks goes on
     }
     function landX(i, g){ g = g || G; var a = g.x0 + g.st + i * (g.lw + g.st); return [a, a + g.lw]; }
     function place(){ if(!G) return; if(G.knob) kG.place([G.kx[0], G.ky, G.kx[1], G.ky]); kJ.place(); if(cue.active()) cue.place(); }
