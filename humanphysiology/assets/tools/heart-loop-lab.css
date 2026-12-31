@@ -11,11 +11,11 @@
 .hl-b[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);color:var(--cink);}
 /* on the picture: which side of the loop the student is holding */
 
-.hl-chips{position:absolute;display:flex;gap:6px;z-index:3;} .hl-chips[hidden]{display:none;}
+.hl-chips{position:absolute;display:flex;gap:6px;z-index:3;} .hl-chips[hidden]{display:none;} .hl-step{position:absolute;z-index:3;}
 .hl-chip{min-height:40px;padding:0 13px;margin:0;border:2px solid #5A6670;border-radius:999px;background:#fff;color:#22303A;font:900 13.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(10,20,30,.35);touch-action:manipulation;}
 .hl-chip:hover{background:#EEF3F6;} .hl-chip[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;} .hl-chip:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #0B1B33;}
 /* the knob on the loop: white in both themes, as the plot keeps its colors */
-.hl-scene .hl-knob .tk2-dot{color:#9E1B22;} .hl-scene .hl-knob .tk2-tag{background:#FFF6E6;color:#22303A;}
+.hl-stage .hl-scene .hl-knob .tk2-dot{color:#9E1B22;background:#fff;} .hl-scene .hl-knob .tk2-tag{background:#FFF6E6;color:#22303A;}
 /* Test yourself */
 .hl-num{display:flex;flex-direction:column;gap:5px;} .hl-l{font:800 14px var(--font-ui);color:var(--ink);}
 .hl-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
@@ -38,13 +38,14 @@
 .hl-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
 .hl-act .tk2-btn{align-self:stretch;} .hl-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
 .hl-ref p{margin:0 0 10px;} .hl-ref h3{margin:16px 0 8px;}
-.hl-why{flex:none;min-height:112px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .hl-why .is-v{--cz-ink:#0F6B55;} .hl-why .is-p{--cz-ink:#9B2457;} .hl-why .is-s{--cz-ink:#8A5A12;}
+.hl-why{flex:none;min-height:84px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .hl-why .is-v{--cz-ink:#0F6B55;} .hl-why .is-p{--cz-ink:#9B2457;} .hl-why .is-s{--cz-ink:#8A5A12;}
 :root[data-theme="dark"] .hl-why .is-v{--cz-ink:#7FE4C6;} :root[data-theme="dark"] .hl-why .is-p{--cz-ink:#FFA8C8;} :root[data-theme="dark"] .hl-why .is-s{--cz-ink:#F2CE86;}
 @media (max-width:1279px) and (min-width:641px){ .hl-row{gap:6px;} .hl-pre{gap:5px;} .hl-b{padding:0 10px;font-size:13.5px;} }
-@media (min-width:1000px){ .ls-root .hl-scene{min-height:560px;} }
+@media (min-width:1000px){ .ls-root .hl-scene{min-height:560px;} .hl-why{min-height:84px;} }
+@media (min-width:1280px){ .hl-why{min-height:58px;} }
 @media (min-width:1000px) and (max-height:820px){ .ls-root .hl-scene{min-height:400px;} }
 @media (max-width:640px){
-  .hl-scene{border-radius:14px;min-height:0;} .hl-pre{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1 1 100%;} .hl-b{padding:4px 6px;font-size:13px;border-radius:14px;min-height:40px;} .hl-chip{min-height:36px;padding:0 9px;font-size:12.5px;} .hl-why{min-height:150px;}
+  .hl-scene{border-radius:14px;min-height:0;} .hl-pre{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1 1 100%;} .hl-b{padding:4px 6px;font-size:13px;border-radius:14px;min-height:40px;} .hl-chip{min-height:36px;padding:0 9px;font-size:12.5px;} .hl-why{min-height:116px;}
 }
 /* On a tablet the frame gives the question a scroll box of 62% of the screen, and four answers hid the Check button in it. */
 @media (max-width:999px){ .tk2-qs .ls-dock{max-height:none;} }

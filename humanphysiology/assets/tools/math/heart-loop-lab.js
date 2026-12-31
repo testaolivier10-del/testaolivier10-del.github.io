@@ -33,19 +33,23 @@
   function num(x, d){ var s = +(+x).toFixed(d == null ? 0 : d), t = String(Math.abs(s)).split('.'); t[0] = t[0].replace(/\B(?=(\d{3})+$)/g, ','); return (s < 0 ? '−' : '') + t.join('.'); }
   function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function state(o){
-    o = o || {};
-    return { hand: o.hand || 'fill', fill: o.fill == null ? B.fill0 : clamp(o.fill, B.fillLo, B.fillHi), ea: o.ea == null ? B.Ea0 : clamp(o.ea, B.EaLo, B.EaHi),
-      E: o.E == null ? B.E0 : clamp(o.E, B.ELo, B.EHi), stiff: o.stiff == null ? 1 : clamp(o.stiff, B.stiffLo, B.stiffHi), leak: o.leak || 0, HR: o.HR || B.HR0 };
+    o = o || {}; var c = o.free ? function(v){ return v; } : clamp;                  // free: a problem's own beat, which may lie outside the knob's ranges
+    return { hand: o.hand || 'fill', fill: o.fill == null ? B.fill0 : c(o.fill, B.fillLo, B.fillHi), ea: o.ea == null ? B.Ea0 : c(o.ea, B.EaLo, B.EaHi),
+      E: o.E == null ? B.E0 : c(o.E, B.ELo, B.EHi), stiff: o.stiff == null ? 1 : clamp(o.stiff, B.stiffLo, B.stiffHi), leak: o.leak || 0, ar: o.ar || 0, V0: o.V0 == null ? B.V0 : o.V0, HR: o.HR || B.HR0 };
   }
-  function same(a, b){ return ['fill', 'ea', 'E', 'stiff', 'leak', 'HR'].every(function(k){ return Math.abs(a[k] - b[k]) < 0.004; }); }
+  function same(a, b){ return ['fill', 'ea', 'E', 'stiff', 'leak', 'ar', 'V0', 'HR'].every(function(k){ return Math.abs(a[k] - b[k]) < 0.004; }); }
+  /* part of the way from one state to another, so that a case can be seen arriving */
+  function between(a, b, t){ var o = {}; Object.keys(b).forEach(function(k){ o[k] = typeof b[k] === 'number' ? a[k] + (b[k] - a[k]) * t : b[k]; }); return o; }
+  /* the state whose beat has exactly these volumes and this end-systolic pressure */
+  function fit(EDV, ESV, Pes, V0){ V0 = V0 == null ? B.V0 : V0; return state({ free: true, fill: edpOf(EDV, 1), E: Pes / (ESV - V0), ea: Pes / (EDV - ESV), V0: V0 }); }
   /* ---- one beat */
   function beat(st){
-    var EDV = edvOf(st.fill, st.stiff), Ea = st.ea * (1 - st.leak);
-    var Pes = Ea * (EDV - B.V0) / (1 + Ea / st.E), ESV = B.V0 + Pes / st.E;
-    if(ESV > EDV){ ESV = EDV; Pes = (ESV - B.V0) * st.E; }
-    var SV = Math.max(0, EDV - ESV), fwd = SV * (1 - st.leak);
+    var EDV = edvOf(st.fill, st.stiff), back = st.leak || st.ar || 0, V0 = st.V0, Ea = st.ea * (1 - back);     // back: the share that comes back through a leaking valve
+    var Pes = Ea * (EDV - V0) / (1 + Ea / st.E), ESV = V0 + Pes / st.E;
+    if(ESV > EDV){ ESV = EDV; Pes = (ESV - V0) * st.E; }
+    var SV = Math.max(0, EDV - ESV), fwd = SV * (1 - back);
     var o = { EDV: EDV, ESV: ESV, SV: SV, fwd: fwd, EF: EDV > 0 ? SV / EDV : 0, fEF: EDV > 0 ? fwd / EDV : 0, Pes: Pes, EDP: edpOf(EDV, st.stiff),
-      open: Pes * B.open, peak: Pes * B.peak, CO: fwd * st.HR / 1000, leak: st.leak, E: st.E, ea: st.ea };
+      open: Pes * (st.ar ? 0.6 : B.open), peak: Pes * B.peak, CO: fwd * st.HR / 1000, leak: st.leak, ar: st.ar, E: st.E, ea: st.ea };
     o.work = area(path(st, o)); o.mean = o.SV > 0 ? o.work / o.SV : 0;           // stroke work is the area inside the drawn loop
     o.joule = o.work * 0.000133;                                                  // the notes' conversion, mmHg·mL to joules
     return o;
@@ -55,12 +59,13 @@
     o = o || beat(st); var P = [], i, n = 16, V, t;
     // a leaking mitral valve sends blood back into the atrium while both valves should be shut: half of the leak before
     // the aortic valve opens and half after it shuts (the split is drawn, not solved; the "?" sheet says so)
-    var leak = st.leak, half = o.SV * leak * 0.5, ESVo = edpOf(o.ESV, st.stiff);
-    for(i = 0; i <= n; i++){ V = o.ESV + (o.EDV - o.ESV) * i / n; P.push([V, edpOf(V, st.stiff)]); }                           // filling, along the filling curve itself
+    var half = o.SV * st.leak * 0.5, wet = o.SV * (st.ar || 0) * 0.5, V1 = o.ESV + wet, ESVo = edpOf(V1, st.stiff);
+    // a leaking aortic valve lets blood back in as soon as the pressure falls: half of it before filling starts, the rest during it
+    for(i = 0; i <= n; i++){ V = V1 + (o.EDV - V1) * i / n; P.push([V, edpOf(V, st.stiff)]); }                           // filling, along the filling curve itself
     for(i = 1; i <= n; i++){ t = i / n; P.push([o.EDV - half * t, o.EDP + (o.open - o.EDP) * t]); }                            // up the right side, to the aortic valve
     for(i = 1; i <= n; i++){ t = i / n; P.push([o.EDV - half - (o.EDV - half - o.ESV - half) * t,                              // ejection, through the peak
       o.open * (1 - t) + o.Pes * t + (o.peak - (o.open + o.Pes) / 2) * Math.sin(Math.PI * t)]); }
-    for(i = 1; i <= n; i++){ t = i / n; P.push([o.ESV + half * (1 - t), o.Pes + (ESVo - o.Pes) * t]); }                         // down the left side, back to the filling curve
+    for(i = 1; i <= n; i++){ t = i / n; P.push([o.ESV + half * (1 - t) + wet * t, o.Pes + (ESVo - o.Pes) * t]); }                         // down the left side, back to the filling curve
     return P;
   }
   function area(P){ var a = 0, i, j; for(i = 0, j = P.length - 1; i < P.length; j = i++) a += (P[j][0] - P[i][0]) * (P[j][1] + P[i][1]) / 2; return Math.abs(a); }
@@ -68,9 +73,9 @@
   var PRESETS = [
     { id: 'rest', tab: 'At rest', s: {} },
     { id: 'fill', tab: 'More filling', s: { fill: 16 } },
-    { id: 'load', tab: 'A heavy aorta', s: { ea: 2.3 } },
-    { id: 'adren', tab: 'Adrenaline', s: { E: 3.4, fill: 9.5, HR: 110 } },
-    { id: 'weak', tab: 'A weak heart', s: { E: 0.9, fill: 16 } },
+    { id: 'load', tab: 'A heavy aorta', s: { ea: 2.3, hand: 'load' } },
+    { id: 'adren', tab: 'Adrenaline', s: { E: 3.4, fill: 9.5, HR: 110, hand: 'strength' } },
+    { id: 'weak', tab: 'A weak heart', s: { E: 0.9, fill: 16, hand: 'strength' } },
     { id: 'leak', tab: 'A leaking mitral valve', s: { leak: 0.4, fill: 13 } }
   ];
   function preset(id){ return PRESETS.filter(function(p){ return p.id === id; })[0] || PRESETS[0]; }
@@ -87,18 +92,19 @@
   /* ---- the line under the picture. [[v|...]] volumes, [[p|...]] pressures, [[s|...]] the muscle */
   function says(st, o){
     o = o || beat(st); var w = which(st), a;
-    var box = '[[v|' + num(o.SV) + ' mL]] a beat, with [[v|' + num(o.ESV) + ' mL]] left behind, and the top of the loop at [[p|' + num(o.Pes) + ' mmHg]]';
-    if(w === 'rest' && !st.leak) return 'The ventricle fills to [[v|' + num(o.EDV) + ' mL]], shuts its mitral valve, and ejects ' + box + '. Grab the side of the loop you want to move.';
+    if(w === 'rest') return 'The ventricle fills to [[v|' + num(o.EDV) + ' mL]], ejects [[v|' + num(o.SV) + ' mL]] and keeps [[v|' + num(o.ESV) + ' mL]], ending the beat at [[p|' + num(o.Pes) + ' mmHg]]. Grab the side of the loop you want to move.';
+    // the sentence starts from the side the student is holding, then from whatever else is not at rest
+    var moved = { fill: Math.abs(st.fill - B.fill0) > 0.2, load: Math.abs(st.ea - B.Ea0) > 0.02, strength: Math.abs(st.E - B.E0) > 0.02 };
+    var h = moved[st.hand] ? st.hand : ['fill', 'load', 'strength'].filter(function(x){ return moved[x]; })[0];
     if(st.leak) a = 'A leaking mitral valve sends ' + num(st.leak * 100) + '% of every beat back into the atrium, so the upright sides of the loop are gone';
-    else if(w === 'fill' || (!w && Math.abs(st.fill - B.fill0) > 0.2 && st.E === B.E0 && st.ea === B.Ea0)) a = 'You filled the ventricle at ' + num(st.fill, 1) + ' mmHg, so it holds [[v|' + num(o.EDV) + ' mL]] before the beat';
-    else if(w === 'load' || (!w && Math.abs(st.ea - B.Ea0) > 0.02 && st.E === B.E0)) a = 'You made the aorta ' + (st.ea > B.Ea0 ? 'harder' : 'easier') + ' to eject into, so the beat ends at [[p|' + num(o.Pes) + ' mmHg]]';
     else if(w === 'adren') a = 'Adrenaline steepens the end-systolic line to [[s|' + num(st.E, 1) + ']] and the heart runs at ' + num(st.HR) + ' a minute';
     else if(w === 'weak') a = 'A weak muscle has a flatter end-systolic line, [[s|' + num(st.E, 1) + ']] instead of ' + num(B.E0, 1) + ', and it is filled harder to make up for it';
-    else if(Math.abs(st.E - B.E0) > 0.02) a = 'You ' + (st.E > B.E0 ? 'steepened' : 'flattened') + ' the end-systolic line to [[s|' + num(st.E, 1) + ']]';
-    else a = 'You moved one side of the loop';
-    var b = '. The ventricle fills to [[v|' + num(o.EDV) + ' mL]] and ejects ' + box + '.';
-    var d = o.SV - REST.SV, c = Math.abs(d) < 0.6 ? ' Stroke volume is where it was at rest.' : ' That is ' + num(Math.abs(d)) + ' mL ' + (d > 0 ? 'more' : 'less') + ' than at rest' + (st.leak ? ', but only ' + num(o.fwd) + ' mL of it reaches the aorta.' : '.');
-    return a + b + c;
+    else if(h === 'fill') a = 'You filled the ventricle at ' + num(st.fill, 1) + ' mmHg, ' + (st.fill > B.fill0 ? 'more' : 'less') + ' than at rest, so the right side of the loop moved ' + (st.fill > B.fill0 ? 'right' : 'left');
+    else if(h === 'load') a = 'You made the aorta ' + (st.ea > B.Ea0 ? 'harder' : 'easier') + ' to eject into, so the beat ends ' + (st.ea > B.Ea0 ? 'higher' : 'lower') + ' on the same end-systolic line';
+    else if(h === 'strength') a = 'You ' + (st.E > B.E0 ? 'steepened' : 'flattened') + ' the end-systolic line to [[s|' + num(st.E, 1) + ']]';
+    else a = 'This is close to the beat at rest';
+    var d = o.SV - REST.SV, c = Math.abs(d) < 0.6 ? ', as at rest' : ', ' + num(Math.abs(d)) + ' mL ' + (d > 0 ? 'more' : 'less') + ' than at rest';
+    return a + '. Each beat ejects [[v|' + num(o.SV) + ' mL]]' + (st.leak ? ', but only [[v|' + num(o.fwd) + ' mL]] of it reaches the aorta, and leaves ' : c + ', and leaves ') + '[[v|' + num(o.ESV) + ' mL]] behind at [[p|' + num(o.Pes) + ' mmHg]].';
   }
 
   /* ================================================================ Test yourself */
@@ -167,12 +173,13 @@
     },
     // which influence moved, from the numbers before and after
     which: function(r){
-      var k = r.pick(['pre', 'after', 'cont']), EDV0 = r.int(110, 130), ESV0 = r.int(48, 62), P0 = r.int(85, 98), EDV1, ESV1, P1;
-      if(k === 'pre'){ EDV1 = EDV0 + r.int(14, 34); ESV1 = ESV0 + r.int(2, 6); P1 = P0 + r.int(4, 12); }
-      else if(k === 'after'){ EDV1 = EDV0; ESV1 = ESV0 + r.int(10, 22); P1 = P0 + r.int(16, 34); }
-      else { EDV1 = EDV0 - r.int(0, 3); ESV1 = ESV0 - r.int(12, 24); P1 = P0 + r.int(3, 11); }
+      var k = r.pick(['pre', 'after', 'cont']), EDV0 = r.int(110, 130), P0 = r.int(85, 98), E = r.between(1.7, 2.4, 2), ESV0 = Math.round(B.V0 + P0 / E), EDV1 = EDV0, ESV1, P1;
+      // both beats end on an end-systolic line; only a stronger muscle gets a new, steeper one
+      if(k === 'pre'){ EDV1 = EDV0 + r.int(14, 34); P1 = P0 + r.int(4, 12); ESV1 = Math.round(B.V0 + P1 / E); }
+      else if(k === 'after'){ P1 = P0 + r.int(20, 36); ESV1 = Math.round(B.V0 + P1 / E); }
+      else { EDV1 = EDV0 - r.int(0, 3); P1 = P0 + r.int(3, 11); ESV1 = ESV0 - r.int(12, 20); }
       var L = [['pre', 'More filling'], ['after', 'A heavier aortic load'], ['cont', 'A stronger muscle'], ['rate', 'A faster heart rate']].map(function(x){
-        return x[0] === k ? x : x.concat([{ pre: 'More filling moves the right side of the loop to the right. Here it ' + (EDV1 > EDV0 + 4 ? 'did move, but look at the left side too.' : 'hardly moved.'),
+        return x[0] === k ? x : x.concat([{ pre: 'More filling moves the right side of the loop to the right. Here it ' + (EDV1 === EDV0 ? 'stayed where it was.' : 'hardly moved.'),
           after: 'A heavier load leaves more blood behind at a higher pressure. Here the left side ' + (ESV1 > ESV0 ? 'rose, but so did the right side.' : 'moved the other way.'),
           cont: 'A stronger muscle empties the ventricle further, so the left side moves left. Here it ' + (ESV1 < ESV0 ? 'did, but check the right side.' : 'moved the other way.'), rate: 'The loop shows no time at all, so a rate cannot be read from it.' }[x[0]]]); });
       return { type: 'which', topic: T1, practice: '3', level: 'analyze', diff: 3, kind: k, answer: k, key: k,
@@ -213,7 +220,7 @@
         slips: slips(key, tol, ask === 'joule' ? [{ value: W, why: 'That is in mmHg·mL. Multiply by 0.000133 to get joules.' }, { value: SV * P * 0.00133, why: 'Check the decimal point in the conversion.' }]
           : ask === 'right' ? [{ value: W, why: 'That is the left ventricle’s work. The right one pushes against about a sixth of the pressure.' }, { value: W * 6, why: 'A sixth of the pressure means less work, not more.' }] : [{ value: SV + P, why: 'The area is a product, not a sum.' }, { value: SV * P / 1000, why: 'Keep the units as they are: mL times mmHg.' }]),
         hints: ['Stroke work ≈ stroke volume × average pressure during ejection.', SV + ' × ' + P + ' = ' + num(W) + ' mmHg·mL.'],
-        solution: ['Area ≈ ' + SV + ' × ' + P + ' = ' + num(W) + ' mmHg·mL.', ask === 'joule' ? num(W) + ' × 0.000133 = ' + num(key, 2) + ' J, about the work of lifting a small apple 10 cm.' : ask === 'right' ? num(W) + ' ÷ 6 = ' + num(key) + ' mmHg·mL: the same volume at a sixth of the pressure.' : 'Making pressure costs oxygen even where no volume moves, so stroke work is not the whole oxygen bill.'] };
+        solution: ['Area ≈ ' + SV + ' × ' + P + ' = ' + num(W) + ' mmHg·mL.', ask === 'joule' ? num(W) + ' × 0.000133 = ' + num(key, 2) + ' J, about the work of lifting a 100 g apple by ' + num(key / 0.98, 1) + ' m.' : ask === 'right' ? num(W) + ' ÷ 6 = ' + num(key) + ' mmHg·mL: the same volume at a sixth of the pressure.' : 'Making pressure costs oxygen even where no volume moves, so stroke work is not the whole oxygen bill.'] };
     },
     // a side of the loop that should be upright, and is not, asked either way round
     valve: function(r){
@@ -229,7 +236,7 @@
         ms: 'A narrowed mitral valve keeps both sides upright, but filling is limited, so the loop is small.' };
       var L = ['mr', 'ar', 'as', 'ms'].map(function(x){ return x === k ? [x, rev ? SIGN[x] : NAME[x]] : [x, rev ? SIGN[x] : NAME[x], WHY[x]]; });
       var text = rev ? 'An invented person, ' + w + ', has ' + NAME[k].replace('A ', 'a ') + '. What does the loop look like?'
-        : 'An invented person’s loop looks like this. ' + SIGN[k] + '. Which valve fault fits?';
+        : 'An invented person’s loop, in words. ' + SIGN[k] + '. Which valve fault fits?';
       return { type: 'valve', topic: T3, practice: '3', level: 'analyze', diff: 3, kind: k, rev: rev, answer: k, key: k, text: text,
         todo: 'An upright side means both valves are shut. A valve that leaks takes that side away.', options: opts(r, L), whys: whys(L),
         hints: ['Ask which side of the loop has lost its upright edge, or whether both are still upright.', 'A leak on the filling side spoils the right edge; a leak on the ejecting side spoils the left edge.'],
@@ -237,11 +244,11 @@
     }
   };
   function generate(r, type){ var t = type || r.pick(TYPES).value; return GEN[t](r); }
-  function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var m = /^(?:about|=|~|≈)?\s*([-−]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)\s*(ml|l|%|mmhg|j|joules?|mmhg·ml|mmhg\s*ml)?\.?$/i.exec(s); if(!m || !/\d/.test(m[1])) return NaN; return { v: +m[1].replace(/,/g, '').replace('−', '-'), u: (m[2] || '').toLowerCase() }; }
+  function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var m = /^(?:about|=|~|≈)?\s*([-−]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)\s*(ml|l|%|mmhg\s*(?:per|\/)\s*ml|mmhg\s*[·*x×]?\s*ml|mmhg|j|joules?|l\s*\/\s*min|l per min(?:ute)?|ml\s*\/\s*min)?\.?$/i.exec(s); if(!m || !/\d/.test(m[1])) return NaN; return { v: +m[1].replace(/,/g, '').replace('−', '-'), u: (m[2] || '').toLowerCase() }; }
   function check(p, a){
     if(p.options){ if(!a) return { blank: true, why: ['Choose an answer.'] }; return a === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[a] || 'Not this one.'] }; }
     var n = readNum(a); if(n == null) return { blank: true, why: ['Type a number first.'] }; if(typeof n === 'number') return { blank: true, why: ['This box reads a number, with or without its unit.'] };
-    var x = n.v; if(p.unit === 'L/min' && n.u === 'ml') x /= 1000;
+    var x = n.v; if(p.unit === 'mL' && n.u === 'l') x *= 1000; if(p.unit === 'L/min' && /^ml/.test(n.u)) x /= 1000; if(p.unit === 'L/min' && n.u === 'ml') x /= 1000;
     if(Math.abs(x - p.key) <= p.tol) return { ok: true, why: [] };
     for(var i = 0; i < (p.slips || []).length; i++) if(Math.abs(x - p.slips[i].value) <= Math.max(p.tol * 0.8, Math.abs(p.slips[i].value) * 0.012)) return { ok: false, why: [p.slips[i].why] };
     if(p.key && Math.abs(x - p.key) <= Math.abs(p.key) * 0.06) return { ok: false, why: ['Close. Keep every digit until the last step, then round.'] };
@@ -249,5 +256,5 @@
   }
 
   M.register('heartLoopLab', { B: B, PRESETS: PRESETS, HANDS: HANDS, TYPES: TYPES, REST: REST, num: num, clamp: clamp, state: state, same: same, preset: preset, which: which,
-    hand: hand, edpOf: edpOf, edvOf: edvOf, beat: beat, path: path, area: area, says: says, generate: generate, check: check });
+    hand: hand, edpOf: edpOf, edvOf: edvOf, beat: beat, fit: fit, between: between, path: path, area: area, says: says, generate: generate, check: check });
 })(typeof window !== 'undefined' ? window : globalThis);

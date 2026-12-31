@@ -89,7 +89,8 @@ export function check(data, map) {
     for (const k of ['EDV', 'ESV', 'SV', 'Pes', 'EDP']) if (!near(a[k], b[k], 0.004)) errs.push(`${P.id}: the model gives ${k} ${a[k].toFixed(2)}, solved ${b[k].toFixed(2)}`);
     const path = X.path(st, a), vs = path.map(q => q[0]), ps = path.map(q => q[1]);
     if (Math.min(...vs) < a.ESV - 0.01 || Math.max(...vs) > a.EDV + 0.01) errs.push(`${P.id}: the drawn loop leaves its two volumes`);
-    if (Math.max(...ps) > a.peak * 1.06 || Math.min(...ps) < 0)   // the drawn ejection arc may round a little above the peak it is aimed at errs.push(`${P.id}: the drawn loop leaves its pressures`);
+    // the drawn ejection arc may round a little above the peak it is aimed at
+    if (Math.max(...ps) > a.peak * 1.06 || Math.min(...ps) < 0) errs.push(`${P.id}: the drawn loop leaves its pressures`);
     if (!(a.work > 500 && a.work < 20000)) errs.push(`${P.id}: stroke work ${a.work.toFixed(0)} mmHg·mL`);
     const say = X.says(st, a).replace(/\[\[\w+\|([^\]]+)\]\]/g, '$1');
     if (/undefined|NaN|  |\.\./.test(say) || say.length > 420) errs.push(`${P.id}: the sentence is ${say.length} characters: ${say}`);

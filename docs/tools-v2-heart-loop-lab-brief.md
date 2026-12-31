@@ -2,7 +2,7 @@
 
 Status file for `humanphysiology/tools/heart-loop-lab.html` (chapter `heart-physiology`, topic `pressure-volume-loops`, also
 `contractility-afterload`, `frank-starling`, `heart-failure`; Premium). Standard: `docs/tools-v2-standard.md`. Plan and evidence:
-`docs/college-courses-3-tools/humanphysiology.md`, pick 5. Built 2026-12-31; waiting for the independent review.
+`docs/college-courses-3-tools/humanphysiology.md`, pick 5. Built 2026-12-31. **Independent review 2026-12-31: PASS**, after the reviewer redrew the heart and fixed the faults below.
 
 ## The one main idea
 **Filling, the load the aorta puts on the beat and the strength of the muscle each move a different side of the loop, and the
@@ -28,7 +28,7 @@ chamber, and it means nothing until the chamber and the point move together.
 d. Ours: the student grabs the side of the loop itself, and a drawn ventricle fills, shuts its valves, ejects and relaxes with the point.
 
 ## The design
-- **Picture.** A left ventricle cut open from the front: a thick muscular wall around a chamber whose size is the volume it holds at
+- **Picture** (redrawn by the reviewer, see the review)**.** A left ventricle cut open from the front: a thick muscular wall around a chamber whose size is the volume it holds at
   that moment, the mitral valve with its cords and two papillary muscles, the aortic valve and the aorta, the left atrium above with
   its lung veins, and red cells crossing whichever valve is open. Beside it, on the same volume scale, the loop, the end-systolic
   line, the filling curve and a bracket under the loop for the stroke volume. A measuring glass takes what reaches the aorta on
@@ -78,6 +78,35 @@ disagree with the question.
   muscles, valves, atrium and aorta), the picture sat in a grey disc with empty bands on a phone, the stroke-volume label sat on the
   volume ticks, the first cue ran off the right edge at 390, and the glass counted the backward share of a leaking beat as if it had
   reached the aorta.
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS
+Driven at 320, 390, 768, 1024, 1280 and 1440, light and dark, motion off, by mouse, touch (real touch events) and keys; every case, all three
+handles to both ends, all seven kinds right and wrong. Sweep at five widths plus dark with motion off: 2,172 checks, 0 problems. All seven kinds
+solved again from their words by the reviewer's own code: 4,200 problems, 0 disagreements after the fixes (test and sweep now hold them).
+
+**Wrong science or wrong words, fixed.**
+1. The left atrium and the veins from the lungs were blue. They carry bright blood; they are red now, and only the right side is blue.
+2. The heart was the wrong way round for a view from the front: the aorta leaves on the inner side and the mitral valve lies outside it.
+3. "Which influence changed": a heavier load often moved the end-systolic line too (slope down by up to a quarter), so a weaker muscle fitted as well.
+   Load and filling now keep one line; only a stronger muscle gets a steeper one.
+4. With a leaking mitral valve the picture said "both valves shut" and "Mitral shut". It says the valve leaks, and the leaflets stand apart.
+5. "The top of the loop at 90 mmHg", while the drawn top is 99: the sentence now says where the beat ends. It was three long sentences, now two.
+6. Stroke work of 1 J was "a small apple lifted 10 cm" (that is 0.1 J). It is now the right height for the answer.
+7. After Check the picture claimed "this problem's beat" but showed the rest beat for two kinds, a clamped beat with other numbers for reading a loop, and
+   upright sides for a leaking *aortic* valve. The model now fits the exact beat (`fit`), has its own V₀, and draws the aortic leak. The sweep checks it.
+8. In "which corner" and "name the phase" the picture printed the phase and the valves, which is the answer. Hidden until Check.
+9. A question stood beside the last problem's beat, under "your own beat, numbers hidden" with the numbers showing. Now "A beat at rest".
+10. "5.2 L/min", "2 mmHg per mL" and "7,770 mmHg·mL" were refused as not a number.
+11. The validator's check on the drawn pressures was commented out by its own comment.
+
+**Behavior, fixed.** A case jumped; it now arrives over 0.7 s with the picture, the knob, the label and the sentence on one set of numbers. With motion off the
+beat could not be followed and the glass stayed empty: "Next phase" steps it. The load knob missed the finger with a leaking valve. After a case, a drag of
+another side was still described as the case. The knob was dark on the cream plot in the dark theme.
+
+**Picture, redrawn.** Lungs behind, the uncut right side, atrium with veins, one lining round chamber and both doors, cords and papillary muscles on the wall,
+leaflets and cusps that open, and an aorta that arches over and pours into the measuring glass, so what is ejected is seen arriving.
+
+**Not blocking.** Filling only reaches 94 to 140 mL, because the filling curve is steep and the knob stops at 20 mmHg.
 
 ## Open
 - The rate is carried only so that output can be worked out; it is not drawn as a clock anywhere.
