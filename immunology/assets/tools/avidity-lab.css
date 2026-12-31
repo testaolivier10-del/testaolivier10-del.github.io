@@ -6,7 +6,7 @@
 .ls-root .av-stage{flex:1;}
 .av-stage [hidden]{display:none !important;}
 /* with motion off the site shortens every transition, so a new height would lag a frame */
-.av-stage .av-scene,.av-stage .av-svg{transition:none !important;}
+.av-stage .av-scene,.av-stage .av-svg,.av-stage .av-field,.av-stage .av-field canvas,.av-stage .tk2-cue{transition:none !important;}
 .av-scene{position:relative;flex:1 1 auto;min-height:330px;border-radius:18px;overflow:hidden;font-family:var(--font-ui);}
 .av-svg{position:absolute;left:0;top:0;display:block;touch-action:pan-y;}
 .av-svg text{font-family:var(--font-ui);font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;}
@@ -49,7 +49,7 @@
 /* Check must never be hidden in the stage's scroll box on a small laptop (tools-v2 known fault) */
 @media (min-width:1000px){ .ls-root.tk2 .ls-stage{max-height:none;} }
 .av-scene{background:#0E2238;} :root[data-theme="dark"] .av-scene{background:#0B1B2C;}
-.av-wall{fill:#0E2238;} :root[data-theme="dark"] .av-wall{fill:#0B1B2C;}
+.av-wall{fill:#EFE6D3;} :root[data-theme="dark"] .av-wall{fill:#243039;}
 .av-paper{fill:var(--av-paper);stroke:var(--av-line);stroke-width:1.5;}
 .av-paper2{fill:var(--av-paper);stroke:var(--av-line);stroke-width:1.5;opacity:.97;}
 .av-ax{stroke:var(--av-ink);stroke-width:2;fill:none;} .av-grid{stroke:var(--av-grid);stroke-width:1;fill:none;}

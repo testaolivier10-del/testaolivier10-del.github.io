@@ -80,3 +80,5 @@ By an agent that did not build it. As built it was **below the visual standard a
 - The sentence under the picture is down from four numbers to two; the shares stand in the key of the plot, which no longer lies on the curves. British spellings gone. "Show me how" points at the knobs.
 - Not blocking: on a phone on its side the key of the plot comes close to the curve; "Arms, affinity and avidity" has five questions; the evidence that students struggle is thin, as the plan said.
 - Not opened again (no web in this review): the four papers.
+
+**Redrawn again 2026-12-31 after the review (pictures only; the model, the problems and the reviewer's geometry untouched).** Plasma instead of black, a particle that carries as many spikes as the spacing gives (1,500 drawn at most), a two layered skin and three part spikes in the close up, every protein lobe lit, and on a wide screen the antibody in use drawn large with its parts named. The first cue stands above the ruler, where the scene no longer cuts it off. The question pictures use the same art.
