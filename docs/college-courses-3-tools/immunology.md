@@ -12,7 +12,8 @@ plain. Add to those: every Kd, rate and count in a tool is sourced on "?" or mar
 | --- | --- |
 | 1 `germinal-center-lab` (free) | Built 2026-12-31, `docs/tools-v2-germinal-center-lab-brief.md`. 12 node tests and the content check pass; waiting for the independent review (the science wants an accuracy check) |
 | 2 `two-signal-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-two-signal-lab-brief.md`. 11 node tests and the content check pass; waiting for the independent review |
-| 3 to 8 | Planned |
+| 3 `mhc-presentation-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-mhc-presentation-lab-brief.md`. 11 node tests and the content check pass; waiting for the independent review |
+| 4 to 8 | Planned |
 
 ### For the next builder (the first builder's notes, 2026-12-31)
 - **The forked adapter needed nothing.** `immunology/assets/tools/imm-tools.js`, `imm-tool-math.js` and `imm-plot.js`

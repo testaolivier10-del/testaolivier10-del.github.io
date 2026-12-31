@@ -1,0 +1,95 @@
+/* MHC Presentation Lab (immunology/assets/tools/mhc-presentation-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: blue is class I and everything CD8 reads, orange is class II and everything CD4 reads,
+   violet is the peptide, red marks a step whose part has been taken out. */
+:root{--mp-one:#1D4ED8;--mp-two:#C2410C;--mp-pep:#6D28D9;--mp-stop:#B91C1C;
+ --mp-paper:#FFFFFF;--mp-ink:#1F2A33;--mp-grid:#D3DEE6;}
+:root[data-theme="dark"]{--mp-one:#8AB4FF;--mp-two:#FFA06A;--mp-pep:#CDB4FF;--mp-stop:#FF9B9B;
+ --mp-paper:#1C2932;--mp-ink:#EAF1F5;--mp-grid:#3A4A56;}
+.mp-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .mp-stage{flex:1;}
+.mp-stage [hidden]{display:none !important;}
+/* with motion off the site shortens every transition, so a new height would lag a frame */
+.mp-stage .mp-scene,.mp-stage .mp-svg{transition:none !important;}
+.mp-scene{position:relative;flex:1 1 auto;min-height:330px;border-radius:18px;overflow:hidden;background:#EEF3F7;font-family:var(--font-ui);}
+:root[data-theme="dark"] .mp-scene{background:#22303C;}
+.mp-svg{position:absolute;left:0;top:0;display:block;touch-action:pan-y;}
+.mp-svg text{font-family:var(--font-ui);font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;}
+.mp-wall{fill:#EAF0F4;} :root[data-theme="dark"] .mp-wall{fill:#243039;}
+/* outside the cell, and the strip the protein is dragged along */
+.mp-out{fill:#DCE9F0;} :root[data-theme="dark"] .mp-out{fill:#2A3946;}
+.mp-bar{fill:#E6EDF2;} :root[data-theme="dark"] .mp-bar{fill:#1F2B35;}
+/* the graph */
+.mp-paper{fill:var(--mp-paper);stroke:var(--mp-grid);}
+.mp-gr{stroke:var(--mp-grid);stroke-width:1.2;fill:none;} .mp-gr.is-half{opacity:.55;}
+.mp-axl{stroke:var(--mp-ink);stroke-width:2;fill:none;}
+.mp-tk{font-size:13px;font-weight:700;fill:var(--mp-ink);} .mp-tt{font-size:14px;font-weight:800;fill:var(--mp-ink);}
+.mp-zs{font-size:12.5px;font-weight:700;fill:var(--mp-ink);opacity:.8;}
+.mp-line{stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.mp-line.is-one{stroke:var(--mp-one);} .mp-line.is-two{stroke:var(--mp-two);}
+.mp-dot{stroke:var(--mp-paper);stroke-width:2.5;}
+.mp-dot.is-one{fill:var(--mp-one);} .mp-dot.is-two{fill:var(--mp-two);}
+.mp-now{stroke:var(--mp-ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:.5;fill:none;}
+.mp-en{font-size:13.5px;font-weight:800;fill:var(--mp-ink);}
+.mp-en.is-one{fill:var(--mp-one);} .mp-en.is-two{fill:var(--mp-two);} .mp-en.is-stop{fill:var(--mp-stop);}
+/* the live cell */
+.mp-field{position:absolute;overflow:hidden;pointer-events:none;}
+.mp-field canvas{position:absolute;left:0;top:0;width:100%;height:100%;}
+.mp-key{position:absolute;display:flex;flex-wrap:nowrap;white-space:nowrap;gap:3px 10px;max-width:none;padding:3px 10px;border-radius:999px;background:var(--mp-paper);color:var(--mp-ink);font:800 12.5px/1.5 var(--font-ui);pointer-events:none;}
+.mp-key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#1D4ED8;}
+.mp-key .is-two::before{background:#C2410C;} .mp-key .is-pep::before{background:#6D28D9;border-radius:50%;}
+.mp-key .is-stop::before{background:#B91C1C;}
+/* the settings */
+.mp-ctl{display:flex;flex-direction:column;gap:8px;align-items:stretch;}
+.mp-pre{display:flex;flex-wrap:wrap;gap:6px;}
+.mp-p,.mp-c{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 14px var(--font-ui);cursor:pointer;touch-action:manipulation;}
+.mp-p:hover,.mp-c:hover{border-color:var(--cink);} .mp-p:focus-visible,.mp-c:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.mp-p.is-on{background:#2F4557;border-color:#2F4557;color:#fff;}
+:root[data-theme="dark"] .mp-p.is-on{background:#DDE8EF;border-color:#DDE8EF;color:#14202A;}
+.mp-ko{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.mp-ko-t{font:800 13px var(--font-ui);color:var(--muted);margin-right:2px;}
+.mp-c{min-height:36px;padding:0 12px;font-size:13.5px;}
+.mp-c.is-on{background:#FBE2E2;border-color:#B91C1C;color:#8E1414;text-decoration:line-through;text-decoration-thickness:1.5px;}
+:root[data-theme="dark"] .mp-c.is-on{background:rgba(255,155,155,.16);border-color:#FF9B9B;color:#FFC7C7;}
+.mp-add.is-on{background:#DEE9FF;border-color:#1D4ED8;color:#1B3FA8;text-decoration:none;}
+:root[data-theme="dark"] .mp-add.is-on{background:rgba(138,180,255,.17);border-color:#8AB4FF;color:#C9DCFF;}
+.mp-short{display:none;}
+.mp-play{align-self:flex-start;}
+/* the cause line */
+.mp-stage .tk2-cause{flex:none;min-height:50px;box-sizing:border-box;}
+.mp-stage .is-one{--cz:#DEE9FF;--cz-ink:#1B3FA8;} .mp-stage .is-two{--cz:#FBEADF;--cz-ink:#8A3B0C;}
+.mp-stage .is-pep{--cz:#EDE4FE;--cz-ink:#5B21B6;} .mp-stage .is-stop{--cz:#FBE2E2;--cz-ink:#8E1414;}
+:root[data-theme="dark"] .mp-stage .is-one{--cz:rgba(138,180,255,.17);--cz-ink:#B3CDFF;}
+:root[data-theme="dark"] .mp-stage .is-two{--cz:rgba(255,160,100,.16);--cz-ink:#FFC79B;}
+:root[data-theme="dark"] .mp-stage .is-pep{--cz:rgba(180,140,255,.18);--cz-ink:#D8C5FF;}
+:root[data-theme="dark"] .mp-stage .is-stop{--cz:rgba(255,155,155,.16);--cz-ink:#FFB3B3;}
+/* Test yourself */
+.mp-q,.mp-form,.mp-msg,.mp-act{display:flex;flex-direction:column;gap:12px;}
+.mp-msg:empty,.mp-act:empty,.mp-sol:empty{display:none;}
+.mp-in{display:flex;align-items:center;gap:10px;font:750 15px var(--font-ui);color:var(--ink);}
+.mp-in input{flex:0 1 190px;min-width:0;width:100%;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.mp-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .mp-in input.is-no{border-color:var(--bad);} .mp-in input.is-ok{border-color:var(--good);}
+.mp-check{align-self:flex-start;min-width:130px;} .mp-opts{display:flex;flex-direction:column;gap:8px;}
+.mp-ch{min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:750 15px/1.35 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;}
+.mp-ch:hover:not(:disabled){border-color:var(--cink);} .mp-ch:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.mp-ch.is-no{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;opacity:.75;}
+.mp-ch.is-ok{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good);} .mp-ch:disabled{cursor:default;} .mp-done .mp-ch.is-out{display:none;}
+.mp-ch sup{line-height:0;font-size:.72em;}
+.mp-msg .tk2-ok-t{margin:0;}
+.mp-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.mp-sol sup{line-height:0;font-size:.72em;}
+.mp-act .tk2-btn{align-self:stretch;} .mp-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.mp-ref p{margin:8px 0 10px;} .mp-ref h3{margin:16px 0 8px;} .mp-ref sup,.mp-ref sub{line-height:0;font-size:.7em;}
+@media (min-width:1000px){ .ls-root .mp-scene{min-height:460px;} }
+/* a phone on its side: fitHeight() shortens the picture so that all of it is on the screen */
+@media (max-height:640px) and (orientation:landscape){ .ls-root .mp-scene,.mp-scene{min-height:0;} }
+.mp-scene.is-narrow{border-radius:14px;}
+.is-narrow .mp-tk,.is-narrow .mp-tt,.is-narrow .mp-en{font-size:12.5px;} .is-narrow .mp-zs{font-size:11.5px;}
+.is-narrow .mp-key{gap:2px 7px;max-width:none;flex-wrap:nowrap;white-space:nowrap;padding:2px 8px;font-size:11.5px;}
+.is-tiny .mp-key{gap:2px 5px;padding:2px 6px;font-size:10.5px;}
+.is-short .mp-key{gap:2px 7px;flex-wrap:nowrap;white-space:nowrap;max-width:none;padding:1px 8px;font-size:11px;}
+@media (max-width:860px){ .mp-long{display:none;} .mp-short{display:inline;} .mp-p,.mp-c{padding:0 11px;font-size:13px;} .mp-ko-t{width:100%;margin:0;} }
+@media (max-width:640px){ .mp-stage .tk2-cause{min-height:84px;} }
+/* a phone on its side: the dock goes under the stage instead of beside it */
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* Check must never be hidden in the stage's scroll box on a small laptop (tools-v2 known fault) */
+@media (min-width:1000px){ .ls-root.tk2 .ls-stage{max-height:none;} }

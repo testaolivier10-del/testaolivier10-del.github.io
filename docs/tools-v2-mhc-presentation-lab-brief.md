@@ -1,0 +1,96 @@
+# MHC Presentation Lab (Immunology, third tool, Premium)
+
+Built 2026-12-31 under `docs/tools-v2-standard.md` (all 15 rules and the Test yourself map) and the plan in
+`docs/college-courses-3-tools/immunology.md`, pick 3. Topic `class-i-presentation`; also `class-ii-presentation`,
+`mhc-restriction`, `mhc-class-i-ii-structure`.
+
+**One idea.** Where a protein was made decides which class carries it, and the groove decides which pieces fit.
+
+Files: `immunology/assets/tools/mhc-presentation-lab.js` and `.css`, `immunology/assets/tools/math/mhc-presentation-lab.js`,
+`immunology/data/tools/mhc-presentation-lab.json`, `scripts/lib/immunology-tool-checks/mhc-presentation-lab.mjs`,
+`scripts/test/immunology-tool-mhc-presentation-lab.test.mjs`, one entry in `immunology/data/pages.json`.
+
+## Rule 10: the best existing versions, opened and used
+
+a. **Opened and driven in the cloud browser**, 2026-12-31:
+1. `mysimulator.uk` **Antigen Presentation & T-cell Priming** (3D, Three.js): five stages stepped with Next, two
+   sliders (TCR-MHC-peptide match, costimulatory signal), stage stats and long essays beside the scene.
+2. `heyprof.app` **Antigen & antibody**: drag an antibody onto an antigen, only the matching shape docks, with a
+   "fits" badge.
+3. Nothing else: the NC State 3D-printed MHC array (Harris 2022) is plastic with STL files, not a page, and
+   `mysimulator.uk`'s own search over 54,333 simulations returns **0 results** for V(D)J and nothing for MHC loading
+   beyond the one above.
+b. **Smart, and taken:** the first names its two signals in plain words and keeps one stage on screen at a time; the
+   second makes the first move obvious in a second, and gives a verdict with no numbers. Both are honest that peptide
+   editing is quality control.
+c. **Fixed here:** in the first, nothing the student does changes the biology, the sliders only recolor the
+   narration, class I against class II is in prose only, and the scene is a glowing abstract blob under walls of
+   text. In the second, fit is a shape, which at college level is the misconception, not the lesson. Neither shows
+   where a route can break.
+d. **Ours:** the student drags the protein itself between the cytosol and the outside and watches the whole route
+   follow, then takes a part out and sees the traffic stop at exactly that step with the pieces piling up in front
+   of it, while the other route runs on.
+
+## The picture
+
+One cell cut open on a `LevlFx.canvas` over the SVG that holds the plot: the outside band at the top with a CD8 and
+a CD4 T cell waiting, a waving bilayer with its heads, the cytosol with drifting granules and a nucleus filling the
+bottom, an ER lumen across the middle, and an acid endosome on the right. The class I route runs up the left
+(protein, proteasome barrel, TAP in the ER membrane, a class I molecule folding with its small partner); the class II
+route up the right (cathepsins in the endosome, class II with its cover, HLA-DM). **Both routes are always drawn**,
+the one this protein is not taking at 40% opacity, so neither half of the picture is ever empty. Beside it, the
+complexes of each class at the surface hour by hour.
+
+**Main control:** the protein itself, dragged between three stops (made here, taken in, taken in by a dendritic
+cell). **Secondary, grouped and quiet:** six "take a part out" chips and one "add a ready-cut peptide". Six preset
+cases. A player and a time handle on the graph.
+
+## The model (`ImmMath.mhcPresentationLab`)
+
+Two chains of pools stepped every 0.05 h for a day. Each station has one rate; taking its part out sets that rate to
+zero, so the pool in front rises and nothing comes out behind. Sourced numbers, all on "?":
+- **Supply** is the course notes' own worked problem: 4,000 copies a minute, a quarter destroyed at once, one in
+  2,000 destroyed copies giving a peptide, so **30 complexes in the first hour** (checked in the test).
+- **Anchors**: measured relative binding values for HLA-A\*02:01 from a positional scanning library, affinity
+  readout (Rasmussen et al., *J Immunol* 2014;193(10):4790, Table I, opened and copied: P2 M 6.9, L 5.0; P9 V 8.4,
+  L 2.7, I 2.5, M 2.1; AP values 64 and 74 mark the two anchors). The paper's own rule is used: RB above 2 favored,
+  below 0.5 turned away. The course notes' four-peptide worked problem comes out right with this table, including
+  "TLPHQEAGL may bind, perhaps less well".
+- The two routes, the parts and what each one's loss costs, the three mice and the ready-cut peptide test, an empty
+  class I falling apart within minutes, class II stable for days, lengths 8 to 10 and 13 to 25, TAP 8 to 16,
+  the H-2 strains, and specific killing: the course notes.
+- **Chosen, not measured** (named on "?"): the rate of each step, what a swallowed load supplies, the cross-presented
+  share (15%), how many complexes a T cell needs (20), and the HLA-B\*27:05 and class II grooves, which follow the
+  notes' rule and carry no measured table.
+
+## Test yourself (eight kinds, generated)
+
+`route` (which class, which T cell, with cross-presentation), `mice` (the notes' three mice, and the test that tells
+TAP from beta-2 microglobulin), `anchors` (four generated peptides graded on the measured table), `windows`
+(N - k + 1), `restrict` (a killing pattern, with the spared target that carries everything but the restricting
+molecule), `killing` (specific killing with the leak taken off both numbers), `shown` (the supply problem), `parts`
+(nine recall variants on the slips the notes name). Each question's picture is drawn so that it never shows the
+answer to its own question.
+
+## Checks
+
+`node --test scripts/test/immunology-tool-mhc-presentation-lab.test.mjs`: 11 tests, all passing, including the model
+against every cited number and 300 seeded problems of all eight kinds re-solved with separate code.
+`node scripts/check-immunology-content.mjs`: 0 failing. Screenshots at 390, 768 and 1440 in light and dark, looked
+at, plus reduced motion and the "?" sheet: no console errors, nothing overflowing, no touching labels.
+
+## Decisions made for the owner (also one line each in `docs/tools-v2-owner-log.md`)
+
+- Both routes are drawn at all times, the inactive one quiet, instead of hiding it: otherwise half the picture is empty.
+- Six "take a part out" chips rather than a dropdown: they are one idea and discoverable; cathepsins are included so
+  that the class II route can break in front of its own step.
+- The dial has three stops, with cross-presentation as the third, rather than a separate tab.
+- `parts` is the shallowest kind (nine variants). Everything else has hundreds.
+
+## Weak points for the reviewer
+
+- The pipeline rates are invented; the shapes of the two curves are therefore illustrative, and only the supply
+  arithmetic and the anchor table are measured.
+- A phone on its side (390 x 844 rotated, 844 x 390) was checked through `fitHeight`, but only with the browser's
+  own emulation.
+- The first cue sits over the bottom-left of the picture until the first drag.
