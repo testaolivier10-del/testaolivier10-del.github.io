@@ -30,3 +30,8 @@
 - 21.4 set 3 (estradiol patches, rewritten): that progesterone blocks the surge mostly through the brain rests on a rat paper. A physiologist should read items 8 to 10.
 - 22.7 heart failure: "all proven to help" replaces "lengthen life" for four drug groups, since no page opened gave deaths by group. Restore it with a guideline at hand.
 - 21.5 preeclampsia limits (140/90 after week 20) and 19.3 order of the defenses against low glucose: health facts, no source opened.
+
+## General Biology chapters 17 to 23 (source check, 2026-12-31)
+- 17.2 gecko set: sea level about 120 m lower 20,000 years ago. The keys use it and no source was opened.
+- 20.3 worked problem: *P. falciparum* has 14 chromosomes. No source was opened.
+- 19.5 lesson: who first gave *Shigella* its four resistance genes. The hook now only says that the package can pass between species.
