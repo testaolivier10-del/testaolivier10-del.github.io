@@ -194,8 +194,8 @@
       else if(q && q.p.type === 'fail') A.tags.push(pill(b, g.px1 - 10, g.cy - 20, 'claim: ' + num(k.L), P.paper, P.rail, P.rail, 'r'));
       // the gate's distance, the same on both sides
       if(A.gate > 0.5){ var ry = g.rail + 24, w0 = a0 - x1; if(w0 > 40 && x1 > g.px0 - 6){ b.strokeStyle = '#fff'; b.lineWidth = 2.6; b.beginPath(); b.moveTo(x1 + 3, ry); b.lineTo(a0 - 3, ry); b.moveTo(x1 + 10, ry - 5); b.lineTo(x1 + 3, ry); b.lineTo(x1 + 10, ry + 5); b.moveTo(a0 - 10, ry - 5); b.lineTo(a0 - 3, ry); b.lineTo(a0 - 10, ry + 5); b.stroke(); txt(b, (x1 + a0) / 2, ry, 'δ', { s: big + 4, w: 900, fg: '#fff', halo: '#7A4A1C' }); }
-        if(q) A.tags.push(pill(b, x2, g.rail + 26, letters() ? 'δ' : 'δ = ' + num(A.d, q.p.type === 'graph' ? 2 : X.places(A.d)), '#fff', '#8A3A05', '#C25A0A')); }
-      txt(b, g.px1 + (g.nar ? 2 : 14), g.rail + (g.nar ? 26 : 24), 'x', { s: big + 2, w: 900, fg: '#fff', halo: '#7A4A1C', al: 'right' }); txt(b, g.nar ? g.px0 - 8 : g.px0 - 13, g.py0 - (g.nar ? 1 : 2), 'f(x)', { s: big, w: 900, fg: P.tk, halo: P.halo, al: 'right' });
+        if(q) A.tags.push(pill(b, x2, g.rail + 26, letters() ? 'δ' : q.over ? 'δ = ' + num(q.over) + ' →' : 'δ = ' + num(A.d, q.p.type === 'graph' ? 2 : X.places(A.d)), '#fff', '#8A3A05', '#C25A0A')); }
+      if(!(A.gate > 0.5 && x2 > g.px1 - 66)) txt(b, g.px1 + (g.nar ? 2 : 14), g.rail + (g.nar ? 26 : 24), 'x', { s: big + 2, w: 900, fg: '#fff', halo: '#7A4A1C', al: 'right' }); txt(b, g.nar ? g.px0 - 8 : g.px0 - 13, g.py0 - (g.nar ? 1 : 2), 'f(x)', { s: big, w: 900, fg: P.tk, halo: P.halo, al: 'right' });
     }
 
     /* ---- words */
@@ -228,9 +228,9 @@
     /* ================================================================ Test yourself, on the same picture */
     var quiz = Q.make({ slug: SLUG, s: s, X: X, below: below, narrow: narrow,
       open: function(q){ S.q = q; q.d = null; fresh = true; G = null; layout(true); change(true); A.gate = want().gate; run(); },
-      touched: function(q){ q.d = null; change(); },
-      tried: function(q, v){ var p = q.p; if(/graph|algebra/.test(p.type) && v.v > 0){ q.d = Math.min(v.v, viewOf(p).hx * 0.96); A.d = Math.min(A.d, q.d); q.show = true; change(); see(); return true; } return false; },
-      done: function(q){ q.d = q.p.keyd; q.show = true; change(); see(); } });
+      touched: function(q){ q.d = null; q.over = 0; change(); },
+      tried: function(q, v){ var p = q.p; if(/graph|algebra/.test(p.type) && v.v > 0){ q.d = Math.min(v.v, viewOf(p).hx * 0.96); q.over = v.v > q.d ? v.v : 0; A.d = Math.min(A.d, q.d); q.show = true; change(); see(); return true; } return false; },
+      done: function(q){ q.over = 0; q.d = q.p.keyd; q.show = true; change(); see(); } });
     function see(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
 
     function go(m, user){

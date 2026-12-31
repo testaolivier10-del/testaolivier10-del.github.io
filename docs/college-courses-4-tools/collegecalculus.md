@@ -5,8 +5,8 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 ## Status (builder and reviewer write one line per tool)
 | Tool | State | Brief |
 |---|---|---|
-| `epsilon-delta-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-epsilon-delta-lab-brief.md` |
-| `shells-washers-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-shells-washers-lab-brief.md` |
+| `epsilon-delta-lab` | Built and reviewed 2026-12-30: PASS | `docs/tools-v2-epsilon-delta-lab-brief.md` |
+| `shells-washers-lab` | Built and reviewed 2026-12-30: PASS | `docs/tools-v2-shells-washers-lab-brief.md` |
 | `mixing-tank-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-mixing-tank-lab-brief.md` |
 | `slice-force-lab` (shown as Slice and Add Lab) | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-slice-force-lab-brief.md` |
 | `surface-slices-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-surface-slices-lab-brief.md` |

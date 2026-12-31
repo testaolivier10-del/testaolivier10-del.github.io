@@ -57,7 +57,8 @@ function recheck(X, p, w, errs) {
     if (p.answer !== key) bad(`key ${p.answer}, solved ${key}`); if (key !== 'same' && Math.max(u, v) / Math.min(u, v) < 1.15) bad('too close to call');
   } else if (p.type === 'claim') {
     const n = p.nut, one = n && f.n[n]; let key;
-    if (p.id === 'good' || p.id === 'high') key = CLAIM[p.id](percentOf(n, one)) ? 'yes' : 'no'; else if (p.id === 'lowna') key = one <= 140 ? 'yes' : 'no'; else if (p.id === 'freesug') key = one < 0.5 ? 'yes' : 'no'; else if (p.id === 'lowfat') key = one <= 3 ? 'yes' : 'no'; else if (p.id === 'reduced') key = one <= 0.75 * p.reg ? 'yes' : 'no'; else key = 'none';
+    if (p.food.kcal < 9 * (p.food.n.fat || 0) + 4 * (p.food.n.sugar || 0) - 6) bad('the Calories are fewer than its fat and sugars give'); // 21 CFR 101.61 and 101.62: a serving of 30 g or less must also meet the limit in 50 g
+    if (p.id === 'good' || p.id === 'high') key = CLAIM[p.id](percentOf(n, one)) ? 'yes' : 'no'; else if (p.id === 'lowna') key = one <= 140 && (p.food.per > 30 || one * 50 / p.food.per <= 140) ? 'yes' : 'no'; else if (p.id === 'freesug') key = one < 0.5 ? 'yes' : 'no'; else if (p.id === 'lowfat') key = one <= 3 && (p.food.per > 30 || one * 50 / p.food.per <= 3) ? 'yes' : 'no'; else if (p.id === 'reduced') key = one <= 0.75 * p.reg ? 'yes' : 'no'; else key = 'none';
     if (p.answer !== key) bad(`"${p.claim}" key ${p.answer}, solved ${key}`); if (!p.text.includes(p.claim)) bad('the claim is not in the question');
   } else if (p.type === 'make') {
     const top = Math.min(f.sv, 5); if (!near(p.n / f.step, Math.round(p.n / f.step)) || p.n > top + 1e-9) bad(`${p.n} servings cannot be served`); let ways = 0;

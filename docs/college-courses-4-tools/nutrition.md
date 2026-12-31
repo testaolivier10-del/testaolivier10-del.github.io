@@ -7,8 +7,8 @@ sets a target, ranks bodies, or counts calories.
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| `food-label-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-food-label-lab-brief.md`) |
-| `requirement-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-requirement-lab-brief.md`) |
+| `food-label-lab` | Built and reviewed 2026-12-30: PASS (`docs/tools-v2-food-label-lab-brief.md`) |
+| `requirement-lab` | Built and reviewed 2026-12-30: PASS (`docs/tools-v2-requirement-lab-brief.md`) |
 | `risk-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-risk-lab-brief.md`) |
 | `confounder-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-confounder-lab-brief.md`) |
 

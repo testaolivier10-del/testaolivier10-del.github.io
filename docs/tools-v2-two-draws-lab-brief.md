@@ -1,7 +1,7 @@
 # Tools v2: Introductory Psychology Two Draws Lab (brief and build notes)
 
 Status file for `intropsychology/tools/two-draws-lab.html` (Chapter 2, topic experimental-design, also sampling-people; Premium). Standard:
-`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 2. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 2. Built 2026-12-30; reviewed 2026-12-30: PASS (see below).
 
 ## The one main idea
 **Chance at the front door decides who the result is about. Chance at the inner door decides if you may say cause.**
@@ -45,6 +45,13 @@ presets: the four settings and "10 people" are the plan's five presets. No cours
 - `scripts/tools-v2/two-draws-lab-sweep.mjs`: 320, 390, 768, 1024, 1440, a phone on its side (844 and 667), dark, reduced motion: both doors in every order, quick taps, keys, ten people, 100
   runs, each kind of problem. No page errors, no sideways scroll, no verdict while people walk; the gap of the people drawn in the rooms is the gap that is written.
 - Looked at: 390, 768, 1440, light and dark (also 320 and 1024).
+
+## Independent review (2026-12-30): PASS, after two small fixes by the reviewer
+- Opened at 390, 768 and 1440, light and dark between them, beside the flagship: real drags or taps, the tour, "?", every kind of problem blank, wrong and right. No page errors. All four settings of the doors, 10 people, 100 runs, a door set right in Fix the study.
+- Model redone with a separate simulation (4,000 studies a setting: 4.0, 10.9, 5.9 and 10.8 for 60 people, as the tool) and every problem worked out again person by person or from the words: 4,000 of each of the six kinds, 0 wrong keys.
+- Fixed: "One visitor an hour" is not a random sample of visitors (quiet hours count too much); it now draws from the whole year. After 100 runs the sentence called an average of +3.7 "what the course does" beside a town value of +4.0; it now says close to +4.0.
+- Source checked in the excerpts of the ICOTS10 paper and its poster: 125 students, 40.0% before (14.4% after) on what assignment is for, and 9.6% before and 23.2% after on "cannot generalize". Both figures match; the paper itself was not read in full.
+- Not blocking: Which draws were random and What may we conclude have 80 texts each; on a small phone the ruler needs a short scroll.
 
 ## Open
 - No real phone, screen reader or student. On a phone the picture is about 660 px tall, so the ruler and signs need a short scroll on small ones.

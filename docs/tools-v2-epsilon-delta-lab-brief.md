@@ -1,7 +1,7 @@
 # Tools v2: Calculus Epsilon-Delta Lab (brief and build notes)
 
 Status file for `collegecalculus/tools/epsilon-delta-lab.html` (chapter `limits`, topic `epsilon-delta`). Free. Standard: `docs/tools-v2-standard.md`; plan and evidence:
-`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; waiting for the independent review.
+`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; reviewed 2026-12-30: PASS (see below).
 
 ## The one main idea
 **The allowed error comes first; then you answer with a distance that keeps the curve inside it.**
@@ -47,6 +47,13 @@ inequalities are strict). A claim exactly ε away is decided by the direction of
 - `scripts/tools-v2/ccl-tools-sweep.mjs`: 3,276 drawn states at 320 to 1920 and 844 by 390, light and dark: no label over another or over the knob, nothing outside, no sideways scroll, no
   console errors. Mouse drag, left door, keys, Undo, all nine demands. Looked at 390, 768, 1024 and 1440, light and dark.
 - Frames while dragging: 17 ms at 390, 17 (95th percentile 33) at 1440, without a graphics chip.
+
+## Independent review (2026-12-30): PASS, after two small fixes by the reviewer
+- Opened at 390, 768 and 1440, light and dark between them, beside the flagship: real drags or taps, the tour, "?", every kind of problem blank, wrong and right. No page errors. All six curves and four demands each were stepped through; the sentence matches the picture. All 15 rules hold.
+- Model redone with separate code that reads the printed question and searches for δ: 2,000 problems of each of the seven kinds, 0 wrong keys. An exact answer cut short (0.187 for 0.1875) is answered with "Close. Give one more decimal", not a plain wrong.
+- Fixed: a typed δ wider than the picture was drawn at the edge and labeled with the edge's number; the label now gives the typed number and an arrow. The x of the axis no longer sits under the δ label at the right end.
+- Sources opened: Adiredja 2016 (18 students, "ε is given") and Beynon and Zollman 2015 (6 of 22). Both match.
+- Sweep at 390 and 1440 after the fixes: 936 states, 0 problems. Not blocking: thin on a real phone and on a phone on its side; Largest δ from a graph has about 300 problems and the bound kind about 250.
 
 ## Open
 - On a phone on its side the scene is taller than the screen; the first cue points at a part of the door that is on the first screen.

@@ -1,7 +1,7 @@
 # Tools v2: Nutrition Requirement Lab (brief and build notes)
 
 Status file for `nutrition/tools/requirement-lab.html` (Chapter 2, topic dietary-reference-intakes, Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-4-tools/nutrition.md`. Built 2026-12-30; waiting for the independent review.
+Plan and evidence: `docs/college-courses-4-tools/nutrition.md`. Built 2026-12-30; reviewed 2026-12-30: PASS (see below).
 
 ## The one main idea
 **Needs differ, so one amount is enough for some people and not for others. That is what EAR and RDA say, and why a group is judged with the EAR.**
@@ -43,6 +43,12 @@ yourself (on the picture). People and surveys are invented; standards are real. 
 - Counts at every stop against a separate normal curve; the group counts against 60,000 people drawn at random; 1,500 problems of each kind solved again from the question.
 - Chrome: real drag to both ends (the knob stays under the finger although the ruler is squeezed), keys, every kind wrong then right, "?", reduced motion. Looked at 390, 768, 1024, 1440, both themes,
   320, and phones on their side. No errors, no sideways scroll.
+
+## Independent review (2026-12-30): PASS, nothing to fix
+- Opened at 390, 768 and 1440, light and dark between them, beside the flagship: real drags or taps, the tour, "?", every kind of problem blank, wrong and right. No page errors. All five nutrients to both ends, the group tab, and four Set it yourself problems at each width by drag and keys.
+- Model redone with a separate normal curve: 4,000 problems of each of the seven kinds. Six kinds were solved again; Mend the claim was read, not computed. No wrong keys. The group counts were compared with 200,000 random people a nutrient (short 31.5, 31.0, 25.2 and 29.5% against 32, 31, 25 and 30 drawn).
+- Sources opened: the EAR table (NBK545442), iron table I-4 (NBK222300, every percentile matches), the conditions of the EAR method with iron as the exception (NBK222898), and the RDA and UL of vitamin C, zinc, copper and iron at NIH ODS. The other RDAs and ULs were compared with the reviewer's own list only, because the table did not load.
+- Not blocking: thin evidence that students struggle; Set the line on the group tab always ends at the EAR.
 
 ## Open
 - The student evidence is thin. On phones the people are small: the shirt color carries the idea, the glass does not.

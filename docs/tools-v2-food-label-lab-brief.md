@@ -1,8 +1,7 @@
 # Tools v2: Nutrition Food Label Lab (brief and build notes)
 
 Status file for `nutrition/tools/food-label-lab.html` (Chapter 2, topic nutrition-facts-label, also label-claims; free: the course's first
-tool). Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/nutrition.md`. Built 2026-12-30; waiting for
-the independent review.
+tool). Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/nutrition.md`. Built 2026-12-30; reviewed 2026-12-30: PASS (see below).
 
 ## The one main idea
 **Every number on a label is for one serving, so the amount and the serving size come first.**
@@ -48,6 +47,15 @@ fills, or the two foods come to one weight.
 - Validator with its own Daily Values and rounding; 6,000 problems of each kind solved again from the label, none wrong; keys not lopsided.
 - Chrome: real drag to both ends, keys, every food and pair, every kind wrong then right (the one set on the picture was opened and its blank check seen, not completed) (1440 dark, 768 and 390 light), "?", the tour, reduced motion. Looked at
   390, 768, 1024, 1440 and 1920, both themes, 320 and 360, and phones on their side (844 by 390, 667 by 375). No errors, no sideways scroll.
+
+## Independent review (2026-12-30): PASS, after the reviewer's fixes below (two of them about content)
+- Opened at 390, 768 and 1440, light and dark between them, beside the flagship: real drags or taps, the tour, "?", every kind of problem blank, wrong and right. No page errors. All four foods and three pairs to both ends.
+- **Serve it yourself, which the builder had not completed:** six problems at each of the three widths (18 runs) served by dragging the knob, first a wrong amount, then the right one. The wrong one is named with what it holds, the right one is taken, at all three widths.
+- Model redone from the words and the printed label with its own Daily Values and rounding: 4,000 problems of each of the seven kinds, 0 wrong keys. (My strict test refused 12 answers as too loose: 0.4 mg of iron also takes 0.42. That is meant.)
+- Fixed, content: a serving of 30 g or less must meet "low sodium" and "low fat" in 50 g as well (21 CFR 101.61 and 101.62), so crackers and popcorn could be called right when the law says no. Such cases are left out, "?" says so, and the validator checks it. Some labels had fewer Calories than their own fat and sugars give; Calories now follow from the label. "Good source" and "high" are asked only where the printed and the exact percent agree.
+- Fixed, picture: the knob covered "whole bottle"; the slip cut off 132% on a phone; two amounts touched on the scales; words cut off at 320.
+- Sources opened: 21 CFR 101.9, 101.12, 101.61, 101.62 and Persoskie 2017. All match. The FDA questions and answers on rounding calcium and iron were not opened.
+- Not blocking: at 320 the ice cream label says "Added" for added sugars; the line under the picture starts below a phone's first screen.
 
 ## Open
 - On a phone the line under the picture starts below the first screen; the slip on the picture says the same numbers.

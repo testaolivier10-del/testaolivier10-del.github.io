@@ -146,7 +146,7 @@
       b.restore();
       // numbers
       for(i = Math.ceil(g.Xi(B[0] + 12) / sx); i * sx < g.Xi(B[2] - 12); i++) if(i && !(ho === false && Math.abs(g.X(i * sx) - q0[0]) < 18)) txt(b, g.X(i * sx), clamp(g.Y(0) + (A0.d === 'h' && A0.c === 0 ? 15 : 12), B[1] + 8, B[3] - 8), num(i * sx, 3), { s: fs, w: 700, halo: P.paper });
-      for(i = Math.ceil(g.Yi(B[3] - 10) / sy); i * sy < g.Yi(B[1] + 20); i++) if(i && !(ho && Math.abs(g.Y(i * sy) - q0[1]) < 14)) txt(b, clamp(g.X(0) - (A0.d === 'v' && A0.c === 0 ? 10 : 7), B[0] + 18, B[2]), g.Y(i * sy), num(i * sy, 3), { s: fs, w: 700, al: 'right', halo: P.paper });
+      for(i = Math.ceil(g.Yi(B[3] - 10) / sy); i * sy < g.Yi(B[1] + 20); i++) if(i && !(ho && Math.abs(g.Y(i * sy) - q0[1]) < 14) && !(!ho && A0.c && g.Y(i * sy) > B[3] - 32 && Math.abs(g.X(0) - q0[0]) < 80)) txt(b, clamp(g.X(0) - (A0.d === 'v' && A0.c === 0 ? 10 : 7), B[0] + 18, B[2]), g.Y(i * sy), num(i * sy, 3), { s: fs, w: 700, al: 'right', halo: P.paper });
       if(!S.q){ var kn = W0(); A.tags.push([kn[0] - 21, kn[1] - 21, 42, 42, 'knob']); } // labels keep clear of the knob
       if(A0.c !== 0){ var at = (ho ? 'y = ' : 'x = ') + num(A0.c); if(ho) pill(b, B[2] - (g.nar ? 60 : 76), q0[1], at, '#55656F', B, { fg: '#26343D' }); else pill(b, q0[0], B[3] - (g.nar ? 14 : 18), at, '#55656F', B, { fg: '#26343D' }); }
       if(!strip) return;

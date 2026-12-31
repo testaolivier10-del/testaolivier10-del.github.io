@@ -1,7 +1,7 @@
 # Tools v2: Calculus Shells and Washers Lab (brief and build notes)
 
 Status file for `collegecalculus/tools/shells-washers-lab.html` (chapter `area-volume`, topic `choosing-volume-method`). Premium. Standard: `docs/tools-v2-standard.md`; plan and evidence:
-`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; waiting for the independent review.
+`docs/college-courses-4-tools/collegecalculus.md`. Built 2026-12-30; reviewed 2026-12-30: PASS (see below).
 
 ## The one main idea
 **The direction of the strip decides: pointing at the axis it sweeps a washer, along it a shell, and both give one volume.**
@@ -47,6 +47,13 @@ fractions of π. Where a way has no formula its ends are found by search.
 - `scripts/tools-v2/ccl-tools-sweep.mjs`: 4,592 drawn states at 320 to 1920 and 844 by 390, light and dark: no label over another or over the knob, no sideways scroll, no console errors. Drag,
   keys, turn, unroll, build, Undo by script. Looked at 390, 768, 1024 and 1440, light and dark.
 - Frames without a graphics chip: 17 ms at 390 while dragging; at 1440 17 (95th percentile 33) while dragging, 33 (50) while building.
+
+## Independent review (2026-12-30): PASS, after one small fix by the reviewer
+- Opened at 390, 768 and 1440, light and dark between them, beside the flagship: real drags or taps, the tour, "?", every kind of problem blank, wrong and right. No page errors. Every region and axis both ways at 1440; five solids built both ways and the two volumes agree.
+- Model redone from the printed words and TeX with separate integration: 2,000 problems of each of the six kinds, every option of Pick the integral worked out, 0 wrong keys. The volume π/105 accepts 0.0302 for 0.0299: that is the promised three decimals.
+- Fixed: with the axis at x = −1 the label of the rod sat on a number of the scale on a phone.
+- Sources opened: Connon 1996 (five students) and Bresock 2022 (ten). Both match; small samples.
+- Sweep at 390 and 1440 after the fix: 1,312 states, 0 problems. Not blocking: Which strip is easiest has about 215 problems; a slow laptop was not tried.
 
 ## Open
 - On a phone on its side the picture is taller than the first screen; the strip is on it, its knob one short scroll down.

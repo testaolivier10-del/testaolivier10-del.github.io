@@ -1,8 +1,7 @@
 # Tools v2: Introductory Psychology Third Variable Lab (brief and build notes)
 
 Status file for `intropsychology/tools/third-variable-lab.html` (Chapter 2, topic correlational-research, free: the course's first tool).
-Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 1. Built 2026-12-30; waiting for
-the independent review.
+Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 1. Built 2026-12-30; reviewed 2026-12-30: PASS (see below).
 
 ## The one main idea
 **One cloud of dots can come from three stories. Hold the third thing still and see which survives.**
@@ -52,6 +51,13 @@ is a question now. Fires got a real effect of engines, since "engines do nothing
 - `scripts/tools-v2/third-variable-lab-sweep.mjs`: 320, 390, 768, 1024, 1440, a phone on its side (844 and 667), dark, reduced motion: real drags, arrow keys, each kind wrong
   then right. No page errors, no sideways scroll, no verdict while things still move.
 - Looked at beside the flagship's level: 390, 768, 1440, light and dark.
+
+## Independent review (2026-12-30): PASS, after one small fix by the reviewer
+- Opened at 390, 768 and 1440, light and dark between them, beside the flagship: real drags or taps, the tour, "?", every kind of problem blank, wrong and right. No page errors. Each of the five cases at both ends of the gate and with the coin; signs, sentence and r agree, also midway.
+- Model redone from the drawn dots (r, the partial correlation, the gap between heads and tails) and from the words: 3,000 problems of each of the six kinds, 0 wrong keys.
+- Fixed: plural names took a singular verb ("bakeries follows", "short breaks changes").
+- Source opened: Seifert and others 2021. 97 students, 48%, 63%, 37% and 28% falling to 7% all match.
+- Not blocking: Name the third variable has 112 problems, Pick the next step few different claims; on a phone the first cue hides part of r until the first drag.
 
 ## Open
 - No real phone, screen reader or student. On a phone the first cue covers the end of the "up" label until the first drag.
