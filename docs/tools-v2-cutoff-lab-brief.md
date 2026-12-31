@@ -46,3 +46,14 @@ Counts, rates, curve and area all come from the same people. Tested against the 
 ## Files
 `biostatistics/assets/tools/cutoff-lab.js`, `.css`, `math/cutoff-lab.js`, `biostatistics/data/tools/cutoff-lab.json`, `scripts/lib/biostatistics-tool-checks/cutoff-lab.mjs`,
 `scripts/test/biostatistics-tool-cutoff-lab.test.mjs`, `scripts/tools-v2/cutoff-lab-sweep.mjs`, `assets/covers/tools/biostatistics/cutoff-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+By an agent that did not build it, in Chrome at 390 (touch, light and dark), 768, 1024 and 1440.
+- **Model redone** with separate code: the areas of the five tests from all 2,500 pairs (0.50, 0.68, 0.84, 0.93, 0.98), counts, rates, ratios and chances after a result.
+- **4,000 problems, 500 of each kind, solved from their words and from the people on the floor.** For *Set the rope* every place was tried: all that meet the words are accepted, no other. Two faults, both fixed:
+  - *After a result*: 7 of 500 refused an honest whole percent (17 for 17.4), because the key came from the unrounded ratio and not from the one in the question.
+  - *Rope and curve*: 24 of 500 told the student "too far to the left" of a point that lies straight below or above. The words now say which way it is off.
+  After that: 0 wrong.
+- **Fixed:** the brass balls of the rope stood behind the words of both lanes when the rope was low.
+- `cutoff-lab-sweep.mjs` after the fixes: 390 and 1440, and 768 and 1024 dark with reduced motion, 1,636 checks each, 0 problems. The 8 tests pass. Tour, touch drag of the rope itself and dark looked at.
+- The picture is at the level of the flagship: people who can be counted, mistakes marked on them, the curve drawn by the rope.
