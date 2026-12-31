@@ -6,7 +6,7 @@ Every patient is invented and says so. No tool asks for the reader's own numbers
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| 1 `blood-flow-lab` (free) | Built 2026-12-31, waiting for the independent review: `docs/tools-v2-blood-flow-lab-brief.md` |
+| 1 `blood-flow-lab` (free) | Built 2026-12-31. Independent review 2026-12-31: **PASS** (model and all nine problem kinds redone over 18,000 problems, 0 disagreements; two fixes by the reviewer: the first cue sat on a knob, and solving "set it on the picture" never said the answer was right): `docs/tools-v2-blood-flow-lab-brief.md` |
 | 4 `blood-pressure-lab` (Premium) | Built 2026-12-31, waiting for the independent review: `docs/tools-v2-blood-pressure-lab-brief.md` |
 | 2, 3, 5, 6, 7 | Planned |
 
