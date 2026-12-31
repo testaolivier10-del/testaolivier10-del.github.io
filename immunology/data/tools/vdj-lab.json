@@ -1,0 +1,18 @@
+{
+ "slug": "vdj-lab",
+ "kind": "simulator",
+ "topic": "rag-recombination",
+ "intro": "<p>The locus you were born with, drawn along its chromosome: V segments, D segments, J segments, the constant exons, and beside each one its recombination signal, a block of 7, a spacer of 12 or 23 base pairs, a block of 9. Tap one segment, then another. RAG holds one signal of each length and nothing else, so some pairs simply will not go. The ones that do go are cut, opened, trimmed, added to and sealed, and the seam that is left is the one part of the receptor that no inherited segment spells out.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>The 12/23 rule.</b> Every segment carries a signal, and its spacer is either 12 base pairs, about one turn of the helix, or 23, about two. RAG works on two signals at once and takes one of each. In the heavy chain locus V and J both carry a 23, so V to J is barred and the only legal route runs through a D, which carries a 12 on both sides. In the kappa locus V carries a 12 and J a 23, so V joins J directly.</p><p><b>The seam.</b> The cut leaves the coding ends as closed hairpins. Artemis opens each one a little off center, so the end gains a short palindrome of its own last bases: the P nucleotides. An end that was trimmed first shows none, because the palindrome was at the tip that was taken away. TdT then adds bases at random with no template, the N nucleotides, and ligase seals the joint. The DNA between the two segments leaves as a circle, carrying the signal joint, and a circle is never copied again.</p><p><b>Two in three fail.</b> Bases are read in threes, and the number at a seam is random, so it can leave 0, 1 or 2 over. Only a remainder of zero keeps the rest of the gene in frame. About one joint in three can be read through, and stop codons spoil some more, so one in three is an upper limit. A cell that fails can try its other chromosome, which is why about 5 in 9 get there in the end.</p>",
+ "contexts": [
+  { "id": "seam", "types": ["seam"], "topic": "receptor-diversity" },
+  { "id": "frame", "types": ["frame"], "topic": "receptor-diversity" },
+  { "id": "tries", "types": ["tries"], "topic": "receptor-diversity" },
+  { "id": "combos", "types": ["combos"], "topic": "vdj-gene-segments" },
+  { "id": "rule", "types": ["rule"], "topic": "rag-recombination" },
+  { "id": "left", "types": ["left"], "topic": "vdj-gene-segments" },
+  { "id": "trec", "types": ["trec"], "topic": "rag-recombination" },
+  { "id": "who", "types": ["who"], "topic": "rag-recombination" }
+ ]
+}
