@@ -1,0 +1,50 @@
+/* Acid-Base Lab (humanphysiology/assets/tools/acid-base-lab.js). OWNED BY THIS TOOL ONLY.
+   Teal is bicarbonate, slate blue is dissolved CO2, plum is the pH, green the healthy range. */
+.ab-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .ab-stage{flex:1;}
+.ab-stage [hidden]{display:none !important;}
+.ab-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#22313F;font-family:var(--font-ui);}
+.ab-svg{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.ab-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.ab-row{display:flex;flex-wrap:wrap;gap:8px;flex:none;} .ab-pre{display:flex;flex-wrap:wrap;gap:7px;}
+.ab-b{min-height:44px;padding:0 15px;margin:0;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:900 14.5px/1.1 var(--font-ui);cursor:pointer;touch-action:manipulation;} .ab-b:hover,.ab-h:hover{border-color:var(--cink);} .ab-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ab-b[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);color:var(--cink);}
+/* on the picture: hours or days, shown only where the kidneys are the ones answering */
+.ab-times{position:absolute;display:flex;gap:6px;z-index:3;} .ab-times[hidden]{display:none;}
+.ab-time{min-height:40px;padding:0 13px;margin:0;border:2px solid #5A6670;border-radius:999px;background:#fff;color:#22303A;font:900 13.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(10,20,30,.35);touch-action:manipulation;}
+.ab-time:hover{background:#EEF3F6;} .ab-time[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;} .ab-time:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #0B1B33;}
+/* the knob on its rail: white in both themes, as the picture keeps its colors */
+.ab-scene .ab-knob .tk2-dot{color:#145C4C;} .ab-scene .ab-knob .tk2-groove::before{background:rgba(255,246,230,.45);} .ab-scene .ab-knob .tk2-tag{background:#FFF6E6;color:#22303A;}
+/* Test yourself */
+.ab-num{display:flex;flex-direction:column;gap:5px;} .ab-l{font:800 14px var(--font-ui);color:var(--ink);}
+.ab-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.ab-in input{width:140px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.ab-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .ab-num.is-no input{border-color:var(--bad);} .ab-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.ab-q,.ab-form,.ab-msg,.ab-act{display:flex;flex-direction:column;gap:12px;}
+.ab-msg:empty,.ab-act:empty,.ab-sol:empty,.ab-q:empty,.ab-below:empty{display:none;}
+.ab-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.ab-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ab-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.ab-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.ab-op:hover{border-color:var(--cink);} .ab-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .ab-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.ab-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .ab-op input{color-scheme:dark;}
+.ab-op.is-no{border-color:var(--bad);} .ab-op.is-ok{border-color:var(--good);} .ab-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.ab-below .tk2-ok-t{margin-top:4px;} .ab-below .ab-msg:has(.tk2-ok-t) ~ .ab-form .ab-ops{display:none;}
+.ab-check{align-self:flex-start;min-width:130px;} .ab-check[hidden]{display:none;}
+.ab-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .ab-msg .tk2-ok-t{margin:0;}
+.ab-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.ab-act .tk2-btn{align-self:stretch;} .ab-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.ab-ref p{margin:0 0 10px;} .ab-ref h3{margin:16px 0 8px;}
+.ab-why{flex:none;min-height:112px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .ab-why .is-p{--cz-ink:#9B2457;} .ab-why .is-o{--cz-ink:#0F6B55;}
+:root[data-theme="dark"] .ab-why .is-p{--cz-ink:#FFA8C8;} :root[data-theme="dark"] .ab-why .is-o{--cz-ink:#7FE4C6;}
+@media (max-width:1279px) and (min-width:641px){ .ab-row{gap:6px;} .ab-pre{gap:5px;} .ab-b{padding:0 10px;font-size:13.5px;} }
+@media (min-width:1000px){ .ls-root .ab-scene{min-height:500px;} }
+@media (min-width:1000px) and (max-height:820px){ .ls-root .ab-scene{min-height:400px;} }
+@media (max-width:640px){
+  .ab-scene{border-radius:14px;min-height:0;} .ab-pre{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1 1 100%;} .ab-b{padding:4px 6px;font-size:13px;border-radius:14px;min-height:40px;} .ab-time{min-height:36px;padding:0 9px;font-size:12.5px;} .ab-why{min-height:150px;}
+}
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and four answers hid the Check button in it. */
+@media (max-width:999px){ .tk2-qs .ls-dock{max-height:none;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
