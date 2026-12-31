@@ -46,9 +46,10 @@
     /* ---- the cells of this sample, and what the gate holds */
     function list(){ return X.cells(st.id, st.id === 'control' && st.tube !== 'stained' ? st.tube : ''); }
     function spill(){ return st.id === 'spill' && !st.comp; }
-    function inside(){ return X.gated(list(), st.g, spill()); }
     function shown(){ return st.run >= 1 ? list().length : Math.round(list().length * st.run); }
-    function pIn(){ var l = list(); return l.length ? 100 * X.count(l, st.g, spill()) / l.length : 0; }
+    function got(){ return st.run >= 1 ? list() : list().slice(0, shown()); } // the cells that have passed the beam: the plots, the numbers and the words all count these
+    function inside(){ return X.gated(got(), st.g, spill()); }
+    function pIn(){ var l = got(); return l.length ? 100 * X.count(l, st.g, spill()) / l.length : 0; }
 
     /* ---- the controls */
     function row(label, title){ var r = el('div', 'fg-row'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', label); if(title) r.appendChild(el('span', 'fg-row-t', title)); ctl.appendChild(r); return r; }
@@ -176,7 +177,7 @@
       if(!G) return;
       if(G.plain){ var k = clamp(Math.min(G.W / 600, G.H / 420), 1, 1.6), g0 = G; G = { W: G.W / k, H: G.H / k, wide: G.wide, plain: true };
         gCv.innerHTML = '<g transform="scale(' + k.toFixed(3) + ')">' + drawQ(S.q.p, S.q.done) + '</g>'; G = g0; svg.setAttribute('aria-label', qAria(S.q.p)); return; }
-      var l = list(), ins = inside(), nIn = ins.length, n = l.length, o = '';
+      var l = got(), ins = inside(), nIn = ins.length, n = l.length, o = '';
       var q = X.quads(ins, 'CD4', st.yCh, st.cut, spill());
       var big = G.p1[3] > 190;
       o += axes(G.p1, 'lin', big ? 'forward scatter: size' : 'forward scatter', big ? 'side scatter: what is inside' : 'side scatter');
@@ -201,10 +202,11 @@
     }
     function words(n, nIn, q){
       var S2 = X.SAMPLES[st.id], pc = pIn(), both = q.xyP, name = gateName();
+      if(st.run < 1){ cause.say('The cells pass the beam one at a time, and each one becomes one dot.'); return; }
       if(!nIn){ cause.say('Your gate holds no cells, so there is nothing to take a percentage of. Drag it over one of the clouds.'); return; }
       var L = 'Your gate holds [[gate|' + X.com(nIn) + ' of the ' + X.com(n) + ' recorded cells]], which is ' + f1(Math.round(pc * 10) / 10) + '%' + (name ? ': ' + name : '') + '. ';
       if(st.tube === 'unstained') L += 'Nothing was stained, so every cell sits low on both axes. That is the light cells give off by themselves, and the line for positive has to go above it.';
-      else if(st.tube === 'isotype') L += 'The isotype control fits nothing on these cells, and it still sits [[warn|above the unstained cloud]]. Anything below that line is not positive, however many cells there are.';
+      else if(st.tube === 'isotype') L += 'The isotype control fits nothing on these cells, and it still sits [[warn|above the unstained cloud]]. The line for positive has to go above this cloud too: a cell inside it is not positive.';
       else if(spill()) L += 'With no compensation the CD4 detector also reads about ' + Math.round(P.SPILL * 100) + '% of the CD3 dye, so [[warn|' + f1(Math.round(both * 10) / 10) + '% of the gated cells look bright for both]]. Turn compensation on and that corner empties.';
       else if(st.cut < 250) L += 'Your line for positive sits [[warn|down among the control cells]], so ' + f1(Math.round((q.xnP + q.xyP) * 10) / 10) + '% now count as CD4 positive, many of them for no more than their own glow and antibody that stuck by chance.';
       else if(st.id === 'doublet' && st.yCh === 'CD19') L += '[[warn|' + f1(Math.round(both * 10) / 10) + '% of them are bright for CD4 and CD19 at once]], which no single cell is: those events are two cells that crossed the beam together.';
@@ -369,8 +371,8 @@
     var cue = K.cue(layer, { key: 'imm-fg', text: 'Drag a corner of the gate', side: 'above',
       at: function(){ return G && !G.plain ? [px(G.p1, st.g.x1), py(G.p1, st.g.y1) - 20] : [0, 0]; } });
     var tour = K.tour({ key: 'imm-fg', label: 'Show me how', steps: [
-      { id: 'gate', text: 'Drag a corner of the gate, or draw a new one anywhere on the first plot. The second plot shows only what the gate holds, and says so above it.', target: function(){ return kB.el; } },
-      { id: 'cut', text: 'Drag the crossed lines to move where positive starts. The cells do not change; only how many clear the line does.', target: function(){ return kC.el; } },
+      { id: 'gate', text: 'Drag a corner of the gate, or draw a new one anywhere on the first plot. The second plot shows only what the gate holds, and says so above it.', target: function(){ return kB.knob; } },
+      { id: 'cut', text: 'Drag the crossed lines to move where positive starts. The cells do not change; only how many clear the line does.', target: function(){ return kC.knob; } },
       { id: 'sample', text: 'The samples show what a gate can hide: a patient with few helper T cells, two cells stuck together, the control tubes, and two colors that spill into each other.', target: function(){ return pre; } }],
       onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ cue.hide(false); tour.start(true); }
@@ -455,7 +457,8 @@
         if(p.events){                                            // four pulses are given as numbers; the picture shows what the numbers mean
           var bb = pane[4], pu = function(x, w2, hh, c2, a2, h2){ return '<path d="M' + f1(x - w2) + ' ' + f1(bb.b) + 'C' + f1(x - w2 * 0.55) + ' ' + f1(bb.b) + ' ' + f1(x - w2 * 0.6) + ' ' + f1(bb.b - hh) + ' ' + f1(x) + ' ' + f1(bb.b - hh) + 'S' + f1(x + w2 * 0.55) + ' ' + f1(bb.b) + ' ' + f1(x + w2) + ' ' + f1(bb.b) + 'z" fill="' + c2 + '" fill-opacity=".3" stroke="' + c2 + '" stroke-width="3"/>' + tx(x, bb.b - hh * 0.35, a2, 'fg-tt', 'middle') + '<path d="M' + f1(x + w2 + 8) + ' ' + f1(bb.b) + 'V' + f1(bb.b - hh) + 'm-4 6l4 -6l4 6" fill="none" class="fg-ax"/>' + tx(x + w2 + 16, bb.b - hh * 0.5, h2, 'fg-tk'); };
           o += tx(pane[0] + 14, pane[1] + 22, 'a pulse: the signal while an event crosses the beam', 'fg-tt') + '<path d="M' + f1(bb.l) + ' ' + f1(bb.b) + 'H' + f1(bb.r) + '" class="fg-ax"/>' + tx((bb.l + bb.r) / 2, bb.b + 20, 'time', 'fg-al', 'middle');
-          o += pu(W * 0.42, W * 0.16, (bb.b - bb.t) * 0.72, C.CD4, 'area', 'height'); return o;
+          if(done) o += pu(W * 0.27, W * 0.1, (bb.b - bb.t) * 0.72, C.CD4, 'one cell', '') + pu(W * 0.68, W * 0.2, (bb.b - bb.t) * 0.72, POPC.doublet, 'two cells', ''); // the same height, twice the area
+          else o += pu(W * 0.42, W * 0.16, (bb.b - bb.t) * 0.72, C.CD4, 'area', 'height'); return o;
         }
         var l2 = X.cells('doublet'); o += qPlot(pane, 'lin', 'pulse area', 'pulse height');
         l2.forEach(function(c){ o += '<circle cx="' + f1(px(pane, c.fsc)) + '" cy="' + f1(py(pane, c.fscH)) + '" r="2.2" fill="' + (done && c.kind === 'doublet' ? POPC.doublet : C.dim) + '" opacity=".8"/>'; });
@@ -474,7 +477,7 @@
         return o;
       }
       // parent and perul: the gate as a stack of parents
-      var x0 = pane[0] + 24, bw = pane[2] - 48, rows2 = p.type === 'parent' ? [['All recorded cells: ' + X.com(p.rec), 1, '#94A3B8'], ['Lymphocyte gate: ' + p.lym + '% of the bar above', p.lym / 100, C.gate], ['Marker positive: ' + p.sub + '% of the bar above', p.lym * p.sub / 1e4, C.CD4]] :
+      var x0 = pane[0] + 24, bw = pane[2] - 48, rows2 = p.type === 'parent' ? [['All recorded cells: ' + X.com(p.rec), 1, '#94A3B8'], ['Lymphocyte gate: ' + p.lym + '% of the bar above', p.lym / 100, C.gate], ['Marker positive: ' + p.sub + '% of the bar above', p.lym * p.sub / 1e4, C.CD4]] : !done ? [['All recorded cells', 1, '#94A3B8'], ['Lymphocyte gate: ' + p.extra + '% of the bar above', p.extra / 100, C.gate], [p.mk + ' positive: ' + p.sub + '% of the bar above', p.extra * p.sub / 1e4, C.CD4]] : /* the machine before the answer, the blood after it */
         [['Lymphocytes in 1 \u00b5L of blood: ' + X.com(p.lym), 1, C.gate], [p.mk + ' positive: ' + p.sub + '% of the bar above', p.sub / 100, C.CD4]], gp = (pane[3] - 50) / rows2.length, hh = Math.min(50, gp * 0.42), prev = bw;
       o += tx(pane[0] + 24, pane[1] + 26, 'each bar is a share of the one above it', 'fg-tk');
       rows2.forEach(function(q, n){ var y = pane[1] + 66 + n * gp, w2 = Math.max(3, bw * q[1]); if(n) o += '<path d="M' + f1(x0) + ' ' + f1(y - gp + hh) + 'L' + f1(x0) + ' ' + f1(y) + 'H' + f1(x0 + w2) + 'L' + f1(x0 + prev) + ' ' + f1(y - gp + hh) + 'z" fill="' + q[2] + '" opacity=".12"/>'; o += '<rect x="' + f1(x0) + '" y="' + f1(y) + '" width="' + f1(w2) + '" height="' + f1(hh) + '" rx="' + Math.min(7, w2 / 2) + '" fill="' + q[2] + '"/>' + tx(x0, y - 9, q[0], 'fg-tt'); prev = w2; });
@@ -482,12 +485,12 @@
     }
     function qAria(p){
       var m = { parent: 'Bars, each a share of the one above it: all recorded cells, the gate, then the marker.', read: 'A scatter plot of recorded cells with a gate drawn on it.',
-        perul: 'Two bars: lymphocytes per microliter, and the share of them that carries the marker.', which: 'Four plots of CD4 against another marker, with the quadrant percentages hidden.',
+        perul: 'Bars, each a share of the one above it: the recorded cells, the gate and the marker. After the answer: the lymphocytes per microliter and their share.', which: 'Four plots of CD4 against another marker, with the quadrant percentages hidden.',
         pos: 'A histogram of brightness with the control cloud, the stained cells and the line for positive.', what: 'Two curves of cell number against brightness, before and after.',
         scatter: 'A scatter plot of white blood cells, forward against side scatter.', doublet: 'A plot of pulse area against pulse height for every recorded event.' };
       if(p.type === 'what') return m.what + ' Before: ' + p.a.s + '% in the bright peak, median ' + X.com(p.a.m) + '. After: ' + p.b.s + '%, median ' + X.com(p.b.m) + '.';
       if(p.type === 'which') return 'Four plots of ' + p.ch[0] + ' across and ' + p.ch[1] + ' up. ' + p.plots.map(function(l4, k){ var z = X.quads(l4, p.ch[0], p.ch[1], P.CUT); return 'Plot ' + (k + 1) + ': ' + Math.round(z.xnP) + '% ' + p.ch[0] + ' only, ' + Math.round(z.nyP) + '% ' + p.ch[1] + ' only, ' + Math.round(z.nnP) + '% neither.'; }).join(' ');
-      if(p.type === 'doublet' && p.events) return 'One pulse, with its area and its height marked.';
+      if(p.type === 'doublet' && p.events) return S.q && S.q.done ? 'Two pulses of the same height. That of two cells is twice as wide as that of one cell.' : 'One pulse, with its area and its height marked.';
       return m[p.type] || '';
     }
 

@@ -165,7 +165,7 @@
   function genRead(r){
     var q = base('read', 'flow-cytometry', '5', 'apply');
     var id = r.pick(['healthy', 'healthy', 'lowcd4', 'doublet']), list = cells(id), g;
-    var which = r.pick(['lymph', 'lymph', 'mono', 'neut']), w = r.int(-30, 30), h = r.int(-25, 25);
+    var which = r.pick(['lymph', 'lymph', 'mono', 'neut']); if(which === 'mono' && id === 'doublet'){ id = 'healthy'; list = cells(id); } /* pairs of stuck cells lie among the monocytes there */ var w = r.int(-30, 30), h = r.int(-25, 25);
     g = which === 'lymph' ? { x: 'fsc', y: 'ssc', x0: 180 + w, x1: 460 + h, y0: 40, y1: 300 + w }
       : which === 'mono' ? { x: 'fsc', y: 'ssc', x0: 450 + w, x1: 700 + h, y0: 180, y1: 470 + w }
       : { x: 'fsc', y: 'ssc', x0: 440 + w, x1: 780 + h, y0: 480, y1: 990 };
@@ -175,7 +175,7 @@
     var name = which === 'lymph' ? 'small, smooth cells' : which === 'mono' ? 'larger cells with a little more inside' : 'large cells full of granules';
     q.text = 'Every dot is one cell, and ' + com(q.n) + ' were recorded. A gate is drawn around the ' + name + '. ' +
       (q.ask === 'pc' ? 'It holds ' + com(q.in) + ' cells. What share of the recorded cells is that?' : 'It holds ' + num(100 * q.in / q.n, 1) + '% of the recorded cells. How many cells is that?');
-    q.todo = q.ask === 'pc' ? 'Type a percentage.' : 'Type the number of cells.';
+    q.todo = q.ask === 'pc' ? 'Type a percentage, to one decimal.' : 'Type the number of cells.';
     q.hints = ['The gate is a count of cells, not a rule about them. Share = cells inside over cells recorded.',
       q.ask === 'pc' ? com(q.in) + ' of ' + com(q.n) + ', as a percentage.' : num(100 * q.in / q.n, 1) + '% of ' + com(q.n) + '.'];
     q.solution = ['<b>Inside the gate:</b> ' + com(q.in) + ' cells.', '<b>Recorded:</b> ' + com(q.n) + ' cells.',

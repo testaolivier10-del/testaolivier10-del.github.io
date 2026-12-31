@@ -42,3 +42,14 @@ the question called empty. Driven in the browser at 1440 and 390: corner dragged
 - The evidence is confidence, not performance.
 - On a phone, a new gate is drawn with the corners: a finger that drags the plot up or down scrolls the page.
 - The gate is a rectangle; real ones are often drawn by hand.
+
+## Independent review (2026-12-31): PASS
+By an agent that did not build it, in Chrome at 390 (touch, light and dark), 844 by 390, 1024 (dark) and 1440, motion on and off.
+- **Counts redone** with separate code: the gate, the corners and the five markers of all five samples; healthy lymphocytes 79, 52, 31, 12 and 9%, as "?" says.
+- **4,000 problems, 500 of each kind, solved from their words and from the dots: 0 wrong keys.** The four plots were read by the corners alone: one fits each story, never two.
+- **Fixed, rule 14:** while the plots filled dot by dot, the headings and the sentence already gave the final counts. They now count the cells that have passed.
+- **Fixed, a picture that gave the answer's trap away:** in *Cells per microliter* the bars left out the share that is not needed. Before the answer they now show the machine's three bars, after it the blood's two.
+- **Fixed:** "Show me how" framed the whole picture and not the corner it talks about; "that line" in the isotype sentence pointed at nothing; a gate "around the larger cells" held more pairs of stuck cells than monocytes in one sample; after a pulse question the picture now shows one cell beside two.
+- Used: a corner dragged by mouse and touch, keys, all samples and tubes, compensation, the three steps of the tour, all eight kinds at three widths (wrong answers, then right or shown). Answers and Check on the first screen, no sideways scroll, no page error.
+- Not blocking: the gate is a rectangle; "Which plot is which" has eight stories, with the dots drawn afresh each time.
+- Not opened again (no web in this review): PubMed 1712687 and the doublet guide.
