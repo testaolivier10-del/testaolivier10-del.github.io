@@ -1,16 +1,18 @@
 # Biostatistics (`biostatistics`, `bst`): tools plan
 
-Planned 2026-12-30 under "Planner" in `docs/college-courses-3-tools.md`. Eight picks; 1 to 6 are firm, 7 and 8 have thinner evidence and are the ones to cut if time is short.
+Planned 2026-12-30 under "Planner" in `docs/college-courses-3-tools.md`. Eight picks; 1 to 6 are built, 7 and 8 were dropped on 2026-12-31 (see Status).
 All patients, animals and studies in the tools are invented and "?" says so. No tool asks readers about their own health.
 
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| `survival-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-survival-lab-brief.md` |
+| `survival-lab` | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (KM, median, shortcuts and expected share re-implemented and about 2,200 problems re-solved with 0 disagreements; sweep 748 checks and 11 tests pass). Brief: `docs/tools-v2-survival-lab-brief.md` |
 | `true-n-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-true-n-lab-brief.md` |
 | `shuffle-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-shuffle-lab-brief.md` |
 | `odds-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-odds-lab-brief.md` |
-| 5 to 8 | Planned, not built |
+| `cutoff-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-cutoff-lab-brief.md` |
+| `many-tests-lab` | Planned, not built |
+| `f-ratio-lab`, `interaction-lab` | **Dropped 2026-12-31** (lead's decision): the evidence that students struggle is thin for the first and mixed for the second, where a study found moving graphs no easier. Their plans stay below in case better evidence turns up |
 
 **For the next builder.** The forked adapter works unchanged (`BstTools.mount`, `BstMath.<camelSlug>`, records, page events `biostatistics-*`; compared line by line with Introductory Psychology's). `BstCalc` (t, chi-square,
 normal, log-rank, pooled t) is already on every tool page: use it, do not write statistics again. Fixed: `scripts/preview-biostatistics.sh` (it stopped on an unpublished course and named a Genetics chapter) and the Genetics
@@ -28,8 +30,8 @@ A full sweep of one tool takes 15 to 25 minutes: run it in the background, `--re
 | 4 | `odds-lab` | `odds-odds-ratio` (`risk-ratio-difference`, `cohort-case-control`, `logistic-odds-ratios`) | One odds ratio means a smaller and smaller risk ratio as the outcome gets common | Strong | Strong |
 | 5 | `cutoff-lab` | `roc-likelihood-ratios` (`sensitivity-specificity`, `predictive-values`) | Moving the line trades missed cases for false alarms; only a better test cuts both | Good; thin for the cutoff itself | Strong |
 | 6 | `many-tests-lab` | `multiple-testing` (`p-hacking-reproducibility`, `post-hoc-planned`) | Look often enough and chance hands you a "finding" | Fair | Strong |
-| 7 | `f-ratio-lab` | `anova-idea` (`anova-table-f`) | F weighs the gaps between groups against the scatter inside them | Thin | Strong |
-| 8 | `interaction-lab` | `interaction-effects` (`two-way-anova`, `blocking-factorial-designs`) | An interaction is a gap that changes, and a main effect can hide it | Fair | Good, with a warning |
+| 7, dropped | `f-ratio-lab` | `anova-idea` (`anova-table-f`) | F weighs the gaps between groups against the scatter inside them | Thin | Strong |
+| 8, dropped | `interaction-lab` | `interaction-effects` (`two-way-anova`, `blocking-factorial-designs`) | An interaction is a gap that changes, and a main effect can hide it | Fair | Good, with a warning |
 
 **Source used by several picks.** Windish, Huot and Green 2007, JAMA, [full text](https://biostat.jhsph.edu/courses/bio624/misc/JAMA%20Biostatistical%20Knowledge_1010.pdf), results table read through a page summary: 277 medicine residents in Connecticut, about 41% right
 overall. Right by item: Kaplan-Meier 10.5%, confidence interval with significance 11.9%, Cox regression 13.0%, power 30.3%, odds ratio in a regression 37.4%, plain odds ratio 39.0%, when to use ANOVA 47.3%, sensitivity and
@@ -149,7 +151,7 @@ about 40% false positives with ten unrelated outcomes. No study of students on c
 **Model.** 1 − (1 − α)^m for independent tests (5: 23%, 14: 51%, 20: 64%, 50: 92%); null p-values uniform; real ones from a t-test with a set effect. The notes' two lists are test cases. Say that real outcomes are correlated, which lowers the chance.
 **Nearest LevlPrep tools.** p-value explorer, tab 2 (one test, its Type I error). None on many tests.
 
-## 7. `f-ratio-lab`
+## 7. `f-ratio-lab` (dropped 2026-12-31)
 **Evidence, thin.** Trumpower and Fellus, [Naïve statistics](https://www.academia.edu/72233664/Na%C3%AFve_Statistics_Intuitive_Analysis_of_Variance): 20 University of Ottawa students used both kinds of spread but leaned on the gap between means, and rated a wide gap with wide scatter above a small gap with a better ratio.
 Small, no date on the page. Windish's 47.3% is about when to use ANOVA. For the pick: the topic is in 16 of the texts the map compared, and check 2 is strong.
 **Existing tools.**
@@ -165,7 +167,7 @@ Small, no date on the page. Windish's 47.3% is about when to use ANOVA. For the 
 **Model.** Equal n; MSB = n × variance of the means, MSW = mean of the variances; F and p from the drawn fish. Fixed deviations are scaled, so dragging never redraws luck.
 **Nearest LevlPrep tool.** AP® Biology Confidence intervals and error bars (opened): two groups, overlap of bars. None on F.
 
-## 8. `interaction-lab`
+## 8. `interaction-lab` (dropped 2026-12-31)
 **Evidence, fair.** Hood, Graber and Brase 2020, [Frontiers](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02986/pdf): 128 undergraduates; interaction questions were answered worse than main effect questions, overall above chance but poor. Ali and Peebles 2013, [abstract](https://pure.hud.ac.uk/en/publications/the-effect-of-gestalt-laws-of-perceptual-organization-on-the-comp/): line graphs were misread more
 often than bar graphs. **Warning:** Hood found interactions hard in every graph format, moving ones too. A graph that only moves will not do; the tool must have the student build the gap and predict the fourth cell.
 **Existing tools.**

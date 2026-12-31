@@ -1,7 +1,7 @@
 # Tools v2: Biostatistics Survival Curve Lab (brief and build notes)
 
 Status file for `biostatistics/tools/survival-lab.html` (Chapter 17, topic kaplan-meier, also censoring-life-tables and log-rank; free). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-3-tools/biostatistics.md`, pick 1. Built 2026-12-30; waiting for the independent review.
+Plan and evidence: `docs/college-courses-3-tools/biostatistics.md`, pick 1. Built 2026-12-30. **Independent review 2026-12-31: PASS**, no fixes needed (below).
 
 ## The one main idea
 **An event cuts a step. Whoever leaves cuts none, but makes every later step bigger.**
@@ -41,6 +41,15 @@ changes by accident. The mark for "still free" at the end counts as a plus sign,
 ## Open
 - No real phone, screen reader or student. On a phone "Nobody leaves" has ten steps close together: chips shorten to "7/8", a few stand off their step, and one is left out.
 - At 1024 by 768 the people are small (about 33 px).
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS, no fixes needed
+Driven as a new student at 320, 390, 768, 1024, 1440 and a phone on its side: the four examples, both tabs, a person dragged along a path, New stone and Leaves, the walk, the two shortcuts, and all eight question kinds. No page or console error, nothing scrolls sideways, the first cue touches no control at any width, and Check sits on the first screen in every kind at 1440. The tool's own sweep (748 checks at 390, 768, 1024 and 1440) and its 11 tests pass.
+
+**Model redone.** Kaplan-Meier, the median, the three shortcuts and the expected share were re-implemented from scratch by the reviewer and run against the problems: 500 problems of each of five kinds plus every `median` and `shortcut` that could be read from its words (about 2,200 in all) were re-solved independently, with **0 disagreements** — at-risk counts, the step as S × (n − d)/n, reading the curve both ways round, the median including "it is not reached", which shortcut a reported figure came from, and the expected share d × nₐ/n with two events as well as one. The opening example was also checked by hand against the picture: 0.900, 0.675, 0.540, 0.405 with the median at month 13, and the chips on the wall ("9 of 10", "6 of 8", "4 of 5", "3 of 4") are the right denominators at the right months. The picture is at the flagship's level: ten drawn people on their paths, the curve as a wall that is cut, every number on it from the same model.
+
+**Sources to open.** None opened by the reviewer tonight (no page reads were available). Windish 2007 and the two existing tools are taken on the planner's word; nothing in the tool depends on a number from them.
+
+**Not blocking, for a later round.** `median` and `match` have eight different wordings each (their options and data change), the thinnest of the eight kinds. On a 320 px phone and on a phone on its side the first cue is below the fold, because the picture starts below it.
 
 ## Files
 `biostatistics/assets/tools/survival-lab.js`, `.css`, `math/survival-lab.js`, `biostatistics/data/tools/survival-lab.json`, `scripts/lib/biostatistics-tool-checks/survival-lab.mjs`,
