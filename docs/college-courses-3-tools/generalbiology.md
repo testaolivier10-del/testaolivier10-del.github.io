@@ -11,7 +11,7 @@ Planned 2026-12-30. **Seven picks** in build order; the first is free, the rest 
 | `cell-identity-lab` | Built 2026-12-31; independent review 2026-12-31: **PASS** | `docs/tools-v2-cell-identity-lab-brief.md` |
 | `water-pull-lab` | Built 2026-12-31; independent review 2026-12-31: **PASS** (model and all six kinds redone over 1,800 problems and a full knob search for every "Set the tree" goal, 0 disagreements; the line never ran ahead of the picture; no fix needed) | `docs/tools-v2-water-pull-lab-brief.md` |
 | `gill-flow-lab` | Built 2026-12-31; independent review 2026-12-31: **PASS** (both flows integrated again by the reviewer and all six kinds redone over 1,800 problems, 0 disagreements; the line never ran ahead). The review also corrected the notes, lesson, questions and glossary, which claimed a fish takes up "more than three quarters" of the oxygen where measured values are about 30 to 68% | `docs/tools-v2-gill-flow-lab-brief.md` |
-| `life-cycle-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-life-cycle-lab-brief.md` |
+| `life-cycle-lab` | Built 2026-12-31; independent review 2026-12-31: **PASS** (the cycle written again by the reviewer, plants and the animal, and all six kinds redone over 1,800 problems, 0 disagreements; no fix needed) | `docs/tools-v2-life-cycle-lab-brief.md` |
 
 **For the next builder.** The forked adapter works unchanged (`GbiTools.mount`, `GbiMath.<camelSlug>`, records, the `generalbiology-*` events; compared with Developmental Psychology's, only names differ).
 `scripts/preview-generalbiology.sh` is fixed: it stopped because the course has no path file yet. Name chapter ids: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug>/site scripts/preview-generalbiology.sh photosynthesis`;

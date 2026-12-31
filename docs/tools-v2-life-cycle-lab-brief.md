@@ -53,3 +53,14 @@ until a question is answered.
 ## Files
 `generalbiology/assets/tools/life-cycle-lab.js`, `.css`, `math/life-cycle-lab.js` (`GbiMath.lifeCycleLab`), `generalbiology/data/tools/life-cycle-lab.json`,
 `scripts/lib/generalbiology-tool-checks/life-cycle-lab.mjs`, `scripts/test/generalbiology-tool-life-cycle-lab.test.mjs`, `assets/covers/tools/generalbiology/life-cycle-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+By an agent that built none of these, in Chrome at 390, 768 and 1440 (and 1024 by 768, 844 by 390), light and dark.
+
+- **Model redone.** I wrote the cycle again in Python from the biology, not from the tool's code: sporophyte (2 sets) → meiosis → spores (1) → mitosis → gametophyte (1) → mitosis → egg and sperm (1) → fertilization → zygote (2) → mitosis, with the animal's own short path (adult → meiosis → gametes → fertilization → zygote). Every kind was re-solved from each problem's own words: **1,800 problems, 300 of each of the six kinds, 0 disagreements**, including the chromosome counts both ways round, the "what if meiosis never happened" doubling, all five "Which division" wordings, the body a cell belongs to, the three-step walks (both the plant and the animal) and the division sequence every "Walk the cycle" goal asks for.
+- **The seed problem is right where it is easy to be wrong:** a conifer's food store is the mother's gametophyte and carries one set, not three; the tool says 48, 24, 48 for 2n = 48, and a flowering plant's store is the one with three sets.
+- **Rules:** all 15 hold. The drawn moss forest with the body, the place and the cell under two magnifiers, the round of stops below and three division buttons on the picture is at the flagship's level and fills the stage in both themes at every width. The first cue is on the first screen at five of six sizes (on a phone on its side it is 66 px below it) and covers no control; no sideways scroll, no control under 36 px, no overlap, no console or page error. A wrong choice is refused in words ("In animals meiosis makes egg and sperm. But this body has one set…"), which is the teaching. All six kinds open and draw. 8 node tests and the content check pass.
+- **Not perfect (not blocking):** the first cue's bubble slightly overlaps the "1 set: n chromosomes" label (no control); at 390 Check is below the first screen on "Count the chromosomes" and "Walk the cycle" (page scroll).
+
+### Sources to open (no web calls were allowed in this review)
+The chromosome counts (fire moss 13, C-fern 39, loblolly pine 12, pea 2n = 14, wolf 78 from the dog's count), the Meiosis Concept Inventory figures and the Berkeley activity. The three claims the brief left for the reviewer are sound: some green algae do have meiosis in the zygote, pine and pea sperm have no flagella, and the drawn sizes are in the right order.
