@@ -1,7 +1,7 @@
 # Tools v2: Introductory Psychology Twin Lab (brief and build notes)
 
 Status file for `intropsychology/tools/twin-lab.html` (Chapter 3, topic genes-behavior, also intelligence-differences; Premium). Standard: `docs/tools-v2-standard.md`.
-Adapted from Developmental Psychology's (`docs/tools-v2-twin-lab-brief.md`), as the lead settled on 2026-12-30. Built 2026-12-30; waiting for the independent review.
+Adapted from Developmental Psychology's (`docs/tools-v2-twin-lab-brief.md`), as the lead settled on 2026-12-30. Built 2026-12-30; independent review 2026-12-30: PASS (below).
 
 ## The one main idea
 **Heritability is the genetic share of the differences in one group as it lives now.** Change the homes and it moves, though no gene changes. It is never about one person and never explains a gap between groups.
@@ -50,6 +50,17 @@ No real group is named and no trait that was used against one: the validator rej
 - `scripts/tools-v2/ips-twin-lab-sweep.mjs`: 320, 390, 768, 1024 and 1440, 390, 768 and 1440 dark with motion off, a phone on its side (844 and 667): the hill and the soil to both ends, every button,
   keys, quick taps, two problems of each kind. After the last change (room under the labels) run again at 390, 768, 1024 and 1440: 772 checks, no problems.
 - Looked at: 390, 768 and 1440, light and dark.
+
+## Independent review, 2026-12-30: PASS after fixes
+- Driven at 390, 768 and 1440, light and dark, with and without motion, 844 by 390, and real 60 step drags of every knob at 1024 by 768, 1280 by 720 and 1440: every drag reached both ends and none died.
+- **Fixed, same in the three tools of this round:** under 1280 px the picture changed its height when the sentence grew a line (now two lines are kept); at 900 by 700 Check sat in the dock's scroll box; with reduced motion the
+  first cue was cut off at the edge of the picture, because the kit measures it while the site's 0.01 ms transition still runs (`.tk2-cue` in `tool-kit2.css` could get `transition:none` for every tool).
+- **The three faults of Developmental Psychology's:** none is here. In What changed? only one choice ever fits; Raised apart never starts from homes that are nearly alike; no measure is given to a trait it does not suit.
+- **Fixed here:** "Both the same" was the right answer in 71% of Which trait is more heritable? (the kind was drawn again with the numbers; now 26%), and "homes differ less" in only 9% of What changed? (now 25%). In 7% of Two fields, one gap the very mistake
+  the problem is about, heritability times the gap, gave the right number; such numbers are thrown away now, and the same in Genes meet surroundings. A reason called fraternal twins "nearly as alike" at gaps above 0.2. A worm behind "good soil" read as a hyphen.
+- **One person, gaps between groups:** the tool never gives a share for one person and never explains a gap by the number. Such sentences stand only as claims to be corrected, about invented towns, schools and villages.
+- Model redone with the reviewer's own code at all 84 settings: likeness as drawn equals the formula to 15 decimals; the shares, worked out from rounded numbers, are within 0.015. 3,000 problems of each kind solved again: 0 disagreements after the fixes.
+- Opened (page summaries): Vukasović and Bratko (40, 47 and 22%) and the text that describes Lewontin's seeds. Both match. That text argues a side in a dispute about group differences: fine as a source for the example, never to be linked for students.
 
 ## Open
 - No student, real phone or screen reader. On a phone the balloons are about 16 px wide and the two skies stand one above the other (about 610 px).

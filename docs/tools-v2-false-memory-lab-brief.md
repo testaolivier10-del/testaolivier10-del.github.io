@@ -1,7 +1,7 @@
 # Tools v2: Introductory Psychology False Memory Lab (brief and build notes)
 
 Status file for `intropsychology/tools/false-memory-lab.html` (Chapter 7, topic memory-errors; Premium). Standard:
-`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 6. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 6. Built 2026-12-30; independent review 2026-12-30: PASS (below).
 
 ## The one main idea
 **Memory fills in what fits, so a word nobody showed can feel remembered.** The more words point to it, the stronger the pull.
@@ -49,6 +49,17 @@ percent), Ask a fair question.
 - `scripts/tools-v2/false-memory-lab-sweep.mjs`: 320, 390, 768, 1024 and 1440, 390, 768 and 1440 dark with motion off, a phone on its side (844 and 667): the whole run, the knob to both ends, warnings, keys,
   three problems of each kind. It found the desk too low at 667 and 768; fixed, and those widths and 1024 were run again with motion off: no problems. No page errors, no sideways scroll, no cards on each other.
 - Looked at: 390, 768 and 1440 in light, 390 and 1440 in dark.
+
+## Independent review, 2026-12-30: PASS after fixes
+- Driven at 390, 768 and 1440, light and dark, with and without motion, 844 by 390, and real 60 step drags of every knob at 1024 by 768, 1280 by 720 and 1440: every drag reached both ends and none died.
+- **Fixed, same in the three tools of this round:** under 1280 px the picture changed its height when the sentence grew a line (now two lines are kept); at 900 by 700 Check sat in the dock's scroll box; with reduced motion the
+  first cue was cut off at the edge of the picture, because the kit measures it while the site's 0.01 ms transition still runs (`.tk2-cue` in `tool-kit2.css` could get `transition:none` for every tool).
+- **Fixed here:** loose words such as pepper, vinegar, soap, triangle or saddle could hang on the kitchen, music or farm board and be called words that do not fit (`CLASH` in the model now keeps them away; a test checks it). A dream of locking the bike was
+  keyed as a source mix-up with the hint "the content is real", which it was not; a recipe trick took its place. A hint said that filler words "neither help nor hurt": they do lower recall of the shown words, so it now speaks of the missing word only.
+- **Memories of harm:** every text, scene, hint and reason was read. Nothing names or hints at harm, abuse or recovered memories, no witness is doubted, and "?" says that word lists tell nothing about whether any one person's memory is true.
+- 3,000 problems of each of the six kinds solved again, the boards from the word lists and the numbers from the text: 0 disagreements. What went wrong and Ask a fair question were compared with the bank and read, not computed.
+- Opened (page summaries): Roediger and McDermott 1995 (40%; 72, 65 and 11%), Roediger and Gallo (warnings), the abstract of Robinson and Roediger 1997. All match. The chapter gives the 1997 ends, 3% with 3 words and 30% with 15; its first author is
+  an author of the study, so the lead may add them.
 
 ## Open
 - No student, real phone or screen reader. Our lists are untested: how strongly each pulls is unknown.

@@ -192,7 +192,7 @@
     }
     /* the averages on the ruler: where each group was today, where it is now, and the gap between two groups */
     function paintAvg(c, ask){
-      var o = S.st, q = o.q, nar = G.nar, px = nar ? 12.5 : S.q ? 14.5 : 16, L = o.w ? [[q.a, q.a1, CB], [o.w.a, o.w.a1, CA]] : q.b.length ? [[q.a, q.a1, CA], [q.b, q.b1, CB]] : [[q.a, q.a1, CA]], two = L.length > 1 && !o.w, xc = two ? nar ? [20, 52] : S.q ? [30, 82] : [30, 74] : nar ? S.q ? [25, 25] : [21, 21] : [32, 32], moved = F.d > 0.02;
+      var o = S.st, q = o.q, nar = G.nar, px = nar ? S.q ? 12.5 : 11.5 : S.q ? 14.5 : 16, L = o.w ? [[q.a, q.a1, CB], [o.w.a, o.w.a1, CA]] : q.b.length ? [[q.a, q.a1, CA], [q.b, q.b1, CB]] : [[q.a, q.a1, CA]], two = L.length > 1 && !o.w, xc = two ? nar ? [20, 52] : S.q ? [30, 82] : [30, 74] : nar ? S.q ? [25, 25] : [19, 19] : [32, 32], moved = F.d > 0.02;
       if(o.none) return; L.forEach(function(g, i){ var z = mean(g[0]), y0 = yZ(g[1]), y = yZ(z), x = xc[i], col = g[2]; if(moved && Math.abs(y - y0) > 5){ dot(c, x, y0, nar ? 4 : 5.5, null, col); var d = y > y0 ? 1 : -1, h = Math.min(nar ? 8 : 12, Math.abs(y - y0)); line(c, [x, y0, x, y - d * h], col, nar ? 4 : 6); poly(c, [x, y, x - h * 0.75, y - d * h, x + h * 0.75, y - d * h], col); }
         var lb = S.q && S.q.p.pic.lab && S.q.p.pic.lab[i], t0 = lb ? lb[0] : show1(g[1]), t1 = lb && F.d === 0 ? lb[0] : lb && F.d === 1 ? lb[1] : show1(z), yp0 = y0 - (y >= y0 ? 1 : -1) * (nar ? 15 : 20); g.y = y; var far = moved && Math.abs(y - y0) > 5; g.yn = far ? y + (y >= y0 ? 1 : -1) * (nar ? 14 : 19) : y; if(far) c.globalAlpha = 0.9; if(far) pill(c, t0, x, yp0, two && nar ? 10 : px * 0.86, col, 0); c.globalAlpha = 1; pill(c, t1, x, g.yn, two && nar ? 10.5 : px, col, 0, true); });
       if(ask && F.d === 0){ var ye = yZ(L[0][1] / 2); line(c, [xc[0], yZ(L[0][1]) + (L[0][1] > 0 ? 16 : -16), xc[0], ye], CA, 3, [2, 6]); pill(c, '?', xc[0], ye, px, CA, 0); }
@@ -205,7 +205,7 @@
     var cue = K.cue(layer, { key: 'ips-rm-rope', text: 'Drag the rope, then let go', side: 'below', at: function(){ return [G.x1 - 24, yT(S.st.t) + 20]; } });
     var tour = K.tour({ key: 'ips-rm', label: 'Show me how', steps: [
       { id: 'week', text: 'These people have the worst headaches today. Let a week go by and watch them.', target: function(){ return sTime.el[1]; } },
-      { id: 'luck', text: 'Show the luck. A flag marks each person’s usual level. Nearly all of those you picked stand above theirs.', target: function(){ return bLuck; } },
+      { id: 'luck', text: 'Show the luck. A flag marks each person’s usual level. Then switch between Today and A week later: who stands above their flag?', target: function(){ return bLuck; } },
       { id: 'rope', text: 'Now drag the rope far down, so that nearly everybody gets socks. How much do the socks “help” now?', target: function(){ return knobEl(kR); } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ first(); clearTimeout(waitT); if(!S.q){ if(tab !== 'sell'){ tabs.value('sell'); tab = 'sell'; head.purpose(WHY.sell); } EX.sell = fresh(st0()); S.st = EX.sell; show(); } tour.start(true); }
     function setTab(v){ tab = v; if(S.q) return; clearTimeout(waitT); first(); S.st = EX[v]; purpose(); show(); T.event('intropsychology-tool-mode', { tool: SLUG, mode: v }); if(v === 'fair' && !EX.fair.time) later(900); }

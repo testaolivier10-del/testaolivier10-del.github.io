@@ -9,6 +9,14 @@ import { ROOT, loadMap } from '../lib/intropsychology-build.mjs';
 
 const { M, model: X } = runtime('false-memory-lab');
 
+test('no loose word hangs on a board whose theme it points to', () => {
+  const bad = (w, t) => (X.CLASH[t] || '').split(' ').includes(w);
+  for (const t of Object.keys(X.CLASH)) { assert.ok(X.THEMES.some(T => T[0] === t), t); for (const w of X.CLASH[t].split(' ')) assert.ok(X.FILL.includes(w), w); }
+  for (let s = 1; s <= 400; s++) { const d = X.deal(M.rng(s), s % 16); for (const c of [...d.cards, ...d.test]) assert.ok(c.fits || !bad(c.w, d.word), `${c.w} on ${d.word}`);
+    const p = X.generate(M.rng(s), 'lure'); for (const c of p.pic.cards) for (const o of p.options.filter(o => o.key !== 'd')) assert.ok(!bad(c.w, o.t), `${c.w}: ${o.t}`);
+    for (const b of X.generate(M.rng(s), 'pull').pic.boards) for (const c of b.cards) assert.ok(!bad(c.w, b.word), `${c.w} on ${b.word}`); }
+});
+
 test('a board: 15 different words, n of them of the theme, and never the missing word', () => {
   for (let s = 1; s <= 60; s++) for (const n of [0, 1, 8, 15]) { const d = X.deal(M.rng(s), n), T = X.THEMES[d.theme]; assert.equal(d.cards.length, 15); assert.equal(new Set([...d.cards].map(c => c.w)).size, 15); assert.equal([...d.cards].filter(c => T[1].includes(c.w)).length, n); assert.equal([...d.cards].filter(c => c.fits).length, n); assert.ok(![...d.cards].some(c => c.w === d.word)); }
 });

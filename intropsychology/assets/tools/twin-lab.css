@@ -41,3 +41,9 @@
 @media (max-width:1279px) and (min-width:641px){ .tw-b{padding:0 12px;font-size:14px;} .tw-row{gap:6px;} }
 @media (max-width:640px){ .tw-scene{border-radius:14px;min-height:0;} .tw-row{gap:6px;} .tw-b{flex:1 1 40%;padding:0 6px;font-size:13px;min-height:40px;} .tw-again{margin:0;} }
 @media (min-width:1000px) and (max-height:820px){ .ls-root .tw-scene{min-height:400px;} .tw-why{min-height:23px;} }
+/* two lines are kept for the sentence on a small laptop, so the picture never changes its size in the middle of a drag */
+@media (min-width:1000px) and (max-width:1279px){ .ls-root .tw-why{min-height:57px;} }
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and four answers hid the Check button in it. */
+@media (max-width:999px){ .tk2-qs .ls-dock{max-height:none;} }
+/* with reduced motion the site gives every change a 0.01 ms transition; the first cue measures itself and the knob at once and landed half outside the picture */
+@media (prefers-reduced-motion:reduce){ .tw-scene .tk2-cue,.tw-scene .tk2-drag *{transition:none !important;} }

@@ -38,4 +38,10 @@ test('every kind of problem has many different ones', () => {
   for (const t of X.TYPES) { const seen = new Set(); for (let i = 1; i <= 1200; i++) seen.add(X.generate(M.rng(seedOf(i)), t.value).text); assert.ok(seen.size >= least[t.value], `${t.value}: ${seen.size}`); }
 });
 
+test('no answer wins by its frequency, and the mistake a problem is about never gives the right number', () => {
+  for (const [t, most] of [['compare', 0.5], ['world', 0.35]]) { const c = {}; for (let i = 1; i <= 1500; i++) { const a = X.generate(M.rng(seedOf(i)), t).answer; c[a] = (c[a] || 0) + 1; } for (const [a, n] of Object.entries(c)) assert.ok(n / 1500 < most, `${t} ${a}: ${n}`); assert.ok(c.same || t === 'world'); }
+  for (let i = 1; i <= 1500; i++) { const p = X.generate(M.rng(seedOf(i)), 'seeds'), { f1, f2, h } = p.nums; if (p.key) for (const w of [h, 100 - h]) assert.ok(Math.abs(w * (f1 - f2) / 100 - p.key) > 0.5, p.text); }
+  for (let i = 1; i <= 1500; i++) { const p = X.generate(M.rng(seedOf(i)), 'inter'), n = p.nums, g = Math.abs((n.a1 - n.a0) - (n.b1 - n.b0)); assert.ok(g !== n.a1 - n.b1 && g !== n.a0 - n.b0, p.text); }
+});
+
 test('the validator passes', () => { const data = JSON.parse(readFileSync(join(ROOT, 'intropsychology', 'data', 'tools', 'twin-lab.json'), 'utf8')); assert.deepEqual(check(data, loadMap()), []); });

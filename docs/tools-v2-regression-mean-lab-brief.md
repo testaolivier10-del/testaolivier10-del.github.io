@@ -1,7 +1,7 @@
 # Tools v2: Introductory Psychology Regression to the Mean Lab (brief and build notes)
 
 Status file for `intropsychology/tools/regression-mean-lab.html` (Chapter 2, topic confounds-bias, also therapy-effectiveness; Premium). Standard:
-`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 5. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-4-tools/intropsychology.md`, pick 5. Built 2026-12-30; independent review 2026-12-30: PASS (below).
 
 ## The one main idea
 **Pick people at their worst and they improve with no help at all, because part of a bad score is luck, and luck is dealt again.**
@@ -50,6 +50,16 @@ Real numbers on "?":
 
 ## Decided for the owner
 No depression and no named treatment, only headaches, throws and everyday scores. The seller's boast stands on the picture as a boast. Height as a "steady measure" (plan) became the slider's end "no luck".
+
+## Independent review, 2026-12-30: PASS after fixes
+- Driven at 390, 768 and 1440, light and dark, with and without motion, 844 by 390, and real 60 step drags of every knob at 1024 by 768, 1280 by 720 and 1440: every drag reached both ends and none died.
+- **Fixed, same in the three tools of this round:** under 1280 px the picture changed its height when the sentence grew a line (now two lines are kept); at 900 by 700 Check sat in the dock's scroll box; with reduced motion the
+  first cue was cut off at the edge of the picture, because the kit measures it while the site's 0.01 ms transition still runs (`.tk2-cue` in `tool-kit2.css` could get `transition:none` for every tool).
+- **Fixed here:** "Show me how" said that nearly all of the picked stand above their flags, but showed it a week later, when about half do. It now asks the student to switch between the two days. On a phone the average touched the ruler's numbers.
+- Model redone with the reviewer's own code: over 1,194 deals the mean stays within 0.02 SD, the correlation within 0.03 of what is set, the SD within 0.08 (the hill's top and foot cut off the farthest people when all is luck). Of the 11 picked,
+  93% had bad luck on the day and 50% a week later. 3,000 problems of each of the six kinds solved again from the words: 0 disagreements.
+- Opened (page summaries): Serrano 2017 (829 and 7,759 people; 19.77 to 14.61, 3.98 to 4.14; web survey, no trial) and the Tversky and Kahneman excerpt. Both match "?".
+- Nothing casts doubt on therapy: the cure tab and "?" say that many treatments beat the comparison.
 
 ## Open
 - No student, real phone or screen reader. On a phone the hill is about 580 px tall and needs a short scroll.
