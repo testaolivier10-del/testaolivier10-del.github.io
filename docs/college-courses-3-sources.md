@@ -18,3 +18,5 @@ go in `docs/college-courses-3-needs-author.md`.
 Limits: 15 web searches (they are shared by everyone), page reads freely. Only WebSearch, WebFetch and the cloud browser: never the owner's connectors (Firecrawl, Composio and the others). Scratch in a
 folder of your own under `/tmp/src3-<key>-<first chapter>/`. Commit with explicit paths (`git commit -m "..." -- <paths>`), never `git reset`, `git add .` or a push; retry on `index.lock`. Start no
 other agents. Report in under 15 lines: wrong facts fixed, what is still open, what a person must read.
+The page reader has an hourly limit shared by everyone. When it refuses: commit what is done (chapter by chapter), do work that needs no page, then `sleep 540` and try again, up to eight times. Never fill
+a gap from memory because a page would not open. NCBI, CDC and OpenStax pages can also be opened in the cloud browser, one page at a time, if a window is free.
