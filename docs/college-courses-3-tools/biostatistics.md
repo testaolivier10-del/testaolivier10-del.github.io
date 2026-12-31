@@ -6,7 +6,13 @@ All patients, animals and studies in the tools are invented and "?" says so. No 
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| all eight | Planned, not built |
+| `survival-lab` | Built 2026-12-31, waiting for review. Brief: `docs/tools-v2-survival-lab-brief.md` |
+| 2 to 8 | Planned, not built |
+
+**For the next builder.** The forked adapter works unchanged (`BstTools.mount`, `BstMath.<camelSlug>`, records, page events `biostatistics-*`; compared line by line with Introductory Psychology's). `BstCalc` (t, chi-square,
+normal, log-rank, pooled t) is already on every tool page: use it, do not write statistics again. Fixed: `scripts/preview-biostatistics.sh` (it stopped on an unpublished course and named a Genetics chapter) and the Genetics
+words in `biostatistics/data/pages.json`. Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-biostatistics.sh survival-analysis,study-design`; its lines about `build-paths` are harmless. Sweeps share
+`scripts/tools-v2/bst-sweep-lib.mjs`. `K.handle`'s `keys()` must return a value, not null, or arrows and space scroll the page. `survival-lab.js` has code to copy: walking, sitting and leaving people from the cast strips, a stone wall.
 
 ## The picks, in build order
 | # | Slug | Topic (also) | The one idea | Students struggle? | Teaches by doing? |
@@ -194,7 +200,6 @@ often than bar graphs. **Warning:** Hood found interactions hard in every graph 
 ## For the builders
 - Reuse: crowds and `bake` (Risk Lab), walking people and rope (Regression to the Mean), counts of people (Positive Screen), terraces and bars (Confounder). They are on `claude/college-courses-4`, not on this branch: read them in the other checkout and copy what you need under `bst` names.
 - Shared statistics (t, F, chi-square, normal, exact permutation) belong in `bst-tool-math.js` or `bst-calc.js` once, with a test against tables; look there first.
-- `biostatistics/data/pages.json` still describes tools in Genetics' words ("cross-builder and chi-square-lab carry none and are free"). Correct it when pick 1 is registered.
 - Numbers must match the notes: 17.2 (kidney stones), 3.4 (chambers), 5.4 (pigeons, pillow), 5.7 (sleep apnea), 12.4 (two lists), 13.3 (hives, home and away).
 
 ## How this was researched

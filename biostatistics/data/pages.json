@@ -1,5 +1,5 @@
 {
- "about": "The Biostatistics app pages. scripts/build-biostatistics.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in biostatistics/assets/<script>, which mounts into #app. premium names the Premium feature (BstCore gates it). tools[] are the trainers of docs/biostatistics-spec.md section 5: page biostatistics/tools/<slug>.html, script biostatistics/assets/tools/<slug>.js, model biostatistics/assets/tools/math/<slug>.js (BstMath.<camelSlug>), content biostatistics/data/tools/<slug>.json, validator scripts/lib/biostatistics-tool-checks/<slug>.mjs, test scripts/test/biostatistics-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; cross-builder and chi-square-lab carry none and are free (spec section 5).",
+ "about": "The Biostatistics app pages. scripts/build-biostatistics.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in biostatistics/assets/<script>, which mounts into #app. premium names the Premium feature (BstCore gates it). tools[] are the tools planned in docs/college-courses-3-tools/biostatistics.md: page biostatistics/tools/<slug>.html, script biostatistics/assets/tools/<slug>.js, model biostatistics/assets/tools/math/<slug>.js (BstMath.<camelSlug>), content biostatistics/data/tools/<slug>.json, validator scripts/lib/biostatistics-tool-checks/<slug>.mjs, test scripts/test/biostatistics-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; survival-lab carries none and is free (plan: docs/college-courses-3-tools/biostatistics.md).",
  "apps": [
   {
    "slug": "practice",
@@ -83,5 +83,18 @@
    "css": "pages/pages.css"
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "slug": "survival-lab",
+   "kind": "simulator",
+   "name": "Survival Curve Lab",
+   "title": "Survival Curve Lab",
+   "topic": "kaplan-meier",
+   "blurb": "Ten people walk along the months. Move one, and see which steps of the curve change.",
+   "lede": "Ten people walk along the months. Move one, and see which steps of the curve change.",
+   "desc": "Build a Kaplan-Meier survival curve from ten people: move an event or let someone leave early, see which steps change, then compare two groups.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
 }

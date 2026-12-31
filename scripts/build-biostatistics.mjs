@@ -13,7 +13,7 @@
      node scripts/build-biostatistics.mjs            write everything
      node scripts/build-biostatistics.mjs --check    exit 1 if anything on disk is stale
      --out <dir>                                write the biostatistics/ tree there (tests, previews)
-     BIOSTATISTICS_PUBLISHED=mendel-probability      override published.json (tests, previews)
+     BIOSTATISTICS_PUBLISHED=survival-analysis      override published.json (tests, previews)
      BIOSTATISTICS_DATA=<dir>  BIOSTATISTICS_MAP=<file>   read authored data and the map from there (tests)
 
    Nothing it writes is edited by hand. */
