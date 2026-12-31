@@ -39,3 +39,7 @@
 ## Ecology chapters 15 to 19 (source check, 2026-12-31)
 - Not confirmed because the searches ran out: bald eagles 417 and 9,789 (`toxins-ozone` 14, a key) and lupine seedlings 52% and 4.3% (`succession-mechanisms` s2, a key). Full list and the open lookalike searches: `college-courses-3-reviews/ecology-disturbance-succession-sources.md`.
 - Update once a year: Global Carbon Budget 2026 is a preprint (two keys in `carbon-cycle-ecology` s1); check the final paper.
+
+## Biostatistics chapters 1 to 9 (source check, 2026-12-31)
+- Not opened: the US population of 334,914,895 for July 2023 (`vital-statistics-adjusted-rates` s1, a key) and the rule that one review board member comes from outside (45 CFR 46.107).
+- Lookalike searches for all written problems but the coral one are still to do: `college-courses-3-reviews/biostatistics-data-samples-sources.md`.
