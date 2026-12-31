@@ -5,14 +5,11 @@
    what this course adds: stimulus panels and sets, numeric answers, charts,
    unit pages, the printable unit sheet and the course home.
 
-   The course color: slate mauve on every page (body.sgy; docs/sociology-spec.md decision 5, provisional), the
-   same values as body[data-course="sociology"] in assets/theme.css and IDENTITY.accent in
-   scripts/lib/sociology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
-   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   The course color on every page (body.sgy), the same values as body[data-course="sociology"] in assets/theme.css.
    Then the math layer: formulas (MathML from sgy-math.js), data figures (sgy-plot.js), pedigrees
    (sgy-pedigree.js), typed setups and numbers. */
-body.sgy{--ctint:#F0EBF2;--cink:#574A5E;}
-:root[data-theme="dark"] body.sgy{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+body.sgy{--ctint:#E3F4EF;--cink:#0B6B57;}
+:root[data-theme="dark"] body.sgy{--ctint:rgba(105,215,185,0.12);--cink:#9FE0CE;}
 
 /* ============================================================ 0. Math */
 /* Formulas: MathML, in a math font where the device has one. Display
@@ -44,16 +41,16 @@ math.sgy-m mtext{font-family:var(--font-body,inherit);}
 .sgy-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
 .sgy-plot .sgy-plot-legend .sgy-plot-bar{fill-opacity:.5;}
 .sgy-plot text.sgy-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
-.sgy-plot .s1{stroke:#574A5E;color:#574A5E;} .sgy-plot .s2{stroke:#0072B2;color:#0072B2;} .sgy-plot .s3{stroke:#009E73;color:#009E73;}
+.sgy-plot .s1{stroke:#0B6B57;color:#0B6B57;} .sgy-plot .s2{stroke:#0072B2;color:#0072B2;} .sgy-plot .s3{stroke:#009E73;color:#009E73;}
 .sgy-plot .s4{stroke:#D55E00;color:#D55E00;} .sgy-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
-.sgy-plot .sgy-plot-pt.s1:not(.is-open){fill:#574A5E;} .sgy-plot .sgy-plot-pt.s2:not(.is-open){fill:#0072B2;} .sgy-plot .sgy-plot-pt.s3:not(.is-open){fill:#009E73;}
+.sgy-plot .sgy-plot-pt.s1:not(.is-open){fill:#0B6B57;} .sgy-plot .sgy-plot-pt.s2:not(.is-open){fill:#0072B2;} .sgy-plot .sgy-plot-pt.s3:not(.is-open){fill:#009E73;}
 .sgy-plot .sgy-plot-pt.s4:not(.is-open){fill:#D55E00;} .sgy-plot .sgy-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
-.sgy-plot text.s1{fill:#574A5E;stroke:none;} .sgy-plot text.s2{fill:#0072B2;stroke:none;} .sgy-plot text.s3{fill:#00805C;stroke:none;}
-:root[data-theme="dark"] .sgy-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .sgy-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+.sgy-plot text.s1{fill:#0B6B57;stroke:none;} .sgy-plot text.s2{fill:#0072B2;stroke:none;} .sgy-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .sgy-plot .s1{stroke:#9FE0CE;color:#9FE0CE;} :root[data-theme="dark"] .sgy-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
 :root[data-theme="dark"] .sgy-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .sgy-plot .s4{stroke:#F29A5C;color:#F29A5C;}
 :root[data-theme="dark"] .sgy-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
-:root[data-theme="dark"] .sgy-plot .sgy-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .sgy-plot .sgy-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
-:root[data-theme="dark"] .sgy-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .sgy-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .sgy-plot text.s3{fill:#52CFA6;}
+:root[data-theme="dark"] .sgy-plot .sgy-plot-pt.s1:not(.is-open){fill:#9FE0CE;} :root[data-theme="dark"] .sgy-plot .sgy-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .sgy-plot text.s1{fill:#9FE0CE;} :root[data-theme="dark"] .sgy-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .sgy-plot text.s3{fill:#52CFA6;}
 /* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
 .sgy-plot text.s4,.sgy-plot text.s5,:root[data-theme="dark"] .sgy-plot text.s1,:root[data-theme="dark"] .sgy-plot text.s2,:root[data-theme="dark"] .sgy-plot text.s3,:root[data-theme="dark"] .sgy-plot text.s4,:root[data-theme="dark"] .sgy-plot text.s5{stroke:none;}
 /* A typed expression: the box, its left-hand side and the live preview. */

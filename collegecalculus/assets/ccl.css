@@ -5,14 +5,11 @@
    what this course adds: stimulus panels and sets, numeric answers, charts,
    unit pages, the printable unit sheet and the course home.
 
-   The course color: slate mauve on every page (body.ccl; docs/collegecalculus-spec.md decision 5, provisional), the
-   same values as body[data-course="collegecalculus"] in assets/theme.css and IDENTITY.accent in
-   scripts/lib/collegecalculus-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
-   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   The course color on every page (body.ccl), the same values as body[data-course="collegecalculus"] in assets/theme.css.
    Then the math layer: formulas (MathML from ccl-math.js), data figures (ccl-plot.js), pedigrees
    (ccl-pedigree.js), typed setups and numbers. */
-body.ccl{--ctint:#F0EBF2;--cink:#574A5E;}
-:root[data-theme="dark"] body.ccl{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+body.ccl{--ctint:#E6EEFA;--cink:#1C4FA0;}
+:root[data-theme="dark"] body.ccl{--ctint:rgba(120,165,245,0.12);--cink:#AFCBFA;}
 
 /* ============================================================ 0. Math */
 /* Formulas: MathML, in a math font where the device has one. Display
@@ -44,16 +41,16 @@ math.ccl-m mtext{font-family:var(--font-body,inherit);}
 .ccl-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
 .ccl-plot .ccl-plot-legend .ccl-plot-bar{fill-opacity:.5;}
 .ccl-plot text.ccl-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
-.ccl-plot .s1{stroke:#574A5E;color:#574A5E;} .ccl-plot .s2{stroke:#0072B2;color:#0072B2;} .ccl-plot .s3{stroke:#009E73;color:#009E73;}
+.ccl-plot .s1{stroke:#1C4FA0;color:#1C4FA0;} .ccl-plot .s2{stroke:#0072B2;color:#0072B2;} .ccl-plot .s3{stroke:#009E73;color:#009E73;}
 .ccl-plot .s4{stroke:#D55E00;color:#D55E00;} .ccl-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
-.ccl-plot .ccl-plot-pt.s1:not(.is-open){fill:#574A5E;} .ccl-plot .ccl-plot-pt.s2:not(.is-open){fill:#0072B2;} .ccl-plot .ccl-plot-pt.s3:not(.is-open){fill:#009E73;}
+.ccl-plot .ccl-plot-pt.s1:not(.is-open){fill:#1C4FA0;} .ccl-plot .ccl-plot-pt.s2:not(.is-open){fill:#0072B2;} .ccl-plot .ccl-plot-pt.s3:not(.is-open){fill:#009E73;}
 .ccl-plot .ccl-plot-pt.s4:not(.is-open){fill:#D55E00;} .ccl-plot .ccl-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
-.ccl-plot text.s1{fill:#574A5E;stroke:none;} .ccl-plot text.s2{fill:#0072B2;stroke:none;} .ccl-plot text.s3{fill:#00805C;stroke:none;}
-:root[data-theme="dark"] .ccl-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .ccl-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+.ccl-plot text.s1{fill:#1C4FA0;stroke:none;} .ccl-plot text.s2{fill:#0072B2;stroke:none;} .ccl-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .ccl-plot .s1{stroke:#AFCBFA;color:#AFCBFA;} :root[data-theme="dark"] .ccl-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
 :root[data-theme="dark"] .ccl-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .ccl-plot .s4{stroke:#F29A5C;color:#F29A5C;}
 :root[data-theme="dark"] .ccl-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
-:root[data-theme="dark"] .ccl-plot .ccl-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .ccl-plot .ccl-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
-:root[data-theme="dark"] .ccl-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .ccl-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .ccl-plot text.s3{fill:#52CFA6;}
+:root[data-theme="dark"] .ccl-plot .ccl-plot-pt.s1:not(.is-open){fill:#AFCBFA;} :root[data-theme="dark"] .ccl-plot .ccl-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .ccl-plot text.s1{fill:#AFCBFA;} :root[data-theme="dark"] .ccl-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .ccl-plot text.s3{fill:#52CFA6;}
 /* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
 .ccl-plot text.s4,.ccl-plot text.s5,:root[data-theme="dark"] .ccl-plot text.s1,:root[data-theme="dark"] .ccl-plot text.s2,:root[data-theme="dark"] .ccl-plot text.s3,:root[data-theme="dark"] .ccl-plot text.s4,:root[data-theme="dark"] .ccl-plot text.s5{stroke:none;}
 /* A typed expression: the box, its left-hand side and the live preview. */

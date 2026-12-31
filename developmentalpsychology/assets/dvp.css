@@ -5,14 +5,11 @@
    what this course adds: stimulus panels and sets, numeric answers, charts,
    unit pages, the printable unit sheet and the course home.
 
-   The course color: slate mauve on every page (body.dvp; docs/developmentalpsychology-spec.md decision 5, provisional), the
-   same values as body[data-course="developmentalpsychology"] in assets/theme.css and IDENTITY.accent in
-   scripts/lib/developmentalpsychology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
-   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   The course color on every page (body.dvp), the same values as body[data-course="developmentalpsychology"] in assets/theme.css.
    Then the math layer: formulas (MathML from dvp-math.js), data figures (dvp-plot.js), pedigrees
    (dvp-pedigree.js), typed setups and numbers. */
-body.dvp{--ctint:#F0EBF2;--cink:#574A5E;}
-:root[data-theme="dark"] body.dvp{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+body.dvp{--ctint:#FAE9F1;--cink:#8A2F63;}
+:root[data-theme="dark"] body.dvp{--ctint:rgba(240,130,185,0.12);--cink:#F7B8D6;}
 
 /* ============================================================ 0. Math */
 /* Formulas: MathML, in a math font where the device has one. Display
@@ -44,16 +41,16 @@ math.dvp-m mtext{font-family:var(--font-body,inherit);}
 .dvp-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
 .dvp-plot .dvp-plot-legend .dvp-plot-bar{fill-opacity:.5;}
 .dvp-plot text.dvp-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
-.dvp-plot .s1{stroke:#574A5E;color:#574A5E;} .dvp-plot .s2{stroke:#0072B2;color:#0072B2;} .dvp-plot .s3{stroke:#009E73;color:#009E73;}
+.dvp-plot .s1{stroke:#8A2F63;color:#8A2F63;} .dvp-plot .s2{stroke:#0072B2;color:#0072B2;} .dvp-plot .s3{stroke:#009E73;color:#009E73;}
 .dvp-plot .s4{stroke:#D55E00;color:#D55E00;} .dvp-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
-.dvp-plot .dvp-plot-pt.s1:not(.is-open){fill:#574A5E;} .dvp-plot .dvp-plot-pt.s2:not(.is-open){fill:#0072B2;} .dvp-plot .dvp-plot-pt.s3:not(.is-open){fill:#009E73;}
+.dvp-plot .dvp-plot-pt.s1:not(.is-open){fill:#8A2F63;} .dvp-plot .dvp-plot-pt.s2:not(.is-open){fill:#0072B2;} .dvp-plot .dvp-plot-pt.s3:not(.is-open){fill:#009E73;}
 .dvp-plot .dvp-plot-pt.s4:not(.is-open){fill:#D55E00;} .dvp-plot .dvp-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
-.dvp-plot text.s1{fill:#574A5E;stroke:none;} .dvp-plot text.s2{fill:#0072B2;stroke:none;} .dvp-plot text.s3{fill:#00805C;stroke:none;}
-:root[data-theme="dark"] .dvp-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .dvp-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+.dvp-plot text.s1{fill:#8A2F63;stroke:none;} .dvp-plot text.s2{fill:#0072B2;stroke:none;} .dvp-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .dvp-plot .s1{stroke:#F7B8D6;color:#F7B8D6;} :root[data-theme="dark"] .dvp-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
 :root[data-theme="dark"] .dvp-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .dvp-plot .s4{stroke:#F29A5C;color:#F29A5C;}
 :root[data-theme="dark"] .dvp-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
-:root[data-theme="dark"] .dvp-plot .dvp-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .dvp-plot .dvp-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
-:root[data-theme="dark"] .dvp-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .dvp-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .dvp-plot text.s3{fill:#52CFA6;}
+:root[data-theme="dark"] .dvp-plot .dvp-plot-pt.s1:not(.is-open){fill:#F7B8D6;} :root[data-theme="dark"] .dvp-plot .dvp-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .dvp-plot text.s1{fill:#F7B8D6;} :root[data-theme="dark"] .dvp-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .dvp-plot text.s3{fill:#52CFA6;}
 /* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
 .dvp-plot text.s4,.dvp-plot text.s5,:root[data-theme="dark"] .dvp-plot text.s1,:root[data-theme="dark"] .dvp-plot text.s2,:root[data-theme="dark"] .dvp-plot text.s3,:root[data-theme="dark"] .dvp-plot text.s4,:root[data-theme="dark"] .dvp-plot text.s5{stroke:none;}
 /* A typed expression: the box, its left-hand side and the live preview. */
