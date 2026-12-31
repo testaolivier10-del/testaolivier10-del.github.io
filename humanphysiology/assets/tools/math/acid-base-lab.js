@@ -95,10 +95,45 @@
   ];
   function which(st){ for(var i = 0; i < PRESETS.length; i++) if(same(state(PRESETS[i].s), st)) return PRESETS[i].id; return ''; }
 
+  /* which of the two values explains this pH: the one moved the way that gives it, and by more than the other.
+     The fit problems use it so that the disorder a question names is the one a student would read off the numbers. */
+  function explains(HCO, PCO, kind){
+    var dm = ph(HCO, B.PCO0) - B.pH0, dr = ph(B.HCO0, PCO) - B.pH0, dt = ph(HCO, PCO) - B.pH0, met = kind === 'ma' || kind === 'mb';
+    var d = met ? dm : dr, o = met ? dr : dm;
+    if(Math.abs(dt) < 0.005) return false;
+    return d * dt > 0 && Math.abs(d) > Math.abs(o) && (kind === 'ma' || kind === 'ra' ? dt < 0 : dt > 0);
+  }
+
+  /* could this reading be one simple disorder of some other kind, properly answered? Then a question may not
+     call it a mixed one: the student would be right either way. */
+  function alsoSimple(HCO, PCO, kind){
+    var K = ['ma', 'mb', 'ra', 'rb'], i, j, k2, w, meas, times = [false, true];
+    for(i = 0; i < K.length; i++){
+      k2 = K[i]; if(k2 === kind) continue;
+      if(!explains(HCO, PCO, k2)) continue;
+      var met2 = k2 === 'ma' || k2 === 'mb';
+      meas = met2 ? PCO : HCO;
+      for(j = 0; j < times.length; j++){
+        if(k2 === 'ma') w = 1.5 * HCO + 8;
+        else if(k2 === 'mb') w = Math.min(B.capP, B.PCO0 + 0.7 * (HCO - B.HCO0));
+        else w = Math.max(B.floorH, B.HCO0 + (k2 === 'ra' ? (times[j] ? 4 : 1) : (times[j] ? 4.5 : 2)) * (PCO - B.PCO0) / 10);
+        if(Math.abs(meas - w) <= BAND) return true;
+        if(met2) break;
+      }
+    }
+    return false;
+  }
+
   /* ---- the line under the picture */
   function word(pHv){ return pHv < 7.35 ? 'acidemia' : pHv > 7.45 ? 'alkalemia' : 'in the healthy range'; }
-  function says(st){
+  /* shown: the bicarbonate and PCO2 the picture is drawing at this moment, and whether it is still moving. With it the
+     sentence reads the blood on screen, and it names the verdict only once the picture stands still (rule 14). */
+  function says(st, shown){
     var c = cause(st.cause), o = blood(st), V = verdict(st), e = V.e, met = c.organ === 'metabolic';
+    if(shown){
+      o = { HCO: shown.HCO, PCO: shown.PCO, pH: ph(shown.HCO, shown.PCO), CO2: B.s * shown.PCO, ratio: shown.HCO / (B.s * shown.PCO), met: met, c: c };
+      if(shown.moving) V = { id: 'moving', e: e };
+    }
     var organ = met ? 'the lungs' : 'the kidneys', val = met ? 'PCO\u2082 ' + num(o.PCO) + ' mmHg' : 'bicarbonate ' + num(o.HCO, 1) + ' mmol/L';
     if(st.v === 0) return 'Nothing has happened yet: bicarbonate ' + num(o.HCO, 1) + ' over ' + num(o.CO2, 2) + ' mmol/L of dissolved CO\u2082 is a ratio of ' + num(o.ratio) + ', so the pH is [[p|' + num(o.pH, 2) + ']]. Pick a case, then answer with ' + organ + '.';
     var a = c.lead + ' ' + c.did(st.v) + '.';
@@ -215,8 +250,20 @@
       var how = r.pick(['fits', 'fits', 'short', 'far']), g = gas(r, { how: how === 'fits' ? 'fits' : 'part' }), met = g.kind === 'ma' || g.kind === 'mb';
       var want = met ? (g.kind === 'ma' ? 1.5 * g.HCO + 8 : Math.min(B.capP, B.PCO0 + 0.7 * (g.HCO - B.HCO0))) : Math.max(B.floorH, B.HCO0 + g.per * (g.PCO - B.PCO0) / 10);
       var helps = (g.kind === 'ma' || g.kind === 'rb') ? -1 : 1;                 // the way the answering value moves to help
-      var v = want + (how === 'fits' ? 0 : how === 'short' ? -helps * r.int(5, 11) : helps * r.int(5, 11));
-      if(met) g.PCO = Math.round(Math.max(10, Math.min(70, v))); else g.HCO = Math.round(Math.max(B.floorH - 4, Math.min(46, v)) * 2) / 2;
+      // the second disorder must not grow so large that the reading is better read the other way round: the value the
+      // question calls the first disorder has to be the one that still explains the pH, or the student is taught a wrong reading
+      var put = function(x){ var G2 = { HCO: g.HCO, PCO: g.PCO };
+        if(met) G2.PCO = Math.round(Math.max(10, Math.min(70, x))); else G2.HCO = Math.round(Math.max(B.floorH - 4, Math.min(46, x)) * 2) / 2;
+        return G2; };
+      var big = r.int(5, 11), v = want, off = 0, d;
+      for(d = big; d >= 4; d--){
+        var G3 = put(want + (how === 'short' ? -helps * d : helps * d));
+        if(how === 'fits') break;
+        if(explains(G3.HCO, G3.PCO, g.kind) && !alsoSimple(G3.HCO, G3.PCO, g.kind) && Math.abs((met ? G3.PCO : G3.HCO) - want) > 2.01){ off = (how === 'short' ? -helps * d : helps * d); break; }
+      }
+      if(how !== 'fits' && !off) how = 'fits';                      // no second disorder fits without turning the reading upside down
+      v = want + off;
+      var G = put(v); g.HCO = G.HCO; g.PCO = G.PCO;
       g.pH = ph(g.HCO, g.PCO);
       var second = how === 'fits' ? '' : met ? (helps < 0 ? (how === 'far' ? 'rb' : 'ra') : (how === 'far' ? 'ra' : 'rb')) : (helps > 0 ? (how === 'far' ? 'mb' : 'ma') : (how === 'far' ? 'ma' : 'mb'));
       var key = how === 'fits' ? 'one' : second;

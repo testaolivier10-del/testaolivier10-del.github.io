@@ -70,7 +70,10 @@
     function run(){ if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(t){
       raf = 0; if(!G || stage.hidden) return;
-      var dt = last ? Math.min(0.06, (t - last) / 1000) : 0.016; last = t; clock += dt; ease(); paint();
+      var dt = last ? Math.min(0.06, (t - last) / 1000) : 0.016; last = t; clock += dt;
+      var was = S.show ? [S.show.HCO, S.show.PCO] : null; ease(); paint();
+      // while the blood is still moving the sentence is rewritten from what is drawn, so it never runs ahead of it
+      if(was && S.show && (Math.abs(was[0] - S.show.HCO) > 0.0005 || Math.abs(was[1] - S.show.PCO) > 0.0005)) words();
       if(seen && !document.hidden && !K.reduced()) raf = requestAnimationFrame(tick);
       else if(seen && !document.hidden && moving()) raf = requestAnimationFrame(tick);
     }
@@ -273,10 +276,12 @@
     }
 
     /* ---- words */
+    // the blood the picture is drawing at this moment, which is what the words must describe (rule 14)
+    function drawn(){ var t = target(); if(!S.show) return { HCO: t.HCO, PCO: t.PCO, moving: false }; return { HCO: S.show.HCO, PCO: S.show.PCO, moving: moving() }; }
     function words(){
-      var t = target(), hid = hideNums();
-      cv.setAttribute('aria-label', 'An invented person\u2019s lungs, kidneys and the balance between bicarbonate and dissolved carbon dioxide. ' + (hid ? 'The numbers are hidden while the question is open.' : 'Bicarbonate ' + X.num(t.HCO, 1) + ' millimoles per liter, PCO2 ' + X.num(t.PCO) + ' millimeters of mercury, pH ' + X.num(t.pH, 2) + '.'));
-      if(S.q) return; cause.say(X.says(S.st)); say(cause.el.textContent); refLater();
+      var d = drawn(), hid = hideNums(), pHv = X.ph(d.HCO, d.PCO);
+      cv.setAttribute('aria-label', 'An invented person\u2019s lungs, kidneys and the balance between bicarbonate and dissolved carbon dioxide. ' + (hid ? 'The numbers are hidden while the question is open.' : 'Bicarbonate ' + X.num(d.HCO, 1) + ' millimoles per liter, PCO2 ' + X.num(d.PCO) + ' millimeters of mercury, pH ' + X.num(pHv, 2) + '.'));
+      if(S.q) return; cause.say(X.says(S.st, S.free ? null : d)); say(cause.el.textContent); refLater();
     }
 
     /* ---- cue, tour, "?" */
