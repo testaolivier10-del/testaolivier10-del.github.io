@@ -108,6 +108,9 @@ leaflets and cusps that open, and an aorta that arches over and pours into the m
 
 **Not blocking.** Filling only reaches 94 to 140 mL, because the filling curve is steep and the knob stops at 20 mmHg.
 
+## Plot labels, 2026-12-31 (after the review)
+The units stand in the plot's title, not on the axis numbers; the filling curve's name is larger, on its own patch and turns to the other side where it would run off the paper.
+
 ## Open
 - The rate is carried only so that output can be worked out; it is not drawn as a clock anywhere.
 - A stiff ventricle is in the model and in Test yourself but is not one of the six cases (one line in the owner log).

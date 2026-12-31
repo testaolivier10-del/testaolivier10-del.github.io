@@ -237,22 +237,20 @@
     /* ---- the loop, on the same volume scale as the ventricle */
     function plot(c, o, N, st){
       var g = G, p = g.pl, hid = hideNums(), i, ptop = Math.min(190, (246 - st.V0) * st.E);   // the line stops where it reaches the top or the side
-      txt(c, 'Pressure against volume, one beat', p.x + p.w / 2, g.plot.y + (g.ph ? 12 : 14), g.ph ? 10.5 : 12, '#5B4A28', 'center');
-      [0, 50, 100, 150, 200].forEach(function(q){ var y = g.py(q); line(c, [[p.x, y], [p.x + p.w, y]], 1, 'rgba(120,100,60,.14)'); txt(c, String(q), p.x - 5, y, g.ph ? 9.5 : 10.5, '#6B5B3A', 'right', 800); });
-      [0, 60, 120, 180, 240].forEach(function(q){ var x = g.vx(q); line(c, [[x, p.y], [x, p.y + p.h]], 1, 'rgba(120,100,60,.1)'); txt(c, String(q), x, p.y + p.h + (g.ph ? 10 : 12), g.ph ? 9.5 : 10.5, '#6B5B3A', 'center', 800); });
-      txt(c, 'Volume, mL', p.x + p.w / 2, p.y + p.h + (g.ph ? 21 : 24), g.ph ? 9.5 : 10.5, '#6B5B3A', 'center', 800);
-      txt(c, 'mmHg', g.plot.x + 7, p.y - (g.ph ? 13 : 15), g.ph ? 9.5 : 10.5, '#6B5B3A', 'left', 800);
+      txt(c, g.ph ? 'Pressure (mmHg) against volume (mL)' : 'Pressure (mmHg) against volume (mL), one beat', p.x + p.w / 2, g.plot.y + (g.ph ? 12 : 14), g.ph ? 11.5 : 13.5, '#4A3A1C', 'center');     // the units stand here, clear of the axis numbers
+      [0, 50, 100, 150, 200].forEach(function(q){ var y = g.py(q); line(c, [[p.x, y], [p.x + p.w, y]], 1, 'rgba(120,100,60,.14)'); txt(c, String(q), p.x - 5, y, g.ph ? 10.5 : 12, '#5B4A28', 'right', 800); });
+      [0, 60, 120, 180, 240].forEach(function(q){ var x = g.vx(q); line(c, [[x, p.y], [x, p.y + p.h]], 1, 'rgba(120,100,60,.1)'); txt(c, String(q), x, p.y + p.h + (g.ph ? 10 : 12), g.ph ? 10.5 : 12, '#5B4A28', 'center', 800); });
       if(hid){ txt(c, 'The loop is drawn once you check', p.x + p.w / 2, p.y + p.h / 2, g.ph ? 11 : 12.5, '#8A7A58', 'center', 800); return; }
       // the two lines that fence the loop in
       var eL = [[g.vx(st.V0), g.py(0)], [g.vx(st.V0 + ptop / st.E), g.py(ptop)]];
       c.setLineDash([6, 4]); line(c, eL, 1.8, ESL); c.setLineDash([]);
-      var far = eL[1][0] > p.x + p.w * 0.66; txt(c, 'End-systolic line', eL[1][0] + (far ? -8 : 6), eL[1][1] + (far ? -4 : 12), g.ph ? 9 : 10, ESL, far ? 'right' : 'left', 800);
+      var far = eL[1][0] > p.x + p.w * 0.66; txt(c, 'End-systolic line', eL[1][0] + (far ? -8 : 6), eL[1][1] + (far ? -4 : 12), g.ph ? 10.5 : 12.5, ESL, far ? 'right' : 'left', 800);
       var ed = []; for(i = 20; i <= 260 && X.edpOf(i, st.stiff) < 150; i += 2) ed.push([g.vx(i), g.py(X.edpOf(i, st.stiff))]);
       c.setLineDash([5, 4]); line(c, ed, 1.6, EDL); c.setLineDash([]);
-      txt(c, 'Filling curve', ed[ed.length - 1][0] + 6, ed[ed.length - 1][1] + 8, g.ph ? 9 : 10, EDL, 'left', 800);
+      var fpx = g.ph ? 10.5 : 12.5, fw = B.wid(c, 'Filling curve', fpx, font) + 8, fe = ed[ed.length - 1], fl = fe[0] + 6 + fw > p.x + p.w; B.rr(c, fl ? fe[0] - 8 - fw : fe[0] + 5, fe[1] + 8 - fpx * 0.7, fw, fpx * 1.4, 4); c.fillStyle = 'rgba(255,253,246,.9)'; c.fill(); txt(c, 'Filling curve', fl ? fe[0] - 4 - fw : fe[0] + 9, fe[1] + 8, fpx, '#2F5A82', 'left', 800);
       // the loop the beat was on before this change, kept faint
       if(S.old && !X.same(S.oldSt, st)){ var P0 = X.path(S.oldSt || S.st, S.old).map(function(q){ return [g.vx(q[0]), g.py(q[1])]; }); c.setLineDash([4, 5]); line(c, P0.concat([P0[0]]), 1.8, OLD); c.setLineDash([]);
-        if(Math.abs(S.old.peak - o.peak) > 9) txt(c, S.oldName || 'before', g.vx((S.old.ESV + S.old.EDV) / 2), g.py(S.old.peak) - 9, g.ph ? 9.5 : 10.5, '#7A6647', 'center', 800); else txt(c, S.oldName || 'before', g.vx(S.old.EDV) + (S.old.EDV > o.EDV ? 5 : -5), g.py(S.old.open * 0.55), g.ph ? 9.5 : 10.5, '#7A6647', S.old.EDV > o.EDV ? 'left' : 'right', 800); }
+        if(Math.abs(S.old.peak - o.peak) > 9) txt(c, S.oldName || 'before', g.vx((S.old.ESV + S.old.EDV) / 2), g.py(S.old.peak) - 9, g.ph ? 10.5 : 12, '#7A6647', 'center', 800); else txt(c, S.oldName || 'before', g.vx(S.old.EDV) + (S.old.EDV > o.EDV ? 5 : -5), g.py(S.old.open * 0.55), g.ph ? 10.5 : 12, '#7A6647', S.old.EDV > o.EDV ? 'left' : 'right', 800); }
       var P = N.path.map(function(q){ return [g.vx(q[0]), g.py(q[1])]; });
       line(c, P.concat([P[0]]), g.ph ? 2.6 : 3.2, LOOP);
       // the point that is also the edge of the ventricle's chamber
@@ -260,7 +258,7 @@
       // the width of the loop is the stroke volume
       var yb = Math.min(g.py(Math.max(2, o.EDP)) + (g.ph ? 12 : 14), p.y + p.h - (g.ph ? 11 : 13));
       line(c, [[g.vx(o.ESV), yb], [g.vx(o.EDV), yb]], 2, '#8A7558'); [o.ESV, o.EDV].forEach(function(v){ line(c, [[g.vx(v), yb - 4], [g.vx(v), yb + 4]], 2, '#8A7558'); });
-      txt(c, X.num(o.SV) + ' mL out', (g.vx(o.ESV) + g.vx(o.EDV)) / 2, yb - (g.ph ? 9 : 10), g.ph ? 9.5 : 10.5, '#6B5B3A', 'center', 800);
+      txt(c, X.num(o.SV) + ' mL out', (g.vx(o.ESV) + g.vx(o.EDV)) / 2, yb - (g.ph ? 9 : 10), g.ph ? 10.5 : 12, '#5B4A28', 'center', 800);
     }
     function paint(){
       if(!G) return; var c = cx, g = G, st = view(), o = X.beat(st), N = now(o, st);
