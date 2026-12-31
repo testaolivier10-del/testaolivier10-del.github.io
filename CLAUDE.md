@@ -165,7 +165,7 @@ unpaid and unpublished until Olivier says so. See every page with `scripts/trial
 
 ## Calculus, Introductory Psychology, Sociology, Developmental Psychology, Nutrition (college, started 2026-12-30)
 
-`docs/college-courses-4.md` is the status file for all five; read it first. Written and read twice (2026-12-30); no tools yet; hidden and unpaid until Olivier says so. Keys `collegecalculus` and
+`docs/college-courses-4.md` is the status file for all five; read it first. Written and read twice, 34 tools built and reviewed (2026-12-30, `docs/college-courses-4-tools.md`); hidden and unpaid until Olivier says so. Keys `collegecalculus` and
 `intropsychology`: `calculus/` and `psychology/` are the AP® courses. Author brief: `docs/college-courses-4-author.md`.
 
 ## AI FRQ grader (AP® courses)

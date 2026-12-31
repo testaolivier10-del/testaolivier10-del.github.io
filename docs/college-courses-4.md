@@ -22,7 +22,8 @@ made on top of `claude/college-courses-3` (which is not merged yet: merge that o
 Done: all 704 topics (lessons, notes, questions, figures, glossary) and the written problems; every chapter read a second time by a reader who did not write it (reports:
 `docs/college-courses-4-reviews/<key>-<chapter>-accuracy.md`); content and map checks clean in all five; trial build of every page, 1,473 pages opened at phone width and one in six at
 laptop width with no page error, nothing wider than the screen, no missing file; typed Calculus answers tried in the browser (hyperbolic, `n!`, `forbid`, roots without brackets).
-Hidden, unpaid, not merged. Not done: the tools (none built), share images, lookalike web searches (readers spent their searches on facts), a person's reads
+Hidden, unpaid, not merged. Tools: 34 built and reviewed 2026-12-30 (`docs/college-courses-4-tools.md` and one plan per course in `docs/college-courses-4-tools/`): Calculus 7, Introductory Psychology 7, Sociology 6,
+Developmental Psychology 7, Nutrition 7; the first of each course is free. Not done: share images, lookalike web searches (readers spent their searches on facts), a person's reads
 (`docs/college-courses-4-needs-author.md`). Small look point: the phone header cuts "Introductory Psychology" and "Developmental Psychology" short.
 
 ## Go-ahead (2026-12-30, 11:07 CT)
@@ -41,5 +42,5 @@ About ten authors at a time (two cores). The lead alone changes the topic lists,
    are in on the owner's "include every topic" rule: one college of 11 teaches the first in Calculus 2, only nursing courses teach the second.
 2. Writing and second read: done 2026-12-30.
 3. Trial build and browser pass: done 2026-12-30 (`scripts/trial-college-4.sh`); run again after any change. Share images: at launch (`scripts/build-og-images.mjs`).
-4. Tools, about eight a course, evidence first (`docs/tools-v2-standard.md`).
+4. Tools: done 2026-12-30. Open: no real phone, screen reader or student has tried them; `tool-studio.css` still hides Check in a scroll box under 1000 px in tools that do not override it (live courses too).
 5. Olivier looks. Launch on his word only.
