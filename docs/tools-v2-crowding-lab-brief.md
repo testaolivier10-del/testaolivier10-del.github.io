@@ -1,7 +1,7 @@
 # Tools v2: Ecology Crowding Lab (brief and build notes)
 
 Status file for `ecology/tools/crowding-lab.html` (chapter `population-growth`, topic `density-dependence`, also `logistic-growth`; Premium).
-Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 2. Built 2026-12-31; waiting for the independent review.
+Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 2. Built 2026-12-31; reviewed 2026-12-31: PASS.
 
 ## The one main idea
 **K is where births per head meet deaths per head, so it moves when conditions do.**
@@ -54,3 +54,16 @@ Where the number to find is K, the graph has no numbers on its bottom axis until
 ## Files
 `ecology/assets/tools/crowding-lab.js`, `.css`, `math/crowding-lab.js` (`EcoMath.crowdingLab`), sparrow, flying sparrow and nest bush in `eco-art.js` (shared), `ecology/data/tools/crowding-lab.json`,
 `scripts/lib/ecology-tool-checks/crowding-lab.mjs`, `scripts/test/ecology-tool-crowding-lab.test.mjs`, `assets/covers/tools/ecology/crowding-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+Reviewed by an agent that did not build it, in Chrome at 1440, 1024, 768 and 390, light and dark, motion on and off.
+- **Rules:** all 15 hold. The island beside the graph stands with the flagship's picture, and the birds drawn match the sign.
+- **The sentence keeps pace (rule 14):** while the number walks it says only which way and why; K and the reason come when the birds have arrived. Checked after 13 moves on each of five layouts: 0 in conflict.
+- **Fixed:** on a phone the two numbers on each sign touched ("0.60 born▼ 0.60 die"); they now stand apart.
+- **Model:** all six kinds solved from their own words with separate code, 600 each ("What happens next" by walking the population year by year, every option judged): 0 disagreements. The island's K for
+  each switch (75, 25, 32, 35, none) follows from the lines by hand.
+- **Known faults:** none. Check is never inside a scroll box; where K is asked, the axis has no numbers and K no label until the answer.
+- **Not perfect:** in Explore the whole population's fastest growth near half of K shows only in the sign.
+
+### Sources to open (not opened in this review: no web calls were allowed)
+Trenckmann 2017 (66% of 433); EcoEvo-MAPS (47% and 58%); Arcese and Smith 1988 (3.8 and 1.0 young, 1985), quoted from the notes. None looks wrong.
