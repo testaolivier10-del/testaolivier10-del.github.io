@@ -42,7 +42,7 @@
 ## Biostatistics chapters 1 to 9 (source check, 2026-12-31)
 - Lookalike searches for all written problems on the list are done, about half judged by result titles only: `college-courses-3-reviews/lookalikes-b-sources.md`. Most data sets are still not searched.
 - `predictive-values` s1 uses a sensitivity of 90%, a specificity of 95% and a prevalence of 1%, probably the numbers of many published examples. Decide whether to change them (a notes figure or questions may lean on them).
-- Read the new problem `frq-recorders-in-a-marsh` once; nobody but its writer has.
+- Settled 2026-12-31: the new problem `frq-recorders-in-a-marsh` was solved cold by the lead; every key holds.
 
 ## General Biology chapters 31 to 36 (source checker, 2026-12-31)
 - Carbon stores and water flows in the two figures of 36.2, and three values of the plant production table in 36.1, are still from memory. List: `generalbiology-nervous-system-sources.md`.
@@ -56,7 +56,7 @@
 
 ## Lookalike searches, Human Physiology and General Biology (2026-12-31)
 - 27 written problems were searched once each. 15 of them were judged by result titles only (list: `college-courses-3-reviews/lookalikes-a-sources.md`). No textbook that is behind a login could be compared: someone with the books at hand should look at the blocked bile duct, low glucose, kidney failure and heart failure problems first.
-- `frq-population-ecology-dormice-in-a-new-wood` is new and has had no second reader.
+- Settled 2026-12-31: `frq-population-ecology-dormice-in-a-new-wood` had its second reader (`lookalikes-b-sources.md`).
 - The motor unit table (8.4, set 2) is now invented. With Feinstein 1955 in hand, someone could put the real counts back; three items would change.
 
 ## Human Physiology tools (builder, 2026-12-31)
