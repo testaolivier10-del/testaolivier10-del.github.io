@@ -43,6 +43,13 @@
     return lead + 'This cell makes [[on|' + n(f) + ']] at once. Its DNA allows that, but no healthy cell of your body holds these [[tf|sets of factors]] together.';
   }
 
+  /* the line while the picture is still on its way there */
+  function going(view, did){
+    if(view === 'sw') return 'You changed the same DNA in all three cells. Watch which cell is affected.';
+    if(!did) return 'Another set of factors moves in. The DNA stays the same.';
+    var g = GENES.filter(function(x){ return has(x.tf, did[0]); })[0]; return did[1] ? 'You put ' + did[0] + ' in. Its place is on the [[tf|' + g.name + ' switch]].' : 'You took ' + did[0] + ' away. The ' + g.name + ' gene has one factor less.';
+  }
+
   /* ---- Break a switch: one gene, BCL11A, in three cells */
   var USERS = [{ id: 'red', name: 'red cell', short: 'Red cell' }, { id: 'bcell', name: 'B cell', short: 'B cell' }, { id: 'nerve', name: 'nerve cell', short: 'Nerve cell' }];
   function made(id, cuts){ return !has(cuts, 'gene') && !has(cuts, id); }
@@ -180,5 +187,5 @@
     if(p.type === 'set'){ if(okSet(p.want, a)) return { ok: true, why: [] }; var k = 0; while(level(SPECIAL[k], a) === p.want[k]) k++; var g = SPECIAL[k], n = level(g, a), W3 = ['none', 'only a trickle', 'a lot']; return { ok: false, why: ['Of ' + g.name + ' this cell makes ' + W3[n] + '. You want ' + W3[p.want[k]] + '. ' + (n > p.want[k] ? 'Which of its factors should go?' : 'Which of its factors is missing?')] }; }
     if(!a) return { blank: true, why: ['Choose an answer.'] }; return a === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[a]] };
   }
-  M.register('cellIdentityLab', { GENES: GENES, SPECIAL: SPECIAL, TFS: TFS, PRESETS: PRESETS, KINDS: KINDS, USERS: USERS, TISSUES: TISSUES, level: level, cell: cell, line: line, made: made, line2: line2, okSet: okSet, TYPES: TYPES, generate: generate, check: check });
+  M.register('cellIdentityLab', { GENES: GENES, SPECIAL: SPECIAL, TFS: TFS, PRESETS: PRESETS, KINDS: KINDS, USERS: USERS, TISSUES: TISSUES, level: level, cell: cell, line: line, going: going, made: made, line2: line2, okSet: okSet, TYPES: TYPES, generate: generate, check: check });
 })(typeof window !== 'undefined' ? window : globalThis);

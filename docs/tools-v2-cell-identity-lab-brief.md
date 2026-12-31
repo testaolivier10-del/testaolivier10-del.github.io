@@ -1,7 +1,7 @@
 # Tools v2: General Biology Cell Identity Lab (brief and build notes)
 
 Status file for `generalbiology/tools/cell-identity-lab.html` (Gene regulation, topic transcription-factors-rna-control, also differentiation-stem-cells, Premium).
-Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-3-tools/generalbiology.md`, pick 4. Built 2026-12-31, waiting for review.
+Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-3-tools/generalbiology.md`, pick 4. Built 2026-12-31, reviewed 2026-12-31: PASS.
 
 ## The one main idea
 **Every cell has the same genes. Its own set of transcription factors decides which run.** Second tab: a switch (enhancer) matters only in the cell whose factors fit it.
@@ -51,10 +51,23 @@ Factors drift unbound until a question is answered, so the picture never gives i
   390 and 1280 also in dark. No page errors, no sideways scroll, no clipped button.
 
 ## Open
-- **Not compared side by side with the flagship:** in the local preview Water pollution shows only its Premium card.
 - No real phone, screen reader or student. On a phone on its side the tray is below the fold.
-- While a factor is still on its way (about a second) the sentence already names the result.
 
 ## Files
 `generalbiology/assets/tools/cell-identity-lab.js`, `.css`, `math/cell-identity-lab.js` (`GbiMath.cellIdentityLab`), `generalbiology/data/tools/cell-identity-lab.json`,
 `scripts/lib/generalbiology-tool-checks/cell-identity-lab.mjs`, `scripts/test/generalbiology-tool-cell-identity-lab.test.mjs`, `assets/covers/tools/generalbiology/cell-identity-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+Reviewed by an agent that did not build it, in Chrome at 1440, 1024, 768 and 390, light and dark, motion on and off.
+- **Rules:** all 15 hold. The nucleus and the cell stand beside the flagship's picture; the loop, the polymerases and the RNA all move for a reason.
+- **Fixed, the sentence ran ahead (rule 14), for more than two seconds.** It named the finished cell while the factor was still flying and the label said "No type yet". It now says what the student
+  did ("You put MAFA in. Its place is on the insulin switch.") and gives the result when the picture has arrived. Read frame by frame with motion on: 269 states over four widths, 0 in conflict.
+- **Fixed, a factor missing from the picture:** in "Which genes run?" a factor that fits no gene (often the trap) was in the text but not drawn. It now drifts in the nucleus, also after the answer.
+- **Fixed:** at 1024 the line grew by a row and moved the picture (room is kept).
+- **Model:** all six kinds solved from their own words with separate code, 600 each, every option judged, not only the right one: 0 disagreements.
+- **Known faults:** none left. Check is never inside a scroll box; factors stay unbound until a question is answered.
+- **Biology checked from knowledge:** the four pairs, BCL11A and fetal hemoglobin, GAPDH, CD19, neurofilament, CRX in cones and MEF2 in the heart are right.
+- **Not perfect:** only one working tool could be driven for rule 10. On a phone on its side the tray is below the fold.
+
+### Sources to open (not opened in this review: no web calls were allowed)
+Smith and Knight 2012 (70.4%, 20.2%, 81%); PMC5667467, PMC3882320, PMC3937059, PMC3157005, PMC4018826; the approval date of Casgevy (December 8, 2023). None looks wrong.
