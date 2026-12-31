@@ -86,12 +86,14 @@ no touching labels.
 - Every segment is written to read through when untouched, so the seam alone decides the frame.
 - A refused pair is a teaching moment, with its own message, rather than something the tool prevents.
 
+**Redrawn 2026-12-31 after the BLOCK (pictures only; model, problems and checks untouched).** The inside of a nucleus, with the locus as one DNA rope unwinding from its chromosome and turning round at the edge, so the segments are about twice as large. RAG is a drawn protein with one arm for a 12 (hollow blocks) and one for a 23 (solid): it takes hold of the tapped segment, says what it still needs, pulls the loop, cuts it, and the circle leaves and stays in view; TdT builds the seam. Before the first joint the paper shows what RAG looks for, for the locus in hand; after it, the joint as a double strand and the gene so far, held back until the joint is built (3.4 s). `makeJoint` keeps the locus as it was (`before`) for the picture. The question pictures use the same DNA.
+
 ## Weak points for the reviewer
 
 - `who` has 8 variants and `rule` 32; everything else runs into the hundreds. `frame` has 37 distinct
   (gained, lost) pairs, which is what the question is.
 - The seam sequences are invented, so a student cannot look a segment up; "?" says this plainly.
-- The joint's animation is about 2.2 seconds and cannot be replayed except by making another joint.
+- The joint's animation is about 3.4 seconds and cannot be replayed except by making another joint.
 
 ## Independent review (2026-12-31): BLOCK (one thing: the picture is not at the flagship's level)
 By an agent that built none of these, in Chrome at 390, 768 and 1440 (and 320, 1024 by 768, 1280 by 720, 844 by 390), light and dark, motion on and off.

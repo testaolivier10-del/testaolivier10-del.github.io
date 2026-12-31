@@ -9,7 +9,7 @@
 .ls-root .vj-stage{flex:1;}
 .vj-stage [hidden]{display:none !important;}
 /* with motion off the site shortens every transition, so a new height would lag a frame */
-.vj-stage .vj-scene,.vj-stage .vj-svg{transition:none !important;}
+.vj-stage .vj-scene,.vj-stage .vj-svg,.vj-stage .vj-field,.vj-stage .vj-field canvas,.vj-stage .vj-hits,.vj-stage .tk2-cue{transition:none !important;}
 .vj-scene{position:relative;flex:1 1 auto;min-height:330px;border-radius:18px;overflow:hidden;background:#EEF3F7;font-family:var(--font-ui);}
 :root[data-theme="dark"] .vj-scene{background:#22303C;}
 .vj-svg{position:absolute;left:0;top:0;display:block;touch-action:pan-y;}
