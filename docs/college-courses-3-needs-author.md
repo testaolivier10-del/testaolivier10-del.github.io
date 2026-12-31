@@ -15,3 +15,7 @@
 ## Immunology chapters 15 and 16 (reviewer, 2026-12-29)
 - Chapter 15 gives no real vaccine figure or date anywhere, as the author chose; if the owner wants the measles numbers (R₀ 12 to 18, one and two dose effectiveness) they need one dated CDC or WHO pass.
 - Chapter 16 leans on the Amish and Hutterite percentages, the 2024 anti-IgE approval for food allergy and "near 8% of children" for food allergy; all three are from memory and none was opened tonight.
+
+## Immunology chapters 6 to 9 (source checker, 2026-12-30)
+- `il2-clonal-expansion` 14 says "low dose" rapamycin gave more memory T cells in mice. A review confirms the effect, not the dose: check the abstract of Araki 2009 (Nature).
+- `b-cell-development-stages` notes: B cells "less than about 2%" of lymphocytes without BTK. Check NCBI Bookshelf NBK549865, which blocked the checker.
