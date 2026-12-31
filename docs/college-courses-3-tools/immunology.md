@@ -10,7 +10,28 @@ plain. Add to those: every Kd, rate and count in a tool is sourced on "?" or mar
 ## Status (builder and reviewer: one line per tool)
 | Tool | State |
 | --- | --- |
-| all eight | Planned |
+| 1 `germinal-center-lab` (free) | Built 2026-12-31, `docs/tools-v2-germinal-center-lab-brief.md`. 12 node tests and the content check pass; waiting for the independent review (the science wants an accuracy check) |
+| 2 `two-signal-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-two-signal-lab-brief.md`. 11 node tests and the content check pass; waiting for the independent review |
+| 3 to 8 | Planned |
+
+### For the next builder (the first builder's notes, 2026-12-31)
+- **The forked adapter needed nothing.** `immunology/assets/tools/imm-tools.js`, `imm-tool-math.js` and `imm-plot.js`
+  are a clean fork (only names differ from Microbiology's), and `ImmMath.register`, `ImmTools.mount`, `studioOf`,
+  `record`, `T.dataTable` and `window.ImmGrade.readNumber` all work unchanged. `LevlKit2` and `LevlFx` are loaded by
+  the page builder as soon as the tool's `pages.json` entry has `"studio": true, "kit2": true`.
+- **The preview script did need fixing** and is fixed: it started from a Genetics chapter id (`mendel-probability`)
+  and died on the missing `assets/path/immunology.json`. It now defaults to `b-cell-responses`, writes an empty path
+  file first, and does not stop when `build-paths.mjs` trips over another unpublished course. Use
+  `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-immunology.sh <chapter ids>` and serve that folder.
+- **Screenshots:** the machine has no Playwright browsers (the download host is blocked) but it does have
+  `/usr/bin/google-chrome`, so `chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })`
+  works with the repo's own `playwright` package after `npm install`. Keep the scratch script outside `git add`.
+- **Two kit things worth knowing:** `K.cue`'s `side` takes `above`, `below`, `left` or `right` (not `up`), and
+  `K.drag(...).place(track, side)` is the only way to move its value tag, so call it again when the knob reaches an
+  end of the track or the tag is cut off at the edge of the stage.
+- The two built tools draw their scenes on a `LevlFx.canvas` over an SVG (the SVG holds the plot, its text and the
+  background; the canvas holds everything that moves). With motion off, `FC.kick()` has to be called whenever the
+  drawn state changes, or the picture freezes at its first frame.
 
 ## The picks, in build order
 

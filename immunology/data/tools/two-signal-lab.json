@@ -1,0 +1,17 @@
+{
+ "slug": "two-signal-lab",
+ "kind": "simulator",
+ "topic": "costimulation-cd28",
+ "intro": "<p>One naive T cell in the paracortex of a lymph node, with a dendritic cell on one side and a tissue cell that shows the same peptide on the other. Drag how much microbe the dendritic cell has sensed and watch what appears on its surface, then run the week: the IL-2 message, the clone, and the brakes that come later. The case that matters most is the one where signal 1 comes alone, because the T cell is not left where it was.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Two signals, one contact.</b> Signal 1 is the peptide on MHC, read by the T cell receptor: it says what. Signal 2 is CD80 and CD86, read by CD28: it says dangerous, and a cell that has sensed no microbe shows none. The T cell starts only if both clear their thresholds inside one contact. The share of CD28 that is filled is L / (L + 4 \u00b5M), where L is the B7 on the other cell.</p><p><b>Signal 1 alone.</b> The cell makes a little IL-2 message and then stops: it is silenced. A later meeting with a dendritic cell that has both signals gets nothing out of it. That is the Jenkins and Schwartz result of 1987, and it is why a peptide with no danger behind it is treated as one of the body's own.</p><p><b>The brakes.</b> CTLA-4 reaches the surface about a day after the cell starts, binds CD80 about ten times more tightly than CD28 does and pulls it off the other cell, so CD28 empties and the IL-2 message falls. PD-1 works later and elsewhere: the tissue the effectors reach shows PD-L1 as interferon gamma arrives, which damps them. Blocking PD-1 takes that brake off, and it helps only where T cells are already pushing.</p>",
+ "contexts": [
+  { "id": "cases", "types": ["cases"], "topic": "costimulation-cd28" },
+  { "id": "il2", "types": ["il2"], "topic": "costimulation-cd28" },
+  { "id": "ligand", "types": ["ligand"], "topic": "ctla4-pd1-anergy" },
+  { "id": "brake", "types": ["brake"], "topic": "ctla4-pd1-anergy" },
+  { "id": "effector", "types": ["effector"], "topic": "costimulation-cd28" },
+  { "id": "anergy", "types": ["anergy"], "topic": "ctla4-pd1-anergy" },
+  { "id": "tumour", "types": ["tumour"], "topic": "checkpoint-inhibitors" }
+ ]
+}
