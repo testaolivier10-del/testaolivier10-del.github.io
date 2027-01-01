@@ -959,9 +959,6 @@
     },
     generalbiology: {
       name: 'General Biology',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/generalbiology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -999,9 +996,6 @@
     },
     biostatistics: {
       name: 'Biostatistics',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/biostatistics-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1039,9 +1033,6 @@
     },
     humanphysiology: {
       name: 'Human Physiology',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/humanphysiology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1079,9 +1070,6 @@
     },
     ecology: {
       name: 'Ecology',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/ecology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1119,9 +1107,6 @@
     },
     immunology: {
       name: 'Immunology',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/immunology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1159,9 +1144,6 @@
     },
     collegecalculus: {
       name: 'Calculus',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/collegecalculus-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1199,9 +1181,6 @@
     },
     intropsychology: {
       name: 'Introductory Psychology',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/intropsychology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1239,9 +1218,6 @@
     },
     sociology: {
       name: 'Sociology',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/sociology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1279,9 +1255,6 @@
     },
     developmentalpsychology: {
       name: 'Developmental Psychology',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/developmentalpsychology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -1319,9 +1292,6 @@
     },
     nutrition: {
       name: 'Nutrition',
-      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
-      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/nutrition-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).

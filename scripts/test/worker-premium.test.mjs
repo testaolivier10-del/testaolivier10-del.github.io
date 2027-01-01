@@ -671,10 +671,11 @@ test('order.paid for a fixed-date pass already owned is refunded in full and not
 test('productMap: the college course ids ship with the code, for the real Polar only, and the setting wins', () => {
   const set = (o, more = {}) => productMap({ POLAR_PRODUCTS: JSON.stringify(o), ...more });
   const live = set({ 'ochem-year': 'oy' });
-  for (const c of ['biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution']) for (const p of ['semester', 'year']) {
+  for (const c of ['biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution',
+    'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology', 'collegecalculus', 'intropsychology', 'sociology', 'developmentalpsychology', 'nutrition']) for (const p of ['semester', 'year']) {
     assert.match(live[`${c}-${p}`], /^[0-9a-f-]{36}$/);
   }
-  assert.equal(new Set(Object.values(live)).size, 13);
+  assert.equal(new Set(Object.values(live)).size, 33);
   assert.equal(live['ochem-year'], 'oy');
   assert.equal(set({ 'biochemistry-year': 'mine' })['biochemistry-year'], 'mine');
   assert.deepEqual(set({ 'ochem-year': 'oy' }, { POLAR_API: 'https://sandbox-api.polar.sh' }), { 'ochem-year': 'oy' });

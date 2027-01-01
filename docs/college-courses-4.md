@@ -51,8 +51,9 @@ About ten authors at a time (two cores). The lead alone changes the topic lists,
 - Migration `2027-01a-college-four.sql` applied to the live database as `2027_01a_college_four`.
 - These courses took the site past Cloudflare's 20,000 file limit, so a second static Worker (`levlprep-more`) holds the
   free-response and sheet pages: `docs/premium-vault.md`, "File limit".
-- Everything in these courses is open to everyone until their Polar products exist (`onSale: false` in `assets/premium.js`);
-  then: 20 products ($29 semester, $49 year, as the other college courses), ids in `LIVE_PRODUCTS`, `onSale` lines out.
+- Premium: $29 a semester (150 days), $49 a year (365), on sale since 2027-01-01 (evening). Polar product ids are in
+  `LIVE_PRODUCTS` (`worker/src/premium.js`). The founding 30% off covers every product until January 31, 2027.
+- Free: Chapters 1 and 2, all notes, daily practice, one exam, one tool.
 - Out of the sitemap (`scripts/sitemap-hold.json`) and the ChatGPT app. Owner passes given to Olivier's account.
 - Not done: no clinician, dietitian or pediatrician has read the health pages; lookalike searches for written problems
   went by title; no test on a real phone, with a screen reader or with a student.
