@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The binomial test and the… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Suppose that nationwide 10% of patients return to the hospital within 30 days of a hip operation.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/one-proportion-tests.html">
+<meta property="og:title" content="The binomial test and the… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Suppose that nationwide 10% of patients return to the hospital within 30 days of a hip operation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/one-proportion-tests.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/one-proportion-tests.html#reading",
+      "name": "The binomial test and the z-test for a proportion",
+      "url": "https://levlprep.com/biostatistics/notes/one-proportion-tests.html",
+      "description": "Suppose that nationwide 10% of patients return to the hospital within 30 days of a hip operation.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the binomial test and the z-test for a proportion explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hypothesis testing",
+          "item": "https://levlprep.com/biostatistics/chapters/hypothesis-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The binomial test and the z-test for a proportion: notes",
+          "item": "https://levlprep.com/biostatistics/notes/one-proportion-tests.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="one-proportion-tests" data-unit="hypothesis-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/hypothesis-tests.html">Hypothesis testing</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The binomial test and the z-test for a proportion: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.4</p>
+<h1 class="deck bk-title" id="r3Title">The binomial test <span>and the z-test for a proportion</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=one-proportion-tests">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/one-proportion-tests.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="one-proportion-tests">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+    <a class="bk-toc-chap" href="../chapters/hypothesis-tests.html"><span class="bk-toc-chap-n">8</span><span><b>Hypothesis testing</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="hypothesis-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="null-alternative"><a href="null-alternative.html"><span class="bk-toc-n">8.1</span>Null and alternative hypotheses, one-sided and two-sided</a></li><li data-toc-t="p-value-meaning"><a href="p-value-meaning.html"><span class="bk-toc-n">8.2</span>What a p-value is</a></li><li data-toc-t="significance-critical-values"><a href="significance-critical-values.html"><span class="bk-toc-n">8.3</span>Significance levels and critical values</a></li><li class="current" data-toc-t="one-proportion-tests"><a href="#main" aria-current="page"><span class="bk-toc-n">8.4</span>The binomial test and the z-test for a proportion</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-exact-way-the-binomial-test">The exact way: the binomial test</a><a href="#the-quick-way-the-z-test">The quick way: the z-test</a><a href="#which-one-should-you-use">Which one should you use?</a><a href="#two-sides-when-the-null-value">Two sides when the null value is not 0.5</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="type-i-type-ii"><a href="type-i-type-ii.html"><span class="bk-toc-n">8.5</span>Type I and Type II errors</a></li><li data-toc-t="statistical-power"><a href="statistical-power.html"><span class="bk-toc-n">8.6</span>Statistical power</a></li><li data-toc-t="tests-match-intervals"><a href="tests-match-intervals.html"><span class="bk-toc-n">8.7</span>How tests and confidence intervals agree</a></li><li data-toc-t="p-value-misreadings"><a href="p-value-misreadings.html"><span class="bk-toc-n">8.8</span>What a p-value does not tell you</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Suppose that nationwide 10% of patients return to the hospital within 30 days of a hip operation. At one hospital, 37 of the last 250 patients did, which is 14.8% (invented data). Is this hospital's true rate different, or could a hospital with a 10% rate have a year like this?</p>
+<p>The data are one count: so many successes in <i>n</i> trials. ("Success" just means the outcome you count.) There are two ways to test such a count. One is exact, and the other uses the <a class="gl" href="../notes/normal-curve.html" data-c="normal-distribution">normal curve</a>.</p>
+
+<h2 id="the-exact-way-the-binomial-test">The exact way: the binomial test</h2>
+<p>If the <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a> is true, each trial succeeds with the <a class="gl" href="../notes/null-alternative.html" data-c="null-value">null value</a> <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_0</annotation></semantics></math>. Then the count follows a <a class="gl" href="../notes/binomial-probabilities.html" data-c="binomial-distribution">binomial distribution</a> with that <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a>. The <b><span class="gl" tabindex="0" data-c="binomial-test">binomial test</span></b> adds up the chances of all counts <a class="gl" href="../notes/p-value-meaning.html" data-c="as-extreme">at least as extreme</a> as yours. You did this for the snails in the topic on p-values, without the name.</p>
+<div class="worked">
+<p><b>Worked problem: a small study.</b> Each of 14 crayfish walks once into a forked tunnel, and 11 turn left. Do crayfish favor one side?</p>
+<p><b>1. Hypotheses.</b> Let <i>p</i> be the proportion of all such crayfish that turn left. <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">H_0: p = 0.5</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><mi>p</mi><mo>≠</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">H_A: p \ne 0.5</annotation></semantics></math>.</p>
+<p><b>2. Conditions.</b> 14 separate animals, one trial each, two outcomes. Good.</p>
+<p><b>3. Upper tail.</b> <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≥</mo><mn>11</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X \ge 11)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>364</mn><mo>+</mo><mn>91</mn><mo>+</mo><mn>14</mn><mo>+</mo><mn>1</mn></mrow><mn>16384</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{364 + 91 + 14 + 1}{16384}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.0287</mn></mrow><annotation encoding="application/x-tex">= 0.0287</annotation></semantics></math>.</p>
+<p><b>4. Two sides.</b> With a null value of 0.5 the <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a> is <a class="gl" href="../notes/histograms-shape.html" data-c="symmetric-distribution">symmetric</a>, so double it: 0.057.</p>
+<p><b>5. Decide.</b> 0.057 is above 0.05, so <a class="gl" href="../notes/significance-critical-values.html" data-c="reject-null">fail to reject</a>. The data lean toward left turns, but 14 animals are not enough to rule out chance.</p>
+</div>
+
+<h2 id="the-quick-way-the-z-test">The quick way: the z-test</h2>
+<p>For a large <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> the binomial distribution is close to normal. Then you can count <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard errors</a>, as in the last topic. The <b><span class="gl" tabindex="0" data-c="z-test-proportion">z-test for a proportion</span></b> uses</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><msqrt><mfrac><mrow><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1 - p_0)}{n}}}</annotation></semantics></math></p>
+<p>Look at the square root. It uses <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_0</annotation></semantics></math>, not <math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{p}</annotation></semantics></math>. A <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> is worked out as if the null hypothesis were true, and then the spread follows from the null value too. This is the <b><span class="gl" tabindex="0" data-c="null-standard-error">null standard error</span></b>. A <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a> has no claimed value, so it uses <math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{p}</annotation></semantics></math> there.</p>
+<div class="worked">
+<p><b>Worked problem: the hospital.</b> Test whether the true return rate differs from 10%, with α = 0.05.</p>
+<p><b>1. Hypotheses.</b> <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">H_0: p = 0.10</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><mi>p</mi><mo>≠</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">H_A: p \ne 0.10</annotation></semantics></math>, where <i>p</i> is this hospital's true return rate.</p>
+<p><b>2. Conditions.</b> Treat the 250 patients as independent and as typical of the hospital's patients. Expected counts: <math class="bst-m"><semantics><mrow><mn>250</mn><mo>×</mo><mn>0.10</mn><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">250 \times 0.10 = 25</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mn>250</mn><mo>×</mo><mn>0.90</mn><mo>=</mo><mn>225</mn></mrow><annotation encoding="application/x-tex">250 \times 0.90 = 225</annotation></semantics></math>. Both are at least 10.</p>
+<p><b>3. <a class="gl" href="../notes/significance-critical-values.html" data-c="test-statistic">Test statistic</a>.</b> <math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo>=</mo><mfrac><mn>37</mn><mn>250</mn></mfrac><mo>=</mo><mn>0.148</mn></mrow><annotation encoding="application/x-tex">\hat{p} = \frac{37}{250} = 0.148</annotation></semantics></math>. The null standard error is <math class="bst-m"><semantics><mrow><msqrt><mfrac><mrow><mn>0.10</mn><mo>×</mo><mn>0.90</mn></mrow><mn>250</mn></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{0.10 \times 0.90}{250}}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.0190</mn></mrow><annotation encoding="application/x-tex">= 0.0190</annotation></semantics></math>. So <math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.148</mn><mo>−</mo><mn>0.10</mn></mrow><mn>0.0190</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.148 - 0.10}{0.0190}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2.53</mn></mrow><annotation encoding="application/x-tex">= 2.53</annotation></semantics></math>.</p>
+<p><b>4. p-value.</b> The area above 2.53 is 0.0057. Two tails: 0.011. (Many programs print 0.015 for the exact binomial test.)</p>
+<p><b>5. Decide and conclude.</b> 0.011 is below 0.05, so reject the null hypothesis. There is evidence that this hospital's true return rate is above the national 10%.</p>
+<p><b>6. What it does not show.</b> It does not show why. Perhaps this hospital treats older or sicker patients.</p>
+</div>
+
+<h2 id="which-one-should-you-use">Which one should you use?</h2>
+<figure id="fig-fit"  class="bst-figure"><div class="bst-figimg" data-fig="one-proportion-exact-normal"><img src="../figures/one-proportion-exact-normal.svg" alt="A bar chart of the binomial distribution for 14 trials with probability one half, and a normal curve drawn over it. The observed count is 11. The bars from 0 to 3 and from 11 to 14 are red and add up to an exact p-value of 0.057. The normal curve gives 0.033." width="640" height="482" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The crayfish data. The curve looks close, but in the tails it is not close enough: its p-value falls below 0.05, and the exact one does not. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Binomial test</th><th>z-test for a proportion</th></tr></thead>
+<tbody>
+<tr><th>p-value</th><td>exact</td><td>approximate</td></tr>
+<tr><th>Sample size</th><td>any</td><td><math class="bst-m"><semantics><mrow><mi>n</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">np_0</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>n</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n(1 - p_0)</annotation></semantics></math> both at least 10 (some classes use 5)</td></tr>
+<tr><th>Trials</th><td colspan="2">independent, two outcomes, the same chance each time</td></tr>
+<tr><th>By hand</th><td>slow for large <i>n</i></td><td>quick</td></tr>
+</tbody>
+</table></div>
+<p>With a computer, the binomial test is a good first choice. With a large sample the two agree closely, so it hardly matters. Some programs also move the count half a step toward the null value to make the curve fit better. This gives a slightly larger p-value.</p>
+
+<h2 id="two-sides-when-the-null-value">Two sides when the null value is not 0.5</h2>
+<p>If <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_0</annotation></semantics></math> is 0.25, the binomial distribution is lopsided, and "just as extreme on the other side" is not obvious. Some books double the smaller tail. Many programs add up every count that is no more likely than the one observed. The answers can differ, so name your method. For a <a class="gl" href="../notes/null-alternative.html" data-c="one-sided-test">one-sided test</a> there is no such problem.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using <math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{p}</annotation></semantics></math> in the square root of a test.</b> Use <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p_0</annotation></semantics></math>.</li>
+<li><b>Checking expected counts with the sample.</b> Use <math class="bst-m"><semantics><mrow><mi>n</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">np_0</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>n</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n(1 - p_0)</annotation></semantics></math>.</li>
+<li><b>Judging by <i>n</i> alone.</b> 300 trials are not many when the null value is 0.02.</li>
+<li><b>Counting trials that are not independent.</b> Ten turns by one crayfish are not ten crayfish.</li>
+<li><b>Reading a cause into the result.</b> The test only weighs chance.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:one-proportion-tests">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="significance-critical-values.html"><span>&larr; Previous topic</span><b>Significance levels and critical values</b></a><a class="tb-chapter-link next" href="type-i-type-ii.html"><span>Next topic &rarr;</span><b>Type I and Type II errors</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/one-proportion-tests.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:one-proportion-tests">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simpson's paradox and the… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Deer eat young trees, so a forest service fences some saplings. After two years, 84 of 160 fenced saplings are alive, 53%.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/simpson-mantel-haenszel.html">
+<meta property="og:title" content="Simpson's paradox and the… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Deer eat young trees, so a forest service fences some saplings. After two years, 84 of 160 fenced saplings are alive, 53%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/simpson-mantel-haenszel.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/simpson-mantel-haenszel.html#reading",
+      "name": "Simpson's paradox and the Mantel-Haenszel test",
+      "url": "https://levlprep.com/biostatistics/notes/simpson-mantel-haenszel.html",
+      "description": "Deer eat young trees, so a forest service fences some saplings. After two years, 84 of 160 fenced saplings are alive, 53%.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "simpson's paradox and the mantel-haenszel test explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counts and categories",
+          "item": "https://levlprep.com/biostatistics/chapters/categorical-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Simpson's paradox and the Mantel-Haenszel test: notes",
+          "item": "https://levlprep.com/biostatistics/notes/simpson-mantel-haenszel.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="simpson-mantel-haenszel" data-unit="categorical-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/categorical-tests.html">Counts and categories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Simpson's paradox and the Mantel-Haenszel test: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.8</p>
+<h1 class="deck bk-title" id="r3Title">Simpson's paradox <span>and the Mantel-Haenszel test</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=simpson-mantel-haenszel">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/simpson-mantel-haenszel.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="simpson-mantel-haenszel">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-n">10</span>Assumptions, ranks and resampling</a>
+    <a class="bk-toc-chap" href="../chapters/categorical-tests.html"><span class="bk-toc-chap-n">11</span><span><b>Counts and categories</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="categorical-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="chi-square-goodness-of-fit"><a href="chi-square-goodness-of-fit.html"><span class="bk-toc-n">11.1</span>Chi-square goodness of fit</a></li><li data-toc-t="fitting-count-models"><a href="fitting-count-models.html"><span class="bk-toc-n">11.2</span>Testing genetic ratios and Poisson counts</a></li><li data-toc-t="two-proportions"><a href="two-proportions.html"><span class="bk-toc-n">11.3</span>Comparing two proportions</a></li><li data-toc-t="contingency-chi-square"><a href="contingency-chi-square.html"><span class="bk-toc-n">11.4</span>Chi-square test for contingency tables</a></li><li data-toc-t="fisher-small-counts"><a href="fisher-small-counts.html"><span class="bk-toc-n">11.5</span>Fisher's exact test and small counts</a></li><li data-toc-t="intervals-risk-odds"><a href="intervals-risk-odds.html"><span class="bk-toc-n">11.6</span>Confidence intervals for risk ratios and odds ratios</a></li><li data-toc-t="mcnemar-paired-counts"><a href="mcnemar-paired-counts.html"><span class="bk-toc-n">11.7</span>McNemar's test for paired categories</a></li><li class="current" data-toc-t="simpson-mantel-haenszel"><a href="#main" aria-current="page"><span class="bk-toc-n">11.8</span>Simpson's paradox and the Mantel-Haenszel test</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-same-data-turned-around">The same data, turned around</a><a href="#stratify-then-combine">Stratify, then combine</a><a href="#the-mantel-haenszel-test">The Mantel-Haenszel test</a><a href="#when-not-to-combine">When not to combine</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Deer eat young trees, so a forest service fences some saplings. After two years, 84 of 160 fenced saplings are alive, 53%. Of 160 saplings without a fence, 106 are alive, 66% (invented data). Do fences kill trees?</p>
+<p>A ranger remembers that most fences were put up on the dry ridge, where trees struggle, and few in the damp valley. So look at the two places separately.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Place</th><th>Fenced: alive</th><th>Not fenced: alive</th><th>Odds ratio</th></tr></thead>
+<tbody>
+<tr><th>Ridge</th><td>48 of 120 (40%)</td><td>10 of 40 (25%)</td><td>2.00</td></tr>
+<tr><th>Valley</th><td>36 of 40 (90%)</td><td>96 of 120 (80%)</td><td>2.25</td></tr>
+<tr><th>Together</th><td>84 of 160 (53%)</td><td>106 of 160 (66%)</td><td>0.56</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="the-same-data-turned-around">The same data, turned around</h2>
+<p>On the ridge fences help. In the valley fences help. In the lumped table they seem to harm. This is <b><span class="gl" tabindex="0" data-c="simpsons-paradox">Simpson's paradox</span></b>.</p>
+<figure id="fig-saplings"  class="bst-figure"><div class="bst-figimg" data-fig="simpson-fenced-saplings"><img src="../figures/simpson-fenced-saplings.svg" alt="Survival on a dry ridge and in a valley. On the ridge 40% of 120 fenced and 25% of 40 unfenced saplings live. In the valley 90% of 40 fenced and 80% of 120 unfenced ones live. The fenced line lies above the other at both places. But overall 53% of fenced and 66% of unfenced saplings live, because most fences stand on the ridge." width="640" height="470" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Each overall rate (square) is pulled toward the place where most of its trees stand. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>No number is wrong. The overall rate of the fenced trees is mostly a ridge rate, since 120 of the 160 stand there. The overall rate of the others is mostly a valley rate. So the lumped table compares ridge with valley more than fence with no fence. Place is a <a class="gl" href="../notes/confounding-cause.html" data-c="confounding-variable">confounder</a>: it is linked to fencing, and it affects survival.</p>
+<p>Often the third variable does not turn the result around but just makes it look stronger or weaker than it is. That is more common than the full paradox, and easier to miss.</p>
+<p>A well-known real case comes from the University of California, Berkeley. In 1973 a higher share of men than of women was admitted to graduate study. Department by department, the gap mostly vanished. More women had applied to departments that turned most applicants away, men and women alike (Bickel and others, <i>Science</i>, 1975).</p>
+
+<h2 id="stratify-then-combine">Stratify, then combine</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="stratified-analysis">stratified analysis</span></b> makes one <a class="gl" href="../notes/risk-ratio-difference.html" data-c="two-by-two-table">two-by-two table</a> for each level of the third variable. Within a <a class="gl" href="../notes/sampling-methods.html" data-c="stratified-sample">stratum</a> everyone shares that level, so it cannot confuse the comparison. But two <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">odds ratios</a> are awkward. If they are similar, we would like one number for "the odds ratio with place held constant".</p>
+<p>Call the cells of each stratum <i>a</i>, <i>b</i> (fenced: alive, dead) and <i>c</i>, <i>d</i> (not fenced: alive, dead), with total <i>n</i>. The <b><span class="gl" tabindex="0" data-c="mantel-haenszel-odds-ratio">Mantel-Haenszel odds ratio</span></b> adds up the diagonals, each divided by the size of its stratum:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>O</mi><msub><mi>R</mi><mrow><mi>M</mi><mi>H</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mrow><mi>a</mi><mo>×</mo><mi>d</mi></mrow><mi>n</mi></mfrac></mrow><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mrow><mi>b</mi><mo>×</mo><mi>c</mi></mrow><mi>n</mi></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">OR_{MH} = \frac{\sum \frac{a \times d}{n}}{\sum \frac{b \times c}{n}}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: one <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds">odds</a> ratio for both places.</b></p>
+<p><b>1. Ridge.</b> <i>a</i> = 48, <i>b</i> = 72, <i>c</i> = 10, <i>d</i> = 30, <i>n</i> = 160. <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>48</mn><mo>×</mo><mn>30</mn></mrow><mn>160</mn></mfrac><mo>=</mo><mn>9.0</mn></mrow><annotation encoding="application/x-tex">\frac{48 \times 30}{160} = 9.0</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>72</mn><mo>×</mo><mn>10</mn></mrow><mn>160</mn></mfrac><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">\frac{72 \times 10}{160} = 4.5</annotation></semantics></math>.</p>
+<p><b>2. Valley.</b> <i>a</i> = 36, <i>b</i> = 4, <i>c</i> = 96, <i>d</i> = 24, <i>n</i> = 160. <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>36</mn><mo>×</mo><mn>24</mn></mrow><mn>160</mn></mfrac><mo>=</mo><mn>5.4</mn></mrow><annotation encoding="application/x-tex">\frac{36 \times 24}{160} = 5.4</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>4</mn><mo>×</mo><mn>96</mn></mrow><mn>160</mn></mfrac><mo>=</mo><mn>2.4</mn></mrow><annotation encoding="application/x-tex">\frac{4 \times 96}{160} = 2.4</annotation></semantics></math>.</p>
+<p><b>3. Add and divide.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>9.0</mn><mo>+</mo><mn>5.4</mn></mrow><mrow><mn>4.5</mn><mo>+</mo><mn>2.4</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{9.0 + 5.4}{4.5 + 2.4}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>14.4</mn><mn>6.9</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{14.4}{6.9}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2.09</mn></mrow><annotation encoding="application/x-tex">= 2.09</annotation></semantics></math>.</p>
+<p><b>4. Check.</b> It lies between 2.00 and 2.25, as a <a class="gl" href="../notes/mean-median-mode.html" data-c="weighted-mean">weighted mean</a> should.</p>
+<p><b>5. In words.</b> Within places, the odds of survival are about twice as high with a fence. The <b><span class="gl" tabindex="0" data-c="crude-odds-ratio">crude odds ratio</span></b>, 0.56, pointed the wrong way.</p>
+</div>
+
+<h2 id="the-mantel-haenszel-test">The Mantel-Haenszel test</h2>
+<p>Is this more than chance? The <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a> says that the odds ratio is 1 in each stratum. In each stratum, compare the count <i>a</i> with its expected count <math class="bst-m"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mtext>row total</mtext><mo>×</mo><mtext>column total</mtext></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\text{row total} \times \text{column total}}{n}</annotation></semantics></math>. Then add the <i>signed</i> gaps over the strata, square the sum, and divide by the sum of the variances:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msubsup><mi>χ</mi><mrow><mi>M</mi><mi>H</mi></mrow><mn>2</mn></msubsup><mo>=</mo><mfrac><msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>V</mi></mrow></mfrac><mspace width="2em"></mspace><mi>V</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>c</mi><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><mrow><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\chi^2_{MH} = \frac{\left(\sum (a - E)\right)^2}{\sum V} \qquad V = \frac{(a + b)(c + d)(a + c)(b + d)}{n^2 (n - 1)}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: fences, tested.</b> Use α = 0.05.</p>
+<p><b>1. Ridge.</b> <math class="bst-m"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>58</mn></mrow><mn>160</mn></mfrac><mo>=</mo><mn>43.5</mn></mrow><annotation encoding="application/x-tex">E = \frac{120 \times 58}{160} = 43.5</annotation></semantics></math>, so the gap is 48 − 43.5 = 4.5. <math class="bst-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>40</mn><mo>×</mo><mn>58</mn><mo>×</mo><mn>102</mn></mrow><mrow><msup><mn>160</mn><mn>2</mn></msup><mo>×</mo><mn>159</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{120 \times 40 \times 58 \times 102}{160^2 \times 159}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>6.98</mn></mrow><annotation encoding="application/x-tex">= 6.98</annotation></semantics></math>.</p>
+<p><b>2. Valley.</b> <math class="bst-m"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mn>40</mn><mo>×</mo><mn>132</mn></mrow><mn>160</mn></mfrac><mo>=</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">E = \frac{40 \times 132}{160} = 33</annotation></semantics></math>, so the gap is 3. <math class="bst-m"><semantics><mrow><mi>V</mi><mo>=</mo><mn>4.36</mn></mrow><annotation encoding="application/x-tex">V = 4.36</annotation></semantics></math>.</p>
+<p><b>3. Statistic.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>4.5</mn><mo>+</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>6.98</mn><mo>+</mo><mn>4.36</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{(4.5 + 3)^2}{6.98 + 4.36}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>56.25</mn><mn>11.33</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{56.25}{11.33}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>4.96</mn></mrow><annotation encoding="application/x-tex">= 4.96</annotation></semantics></math> with 1 degree of freedom.</p>
+<p><b>4. Decision.</b> The <a class="gl" href="../notes/significance-critical-values.html" data-c="critical-value">critical value</a> is 3.841, and p = 0.026. Reject.</p>
+<p><b>5. Conclusion.</b> With place held constant, fenced saplings survive more often. Rangers chose where the fences went, so other differences remain possible, such as the soil at each spot.</p>
+</div>
+<p>The full name is the <span class="gl" tabindex="0" data-c="cochran-mantel-haenszel-test">Cochran-Mantel-Haenszel test</span>. Many programs subtract 0.5 from the size of the summed gap before squaring. Here that gives 4.32 and p = 0.038. With any number of two-by-two strata there is still 1 degree of freedom, because the test asks one question.</p>
+
+<h2 id="when-not-to-combine">When not to combine</h2>
+<ul>
+<li><b>The strata disagree.</b> If a spray helps in wet years and harms in dry ones, one combined value describes neither. Report the strata. Software has a test of whether the odds ratios are equal, often the Breslow-Day test. With few data it misses real differences, so look at the strata yourself.</li>
+<li><b>The third variable comes after the exposure.</b> A drug lowers blood pressure and so prevents strokes. If you stratify by the lowered blood pressure, you remove the effect that you want to see. Stratify by things that were there before.</li>
+</ul>
+<p>So "always trust the strata" is no safe rule. Ask how the variables are connected.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>What you see</th><th>Likely meaning</th><th>Report</th></tr></thead>
+<tbody>
+<tr><td>Strata alike, crude value the same</td><td>no confounding by this variable</td><td>either</td></tr>
+<tr><td>Strata alike, crude value different</td><td>confounding</td><td>the Mantel-Haenszel value</td></tr>
+<tr><td>Strata clearly different</td><td>the effect depends on the third variable</td><td>each stratum</td></tr>
+</tbody>
+</table></div>
+<p>With many variables at once the strata become too thin. Then regression models take over, in Chapter 16.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Averaging the rates of the strata without weights,</b> or lumping counts that should stay apart.</li>
+<li><b>Changing the order of the cells between strata.</b> Keep "exposed" in the first row and "outcome yes" in the first column each time.</li>
+<li><b>Combining first and looking later.</b> See the strata before the sum.</li>
+<li><b>Thinking that adjustment removes all confounding.</b> It handles what you measured, as finely as you cut it.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:simpson-mantel-haenszel">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="mcnemar-paired-counts.html"><span>&larr; Previous topic</span><b>McNemar's test for paired categories</b></a><a class="tb-chapter-link next" href="anova-idea.html"><span>Next topic &rarr;</span><b>Why ANOVA compares variances</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/simpson-mantel-haenszel.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:simpson-mantel-haenszel">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

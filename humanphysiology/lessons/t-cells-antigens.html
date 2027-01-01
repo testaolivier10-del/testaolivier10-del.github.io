@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antigens, lymphocytes… — Human Physiology Lesson | LevlPrep</title>
+<meta name="description" content="Adaptive immunity rests on lymphocytes that each carry one receptor. Antigen selects those that fit, and they multiply. T cells read peptides on MHC proteins.">
+<link rel="canonical" href="https://levlprep.com/humanphysiology/lessons/t-cells-antigens.html">
+<meta property="og:title" content="Antigens, lymphocytes… — Human Physiology Lesson | LevlPrep">
+<meta property="og:description" content="Adaptive immunity rests on lymphocytes that each carry one receptor. Antigen selects those that fit, and they multiply. T cells read peptides on MHC proteins.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/humanphysiology/lessons/t-cells-antigens.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/humanphysiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/hph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/humanphysiology/lessons/t-cells-antigens.html#lesson",
+      "name": "Antigens, lymphocytes and T cells",
+      "url": "https://levlprep.com/humanphysiology/lessons/t-cells-antigens.html",
+      "description": "Adaptive immunity rests on lymphocytes that each carry one receptor. Antigen selects those that fit, and they multiply. T cells read peptides on MHC proteins.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".hph-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "antigen"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "B cell"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "clonal selection"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "T cell receptor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "MHC"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "antigen-presenting cell"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "helper T cell"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "cytotoxic T cell"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "regulatory T cell"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "costimulation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "self-tolerance"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/humanphysiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Human Physiology",
+          "item": "https://levlprep.com/humanphysiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blood, clotting and immune defense",
+          "item": "https://levlprep.com/humanphysiology/chapters/blood-immunity.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Antigens, lymphocytes and T cells",
+          "item": "https://levlprep.com/humanphysiology/lessons/t-cells-antigens.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="hph" data-topic="t-cells-antigens" data-unit="blood-immunity">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="humanphysiology">
+<section class="band short r3-lband" aria-label="Human Physiology: Learn"><div class="hwrap"><div>
+<nav class="hph-crumb hph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Human Physiology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/blood-immunity.html">Blood, clotting and immune defense</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Antigens, lymphocytes and T cells</span></nav>
+<p class="issue">Human Physiology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/humanphysiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="humanphysiology">
+<button type="button" class="tb-toc-btn" aria-controls="hph-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail hph-nav-ref" id="hph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="hph-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 140 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#physiology-foundations"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">How the body stays steady</span><span class="tb-toc-count" data-toc-ch="physiology-foundations">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-molecules"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Molecules, cells and energy</span><span class="tb-toc-count" data-toc-ch="cells-molecules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#membrane-transport"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Membranes, transport and body fluids</span><span class="tb-toc-count" data-toc-ch="membrane-transport">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-signaling"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">How cells signal</span><span class="tb-toc-count" data-toc-ch="cell-signaling">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#electrical-signals"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Membrane potentials and action potentials</span><span class="tb-toc-count" data-toc-ch="electrical-signals">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#synapses-brain"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Synapses and the brain</span><span class="tb-toc-count" data-toc-ch="synapses-brain">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sensory-physiology"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">The senses</span><span class="tb-toc-count" data-toc-ch="sensory-physiology">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#muscle-physiology"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Muscle</span><span class="tb-toc-count" data-toc-ch="muscle-physiology">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#motor-autonomic-control"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Reflexes, movement and autonomic control</span><span class="tb-toc-count" data-toc-ch="motor-autonomic-control">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#endocrine-control"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Hormones and endocrine axes</span><span class="tb-toc-count" data-toc-ch="endocrine-control">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#blood-immunity"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Blood, clotting and immune defense</span><span class="tb-toc-count" data-toc-ch="blood-immunity">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/blood-red-cells.html" data-toc-t="blood-red-cells"><span class="tb-toc-tick"></span>Blood, red blood cells and iron</a><a class="tb-toc-topic" href="../lessons/hemostasis-clotting.html" data-toc-t="hemostasis-clotting"><span class="tb-toc-tick"></span>Hemostasis: platelets, clotting and clot breakdown</a><a class="tb-toc-topic" href="../lessons/innate-immunity-inflammation.html" data-toc-t="innate-immunity-inflammation"><span class="tb-toc-tick"></span>Innate immunity and inflammation</a><a class="tb-toc-topic on" href="../lessons/t-cells-antigens.html" data-toc-t="t-cells-antigens" aria-current="page"><span class="tb-toc-tick"></span>Antigens, lymphocytes and T cells</a><a class="tb-toc-topic" href="../lessons/antibodies-vaccines.html" data-toc-t="antibodies-vaccines"><span class="tb-toc-tick"></span>B cells, antibodies and immune memory</a><a class="tb-toc-topic" href="../lessons/immune-disorders.html" data-toc-t="immune-disorders"><span class="tb-toc-tick"></span>Allergy, autoimmunity and immune deficiency</a><a class="tb-toc-topic" href="../lessons/blood-groups.html" data-toc-t="blood-groups"><span class="tb-toc-tick"></span>Blood groups, transfusion and transplants</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#heart-physiology"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">The heart</span><span class="tb-toc-count" data-toc-ch="heart-physiology">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#blood-vessels"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blood vessels and blood pressure</span><span class="tb-toc-count" data-toc-ch="blood-vessels">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#breathing-mechanics"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">The mechanics of breathing</span><span class="tb-toc-count" data-toc-ch="breathing-mechanics">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#gas-exchange-transport"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Gas exchange and transport</span><span class="tb-toc-count" data-toc-ch="gas-exchange-transport">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#kidney-physiology"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">The kidney</span><span class="tb-toc-count" data-toc-ch="kidney-physiology">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#fluid-acid-base"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Fluid, electrolyte and acid-base balance</span><span class="tb-toc-count" data-toc-ch="fluid-acid-base">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#digestive-physiology"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Digestion and absorption</span><span class="tb-toc-count" data-toc-ch="digestive-physiology">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolism-temperature"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Metabolism, energy balance and temperature</span><span class="tb-toc-count" data-toc-ch="metabolism-temperature">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#growth-calcium-bone"><span class="tb-toc-num">20</span><span class="tb-toc-modtitle">Growth, bone and calcium</span><span class="tb-toc-count" data-toc-ch="growth-calcium-bone">0/3</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#reproductive-physiology"><span class="tb-toc-num">21</span><span class="tb-toc-modtitle">Reproduction and development</span><span class="tb-toc-count" data-toc-ch="reproductive-physiology">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#integrative-physiology"><span class="tb-toc-num">22</span><span class="tb-toc-modtitle">Whole-body integration</span><span class="tb-toc-count" data-toc-ch="integrative-physiology">0/8</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="hph-ls cx-ls hph-stepped" data-course="humanphysiology" data-next-title="B cells, antibodies and immune memory" data-next-unit="blood-immunity">
+  <main id="main" class="hph-ls-main hph-lesson ls-main">
+  <header class="hph-ls-hero">
+    <div class="eyebrow">Chapter 11 · Topic 11.4</div>
+    <h1>Antigens, lymphocytes and T cells</h1>
+    <p class="lede">Adaptive immunity rests on lymphocytes that each carry one receptor.</p>
+    <p class="hph-tags hph-nav-ref"><span class="hph-tag">Trace a pathway or loop</span><span class="hph-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="hph-ls-rail hph-nav-ref" aria-label="Lesson parts">
+    <p class="hph-ls-k cx-ls-k">Chapter 11 · Blood, clotting and immune defense</p>
+    <p class="hph-ls-links"><a href="../chapters/blood-immunity.html">&larr; Back to the chapter</a><a href="../notes/t-cells-antigens.html">Read the notes</a></p>
+    <div class="hph-ls-prog cx-ls-prog"><div class="hph-ls-track"><div class="hph-ls-fill"></div></div><span class="hph-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="hph-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="hph-ls-card">
+  <section class="hph-part hph-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="hph-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="hph-step-body hph-hook">Your body has <a class="gl" href="../notes/innate-immunity-inflammation.html" data-c="lymphocyte">lymphocytes</a> that would fit a virus no person has ever met. Nobody designed them for it. They were made by chance, long before, and most will never be used.</div>
+  </section>
+  <section class="hph-part hph-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="hph-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="hph-step-body"><nav class="hph-nav-ref" aria-label="Earlier topics"><ul class="hph-links"><li><a href="../notes/innate-immunity-inflammation.html">Innate immunity and inflammation</a></li></ul></nav></div>
+  </section>
+  <section class="hph-part hph-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="hph-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="hph-step-body"><div class="hph-qs" data-set="prereq"><div class="hph-q" data-qid="t-cells-antigens-pre-1"><p class="hph-q-stem"><span class="hph-q-n">1.</span> What do the receptors of innate immunity bind?</p><ol class="hph-opts"><li>Patterns that many microbes share</li><li>One exact shape on one strain</li><li>Every protein of the body</li></ol><details class="hph-q-key"><summary>Show the answer</summary><p>They are few in kind and the same in each cell of a type.</p><ul><li><b>Correct:</b> Patterns that many microbes share: </li><li>One exact shape on one strain: </li><li>Every protein of the body: </li></ul></details></div><div class="hph-q" data-qid="t-cells-antigens-pre-2"><p class="hph-q-stem"><span class="hph-q-n">2.</span> What is a ligand?</p><ol class="hph-opts"><li>A molecule that binds a protein at a certain site</li><li>A protein that cuts others</li><li>A gate in the membrane</li></ol><details class="hph-q-key"><summary>Show the answer</summary><p>Fit and charge decide how tightly it binds.</p><ul><li><b>Correct:</b> A molecule that binds a protein at a certain site: </li><li>A protein that cuts others: </li><li>A gate in the membrane: </li></ul></details></div></div></div>
+  </section>
+  <section class="hph-part hph-step" id="figure" aria-labelledby="h-figure">
+    <p class="hph-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="hph-step-body"><figure class="hph-figure hph-lesson-fig"><div class="hph-figimg" data-fig="t-cells-antigens-display"><img src="../figures/t-cells-antigens-display.svg" alt="Left: in an infected cell, viral protein made inside is cut into peptides and shown on MHC class I to a cytotoxic T cell with CD8. Right: an antigen-presenting cell takes up a bacterium, cuts it in a vesicle and shows the peptides on MHC class II to a helper T cell with CD4." width="640" height="509" loading="lazy" decoding="async"></div><figcaption>Class I shows what is made inside. Class II shows what was taken up. <span class="hph-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="hph-part hph-step" id="chain" aria-labelledby="h-chain">
+    <p class="hph-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="hph-step-body"><ol class="hph-chain"><li><span class="hph-cause">A <span class="gl" tabindex="0" data-c="antigen-presenting-cell">dendritic cell</span> takes up a microbe and senses danger</span><span class="hph-arrow" aria-hidden="true">→</span><span class="hph-effect">it moves to a lymph node with peptides on its <span class="gl" tabindex="0" data-c="mhc-proteins">MHC</span> proteins</span></li><li><span class="hph-cause">A rare T cell fits and gets the second signal</span><span class="hph-arrow" aria-hidden="true">→</span><span class="hph-effect">it divides for days into a large clone</span></li><li><span class="hph-cause"><span class="gl" tabindex="0" data-c="helper-t-cell">Helper T cells</span> release <a class="gl" href="../notes/innate-immunity-inflammation.html" data-c="cytokine">cytokines</a></span><span class="hph-arrow" aria-hidden="true">→</span><span class="hph-effect"><a class="gl" href="../notes/blood-red-cells.html" data-c="macrophage">macrophages</a>, <span class="gl" tabindex="0" data-c="b-cell">B cells</span> and <span class="gl" tabindex="0" data-c="cytotoxic-t-cell">cytotoxic T cells</span> work better</span></li><li><span class="hph-cause">Cytotoxic T cells find cells with the same peptide on class I</span><span class="hph-arrow" aria-hidden="true">→</span><span class="hph-effect">the infected cells are killed</span></li><li><span class="hph-cause">The microbe is gone</span><span class="hph-arrow" aria-hidden="true">→</span><span class="hph-effect">most of the clone dies, and memory cells stay</span></li></ol></div>
+  </section>
+  <section class="hph-part hph-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="hph-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="hph-step-body"><ul class="hph-ideas"><li>Each lymphocyte has one kind of receptor. The <span class="gl" tabindex="0" data-c="antigen">antigen</span> selects the cells that fit: <b><span class="gl" tabindex="0" data-c="clonal-selection">clonal selection</span></b>.</li><li>T cells see peptides on <b>MHC</b> proteins, never free antigen.</li><li><b>CD8</b> reads class I and kills. <b>CD4</b> reads class II and helps.</li><li>A new T cell needs antigen plus a <b>second signal</b>. Antigen alone switches it off.</li><li>The <b><span class="gl" tabindex="0" data-c="self-tolerance">thymus</span></b> removes T cells that bind self strongly.</li></ul></div>
+  </section>
+  <section class="hph-part hph-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="hph-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="hph-step-body hph-misconception"><p class="hph-wrong"><b>The wrong idea:</b> T cells learn the shape of a virus and then build a matching receptor.</p><p class="hph-right"><b>What actually happens:</b> The receptors come first, by chance. The virus selects the T cells that already fit.</p></div>
+  </section>
+  <section class="hph-part hph-step" id="check" aria-labelledby="h-check">
+    <p class="hph-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="hph-step-body"><p class="hph-hint">Anything you miss goes into your review queue.</p><div class="hph-qs" data-set="check"><div class="hph-q" data-qid="hph-t-cells-antigens-1"><p class="hph-q-stem"><span class="hph-q-n">1.</span> What does a T cell receptor bind?</p><ol class="hph-opts"><li>A whole bacterium floating in the plasma</li><li>Any sugar found on the walls of bacteria</li><li>A peptide that floats freely between cells</li><li>A short peptide held by an MHC protein</li></ol><details class="hph-q-key"><summary>Show the answer</summary><p>T cells inspect cells, not fluids. The MHC protein is the display case.</p><ul><li>A whole bacterium floating in the plasma: T cells need a cell that shows them a piece. Antibodies can bind free microbes.</li><li>Any sugar found on the walls of bacteria: That describes a pattern recognition receptor of innate immunity.</li><li>A peptide that floats freely between cells: The peptide has to be held by an MHC protein.</li><li><b>Correct:</b> A short peptide held by an MHC protein: Right: the receptor touches both the peptide and the protein that holds it.</li></ul></details></div><div class="hph-set"><section class="hph-stim" data-stim="t-cells-antigens-s1" aria-labelledby="stim-t-cells-antigens-s1"><p class="hph-stim-k">Data</p><h3 id="stim-t-cells-antigens-s1">T cells after a virus</h3><div class="hph-stim-text">A person catches a mild virus on day 0. The cytotoxic T cells that recognize one of its peptides are counted in the blood.</div><div class="table-wrap" tabindex="0" role="region" aria-label="T cells for one viral peptide (invented data for practice)"><table class="hph-data"><caption>T cells for one viral peptide (invented data for practice)</caption><thead><tr><th scope="col">Day</th><th scope="col">Cells per mL</th></tr></thead><tbody><tr><th scope="row">0</th><td>30</td></tr><tr><th scope="row">3</th><td>30</td></tr><tr><th scope="row">5</th><td>480</td></tr><tr><th scope="row">7</th><td>7,680</td></tr><tr><th scope="row">8</th><td>15,360</td></tr><tr><th scope="row">40</th><td>900</td></tr></tbody></table></div><p class="hph-small hph-stim-src">Data made up for practice.</p></section><div class="hph-q" data-qid="hph-t-cells-antigens-2"><p class="hph-q-stem"><span class="hph-q-n">2.</span> How many times did these cells double between day 5 and day 7?</p><p class="hph-small">Type a number.</p><details class="hph-q-key"><summary>Show the answer</summary><p>7,680/480 = 16 = 2<sup>4</sup>, so 4 doublings.</p><ul><li>Answer: 4</li></ul></details></div><div class="hph-q" data-qid="hph-t-cells-antigens-3"><p class="hph-q-stem"><span class="hph-q-n">3.</span> What was the doubling time from day 5 to day 7, in hours?</p><p class="hph-small">Type a number, then its unit (h).</p><details class="hph-q-key"><summary>Show the answer</summary><p>48 hours / 4 doublings = 12 hours for each.</p><ul><li>Answer: 12 h</li></ul></details></div><div class="hph-q" data-qid="hph-t-cells-antigens-4"><p class="hph-q-stem"><span class="hph-q-n">4.</span> Why is there no rise in the blood for the first three days?</p><ol class="hph-opts"><li>Antigen must reach a lymph node and meet the few cells that fit</li><li>T cells do not divide, so new ones have to come from the thymus</li><li>The virus stays in the blood, where no T cell can be found at first</li><li>Innate immunity blocks T cells until it has finished its own work</li></ol><details class="hph-q-key"><summary>Show the answer</summary><p>The delay is the price of precision. Innate immunity covers these days.</p><ul><li><b>Correct:</b> Antigen must reach a lymph node and meet the few cells that fit: Right: dendritic cells travel there, a rare T cell has to come by, and it needs time to start dividing.</li><li>T cells do not divide, so new ones have to come from the thymus: The rise later on shows that they divide quickly.</li><li>The virus stays in the blood, where no T cell can be found at first: T cells pass through the blood all the time.</li><li>Innate immunity blocks T cells until it has finished its own work: Innate cells start the T cell response. They do not hold it back.</li></ul></details></div></div><div class="hph-set"><section class="hph-stim" data-stim="t-cells-antigens-s2" aria-labelledby="stim-t-cells-antigens-s2"><p class="hph-stim-k">Data</p><h3 id="stim-t-cells-antigens-s2">Traffic in a lymph node</h3><div class="hph-stim-text">T cells enter a lymph node from the blood, stay for some hours and leave again. When dendritic cells arrive with a microbe, more T cells enter, and for about a day hardly any can leave.</div><div class="table-wrap" tabindex="0" role="region" aria-label="T cells in one node (invented data for practice)"><table class="hph-data"><caption>T cells in one node (invented data for practice)</caption><thead><tr><th scope="col"></th><th scope="col">Quiet node</th><th scope="col">First day of an infection</th></tr></thead><tbody><tr><th scope="row">T cells entering per hour</th><td>4.0 × 10<sup>7</sup></td><td>9.0 × 10<sup>7</sup></td></tr><tr><th scope="row">T cells leaving per hour</th><td>4.0 × 10<sup>7</sup></td><td>about 0</td></tr><tr><th scope="row">Mean stay (h)</th><td>15</td><td></td></tr></tbody></table></div><p class="hph-small hph-stim-src">Data made up for practice.</p></section><div class="hph-q" data-qid="hph-t-cells-antigens-6"><p class="hph-q-stem"><span class="hph-q-n">5.</span> How many T cells does the quiet node hold? Use amount = flow × mean stay.</p><p class="hph-small">Type a number.</p><details class="hph-q-key"><summary>Show the answer</summary><p>In a steady state 4.0 × 10<sup>7</sup> per hour × 15 hours = 6.0 × 10<sup>8</sup> cells.</p><ul><li>Answer: 600,000,000</li></ul></details></div><div class="hph-q" data-qid="hph-t-cells-antigens-9"><p class="hph-q-stem"><span class="hph-q-n">6.</span> What do these numbers explain about a sore throat?</p><ol class="hph-opts"><li>Why the throat itself is red and warm</li><li>Why the nodes in the neck swell within a day or two</li><li>Why red blood cells are trapped in the neck</li><li>Why T cells stop looking for antigen when a person is ill</li></ol><details class="hph-q-key"><summary>Show the answer</summary><p>A rare T cell and its antigen have to meet. Closing the exit raises the odds.</p><ul><li>Why the throat itself is red and warm: That comes from vessels in the throat that widen.</li><li><b>Correct:</b> Why the nodes in the neck swell within a day or two: Right: cells keep coming and cannot leave. Later the dividing clones add to it.</li><li>Why red blood cells are trapped in the neck: The nodes hold back lymphocytes, not red cells.</li><li>Why T cells stop looking for antigen when a person is ill: They look harder: more of them pass the dendritic cells.</li></ul></details></div></div><div class="hph-q" data-qid="hph-t-cells-antigens-13"><p class="hph-q-stem"><span class="hph-q-n">7.</span> Suppose 1 in 400,000 T cells fits a certain peptide, and an adult has 4.0 × 10<sup>11</sup> T cells. How many fit?</p><p class="hph-small">Type a number.</p><details class="hph-q-key"><summary>Show the answer</summary><p>4.0 × 10<sup>11</sup> / 4.0 × 10<sup>5</sup> = 1.0 × 10<sup>6</sup>. A million cells sounds like many, but they are spread over the whole body.</p><ul><li>Answer: 1,000,000</li></ul></details></div><div class="hph-q" data-qid="hph-t-cells-antigens-17"><p class="hph-q-stem"><span class="hph-q-n">8.</span> Which statement about clonal selection is right? Select all that apply.</p><ol class="hph-opts"><li>An antigen reshapes a receptor until it fits</li><li>One lymphocyte carries receptors for many antigens</li><li>The gene pieces for a receptor are joined when a microbe arrives</li><li>The antigen picks cells that already fit, and they multiply</li></ol><details class="hph-q-key"><summary>Show the answer</summary><p>Millions of different receptors are made in advance. The microbe finds its opponent.</p><ul><li>An antigen reshapes a receptor until it fits: Not right: the receptors exist before the antigen arrives.</li><li>One lymphocyte carries receptors for many antigens: Not right: each cell has many copies of one receptor.</li><li>The gene pieces for a receptor are joined when a microbe arrives: Not right: this happens during development, by chance.</li><li><b>Correct:</b> The antigen picks cells that already fit, and they multiply: Right: selection comes first, then copying.</li></ul></details></div></div></div>
+  </section>
+  <section class="hph-part hph-step" id="summary" aria-labelledby="h-summary">
+    <p class="hph-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="hph-step-body"><a class="gl" href="../notes/innate-immunity-inflammation.html" data-c="adaptive-immunity">Adaptive immunity</a> rests on lymphocytes that each carry one receptor. Antigen selects those that fit, and they multiply. T cells read peptides on MHC proteins. Helper T cells with CD4 direct the response, cytotoxic T cells with CD8 kill infected cells, and <span class="gl" tabindex="0" data-c="regulatory-t-cell">regulatory T cells</span> hold back. The thymus and the need for a second signal protect the own tissues.</div>
+  </section>
+  <section class="hph-part hph-step" id="next" aria-labelledby="h-next">
+    <p class="hph-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="hph-step-body"><nav class="hph-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="antibodies-vaccines.html">B cells, antibodies and immune memory &rarr;</a></p></nav></div>
+  </section>
+  <section class="hph-part hph-step" id="connections" aria-labelledby="h-connections">
+    <p class="hph-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="hph-step-body"><ul class="hph-links hph-nav-ref"><li><a href="../notes/innate-immunity-inflammation.html">Back: Innate immunity and inflammation (11.3)</a></li><li><a href="antibodies-vaccines.html">Next: B cells, antibodies and immune memory (11.5)</a></li></ul></div>
+  </section>
+    <div class="hph-ls-actions hph-nav-ref"><button type="button" class="hph-ls-back">&larr; Previous</button><button type="button" class="hph-ls-go">Continue &rarr;</button><a class="hph-ls-go" hidden href="antibodies-vaccines.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.hph-ls'),p=s&&s.querySelectorAll('.hph-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.hph-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('humanphysiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="hph-foot xshell">
+  <p class="hph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="hph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="humanphysiology" data-report-question="lesson:t-cells-antigens">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="hph-page-data">{"topic":"t-cells-antigens","unit":"blood-immunity","free":false,"prereq":[{"id":"t-cells-antigens-pre-1","type":"single","unit":"blood-immunity","topic":"t-cells-antigens","q":"What do the receptors of innate immunity bind?","options":["Patterns that many microbes share","One exact shape on one strain","Every protein of the body"],"correct":0,"why":{"correct":"They are few in kind and the same in each cell of a type.","options":["","",""]},"reviewHref":"../notes/innate-immunity-inflammation.html","reviewTitle":"Innate immunity and inflammation"},{"id":"t-cells-antigens-pre-2","type":"single","unit":"blood-immunity","topic":"t-cells-antigens","q":"What is a ligand?","options":["A molecule that binds a protein at a certain site","A protein that cuts others","A gate in the membrane"],"correct":0,"why":{"correct":"Fit and charge decide how tightly it binds.","options":["","",""]},"reviewHref":"../notes/protein-binding-enzymes.html","reviewTitle":"Protein binding and enzymes: affinity and saturation"}],"check":[{"id":"hph-t-cells-antigens-1","type":"single","unit":"blood-immunity","topic":"t-cells-antigens","practice":"1","level":"recall","diff":1,"q":"What does a T cell receptor bind?","options":["A whole bacterium floating in the plasma","Any sugar found on the walls of bacteria","A peptide that floats freely between cells","A short peptide held by an MHC protein"],"correct":3,"why":{"correct":"T cells inspect cells, not fluids. The MHC protein is the display case.","options":["T cells need a cell that shows them a piece. Antibodies can bind free microbes.","That describes a pattern recognition receptor of innate immunity.","The peptide has to be held by an MHC protein.","Right: the receptor touches both the peptide and the protein that holds it."]}},{"id":"hph-t-cells-antigens-2","type":"numeric","unit":"blood-immunity","topic":"t-cells-antigens","practice":"3","level":"apply","diff":2,"stimulus":"t-cells-antigens-s1","q":"How many times did these cells double between day 5 and day 7?","numeric":{"from":{"fn":"generations","args":[480,7680]},"prob":false,"tol":0.05,"mistakes":[{"value":16,"why":"That is the fold rise. Ask how many doublings give 16."}],"answer":4},"why":{"correct":"7,680/480 = 16 = 2\u003csup>4\u003c/sup>, so 4 doublings."}},{"id":"hph-t-cells-antigens-3","type":"numeric","unit":"blood-immunity","topic":"t-cells-antigens","practice":"3","level":"apply","diff":2,"stimulus":"t-cells-antigens-s1","q":"What was the doubling time from day 5 to day 7, in hours?","numeric":{"from":{"fn":"generationTime","args":[48,480,7680]},"prob":false,"unit":"h","tol":0.3,"mistakes":[{"value":3,"why":"You divided 48 by the fold rise of 16. Divide by the number of doublings, 4."}],"answer":12},"why":{"correct":"48 hours / 4 doublings = 12 hours for each."}},{"id":"hph-t-cells-antigens-4","type":"single","unit":"blood-immunity","topic":"t-cells-antigens","practice":"1","level":"analyze","diff":2,"stimulus":"t-cells-antigens-s1","q":"Why is there no rise in the blood for the first three days?","options":["Antigen must reach a lymph node and meet the few cells that fit","T cells do not divide, so new ones have to come from the thymus","The virus stays in the blood, where no T cell can be found at first","Innate immunity blocks T cells until it has finished its own work"],"correct":0,"why":{"correct":"The delay is the price of precision. Innate immunity covers these days.","options":["Right: dendritic cells travel there, a rare T cell has to come by, and it needs time to start dividing.","The rise later on shows that they divide quickly.","T cells pass through the blood all the time.","Innate cells start the T cell response. They do not hold it back."]}},{"id":"hph-t-cells-antigens-6","type":"numeric","unit":"blood-immunity","topic":"t-cells-antigens","practice":"3","level":"apply","diff":2,"stimulus":"t-cells-antigens-s2","q":"How many T cells does the quiet node hold? Use amount = flow × mean stay.","numeric":{"from":{"fn":"mul","args":[40000000,15]},"prob":false,"rel":0.02,"mistakes":[{"from":{"fn":"mul","args":[40000000,24]},"why":"Use the time that a cell stays, 15 hours, not a whole day.","value":960000000}],"answer":600000000},"why":{"correct":"In a steady state 4.0 × 10\u003csup>7\u003c/sup> per hour × 15 hours = 6.0 × 10\u003csup>8\u003c/sup> cells."}},{"id":"hph-t-cells-antigens-9","type":"single","unit":"blood-immunity","topic":"t-cells-antigens","practice":"1","level":"analyze","diff":2,"stimulus":"t-cells-antigens-s2","q":"What do these numbers explain about a sore throat?","options":["Why the throat itself is red and warm","Why the nodes in the neck swell within a day or two","Why red blood cells are trapped in the neck","Why T cells stop looking for antigen when a person is ill"],"correct":1,"why":{"correct":"A rare T cell and its antigen have to meet. Closing the exit raises the odds.","options":["That comes from vessels in the throat that widen.","Right: cells keep coming and cannot leave. Later the dividing clones add to it.","The nodes hold back lymphocytes, not red cells.","They look harder: more of them pass the dendritic cells."]}},{"id":"hph-t-cells-antigens-13","type":"numeric","unit":"blood-immunity","topic":"t-cells-antigens","practice":"3","level":"apply","diff":2,"q":"Suppose 1 in 400,000 T cells fits a certain peptide, and an adult has 4.0 × 10\u003csup>11\u003c/sup> T cells. How many fit?","numeric":{"from":{"fn":"div","args":[400000000000,400000]},"prob":false,"rel":0.02,"mistakes":[{"from":{"fn":"div","args":[400000,400000000000]},"why":"The division is upside down. Divide the number of T cells by 400,000.","value":0.000001}],"answer":1000000},"why":{"correct":"4.0 × 10\u003csup>11\u003c/sup> / 4.0 × 10\u003csup>5\u003c/sup> = 1.0 × 10\u003csup>6\u003c/sup>. A million cells sounds like many, but they are spread over the whole body."}},{"id":"hph-t-cells-antigens-17","type":"multi","unit":"blood-immunity","topic":"t-cells-antigens","practice":"1","level":"analyze","diff":2,"q":"Which statement about clonal selection is right? Select all that apply.","options":["An antigen reshapes a receptor until it fits","One lymphocyte carries receptors for many antigens","The gene pieces for a receptor are joined when a microbe arrives","The antigen picks cells that already fit, and they multiply"],"correct":[3],"why":{"correct":"Millions of different receptors are made in advance. The microbe finds its opponent.","options":["Not right: the receptors exist before the antigen arrives.","Not right: each cell has many copies of one receptor.","Not right: this happens during development, by chance.","Right: selection comes first, then copying."]}}],"stimuli":{"t-cells-antigens-s1":{"kind":"quantitative","title":"T cells after a virus","html":"\u003cdiv class=\"hph-stim-text\">A person catches a mild virus on day 0. The cytotoxic T cells that recognize one of its peptides are counted in the blood.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"T cells for one viral peptide (invented data for practice)\">\u003ctable class=\"hph-data\">\u003ccaption>T cells for one viral peptide (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Day\u003c/th>\u003cth scope=\"col\">Cells per mL\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0\u003c/th>\u003ctd>30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>480\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">7\u003c/th>\u003ctd>7,680\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">8\u003c/th>\u003ctd>15,360\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">40\u003c/th>\u003ctd>900\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"hph-small hph-stim-src\">Data made up for practice.\u003c/p>"},"t-cells-antigens-s2":{"kind":"quantitative","title":"Traffic in a lymph node","html":"\u003cdiv class=\"hph-stim-text\">T cells enter a lymph node from the blood, stay for some hours and leave again. When dendritic cells arrive with a microbe, more T cells enter, and for about a day hardly any can leave.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"T cells in one node (invented data for practice)\">\u003ctable class=\"hph-data\">\u003ccaption>T cells in one node (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">\u003c/th>\u003cth scope=\"col\">Quiet node\u003c/th>\u003cth scope=\"col\">First day of an infection\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">T cells entering per hour\u003c/th>\u003ctd>4.0 × 10\u003csup>7\u003c/sup>\u003c/td>\u003ctd>9.0 × 10\u003csup>7\u003c/sup>\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">T cells leaving per hour\u003c/th>\u003ctd>4.0 × 10\u003csup>7\u003c/sup>\u003c/td>\u003ctd>about 0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Mean stay (h)\u003c/th>\u003ctd>15\u003c/td>\u003ctd>\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"hph-small hph-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.HphSection = 'learn'; window.HphBase = '../';</script>
+<script src="../assets/hph-curriculum.js" defer></script>
+<script src="../assets/hph-core.js" defer></script>
+<script src="../assets/hph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/hph-expr.js" defer></script>
+<script src="../assets/hph-math.js" defer></script>
+<script src="../assets/hph-calc.js" defer></script>
+<script src="../assets/hph-grade.js" defer></script>
+<script src="../assets/hph-questions.js" defer></script>
+<script src="../assets/hph-lesson.js" defer></script>
+<script src="../assets/hph-toc.js" defer></script>
+</body>
+</html>

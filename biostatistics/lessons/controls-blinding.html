@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controls, placebos and blinding — Biostatistics | LevlPrep</title>
+<meta name="description" content="A control group shows what would have happened anyway, so the effect is a difference and not a change.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/controls-blinding.html">
+<meta property="og:title" content="Controls, placebos and blinding — Biostatistics | LevlPrep">
+<meta property="og:description" content="A control group shows what would have happened anyway, so the effect is a difference and not a change.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/controls-blinding.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/controls-blinding.html#lesson",
+      "name": "Controls, placebos and blinding",
+      "url": "https://levlprep.com/biostatistics/lessons/controls-blinding.html",
+      "description": "A control group shows what would have happened anyway, so the effect is a difference and not a change.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "control group"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "negative control"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "positive control"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "placebo"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "placebo effect"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sham procedure"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "blinding"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "double-blind"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Designing studies",
+          "item": "https://levlprep.com/biostatistics/chapters/study-design.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Controls, placebos and blinding",
+          "item": "https://levlprep.com/biostatistics/lessons/controls-blinding.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="controls-blinding" data-unit="study-design">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/study-design.html">Designing studies</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Controls, placebos and blinding</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/observational-experimental.html" data-toc-t="observational-experimental"><span class="tb-toc-tick"></span>Observational studies and experiments</a><a class="tb-toc-topic" href="../lessons/confounding-cause.html" data-toc-t="confounding-cause"><span class="tb-toc-tick"></span>Confounding and cause</a><a class="tb-toc-topic on" href="../lessons/controls-blinding.html" data-toc-t="controls-blinding" aria-current="page"><span class="tb-toc-tick"></span>Controls, placebos and blinding</a><a class="tb-toc-topic" href="../lessons/randomization-replication.html" data-toc-t="randomization-replication"><span class="tb-toc-tick"></span>Random assignment, replication and pseudoreplication</a><a class="tb-toc-topic" href="../lessons/blocking-factorial-designs.html" data-toc-t="blocking-factorial-designs"><span class="tb-toc-tick"></span>Blocking, matching and factorial designs</a><a class="tb-toc-topic" href="../lessons/cohort-case-control.html" data-toc-t="cohort-case-control"><span class="tb-toc-tick"></span>Cohort, case-control and cross-sectional studies</a><a class="tb-toc-topic" href="../lessons/clinical-trials-ethics.html" data-toc-t="clinical-trials-ethics"><span class="tb-toc-tick"></span>Clinical trials and research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Random assignment, replication and pseudoreplication" data-next-unit="study-design">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.3</div>
+    <h1>Controls, placebos and blinding</h1>
+    <p class="lede">A control group shows what would have happened anyway, so the effect is a difference and not a change.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Explain a concept</span><span class="bst-tag">Design a study</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 3 · Designing studies</p>
+    <p class="bst-ls-links"><a href="../chapters/study-design.html">&larr; Back to the chapter</a><a href="../notes/controls-blinding.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">People with headaches put on a patch, and a month later they have three fewer bad days. It sounds like a success. But a plain patch saves two of those days, and doing nothing saves almost one.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/sampling-bias-error.html">Sampling bias, sampling error and precision</a></li><li><a href="../notes/observational-experimental.html">Observational studies and experiments</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="controls-blinding-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> In an experiment on roses and garlic, what is a treatment?</p><ol class="bst-opts"><li>A condition that the researchers give</li><li>A rose that recovers</li><li>The number of aphids</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Garlic and no garlic are the two treatments.</p><ul><li><b>Correct:</b> A condition that the researchers give: </li><li>A rose that recovers: </li><li>The number of aphids: </li></ul></details></div><div class="bst-q" data-qid="controls-blinding-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> A question or a scale pushes all answers one way. What is that called?</p><ol class="bst-opts"><li>Measurement bias</li><li>Sampling error</li><li>Undercoverage</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Expectations can push measurements too. That is what blinding prevents.</p><ul><li><b>Correct:</b> Measurement bias: </li><li>Sampling error: </li><li>Undercoverage: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="three-groups-patch"><img src="../figures/three-groups-patch.svg" alt="Three stacked bars of headache days saved. No patch: 0.8, from time passing. Plain patch: 2.1, made of 0.8 from time and 1.3 from being treated. Menthol patch: 3.0, made of 0.8 from time, 1.3 from being treated and 0.9 from the menthol." width="640" height="499" loading="lazy" decoding="async"></div><figcaption>Each group adds one more ingredient. The difference between neighbors shows what the ingredient does. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">A group gets better during a study</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">time, attention, hope and the drug may all have helped</span></li><li><span class="bst-cause">A <span class="gl" tabindex="0" data-c="placebo">placebo</span> group gets all of these except the drug</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the difference between the groups is due to the drug</span></li><li><span class="bst-cause">People know who got what</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">hopes and judgments differ between the groups</span></li><li><span class="bst-cause">No one knows until the end</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">expectations are the same in both groups</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>The <b><span class="gl" tabindex="0" data-c="control-group">control group</span></b> matches the treated group in each detail but the one being tested.</li><li>A <b><span class="gl" tabindex="0" data-c="negative-control">negative control</span></b> should show nothing. A <b><span class="gl" tabindex="0" data-c="positive-control">positive control</span></b> should show the effect. Both check the method.</li><li>A <b>placebo</b> equalizes the act of being treated. A <b><span class="gl" tabindex="0" data-c="sham-procedure">sham</span></b> does so for surgery.</li><li><b><span class="gl" tabindex="0" data-c="blinding">Blinding</span></b> patients, carers and assessors keeps expectations equal.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> The patients improved after the treatment, so the treatment works.</p><p class="bst-right"><b>What actually happens:</b> Compare with a control group. Part of the improvement comes from time and from being treated.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-controls-blinding-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What is the job of a control group?</p><ol class="bst-opts"><li>To make the study larger and so more precise</li><li>To give unlucky people a chance to be treated later</li><li>To show what happens without the thing being tested</li><li>To check that the instruments give exact readings</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>"It got better" means little. "It got better than the control group" means something.</p><ul><li>To make the study larger and so more precise: Each group adds units, but that is not what a control group is for.</li><li>To give unlucky people a chance to be treated later: Some studies do offer that. It is a courtesy and not the purpose.</li><li><b>Correct:</b> To show what happens without the thing being tested: Right: the effect is the difference from that group.</li><li>To check that the instruments give exact readings: Calibration does that.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="controls-blinding-s1" aria-labelledby="stim-controls-blinding-s1"><p class="bst-stim-k">Data</p><h3 id="stim-controls-blinding-s1">A menthol patch for headaches</h3><div class="bst-stim-text">150 adults with frequent headaches are split by lot into three groups of 50. One group gets nothing for a month. One wears a plain patch that smells of mint. One wears the same patch with menthol. The table shows how many fewer headache days they had than in the month before.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Headache days saved in one month (invented data for practice)"><table class="bst-data"><caption>Headache days saved in one month (invented data for practice)</caption><thead><tr><th scope="col">Group</th><th scope="col">Mean drop in headache days</th></tr></thead><tbody><tr><th scope="row">No patch</th><td>0.8</td></tr><tr><th scope="row">Plain patch (placebo)</th><td>2.1</td></tr><tr><th scope="row">Menthol patch</th><td>3.0</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-controls-blinding-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> How much of the drop is due to the menthol itself, in days?</p><p class="bst-small">Type a number, then its unit (days).</p><details class="bst-q-key"><summary>Show the answer</summary><p>The two patches differ in just the menthol: <math class="bst-m"><semantics><mrow><mn>3.0</mn><mo>−</mo><mn>2.1</mn><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">3.0 - 2.1 = 0.9</annotation></semantics></math> days.</p><ul><li>Answer: 0.9 days</li></ul></details></div><div class="bst-q" data-qid="bst-controls-blinding-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> How large is the effect of wearing a patch and expecting help, without any menthol, in days?</p><p class="bst-small">Type a number, then its unit (days).</p><details class="bst-q-key"><summary>Show the answer</summary><p>Compare the plain patch with no patch: <math class="bst-m"><semantics><mrow><mn>2.1</mn><mo>−</mo><mn>0.8</mn><mo>=</mo><mn>1.3</mn></mrow><annotation encoding="application/x-tex">2.1 - 0.8 = 1.3</annotation></semantics></math> days. This is the placebo effect in this study.</p><ul><li>Answer: 1.3 days</li></ul></details></div><div class="bst-q" data-qid="bst-controls-blinding-5"><p class="bst-q-stem"><span class="bst-q-n">4.</span> Why did even the group without a patch have fewer headache days?</p><ol class="bst-opts"><li>They were given a placebo without being told</li><li>People tend to join a study in a bad month</li><li>They have taken menthol in secret</li><li>Counting headaches cures some of them</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Many complaints come and go. Without this group, the change over time would be credited to the patch.</p><ul><li>They were given a placebo without being told: The table says that they got nothing.</li><li><b>Correct:</b> People tend to join a study in a bad month: Right: after a bad month, an ordinary one is likely to follow, with or without treatment.</li><li>They have taken menthol in secret: Nothing suggests that, and it is not needed to explain a small change.</li><li>Counting headaches cures some of them: There is a simpler reason, which has to do with when people sign up.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="controls-blinding-s2" aria-labelledby="stim-controls-blinding-s2"><p class="bst-stim-k">Data</p><h3 id="stim-controls-blinding-s2">Looking for a fish virus in pond water</h3><div class="bst-stim-text">A lab test makes a sample glow if it holds DNA of a certain fish virus. Each run tests a pond sample next to two others: pure water, and water to which virus DNA was added.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Five runs of the test (invented data for practice)"><table class="bst-data"><caption>Five runs of the test (invented data for practice)</caption><thead><tr><th scope="col">Run</th><th scope="col">Pure water</th><th scope="col">Water with virus DNA</th><th scope="col">Pond sample</th></tr></thead><tbody><tr><th scope="row">1</th><td>dark</td><td>glows</td><td>glows</td></tr><tr><th scope="row">2</th><td>dark</td><td>glows</td><td>dark</td></tr><tr><th scope="row">3</th><td>glows</td><td>glows</td><td>glows</td></tr><tr><th scope="row">4</th><td>dark</td><td>dark</td><td>dark</td></tr><tr><th scope="row">5</th><td>dark</td><td>glows</td><td>glows</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-controls-blinding-7"><p class="bst-q-stem"><span class="bst-q-n">5.</span> What does run 3 tell you?</p><ol class="bst-opts"><li>Nothing about the pond, since even pure water glows</li><li>The pond holds virus, since its sample glows</li><li>The pond holds no virus, since the control is wrong</li><li>The test misses the virus when it is there</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A negative control catches false alarms.</p><ul><li><b>Correct:</b> Nothing about the pond, since even pure water glows: Right: the negative control failed. Something may have been contaminated with DNA.</li><li>The pond holds virus, since its sample glows: Pure water glows as well, so a glow means nothing in this run.</li><li>The pond holds no virus, since the control is wrong: A failed control does not show the opposite. It shows nothing.</li><li>The test misses the virus when it is there: The sample with added DNA did glow.</li></ul></details></div><div class="bst-q" data-qid="bst-controls-blinding-8"><p class="bst-q-stem"><span class="bst-q-n">6.</span> In run 4 the pond sample is dark. Why is it wrong to report "no virus found, so the pond is clean"?</p><ol class="bst-opts"><li>Pure water stayed dark, which it should not do</li><li>One dark sample needs two more to confirm it</li><li>The pond sample was darker than pure water</li><li>The run could not have shown the virus anyway</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A positive control makes a "nothing found" believable.</p><ul><li>Pure water stayed dark, which it should not do: Pure water should stay dark. That part went well.</li><li>One dark sample needs two more to confirm it: More dark samples from the same faulty run would not help.</li><li>The pond sample was darker than pure water: The table does not say so, and both count as dark.</li><li><b>Correct:</b> The run could not have shown the virus anyway: Right: water with added DNA stayed dark, so the test did not work that day.</li></ul></details></div></div><div class="bst-q" data-qid="bst-controls-blinding-14"><p class="bst-q-stem"><span class="bst-q-n">7.</span> A trial compares a yoga class with a stretching class for back pain. The people know which class they attend. What can the researchers still do?</p><ol class="bst-opts"><li>Give up, since blinding is impossible here</li><li>Tell each group that the other class is useless</li><li>Ask the yoga teacher to score the pain of both groups</li><li>Have the pain scores collected by someone who is not told</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Report who was blinded. Here it was the assessors, but not the patients.</p><ul><li>Give up, since blinding is impossible here: Part of the blinding is still possible.</li><li>Tell each group that the other class is useless: That would create the very expectations that blinding is meant to avoid.</li><li>Ask the yoga teacher to score the pain of both groups: The teacher knows the groups and has a stake in the result.</li><li><b>Correct:</b> Have the pain scores collected by someone who is not told: Right: the assessors can be blinded even when the patients cannot.</li></ul></details></div><div class="bst-q" data-qid="bst-controls-blinding-15"><p class="bst-q-stem"><span class="bst-q-n">8.</span> Which statements about placebos are right? Select all that apply.</p><ol class="bst-opts"><li>They help to separate the drug from the act of being treated</li><li>They cure an infection about as well as a drug would</li><li>They are used when patients know which group they are in</li><li>They may be replaced by the best existing treatment</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A control group can get a placebo, the usual treatment or nothing. It depends on the question and on what is right for the patients.</p><ul><li><b>Correct:</b> They help to separate the drug from the act of being treated: Right: both groups get the act of being treated.</li><li>They cure an infection about as well as a drug would: The placebo effect is seen mostly in things people feel and report, such as pain. It does not kill germs.</li><li>They are used when patients know which group they are in: If patients know, the placebo cannot do its job.</li><li><b>Correct:</b> They may be replaced by the best existing treatment: Right: when a good treatment exists, the new one is usually compared with that, for ethical reasons.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">A control group shows what would have happened anyway, so the effect is a difference and not a change. Negative controls catch false alarms, and positive controls make a "nothing found" believable. Placebos and shams equalize the act of being treated. Blinding keeps the expectations of patients, carers and assessors out of the results.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="randomization-replication.html">Random assignment, replication and pseudoreplication &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/sampling-bias-error.html">Back: Sampling bias, sampling error and precision (1.4)</a></li><li><a href="../notes/observational-experimental.html">Back: Observational studies and experiments (3.1)</a></li><li><a href="randomization-replication.html">Next: Random assignment, replication and pseudoreplication (3.4)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="randomization-replication.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:controls-blinding">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"controls-blinding","unit":"study-design","free":false,"prereq":[{"id":"controls-blinding-pre-1","type":"single","unit":"study-design","topic":"controls-blinding","q":"In an experiment on roses and garlic, what is a treatment?","options":["A condition that the researchers give","A rose that recovers","The number of aphids"],"correct":0,"why":{"correct":"Garlic and no garlic are the two treatments.","options":["","",""]},"reviewHref":"../notes/observational-experimental.html","reviewTitle":"Observational studies and experiments"},{"id":"controls-blinding-pre-2","type":"single","unit":"study-design","topic":"controls-blinding","q":"A question or a scale pushes all answers one way. What is that called?","options":["Measurement bias","Sampling error","Undercoverage"],"correct":0,"why":{"correct":"Expectations can push measurements too. That is what blinding prevents.","options":["","",""]},"reviewHref":"../notes/sampling-bias-error.html","reviewTitle":"Sampling bias, sampling error and precision"}],"check":[{"id":"bst-controls-blinding-1","type":"single","unit":"study-design","topic":"controls-blinding","practice":"1","level":"recall","diff":1,"q":"What is the job of a control group?","options":["To make the study larger and so more precise","To give unlucky people a chance to be treated later","To show what happens without the thing being tested","To check that the instruments give exact readings"],"correct":2,"why":{"correct":"\"It got better\" means little. \"It got better than the control group\" means something.","options":["Each group adds units, but that is not what a control group is for.","Some studies do offer that. It is a courtesy and not the purpose.","Right: the effect is the difference from that group.","Calibration does that."]}},{"id":"bst-controls-blinding-2","type":"numeric","unit":"study-design","topic":"controls-blinding","practice":"2","level":"apply","diff":2,"stimulus":"controls-blinding-s1","q":"How much of the drop is due to the menthol itself, in days?","numeric":{"from":{"fn":"sub","args":[3,2.1]},"prob":false,"unit":"days","askUnit":false,"tol":0.03,"mistakes":[{"value":3,"why":"That includes what a plain patch does and what time does. Subtract the placebo group."},{"from":{"fn":"sub","args":[3,0.8]},"why":"That compares menthol with nothing at all. It still includes the effect of wearing a patch.","value":2.2}],"answer":0.9},"why":{"correct":"The two patches differ in just the menthol: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>3.0\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>2.1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.9\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">3.0 - 2.1 = 0.9\u003c/annotation>\u003c/semantics>\u003c/math> days."}},{"id":"bst-controls-blinding-3","type":"numeric","unit":"study-design","topic":"controls-blinding","practice":"2","level":"apply","diff":2,"stimulus":"controls-blinding-s1","q":"How large is the effect of wearing a patch and expecting help, without any menthol, in days?","numeric":{"from":{"fn":"sub","args":[2.1,0.8]},"prob":false,"unit":"days","askUnit":false,"tol":0.03,"mistakes":[{"value":2.1,"why":"The group without a patch improved by 0.8 days anyway. Subtract that."}],"answer":1.3},"why":{"correct":"Compare the plain patch with no patch: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>2.1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.8\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>1.3\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">2.1 - 0.8 = 1.3\u003c/annotation>\u003c/semantics>\u003c/math> days. This is the placebo effect in this study."}},{"id":"bst-controls-blinding-5","type":"single","unit":"study-design","topic":"controls-blinding","practice":"5","level":"analyze","diff":2,"stimulus":"controls-blinding-s1","q":"Why did even the group without a patch have fewer headache days?","options":["They were given a placebo without being told","People tend to join a study in a bad month","They have taken menthol in secret","Counting headaches cures some of them"],"correct":1,"why":{"correct":"Many complaints come and go. Without this group, the change over time would be credited to the patch.","options":["The table says that they got nothing.","Right: after a bad month, an ordinary one is likely to follow, with or without treatment.","Nothing suggests that, and it is not needed to explain a small change.","There is a simpler reason, which has to do with when people sign up."]}},{"id":"bst-controls-blinding-7","type":"single","unit":"study-design","topic":"controls-blinding","practice":"5","level":"apply","diff":2,"stimulus":"controls-blinding-s2","q":"What does run 3 tell you?","options":["Nothing about the pond, since even pure water glows","The pond holds virus, since its sample glows","The pond holds no virus, since the control is wrong","The test misses the virus when it is there"],"correct":0,"why":{"correct":"A negative control catches false alarms.","options":["Right: the negative control failed. Something may have been contaminated with DNA.","Pure water glows as well, so a glow means nothing in this run.","A failed control does not show the opposite. It shows nothing.","The sample with added DNA did glow."]}},{"id":"bst-controls-blinding-8","type":"single","unit":"study-design","topic":"controls-blinding","practice":"5","level":"analyze","diff":2,"stimulus":"controls-blinding-s2","q":"In run 4 the pond sample is dark. Why is it wrong to report \"no virus found, so the pond is clean\"?","options":["Pure water stayed dark, which it should not do","One dark sample needs two more to confirm it","The pond sample was darker than pure water","The run could not have shown the virus anyway"],"correct":3,"why":{"correct":"A positive control makes a \"nothing found\" believable.","options":["Pure water should stay dark. That part went well.","More dark samples from the same faulty run would not help.","The table does not say so, and both count as dark.","Right: water with added DNA stayed dark, so the test did not work that day."]}},{"id":"bst-controls-blinding-14","type":"single","unit":"study-design","topic":"controls-blinding","practice":"3","level":"analyze","diff":3,"q":"A trial compares a yoga class with a stretching class for back pain. The people know which class they attend. What can the researchers still do?","options":["Give up, since blinding is impossible here","Tell each group that the other class is useless","Ask the yoga teacher to score the pain of both groups","Have the pain scores collected by someone who is not told"],"correct":3,"why":{"correct":"Report who was blinded. Here it was the assessors, but not the patients.","options":["Part of the blinding is still possible.","That would create the very expectations that blinding is meant to avoid.","The teacher knows the groups and has a stake in the result.","Right: the assessors can be blinded even when the patients cannot."]}},{"id":"bst-controls-blinding-15","type":"multi","unit":"study-design","topic":"controls-blinding","practice":"1","level":"analyze","diff":2,"q":"Which statements about placebos are right? Select all that apply.","options":["They help to separate the drug from the act of being treated","They cure an infection about as well as a drug would","They are used when patients know which group they are in","They may be replaced by the best existing treatment"],"correct":[0,3],"why":{"correct":"A control group can get a placebo, the usual treatment or nothing. It depends on the question and on what is right for the patients.","options":["Right: both groups get the act of being treated.","The placebo effect is seen mostly in things people feel and report, such as pain. It does not kill germs.","If patients know, the placebo cannot do its job.","Right: when a good treatment exists, the new one is usually compared with that, for ethical reasons."]}}],"stimuli":{"controls-blinding-s1":{"kind":"quantitative","title":"A menthol patch for headaches","html":"\u003cdiv class=\"bst-stim-text\">150 adults with frequent headaches are split by lot into three groups of 50. One group gets nothing for a month. One wears a plain patch that smells of mint. One wears the same patch with menthol. The table shows how many fewer headache days they had than in the month before.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Headache days saved in one month (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Headache days saved in one month (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Group\u003c/th>\u003cth scope=\"col\">Mean drop in headache days\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">No patch\u003c/th>\u003ctd>0.8\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Plain patch (placebo)\u003c/th>\u003ctd>2.1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Menthol patch\u003c/th>\u003ctd>3.0\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"controls-blinding-s2":{"kind":"quantitative","title":"Looking for a fish virus in pond water","html":"\u003cdiv class=\"bst-stim-text\">A lab test makes a sample glow if it holds DNA of a certain fish virus. Each run tests a pond sample next to two others: pure water, and water to which virus DNA was added.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Five runs of the test (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Five runs of the test (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Run\u003c/th>\u003cth scope=\"col\">Pure water\u003c/th>\u003cth scope=\"col\">Water with virus DNA\u003c/th>\u003cth scope=\"col\">Pond sample\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>dark\u003c/td>\u003ctd>glows\u003c/td>\u003ctd>glows\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>dark\u003c/td>\u003ctd>glows\u003c/td>\u003ctd>dark\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>glows\u003c/td>\u003ctd>glows\u003c/td>\u003ctd>glows\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>dark\u003c/td>\u003ctd>dark\u003c/td>\u003ctd>dark\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>dark\u003c/td>\u003ctd>glows\u003c/td>\u003ctd>glows\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

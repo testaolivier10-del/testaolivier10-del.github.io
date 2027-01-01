@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Independence and the… — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="Independent events do not change each other's probabilities, so the probability that both happen is the product.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/independence-multiplication-rule.html">
+<meta property="og:title" content="Independence and the… — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="Independent events do not change each other's probabilities, so the probability that both happen is the product.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/independence-multiplication-rule.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/independence-multiplication-rule.html#lesson",
+      "name": "Independence and the multiplication rule",
+      "url": "https://levlprep.com/biostatistics/lessons/independence-multiplication-rule.html",
+      "description": "Independent events do not change each other's probabilities, so the probability that both happen is the product.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "independent events"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "dependent events"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "multiplication rule"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "at-least-one rule"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "gambler's fallacy"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability",
+          "item": "https://levlprep.com/biostatistics/chapters/probability-rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Independence and the multiplication rule",
+          "item": "https://levlprep.com/biostatistics/lessons/independence-multiplication-rule.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="independence-multiplication-rule" data-unit="probability-rules">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/probability-rules.html">Probability</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Independence and the multiplication rule</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/probability-addition-rule.html" data-toc-t="probability-addition-rule"><span class="tb-toc-tick"></span>Probability and the addition rule</a><a class="tb-toc-topic on" href="../lessons/independence-multiplication-rule.html" data-toc-t="independence-multiplication-rule" aria-current="page"><span class="tb-toc-tick"></span>Independence and the multiplication rule</a><a class="tb-toc-topic" href="../lessons/conditional-probability-trees.html" data-toc-t="conditional-probability-trees"><span class="tb-toc-tick"></span>Conditional probability and probability trees</a><a class="tb-toc-topic" href="../lessons/bayes-rule-events.html" data-toc-t="bayes-rule-events"><span class="tb-toc-tick"></span>Bayes' theorem</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Conditional probability and probability trees" data-next-unit="probability-rules">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 4 · Topic 4.2</div>
+    <h1>Independence and the multiplication rule</h1>
+    <p class="lede">Independent events do not change each other's probabilities, so the probability that both happen is the product.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Calculate</span><span class="bst-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 4 · Probability</p>
+    <p class="bst-ls-links"><a href="../chapters/probability-rules.html">&larr; Back to the chapter</a><a href="../notes/independence-multiplication-rule.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A camera catches a lynx on 12 nights out of 100. Leave it for ten nights. Is a lynx almost certain? Adding up says 120%, which cannot be. Multiplying gives the real answer.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/probability-addition-rule.html">Probability and the addition rule</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="independence-multiplication-rule-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> P(rain) = 0.3. What is P(no rain)?</p><ol class="bst-opts"><li>0.7</li><li>0.3</li><li>−0.3</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The complement: 1 − 0.3.</p><ul><li><b>Correct:</b> 0.7: </li><li>0.3: </li><li>−0.3: </li></ul></details></div><div class="bst-q" data-qid="independence-multiplication-rule-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> A flower is red with probability 0.2 or white with probability 0.5, never both. What is P(red or white)?</p><ol class="bst-opts"><li>0.7</li><li>0.1</li><li>0.3</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Mutually exclusive events with "or": add.</p><ul><li><b>Correct:</b> 0.7: </li><li>0.1: </li><li>0.3: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="at-least-one-lynx"><img src="../figures/at-least-one-lynx.svg" alt="Bars of 1 minus 0.88 to the power n for 1 to 30 nights. The first bar is 0.12, ten nights give 0.72 and 24 nights pass 0.95. A dashed line for 0.12 times the nights rises straight and reaches 1 after a little more than 8 nights, which is wrong." width="640" height="464" loading="lazy" decoding="async"></div><figcaption>Each night adds less than the one before, since some cameras have seen a lynx already. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">Two events do not affect each other</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the second keeps its <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> whatever the first did</span></li><li><span class="bst-cause">The second happens in that share of the cases with the first</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the probability of both is the product</span></li><li><span class="bst-cause">Many trials must all fail</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">multiply the chances of failing, and get a small number</span></li><li><span class="bst-cause">Subtract that number from 1</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you have the chance of at least one success</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li><b><span class="gl" tabindex="0" data-c="multiplication-rule">Multiplication rule</span>:</b> for <span class="gl" tabindex="0" data-c="independent-events">independent events</span>, P(A and B) = P(A) × P(B).</li><li><b>At least one:</b> 1 − (1 − <i>p</i>)<sup><i>n</i></sup>.</li><li>To test independence in a table, compare P(A and B) with the product P(A) × P(B).</li><li>Before you multiply, look for a shared cause: the same packet, family, day or power line.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> Two events that cannot both happen are independent of each other.</p><p class="bst-right"><b>What actually happens:</b> If one happens, the other cannot. So one tells you all about the other. They are dependent.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-independence-multiplication-rule-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> When are two events independent?</p><ol class="bst-opts"><li>When knowing about one does not change the chance of the other</li><li>When the two of them do not occur in one and the same trial</li><li>When the two of them have exactly the same probability</li><li>When the two of them happen at different places or times</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Ask: if someone told me that A happened, would I change my mind about B?</p><ul><li><b>Correct:</b> When knowing about one does not change the chance of the other: Right: the second probability stays the same either way.</li><li>When the two of them do not occur in one and the same trial: Those are mutually exclusive events, which are as dependent as can be.</li><li>When the two of them have exactly the same probability: Equal probabilities have nothing to do with it.</li><li>When the two of them happen at different places or times: Rain today and rain tomorrow are at different times, and they are linked.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="independence-multiplication-rule-s1" aria-labelledby="stim-independence-multiplication-rule-s1"><p class="bst-stim-k">Data</p><h3 id="stim-independence-multiplication-rule-s1">Three seeds in a pot</h3><div class="bst-stim-text">A grower sows three pepper seeds in each pot. Each seed sprouts with probability 0.85, and the seeds do not affect each other.</div><div class="table-wrap" tabindex="0" role="region" aria-label="One pepper seed (invented data for practice)"><table class="bst-data"><caption>One pepper seed (invented data for practice)</caption><thead><tr><th scope="col">For one seed</th><th scope="col">Probability</th></tr></thead><tbody><tr><th scope="row">sprouts</th><td>0.85</td></tr><tr><th scope="row">does not sprout</th><td>0.15</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-independence-multiplication-rule-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What is the probability that all three seeds in a pot sprout?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Three independent events, joined by "and": <math class="bst-m"><semantics><mrow><mn>0.85</mn><mo>×</mo><mn>0.85</mn><mo>×</mo><mn>0.85</mn><mo>=</mo><mn>0.614</mn></mrow><annotation encoding="application/x-tex">0.85 \times 0.85 \times 0.85 = 0.614</annotation></semantics></math>.</p><ul><li>Answer: 0.6141</li></ul></details></div><div class="bst-q" data-qid="bst-independence-multiplication-rule-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What is the probability that at least one of the three sprouts?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>None sprouts with probability <math class="bst-m"><semantics><mrow><msup><mn>0.15</mn><mn>3</mn></msup><mo>=</mo><mn>0.0034</mn></mrow><annotation encoding="application/x-tex">0.15^3 = 0.0034</annotation></semantics></math>. So <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.0034</mn><mo>=</mo><mn>0.9966</mn></mrow><annotation encoding="application/x-tex">1 - 0.0034 = 0.9966</annotation></semantics></math>.</p><ul><li>Answer: 0.9966</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="independence-multiplication-rule-s2" aria-labelledby="stim-independence-multiplication-rule-s2"><p class="bst-stim-k">Data</p><h3 id="stim-independence-multiplication-rule-s2">Waiting for a lynx</h3><div class="bst-stim-text">A camera stands at a crossing of trails in a large forest. On any night it catches a lynx with probability 0.12. Treat the nights as independent.</div><div class="table-wrap" tabindex="0" role="region" aria-label="One night at the crossing (invented data for practice)"><table class="bst-data"><caption>One night at the crossing (invented data for practice)</caption><thead><tr><th scope="col">For one night</th><th scope="col">Probability</th></tr></thead><tbody><tr><th scope="row">lynx on camera</th><td>0.12</td></tr><tr><th scope="row">no lynx</th><td>0.88</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-independence-multiplication-rule-6"><p class="bst-q-stem"><span class="bst-q-n">4.</span> What is the probability of no lynx in 10 nights?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><msup><mn>0.88</mn><mn>10</mn></msup><mo>=</mo><mn>0.279</mn></mrow><annotation encoding="application/x-tex">0.88^{10} = 0.279</annotation></semantics></math>. Even after ten nights, more than one camera in four has seen nothing.</p><ul><li>Answer: 0.2785</li></ul></details></div><div class="bst-q" data-qid="bst-independence-multiplication-rule-7"><p class="bst-q-stem"><span class="bst-q-n">5.</span> What is the probability of at least one lynx in 10 nights?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.279</mn><mo>=</mo><mn>0.721</mn></mrow><annotation encoding="application/x-tex">1 - 0.279 = 0.721</annotation></semantics></math>.</p><ul><li>Answer: 0.7215</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="independence-multiplication-rule-s3" aria-labelledby="stim-independence-multiplication-rule-s3"><p class="bst-stim-k">Data</p><h3 id="stim-independence-multiplication-rule-s3">Bark wounds and fungus</h3><div class="bst-stim-text">A forester checks 400 beech trees for bark wounds and for a wood fungus.</div><div class="table-wrap" tabindex="0" role="region" aria-label="400 beech trees (invented data for practice)"><table class="bst-data"><caption>400 beech trees (invented data for practice)</caption><thead><tr><th scope="col"></th><th scope="col">Fungus</th><th scope="col">No fungus</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Bark wound</th><td>44</td><td>56</td><td>100</td></tr><tr><th scope="row">No wound</th><td>36</td><td>264</td><td>300</td></tr><tr><th scope="row">Total</th><td>80</td><td>320</td><td>400</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-independence-multiplication-rule-10"><p class="bst-q-stem"><span class="bst-q-n">6.</span> If wounds and fungus were independent, what would be the probability that a random tree has both?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>P(wound) = 0.25 and P(fungus) = 0.20, so <math class="bst-m"><semantics><mrow><mn>0.25</mn><mo>×</mo><mn>0.20</mn><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">0.25 \times 0.20 = 0.05</annotation></semantics></math>, or 20 of 400 trees.</p><ul><li>Answer: 0.05</li></ul></details></div><div class="bst-q" data-qid="bst-independence-multiplication-rule-12"><p class="bst-q-stem"><span class="bst-q-n">7.</span> What do these figures say?</p><ol class="bst-opts"><li>Wounds and fungus are independent, since both occur</li><li>They are not independent: both occur together too often</li><li>They are not independent: both occur together too rarely</li><li>They are mutually exclusive, since most trees have neither</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Another way to see it: 44% of wounded trees have the fungus and 12% of the others. In a sample, a small gap could be luck. A later chapter has a test for that.</p><ul><li>Wounds and fungus are independent, since both occur: Many pairs of linked events both occur. Compare 0.11 with the product.</li><li><b>Correct:</b> They are not independent: both occur together too often: Right: 0.11 is more than twice the 0.05 that independence predicts.</li><li>They are not independent: both occur together too rarely: 0.11 is above 0.05 and not below it.</li><li>They are mutually exclusive, since most trees have neither: 44 trees have both.</li></ul></details></div></div><div class="bst-q" data-qid="bst-independence-multiplication-rule-14"><p class="bst-q-stem"><span class="bst-q-n">8.</span> A lab mixes drops of blood from 10 donors and tests the mix once. Each donor carries a certain virus with probability 0.01, independently of the others. What is the probability that the mix holds no virus?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>All ten have to be free of it: <math class="bst-m"><semantics><mrow><msup><mn>0.99</mn><mn>10</mn></msup><mo>=</mo><mn>0.904</mn></mrow><annotation encoding="application/x-tex">0.99^{10} = 0.904</annotation></semantics></math>. So nine mixes in ten are cleared with a single test.</p><ul><li>Answer: 0.9044</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Independent events do not change each other's probabilities, so the probability that both happen is the product. For at least one success in several independent trials, find the chance of none and subtract it from 1. In a table, compare the observed share with the product. Shared causes make events dependent, and then the simple product is wrong. A run of one outcome does not make the other one due.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="conditional-probability-trees.html">Conditional probability and probability trees &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/probability-addition-rule.html">Back: Probability and the addition rule (4.1)</a></li><li><a href="conditional-probability-trees.html">Next: Conditional probability and probability trees (4.3)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="conditional-probability-trees.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:independence-multiplication-rule">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"independence-multiplication-rule","unit":"probability-rules","free":false,"prereq":[{"id":"independence-multiplication-rule-pre-1","type":"single","unit":"probability-rules","topic":"independence-multiplication-rule","q":"P(rain) = 0.3. What is P(no rain)?","options":["0.7","0.3","−0.3"],"correct":0,"why":{"correct":"The complement: 1 − 0.3.","options":["","",""]},"reviewHref":"../notes/probability-addition-rule.html","reviewTitle":"Probability and the addition rule"},{"id":"independence-multiplication-rule-pre-2","type":"single","unit":"probability-rules","topic":"independence-multiplication-rule","q":"A flower is red with probability 0.2 or white with probability 0.5, never both. What is P(red or white)?","options":["0.7","0.1","0.3"],"correct":0,"why":{"correct":"Mutually exclusive events with \"or\": add.","options":["","",""]},"reviewHref":"../notes/probability-addition-rule.html","reviewTitle":"Probability and the addition rule"}],"check":[{"id":"bst-independence-multiplication-rule-1","type":"single","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"1","level":"recall","diff":1,"q":"When are two events independent?","options":["When knowing about one does not change the chance of the other","When the two of them do not occur in one and the same trial","When the two of them have exactly the same probability","When the two of them happen at different places or times"],"correct":0,"why":{"correct":"Ask: if someone told me that A happened, would I change my mind about B?","options":["Right: the second probability stays the same either way.","Those are mutually exclusive events, which are as dependent as can be.","Equal probabilities have nothing to do with it.","Rain today and rain tomorrow are at different times, and they are linked."]}},{"id":"bst-independence-multiplication-rule-2","type":"numeric","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"2","level":"apply","diff":1,"stimulus":"independence-multiplication-rule-s1","q":"What is the probability that all three seeds in a pot sprout?","numeric":{"from":{"fn":"pow","args":[0.85,3]},"prob":true,"tol":0.004,"mistakes":[{"from":{"fn":"mul","args":[0.85,3]},"why":"You added 0.85 three times. That passes 1, so it cannot be a probability.","value":2.55},{"value":0.85,"why":"That is one seed. All three have to sprout."}],"answer":0.614125},"why":{"correct":"Three independent events, joined by \"and\": \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.85\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.85\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.85\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.614\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.85 \\times 0.85 \\times 0.85 = 0.614\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-independence-multiplication-rule-3","type":"numeric","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"2","level":"apply","diff":2,"stimulus":"independence-multiplication-rule-s1","q":"What is the probability that at least one of the three sprouts?","numeric":{"from":{"fn":"sub","args":[1,{"fn":"pow","args":[0.15,3]}]},"prob":true,"tol":0.001,"mistakes":[{"from":{"fn":"pow","args":[0.85,3]},"why":"That is the probability that all three sprout.","value":0.614125},{"from":{"fn":"sub","args":[1,{"fn":"pow","args":[0.85,3]}]},"why":"The complement of \"at least one sprouts\" is \"none sprouts\", so use 0.15.","value":0.385875}],"answer":0.996625},"why":{"correct":"None sprouts with probability \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmn>0.15\u003c/mn>\u003cmn>3\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>0.0034\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.15^3 = 0.0034\u003c/annotation>\u003c/semantics>\u003c/math>. So \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.0034\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.9966\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">1 - 0.0034 = 0.9966\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-independence-multiplication-rule-6","type":"numeric","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"2","level":"apply","diff":2,"stimulus":"independence-multiplication-rule-s2","q":"What is the probability of no lynx in 10 nights?","numeric":{"from":{"fn":"pow","args":[0.88,10]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"sub","args":[1,{"fn":"mul","args":[0.12,10]}]},"why":"You added ten chances of 0.12. That passes 1.","value":-0.2},{"from":{"fn":"pow","args":[0.12,10]},"why":"That is a lynx on each of the ten nights.","value":6.1917364224e-10}],"answer":0.278500976009},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmn>0.88\u003c/mn>\u003cmn>10\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>0.279\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.88^{10} = 0.279\u003c/annotation>\u003c/semantics>\u003c/math>. Even after ten nights, more than one camera in four has seen nothing."}},{"id":"bst-independence-multiplication-rule-7","type":"numeric","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"2","level":"apply","diff":2,"stimulus":"independence-multiplication-rule-s2","q":"What is the probability of at least one lynx in 10 nights?","numeric":{"from":{"fn":"sub","args":[1,{"fn":"pow","args":[0.88,10]}]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"pow","args":[0.88,10]},"why":"That is the probability of none. Subtract it from 1.","value":0.278500976009}],"answer":0.721499023991},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.279\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.721\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">1 - 0.279 = 0.721\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-independence-multiplication-rule-10","type":"numeric","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"2","level":"apply","diff":2,"stimulus":"independence-multiplication-rule-s3","q":"If wounds and fungus were independent, what would be the probability that a random tree has both?","numeric":{"from":{"fn":"mul","args":[{"fn":"div","args":[100,400]},{"fn":"div","args":[80,400]}]},"prob":true,"tol":0.002,"mistakes":[{"from":{"fn":"div","args":[44,400]},"why":"That is what was observed. The question asks what independence predicts.","value":0.11},{"from":{"fn":"add","args":[0.25,0.2]},"why":"\"And\" for independent events means multiplying.","value":0.45}],"answer":0.05},"why":{"correct":"P(wound) = 0.25 and P(fungus) = 0.20, so \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.25\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.20\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.05\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.25 \\times 0.20 = 0.05\u003c/annotation>\u003c/semantics>\u003c/math>, or 20 of 400 trees."}},{"id":"bst-independence-multiplication-rule-12","type":"single","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"5","level":"analyze","diff":2,"stimulus":"independence-multiplication-rule-s3","q":"What do these figures say?","options":["Wounds and fungus are independent, since both occur","They are not independent: both occur together too often","They are not independent: both occur together too rarely","They are mutually exclusive, since most trees have neither"],"correct":1,"why":{"correct":"Another way to see it: 44% of wounded trees have the fungus and 12% of the others. In a sample, a small gap could be luck. A later chapter has a test for that.","options":["Many pairs of linked events both occur. Compare 0.11 with the product.","Right: 0.11 is more than twice the 0.05 that independence predicts.","0.11 is above 0.05 and not below it.","44 trees have both."]}},{"id":"bst-independence-multiplication-rule-14","type":"numeric","unit":"probability-rules","topic":"independence-multiplication-rule","practice":"2","level":"apply","diff":2,"q":"A lab mixes drops of blood from 10 donors and tests the mix once. Each donor carries a certain virus with probability 0.01, independently of the others. What is the probability that the mix holds no virus?","numeric":{"from":{"fn":"pow","args":[0.99,10]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"sub","args":[1,{"fn":"pow","args":[0.99,10]}]},"why":"That is the probability that at least one donor carries it.","value":0.095617924991},{"from":{"fn":"pow","args":[0.01,10]},"why":"That is the probability that all ten carry it.","value":1e-20}],"answer":0.904382075009},"why":{"correct":"All ten have to be free of it: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmn>0.99\u003c/mn>\u003cmn>10\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>0.904\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.99^{10} = 0.904\u003c/annotation>\u003c/semantics>\u003c/math>. So nine mixes in ten are cleared with a single test."}}],"stimuli":{"independence-multiplication-rule-s1":{"kind":"quantitative","title":"Three seeds in a pot","html":"\u003cdiv class=\"bst-stim-text\">A grower sows three pepper seeds in each pot. Each seed sprouts with probability 0.85, and the seeds do not affect each other.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"One pepper seed (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>One pepper seed (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">For one seed\u003c/th>\u003cth scope=\"col\">Probability\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">sprouts\u003c/th>\u003ctd>0.85\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">does not sprout\u003c/th>\u003ctd>0.15\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"independence-multiplication-rule-s2":{"kind":"quantitative","title":"Waiting for a lynx","html":"\u003cdiv class=\"bst-stim-text\">A camera stands at a crossing of trails in a large forest. On any night it catches a lynx with probability 0.12. Treat the nights as independent.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"One night at the crossing (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>One night at the crossing (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">For one night\u003c/th>\u003cth scope=\"col\">Probability\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">lynx on camera\u003c/th>\u003ctd>0.12\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">no lynx\u003c/th>\u003ctd>0.88\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"independence-multiplication-rule-s3":{"kind":"quantitative","title":"Bark wounds and fungus","html":"\u003cdiv class=\"bst-stim-text\">A forester checks 400 beech trees for bark wounds and for a wood fungus.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"400 beech trees (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>400 beech trees (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">\u003c/th>\u003cth scope=\"col\">Fungus\u003c/th>\u003cth scope=\"col\">No fungus\u003c/th>\u003cth scope=\"col\">Total\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Bark wound\u003c/th>\u003ctd>44\u003c/td>\u003ctd>56\u003c/td>\u003ctd>100\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">No wound\u003c/th>\u003ctd>36\u003c/td>\u003ctd>264\u003c/td>\u003ctd>300\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Total\u003c/th>\u003ctd>80\u003c/td>\u003ctd>320\u003c/td>\u003ctd>400\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

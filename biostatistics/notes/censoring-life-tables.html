@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Censored data and life… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A clinic follows 10 patients after their first stone, for at most 18 months, and notes when a second one appears (invented data).">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/censoring-life-tables.html">
+<meta property="og:title" content="Censored data and life… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A clinic follows 10 patients after their first stone, for at most 18 months, and notes when a second one appears (invented data).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/censoring-life-tables.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/censoring-life-tables.html#reading",
+      "name": "Censored data and life tables",
+      "url": "https://levlprep.com/biostatistics/notes/censoring-life-tables.html",
+      "description": "A clinic follows 10 patients after their first stone, for at most 18 months, and notes when a second one appears (invented data).",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "censored data and life tables explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Survival analysis",
+          "item": "https://levlprep.com/biostatistics/chapters/survival-analysis.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Censored data and life tables: notes",
+          "item": "https://levlprep.com/biostatistics/notes/censoring-life-tables.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="censoring-life-tables" data-unit="survival-analysis">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/survival-analysis.html">Survival analysis</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Censored data and life tables: notes</span></nav>
+<p class="issue">Chapter 17 <i></i> Topic 17.1</p>
+<h1 class="deck bk-title" id="r3Title">Censored data <span>and life tables</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=censoring-life-tables">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/censoring-life-tables.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="censoring-life-tables">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 17 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/many-variables.html"><span class="bk-toc-n">16</span>Models with several variables</a>
+    <a class="bk-toc-chap" href="../chapters/survival-analysis.html"><span class="bk-toc-chap-n">17</span><span><b>Survival analysis</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="survival-analysis"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="censoring-life-tables"><a href="#main" aria-current="page"><span class="bk-toc-n">17.1</span>Censored data and life tables</a><div class="bk-toc-onpage"><p>On this page</p><a href="#survival-times-and-censoring">Survival times and censoring</a><a href="#two-easy-ways-to-get-it">Two easy ways to get it wrong</a><a href="#the-life-table">The life table</a><a href="#life-tables-for-whole-populations">Life tables for whole populations</a><a href="#the-assumption-behind-it-all">The assumption behind it all</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="kaplan-meier"><a href="kaplan-meier.html"><span class="bk-toc-n">17.2</span>Kaplan-Meier survival curves</a></li><li data-toc-t="log-rank"><a href="log-rank.html"><span class="bk-toc-n">17.3</span>The log-rank test</a></li><li data-toc-t="hazard-ratio-cox"><a href="hazard-ratio-cox.html"><span class="bk-toc-n">17.4</span>Hazard ratios and Cox regression</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/evidence-practice.html"><span class="bk-toc-n">18</span>Using statistics well</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A kidney stone hurts, and it often comes back. A clinic follows 10 patients after their first stone, for at most 18 months, and notes when a second one appears (invented data). Five patients get one, after 3, 6, 6, 10 and 13 months. One moves away after 4 months, one changes doctors after 9, and one stops answering after 15. Two are fine at 18 months, when the study ends.</p>
+<p>How long does a patient stay free of stones? You cannot take the mean of ten times. For five patients you know a time that is too short.</p>
+
+<h2 id="survival-times-and-censoring">Survival times and censoring</h2>
+<p>A <b>survival time</b> is the time from a defined start to a defined event. The event need not be death. It can be a relapse, a pregnancy, a healed bone or a dead battery. The methods for such data are called <b><span class="gl" tabindex="0" data-c="survival-time">survival analysis</span></b>.</p>
+<p>A time is <b><span class="gl" tabindex="0" data-c="censored-observation">censored</span></b> if the event had not happened when the unit was last seen. There are three usual reasons: the study ended, the person was <a class="gl" href="../notes/cohort-case-control.html" data-c="loss-to-follow-up">lost to follow-up</a>, or something else ended the watch, such as a move or a death from another cause. All you know is that the time to the event is longer than what you saw. (This is called right-censoring. Other kinds exist, but it is by far the most common.) In tables a plus sign marks it: 4+ means "more than 4 months".</p>
+<figure id="fig-stones"  class="bst-figure"><div class="bst-figimg" data-fig="censoring-kidney-stones"><img src="../figures/censoring-kidney-stones.svg" alt="Ten horizontal lines, one for each patient. Five lines end in a filled red dot, a new stone, at 3, 6, 6, 10 and 13 months. Five end in an open blue circle, censored, at 4, 9, 15, 18 and 18 months. The study ends at 18 months." width="640" height="499" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Red lines are complete. Blue lines go on, out of sight. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="two-easy-ways-to-get-it">Two easy ways to get it wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Shortcut</th><th>Result for the 10 patients</th><th>Problem</th></tr></thead>
+<tbody>
+<tr><th>Leave out the censored patients</th><td>5 of 5 have a new stone: 100%</td><td>too gloomy, since those who did well are gone</td></tr>
+<tr><th>Count them as never having one</th><td>5 of 10: 50%</td><td>too rosy, since some will have a stone later</td></tr>
+</tbody>
+</table></div>
+<p>The truth lies between. The patient who left after 4 months tells us nothing about month 12. But the patient does tell us that month 1, 2, 3 and 4 went well. So use each patient for as long as they were watched.</p>
+
+<h2 id="the-life-table">The life table</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="survival-function">survival function</span></b> <i>S(t)</i> is the <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> of still being free of the event at time <i>t</i>. It starts at 1 and can only fall. A <b><span class="gl" tabindex="0" data-c="life-table">life table</span></b> estimates it interval by interval. To survive three years, you have to survive the first, then the second, then the third. So multiply.</p>
+<p>What about those who are censored <i>during</i> an interval? The actuarial method assumes that they leave evenly over the interval, so each is at risk for half of it on average. In the <b><span class="gl" tabindex="0" data-c="number-at-risk">number at risk</span></b>, the units that are watched and could still have the event, each of them counts as half.</p>
+<div class="worked">
+<p><b>Worked problem: dental implants.</b> A dentist follows 200 implants for three years.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Year</th><th>At the start</th><th>Censored</th><th>At risk</th><th>Lost</th><th>Lasted the year</th><th>Lasted so far</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>200</td><td>20</td><td>190</td><td>19</td><td>0.900</td><td>0.900</td></tr>
+<tr><td>2</td><td>161</td><td>22</td><td>150</td><td>12</td><td>0.920</td><td>0.828</td></tr>
+<tr><td>3</td><td>127</td><td>34</td><td>110</td><td>11</td><td>0.900</td><td>0.745</td></tr>
+</tbody>
+</table></div>
+<p><b>1. At risk in year 1.</b> <math class="bst-m"><semantics><mrow><mn>200</mn><mo>−</mo><mfrac><mn>20</mn><mn>2</mn></mfrac><mo>=</mo><mn>190</mn></mrow><annotation encoding="application/x-tex">200 - \frac{20}{2} = 190</annotation></semantics></math>.</p>
+<p><b>2. Lasted the year.</b> <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mn>19</mn><mn>190</mn></mfrac><mo>=</mo><mn>0.900</mn></mrow><annotation encoding="application/x-tex">1 - \frac{19}{190} = 0.900</annotation></semantics></math>.</p>
+<p><b>3. Start of year 2.</b> <math class="bst-m"><semantics><mrow><mn>200</mn><mo>−</mo><mn>19</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>161</mn></mrow><annotation encoding="application/x-tex">200 - 19 - 20 = 161</annotation></semantics></math>. At risk: <math class="bst-m"><semantics><mrow><mn>161</mn><mo>−</mo><mn>11</mn><mo>=</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">161 - 11 = 150</annotation></semantics></math>. Lasted the year: <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mn>12</mn><mn>150</mn></mfrac><mo>=</mo><mn>0.920</mn></mrow><annotation encoding="application/x-tex">1 - \frac{12}{150} = 0.920</annotation></semantics></math>.</p>
+<p><b>4. Multiply.</b> <math class="bst-m"><semantics><mrow><mn>0.900</mn><mo>×</mo><mn>0.920</mn><mo>=</mo><mn>0.828</mn></mrow><annotation encoding="application/x-tex">0.900 \times 0.920 = 0.828</annotation></semantics></math> last two years, and <math class="bst-m"><semantics><mrow><mn>0.828</mn><mo>×</mo><mn>0.900</mn><mo>=</mo><mn>0.745</mn></mrow><annotation encoding="application/x-tex">0.828 \times 0.900 = 0.745</annotation></semantics></math> last three.</p>
+<p><b>5. In words.</b> An estimated 75% of the implants last three years. A plain count of 42 losses in 200 would have said 79%.</p>
+</div>
+
+<h2 id="life-tables-for-whole-populations">Life tables for whole populations</h2>
+<p>The word also names the tables of statistical offices. A <b><a class="gl" href="../notes/cohort-case-control.html" data-c="cohort-study">cohort</a></b> life table follows people born in one year until the last one dies. That takes a century. A <b>current</b> (or period) life table takes the death rates of one year at each age and applies them to an imagined group of 100,000 newborns. From it comes <b><span class="gl" tabindex="0" data-c="life-expectancy">life expectancy</span></b>: all the years that the group still lives, divided by the number alive at that age.</p>
+<div class="worked">
+<p><b>Worked problem: from 80 on.</b> In a life table, 60,000 of 100,000 newborns reach 80. From then on they live 540,000 years together. Find the chance to reach 80, and the life expectancy at 80.</p>
+<p><b>1. Chance.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>60</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>100</mn><mo>,</mo><mn>000</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{60{,}000}{100{,}000}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.60</mn></mrow><annotation encoding="application/x-tex">= 0.60</annotation></semantics></math> at birth.</p>
+<p><b>2. Life expectancy at 80.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>540</mn><mo>,</mo><mn>000</mn></mrow><mrow><mn>60</mn><mo>,</mo><mn>000</mn></mrow></mfrac><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\frac{540{,}000}{60{,}000} = 9</annotation></semantics></math> more years on average.</p>
+<p><b>3. Careful.</b> This is no forecast for a baby. If death rates go on falling, people born today will live longer than the current table says.</p>
+</div>
+
+<h2 id="the-assumption-behind-it-all">The assumption behind it all</h2>
+<p>Every method in this chapter assumes <b><span class="gl" tabindex="0" data-c="noninformative-censoring">noninformative censoring</span></b>: those who leave have the same outlook as those who stay. The end of a study is harmless. A patient who stops coming because of feeling worse is not. Then the result is too rosy, and no formula repairs it. So keep losses small, record why people left, and compare them with the rest.</p>
+<p>A death from another cause needs care too. If the event is a new stone, a person who dies in an accident can never have one. Such <b>competing events</b> have their own methods.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dropping censored units, or taking the mean of all the times.</b></li>
+<li><b>Calling a censored patient a failure or a success.</b> The patient is "not yet".</li>
+<li><b>Taking away all the censored units</b> in the actuarial method. Take away half.</li>
+<li><b>Adding the yearly risks.</b> Multiply the yearly chances of survival.</li>
+<li><b>Using the wrong start.</b> Count from a day that means the same for each patient, such as the day of diagnosis.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:censoring-life-tables">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="logistic-odds-ratios.html"><span>&larr; Previous topic</span><b>Odds ratios from logistic regression</b></a><a class="tb-chapter-link next" href="kaplan-meier.html"><span>Next topic &rarr;</span><b>Kaplan-Meier survival curves</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/censoring-life-tables.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:censoring-life-tables">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

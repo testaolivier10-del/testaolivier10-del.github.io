@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The sign… signed-rank test — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="When paired differences have outliers or strong departures from normal, use signs or ranks. The sign test asks how often the differences are positive.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/sign-signed-rank.html">
+<meta property="og:title" content="The sign… signed-rank test — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="When paired differences have outliers or strong departures from normal, use signs or ranks. The sign test asks how often the differences are positive.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/sign-signed-rank.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/sign-signed-rank.html#lesson",
+      "name": "The sign test and Wilcoxon signed-rank test",
+      "url": "https://levlprep.com/biostatistics/lessons/sign-signed-rank.html",
+      "description": "When paired differences have outliers or strong departures from normal, use signs or ranks. The sign test asks how often the differences are positive.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "nonparametric test"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sign test"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Wilcoxon signed-rank test"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "rank sum"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "tied ranks"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Assumptions, ranks and resampling",
+          "item": "https://levlprep.com/biostatistics/chapters/assumptions-nonparametric.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The sign test and Wilcoxon signed-rank test",
+          "item": "https://levlprep.com/biostatistics/lessons/sign-signed-rank.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="sign-signed-rank" data-unit="assumptions-nonparametric">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/assumptions-nonparametric.html">Assumptions, ranks and resampling</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The sign test and Wilcoxon signed-rank test</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/checking-assumptions.html" data-toc-t="checking-assumptions"><span class="tb-toc-tick"></span>Checking assumptions: normality, spread and independence</a><a class="tb-toc-topic" href="../lessons/data-transformations.html" data-toc-t="data-transformations"><span class="tb-toc-tick"></span>Transforming data</a><a class="tb-toc-topic on" href="../lessons/sign-signed-rank.html" data-toc-t="sign-signed-rank" aria-current="page"><span class="tb-toc-tick"></span>The sign test and Wilcoxon signed-rank test</a><a class="tb-toc-topic" href="../lessons/mann-whitney.html" data-toc-t="mann-whitney"><span class="tb-toc-tick"></span>The Mann-Whitney U test (Wilcoxon rank-sum)</a><a class="tb-toc-topic" href="../lessons/permutation-tests.html" data-toc-t="permutation-tests"><span class="tb-toc-tick"></span>Permutation tests</a><a class="tb-toc-topic" href="../lessons/bootstrap-intervals.html" data-toc-t="bootstrap-intervals"><span class="tb-toc-tick"></span>The bootstrap</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="The Mann-Whitney U test (Wilcoxon rank-sum)" data-next-unit="assumptions-nonparametric">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 10 · Topic 10.3</div>
+    <h1>The sign test and Wilcoxon signed-rank test</h1>
+    <p class="lede">When paired differences have outliers or strong departures from normal, use signs or ranks.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Calculate</span><span class="bst-tag">Choose the right method</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 10 · Assumptions, ranks and resampling</p>
+    <p class="bst-ls-links"><a href="../chapters/assumptions-nonparametric.html">&larr; Back to the chapter</a><a href="../notes/sign-signed-rank.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">Nine people try a stretching routine against leg cramps. Eight results are ordinary. The ninth person goes from 45 cramps a month to 5. That is wonderful news for the patient, and it ruins the t-test. How can better news weaken the evidence?</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/null-alternative.html">Null and alternative hypotheses, one-sided and two-sided</a></li><li><a href="../notes/one-proportion-tests.html">The binomial test and the z-test for a proportion</a></li><li><a href="../notes/paired-t.html">The paired t-test</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="sign-signed-rank-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does a strong outlier do to the <i>t</i> statistic?</p><ol class="bst-opts"><li>It inflates the standard deviation, so <i>t</i> can shrink</li><li>It leaves <i>t</i> unchanged</li><li>It makes the sample size smaller</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The standard error contains s, and one far value makes s large.</p><ul><li><b>Correct:</b> It inflates the standard deviation, so <i>t</i> can shrink: </li><li>It leaves <i>t</i> unchanged: </li><li>It makes the sample size smaller: </li></ul></details></div><div class="bst-q" data-qid="sign-signed-rank-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> In a binomial test with a fair coin, what is the chance of 3 heads in 3 tosses?</p><ol class="bst-opts"><li>1/8</li><li>1/2</li><li>3/8</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Multiply: 1/2 × 1/2 × 1/2.</p><ul><li><b>Correct:</b> 1/8: </li><li>1/2: </li><li>3/8: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="signed-rank-cramps"><img src="../figures/signed-rank-cramps.svg" alt="Top: nine differences on a number line, from −2 to 12 and one outlier at 40. Bottom: bars show their ranks by size from 1 to 9. The two smallest, −1 and −2, are negative and red. The outlier, 40, gets rank 9, just one more than the 12. The positive ranks add up to 42 and the negative ranks to 3." width="640" height="512" loading="lazy" decoding="async"></div><figcaption>The <a class="gl" href="../notes/histograms-shape.html" data-c="outlier">outlier</a> counts as the largest difference, but not as 40 times the smallest. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">One difference is far from the others</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the mean and the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> follow it</span></li><li><span class="bst-cause">You replace the sizes by ranks</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the largest value is just one step above the next</span></li><li><span class="bst-cause">You add the ranks of each sign</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">a one-sided pattern gives one large and one small sum</span></li><li><span class="bst-cause">If there were no effect, each sign would be a coin toss</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you can count how often a sum this small comes up</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li><span class="gl" tabindex="0" data-c="sign-test">Sign test</span>: count plus and minus, leave out zeros, compare with a fair coin.</li><li><span class="gl" tabindex="0" data-c="signed-rank-test">Signed-rank test</span>: rank the sizes, then add the ranks for each sign. The smaller sum is the statistic.</li><li>For these tables, a <i>small</i> W means strong evidence.</li><li>Signed-rank assumes roughly <a class="gl" href="../notes/histograms-shape.html" data-c="symmetric-distribution">symmetric</a> differences. The sign test does not.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> <span class="gl" tabindex="0" data-c="nonparametric-test">Nonparametric tests</span> have no assumptions, so they are always the safe choice.</p><p class="bst-right"><b>What actually happens:</b> They still need independent pairs. The signed-rank test also leans on symmetric differences, and with very few pairs neither test can reach significance at all.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-set"><section class="bst-stim" data-stim="sign-signed-rank-s1" aria-labelledby="stim-sign-signed-rank-s1"><p class="bst-stim-k">Data</p><h3 id="stim-sign-signed-rank-s1">Two salt blocks for sheep</h3><div class="bst-stim-text">Ten sheep, kept apart, each have two salt blocks in the pen for a day: one plain and one with molasses. The table gives minutes of licking, molasses minus plain. The question is whether sheep prefer one of them.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Minutes of licking, molasses minus plain (invented data for practice)"><table class="bst-data"><caption>Minutes of licking, molasses minus plain (invented data for practice)</caption><thead><tr><th scope="col">Sheep</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">Difference (min)</th><td>5</td><td>2</td><td>−1</td><td>9</td><td>4</td><td>14</td><td>−3</td><td>7</td><td>11</td><td>6</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-sign-signed-rank-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> For the signed-rank test, sort the differences by size without their signs. What is the rank of the difference −3?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Sizes in order: 1, 2, 3, 4, 5, 6, 7, 9, 11 and 14. The size 3 comes third. The sign comes back later.</p><ul><li>Answer: 3</li></ul></details></div><div class="bst-q" data-qid="bst-sign-signed-rank-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> Find the sum of the ranks of the <i>negative</i> differences.</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>−1 has rank 1 and −3 has rank 3, so the sum is 4. The positive ranks add up to 55 − 4 = 51.</p><ul><li>Answer: 4</li></ul></details></div><div class="bst-q" data-qid="bst-sign-signed-rank-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> For 10 differences, a two-sided test at α = 0.05 rejects if the smaller rank sum is 8 or less. What is the conclusion?</p><ol class="bst-opts"><li>Fail to reject, since 4 is below 8</li><li>Reject: the sheep lick the molasses block longer</li><li>Reject: each sheep licks the molasses block longer</li><li>Fail to reject, since 51 is above 8</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>If there were no preference, the ranks would split about evenly, 27.5 and 27.5.</p><ul><li>Fail to reject, since 4 is below 8: For this test, small values are the extreme ones.</li><li><b>Correct:</b> Reject: the sheep lick the molasses block longer: Right: the smaller sum is 4, and software gives p = 0.014.</li><li>Reject: each sheep licks the molasses block longer: Two of the ten licked the plain block longer.</li><li>Fail to reject, since 51 is above 8: The table is for the smaller of the two sums.</li></ul></details></div><div class="bst-q" data-qid="bst-sign-signed-rank-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> Now use the sign test: 8 of the 10 differences are positive. What is the two-sided p-value?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>With a fair coin, P(8 or more of 10) <math class="bst-m"><semantics><mrow><mo>=</mo><mfrac><mrow><mn>45</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>1</mn></mrow><mn>1024</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{45 + 10 + 1}{1024}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.0547</mn></mrow><annotation encoding="application/x-tex">= 0.0547</annotation></semantics></math>. Double it: 0.11.</p><ul><li>Answer: 7/64 (0.1094)</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="sign-signed-rank-s2" aria-labelledby="stim-sign-signed-rank-s2"><p class="bst-stim-k">Data</p><h3 id="stim-sign-signed-rank-s2">Two creams for a rash</h3><div class="bst-stim-text">Twenty-one people with a rash on both arms try a new cream on one arm and the usual cream on the other. Chance decides which arm gets which. After a week each person says which arm itches less.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Which arm itches less? (invented data for practice)"><table class="bst-data"><caption>Which arm itches less? (invented data for practice)</caption><thead><tr><th scope="col">Answer</th><th scope="col">People</th></tr></thead><tbody><tr><th scope="row">New cream arm itches less</th><td>14</td></tr><tr><th scope="row">Usual cream arm itches less</th><td>4</td></tr><tr><th scope="row">No difference</th><td>3</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-sign-signed-rank-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> Why does the sign test fit these data?</p><ol class="bst-opts"><li>Each person gives a direction, but no amount</li><li>The amounts of itching are strongly skewed</li><li>The two arms belong to different people</li><li>The number of people is above 20</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>All you have are signs: plus, minus or no difference.</p><ul><li><b>Correct:</b> Each person gives a direction, but no amount: Right: there are no numbers to average or to rank.</li><li>The amounts of itching are strongly skewed: No amounts were recorded.</li><li>The two arms belong to different people: Each person uses both creams, so the data are paired.</li><li>The number of people is above 20: The sign test works for small numbers too.</li></ul></details></div><div class="bst-q" data-qid="bst-sign-signed-rank-8"><p class="bst-q-stem"><span class="bst-q-n">6.</span> What is the two-sided p-value of the sign test?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>If the creams were equal, each sign would be a fair coin. P(14 or more of 18) <math class="bst-m"><semantics><mrow><mo>=</mo><mn>0.0154</mn></mrow><annotation encoding="application/x-tex">= 0.0154</annotation></semantics></math>, and twice that is 0.031.</p><ul><li>Answer: 0.03088</li></ul></details></div></div><div class="bst-q" data-qid="bst-sign-signed-rank-13"><p class="bst-q-stem"><span class="bst-q-n">7.</span> Four differences have the sizes 2, 4, 4 and 7. What rank does each of the two fours get?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>They would take ranks 2 and 3, so each gets the average, 2.5. The 7 gets rank 4.</p><ul><li>Answer: 2.5</li></ul></details></div><div class="bst-q" data-qid="bst-sign-signed-rank-15"><p class="bst-q-stem"><span class="bst-q-n">8.</span> Which of these statements about the signed-rank test is right?</p><ol class="bst-opts"><li>It works without any assumptions about the data</li><li>It loses little power when the differences are normal</li><li>It tests whether two separate groups have the same spread</li><li>It uses the values of the differences, as the t-test does</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Nonparametric does not mean free of assumptions.</p><ul><li>It works without any assumptions about the data: It needs independent pairs, and the differences should be roughly symmetric around their median.</li><li><b>Correct:</b> It loses little power when the differences are normal: Right: about 5% more pairs make up for it. With heavy tails or outliers it often beats the t-test.</li><li>It tests whether two separate groups have the same spread: It is a test for pairs or for one sample, and it is about the center.</li><li>It uses the values of the differences, as the t-test does: It uses their ranks and signs.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">When <a class="gl" href="../notes/paired-t.html" data-c="paired-difference">paired differences</a> have outliers or strong departures from normal, use signs or ranks. The sign test asks how often the differences are positive. The Wilcoxon signed-rank test also uses which differences are large. Both handle one <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> against a stated <a class="gl" href="../notes/mean-median-mode.html" data-c="median">median</a> too.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="mann-whitney.html">The Mann-Whitney U test (Wilcoxon rank-sum) &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/one-proportion-tests.html">Back: The binomial test and the z-test for a proportion (8.4)</a></li><li><a href="../notes/paired-t.html">Back: The paired t-test (9.2)</a></li><li><a href="mann-whitney.html">Next: The Mann-Whitney U test (Wilcoxon rank-sum) (10.4)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="mann-whitney.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:sign-signed-rank">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"sign-signed-rank","unit":"assumptions-nonparametric","free":false,"prereq":[{"id":"sign-signed-rank-pre-1","type":"single","unit":"assumptions-nonparametric","topic":"sign-signed-rank","q":"What does a strong outlier do to the \u003ci>t\u003c/i> statistic?","options":["It inflates the standard deviation, so \u003ci>t\u003c/i> can shrink","It leaves \u003ci>t\u003c/i> unchanged","It makes the sample size smaller"],"correct":0,"why":{"correct":"The standard error contains s, and one far value makes s large.","options":["","",""]},"reviewHref":"../notes/checking-assumptions.html","reviewTitle":"Checking assumptions: normality, spread and independence"},{"id":"sign-signed-rank-pre-2","type":"single","unit":"assumptions-nonparametric","topic":"sign-signed-rank","q":"In a binomial test with a fair coin, what is the chance of 3 heads in 3 tosses?","options":["1/8","1/2","3/8"],"correct":0,"why":{"correct":"Multiply: 1/2 × 1/2 × 1/2.","options":["","",""]},"reviewHref":"../notes/one-proportion-tests.html","reviewTitle":"The binomial test and the z-test for a proportion"}],"check":[{"id":"bst-sign-signed-rank-1","type":"numeric","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"2","level":"apply","diff":1,"stimulus":"sign-signed-rank-s1","q":"For the signed-rank test, sort the differences by size without their signs. What is the rank of the difference −3?","numeric":{"from":{"fn":"add","args":[1,2]},"prob":false,"tol":0.01,"mistakes":[{"value":1,"why":"−3 is the smallest number, but ranks use the size without the sign."},{"value":8,"why":"Rank from the smallest size up, not from the largest down."}],"answer":3},"why":{"correct":"Sizes in order: 1, 2, 3, 4, 5, 6, 7, 9, 11 and 14. The size 3 comes third. The sign comes back later."}},{"id":"bst-sign-signed-rank-2","type":"numeric","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"2","level":"apply","diff":2,"stimulus":"sign-signed-rank-s1","q":"Find the sum of the ranks of the \u003ci>negative\u003c/i> differences.","numeric":{"from":{"fn":"signedRank","args":[[5,2,-1,9,4,14,-3,7,11,6]],"pick":"minus"},"prob":false,"tol":0.01,"mistakes":[{"value":51,"why":"That is the sum for the positive differences."},{"value":2,"why":"2 is the number of negative differences. Add their ranks."}],"answer":4},"why":{"correct":"−1 has rank 1 and −3 has rank 3, so the sum is 4. The positive ranks add up to 55 − 4 = 51."}},{"id":"bst-sign-signed-rank-3","type":"single","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"5","level":"apply","diff":2,"stimulus":"sign-signed-rank-s1","q":"For 10 differences, a two-sided test at α = 0.05 rejects if the smaller rank sum is 8 or less. What is the conclusion?","options":["Fail to reject, since 4 is below 8","Reject: the sheep lick the molasses block longer","Reject: each sheep licks the molasses block longer","Fail to reject, since 51 is above 8"],"correct":1,"why":{"correct":"If there were no preference, the ranks would split about evenly, 27.5 and 27.5.","options":["For this test, small values are the extreme ones.","Right: the smaller sum is 4, and software gives p = 0.014.","Two of the ten licked the plain block longer.","The table is for the smaller of the two sums."]}},{"id":"bst-sign-signed-rank-4","type":"numeric","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"2","level":"apply","diff":2,"stimulus":"sign-signed-rank-s1","q":"Now use the sign test: 8 of the 10 differences are positive. What is the two-sided p-value?","numeric":{"from":{"fn":"signTest","args":[8,10]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"div","args":[{"fn":"signTest","args":[8,10]},2]},"why":"That is one tail. The question is two-sided.","value":0.0546875}],"answer":0.109375},"why":{"correct":"With a fair coin, P(8 or more of 10) \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmn>45\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>10\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003cmn>1024\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= \\frac{45 + 10 + 1}{1024}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>0.0547\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 0.0547\u003c/annotation>\u003c/semantics>\u003c/math>. Double it: 0.11."}},{"id":"bst-sign-signed-rank-6","type":"single","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"4","level":"apply","diff":2,"stimulus":"sign-signed-rank-s2","q":"Why does the sign test fit these data?","options":["Each person gives a direction, but no amount","The amounts of itching are strongly skewed","The two arms belong to different people","The number of people is above 20"],"correct":0,"why":{"correct":"All you have are signs: plus, minus or no difference.","options":["Right: there are no numbers to average or to rank.","No amounts were recorded.","Each person uses both creams, so the data are paired.","The sign test works for small numbers too."]}},{"id":"bst-sign-signed-rank-8","type":"numeric","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"2","level":"apply","diff":2,"stimulus":"sign-signed-rank-s2","q":"What is the two-sided p-value of the sign test?","numeric":{"from":{"fn":"signTest","args":[14,18]},"prob":true,"tol":0.002,"mistakes":[{"from":{"fn":"div","args":[{"fn":"signTest","args":[14,18]},2]},"why":"Double the tail for a two-sided test.","value":0.0154418945313},{"from":{"fn":"signTest","args":[14,21]},"why":"Leave out the three ties: n is 18, not 21.","value":0.189247131348}],"answer":0.0308837890625},"why":{"correct":"If the creams were equal, each sign would be a fair coin. P(14 or more of 18) \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo>=\u003c/mo>\u003cmn>0.0154\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 0.0154\u003c/annotation>\u003c/semantics>\u003c/math>, and twice that is 0.031."}},{"id":"bst-sign-signed-rank-13","type":"numeric","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"2","level":"apply","diff":2,"q":"Four differences have the sizes 2, 4, 4 and 7. What rank does each of the two fours get?","numeric":{"from":{"fn":"mean","args":[[2,3]]},"prob":false,"tol":0.01,"mistakes":[{"value":2,"why":"Two equal values may not get different treatment, and they do not both get the lower rank."},{"value":3,"why":"Use the average of the ranks 2 and 3."}],"answer":2.5},"why":{"correct":"They would take ranks 2 and 3, so each gets the average, 2.5. The 7 gets rank 4."}},{"id":"bst-sign-signed-rank-15","type":"single","unit":"assumptions-nonparametric","topic":"sign-signed-rank","practice":"4","level":"analyze","diff":2,"q":"Which of these statements about the signed-rank test is right?","options":["It works without any assumptions about the data","It loses little power when the differences are normal","It tests whether two separate groups have the same spread","It uses the values of the differences, as the t-test does"],"correct":1,"why":{"correct":"Nonparametric does not mean free of assumptions.","options":["It needs independent pairs, and the differences should be roughly symmetric around their median.","Right: about 5% more pairs make up for it. With heavy tails or outliers it often beats the t-test.","It is a test for pairs or for one sample, and it is about the center.","It uses their ranks and signs."]}}],"stimuli":{"sign-signed-rank-s1":{"kind":"quantitative","title":"Two salt blocks for sheep","html":"\u003cdiv class=\"bst-stim-text\">Ten sheep, kept apart, each have two salt blocks in the pen for a day: one plain and one with molasses. The table gives minutes of licking, molasses minus plain. The question is whether sheep prefer one of them.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Minutes of licking, molasses minus plain (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Minutes of licking, molasses minus plain (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sheep\u003c/th>\u003cth scope=\"col\">1\u003c/th>\u003cth scope=\"col\">2\u003c/th>\u003cth scope=\"col\">3\u003c/th>\u003cth scope=\"col\">4\u003c/th>\u003cth scope=\"col\">5\u003c/th>\u003cth scope=\"col\">6\u003c/th>\u003cth scope=\"col\">7\u003c/th>\u003cth scope=\"col\">8\u003c/th>\u003cth scope=\"col\">9\u003c/th>\u003cth scope=\"col\">10\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Difference (min)\u003c/th>\u003ctd>5\u003c/td>\u003ctd>2\u003c/td>\u003ctd>−1\u003c/td>\u003ctd>9\u003c/td>\u003ctd>4\u003c/td>\u003ctd>14\u003c/td>\u003ctd>−3\u003c/td>\u003ctd>7\u003c/td>\u003ctd>11\u003c/td>\u003ctd>6\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"sign-signed-rank-s2":{"kind":"quantitative","title":"Two creams for a rash","html":"\u003cdiv class=\"bst-stim-text\">Twenty-one people with a rash on both arms try a new cream on one arm and the usual cream on the other. Chance decides which arm gets which. After a week each person says which arm itches less.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Which arm itches less? (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Which arm itches less? (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Answer\u003c/th>\u003cth scope=\"col\">People\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">New cream arm itches less\u003c/th>\u003ctd>14\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Usual cream arm itches less\u003c/th>\u003ctd>4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">No difference\u003c/th>\u003ctd>3\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

@@ -28,7 +28,10 @@ const blocks = (sql) => new Map([...sql.matchAll(FN)].map((m) => [m[1], m[0]]));
 const BIO3 = ", 'biochemistry', 'microbiology', 'cellbiology'";
 // General Chemistry, College Physics, Evolution (2026-12i) come after 'cellbiology' everywhere.
 const SCI3 = ", 'generalchemistry', 'collegephysics', 'evolution'";
-const PRE_SCI3 = SCHEMA.replaceAll(SCI3, '').replaceAll('|generalchemistry|collegephysics|evolution', '')
+// The five of 2026-12j-college-three.sql come after 'evolution' everywhere.
+const GB5 = ", 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology'";
+const PRE_GB5 = SCHEMA.replaceAll(GB5, '').replaceAll('|generalbiology|biostatistics|humanphysiology|ecology|immunology', '');
+const PRE_SCI3 = PRE_GB5.replaceAll(SCI3, '').replaceAll('|generalchemistry|collegephysics|evolution', '')
   .replace('and the college science courses.', 'and the college biology courses.');
 const PRE_BIO3 = PRE_SCI3.replaceAll(BIO3, '').replaceAll('|biochemistry|microbiology|cellbiology', '')
   .replace('A&P (anp) and the college biology courses.', 'A&P (anp) and genetics.');
@@ -339,7 +342,7 @@ test('2026-11a-apmacro.sql adds apmacro to every course check and course list, r
 test('2026-11j-aphug.sql adds aphug to every course check and course list, runs after AP® Microeconomics and before Genetics, matches schema.sql, and is not granted to browsers where it must not be', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
   // Only Genetics (2026-12d, its own test) redefines a course list after it.
-  for (const f of files.slice(files.indexOf('2026-11j-aphug.sql') + 1).filter((x) => x !== '2026-12e-genetics.sql' && x !== '2026-12h-college-bio.sql' && x !== '2026-12i-college-science.sql'))
+  for (const f of files.slice(files.indexOf('2026-11j-aphug.sql') + 1).filter((x) => x !== '2026-12e-genetics.sql' && x !== '2026-12h-college-bio.sql' && x !== '2026-12i-college-science.sql' && x !== '2026-12j-college-three.sql'))
     for (const fn of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid', 'teach_create_class', 'teach_save_question'])
       assert.ok(!blocks(readFileSync(join('scripts/sql/migrations', f), 'utf8')).has(fn), `${f} must not redefine ${fn} after the last course migration`);
   assert.ok(files.indexOf('2026-11j-aphug.sql') > files.indexOf('2026-11i-apmicro.sql'), 'runs after AP® Microeconomics');
@@ -369,7 +372,7 @@ test('2026-11j-aphug.sql adds aphug to every course check and course list, runs 
 test('2026-12e-genetics.sql adds genetics to every course check and course list, runs after AP® Human Geography, matches schema.sql, and is not granted to browsers where it must not be', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
   // Only the three college biology courses (2026-12h, their own test) redefine a course list after it.
-  for (const f of files.slice(files.indexOf('2026-12e-genetics.sql') + 1).filter((x) => x !== '2026-12h-college-bio.sql' && x !== '2026-12i-college-science.sql'))
+  for (const f of files.slice(files.indexOf('2026-12e-genetics.sql') + 1).filter((x) => x !== '2026-12h-college-bio.sql' && x !== '2026-12i-college-science.sql' && x !== '2026-12j-college-three.sql'))
     for (const fn of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid', 'teach_create_class', 'teach_save_question'])
       assert.ok(!blocks(readFileSync(join('scripts/sql/migrations', f), 'utf8')).has(fn), `${f} must not redefine ${fn} after the last course migration`);
   assert.ok(files.indexOf('2026-12e-genetics.sql') > files.indexOf('2026-11j-aphug.sql'), 'runs after AP® Human Geography');
@@ -401,7 +404,7 @@ test('2026-12e-genetics.sql adds genetics to every course check and course list,
 test('2026-12h-college-bio.sql adds the three college biology courses to every course check and course list, runs after Genetics, matches schema.sql, and is not granted to browsers where it must not be', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
   // Only 2026-12i (its own test) redefines a course list after it.
-  for (const f of files.slice(files.indexOf('2026-12h-college-bio.sql') + 1).filter((x) => x !== '2026-12i-college-science.sql'))
+  for (const f of files.slice(files.indexOf('2026-12h-college-bio.sql') + 1).filter((x) => x !== '2026-12i-college-science.sql' && x !== '2026-12j-college-three.sql'))
     for (const fn of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid', 'teach_create_class', 'teach_save_question'])
       assert.ok(!blocks(readFileSync(join('scripts/sql/migrations', f), 'utf8')).has(fn), `${f} must not redefine ${fn} after the last course migration`);
   assert.ok(files.indexOf('2026-12h-college-bio.sql') > files.indexOf('2026-12g-signup-trial.sql'), 'runs after the signup trial');
@@ -433,10 +436,10 @@ test('2026-12h-college-bio.sql adds the three college biology courses to every c
   assert.match(mig, /NOT APPLIED/);
 });
 
-test('2026-12i-college-science.sql adds General Chemistry, College Physics and Evolution to every course check and course list, runs last (after the biology courses), matches schema.sql, and is not granted to browsers where it must not be', () => {
+test('2026-12i-college-science.sql adds General Chemistry, College Physics and Evolution to every course check and course list, runs after the biology courses, matches schema.sql, and is not granted to browsers where it must not be', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
-  // The last course migration: anything after it must not redefine a course list.
-  for (const f of files.slice(files.indexOf('2026-12i-college-science.sql') + 1))
+  // Only 2026-12j-college-three.sql (its own test) redefines a course list after it.
+  for (const f of files.slice(files.indexOf('2026-12i-college-science.sql') + 1).filter((x) => x !== '2026-12j-college-three.sql'))
     for (const fn of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid', 'teach_create_class', 'teach_save_question'])
       assert.ok(!blocks(readFileSync(join('scripts/sql/migrations', f), 'utf8')).has(fn), `${f} must not redefine ${fn} after the last course migration`);
   assert.ok(files.indexOf('2026-12i-college-science.sql') > files.indexOf('2026-12g-signup-trial.sql'), 'runs after the signup trial');
@@ -445,7 +448,7 @@ test('2026-12i-college-science.sql adds General Chemistry, College Physics and E
   const LIST = "('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution')";
   for (const t of ['premium_passes', 'premium_funnel', 'exam_completions'])
     assert.ok(mig.includes(`add constraint ${t}_course_check check (course in ${LIST})`), `${t} check lists the three`);
-  const fns = blocks(mig), schema = blocks(SCHEMA);
+  const fns = blocks(mig), schema = blocks(PRE_GB5);
   for (const f of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid']) {
     assert.ok(fns.has(f), `${f} is redefined`);
     assert.ok(fns.get(f).includes(LIST), `${f} accepts the three`);
@@ -461,9 +464,44 @@ test('2026-12i-college-science.sql adds General Chemistry, College Physics and E
   for (const f of ['premium_add_pass', 'count_premium_paid']) assert.doesNotMatch(mig, new RegExp(`grant execute on function public\\.${f}\\([^)]*\\) to [^;]*(anon|authenticated)`));
   assert.ok(fns.get('free_usage_course_ok').includes("'aphug', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution')"), 'the free-usage list accepts the three');
   assert.equal(fns.get('free_usage_course_ok').trim(), schema.get('free_usage_course_ok').trim());
-  assert.doesNotMatch(mig + SCHEMA, /'cellbiology'\)|\|cellbiology\)\$'/, 'no course list stops at cellbiology');
+  assert.doesNotMatch(mig + PRE_GB5, /'cellbiology'\)|\|cellbiology\)\$'/, 'no course list stops at cellbiology');
   assert.equal(fns.get('premium_start_trial').trim(), schema.get('premium_start_trial').trim(), 'the three days of Premium cover them too');
   assert.match(fns.get('premium_start_trial'), /'evolution'\] loop/);
+  assert.doesNotMatch(mig, /grant execute on function public\.premium_start_trial\(\) to [^;]*anon/);
+  assert.match(mig, /NOT APPLIED/);
+});
+
+test('2026-12j-college-three.sql adds the next five college courses to every course check and course list, runs last (after every other course migration), matches schema.sql, and is not granted to browsers where it must not be', () => {
+  const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
+  // The last course migration: anything after it must not redefine a course list.
+  for (const f of files.slice(files.indexOf('2026-12j-college-three.sql') + 1))
+    for (const fn of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid', 'teach_create_class', 'teach_save_question'])
+      assert.ok(!blocks(readFileSync(join('scripts/sql/migrations', f), 'utf8')).has(fn), `${f} must not redefine ${fn} after the last course migration`);
+  assert.ok(files.indexOf('2026-12j-college-three.sql') > files.indexOf('2026-12g-signup-trial.sql'), 'runs after the signup trial');
+  assert.ok(files.indexOf('2026-12j-college-three.sql') > files.indexOf('2026-11e-classes-courses.sql'), 'runs after the class course checks');
+  const mig = readFileSync('scripts/sql/migrations/2026-12j-college-three.sql', 'utf8');
+  const LIST = "('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology')";
+  for (const t of ['premium_passes', 'premium_funnel', 'exam_completions'])
+    assert.ok(mig.includes(`add constraint ${t}_course_check check (course in ${LIST})`), `${t} check lists the three`);
+  const fns = blocks(mig), schema = blocks(SCHEMA);
+  for (const f of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid']) {
+    assert.ok(fns.has(f), `${f} is redefined`);
+    assert.ok(fns.get(f).includes(LIST), `${f} accepts the three`);
+    assert.equal(fns.get(f).trim(), schema.get(f).trim(), `${f} matches schema.sql`);
+  }
+  for (const f of ['teach_create_class', 'teach_save_question']) {
+    assert.ok(fns.has(f), `${f} is redefined`);
+    assert.ok(fns.get(f).includes('|nremt|ochem|anp|genetics|biochemistry|microbiology|cellbiology|generalchemistry|collegephysics|evolution|generalbiology|biostatistics|humanphysiology|ecology|immunology)$'), `${f} accepts the three`);
+    assert.equal(fns.get(f).trim(), schema.get(f).trim(), `${f} matches schema.sql`);
+    assert.match(mig, new RegExp(`grant execute on function public\\.${f}\\([^)]*\\) to authenticated;`));
+  }
+  assert.match(fns.get('premium_add_pass'), /p_until timestamptz default null/, 'the fixed-date pass parameter is kept');
+  for (const f of ['premium_add_pass', 'count_premium_paid']) assert.doesNotMatch(mig, new RegExp(`grant execute on function public\\.${f}\\([^)]*\\) to [^;]*(anon|authenticated)`));
+  assert.ok(fns.get('free_usage_course_ok').includes("'aphug', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology')"), 'the free-usage list accepts the three');
+  assert.equal(fns.get('free_usage_course_ok').trim(), schema.get('free_usage_course_ok').trim());
+  assert.doesNotMatch(mig + SCHEMA, /'evolution'\)|\|evolution\)\$'/, 'no course list stops at evolution');
+  assert.equal(fns.get('premium_start_trial').trim(), schema.get('premium_start_trial').trim(), 'the three days of Premium cover them too');
+  assert.match(fns.get('premium_start_trial'), /'immunology'\] loop/);
   assert.doesNotMatch(mig, /grant execute on function public\.premium_start_trial\(\) to [^;]*anon/);
   assert.match(mig, /NOT APPLIED/);
 });
@@ -624,7 +662,7 @@ test('2026-11f-classes-google-ids.sql: Classroom matches by Google sign-in id, W
 test('2026-11i-apmicro.sql adds apmicro to every course check, course list, class check and free-usage list, runs before AP® Human Geography, matches schema.sql', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
   // The newest course list before 2026-11j-aphug.sql, 2026-12e-genetics.sql and 2026-12g-signup-trial.sql (which have their own tests).
-  assert.equal(files.indexOf('2026-11i-apmicro.sql'), files.filter((f) => f !== '2026-11j-aphug.sql' && f !== '2026-12e-genetics.sql' && f !== '2026-12g-signup-trial.sql' && f !== '2026-12h-college-bio.sql' && f !== '2026-12i-college-science.sql').findLastIndex((f) => /'apmacro'|apmacro\|/.test(readFileSync(join('scripts/sql/migrations', f), 'utf8'))), 'the newest migration with a course list');
+  assert.equal(files.indexOf('2026-11i-apmicro.sql'), files.filter((f) => f !== '2026-11j-aphug.sql' && f !== '2026-12e-genetics.sql' && f !== '2026-12g-signup-trial.sql' && f !== '2026-12h-college-bio.sql' && f !== '2026-12i-college-science.sql' && f !== '2026-12j-college-three.sql').findLastIndex((f) => /'apmacro'|apmacro\|/.test(readFileSync(join('scripts/sql/migrations', f), 'utf8'))), 'the newest migration with a course list');
   const mig = readFileSync('scripts/sql/migrations/2026-11i-apmicro.sql', 'utf8'), fns = blocks(mig), schema = blocks(PRE_HUG);
   const LIST = "('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro')";
   for (const t of ['premium_passes', 'premium_funnel', 'exam_completions'])

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Randomized block ANOVA — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A marine biologist wants to know whether the color of light changes how fast coral grows. She has five colonies.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/randomized-block-anova.html">
+<meta property="og:title" content="Randomized block ANOVA — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A marine biologist wants to know whether the color of light changes how fast coral grows. She has five colonies.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/randomized-block-anova.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/randomized-block-anova.html#reading",
+      "name": "Randomized block ANOVA",
+      "url": "https://levlprep.com/biostatistics/notes/randomized-block-anova.html",
+      "description": "A marine biologist wants to know whether the color of light changes how fast coral grows. She has five colonies.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "randomized block anova explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blocks and two factors",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-several-factors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Randomized block ANOVA: notes",
+          "item": "https://levlprep.com/biostatistics/notes/randomized-block-anova.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="randomized-block-anova" data-unit="anova-several-factors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-several-factors.html">Blocks and two factors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Randomized block ANOVA: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.1</p>
+<h1 class="deck bk-title" id="r3Title">Randomized block <span>ANOVA</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=randomized-block-anova">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/randomized-block-anova.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="randomized-block-anova">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+    <a class="bk-toc-chap" href="../chapters/anova-several-factors.html"><span class="bk-toc-chap-n">13</span><span><b>Blocks and two factors</b><small>5 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="anova-several-factors"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="randomized-block-anova"><a href="#main" aria-current="page"><span class="bk-toc-n">13.1</span>Randomized block ANOVA</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-goes-wrong-without-blocks">What goes wrong without blocks</a><a href="#three-parts-in-place-of-two">Three parts in place of two</a><a href="#which-colors-differ">Which colors differ?</a><a href="#what-the-method-assumes">What the method assumes</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="two-way-anova"><a href="two-way-anova.html"><span class="bk-toc-n">13.2</span>Two-way ANOVA</a></li><li data-toc-t="interaction-effects"><a href="interaction-effects.html"><span class="bk-toc-n">13.3</span>Interaction and interaction plots</a></li><li data-toc-t="repeated-measures"><a href="repeated-measures.html"><span class="bk-toc-n">13.4</span>Repeated measures and the Friedman test</a></li><li data-toc-t="nested-random-effects"><a href="nested-random-effects.html"><span class="bk-toc-n">13.5</span>Random effects and nested designs</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/correlation.html"><span class="bk-toc-n">14</span>Correlation</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A marine biologist wants to know whether the color of light changes how fast coral grows. She has five colonies. She breaks three pieces from each, and lots decide which piece grows under red, white or blue light (invented data, growth in mm):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Colony</th><th>Red</th><th>White</th><th>Blue</th><th>Colony mean</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>8</td><td>11</td><td>11</td><td>10</td></tr>
+<tr><th>2</th><td>12</td><td>13</td><td>17</td><td>14</td></tr>
+<tr><th>3</th><td>15</td><td>18</td><td>18</td><td>17</td></tr>
+<tr><th>4</th><td>20</td><td>21</td><td>25</td><td>22</td></tr>
+<tr><th>5</th><td>10</td><td>12</td><td>14</td><td>12</td></tr>
+<tr><th>Mean</th><td>13</td><td>15</td><td>17</td><td>15</td></tr>
+</tbody>
+</table></div>
+<p>Look down a column and you see chaos: under red light alone, growth runs from 8 to 20 mm. Look along a row and you see order: every colony grew more under blue than under red.</p>
+
+<h2 id="what-goes-wrong-without-blocks">What goes wrong without blocks</h2>
+<p>A <a class="gl" href="../notes/anova-idea.html" data-c="analysis-of-variance">one-way ANOVA</a> treats the 15 pieces as three separate groups. All the differences between colonies then count as unexplained scatter. The <a class="gl" href="../notes/anova-table-f.html" data-c="mean-square">mean square</a> within groups is 22.7, F is 0.88, and p is 0.44. The effect of light is there, but it is buried.</p>
+<p>That analysis is also wrong for this design. Three pieces of one colony are not independent. The colony is a <b>block</b>, as in the topic on <a class="gl" href="../notes/blocking-factorial-designs.html" data-c="blocking">blocking</a>, and the analysis should follow the design.</p>
+<figure id="fig-coral"  class="bst-figure"><div class="bst-figimg" data-fig="randomized-block-coral"><img src="../figures/randomized-block-coral.svg" alt="Left: growth of 15 coral pieces under red, white and blue light, drawn as single dots. The dots spread from 8 to 25 mm in every column and the means 13, 15 and 17 look alike. Right: the same dots joined by lines for the five colonies. In nearly every colony growth rises from red to white to blue. F is 0.88 without blocks and 20 with blocks." width="640" height="488" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The same 15 numbers. Lines join the pieces of one colony. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="three-parts-in-place-of-two">Three parts in place of two</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="block-anova">randomized block ANOVA</span></b> splits the total variation into three parts:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi></mrow></msub><mo>+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>b</mi><mi>l</mi><mi>o</mi><mi>c</mi><mi>k</mi><mi>s</mi></mrow></msub><mo>+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">SS_{total} = SS_{treatments} + SS_{blocks} + SS_{error}</annotation></semantics></math></p>
+<p>The <b><span class="gl" tabindex="0" data-c="block-sum-of-squares">sum of squares for blocks</span></b> comes from the block means, just as the one for treatments comes from the treatment means. What is left is the error. With <i>k</i> treatments and <i>b</i> blocks:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Source</th><th>Sum of squares</th><th>df</th><th>F</th></tr></thead>
+<tbody>
+<tr><th>Treatments</th><td><math class="bst-m"><semantics><mrow><mi>b</mi><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mtext>treatment mean</mtext><mo>−</mo><mtext>grand mean</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">b \sum (\text{treatment mean} - \text{grand mean})^2</annotation></semantics></math></td><td><math class="bst-m"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k - 1</annotation></semantics></math></td><td>MS treatments ÷ MS error</td></tr>
+<tr><th>Blocks</th><td><math class="bst-m"><semantics><mrow><mi>k</mi><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mtext>block mean</mtext><mo>−</mo><mtext>grand mean</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">k \sum (\text{block mean} - \text{grand mean})^2</annotation></semantics></math></td><td><math class="bst-m"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b - 1</annotation></semantics></math></td><td>often not reported</td></tr>
+<tr><th>Error</th><td>total − treatments − blocks</td><td><math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k - 1)(b - 1)</annotation></semantics></math></td><td></td></tr>
+<tr><th>Total</th><td>distances from the <a class="gl" href="../notes/anova-idea.html" data-c="grand-mean">grand mean</a></td><td><math class="bst-m"><semantics><mrow><mi>k</mi><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">kb - 1</annotation></semantics></math></td><td></td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: the coral.</b> Test at α = 0.05 whether mean growth depends on the color of light.</p>
+<p><b>1. Hypotheses.</b> <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math>: mean growth is the same under the three colors. <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">H_A</annotation></semantics></math>: at least one color differs.</p>
+<p><b>2. Treatments.</b> <math class="bst-m"><semantics><mrow><mn>5</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>13</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>15</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>17</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">5[(13 - 15)^2 + (15 - 15)^2 + (17 - 15)^2]</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">= 40</annotation></semantics></math>, with 2 df.</p>
+<p><b>3. Blocks.</b> <math class="bst-m"><semantics><mrow><mn>3</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>10</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>14</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo></mrow><annotation encoding="application/x-tex">3[(10 - 15)^2 + (14 - 15)^2 +</annotation></semantics></math> <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>17</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>22</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo></mrow><annotation encoding="application/x-tex">(17 - 15)^2 + (22 - 15)^2 +</annotation></semantics></math> <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>12</mn><mo>−</mo><mn>15</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>=</mo><mn>3</mn><mo>×</mo><mn>88</mn><mo>=</mo><mn>264</mn></mrow><annotation encoding="application/x-tex">(12 - 15)^2] = 3 \times 88 = 264</annotation></semantics></math>, with 4 df.</p>
+<p><b>4. Error.</b> The total is 312. So the error is <math class="bst-m"><semantics><mrow><mn>312</mn><mo>−</mo><mn>40</mn><mo>−</mo><mn>264</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">312 - 40 - 264 = 8</annotation></semantics></math>, with <math class="bst-m"><semantics><mrow><mn>2</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2 \times 4 = 8</annotation></semantics></math> df.</p>
+<p><b>5. Mean squares.</b> Light: <math class="bst-m"><semantics><mrow><mfrac><mn>40</mn><mn>2</mn></mfrac><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\frac{40}{2} = 20</annotation></semantics></math>. Error: <math class="bst-m"><semantics><mrow><mfrac><mn>8</mn><mn>8</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{8}{8} = 1</annotation></semantics></math>.</p>
+<p><b>6. F.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>20</mn><mn>1</mn></mfrac><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\frac{20}{1} = 20</annotation></semantics></math> with 2 and 8 df, and p = 0.0008. Reject.</p>
+<p><b>7. Conclude.</b> Mean growth depends on the color of light. Chance decided which piece got which light, so the light is a fair explanation. The study is about pieces from five colonies. Whether other species react in the same way is another question.</p>
+</div>
+<figure id="fig-split"  class="bst-figure"><div class="bst-figimg" data-fig="randomized-block-split"><img src="../figures/randomized-block-split.svg" alt="Two bars of equal length, each for a total sum of squares of 312. In the one-way ANOVA, 40 belong to light color and 272 to the scatter within groups. In the block ANOVA, 40 belong to light color, 264 to colonies and only 8 are left as error." width="640" height="349" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The part for light is 40 in both analyses. Blocking moves 264 units out of the scatter. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="which-colors-differ">Which colors differ?</h2>
+<p>The <a class="gl" href="../notes/post-hoc-planned.html" data-c="tukey-hsd">Tukey method</a> works as before. Use the error mean square, its <a class="gl" href="../notes/standard-deviation-variance.html" data-c="degrees-of-freedom">degrees of freedom</a> and the number of blocks as <i>n</i>.</p>
+<div class="worked">
+<p><b>Worked problem: pairs of colors.</b> For 3 treatments and 8 df, <i>q</i> = 4.04.</p>
+<p><b>1. Cutoff.</b> <math class="bst-m"><semantics><mrow><mi>H</mi><mi>S</mi><mi>D</mi><mo>=</mo><mn>4.04</mn><msqrt><mfrac><mn>1</mn><mn>5</mn></mfrac></msqrt><mo>=</mo><mn>1.81</mn></mrow><annotation encoding="application/x-tex">HSD = 4.04 \sqrt{\frac{1}{5}} = 1.81</annotation></semantics></math> mm.</p>
+<p><b>2. Gaps.</b> White − red = 2, blue − white = 2, blue − red = 4. All three are larger than 1.81.</p>
+<p><b>3. Conclude.</b> Growth is higher under white than under red light, and higher still under blue. Without the blocks, not one of these gaps would stand out.</p>
+</div>
+
+<h2 id="what-the-method-assumes">What the method assumes</h2>
+<ul>
+<li><b><a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">Random assignment</a> inside each block.</b> If red always hangs at the same end of the tank, light and place are <a class="gl" href="../notes/confounding-cause.html" data-c="confounding-variable">confounded</a>.</li>
+<li><b>Each block has every treatment once.</b> This is a <b><span class="gl" tabindex="0" data-c="complete-block">complete block</span></b>. If some are missing, you need software for incomplete blocks.</li>
+<li><b>About the same treatment gaps in every block.</b> With one unit per treatment in a block, a treatment that works in some colonies and not in others just makes the error larger. To study that, use two or more units per combination, as in the next topic.</li>
+<li><b>Similar spreads and no strong outliers</b> in what is left after treatments and blocks are taken out.</li>
+</ul>
+<p>With two treatments, each block is a pair, and the method is the <a class="gl" href="../notes/paired-t.html" data-c="paired-t-test">paired t-test</a>: <math class="bst-m"><semantics><mrow><mi>F</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F = t^2</annotation></semantics></math>.</p>
+<p>What if the blocks turn out to be all alike? Then you lose a little. The blocks use up <math class="bst-m"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b - 1</annotation></semantics></math> degrees of freedom that the error could have had. This is a small price next to what you gain when they differ. Keep the blocks in the analysis even if their own <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> is large, because the units were randomized within them.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Running a one-way ANOVA on blocked data.</b> The block differences swamp the error.</li>
+<li><b>Mixing up the multipliers.</b> Treatment means are multiplied by the number of blocks, and block means by the number of treatments.</li>
+<li><b>Using the wrong degrees of freedom for the error.</b> It is <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k - 1)(b - 1)</annotation></semantics></math>.</li>
+<li><b>Making a big story out of the F for blocks.</b> You expected blocks to differ. That is why you used them.</li>
+<li><b>Dropping the blocks after seeing the p-value.</b> The design decides.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:randomized-block-anova">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="kruskal-wallis.html"><span>&larr; Previous topic</span><b>The Kruskal-Wallis test</b></a><a class="tb-chapter-link next" href="two-way-anova.html"><span>Next topic &rarr;</span><b>Two-way ANOVA</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/randomized-block-anova.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:randomized-block-anova">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

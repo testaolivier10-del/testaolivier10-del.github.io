@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Significance levels and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A hospital lab checks its blood analyzer every morning with a control sample. The potassium in it is known to be 4.00 mmol/L.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/significance-critical-values.html">
+<meta property="og:title" content="Significance levels and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A hospital lab checks its blood analyzer every morning with a control sample. The potassium in it is known to be 4.00 mmol/L.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/significance-critical-values.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/significance-critical-values.html#reading",
+      "name": "Significance levels and critical values",
+      "url": "https://levlprep.com/biostatistics/notes/significance-critical-values.html",
+      "description": "A hospital lab checks its blood analyzer every morning with a control sample. The potassium in it is known to be 4.00 mmol/L.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "significance levels and critical values explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hypothesis testing",
+          "item": "https://levlprep.com/biostatistics/chapters/hypothesis-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Significance levels and critical values: notes",
+          "item": "https://levlprep.com/biostatistics/notes/significance-critical-values.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="significance-critical-values" data-unit="hypothesis-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/hypothesis-tests.html">Hypothesis testing</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Significance levels and critical values: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.3</p>
+<h1 class="deck bk-title" id="r3Title">Significance levels <span>and critical values</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=significance-critical-values">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/significance-critical-values.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="significance-critical-values">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+    <a class="bk-toc-chap" href="../chapters/hypothesis-tests.html"><span class="bk-toc-chap-n">8</span><span><b>Hypothesis testing</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="hypothesis-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="null-alternative"><a href="null-alternative.html"><span class="bk-toc-n">8.1</span>Null and alternative hypotheses, one-sided and two-sided</a></li><li data-toc-t="p-value-meaning"><a href="p-value-meaning.html"><span class="bk-toc-n">8.2</span>What a p-value is</a></li><li class="current" data-toc-t="significance-critical-values"><a href="#main" aria-current="page"><span class="bk-toc-n">8.3</span>Significance levels and critical values</a><div class="bk-toc-onpage"><p>On this page</p><a href="#choose-the-cutoff-first">Choose the cutoff first</a><a href="#the-test-statistic-how-many-standard">The test statistic: how many standard errors away?</a><a href="#the-same-decision-with-critical-values">The same decision with critical values</a><a href="#what-the-words-do-and-do">What the words do and do not mean</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="one-proportion-tests"><a href="one-proportion-tests.html"><span class="bk-toc-n">8.4</span>The binomial test and the z-test for a proportion</a></li><li data-toc-t="type-i-type-ii"><a href="type-i-type-ii.html"><span class="bk-toc-n">8.5</span>Type I and Type II errors</a></li><li data-toc-t="statistical-power"><a href="statistical-power.html"><span class="bk-toc-n">8.6</span>Statistical power</a></li><li data-toc-t="tests-match-intervals"><a href="tests-match-intervals.html"><span class="bk-toc-n">8.7</span>How tests and confidence intervals agree</a></li><li data-toc-t="p-value-misreadings"><a href="p-value-misreadings.html"><span class="bk-toc-n">8.8</span>What a p-value does not tell you</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A hospital lab checks its blood analyzer every morning with a control <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>. The potassium in it is known to be 4.00 mmol/L. Today the mean of 9 readings is 4.09 mmol/L (invented data). Is the machine drifting, or is this ordinary scatter? Someone has to decide whether to use it.</p>
+<p>From the last topic you can find a <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a>. This topic turns it into a decision.</p>
+
+<h2 id="choose-the-cutoff-first">Choose the cutoff first</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="significance-level">significance level</span></b>, written α (the Greek letter alpha), is a cutoff for the p-value.</p>
+<ul>
+<li>If the p-value is at or below α, you <b><span class="gl" tabindex="0" data-c="reject-null">reject the null hypothesis</span></b>. The result is called <b><span class="gl" tabindex="0" data-c="statistically-significant">statistically significant</span></b>.</li>
+<li>If the p-value is above α, you <b>fail to reject</b> it.</li>
+</ul>
+<p>Most of biology and medicine uses α = 0.05. That is a custom, not a law of nature. Fields where a false claim is costly use 0.01 or much less. Whatever you pick, pick it before you see the data. (Some books write "below α" instead of "at or below". The two hardly ever differ.)</p>
+
+<h2 id="the-test-statistic-how-many-standard">The test statistic: how many standard errors away?</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="test-statistic">test statistic</span></b> packs the evidence into one number. When σ, the <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a>, is known, a mean can be tested with a <b><span class="gl" tabindex="0" data-c="z-test-mean">z-test for a mean</span></b>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow><mrow><mi>σ</mi><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}</annotation></semantics></math></p>
+<p>Here <math class="bst-m"><semantics><mrow><msub><mi>μ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\mu_0</annotation></semantics></math> is the <a class="gl" href="../notes/null-alternative.html" data-c="null-value">null value</a>. The top is the distance between the data and the <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a>. The bottom is the <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a>. So <i>z</i> says how many standard errors the sample mean lies from the null value.</p>
+<p>The test needs a <a class="gl" href="../notes/sampling-methods.html" data-c="random-sampling">random sample</a> or independent readings, and a sample mean that is close to normal. That holds if single values are normal or, by the <a class="gl" href="../notes/central-limit.html" data-c="central-limit-theorem">central limit theorem</a>, if <i>n</i> is large.</p>
+<div class="worked">
+<p><b>Worked problem: the analyzer.</b> Long experience gives σ = 0.12 mmol/L for one reading, and readings are close to normal. Test at α = 0.05 whether the true mean differs from 4.00.</p>
+<p><b>1. Hypotheses.</b> <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>μ</mi><mo>=</mo><mn>4.00</mn></mrow><annotation encoding="application/x-tex">H_0: \mu = 4.00</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub><mo>:</mo><mi>μ</mi><mo>≠</mo><mn>4.00</mn></mrow><annotation encoding="application/x-tex">H_A: \mu \ne 4.00</annotation></semantics></math>. A machine can drift either way, so use two sides.</p>
+<p><b>2. Standard error.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>0.12</mn><msqrt><mn>9</mn></msqrt></mfrac><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">\frac{0.12}{\sqrt{9}} = 0.04</annotation></semantics></math>.</p>
+<p><b>3. Test statistic.</b> <math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>4.09</mn><mo>−</mo><mn>4.00</mn></mrow><mn>0.04</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{4.09 - 4.00}{0.04}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2.25</mn></mrow><annotation encoding="application/x-tex">= 2.25</annotation></semantics></math>.</p>
+<p><b>4. p-value.</b> The area above 2.25 is 0.0122. Two tails: 0.024.</p>
+<p><b>5. Decide.</b> 0.024 is below 0.05, so reject the null hypothesis.</p>
+<p><b>6. Conclude in context.</b> There is evidence that the analyzer's true mean reading is not 4.00 mmol/L. It seems to read high (z = 2.25, p = 0.024). The test does not say why, or whether 0.09 mmol/L matters for patients.</p>
+</div>
+<p>In real studies σ is rarely known. Then you <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> it from the sample and use the <i>t</i> <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a>, which is where the next chapter starts. The logic stays the same.</p>
+
+<h2 id="the-same-decision-with-critical-values">The same decision with critical values</h2>
+<p>You can also ask: how large must <i>z</i> be to reach the cutoff? That number is the <b><span class="gl" tabindex="0" data-c="critical-value">critical value</span></b>. For a <a class="gl" href="../notes/null-alternative.html" data-c="two-sided-test">two-sided test</a> at the 0.05 level, each tail holds 2.5%, and the critical values are −1.96 and 1.96.</p>
+<figure id="fig-crit"  class="bst-figure"><div class="bst-figimg" data-fig="critical-values-rejection-region"><img src="../figures/critical-values-rejection-region.svg" alt="A standard normal curve with dashed lines at the critical values −1.96 and 1.96. Each tail beyond them is shaded and holds 2.5% of the area. The tails are labeled reject, and the middle 95% is labeled fail to reject." width="640" height="470" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> If the null hypothesis is true, <i>z</i> lands in the red tails 5% of the time. Those tails are the rejection region. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>All values beyond the critical value form the <b><span class="gl" tabindex="0" data-c="rejection-region">rejection region</span></b>, also called the critical region.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>α</th><th>Two-sided: reject if <i>z</i> is beyond</th><th>One-sided: reject if <i>z</i> is beyond</th></tr></thead>
+<tbody>
+<tr><th>0.10</th><td>±1.645</td><td>1.282</td></tr>
+<tr><th>0.05</th><td>±1.960</td><td>1.645</td></tr>
+<tr><th>0.01</th><td>±2.576</td><td>2.326</td></tr>
+</tbody>
+</table></div>
+<p>For a <a class="gl" href="../notes/null-alternative.html" data-c="one-sided-test">one-sided test</a> with "less than", put a minus sign in front and look at the lower tail. The two routes always agree: <i>z</i> reaches the critical value exactly when the p-value reaches α.</p>
+<div class="worked">
+<p><b>Worked problem: the rejection region in real units.</b> The lab wants a rule in mmol/L that anyone can use. For means of 9 readings and α = 0.05, when should the machine be stopped?</p>
+<p><b>1. Critical values:</b> ±1.96 standard errors.</p>
+<p><b>2. In mmol/L:</b> <math class="bst-m"><semantics><mrow><mn>1.96</mn><mo>×</mo><mn>0.04</mn><mo>=</mo><mn>0.078</mn></mrow><annotation encoding="application/x-tex">1.96 \times 0.04 = 0.078</annotation></semantics></math>.</p>
+<p><b>3. Limits:</b> <math class="bst-m"><semantics><mrow><mn>4.00</mn><mo>−</mo><mn>0.078</mn><mo>=</mo><mn>3.92</mn></mrow><annotation encoding="application/x-tex">4.00 - 0.078 = 3.92</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mn>4.00</mn><mo>+</mo><mn>0.078</mn><mo>=</mo><mn>4.08</mn></mrow><annotation encoding="application/x-tex">4.00 + 0.078 = 4.08</annotation></semantics></math>.</p>
+<p><b>4. Rule:</b> stop the machine if the mean is below 3.92 or above 4.08. Today's 4.09 is outside, which agrees with the p-value.</p>
+</div>
+
+<h2 id="what-the-words-do-and-do">What the words do and do not mean</h2>
+<p><b>"Fail to reject" is not "accept".</b> If the mean had been 4.03, the test would not reject 4.00. It would not reject 4.01 or 4.02 either. The data cannot all at once show that each of these is the true mean.</p>
+<p><b>"Significant" is not "important".</b> In everyday speech the words are close. In statistics, significant means only that the p-value is at or below α.</p>
+<p><b>The cutoff is not a cliff.</b> p = 0.049 and p = 0.051 are nearly the same evidence. So report the exact p-value, not just which side of the line it fell on.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dividing by σ</b> instead of <math class="bst-m"><semantics><mrow><mi>σ</mi><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sigma/\sqrt{n}</annotation></semantics></math>.</li>
+<li><b>Using 1.96 for a one-sided test.</b> At the 0.05 level it is 1.645.</li>
+<li><b>Ignoring the sign in a one-sided test.</b> A large result on the wrong side is no evidence for the alternative.</li>
+<li><b>Moving α after seeing the p-value.</b></li>
+<li><b>Ending with "reject".</b> Finish with a sentence about the study: which mean, in which direction, with which units.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:significance-critical-values">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="p-value-meaning.html"><span>&larr; Previous topic</span><b>What a p-value is</b></a><a class="tb-chapter-link next" href="one-proportion-tests.html"><span>Next topic &rarr;</span><b>The binomial test and the z-test for a proportion</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/significance-critical-values.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:significance-critical-values">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lotka-Volterra predator-prey… — Ecology Notes | LevlPrep</title>
+<meta name="description" content="During the First World War there was little fishing in the northern Adriatic.">
+<link rel="canonical" href="https://levlprep.com/ecology/notes/lotka-volterra-predation.html">
+<meta property="og:title" content="The Lotka-Volterra predator-prey… — Ecology Notes | LevlPrep">
+<meta property="og:description" content="During the First World War there was little fishing in the northern Adriatic.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/notes/lotka-volterra-predation.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/notes/lotka-volterra-predation.html#reading",
+      "name": "The Lotka-Volterra predator-prey model",
+      "url": "https://levlprep.com/ecology/notes/lotka-volterra-predation.html",
+      "description": "During the First World War there was little fishing in the northern Adriatic.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the lotka-volterra predator-prey model explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Predation and herbivory",
+          "item": "https://levlprep.com/ecology/chapters/predation-herbivory.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The Lotka-Volterra predator-prey model: notes",
+          "item": "https://levlprep.com/ecology/notes/lotka-volterra-predation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="lotka-volterra-predation" data-unit="predation-herbivory">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="ecology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/predation-herbivory.html">Predation and herbivory</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The Lotka-Volterra predator-prey model: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.2</p>
+<h1 class="deck bk-title" id="r3Title">The Lotka-Volterra <span>predator-prey model</span></h1>
+<p class="hand eco-nav-ref">everything is connected</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=lotka-volterra-predation">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/ecology/notes/lotka-volterra-predation.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta eco-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="lotka-volterra-predation">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="ecology">
+  <button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail eco-nav-ref bk-rail" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/competition-species.html"><span class="bk-toc-n">10</span>Competition between species</a>
+    <a class="bk-toc-chap" href="../chapters/predation-herbivory.html"><span class="bk-toc-chap-n">11</span><span><b>Predation and herbivory</b><small>6 topics</small></span></a>
+    <div class="eco-toc-prog" data-toc-prog="predation-herbivory"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="predator-prey-populations"><a href="predator-prey-populations.html"><span class="bk-toc-n">11.1</span>How predators and prey affect each other</a></li><li class="current" data-toc-t="lotka-volterra-predation"><a href="#main" aria-current="page"><span class="bk-toc-n">11.2</span>The Lotka-Volterra predator-prey model</a><div class="bk-toc-onpage"><p>On this page</p><a href="#two-equations">Two equations</a><a href="#where-each-population-stands-still">Where each population stands still</a><a href="#around-and-around">Around and around</a><a href="#why-fishing-helped-the-prey">Why fishing helped the prey</a><a href="#what-the-model-leaves-out">What the model leaves out</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="functional-response"><a href="functional-response.html"><span class="bk-toc-n">11.3</span>Functional and numerical responses</a></li><li data-toc-t="predator-prey-stability"><a href="predator-prey-stability.html"><span class="bk-toc-n">11.4</span>Refuges, enrichment and predator-prey cycles</a></li><li data-toc-t="prey-defenses"><a href="prey-defenses.html"><span class="bk-toc-n">11.5</span>Camouflage, warning colors and mimicry</a></li><li data-toc-t="herbivory-plant-defenses"><a href="herbivory-plant-defenses.html"><span class="bk-toc-n">11.6</span>Herbivory and plant defenses</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/parasites-mutualists.html"><span class="bk-toc-n">12</span>Parasites, disease and mutualism</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="eco-prose bk-prose">
+<p>During the First World War there was little fishing in the northern Adriatic. In the records of the fish market at Fiume, the share of sharks and rays in the catch rose from 11.9% in 1914 to 36.4% in 1918. After the war it fell back. The zoologist Umberto D'Ancona wondered why a pause in fishing should help the hunters more than the hunted. The mathematician Vito Volterra wrote down two equations. In the United States, Alfred Lotka had arrived at the same ones.</p>
+
+<h2 id="two-equations">Two equations</h2>
+<p>Let <i>N</i> be the number of prey and <i>P</i> the number of predators.</p>
+<p><math class="eco-m" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>N</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>N</mi><mo>−</mo><mi>a</mi><mi>N</mi><mi>P</mi><mspace width="2em"></mspace><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>c</mi><mi>a</mi><mi>N</mi><mi>P</mi><mo>−</mo><mi>m</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\frac{dN}{dt} = rN - aNP \qquad \frac{dP}{dt} = caNP - mP</annotation></semantics></math></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Example of a unit</th></tr></thead>
+<tbody>
+<tr><th><i>r</i></th><td>Growth rate per head of the prey without predators</td><td>per year</td></tr>
+<tr><th><i>a</i></th><td><b><span class="gl" tabindex="0" data-c="attack-rate">Attack rate</span></b>: share of the prey that one predator catches per unit of time</td><td>per predator per year</td></tr>
+<tr><th><i>c</i></th><td><b><span class="gl" tabindex="0" data-c="conversion-efficiency">Conversion efficiency</span></b>: new predators per prey eaten</td><td>predators per prey</td></tr>
+<tr><th><i>m</i></th><td>Death rate per head of the predators without food</td><td>per year</td></tr>
+</tbody>
+</table></div>
+<p>The letters differ between classes. Some write <i>p</i> or <i>c</i> for the attack rate, <i>b</i> or <i>f</i> for the conversion, and <i>d</i> or <i>q</i> for the deaths. Look at where a symbol stands and you will know what it means.</p>
+<p>The key term is <i>aNP</i>, the number of prey eaten per unit of time by all predators. It is subtracted from the prey. A small part of it, multiplied by <i>c</i>, appears as new predators.</p>
+
+<h2 id="where-each-population-stands-still">Where each population stands still</h2>
+<p>Set the first equation to zero: <i>rN</i> = <i>aNP</i>, so <i>P</i> = <i>r/a</i>. With just this many predators, prey are eaten as fast as they are born. Set the second to zero: <i>caNP</i> = <i>mP</i>, so <i>N</i> = <i>m/(ca)</i>. With this many prey, predators are born as fast as they die.</p>
+<p>Notice the twist. The steady number of <i>prey</i> depends on the traits of the <i>predator</i> (<i>m</i>, <i>c</i> and <i>a</i>). The steady number of predators depends on how fast the prey grow.</p>
+<div class="worked">
+<p><b>Worked problem: find both <a class="gl" href="../notes/ecological-models.html" data-c="equilibrium-model">equilibria</a>.</b> Lizards eat crickets on a dry slope. Crickets grow at <i>r</i> = 0.60 per month. A lizard has <i>a</i> = 0.03 per month and <i>c</i> = 0.005, and lizards die at <i>m</i> = 0.12 per month.</p>
+<p><b>1. Lizards that hold the crickets steady:</b> <i>r/a</i> = 0.60/0.03 = 20.</p>
+<p><b>2. Crickets that hold the lizards steady:</b> <i>m/(ca)</i> = 0.12/(0.005 × 0.03) = 0.12/0.00015 = 800.</p>
+<p><b>3. Test a point:</b> 1,000 crickets and 25 lizards. Crickets: 600 − 750 = −150 per month. Lizards: 3.75 − 3.0 = +0.75 per month.</p>
+<p><b>4. Read it:</b> above 20 lizards, crickets fall. Above 800 crickets, lizards rise. Both fit.</p>
+</div>
+
+<h2 id="around-and-around">Around and around</h2>
+<p>Plot <i>P</i> against <i>N</i>. The line <i>P</i> = <i>r/a</i> is the <b><span class="gl" tabindex="0" data-c="predator-prey-isocline">prey isocline</span></b>, and <i>N</i> = <i>m/(ca)</i> is the <b>predator <a class="gl" href="../notes/competition-isoclines.html" data-c="zero-growth-isocline">isocline</a></b>. An isocline here is a line along which one population does not change. The two lines cut the graph into four fields. In each field both directions are known, and together they make a loop.</p>
+<figure id="fig-phase"  class="eco-figure"><div class="eco-figimg" data-fig="lotka-volterra-phase-plane"><img src="../figures/lotka-volterra-phase-plane.svg" alt="A graph with mice from 0 to 1,800 on the horizontal axis and stoats from 0 to 60 on the vertical axis. The prey isocline is a level line at 24 stoats. The predator isocline is an upright line at 600 mice. Two closed computed loops of different size run counterclockwise around the point where the lines cross." width="640" height="515" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Two runs with the same values and different starts. Each keeps to its own loop, and both run counterclockwise. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Over time the loop becomes two waves. The predators peak about a quarter of a cycle after the prey, because they go on increasing until prey fall below <i>m/(ca)</i>.</p>
+<figure id="fig-time"  class="eco-figure"><div class="eco-figimg" data-fig="lotka-volterra-time"><img src="../figures/lotka-volterra-time.svg" alt="Two computed curves that rise and fall again and again. The green curve, mice, peaks first. The orange curve, stoats, follows with a peak about a quarter of a cycle later. Mice are read on the left axis up to 1,500, stoats on the right axis up to 60." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The larger loop of the previous figure, drawn against time. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For small swings, one cycle takes about 2π/√(<i>rm</i>). Fast prey with short-lived predators cycle quickly.</p>
+<p>The loops have a weakness. Their size depends on where you start. If a storm kills half of both species, they move to another loop and stay there. This is a <b><span class="gl" tabindex="0" data-c="neutral-cycle">neutral cycle</span></b>. It is different from the <a class="gl" href="../notes/population-cycles.html" data-c="limit-cycle">stable limit cycle</a> of the topic on time lags, which pulls the numbers back.</p>
+
+<h2 id="why-fishing-helped-the-prey">Why fishing helped the prey</h2>
+<p>Suppose that fishing takes the same share <i>f</i> of prey and predators each year. Prey now grow at <i>r</i> − <i>f</i>, and predators die at <i>m</i> + <i>f</i>. The equilibria become</p>
+<p><math class="eco-m" display="block"><semantics><mrow><msup><mi>N</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mi>m</mi><mo>+</mo><mi>f</mi></mrow><mrow><mi>c</mi><mi>a</mi></mrow></mfrac><mspace width="2em"></mspace><msup><mi>P</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mi>r</mi><mo>−</mo><mi>f</mi></mrow><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">N^* = \frac{m + f}{ca} \qquad P^* = \frac{r - f}{a}</annotation></semantics></math></p>
+<p>So prey rise and predators fall. This is the <b><span class="gl" tabindex="0" data-c="volterra-principle">Volterra principle</span></b>. Stop fishing, and the predators gain, as in the war years.</p>
+<div class="worked">
+<p><b>Worked problem: a spray that backfires.</b> On an orchard, mites have <i>r</i> = 0.30 per day. Their predators have <i>a</i> = 0.010 and <i>c</i> = 0.050, and die at 0.12 per day. A spray kills both at an extra 0.06 per day. What happens to the mites?</p>
+<p><b>1. Before:</b> <i>N*</i> = 0.12/(0.050 × 0.010) = 240 and <i>P*</i> = 0.30/0.010 = 30.</p>
+<p><b>2. With the spray:</b> <i>N*</i> = 0.18/0.00050 = 360 and <i>P*</i> = 0.24/0.010 = 24.</p>
+<p><b>3. Result:</b> 50% more mites. A spray that also kills the enemies of a pest can make the pest more common.</p>
+</div>
+<p>The principle is widely accepted for broad sprays. The story of the sharks is less certain. The data are shares of a catch, not counts in the sea, and D'Ancona himself came to doubt them.</p>
+
+<h2 id="what-the-model-leaves-out">What the model leaves out</h2>
+<ul>
+<li>Prey have no <a class="gl" href="../notes/logistic-growth.html" data-c="carrying-capacity">carrying capacity</a>.</li>
+<li>Predators are never full.</li>
+<li>Prey cannot hide, and predators do not get in each other's way.</li>
+<li>Predators eat one kind of prey and starve without it.</li>
+</ul>
+<p>Its lesson still holds: predators and prey can cycle with no change in <a class="gl" href="../notes/sunlight-seasons.html" data-c="climate">climate</a> at all. The next topics put the missing parts back, starting with a predator that can be full.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Swapping the equilibria.</b> The prey equation gives the number of predators, and the other way around.</li>
+<li><b>Leaving out <i>c</i>.</b> One prey eaten is not one predator born.</li>
+<li><b>Drawing the loop clockwise.</b> With prey on the horizontal axis it runs counterclockwise.</li>
+<li><b>Putting both peaks at the same time.</b> Predators are late.</li>
+</ul>
+
+    </article>
+    <p class="eco-report-page eco-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:lotka-volterra-predation">Report a problem</button></p>
+    <nav class="tb-chapter-nav eco-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="predator-prey-populations.html"><span>&larr; Previous topic</span><b>How predators and prey affect each other</b></a><a class="tb-chapter-link next" href="functional-response.html"><span>Next topic &rarr;</span><b>Functional and numerical responses</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/lotka-volterra-predation.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:lotka-volterra-predation">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

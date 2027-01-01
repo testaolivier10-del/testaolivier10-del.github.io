@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competition Lab — Ecology | LevlPrep</title>
+<meta name="description" content="See when two competing species can live together: fill a pond with two newts, drag the zero growth isoclines, and practice K, α and the four outcomes.">
+<link rel="canonical" href="https://levlprep.com/ecology/tools/competition-lab.html">
+<meta property="og:title" content="Competition Lab — Ecology | LevlPrep">
+<meta property="og:description" content="See when two competing species can live together: fill a pond with two newts, drag the zero growth isoclines, and practice K, α and the four outcomes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/ecology/tools/competition-lab.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://levlprep.com/ecology/tools/competition-lab.html#tool",
+      "name": "Competition Lab",
+      "url": "https://levlprep.com/ecology/tools/competition-lab.html",
+      "description": "See when two competing species can live together: fill a pond with two newts, drag the zero growth isoclines, and practice K, α and the four outcomes.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".eco-app-mount"
+      },
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tools",
+          "item": "https://levlprep.com/ecology/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Competition Lab",
+          "item": "https://levlprep.com/ecology/tools/competition-lab.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="eco" data-app="tool-competition-lab">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- r3-toolband:start -->
+
+<!-- r3-toolband:end -->
+<main id="main" class="xshell eco-app">
+  <nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Competition Lab</span></nav>
+  <header class="hero eco-hero"><div class="eyebrow">Ecology trainer</div><h1>Competition Lab</h1><p class="lede">Put two rival newts in one pond, move their lines, and see who stays.</p></header>
+  <div id="app" class="eco-app-mount" data-slug="competition-lab" data-src="../assets/tool-data/competition-lab.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>Two kinds of newt share one pond. Beside it is the graph of their two numbers, with one line for each kind. Put the point anywhere and let go: each newt pushes it its own way, and the pond fills to match. Then move the lines and see who stays.</p><h2 class="tool-about-h">How the tool decides</h2><p><b>Room.</b> Each newt counts the places taken in its own way: one for each of its own kind, and α for each rival. When fewer than K are taken it grows, when more are taken it shrinks.</p><p><b>Lines.</b> On its line a newt stands still. The point crosses the lines on its way and stops where neither newt has a push left.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/competition-isoclines.html">Competition isoclines and outcomes</a></p></details></div>
+</main>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="tool:competition-lab">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<link rel="stylesheet" href="../assets/tools/eco-tools.css">
+<link rel="stylesheet" href="../assets/tools/competition-lab.css">
+<link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
+<link rel="stylesheet" href="../../assets/course/scene-fx.css">
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
+<script src="../../assets/course/scene-fx.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EcoSection = 'tools'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-expr.js" defer></script>
+<script src="../assets/eco-math.js" defer></script>
+<script src="../assets/eco-calc.js" defer></script>
+<script src="../assets/eco-grade.js" defer></script>
+<script src="../assets/eco-questions.js" defer></script>
+<script src="../assets/tools/eco-tool-math.js" defer></script>
+<script src="../assets/tools/math/competition-lab.js" defer></script>
+<script src="../assets/tools/eco-tools.js" defer></script>
+<script src="../assets/tools/eco-plot.js" defer></script>
+<script src="../assets/tools/eco-art.js" defer></script>
+<script src="../assets/tools/competition-lab.js" defer></script>
+</body>
+</html>

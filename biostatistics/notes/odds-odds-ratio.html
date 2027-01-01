@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odds and the odds ratio — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Pigeon breeder's lung is an immune reaction to dust from the feathers and droppings of birds. It is uncommon.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/odds-odds-ratio.html">
+<meta property="og:title" content="Odds and the odds ratio — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Pigeon breeder's lung is an immune reaction to dust from the feathers and droppings of birds. It is uncommon.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/odds-odds-ratio.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/odds-odds-ratio.html#reading",
+      "name": "Odds and the odds ratio",
+      "url": "https://levlprep.com/biostatistics/notes/odds-odds-ratio.html",
+      "description": "Pigeon breeder's lung is an immune reaction to dust from the feathers and droppings of birds. It is uncommon.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "odds and the odds ratio explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Odds and the odds ratio: notes",
+          "item": "https://levlprep.com/biostatistics/notes/odds-odds-ratio.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="odds-odds-ratio" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Odds and the odds ratio: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.4</p>
+<h1 class="deck bk-title" id="r3Title">Odds <span>and the odds ratio</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=odds-odds-ratio">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/odds-odds-ratio.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="odds-odds-ratio">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/probability-rules.html"><span class="bk-toc-n">4</span>Probability</a>
+    <a class="bk-toc-chap" href="../chapters/rates-risk-screening.html"><span class="bk-toc-chap-n">5</span><span><b>Rates, risk and screening tests</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="rates-risk-screening"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="prevalence-incidence"><a href="prevalence-incidence.html"><span class="bk-toc-n">5.1</span>Prevalence and incidence</a></li><li data-toc-t="vital-statistics-adjusted-rates"><a href="vital-statistics-adjusted-rates.html"><span class="bk-toc-n">5.2</span>Vital statistics and adjusted rates</a></li><li data-toc-t="risk-ratio-difference"><a href="risk-ratio-difference.html"><span class="bk-toc-n">5.3</span>Risk ratio, risk difference and number needed to treat</a></li><li class="current" data-toc-t="odds-odds-ratio"><a href="#main" aria-current="page"><span class="bk-toc-n">5.4</span>Odds and the odds ratio</a><div class="bk-toc-onpage"><p>On this page</p><a href="#odds">Odds</a><a href="#the-odds-ratio">The odds ratio</a><a href="#odds-ratio-or-risk-ratio">Odds ratio or risk ratio?</a><a href="#which-study-allows-which-measure">Which study allows which measure?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="sensitivity-specificity"><a href="sensitivity-specificity.html"><span class="bk-toc-n">5.5</span>Sensitivity and specificity</a></li><li data-toc-t="predictive-values"><a href="predictive-values.html"><span class="bk-toc-n">5.6</span>Predictive values and prevalence</a></li><li data-toc-t="roc-likelihood-ratios"><a href="roc-likelihood-ratios.html"><span class="bk-toc-n">5.7</span>ROC curves and likelihood ratios for tests</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/distributions.html"><span class="bk-toc-n">6</span>Probability distributions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Pigeon breeder's lung is an immune reaction to dust from the feathers and droppings of birds. It is uncommon. To study it, a team finds 80 people with the condition and 160 similar people without it, and asks who keeps pigeons (the numbers here are invented).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Keeps pigeons</th><th>Does not</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Cases</th><td>48</td><td>32</td><td>80</td></tr>
+<tr><th>Controls</th><td>32</td><td>128</td><td>160</td></tr>
+</tbody>
+</table></div>
+<p>What is the risk for a pigeon keeper? You might try 48 out of 48 + 32, which is 60%. That is nonsense. The team <i>decided</i> to have two controls for each case. With ten controls for each case the "risk" would shrink, and nothing in the world would have changed. We need a measure that does not care how many controls were chosen.</p>
+
+<h2 id="odds">Odds</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="odds">odds</span></b> of an event are the chance that it happens divided by the chance that it does not.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>odds</mtext><mo>=</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mspace width="2em"></mspace><mi>p</mi><mo>=</mo><mfrac><mtext>odds</mtext><mrow><mn>1</mn><mo>+</mo><mtext>odds</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{odds} = \frac{p}{1 - p} \qquad p = \frac{\text{odds}}{1 + \text{odds}}</annotation></semantics></math></p>
+<p>If 3 of 4 eggs hatch, the <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> is 0.75 and the odds are 0.75/0.25 = 3. People say "3 to 1". With counts it is even shorter: hatched divided by not hatched.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Probability</th><th>Odds</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td>0.01</td><td>0.0101</td><td>1 to 99</td></tr>
+<tr><td>0.20</td><td>0.25</td><td>1 to 4</td></tr>
+<tr><td>0.50</td><td>1</td><td>even</td></tr>
+<tr><td>0.90</td><td>9</td><td>9 to 1</td></tr>
+</tbody>
+</table></div>
+<p>A probability stops at 1. Odds go up without a limit. For rare events the two are almost the same number.</p>
+
+<h2 id="the-odds-ratio">The odds ratio</h2>
+<p>Now compare the pigeon breeders. Among cases, the <b><span class="gl" tabindex="0" data-c="exposure-odds">exposure odds</span></b> are 48/32 = 1.5. Among controls they are 32/128 = 0.25. The <b><span class="gl" tabindex="0" data-c="odds-ratio">odds ratio</span></b> is 1.5/0.25 = 6.</p>
+<p>For a table with <i>a</i> and <i>b</i> in the first row and <i>c</i> and <i>d</i> in the second,</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>OR</mtext><mo>=</mo><mfrac><mrow><mi>a</mi><mo>/</mo><mi>b</mi></mrow><mrow><mi>c</mi><mo>/</mo><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi><mo>×</mo><mi>d</mi></mrow><mrow><mi>b</mi><mo>×</mo><mi>c</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{OR} = \frac{a/b}{c/d} = \frac{a \times d}{b \times c}</annotation></semantics></math></p>
+<p>This is the cross product: multiply along each diagonal, then divide. Turn the table on its side, with the exposure in the rows, and you get the same 6. So the odds of <i>exposure</i>, cases against controls, and the odds of <i>disease</i>, exposed against unexposed, have the same ratio. That small fact is why the odds ratio is so useful. A <a class="gl" href="../notes/cohort-case-control.html" data-c="case-control-study">case-control study</a> can only see exposure odds, but we want to talk about disease.</p>
+<div class="worked">
+<p><b>Worked problem: a full case-control answer.</b> Of 50 dogs with a bladder tumor, 20 live in homes where a certain weed killer is used on the lawn. Of 150 dogs without a tumor, 30 do. (Invented data.) Find and explain the odds ratio.</p>
+<p><b>1. Fill the table.</b> Cases: 20 exposed, 30 not. Controls: 30 exposed, 120 not.</p>
+<p><b>2. Cross product:</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>20</mn><mo>×</mo><mn>120</mn></mrow><mrow><mn>30</mn><mo>×</mo><mn>30</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{20 \times 120}{30 \times 30}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>2400</mn><mn>900</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2400}{900}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2.7</mn></mrow><annotation encoding="application/x-tex">= 2.7</annotation></semantics></math>.</p>
+<p><b>3. In words.</b> The odds of a bladder tumor are about 2.7 times as high for dogs in homes that use the weed killer.</p>
+<p><b>4. Rare?</b> Bladder tumors are rare in dogs, so the risk is also about 2.7 times as high.</p>
+<p><b>5. What it does not show.</b> This is an <a class="gl" href="../notes/two-variable-graphs.html" data-c="association">association</a>. Homes with treated lawns may differ in other ways.</p>
+</div>
+
+<h2 id="odds-ratio-or-risk-ratio">Odds ratio or risk ratio?</h2>
+<p>When you have followed people forward, you can work out both. They always lie on the same side of 1, and the odds ratio is always further from 1 (or both are exactly 1).</p>
+<figure id="fig-or"  class="bst-figure"><div class="bst-figimg" data-fig="odds-ratio-against-risk-ratio"><img src="../figures/odds-ratio-against-risk-ratio.svg" alt="A graph. The risk ratio is a flat blue line at 2. The orange curve is the odds ratio. It starts at 2 when the outcome is rare, is 2.25 at a baseline risk of 10%, 3.5 at 30% and 6 at 40%." width="640" height="483" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The risk ratio is 2 everywhere on this graph. The odds ratio climbs as the outcome becomes more common. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>If the outcome is rare in both groups, they are nearly equal. Then you may read an odds ratio as a <a class="gl" href="../notes/risk-ratio-difference.html" data-c="risk-ratio">risk ratio</a>. This is called the <b><span class="gl" tabindex="0" data-c="rare-disease-assumption">rare disease assumption</span></b>. A common rule of thumb asks for a risk below 10%.</p>
+<div class="worked">
+<p><b>Worked problem: the same trial, two ratios.</b> In a trial, 45 of 60 people sleep better with a new pillow, and 30 of 60 with their own. Find both ratios.</p>
+<p><b>1. Risk ratio:</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>45</mn><mo>/</mo><mn>60</mn></mrow><mrow><mn>30</mn><mo>/</mo><mn>60</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{45/60}{30/60}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>0.75</mn><mn>0.50</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.75}{0.50}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">= 1.5</annotation></semantics></math>.</p>
+<p><b>2. Odds ratio:</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>45</mn><mo>/</mo><mn>15</mn></mrow><mrow><mn>30</mn><mo>/</mo><mn>30</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{45/15}{30/30}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>3</mn><mn>1</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{3}{1}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">= 3</annotation></semantics></math>.</p>
+<p><b>3. Which one would you print?</b> Both are correct. "1.5 times as likely" is true, and "3 times as likely" is false. Three is a ratio of odds, and few readers think in odds. In a trial, give the risks and the risk ratio.</p>
+</div>
+<p>You will meet odds ratios in trials and <a class="gl" href="../notes/cohort-case-control.html" data-c="cohort-study">cohort studies</a> all the same, because a common method for adjusting for other variables, in Chapter 16, gives its answers as odds ratios.</p>
+
+<h2 id="which-study-allows-which-measure">Which study allows which measure?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Design</th><th>People are chosen by</th><th>Risk ratio</th><th>Odds ratio</th></tr></thead>
+<tbody>
+<tr><th>Randomized trial</th><td><a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">random assignment</a></td><td>yes</td><td>yes</td></tr>
+<tr><th>Cohort study</th><td>exposure, then followed</td><td>yes</td><td>yes</td></tr>
+<tr><th>Case-control study</th><td>outcome</td><td>no</td><td>yes</td></tr>
+</tbody>
+</table></div>
+<p>A <a class="gl" href="../notes/cohort-case-control.html" data-c="cross-sectional-study">cross-sectional</a> survey counts people who have a condition now. Its ratio of two prevalences is called a <a class="gl" href="../notes/prevalence-incidence.html" data-c="prevalence">prevalence</a> ratio, and it is worked out like a risk ratio.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Saying "times as likely" for an odds ratio.</b> Say "times the odds", unless the outcome is rare.</li>
+<li><b>Dividing by the total.</b> Odds use yes over no, not yes over all.</li>
+<li><b>Crossing the wrong cells.</b> The top of the cross product holds the cells that go with an association: exposed cases and unexposed controls.</li>
+<li><b>Working out risks from a case-control table.</b> The rows were filled by the researchers, not by nature.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:odds-odds-ratio">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="risk-ratio-difference.html"><span>&larr; Previous topic</span><b>Risk ratio, risk difference and number needed to treat</b></a><a class="tb-chapter-link next" href="sensitivity-specificity.html"><span>Next topic &rarr;</span><b>Sensitivity and specificity</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/odds-odds-ratio.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:odds-odds-ratio">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

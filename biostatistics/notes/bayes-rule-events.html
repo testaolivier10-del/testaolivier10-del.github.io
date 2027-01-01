@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayes' theorem — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="You stand in a wood with an app that knows bird calls. It flags 95% of the calls of a rare warbler, and just 4% of the calls of other birds. Now it flags one.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/bayes-rule-events.html">
+<meta property="og:title" content="Bayes' theorem — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="You stand in a wood with an app that knows bird calls. It flags 95% of the calls of a rare warbler, and just 4% of the calls of other birds. Now it flags one.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/bayes-rule-events.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/bayes-rule-events.html#reading",
+      "name": "Bayes' theorem",
+      "url": "https://levlprep.com/biostatistics/notes/bayes-rule-events.html",
+      "description": "You stand in a wood with an app that knows bird calls. It flags 95% of the calls of a rare warbler, and just 4% of the calls of other birds. Now it flags one.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "bayes' theorem explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability",
+          "item": "https://levlprep.com/biostatistics/chapters/probability-rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Bayes' theorem: notes",
+          "item": "https://levlprep.com/biostatistics/notes/bayes-rule-events.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="bayes-rule-events" data-unit="probability-rules">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/probability-rules.html">Probability</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Bayes' theorem: notes</span></nav>
+<p class="issue">Chapter 4 <i></i> Topic 4.4</p>
+<h1 class="deck bk-title" id="r3Title">Bayes' <span>theorem</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=bayes-rule-events">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/bayes-rule-events.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="bayes-rule-events">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 4 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/study-design.html"><span class="bk-toc-n">3</span>Designing studies</a>
+    <a class="bk-toc-chap" href="../chapters/probability-rules.html"><span class="bk-toc-chap-n">4</span><span><b>Probability</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="probability-rules"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="probability-addition-rule"><a href="probability-addition-rule.html"><span class="bk-toc-n">4.1</span>Probability and the addition rule</a></li><li data-toc-t="independence-multiplication-rule"><a href="independence-multiplication-rule.html"><span class="bk-toc-n">4.2</span>Independence and the multiplication rule</a></li><li data-toc-t="conditional-probability-trees"><a href="conditional-probability-trees.html"><span class="bk-toc-n">4.3</span>Conditional probability and probability trees</a></li><li class="current" data-toc-t="bayes-rule-events"><a href="#main" aria-current="page"><span class="bk-toc-n">4.4</span>Bayes' theorem</a><div class="bk-toc-onpage"><p>On this page</p><a href="#count-it-out">Count it out</a><a href="#bayes-theorem">Bayes' theorem</a><a href="#before-and-after">Before and after</a><a href="#the-base-rate">The base rate</a><a href="#how-strong-is-the-evidence">How strong is the evidence?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/rates-risk-screening.html"><span class="bk-toc-n">5</span>Rates, risk and screening tests</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>You stand in a wood with an app that knows bird calls. It flags 95% of the calls of a rare warbler, and just 4% of the calls of other birds. Now it flags one. Did you hear the warbler? Most people say, "almost surely." In this wood, where 2% of the calls are of that warbler, the answer is about one in three.</p>
+
+<h2 id="count-it-out">Count it out</h2>
+<p>Take 1,000 recordings. 20 are of the rare warbler, and the app flags 19 of them. 980 are of other birds, and it flags 4% of those, which is 39. So there are 58 flagged recordings, and 19 of them are the warbler: <math class="bst-m"><semantics><mrow><mfrac><mn>19</mn><mn>58</mn></mfrac><mo>=</mo><mn>0.33</mn></mrow><annotation encoding="application/x-tex">\frac{19}{58} = 0.33</annotation></semantics></math>.</p>
+<figure id="fig-dots"  class="bst-figure"><div class="bst-figimg" data-fig="warbler-app-dots"><img src="../figures/warbler-app-dots.svg" alt="A field of 1,000 dots, one for each recording. 20 are of the rare warbler: 19 are flagged and 1 is missed. 980 are of other birds: 39 of them are flagged by mistake and the rest are gray. Of the 58 flagged recordings, 19 are rare, which is 0.33." width="640" height="579" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The gray crowd is so large that a small share of it outnumbers the warblers. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Whole counts like these are called <b><span class="gl" tabindex="0" data-c="natural-frequencies">natural frequencies</span></b>. They carry the same information as the <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probabilities</a>, and people make far fewer errors with them.</p>
+
+<h2 id="bayes-theorem">Bayes' theorem</h2>
+<p>What you knew was P(flag | rare). What you wanted was P(rare | flag). <b><span class="gl" tabindex="0" data-c="bayes-theorem">Bayes' theorem</span></b> turns the condition around:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>A</mtext><mo>|</mo><mtext>B</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>A</mtext><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>B</mtext><mo>|</mo><mtext>A</mtext><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>B</mtext><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(\text{A} \mid \text{B}) = \frac{P(\text{A}) \times P(\text{B} \mid \text{A})}{P(\text{B})}</annotation></semantics></math></p>
+<p>The top is one path of a <a class="gl" href="../notes/conditional-probability-trees.html" data-c="probability-tree">probability tree</a>: A and then B. The bottom is the sum of all paths that end in B. So the rule contains nothing new. It says: of all the ways to get this evidence, what share runs through A? If there are just two possibilities, A and not A, the bottom is written out like this:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>B</mtext><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>A</mtext><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>B</mtext><mo>|</mo><mtext>A</mtext><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>not A</mtext><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>B</mtext><mo>|</mo><mtext>not A</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{B}) = P(\text{A}) \times P(\text{B} \mid \text{A}) + P(\text{not A}) \times P(\text{B} \mid \text{not A})</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: the formula and the count.</b> 5% of the apples in a store room have a rotten core. A sniffing sensor beeps for 80% of those and for 10% of the sound ones. It beeps. What is the chance of a rotten core?</p>
+<p><b>1. Top:</b> <math class="bst-m"><semantics><mrow><mn>0.05</mn><mo>×</mo><mn>0.80</mn><mo>=</mo><mn>0.040</mn></mrow><annotation encoding="application/x-tex">0.05 \times 0.80 = 0.040</annotation></semantics></math>.</p>
+<p><b>2. Other path:</b> <math class="bst-m"><semantics><mrow><mn>0.95</mn><mo>×</mo><mn>0.10</mn><mo>=</mo><mn>0.095</mn></mrow><annotation encoding="application/x-tex">0.95 \times 0.10 = 0.095</annotation></semantics></math>.</p>
+<p><b>3. Divide:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>0.040</mn><mrow><mn>0.040</mn><mo>+</mo><mn>0.095</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{0.040}{0.040 + 0.095}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>0.040</mn><mn>0.135</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.040}{0.135}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">= 0.30</annotation></semantics></math>.</p>
+<p><b>4. Check with 1,000 apples:</b> 50 are rotten and 40 of them beep. 950 are sound and 95 of them beep. <math class="bst-m"><semantics><mrow><mfrac><mn>40</mn><mn>135</mn></mfrac><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">\frac{40}{135} = 0.30</annotation></semantics></math>.</p>
+<p><b>5. And if it stays silent?</b> 10 rotten and 855 sound apples are silent: <math class="bst-m"><semantics><mrow><mfrac><mn>10</mn><mn>865</mn></mfrac><mo>=</mo><mn>0.012</mn></mrow><annotation encoding="application/x-tex">\frac{10}{865} = 0.012</annotation></semantics></math>. So a silent sensor brings the chance down from 5% to about 1%.</p>
+</div>
+
+<h2 id="before-and-after">Before and after</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="prior-probability">prior probability</span></b> is how likely something is before the evidence. The <b><span class="gl" tabindex="0" data-c="posterior-probability">posterior probability</span></b> is how likely it is after. For the apples, the beep moved it from 0.05 to 0.30. That is a big step, and it is still well below one half.</p>
+<p>The next piece of evidence starts where the last one ended. The posterior of today is the prior of tomorrow.</p>
+<figure id="fig-rivers"  class="bst-figure"><div class="bst-figimg" data-fig="trout-river-update"><img src="../figures/trout-river-update.svg" alt="Three bars, each split into three rivers. Before any marker: Ash 0.20, Birch 0.30, Cedar 0.50. After one marker: Ash 0.52, Birch 0.26, Cedar 0.22. After two markers: Ash 0.81, Birch 0.13, Cedar 0.06." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A trout from a bay with fish of three rivers. The marker is common in the Ash and rare in the others. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three possible sources.</b> A pollen grain on a coat comes from pine (0.5 of the grains in the air), birch (0.4) or yew (0.1). A quick stain turns 10% of pine, 20% of birch and 90% of yew grains blue. This grain turns blue. Where is it from?</p>
+<p><b>1. Paths:</b> pine <math class="bst-m"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.1</mn><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">0.5 \times 0.1 = 0.05</annotation></semantics></math>, birch <math class="bst-m"><semantics><mrow><mn>0.4</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">0.4 \times 0.2 = 0.08</annotation></semantics></math>, yew <math class="bst-m"><semantics><mrow><mn>0.1</mn><mo>×</mo><mn>0.9</mn><mo>=</mo><mn>0.09</mn></mrow><annotation encoding="application/x-tex">0.1 \times 0.9 = 0.09</annotation></semantics></math>.</p>
+<p><b>2. Sum:</b> 0.22 of all grains turn blue.</p>
+<p><b>3. Divide each:</b> pine 0.23, birch 0.36, yew 0.41.</p>
+<p><b>4. Check:</b> they add to 1. Yew went from last to first, and still more likely than not the grain is <i>not</i> yew.</p>
+</div>
+
+<h2 id="the-base-rate">The base rate</h2>
+<p>How common a thing is to begin with is its <b><span class="gl" tabindex="0" data-c="base-rate">base rate</span></b>. It is the prior for a case about which you know nothing else. Leaving it out is one of the most common errors in reasoning, among experts too.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Share of diseased oaks in the wood</th><th>Diseased, given a positive test</th></tr></thead>
+<tbody>
+<tr><th>2 in 100</th><td>0.30</td></tr>
+<tr><th>20 in 100</th><td>0.84</td></tr>
+<tr><th>50 in 100</th><td>0.96</td></tr>
+</tbody>
+</table></div>
+<p>The test is the same in all three rows: positive in 85% of diseased and 4% of healthy trees. The next chapter applies this to medical tests, where it matters a great deal.</p>
+<p>The same error turns up in court. If a DNA profile fits 1 person in 5,000, then P(fit | innocent) is 1 in 5,000. That is not P(innocent | fit). In a city of 300,000, about 60 people fit by chance. The profile alone does not tell you which of them was there.</p>
+
+<h2 id="how-strong-is-the-evidence">How strong is the evidence?</h2>
+<p>Compare how likely the evidence is if A is true with how likely it is if A is false. For the bird app that is 0.95 against 0.04, so a flag is strong evidence. If the two numbers are equal, the evidence is worth nothing, however impressive it sounds. "Nine in ten sick trees have green leaves" says little when nine in ten healthy trees do as well.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking P(evidence | cause) for the answer.</b> Say the group: "among all flagged calls", not "among all warblers".</li>
+<li><b>Leaving the false alarms out of the bottom.</b> The bottom is everything that shows the evidence.</li>
+<li><b>Using a base rate from another place.</b> The share in this wood counts, not the share in the country.</li>
+<li><b>Stopping at "unlikely, so forget it".</b> From 0.02 to 0.33 is a good reason to listen again.</li>
+<li><b>Multiplying linked evidence.</b> Two apps built from the same recordings make the same mistakes. Their second opinion is not a new one.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:bayes-rule-events">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="conditional-probability-trees.html"><span>&larr; Previous topic</span><b>Conditional probability and probability trees</b></a><a class="tb-chapter-link next" href="prevalence-incidence.html"><span>Next topic &rarr;</span><b>Prevalence and incidence</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/bayes-rule-events.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:bayes-rule-events">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

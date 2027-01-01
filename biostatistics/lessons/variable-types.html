@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Types of variables and… — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="Decide what one row stands for, then classify each column. Categorical variables are nominal or ordinal, and numerical variables are discrete or continuous.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/variable-types.html">
+<meta property="og:title" content="Types of variables and… — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="Decide what one row stands for, then classify each column. Categorical variables are nominal or ordinal, and numerical variables are discrete or continuous.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/variable-types.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/variable-types.html#lesson",
+      "name": "Types of variables and data tables",
+      "url": "https://levlprep.com/biostatistics/lessons/variable-types.html",
+      "description": "Decide what one row stands for, then classify each column. Categorical variables are nominal or ordinal, and numerical variables are discrete or continuous.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "observational unit"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "categorical variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "nominal variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "ordinal variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "numerical variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "discrete variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "continuous variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "explanatory variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "response variable"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data and samples",
+          "item": "https://levlprep.com/biostatistics/chapters/data-samples.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Types of variables and data tables",
+          "item": "https://levlprep.com/biostatistics/lessons/variable-types.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="variable-types" data-unit="data-samples">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/data-samples.html">Data and samples</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Types of variables and data tables</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/populations-parameters.html" data-toc-t="populations-parameters"><span class="tb-toc-tick"></span>Populations, samples, parameters and statistics</a><a class="tb-toc-topic on" href="../lessons/variable-types.html" data-toc-t="variable-types" aria-current="page"><span class="tb-toc-tick"></span>Types of variables and data tables</a><a class="tb-toc-topic" href="../lessons/sampling-methods.html" data-toc-t="sampling-methods"><span class="tb-toc-tick"></span>Random sampling and other sampling methods</a><a class="tb-toc-topic" href="../lessons/sampling-bias-error.html" data-toc-t="sampling-bias-error"><span class="tb-toc-tick"></span>Sampling bias, sampling error and precision</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Random sampling and other sampling methods" data-next-unit="data-samples" data-next-free="1">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 1 · Topic 1.2</div>
+    <h1>Types of variables and data tables</h1>
+    <p class="lede">Decide what one row stands for, then classify each column.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Explain a concept</span><span class="bst-tag">Interpret data and output</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 1 · Data and samples</p>
+    <p class="bst-ls-links"><a href="../chapters/data-samples.html">&larr; Back to the chapter</a><a href="../notes/variable-types.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A spreadsheet from a clinic says that the average blood type is 2.3. The computer made no mistake. Somebody stored the types as 1, 2, 3 and 4, and nobody asked what kind of variable it was.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/populations-parameters.html">Populations, samples, parameters and statistics</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="variable-types-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> Fifty of 40,000 trout are weighed. What are the 50 trout?</p><ol class="bst-opts"><li>The sample</li><li>The population</li><li>The parameter</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The sample is the part that is measured.</p><ul><li><b>Correct:</b> The sample: </li><li>The population: </li><li>The parameter: </li></ul></details></div><div class="bst-q" data-qid="variable-types-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> The average of those 50 weights is a...</p><ol class="bst-opts"><li>statistic</li><li>parameter</li><li>census</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>It describes the sample, so it is a statistic.</p><ul><li><b>Correct:</b> statistic: </li><li>parameter: </li><li>census: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="variable-types-one-plant"><img src="../figures/variable-types-one-plant.svg" alt="Four rows. Nominal, flower color: purple, white and red flowers, with no order. Ordinal, leaf damage: a leaf with no holes, one with light damage and one with heavy damage. Discrete, seeds in a pod: pods with 2, 3, 4 and 5 seeds. Continuous, stem height: a stem along a ruler, ending at 7.35 cm, between the marks." width="640" height="563" loading="lazy" decoding="async"></div><figcaption>The same plant gives all four kinds. The kind depends on what you record. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">You decide what one row stands for</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">that is the <span class="gl" tabindex="0" data-c="observational-unit">observational unit</span></span></li><li><span class="bst-cause">You record something about each unit</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">each thing you record is a variable, with its own column</span></li><li><span class="bst-cause">You ask what values it can take</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">groups make it categorical, amounts make it numerical</span></li><li><span class="bst-cause">The type is known</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you know which graphs, summaries and tests make sense</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>Categorical: <b><span class="gl" tabindex="0" data-c="nominal-variable">nominal</span></b> (no order) or <b><span class="gl" tabindex="0" data-c="ordinal-variable">ordinal</span></b> (in order). Numerical: <b><span class="gl" tabindex="0" data-c="discrete-variable">discrete</span></b> (counts) or <b><span class="gl" tabindex="0" data-c="continuous-variable">continuous</span></b> (any value in a range).</li><li>Digits do not make a variable numerical. Ask whether a difference between two values means anything.</li><li>The <b>explanatory</b> variable helps to explain the <b>response</b> variable. The question decides which is which.</li><li>In a data table, one row is one observation and one column is one variable. Missing values are marked, never typed as 0.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> The inhaler brands are coded 1, 2 and 3, so inhaler is a <span class="gl" tabindex="0" data-c="numerical-variable">numerical variable</span>.</p><p class="bst-right"><b>What actually happens:</b> The codes are names written in digits. Inhaler is nominal, and its average means nothing.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-variable-types-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What makes a variable continuous?</p><ol class="bst-opts"><li>It is measured again and again over time</li><li>Its values are written as whole numbers</li><li>It can take any value within a range</li><li>Its groups come in a natural order</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Measured amounts such as length, mass, time and concentration are continuous. Counts are discrete.</p><ul><li>It is measured again and again over time: How often it is measured does not matter. Think of the values it can take.</li><li>Its values are written as whole numbers: Whole numbers with nothing between them point to a discrete variable.</li><li><b>Correct:</b> It can take any value within a range: Right: between any two lengths there is another possible length.</li><li>Its groups come in a natural order: That describes an ordinal variable.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="variable-types-s1" aria-labelledby="stim-variable-types-s1"><p class="bst-stim-k">Data</p><h3 id="stim-variable-types-s1">Visits to an asthma clinic</h3><div class="bst-stim-text">Each row is one visit. Inhalers are coded 1, 2 and 3 for three brands. A peak flow of 999 means that it was not measured.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Five clinic visits (invented data for practice)"><table class="bst-data"><caption>Five clinic visits (invented data for practice)</caption><thead><tr><th scope="col">Visit</th><th scope="col">Patient</th><th scope="col">Inhaler</th><th scope="col">Attacks last month</th><th scope="col">Peak flow (L/min)</th><th scope="col">Asthma control</th></tr></thead><tbody><tr><th scope="row">1</th><td>P03</td><td>2</td><td>1</td><td>420</td><td>good</td></tr><tr><th scope="row">2</th><td>P07</td><td>1</td><td>6</td><td>999</td><td>poor</td></tr><tr><th scope="row">3</th><td>P11</td><td>3</td><td>0</td><td>385</td><td>good</td></tr><tr><th scope="row">4</th><td>P07</td><td>1</td><td>4</td><td>310</td><td>partial</td></tr><tr><th scope="row">5</th><td>P15</td><td>2</td><td>2</td><td>365</td><td>partial</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-variable-types-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What is the observational unit in this table?</p><ol class="bst-opts"><li>A visit to the clinic</li><li>A patient of the clinic</li><li>A month of treatment</li><li>An attack of asthma</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Ask what one row stands for. If a patient can appear twice, five rows are not five patients.</p><ul><li><b>Correct:</b> A visit to the clinic: Right: each row is one visit. Patient P07 has two rows.</li><li>A patient of the clinic: Patient P07 appears twice, so a row is not a patient.</li><li>A month of treatment: Attacks are counted over a month, but no row stands for a month.</li><li>An attack of asthma: Attacks are counted inside a row. They do not have rows.</li></ul></details></div><div class="bst-q" data-qid="bst-variable-types-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What is the average peak flow of the visits where it was measured, in L/min?</p><p class="bst-small">Type a number, then its unit (L/min).</p><details class="bst-q-key"><summary>Show the answer</summary><p>Leave out the 999, which stands for "not measured": <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>420</mn><mo>+</mo><mn>385</mn><mo>+</mo><mn>310</mn><mo>+</mo><mn>365</mn></mrow><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{420 + 385 + 310 + 365}{4}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1480</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1480}{4}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>370</mn></mrow><annotation encoding="application/x-tex">= 370</annotation></semantics></math> L/min.</p><ul><li>Answer: 370 L/min</li></ul></details></div><div class="bst-q" data-qid="bst-variable-types-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> The average of the Inhaler column is 1.8. What does it tell you?</p><ol class="bst-opts"><li>The typical visit used about 1.8 inhalers</li><li>Brand 2 is a little stronger than brand 1</li><li>Most of the patients used the second brand</li><li>It tells you nothing about the inhalers</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A number can be a name in disguise. Test it: would an average or a difference mean anything?</p><ul><li>The typical visit used about 1.8 inhalers: The codes name brands. They do not count inhalers.</li><li>Brand 2 is a little stronger than brand 1: The numbers 1, 2 and 3 were handed out as names, with no order.</li><li>Most of the patients used the second brand: Two of the five visits used brand 2.</li><li><b>Correct:</b> It tells you nothing about the inhalers: Right: the numbers are labels, so arithmetic on them has no meaning.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="variable-types-s2" aria-labelledby="stim-variable-types-s2"><p class="bst-stim-k">Data</p><h3 id="stim-variable-types-s2">Tadpoles and fish</h3><div class="bst-stim-text">A team asks whether fish in a pond go with fewer tadpoles. They visit six ponds, count tadpoles inside a frame on the bottom, and score how much of the bank is covered by plants.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Six ponds (invented data for practice)"><table class="bst-data"><caption>Six ponds (invented data for practice)</caption><thead><tr><th scope="col">Pond</th><th scope="col">Fish</th><th scope="col">Bank cover</th><th scope="col">Area sampled (m<sup>2</sup>)</th><th scope="col">Tadpoles counted</th></tr></thead><tbody><tr><th scope="row">Alder</th><td>no</td><td>high</td><td>3.5</td><td>84</td></tr><tr><th scope="row">Birch</th><td>yes</td><td>low</td><td>2.0</td><td>6</td></tr><tr><th scope="row">Cedar</th><td>no</td><td>medium</td><td>4.0</td><td>72</td></tr><tr><th scope="row">Dogwood</th><td>yes</td><td>medium</td><td>2.5</td><td>15</td></tr><tr><th scope="row">Elm</th><td>yes</td><td>high</td><td>3.0</td><td>24</td></tr><tr><th scope="row">Fern</th><td>no</td><td>low</td><td>1.5</td><td>27</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-variable-types-8"><p class="bst-q-stem"><span class="bst-q-n">5.</span> Which pond had the most tadpoles for its area?</p><ol class="bst-opts"><li>Alder, with 24 per square meter</li><li>Fern, because its frame was the smallest</li><li>Cedar, because its frame was the largest</li><li>Elm, with 24 tadpoles in the frame</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A new variable made from two others, such as a count per area, often answers the question better than either one alone.</p><ul><li><b>Correct:</b> Alder, with 24 per square meter: Right: 84/3.5 = 24. Next come Cedar and Fern, with 18 each.</li><li>Fern, because its frame was the smallest: Fern had 27/1.5 = 18 per square meter.</li><li>Cedar, because its frame was the largest: Cedar had 72/4.0 = 18 per square meter.</li><li>Elm, with 24 tadpoles in the frame: 24 is the count at Elm. For 3.0 square meters that is 8 per square meter.</li></ul></details></div></div><div class="bst-q" data-qid="bst-variable-types-14"><p class="bst-q-stem"><span class="bst-q-n">6.</span> Which of these variables are continuous? Select all that apply.</p><ol class="bst-opts"><li>Number of eggs in a nest</li><li>Time for a wound to close</li><li>Stage of a cancer (I, II, III or IV)</li><li>Concentration of glucose in blood</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Ask whether a value between two values is possible. There is no 4.5th egg, but there is a time between 4 and 5 days.</p><ul><li>Number of eggs in a nest: Eggs are counted, so it is discrete.</li><li><b>Correct:</b> Time for a wound to close: Right: time can take any value in a range.</li><li>Stage of a cancer (I, II, III or IV): These are groups in order, so it is ordinal.</li><li><b>Correct:</b> Concentration of glucose in blood: Right: it is a measured amount, even when the meter shows whole numbers.</li></ul></details></div><div class="bst-q" data-qid="bst-variable-types-15"><p class="bst-q-stem"><span class="bst-q-n">7.</span> Four variables are stored as numbers. For which of them does a difference between two values make sense? Select all that apply.</p><ol class="bst-opts"><li>Hospital room number</li><li>Pain score, where 1 is mild, 2 is moderate and 3 is severe</li><li>Number of beats of the heart in one minute</li><li>Site code, where 1 is Lima and 2 is Oslo</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Arithmetic needs a numerical variable. Being written in digits is not enough.</p><ul><li>Hospital room number: Room 310 minus room 305 is not five of anything. It is a label.</li><li>Pain score, where 1 is mild, 2 is moderate and 3 is severe: The order is real, but nobody knows whether 1 to 2 is the same step as 2 to 3.</li><li><b>Correct:</b> Number of beats of the heart in one minute: Right: 80 beats is 10 more than 70 beats.</li><li>Site code, where 1 is Lima and 2 is Oslo: The codes are names of places.</li></ul></details></div><div class="bst-q" data-qid="bst-variable-types-18"><p class="bst-q-stem"><span class="bst-q-n">8.</span> A study asks whether the hours a nurse worked in a shift help to explain the number of charting errors. Complete the statement.</p><p class="bst-small">Fill in each blank.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Role comes from the question. Type comes from the values.</p><ul><li>A complete answer: Hours worked is the explanatory variable, and it is continuous. The number of errors is discrete.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Decide what one row stands for, then classify each column. Categorical variables are nominal or ordinal, and numerical variables are discrete or continuous. The <span class="gl" tabindex="0" data-c="explanatory-variable">explanatory variable</span> helps to explain the <span class="gl" tabindex="0" data-c="response-variable">response variable</span>. Keep one observation in a row and one variable in a column, and mark missing values as missing.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="sampling-methods.html">Random sampling and other sampling methods &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/populations-parameters.html">Back: Populations, samples, parameters and statistics (1.1)</a></li><li><a href="sampling-methods.html">Next: Random sampling and other sampling methods (1.3)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="sampling-methods.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:variable-types">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"variable-types","unit":"data-samples","free":true,"prereq":[{"id":"variable-types-pre-1","type":"single","unit":"data-samples","topic":"variable-types","q":"Fifty of 40,000 trout are weighed. What are the 50 trout?","options":["The sample","The population","The parameter"],"correct":0,"why":{"correct":"The sample is the part that is measured.","options":["","",""]},"reviewHref":"../notes/populations-parameters.html","reviewTitle":"Populations, samples, parameters and statistics"},{"id":"variable-types-pre-2","type":"single","unit":"data-samples","topic":"variable-types","q":"The average of those 50 weights is a...","options":["statistic","parameter","census"],"correct":0,"why":{"correct":"It describes the sample, so it is a statistic.","options":["","",""]},"reviewHref":"../notes/populations-parameters.html","reviewTitle":"Populations, samples, parameters and statistics"}],"check":[{"id":"bst-variable-types-1","type":"single","unit":"data-samples","topic":"variable-types","practice":"1","level":"recall","diff":1,"q":"What makes a variable continuous?","options":["It is measured again and again over time","Its values are written as whole numbers","It can take any value within a range","Its groups come in a natural order"],"correct":2,"why":{"correct":"Measured amounts such as length, mass, time and concentration are continuous. Counts are discrete.","options":["How often it is measured does not matter. Think of the values it can take.","Whole numbers with nothing between them point to a discrete variable.","Right: between any two lengths there is another possible length.","That describes an ordinal variable."]}},{"id":"bst-variable-types-2","type":"single","unit":"data-samples","topic":"variable-types","practice":"5","level":"apply","diff":2,"stimulus":"variable-types-s1","q":"What is the observational unit in this table?","options":["A visit to the clinic","A patient of the clinic","A month of treatment","An attack of asthma"],"correct":0,"why":{"correct":"Ask what one row stands for. If a patient can appear twice, five rows are not five patients.","options":["Right: each row is one visit. Patient P07 has two rows.","Patient P07 appears twice, so a row is not a patient.","Attacks are counted over a month, but no row stands for a month.","Attacks are counted inside a row. They do not have rows."]}},{"id":"bst-variable-types-3","type":"numeric","unit":"data-samples","topic":"variable-types","practice":"2","level":"apply","diff":2,"stimulus":"variable-types-s1","q":"What is the average peak flow of the visits where it was measured, in L/min?","numeric":{"from":{"fn":"mean","args":[[420,385,310,365]]},"prob":false,"unit":"L/min","askUnit":false,"tol":1,"mistakes":[{"from":{"fn":"mean","args":[[420,999,385,310,365]]},"why":"You counted the code 999 as a real reading. It marks a missing value.","value":495.8},{"from":{"fn":"div","args":[1480,5]},"why":"You added the four readings but divided by five visits. One visit has no reading.","value":296}],"answer":370},"why":{"correct":"Leave out the 999, which stands for \"not measured\": \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>420\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>385\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>310\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>365\u003c/mn>\u003c/mrow>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{420 + 385 + 310 + 365}{4}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmfrac>\u003cmn>1480\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= \\frac{1480}{4}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>370\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 370\u003c/annotation>\u003c/semantics>\u003c/math> L/min."}},{"id":"bst-variable-types-4","type":"single","unit":"data-samples","topic":"variable-types","practice":"5","level":"apply","diff":2,"stimulus":"variable-types-s1","q":"The average of the Inhaler column is 1.8. What does it tell you?","options":["The typical visit used about 1.8 inhalers","Brand 2 is a little stronger than brand 1","Most of the patients used the second brand","It tells you nothing about the inhalers"],"correct":3,"why":{"correct":"A number can be a name in disguise. Test it: would an average or a difference mean anything?","options":["The codes name brands. They do not count inhalers.","The numbers 1, 2 and 3 were handed out as names, with no order.","Two of the five visits used brand 2.","Right: the numbers are labels, so arithmetic on them has no meaning."]}},{"id":"bst-variable-types-8","type":"single","unit":"data-samples","topic":"variable-types","practice":"5","level":"analyze","diff":2,"stimulus":"variable-types-s2","q":"Which pond had the most tadpoles for its area?","options":["Alder, with 24 per square meter","Fern, because its frame was the smallest","Cedar, because its frame was the largest","Elm, with 24 tadpoles in the frame"],"correct":0,"why":{"correct":"A new variable made from two others, such as a count per area, often answers the question better than either one alone.","options":["Right: 84/3.5 = 24. Next come Cedar and Fern, with 18 each.","Fern had 27/1.5 = 18 per square meter.","Cedar had 72/4.0 = 18 per square meter.","24 is the count at Elm. For 3.0 square meters that is 8 per square meter."]}},{"id":"bst-variable-types-14","type":"multi","unit":"data-samples","topic":"variable-types","practice":"1","level":"apply","diff":1,"q":"Which of these variables are continuous? Select all that apply.","options":["Number of eggs in a nest","Time for a wound to close","Stage of a cancer (I, II, III or IV)","Concentration of glucose in blood"],"correct":[1,3],"why":{"correct":"Ask whether a value between two values is possible. There is no 4.5th egg, but there is a time between 4 and 5 days.","options":["Eggs are counted, so it is discrete.","Right: time can take any value in a range.","These are groups in order, so it is ordinal.","Right: it is a measured amount, even when the meter shows whole numbers."]}},{"id":"bst-variable-types-15","type":"multi","unit":"data-samples","topic":"variable-types","practice":"1","level":"analyze","diff":2,"q":"Four variables are stored as numbers. For which of them does a difference between two values make sense? Select all that apply.","options":["Hospital room number","Pain score, where 1 is mild, 2 is moderate and 3 is severe","Number of beats of the heart in one minute","Site code, where 1 is Lima and 2 is Oslo"],"correct":[2],"why":{"correct":"Arithmetic needs a numerical variable. Being written in digits is not enough.","options":["Room 310 minus room 305 is not five of anything. It is a label.","The order is real, but nobody knows whether 1 to 2 is the same step as 2 to 3.","Right: 80 beats is 10 more than 70 beats.","The codes are names of places."]}},{"id":"bst-variable-types-18","type":"specific","unit":"data-samples","topic":"variable-types","practice":"3","level":"apply","diff":2,"q":"A study asks whether the hours a nurse worked in a shift help to explain the number of charting errors. Complete the statement.","specific":{"frame":"Hours worked is the ___ variable, and it is ___. The number of errors is ___.","slots":{"a":{"label":"Role","options":["explanatory","response"],"correct":0,"why":{"1":"The response is the result to be explained, the errors."}},"b":{"label":"Type of hours","options":["continuous","discrete","nominal"],"correct":0,"why":{"1":"A shift can last 8.25 hours, so values in between exist.","2":"Hours are amounts, not names."}},"c":{"label":"Type of errors","options":["discrete","continuous","ordinal"],"correct":0,"why":{"1":"Errors are counted: 0, 1, 2, 3.","2":"Errors are counted, so 4 is twice as many as 2."}}},"model":"Hours worked is the explanatory variable, and it is continuous. The number of errors is discrete."},"why":{"correct":"Role comes from the question. Type comes from the values."}}],"stimuli":{"variable-types-s1":{"kind":"quantitative","title":"Visits to an asthma clinic","html":"\u003cdiv class=\"bst-stim-text\">Each row is one visit. Inhalers are coded 1, 2 and 3 for three brands. A peak flow of 999 means that it was not measured.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Five clinic visits (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Five clinic visits (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Visit\u003c/th>\u003cth scope=\"col\">Patient\u003c/th>\u003cth scope=\"col\">Inhaler\u003c/th>\u003cth scope=\"col\">Attacks last month\u003c/th>\u003cth scope=\"col\">Peak flow (L/min)\u003c/th>\u003cth scope=\"col\">Asthma control\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>P03\u003c/td>\u003ctd>2\u003c/td>\u003ctd>1\u003c/td>\u003ctd>420\u003c/td>\u003ctd>good\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>P07\u003c/td>\u003ctd>1\u003c/td>\u003ctd>6\u003c/td>\u003ctd>999\u003c/td>\u003ctd>poor\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>P11\u003c/td>\u003ctd>3\u003c/td>\u003ctd>0\u003c/td>\u003ctd>385\u003c/td>\u003ctd>good\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>P07\u003c/td>\u003ctd>1\u003c/td>\u003ctd>4\u003c/td>\u003ctd>310\u003c/td>\u003ctd>partial\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>P15\u003c/td>\u003ctd>2\u003c/td>\u003ctd>2\u003c/td>\u003ctd>365\u003c/td>\u003ctd>partial\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"variable-types-s2":{"kind":"quantitative","title":"Tadpoles and fish","html":"\u003cdiv class=\"bst-stim-text\">A team asks whether fish in a pond go with fewer tadpoles. They visit six ponds, count tadpoles inside a frame on the bottom, and score how much of the bank is covered by plants.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Six ponds (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Six ponds (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Pond\u003c/th>\u003cth scope=\"col\">Fish\u003c/th>\u003cth scope=\"col\">Bank cover\u003c/th>\u003cth scope=\"col\">Area sampled (m\u003csup>2\u003c/sup>)\u003c/th>\u003cth scope=\"col\">Tadpoles counted\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Alder\u003c/th>\u003ctd>no\u003c/td>\u003ctd>high\u003c/td>\u003ctd>3.5\u003c/td>\u003ctd>84\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Birch\u003c/th>\u003ctd>yes\u003c/td>\u003ctd>low\u003c/td>\u003ctd>2.0\u003c/td>\u003ctd>6\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Cedar\u003c/th>\u003ctd>no\u003c/td>\u003ctd>medium\u003c/td>\u003ctd>4.0\u003c/td>\u003ctd>72\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Dogwood\u003c/th>\u003ctd>yes\u003c/td>\u003ctd>medium\u003c/td>\u003ctd>2.5\u003c/td>\u003ctd>15\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Elm\u003c/th>\u003ctd>yes\u003c/td>\u003ctd>high\u003c/td>\u003ctd>3.0\u003c/td>\u003ctd>24\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Fern\u003c/th>\u003ctd>no\u003c/td>\u003ctd>low\u003c/td>\u003ctd>1.5\u003c/td>\u003ctd>27\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why ANOVA compares variances — Biostatistics | LevlPrep</title>
+<meta name="description" content="ANOVA asks one question about several means: are they all equal in the population?">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/anova-idea.html">
+<meta property="og:title" content="Why ANOVA compares variances — Biostatistics | LevlPrep">
+<meta property="og:description" content="ANOVA asks one question about several means: are they all equal in the population?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/anova-idea.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/anova-idea.html#lesson",
+      "name": "Why ANOVA compares variances",
+      "url": "https://levlprep.com/biostatistics/lessons/anova-idea.html",
+      "description": "ANOVA asks one question about several means: are they all equal in the population?",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "analysis of variance"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "grand mean"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "variation within groups"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "variation between groups"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "F ratio (in ANOVA)"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Analysis of variance",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-one-way.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Why ANOVA compares variances",
+          "item": "https://levlprep.com/biostatistics/lessons/anova-idea.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="anova-idea" data-unit="anova-one-way">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-one-way.html">Analysis of variance</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Why ANOVA compares variances</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/anova-idea.html" data-toc-t="anova-idea" aria-current="page"><span class="tb-toc-tick"></span>Why ANOVA compares variances</a><a class="tb-toc-topic" href="../lessons/anova-table-f.html" data-toc-t="anova-table-f"><span class="tb-toc-tick"></span>The one-way ANOVA table and F-test</a><a class="tb-toc-topic" href="../lessons/anova-assumptions.html" data-toc-t="anova-assumptions"><span class="tb-toc-tick"></span>ANOVA assumptions and how much is explained</a><a class="tb-toc-topic" href="../lessons/multiple-testing.html" data-toc-t="multiple-testing"><span class="tb-toc-tick"></span>Multiple testing: Bonferroni, Holm and false discovery rate</a><a class="tb-toc-topic" href="../lessons/post-hoc-planned.html" data-toc-t="post-hoc-planned"><span class="tb-toc-tick"></span>Post hoc tests, Tukey and planned comparisons</a><a class="tb-toc-topic" href="../lessons/kruskal-wallis.html" data-toc-t="kruskal-wallis"><span class="tb-toc-tick"></span>The Kruskal-Wallis test</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="The one-way ANOVA table and F-test" data-next-unit="anova-one-way">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 12 · Topic 12.1</div>
+    <h1>Why ANOVA compares variances</h1>
+    <p class="lede">ANOVA asks one question about several means: are they all equal in the population?</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Explain a concept</span><span class="bst-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 12 · Analysis of variance</p>
+    <p class="bst-ls-links"><a href="../chapters/anova-one-way.html">&larr; Back to the chapter</a><a href="../notes/anova-idea.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">Gardeners swear by copper, gravel or crushed eggshell to slow slugs down. Time four slugs on each, and the three means will differ. They would differ even if all three barriers were equally useless. How can you tell?</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/mean-median-mode.html">Mean, median and mode</a></li><li><a href="../notes/standard-deviation-variance.html">Standard deviation, variance and coefficient of variation</a></li><li><a href="../notes/null-alternative.html">Null and alternative hypotheses, one-sided and two-sided</a></li><li><a href="../notes/significance-critical-values.html">Significance levels and critical values</a></li><li><a href="../notes/two-sample-t-pooled.html">The two-sample t-test</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="anova-idea-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does the variance of a sample measure?</p><ol class="bst-opts"><li>How far the values scatter around their mean</li><li>How far the mean lies from zero</li><li>How many values there are</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>It is the sum of squared distances from the mean, divided by n − 1.</p><ul><li><b>Correct:</b> How far the values scatter around their mean: </li><li>How far the mean lies from zero: </li><li>How many values there are: </li></ul></details></div><div class="bst-q" data-qid="anova-idea-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What does a two-sample t-test compare?</p><ol class="bst-opts"><li>The means of two separate groups</li><li>The variances of two separate groups</li><li>Two measurements on each unit</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>ANOVA extends this to three or more groups.</p><ul><li><b>Correct:</b> The means of two separate groups: </li><li>The variances of two separate groups: </li><li>Two measurements on each unit: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="anova-idea-same-means"><img src="../figures/anova-idea-same-means.svg" alt="Two panels of dots show how many minutes slugs took to cross eggshell, gravel and copper. In both panels the group means are 6, 8 and 13 minutes. In the top panel the dots lie close to their means and the F ratio is 26. In the bottom panel the dots are spread widely and overlap, and the F ratio is 1.9." width="640" height="506" loading="lazy" decoding="async"></div><figcaption>The means are the same in both panels. Only the top one is strong evidence that the barriers differ. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">Units in one group differ from each other</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you can see how large ordinary chance scatter is</span></li><li><span class="bst-cause">Chance scatter also moves the group means</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the means differ a little even if no treatment works</span></li><li><span class="bst-cause">A real effect pushes some means apart</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the means spread out more than the scatter predicts</span></li><li><span class="bst-cause">You divide the spread of the means by the scatter</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">F is near 1 with no effect and tends to be larger with one</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li><math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math>: all <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> means are equal. <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">H_A</annotation></semantics></math>: at least one differs from another.</li><li><math class="bst-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mtext>variance estimated from the group means</mtext><mtext>variance estimated inside the groups</mtext></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\text{variance estimated from the group means}}{\text{variance estimated inside the groups}}</annotation></semantics></math></li><li>With equal groups of size <i>n</i>, the top is <i>n</i> times the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a> of the group means, and the bottom is the average of the group variances.</li><li>One <span class="gl" tabindex="0" data-c="analysis-of-variance">ANOVA</span> replaces many t-tests, each with its own risk of a false alarm.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> ANOVA tests whether the groups have different variances, as its name says.</p><p class="bst-right"><b>What actually happens:</b> ANOVA tests <b>means</b>. It compares two estimates of variance in order to do so.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-set"><section class="bst-stim" data-stim="anova-idea-s1" aria-labelledby="stim-anova-idea-s1"><p class="bst-stim-k">Data</p><h3 id="stim-anova-idea-s1">Goats and three kinds of hay</h3><div class="bst-stim-text">Nine goats are assigned at random to three kinds of hay, three goats for each kind. An observer counts how many times each goat chews in a minute.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Goats and three kinds of hay (invented data for practice)"><table class="bst-data"><caption>Goats and three kinds of hay (invented data for practice)</caption><thead><tr><th scope="col">Hay</th><th scope="col">Chews per minute</th><th scope="col">Mean</th><th scope="col">Variance</th></tr></thead><tbody><tr><th scope="row">Clover</th><td>12, 14, 16</td><td>14</td><td>4</td></tr><tr><th scope="row">Straw</th><td>17, 20, 23</td><td>20</td><td>9</td></tr><tr><th scope="row">Meadow</th><td>15, 17, 19</td><td>17</td><td>4</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-anova-idea-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> Estimate the variance of a single goat from the scatter inside the groups.</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The groups have equal sizes, so average the three variances: <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>4</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>4</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>5.67</mn></mrow><annotation encoding="application/x-tex">\frac{4 + 9 + 4}{3} = 5.67</annotation></semantics></math>.</p><ul><li>Answer: 5.667</li></ul></details></div><div class="bst-q" data-qid="bst-anova-idea-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> Now estimate the same variance from the three group means: the group size times the variance of the means. Write the setup, then give its value.</p><p class="bst-small">Type the setup, then the answer.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The grand mean is 17. The variance of the means is <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>9</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>0</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\frac{9 + 9 + 0}{2} = 9</annotation></semantics></math>. A mean of 3 goats varies one third as much as a single goat, so multiply by 3: 27.</p><ul><li>Setup: <math class="bst-m"><semantics><mrow><mn>3</mn><mo>×</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>14</mn><mo>−</mo><mn>17</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>20</mn><mo>−</mo><mn>17</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>17</mn><mo>−</mo><mn>17</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">3 \times \frac{(14 - 17)^{2} + (20 - 17)^{2} + (17 - 17)^{2}}{2}</annotation></semantics></math>; answer 27</li></ul></details></div><div class="bst-q" data-qid="bst-anova-idea-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What is the F ratio?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mn>27</mn><mn>5.67</mn></mfrac><mo>=</mo><mn>4.76</mn></mrow><annotation encoding="application/x-tex">F = \frac{27}{5.67} = 4.76</annotation></semantics></math>. The means are more spread out than the scatter inside the groups predicts.</p><ul><li>Answer: 4.765</li></ul></details></div><div class="bst-q" data-qid="bst-anova-idea-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> Suppose that hay has no effect on chewing at all. What value of F would you expect, roughly?</p><ol class="bst-opts"><li>About 0, because then the three sample means would be equal</li><li>About 1, because both estimates would then show plain chance scatter</li><li>About 3, because there are three kinds of hay in the study</li><li>About 4.76 again, because F does not depend on the hypothesis</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>If the null hypothesis is true, top and bottom estimate the same variance, so their ratio lands near 1.</p><ul><li>About 0, because then the three sample means would be equal: Sample means differ by chance even when the population means are the same.</li><li><b>Correct:</b> About 1, because both estimates would then show plain chance scatter: Right: with no effect, the means and the single goats both tell you about the same variance.</li><li>About 3, because there are three kinds of hay in the study: The number of groups does not set the typical value.</li><li>About 4.76 again, because F does not depend on the hypothesis: A value this large is unusual if hay has no effect.</li></ul></details></div></div><div class="bst-q" data-qid="bst-anova-idea-12"><p class="bst-q-stem"><span class="bst-q-n">5.</span> A study compares the mean sleep of patients on four hospital wards. What is the null hypothesis of the ANOVA?</p><ol class="bst-opts"><li>The four sample means are equal</li><li>At least one ward has a different population mean</li><li>The four population means are equal</li><li>The four population variances are different</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>One-way ANOVA tests whether all population means are equal.</p><ul><li>The four sample means are equal: Hypotheses are about populations, not samples.</li><li>At least one ward has a different population mean: That is the alternative hypothesis.</li><li><b>Correct:</b> The four population means are equal: Right: <math class="bst-m"><semantics><mrow><msub><mi>μ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>3</mn></msub><mo>=</mo><msub><mi>μ</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">\mu_1 = \mu_2 = \mu_3 = \mu_4</annotation></semantics></math>.</li><li>The four population variances are different: ANOVA uses variances, but its question is about means.</li></ul></details></div><div class="bst-q" data-qid="bst-anova-idea-14"><p class="bst-q-stem"><span class="bst-q-n">6.</span> Suppose that 15 tests are independent, all null hypotheses are true, and each test uses α = 0.05. What is the probability of at least one false alarm?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Use the at-least-one rule: <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.95</mn><mn>15</mn></msup><mo>=</mo><mn>0.54</mn></mrow><annotation encoding="application/x-tex">1 - 0.95^{15} = 0.54</annotation></semantics></math>. The 15 pairs of six groups share data, so they are not quite independent, but the risk is still far above 5%.</p><ul><li>Answer: 0.5367</li></ul></details></div><div class="bst-q" data-qid="bst-anova-idea-16"><p class="bst-q-stem"><span class="bst-q-n">7.</span> Lengths in an ANOVA are changed from cm to mm, so every value is multiplied by 10. What happens to F?</p><ol class="bst-opts"><li>It is multiplied by 10</li><li>It is multiplied by 100</li><li>It stays the same</li><li>It is divided by 10</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>F has no units, so it does not depend on the units of the data.</p><ul><li>It is multiplied by 10: Both variances change, and in the same way.</li><li>It is multiplied by 100: Each variance is multiplied by 100, but F is their ratio.</li><li><b>Correct:</b> It stays the same: Right: both variances are multiplied by 100, which cancels.</li><li>It is divided by 10: The top and the bottom grow by the same factor.</li></ul></details></div><div class="bst-q" data-qid="bst-anova-idea-17"><p class="bst-q-stem"><span class="bst-q-n">8.</span> An ANOVA of five groups of wild bees gives a small p-value. Complete the conclusion.</p><p class="bst-small">Fill in each blank.</p><details class="bst-q-key"><summary>Show the answer</summary><p>A one-way ANOVA answers one broad question: are all the means equal? Which ones differ is a second step.</p><ul><li>A complete answer: The data are evidence that at least one population mean differs from another. The test does not say which means differ.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">ANOVA asks one question about several means: are they all equal in the population? It compares the spread of the group means with the scatter inside the groups. If the ratio F is near 1, chance is enough to explain the gaps. If F is large, at least one mean probably differs. ANOVA does not tell you which one.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="anova-table-f.html">The one-way ANOVA table and F-test &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/significance-critical-values.html">Back: Significance levels and critical values (8.3)</a></li><li><a href="../notes/two-sample-t-pooled.html">Back: The two-sample t-test (9.3)</a></li><li><a href="anova-table-f.html">Next: The one-way ANOVA table and F-test (12.2)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="anova-table-f.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:anova-idea">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"anova-idea","unit":"anova-one-way","free":false,"prereq":[{"id":"anova-idea-pre-1","type":"single","unit":"anova-one-way","topic":"anova-idea","q":"What does the variance of a sample measure?","options":["How far the values scatter around their mean","How far the mean lies from zero","How many values there are"],"correct":0,"why":{"correct":"It is the sum of squared distances from the mean, divided by n − 1.","options":["","",""]},"reviewHref":"../notes/standard-deviation-variance.html","reviewTitle":"Standard deviation, variance and coefficient of variation"},{"id":"anova-idea-pre-2","type":"single","unit":"anova-one-way","topic":"anova-idea","q":"What does a two-sample t-test compare?","options":["The means of two separate groups","The variances of two separate groups","Two measurements on each unit"],"correct":0,"why":{"correct":"ANOVA extends this to three or more groups.","options":["","",""]},"reviewHref":"../notes/two-sample-t-pooled.html","reviewTitle":"The two-sample t-test"}],"check":[{"id":"bst-anova-idea-1","type":"numeric","unit":"anova-one-way","topic":"anova-idea","practice":"2","level":"apply","diff":1,"stimulus":"anova-idea-s1","q":"Estimate the variance of a single goat from the scatter inside the groups.","numeric":{"from":{"fn":"mean","args":[[4,9,4]]},"prob":false,"tol":0.05,"mistakes":[{"value":17,"why":"That is the sum of the three variances. Divide by the number of groups."},{"from":{"fn":"variance","args":[[12,14,16,17,20,23,15,17,19]]},"why":"That is the variance of all nine values together. It mixes in the differences between kinds of hay.","value":11}],"answer":5.66666666667},"why":{"correct":"The groups have equal sizes, so average the three variances: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>9\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>5.67\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{4 + 9 + 4}{3} = 5.67\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-anova-idea-2","type":"setup","unit":"anova-one-way","topic":"anova-idea","practice":"2","level":"apply","diff":2,"stimulus":"anova-idea-s1","q":"Now estimate the same variance from the three group means: the group size times the variance of the means. Write the setup, then give its value.","setup":{"answer":"3 * ((14 - 17)^2 + (20 - 17)^2 + (17 - 17)^2) / 2","mistakes":[{"expr":"((14 - 17)^2 + (20 - 17)^2 + (17 - 17)^2) / 2","why":"That is the variance of the means. Multiply by the group size, 3, to get back to the variance of a single goat."},{"expr":"3 * ((14 - 17)^2 + (20 - 17)^2 + (17 - 17)^2) / 3","why":"There are three means, so a variance divides by 3 − 1 = 2."}],"then":{"from":{"fn":"mul","args":[3,{"fn":"variance","args":[[14,20,17]]}]},"prob":false,"tol":0.1,"answer":27},"answerHtml":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmo>×\u003c/mo>\u003cmfrac>\u003cmrow>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>14\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>17\u003c/mn>\u003cmsup>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>+\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>20\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>17\u003c/mn>\u003cmsup>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>+\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmn>17\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>17\u003c/mn>\u003cmsup>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmn>2\u003c/mn>\u003c/msup>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">3 \\times \\frac{(14 - 17)^{2} + (20 - 17)^{2} + (17 - 17)^{2}}{2}\u003c/annotation>\u003c/semantics>\u003c/math>"},"why":{"correct":"The grand mean is 17. The variance of the means is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>9\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>9\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>0\u003c/mn>\u003c/mrow>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>9\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{9 + 9 + 0}{2} = 9\u003c/annotation>\u003c/semantics>\u003c/math>. A mean of 3 goats varies one third as much as a single goat, so multiply by 3: 27."}},{"id":"bst-anova-idea-3","type":"numeric","unit":"anova-one-way","topic":"anova-idea","practice":"2","level":"apply","diff":1,"stimulus":"anova-idea-s1","q":"What is the F ratio?","numeric":{"from":{"fn":"anova","args":[[[12,14,16],[17,20,23],[15,17,19]]],"pick":"f"},"prob":false,"tol":0.05,"mistakes":[{"from":{"fn":"div","args":[{"fn":"mean","args":[[4,9,4]]},27]},"why":"That is upside down. The estimate from the group means goes on top.","value":0.20987654321},{"from":{"fn":"div","args":[9,{"fn":"mean","args":[[4,9,4]]}]},"why":"The top is 3 times the variance of the means, not the variance of the means itself.","value":1.58823529412}],"answer":4.76470588235},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>F\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>27\u003c/mn>\u003cmn>5.67\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>4.76\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">F = \\frac{27}{5.67} = 4.76\u003c/annotation>\u003c/semantics>\u003c/math>. The means are more spread out than the scatter inside the groups predicts."}},{"id":"bst-anova-idea-4","type":"single","unit":"anova-one-way","topic":"anova-idea","practice":"6","level":"apply","diff":2,"stimulus":"anova-idea-s1","q":"Suppose that hay has no effect on chewing at all. What value of F would you expect, roughly?","options":["About 0, because then the three sample means would be equal","About 1, because both estimates would then show plain chance scatter","About 3, because there are three kinds of hay in the study","About 4.76 again, because F does not depend on the hypothesis"],"correct":1,"why":{"correct":"If the null hypothesis is true, top and bottom estimate the same variance, so their ratio lands near 1.","options":["Sample means differ by chance even when the population means are the same.","Right: with no effect, the means and the single goats both tell you about the same variance.","The number of groups does not set the typical value.","A value this large is unusual if hay has no effect."]}},{"id":"bst-anova-idea-12","type":"single","unit":"anova-one-way","topic":"anova-idea","practice":"1","level":"recall","diff":1,"q":"A study compares the mean sleep of patients on four hospital wards. What is the null hypothesis of the ANOVA?","options":["The four sample means are equal","At least one ward has a different population mean","The four population means are equal","The four population variances are different"],"correct":2,"why":{"correct":"One-way ANOVA tests whether all population means are equal.","options":["Hypotheses are about populations, not samples.","That is the alternative hypothesis.","Right: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>μ\u003c/mi>\u003cmn>1\u003c/mn>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>μ\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>μ\u003c/mi>\u003cmn>3\u003c/mn>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>μ\u003c/mi>\u003cmn>4\u003c/mn>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\mu_1 = \\mu_2 = \\mu_3 = \\mu_4\u003c/annotation>\u003c/semantics>\u003c/math>.","ANOVA uses variances, but its question is about means."]}},{"id":"bst-anova-idea-14","type":"numeric","unit":"anova-one-way","topic":"anova-idea","practice":"6","level":"analyze","diff":2,"q":"Suppose that 15 tests are independent, all null hypotheses are true, and each test uses α = 0.05. What is the probability of at least one false alarm?","numeric":{"from":{"fn":"familyError","args":[0.05,15]},"prob":true,"tol":0.006,"mistakes":[{"value":0.75,"why":"Adding 15 × 0.05 counts studies with two false alarms twice."},{"value":0.05,"why":"That is the risk for one test. Fifteen tests give fifteen chances."}],"answer":0.53670876984},"why":{"correct":"Use the at-least-one rule: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmsup>\u003cmn>0.95\u003c/mn>\u003cmn>15\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>0.54\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">1 - 0.95^{15} = 0.54\u003c/annotation>\u003c/semantics>\u003c/math>. The 15 pairs of six groups share data, so they are not quite independent, but the risk is still far above 5%."}},{"id":"bst-anova-idea-16","type":"single","unit":"anova-one-way","topic":"anova-idea","practice":"6","level":"analyze","diff":2,"q":"Lengths in an ANOVA are changed from cm to mm, so every value is multiplied by 10. What happens to F?","options":["It is multiplied by 10","It is multiplied by 100","It stays the same","It is divided by 10"],"correct":2,"why":{"correct":"F has no units, so it does not depend on the units of the data.","options":["Both variances change, and in the same way.","Each variance is multiplied by 100, but F is their ratio.","Right: both variances are multiplied by 100, which cancels.","The top and the bottom grow by the same factor."]}},{"id":"bst-anova-idea-17","type":"specific","unit":"anova-one-way","topic":"anova-idea","practice":"5","level":"apply","diff":2,"q":"An ANOVA of five groups of wild bees gives a small p-value. Complete the conclusion.","specific":{"frame":"The data are evidence that {a}. The test {b}.","slots":{"a":{"label":"What the data support","options":["at least one population mean differs from another","all five population means differ","the five population variances differ"],"correct":0,"why":{"1":"One group that stands apart is enough for a small p-value.","2":"The test compares means. Variances are only its tools."}},"b":{"label":"What it leaves open","options":["does not say which means differ","shows that the first mean is the largest","proves that chance played no part"],"correct":0,"why":{"1":"ANOVA does not rank the groups.","2":"A small p-value makes chance an unlikely explanation. It is not a proof."}}},"model":"The data are evidence that at least one population mean differs from another. The test does not say which means differ."},"why":{"correct":"A one-way ANOVA answers one broad question: are all the means equal? Which ones differ is a second step."}}],"stimuli":{"anova-idea-s1":{"kind":"quantitative","title":"Goats and three kinds of hay","html":"\u003cdiv class=\"bst-stim-text\">Nine goats are assigned at random to three kinds of hay, three goats for each kind. An observer counts how many times each goat chews in a minute.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Goats and three kinds of hay (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Goats and three kinds of hay (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Hay\u003c/th>\u003cth scope=\"col\">Chews per minute\u003c/th>\u003cth scope=\"col\">Mean\u003c/th>\u003cth scope=\"col\">Variance\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Clover\u003c/th>\u003ctd>12, 14, 16\u003c/td>\u003ctd>14\u003c/td>\u003ctd>4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Straw\u003c/th>\u003ctd>17, 20, 23\u003c/td>\u003ctd>20\u003c/td>\u003ctd>9\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Meadow\u003c/th>\u003ctd>15, 17, 19\u003c/td>\u003ctd>17\u003c/td>\u003ctd>4\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

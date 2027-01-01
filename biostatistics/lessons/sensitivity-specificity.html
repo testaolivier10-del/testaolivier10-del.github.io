@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensitivity and specificity — Biostatistics | LevlPrep</title>
+<meta name="description" content="Sensitivity is worked out among people who have a condition, and specificity among people who do not. Both need a reference standard to say who is who.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/sensitivity-specificity.html">
+<meta property="og:title" content="Sensitivity and specificity — Biostatistics | LevlPrep">
+<meta property="og:description" content="Sensitivity is worked out among people who have a condition, and specificity among people who do not. Both need a reference standard to say who is who.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/sensitivity-specificity.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/sensitivity-specificity.html#lesson",
+      "name": "Sensitivity and specificity",
+      "url": "https://levlprep.com/biostatistics/lessons/sensitivity-specificity.html",
+      "description": "Sensitivity is worked out among people who have a condition, and specificity among people who do not. Both need a reference standard to say who is who.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "screening test"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "reference standard"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "true positive (test result)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sensitivity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "specificity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "false positive rate"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "false negative rate"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "test cutoff"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sensitivity and specificity",
+          "item": "https://levlprep.com/biostatistics/lessons/sensitivity-specificity.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="sensitivity-specificity" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Sensitivity and specificity</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/prevalence-incidence.html" data-toc-t="prevalence-incidence"><span class="tb-toc-tick"></span>Prevalence and incidence</a><a class="tb-toc-topic" href="../lessons/vital-statistics-adjusted-rates.html" data-toc-t="vital-statistics-adjusted-rates"><span class="tb-toc-tick"></span>Vital statistics and adjusted rates</a><a class="tb-toc-topic" href="../lessons/risk-ratio-difference.html" data-toc-t="risk-ratio-difference"><span class="tb-toc-tick"></span>Risk ratio, risk difference and number needed to treat</a><a class="tb-toc-topic" href="../lessons/odds-odds-ratio.html" data-toc-t="odds-odds-ratio"><span class="tb-toc-tick"></span>Odds and the odds ratio</a><a class="tb-toc-topic on" href="../lessons/sensitivity-specificity.html" data-toc-t="sensitivity-specificity" aria-current="page"><span class="tb-toc-tick"></span>Sensitivity and specificity</a><a class="tb-toc-topic" href="../lessons/predictive-values.html" data-toc-t="predictive-values"><span class="tb-toc-tick"></span>Predictive values and prevalence</a><a class="tb-toc-topic" href="../lessons/roc-likelihood-ratios.html" data-toc-t="roc-likelihood-ratios"><span class="tb-toc-tick"></span>ROC curves and likelihood ratios for tests</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Predictive values and prevalence" data-next-unit="rates-risk-screening">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 5 · Topic 5.5</div>
+    <h1>Sensitivity and specificity</h1>
+    <p class="lede">Sensitivity is worked out among people who have a condition, and specificity among people who do not.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Calculate</span><span class="bst-tag">Interpret data and output</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 5 · Rates, risk and screening tests</p>
+    <p class="bst-ls-links"><a href="../chapters/rates-risk-screening.html">&larr; Back to the chapter</a><a href="../notes/sensitivity-specificity.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A home test comes back positive. The box says "95% accurate". Accurate for whom? A test can be excellent at finding sick people and poor at clearing healthy ones, or the other way round.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/populations-parameters.html">Populations, samples, parameters and statistics</a></li><li><a href="../notes/risk-ratio-difference.html">Risk ratio, risk difference and number needed to treat</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="sensitivity-specificity-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \mid B)</annotation></semantics></math> mean?</p><ol class="bst-opts"><li>The chance of A among cases where B is true</li><li>The chance of both A and B</li><li>The chance of B among cases where A is true</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The condition after the bar tells you which group to look in.</p><ul><li><b>Correct:</b> The chance of A among cases where B is true: </li><li>The chance of both A and B: </li><li>The chance of B among cases where A is true: </li></ul></details></div><div class="bst-q" data-qid="sensitivity-specificity-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> In a two-by-two table, what does the risk in a group divide by?</p><ol class="bst-opts"><li>The total of that group</li><li>The total of the whole table</li><li>The other cell in the group</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>We do the same with tests: stay inside one true group.</p><ul><li><b>Correct:</b> The total of that group: </li><li>The total of the whole table: </li><li>The other cell in the group: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="sensitivity-specificity-people"><img src="../figures/sensitivity-specificity-people.svg" alt="Two boxes of circles. Of 20 people who have the condition, 18 have a red plus and 2 a blue minus, so the sensitivity is 90 percent. Of 80 people who do not, 72 have a blue minus and 8 a red plus, so the specificity is 90 percent." width="640" height="493" loading="lazy" decoding="async"></div><figcaption>Read each box alone. Left: how many of the ill are found? Right: how many of the others are cleared? <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">You know the truth from a <span class="gl" tabindex="0" data-c="reference-standard">reference standard</span></span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">people split into those with the condition and those without</span></li><li><span class="bst-cause">Among those with it, some test positive</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">that proportion is the <span class="gl" tabindex="0" data-c="sensitivity">sensitivity</span></span></li><li><span class="bst-cause">Among those without it, some test negative</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">that proportion is the <span class="gl" tabindex="0" data-c="specificity">specificity</span></span></li><li><span class="bst-cause">You move the line for "positive"</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">one of the two goes up and the other goes down</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>Sensitivity = true positives / everyone with the condition.</li><li>Specificity = true negatives / everyone without the condition.</li><li><span class="gl" tabindex="0" data-c="false-positive-rate">False positive rate</span> = 1 − specificity. <span class="gl" tabindex="0" data-c="false-negative-rate">False negative rate</span> = 1 − sensitivity.</li><li>A lower line finds more cases and raises more false alarms.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> A sensitivity of 90% means that 90% of positive tests are right.</p><p class="bst-right"><b>What actually happens:</b> It means that 90% of the people who have the condition test positive. It says nothing about people without it, who can test positive too.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-sensitivity-specificity-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> Which question does the sensitivity of a test answer?</p><ol class="bst-opts"><li>Of the people who have the condition, how many test positive?</li><li>Of the people who test positive, how many have the condition?</li><li>Of the people without the condition, how many test negative?</li><li>Of the people tested, how many get a correct result?</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The group after "of" is the bottom of the fraction.</p><ul><li><b>Correct:</b> Of the people who have the condition, how many test positive?: Right: it looks at people with the condition and nobody else.</li><li>Of the people who test positive, how many have the condition?: That starts from the test result. It is the subject of the next topic.</li><li>Of the people without the condition, how many test negative?: That is specificity.</li><li>Of the people tested, how many get a correct result?: That is the overall accuracy, which mixes both groups.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="sensitivity-specificity-s1" aria-labelledby="stim-sensitivity-specificity-s1"><p class="bst-stim-k">Data</p><h3 id="stim-sensitivity-specificity-s1">A quick test for heartworm</h3><div class="bst-stim-text">A quick blood test is tried on 1,000 dogs. A full examination with several other methods is taken as the truth.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Quick test against the full examination (invented data for practice)"><table class="bst-data"><caption>Quick test against the full examination (invented data for practice)</caption><thead><tr><th scope="col">Quick test</th><th scope="col">Has heartworm</th><th scope="col">No heartworm</th></tr></thead><tbody><tr><th scope="row">Positive</th><td>180</td><td>40</td></tr><tr><th scope="row">Negative</th><td>20</td><td>760</td></tr><tr><th scope="row">Total</th><td>200</td><td>800</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-sensitivity-specificity-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What is the sensitivity of the quick test?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mfrac><mn>180</mn><mn>200</mn></mfrac><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">\frac{180}{200} = 0.90</annotation></semantics></math>. The test finds 90% of the dogs with heartworm.</p><ul><li>Answer: 0.9</li></ul></details></div><div class="bst-q" data-qid="bst-sensitivity-specificity-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What is the specificity of the quick test?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mfrac><mn>760</mn><mn>800</mn></mfrac><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">\frac{760}{800} = 0.95</annotation></semantics></math>. The test clears 95% of the dogs without heartworm.</p><ul><li>Answer: 0.95</li></ul></details></div><div class="bst-q" data-qid="bst-sensitivity-specificity-5"><p class="bst-q-stem"><span class="bst-q-n">4.</span> A second clinic uses the same quick test on a group of 1,000 dogs, 20 of them with heartworm. Which table entry should come out about the same as a proportion?</p><ol class="bst-opts"><li>The share of the tests that are positive</li><li>The share of positive tests that are right</li><li>The share of healthy dogs that test negative</li><li>The share of negative tests that are wrong</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Sensitivity and specificity describe the test. They stay about the same when the condition is rarer, as long as the dogs are similar.</p><ul><li>The share of the tests that are positive: With fewer ill dogs, there will be fewer positive tests.</li><li>The share of positive tests that are right: That depends on how many dogs are ill, as the next topic shows.</li><li><b>Correct:</b> The share of healthy dogs that test negative: Right: this is the specificity. It is worked out within healthy dogs, so their number does not matter.</li><li>The share of negative tests that are wrong: That also depends on how many dogs are ill.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="sensitivity-specificity-s2" aria-labelledby="stim-sensitivity-specificity-s2"><p class="bst-stim-k">Data</p><h3 id="stim-sensitivity-specificity-s2">Where to draw the line</h3><div class="bst-stim-text">A blood marker is measured in 100 people with a bowel disease and 200 people without it.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Marker levels in two groups (invented data for practice)"><table class="bst-data"><caption>Marker levels in two groups (invented data for practice)</caption><thead><tr><th scope="col">Marker level</th><th scope="col">With the disease</th><th scope="col">Without the disease</th></tr></thead><tbody><tr><th scope="row">0 to 9</th><td>2</td><td>90</td></tr><tr><th scope="row">10 to 19</th><td>8</td><td>60</td></tr><tr><th scope="row">20 to 29</th><td>20</td><td>30</td></tr><tr><th scope="row">30 to 39</th><td>30</td><td>14</td></tr><tr><th scope="row">40 or more</th><td>40</td><td>6</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-sensitivity-specificity-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> If a level of 20 or more counts as positive, what is the sensitivity?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Add the people with the disease at 20 or more: <math class="bst-m"><semantics><mrow><mn>20</mn><mo>+</mo><mn>30</mn><mo>+</mo><mn>40</mn><mo>=</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">20 + 30 + 40 = 90</annotation></semantics></math> of 100.</p><ul><li>Answer: 0.9</li></ul></details></div><div class="bst-q" data-qid="bst-sensitivity-specificity-8"><p class="bst-q-stem"><span class="bst-q-n">6.</span> The line moves from 20 up to 30. What changes?</p><ol class="bst-opts"><li>Sensitivity and specificity both rise</li><li>Sensitivity falls and specificity rises</li><li>Sensitivity rises and specificity falls</li><li>Neither changes, because the people are the same</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>With one marker, moving the line trades one kind of mistake for the other.</p><ul><li>Sensitivity and specificity both rise: A stricter line misses more ill people, so sensitivity cannot rise.</li><li><b>Correct:</b> Sensitivity falls and specificity rises: Right: from 90% to 70%, and from 75% to 90%.</li><li>Sensitivity rises and specificity falls: That happens when the line moves down.</li><li>Neither changes, because the people are the same: The people are the same, but some of them now get a different result.</li></ul></details></div></div><div class="bst-q" data-qid="bst-sensitivity-specificity-13"><p class="bst-q-stem"><span class="bst-q-n">7.</span> A skin test has a sensitivity of 0.88. In a school, 50 children have the allergy. How many of them would you expect the test to miss?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The false negative rate is <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.88</mn><mo>=</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">1 - 0.88 = 0.12</annotation></semantics></math>, and <math class="bst-m"><semantics><mrow><mn>50</mn><mo>×</mo><mn>0.12</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">50 \times 0.12 = 6</annotation></semantics></math> children.</p><ul><li>Answer: 6</li></ul></details></div><div class="bst-q" data-qid="bst-sensitivity-specificity-14"><p class="bst-q-stem"><span class="bst-q-n">8.</span> A lazy lab assistant writes "positive" on each sample without testing it. What are the sensitivity and specificity of this "test"?</p><ol class="bst-opts"><li>Both are 0%</li><li>100% and 0%</li><li>0% and 100%</li><li>50% and 50%</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A high sensitivity means little until you see the specificity next to it.</p><ul><li>Both are 0%: Each infected sample is called positive, so the sensitivity is not 0.</li><li><b>Correct:</b> 100% and 0%: Right: no infected sample is missed, and no uninfected one is cleared.</li><li>0% and 100%: That would be a person who writes "negative" each time.</li><li>50% and 50%: That would come from tossing a coin.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Sensitivity is worked out among people who have a condition, and specificity among people who do not. Both need a reference standard to say who is who. They describe the test, not the chance that a given result is right. For a test based on a measurement, moving the cutoff raises one and lowers the other.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="predictive-values.html">Predictive values and prevalence &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/populations-parameters.html">Back: Populations, samples, parameters and statistics (1.1)</a></li><li><a href="../notes/risk-ratio-difference.html">Back: Risk ratio, risk difference and number needed to treat (5.3)</a></li><li><a href="predictive-values.html">Next: Predictive values and prevalence (5.6)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="predictive-values.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:sensitivity-specificity">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"sensitivity-specificity","unit":"rates-risk-screening","free":false,"prereq":[{"id":"sensitivity-specificity-pre-1","type":"single","unit":"rates-risk-screening","topic":"sensitivity-specificity","q":"What does \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>P\u003c/mi>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmi>A\u003c/mi>\u003cmo>|\u003c/mo>\u003cmi>B\u003c/mi>\u003cmo stretchy=\"false\">)\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">P(A \\mid B)\u003c/annotation>\u003c/semantics>\u003c/math> mean?","options":["The chance of A among cases where B is true","The chance of both A and B","The chance of B among cases where A is true"],"correct":0,"why":{"correct":"The condition after the bar tells you which group to look in.","options":["","",""]},"reviewHref":"../notes/conditional-probability-trees.html","reviewTitle":"Conditional probability and probability trees"},{"id":"sensitivity-specificity-pre-2","type":"single","unit":"rates-risk-screening","topic":"sensitivity-specificity","q":"In a two-by-two table, what does the risk in a group divide by?","options":["The total of that group","The total of the whole table","The other cell in the group"],"correct":0,"why":{"correct":"We do the same with tests: stay inside one true group.","options":["","",""]},"reviewHref":"../notes/risk-ratio-difference.html","reviewTitle":"Risk ratio, risk difference and number needed to treat"}],"check":[{"id":"bst-sensitivity-specificity-1","type":"single","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"1","level":"recall","diff":1,"q":"Which question does the sensitivity of a test answer?","options":["Of the people who have the condition, how many test positive?","Of the people who test positive, how many have the condition?","Of the people without the condition, how many test negative?","Of the people tested, how many get a correct result?"],"correct":0,"why":{"correct":"The group after \"of\" is the bottom of the fraction.","options":["Right: it looks at people with the condition and nobody else.","That starts from the test result. It is the subject of the next topic.","That is specificity.","That is the overall accuracy, which mixes both groups."]}},{"id":"bst-sensitivity-specificity-2","type":"numeric","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"2","level":"apply","diff":1,"stimulus":"sensitivity-specificity-s1","q":"What is the sensitivity of the quick test?","numeric":{"from":{"fn":"sensitivity","args":[180,20]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"div","args":[180,220]},"why":"You divided by all the positive tests. Sensitivity divides by the dogs that have heartworm, 200.","value":0.818181818182}],"answer":0.9},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>180\u003c/mn>\u003cmn>200\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.90\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{180}{200} = 0.90\u003c/annotation>\u003c/semantics>\u003c/math>. The test finds 90% of the dogs with heartworm."}},{"id":"bst-sensitivity-specificity-3","type":"numeric","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"2","level":"apply","diff":1,"stimulus":"sensitivity-specificity-s1","q":"What is the specificity of the quick test?","numeric":{"from":{"fn":"specificity","args":[760,40]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"div","args":[760,780]},"why":"You divided by all the negative tests. Specificity divides by the dogs without heartworm, 800.","value":0.974358974359}],"answer":0.95},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>760\u003c/mn>\u003cmn>800\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.95\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{760}{800} = 0.95\u003c/annotation>\u003c/semantics>\u003c/math>. The test clears 95% of the dogs without heartworm."}},{"id":"bst-sensitivity-specificity-5","type":"single","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"5","level":"analyze","diff":2,"stimulus":"sensitivity-specificity-s1","q":"A second clinic uses the same quick test on a group of 1,000 dogs, 20 of them with heartworm. Which table entry should come out about the same as a proportion?","options":["The share of the tests that are positive","The share of positive tests that are right","The share of healthy dogs that test negative","The share of negative tests that are wrong"],"correct":2,"why":{"correct":"Sensitivity and specificity describe the test. They stay about the same when the condition is rarer, as long as the dogs are similar.","options":["With fewer ill dogs, there will be fewer positive tests.","That depends on how many dogs are ill, as the next topic shows.","Right: this is the specificity. It is worked out within healthy dogs, so their number does not matter.","That also depends on how many dogs are ill."]}},{"id":"bst-sensitivity-specificity-6","type":"numeric","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"2","level":"apply","diff":2,"stimulus":"sensitivity-specificity-s2","q":"If a level of 20 or more counts as positive, what is the sensitivity?","numeric":{"from":{"fn":"div","args":[90,100]},"prob":true,"tol":0.003,"mistakes":[{"value":0.7,"why":"That starts at 30. A level of 20 to 29 also counts as positive here."}],"answer":0.9},"why":{"correct":"Add the people with the disease at 20 or more: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>20\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>30\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>40\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>90\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">20 + 30 + 40 = 90\u003c/annotation>\u003c/semantics>\u003c/math> of 100."}},{"id":"bst-sensitivity-specificity-8","type":"single","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"6","level":"analyze","diff":2,"stimulus":"sensitivity-specificity-s2","q":"The line moves from 20 up to 30. What changes?","options":["Sensitivity and specificity both rise","Sensitivity falls and specificity rises","Sensitivity rises and specificity falls","Neither changes, because the people are the same"],"correct":1,"why":{"correct":"With one marker, moving the line trades one kind of mistake for the other.","options":["A stricter line misses more ill people, so sensitivity cannot rise.","Right: from 90% to 70%, and from 75% to 90%.","That happens when the line moves down.","The people are the same, but some of them now get a different result."]}},{"id":"bst-sensitivity-specificity-13","type":"numeric","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"2","level":"apply","diff":2,"q":"A skin test has a sensitivity of 0.88. In a school, 50 children have the allergy. How many of them would you expect the test to miss?","numeric":{"from":{"fn":"mul","args":[50,{"fn":"sub","args":[1,0.88]}]},"prob":false,"tol":0.1,"mistakes":[{"from":{"fn":"mul","args":[50,0.88]},"why":"That is how many it finds. The question asks for the missed ones.","value":44}],"answer":6},"why":{"correct":"The false negative rate is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.88\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">1 - 0.88 = 0.12\u003c/annotation>\u003c/semantics>\u003c/math>, and \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>50\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.12\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>6\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">50 \\times 0.12 = 6\u003c/annotation>\u003c/semantics>\u003c/math> children."}},{"id":"bst-sensitivity-specificity-14","type":"single","unit":"rates-risk-screening","topic":"sensitivity-specificity","practice":"1","level":"apply","diff":2,"q":"A lazy lab assistant writes \"positive\" on each sample without testing it. What are the sensitivity and specificity of this \"test\"?","options":["Both are 0%","100% and 0%","0% and 100%","50% and 50%"],"correct":1,"why":{"correct":"A high sensitivity means little until you see the specificity next to it.","options":["Each infected sample is called positive, so the sensitivity is not 0.","Right: no infected sample is missed, and no uninfected one is cleared.","That would be a person who writes \"negative\" each time.","That would come from tossing a coin."]}}],"stimuli":{"sensitivity-specificity-s1":{"kind":"quantitative","title":"A quick test for heartworm","html":"\u003cdiv class=\"bst-stim-text\">A quick blood test is tried on 1,000 dogs. A full examination with several other methods is taken as the truth.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Quick test against the full examination (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Quick test against the full examination (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Quick test\u003c/th>\u003cth scope=\"col\">Has heartworm\u003c/th>\u003cth scope=\"col\">No heartworm\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Positive\u003c/th>\u003ctd>180\u003c/td>\u003ctd>40\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Negative\u003c/th>\u003ctd>20\u003c/td>\u003ctd>760\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Total\u003c/th>\u003ctd>200\u003c/td>\u003ctd>800\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"sensitivity-specificity-s2":{"kind":"quantitative","title":"Where to draw the line","html":"\u003cdiv class=\"bst-stim-text\">A blood marker is measured in 100 people with a bowel disease and 200 people without it.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Marker levels in two groups (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Marker levels in two groups (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Marker level\u003c/th>\u003cth scope=\"col\">With the disease\u003c/th>\u003cth scope=\"col\">Without the disease\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0 to 9\u003c/th>\u003ctd>2\u003c/td>\u003ctd>90\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">10 to 19\u003c/th>\u003ctd>8\u003c/td>\u003ctd>60\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">20 to 29\u003c/th>\u003ctd>20\u003c/td>\u003ctd>30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">30 to 39\u003c/th>\u003ctd>30\u003c/td>\u003ctd>14\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">40 or more\u003c/th>\u003ctd>40\u003c/td>\u003ctd>6\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

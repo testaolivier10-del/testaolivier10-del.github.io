@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Populations, samples… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A hatchery holds 40,000 young trout. The manager wants to know their average weight.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/populations-parameters.html">
+<meta property="og:title" content="Populations, samples… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A hatchery holds 40,000 young trout. The manager wants to know their average weight.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/populations-parameters.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/populations-parameters.html#reading",
+      "name": "Populations, samples, parameters and statistics",
+      "url": "https://levlprep.com/biostatistics/notes/populations-parameters.html",
+      "description": "A hatchery holds 40,000 young trout. The manager wants to know their average weight.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "populations samples parameters and statistics explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data and samples",
+          "item": "https://levlprep.com/biostatistics/chapters/data-samples.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Populations, samples, parameters and statistics: notes",
+          "item": "https://levlprep.com/biostatistics/notes/populations-parameters.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="populations-parameters" data-unit="data-samples">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/data-samples.html">Data and samples</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Populations, samples, parameters and statistics: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.1</p>
+<h1 class="deck bk-title" id="r3Title">Populations, samples, parameters <span>and statistics</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=populations-parameters">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/populations-parameters.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="populations-parameters">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/data-samples.html"><span class="bk-toc-chap-n">1</span><span><b>Data and samples</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="data-samples"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="populations-parameters"><a href="#main" aria-current="page"><span class="bk-toc-n">1.1</span>Populations, samples, parameters and statistics</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-whole-group-and-the-part">The whole group and the part you measure</a><a href="#parameters-and-statistics">Parameters and statistics</a><a href="#a-statistic-is-used-as-an">A statistic is used as an estimate</a><a href="#describing-and-inferring">Describing and inferring</a><a href="#whom-does-the-sample-speak-for">Whom does the sample speak for?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="variable-types"><a href="variable-types.html"><span class="bk-toc-n">1.2</span>Types of variables and data tables</a></li><li data-toc-t="sampling-methods"><a href="sampling-methods.html"><span class="bk-toc-n">1.3</span>Random sampling and other sampling methods</a></li><li data-toc-t="sampling-bias-error"><a href="sampling-bias-error.html"><span class="bk-toc-n">1.4</span>Sampling bias, sampling error and precision</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/graphs-summaries.html"><span class="bk-toc-n">2</span>Graphs and summaries</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A hatchery holds 40,000 young trout. The manager wants to know their average weight. Nobody will weigh 40,000 fish, so a worker nets 50, weighs those and gets an average of 18 grams. Now there are two averages to keep apart. One is 18 grams, for the 50 fish. The other is the average of all 40,000, and nobody knows it.</p>
+
+<h2 id="the-whole-group-and-the-part">The whole group and the part you measure</h2>
+<p>In the hatchery, the question is about all 40,000 trout, so they are the <b><span class="gl" tabindex="0" data-c="population">population</span></b>. The 50 that were netted and weighed are the <b><span class="gl" tabindex="0" data-c="sample">sample</span></b>.</p>
+<p>Biologists also use "population" for the members of one species in one place. In statistics the word is wider. A population can be all the vials in a batch, all the blood tests a lab ran in a year, or all the nests on a beach. To find it, ask: <i>whom or what does the question want to describe?</i></p>
+<p>Two letters go with these groups. The population size is <i>N</i>, and the sample size is <i>n</i>. Here <i>N</i> = 40,000 and <i>n</i> = 50.</p>
+<p>If every member is measured, the study is a <b><span class="gl" tabindex="0" data-c="census">census</span></b>. That works for the 14 snow leopards in one zoo. It fails when the group is too large, when measuring costs too much, or when measuring destroys the thing measured. You cannot test every vial of a vaccine and still have vaccine to give.</p>
+
+<h2 id="parameters-and-statistics">Parameters and statistics</h2>
+<p>A number for the population, such as the average weight of all 40,000 trout, is a <b><span class="gl" tabindex="0" data-c="parameter">parameter</span></b>. A number worked out from a sample, such as the 18 grams, is a <b>statistic</b>. The first letters help: <b>p</b> with <b>p</b>, <b>s</b> with <b>s</b>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Parameter</th><th>Statistic</th></tr></thead>
+<tbody>
+<tr><th>Describes</th><td>the population</td><td>the sample</td></tr>
+<tr><th>Do we know it?</th><td>usually not</td><td>yes, we work it out</td></tr>
+<tr><th>Does it change?</th><td>no, it is one fixed number</td><td>yes, from sample to sample</td></tr>
+<tr><th>Mean (the average)</th><td>μ, read "mew"</td><td><math class="bst-m"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover></mrow><annotation encoding="application/x-tex">\bar{x}</annotation></semantics></math>, read "x bar"</td></tr>
+<tr><th>Proportion</th><td><i>p</i></td><td><math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{p}</annotation></semantics></math>, read "p hat"</td></tr>
+</tbody>
+</table></div>
+<p>A <b>proportion</b> is a part divided by its whole. If 9 of 50 trout have a damaged fin, the sample proportion is 9/50 = 0.18, or 18%. Some books write a population proportion as π and a sample proportion as <i>p</i>. Check which pair your class uses.</p>
+<figure id="fig-pop"  class="bst-figure"><div class="bst-figimg" data-fig="population-sample-parameter-statistic"><img src="../figures/population-sample-parameter-statistic.svg" alt="A large box holds many fish, the population of 900, with a few of them colored. An arrow marked draw leads to a small box with 25 colored fish, the sample. An arrow marked estimate leads back. Under the population: the parameter, mean 2.6 lice, fixed and usually unknown. Under the sample: the statistic, mean 2.4 lice, which changes with the sample." width="640" height="483" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> A pen of 900 salmon and one sample of 25. The camera counted every fish here, so the parameter is known. In most studies the left side is hidden. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="a-statistic-is-used-as-an">A statistic is used as an estimate</h2>
+<p>The worker reports, "The fish weigh about 18 grams." That uses the statistic as an <b><span class="gl" tabindex="0" data-c="estimate">estimate</span></b> of the parameter: the best guess the sample can give. It will rarely be exactly right. If a second worker nets another 50 trout, the average might be 17.6 grams, because those are different fish. The parameter has not moved. The statistic has.</p>
+<div class="worked">
+<p><b>Worked problem: sort the pieces.</b> A city has 3,100 street trees that are ash trees. Workers draw 150 of them in a lottery and find that 48 carry a beetle that kills ash trees. Name the population, the sample, the statistic and the parameter. Then estimate the number of infested ash trees.</p>
+<p><b>1. Population:</b> all 3,100 ash trees along the streets of the city.</p>
+<p><b>2. Sample:</b> the 150 trees that were checked, so <i>n</i> = 150.</p>
+<p><b>3. Statistic:</b> <math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo>=</mo><mfrac><mn>48</mn><mn>150</mn></mfrac><mo>=</mo><mn>0.32</mn></mrow><annotation encoding="application/x-tex">\hat{p} = \frac{48}{150} = 0.32</annotation></semantics></math>.</p>
+<p><b>4. Parameter:</b> <i>p</i>, the proportion of all 3,100 trees with the beetle. It is unknown.</p>
+<p><b>5. Estimate:</b> <math class="bst-m"><semantics><mrow><mn>0.32</mn><mo>×</mo><mn>3100</mn><mo>=</mo><mn>992</mn></mrow><annotation encoding="application/x-tex">0.32 \times 3100 = 992</annotation></semantics></math> trees. Say "about 990", because it is an estimate.</p>
+</div>
+
+<h2 id="describing-and-inferring">Describing and inferring</h2>
+<p><b><span class="gl" tabindex="0" data-c="descriptive-statistics">Descriptive statistics</span></b> summarize the data in hand: a table, a graph, an average. "In our sample, 32% of the trees had the beetle" is descriptive, and it is simply true.</p>
+<p><b><span class="gl" tabindex="0" data-c="statistical-inference">Statistical inference</span></b> goes further. "About 32% of all the ash trees in the city have the beetle" reaches past the sample to the population. That step can be wrong, so inference always comes with a statement of how uncertain it is. Chapters 7 and 8 show how to give one.</p>
+
+<h2 id="whom-does-the-sample-speak-for">Whom does the sample speak for?</h2>
+<p>A sample can only speak for the group it was drawn from. That group is sometimes smaller than the one the researcher cares about.</p>
+<div class="worked">
+<p><b>Worked problem: how far can this result go?</b> A student wants to know how many hours college students in the state sleep. The student emails a survey to 200 names drawn from the list of one campus dormitory. Their average is 6.7 hours. What does 6.7 estimate?</p>
+<p><b>1. Who could be drawn?</b> Only people on the dormitory list.</p>
+<p><b>2. What does it estimate?</b> The mean sleep of that dormitory, as long as most of the 200 answered.</p>
+<p><b>3. Can it stand for the state?</b> Not without more evidence. Students who live at home, have night jobs or go to other colleges had no chance to be drawn, and they may sleep differently.</p>
+<p><b>4. How could the student fix it?</b> Draw from a list of students across the state, or say clearly that the result is about one dormitory.</p>
+</div>
+<p>Two names help here. The <b>target population</b> is the group you want to know about. The <b>sampled population</b> is the group that could really be drawn. The closer they are, the further your result can go.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Calling any average a parameter.</b> Ask who was measured. A part gives a statistic, and the whole gives a parameter.</li>
+<li><b>Thinking a large number must be a population.</b> A sample of 20,000 people is still a sample of a country.</li>
+<li><b>Mixing up the sample and the sample size.</b> The sample is a group (150 trees). The sample size is a number (<i>n</i> = 150).</li>
+<li><b>Saying "the population is 3,100".</b> The population is the trees. Its size is 3,100.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:populations-parameters">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link next" href="variable-types.html"><span>Next topic &rarr;</span><b>Types of variables and data tables</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/populations-parameters.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:populations-parameters">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

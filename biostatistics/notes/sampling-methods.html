@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random sampling and other… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Ask a friend to pick a plant &quot;at random&quot; in a field. The friend will walk to one that is tall, healthy and close to the path.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/sampling-methods.html">
+<meta property="og:title" content="Random sampling and other… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Ask a friend to pick a plant &quot;at random&quot; in a field. The friend will walk to one that is tall, healthy and close to the path.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/sampling-methods.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/sampling-methods.html#reading",
+      "name": "Random sampling and other sampling methods",
+      "url": "https://levlprep.com/biostatistics/notes/sampling-methods.html",
+      "description": "Ask a friend to pick a plant \"at random\" in a field. The friend will walk to one that is tall, healthy and close to the path.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "random sampling and other sampling methods explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data and samples",
+          "item": "https://levlprep.com/biostatistics/chapters/data-samples.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Random sampling and other sampling methods: notes",
+          "item": "https://levlprep.com/biostatistics/notes/sampling-methods.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="sampling-methods" data-unit="data-samples">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/data-samples.html">Data and samples</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Random sampling and other sampling methods: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.3</p>
+<h1 class="deck bk-title" id="r3Title">Random sampling <span>and other sampling methods</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=sampling-methods">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/sampling-methods.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="sampling-methods">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/data-samples.html"><span class="bk-toc-chap-n">1</span><span><b>Data and samples</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="data-samples"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="populations-parameters"><a href="populations-parameters.html"><span class="bk-toc-n">1.1</span>Populations, samples, parameters and statistics</a></li><li data-toc-t="variable-types"><a href="variable-types.html"><span class="bk-toc-n">1.2</span>Types of variables and data tables</a></li><li class="current" data-toc-t="sampling-methods"><a href="#main" aria-current="page"><span class="bk-toc-n">1.3</span>Random sampling and other sampling methods</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-random-means-here">What random means here</a><a href="#the-simple-random-sample">The simple random sample</a><a href="#other-random-methods">Other random methods</a><a href="#a-real-multistage-sample">A real multistage sample</a><a href="#samples-that-chance-did-not-choose">Samples that chance did not choose</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="sampling-bias-error"><a href="sampling-bias-error.html"><span class="bk-toc-n">1.4</span>Sampling bias, sampling error and precision</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/graphs-summaries.html"><span class="bk-toc-n">2</span>Graphs and summaries</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Ask a friend to pick a plant "at random" in a field. The friend will walk to one that is tall, healthy and close to the path. Nobody wants to do this, and almost everybody does. If the plants people pick are taller than most, then the average height in the <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> will be too large, and measuring with more care will not fix it. The cure is to let chance choose.</p>
+
+<h2 id="what-random-means-here">What random means here</h2>
+<p>In <b><span class="gl" tabindex="0" data-c="random-sampling">random sampling</span></b> a chance device picks the units: a computer, a table of random digits, numbered slips in a box. Two things are needed first.</p>
+<ul>
+<li>A <b><span class="gl" tabindex="0" data-c="sampling-frame">sampling frame</span></b>: the list or map the sample is drawn from. It can be patient numbers, tagged frogs, or squares on a map.</li>
+<li>A rule fixed in advance for how chance picks from it.</li>
+</ul>
+<p>The frame is often not quite the <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a>. A phone list leaves out people without phones. Whoever is not in the frame has no chance to be in the sample.</p>
+<p>Picking without a plan is <b>haphazard</b>, and it is not random. You cannot tell the two apart by looking at the sample. You have to know how it was drawn.</p>
+
+<h2 id="the-simple-random-sample">The simple random sample</h2>
+<p>In a <b><span class="gl" tabindex="0" data-c="simple-random-sample">simple random sample</span></b> every group of <i>n</i> units has the same chance of being the sample. Each unit then has the same chance too, and no units are tied together, as they would be if a whole village or a whole nest were drawn at once. Most methods in this course assume a sample like this one.</p>
+<div class="worked">
+<p><b>Worked problem: draw a simple random sample by hand.</b> A shelter has 85 cats, and a vet wants to test 5 of them. Use the random digits 72914 08360 50729 91247 3.</p>
+<p><b>1. Number the frame:</b> 01 to 85.</p>
+<p><b>2. Read in pairs,</b> since 85 has two digits: 72, 91, 40, 83, 60, 50, 72, 99, 12, 47.</p>
+<p><b>3. Skip what does not fit:</b> 91 and 99 are not on the list, and the second 72 is a repeat.</p>
+<p><b>4. Keep the first five:</b> cats 72, 40, 83, 60 and 50.</p>
+</div>
+<p>Skipping repeats means sampling <b>without replacement</b>: a unit that was drawn does not go back. That is the usual way in biology.</p>
+
+<h2 id="other-random-methods">Other random methods</h2>
+<p>Sometimes there is no full list, or a small group must not be missed, or travel costs too much. Then one of these helps.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Method</th><th>How</th><th>Good when</th><th>Weak point</th></tr></thead>
+<tbody>
+<tr><th>Systematic</th><td>random start, then every <i>k</i>-th unit</td><td>units come in a line or a stream</td><td>a pattern that repeats every <i>k</i> units</td></tr>
+<tr><th>Stratified</th><td>split into groups, draw some from <i>every</i> group</td><td>groups differ, or a small group matters</td><td>you must know each unit's group first</td></tr>
+<tr><th>Cluster</th><td>draw <i>some</i> groups, take everyone in them</td><td>there is a list of groups but not of units</td><td>members of a group are alike</td></tr>
+<tr><th>Multistage</th><td>draw groups, then smaller groups, then units</td><td>the population is huge and spread out</td><td>harder to plan and to analyze</td></tr>
+</tbody>
+</table></div>
+<figure id="fig-plans"  class="bst-figure"><div class="bst-figimg" data-fig="sampling-four-plans"><img src="../figures/sampling-four-plans.svg" alt="Four grids of 96 plots, the top half high marsh and the bottom half low marsh, each with 12 dark plots. Plan 1: the 12 plots are scattered by chance. Plan 2: every eighth plot, counted row by row, which makes three evenly spaced columns. Plan 3: a line splits high from low marsh, with six scattered plots in each half. Plan 4: the marsh is divided into blocks of four plots, and three whole blocks are dark." width="640" height="598" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Twelve plots drawn in four ways. Plan 1: simple random. Plan 2: systematic. Plan 3: stratified by high and low marsh. Plan 4: a cluster sample of three blocks. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The groups in a <span class="gl" tabindex="0" data-c="stratified-sample">stratified sample</span> are called <b>strata</b> (one is a <b>stratum</b>). Students mix up strata and clusters more than anything else in this topic. Ask one question: <i>were all the groups visited?</i> If yes, it is stratified. If just a few groups were drawn and measured whole, it is a <span class="gl" tabindex="0" data-c="cluster-sample">cluster sample</span>.</p>
+<p>The two also want opposite things. Strata work best when each is alike inside and different from the others, such as high and low marsh. Clusters work best when each one is a small copy of the whole population.</p>
+<div class="worked">
+<p><b>Worked problem: share out a stratified sample.</b> A lake has 150 hectares of open water, 40 hectares of reeds and 10 hectares of stream mouth. A crew can set 60 traps. How many go in each zone if they are shared in proportion to area?</p>
+<p><b>1. Total area:</b> <math class="bst-m"><semantics><mrow><mn>150</mn><mo>+</mo><mn>40</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">150 + 40 + 10 = 200</annotation></semantics></math> hectares.</p>
+<p><b>2. Share of each zone:</b> 0.75, 0.20 and 0.05.</p>
+<p><b>3. Times 60:</b> 45, 12 and 3 traps. Check: they add to 60.</p>
+<p><b>4. Think about the small zone.</b> Three traps say little about the stream mouth. If that zone matters, the crew can put more there on purpose. The lake average then needs weights, so that the stream mouth does not count for more than its 5%.</p>
+</div>
+
+<h2 id="a-real-multistage-sample">A real multistage sample</h2>
+<p>The National Health and Nutrition Examination Survey (NHANES) measures the health of people in the United States. According to the CDC, it draws counties first, then blocks inside them, then homes, and then people in those homes. That way crews visit about 15 places a year.</p>
+
+<h2 id="samples-that-chance-did-not-choose">Samples that chance did not choose</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="convenience-sample">convenience sample</span></b> takes whoever is easiest to reach: patients in today's waiting room, students in one class, trees beside the road. A <b>voluntary sample</b> is made of people who chose to answer. Such samples can be useful for a first look or for testing a method. They cannot be trusted to show what the population is like, and no formula repairs them afterward.</p>
+<p>Lab studies often use the animals or volunteers at hand. Then the honest question is whom the result can stand for, as in <i>Populations, samples, parameters and statistics</i>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Calling a haphazard sample random.</b> Look for the frame and the chance device.</li>
+<li><b>Swapping strata and clusters.</b> Some from all is stratified. All from some is a cluster sample.</li>
+<li><b>Thinking an equal chance for each unit is enough.</b> A <span class="gl" tabindex="0" data-c="systematic-sample">systematic sample</span> gives each unit the same chance, but two neighbors on the list can never both be drawn. It is random, and it is not a simple random sample.</li>
+<li><b>Judging a method by its result.</b> A random sample can look odd, and a poor one can look fine.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:sampling-methods">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="variable-types.html"><span>&larr; Previous topic</span><b>Types of variables and data tables</b></a><a class="tb-chapter-link next" href="sampling-bias-error.html"><span>Next topic &rarr;</span><b>Sampling bias, sampling error and precision</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/sampling-methods.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:sampling-methods">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

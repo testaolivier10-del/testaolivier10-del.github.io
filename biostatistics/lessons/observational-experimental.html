@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observational studies and… — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="Researchers record in an observational study and set conditions in an experiment.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/observational-experimental.html">
+<meta property="og:title" content="Observational studies and… — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="Researchers record in an observational study and set conditions in an experiment.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/observational-experimental.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/observational-experimental.html#lesson",
+      "name": "Observational studies and experiments",
+      "url": "https://levlprep.com/biostatistics/lessons/observational-experimental.html",
+      "description": "Researchers record in an observational study and set conditions in an experiment.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "observational study"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "designed experiment"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "treatment (in an experiment)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "experimental factor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "experimental unit"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "natural experiment"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Designing studies",
+          "item": "https://levlprep.com/biostatistics/chapters/study-design.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Observational studies and experiments",
+          "item": "https://levlprep.com/biostatistics/lessons/observational-experimental.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="observational-experimental" data-unit="study-design">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/study-design.html">Designing studies</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Observational studies and experiments</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/observational-experimental.html" data-toc-t="observational-experimental" aria-current="page"><span class="tb-toc-tick"></span>Observational studies and experiments</a><a class="tb-toc-topic" href="../lessons/confounding-cause.html" data-toc-t="confounding-cause"><span class="tb-toc-tick"></span>Confounding and cause</a><a class="tb-toc-topic" href="../lessons/controls-blinding.html" data-toc-t="controls-blinding"><span class="tb-toc-tick"></span>Controls, placebos and blinding</a><a class="tb-toc-topic" href="../lessons/randomization-replication.html" data-toc-t="randomization-replication"><span class="tb-toc-tick"></span>Random assignment, replication and pseudoreplication</a><a class="tb-toc-topic" href="../lessons/blocking-factorial-designs.html" data-toc-t="blocking-factorial-designs"><span class="tb-toc-tick"></span>Blocking, matching and factorial designs</a><a class="tb-toc-topic" href="../lessons/cohort-case-control.html" data-toc-t="cohort-case-control"><span class="tb-toc-tick"></span>Cohort, case-control and cross-sectional studies</a><a class="tb-toc-topic" href="../lessons/clinical-trials-ethics.html" data-toc-t="clinical-trials-ethics"><span class="tb-toc-tick"></span>Clinical trials and research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Confounding and cause" data-next-unit="study-design">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.1</div>
+    <h1>Observational studies and experiments</h1>
+    <p class="lede">Researchers record in an observational study and set conditions in an experiment.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Explain a concept</span><span class="bst-tag">Design a study</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 3 · Designing studies</p>
+    <p class="bst-ls-links"><a href="../chapters/study-design.html">&larr; Back to the chapter</a><a href="../notes/observational-experimental.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">Gardens with garlic have fewer aphids on the roses. Does garlic work, or do careful gardeners grow garlic and also look after their roses? The numbers cannot tell you. The way the study was done can.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/variable-types.html">Types of variables and data tables</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="observational-experimental-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> A table lists fertilizer amount and plant height for 60 plants. Which is the explanatory variable, if you ask whether fertilizer affects height?</p><ol class="bst-opts"><li>Fertilizer amount</li><li>Plant height</li><li>Number of plants</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The explanatory variable is the one thought to do the explaining. Height is the response.</p><ul><li><b>Correct:</b> Fertilizer amount: </li><li>Plant height: </li><li>Number of plants: </li></ul></details></div><div class="bst-q" data-qid="observational-experimental-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> A survey of 50,000 volunteers has volunteer bias. Would 500,000 volunteers fix it?</p><ol class="bst-opts"><li>No, the same kind of person would answer</li><li>Yes, a larger sample removes bias</li><li>Yes, but just if they answer online</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>More of the same keeps the lean. Size does not cure a bad method, and that is true of comparisons as well.</p><ul><li><b>Correct:</b> No, the same kind of person would answer: </li><li>Yes, a larger sample removes bias: </li><li>Yes, but just if they answer online: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="who-decides-garlic"><img src="../figures/who-decides-garlic.svg" alt="Two panels. In the observational study the gardeners decide: tall, healthy roses with garlic stand in the upper row, and small, neglected roses without garlic in the lower row, so two things differ. In the experiment a coin decides: both rows hold a mix of tall and small roses, and just the garlic differs." width="640" height="490" loading="lazy" decoding="async"></div><figcaption>The same question, studied in two ways. Compare the two rows inside each panel. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">Researchers record conditions as they are</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the groups may differ in many ways at once</span></li><li><span class="bst-cause">A difference in the response appears</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">it shows an <a class="gl" href="../notes/two-variable-graphs.html" data-c="association">association</a>, not its cause</span></li><li><span class="bst-cause">Researchers set the condition by lot instead</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the groups are alike except for that condition</span></li><li><span class="bst-cause">A difference still appears</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the condition is the likely cause</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>In an <b><span class="gl" tabindex="0" data-c="observational-study">observational study</span></b> you record. In an <b>experiment</b> you set the <a class="gl" href="../notes/variable-types.html" data-c="explanatory-variable">explanatory variable</a>.</li><li>The <b><span class="gl" tabindex="0" data-c="experimental-unit">experimental unit</span></b> is the smallest thing that gets a treatment on its own: a pot, a tank, a person.</li><li>Observational results are worded as links. Experiments can support a claim about cause.</li><li>A <b><span class="gl" tabindex="0" data-c="natural-experiment">natural experiment</span></b> comes in between: something outside the study split similar units.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> An observational study with 90,000 people beats an experiment with 200 when the question is about cause.</p><p class="bst-right"><b>What actually happens:</b> Size gives <a class="gl" href="../notes/sampling-bias-error.html" data-c="precision">precision</a>. To name a cause you need groups that were alike to begin with, and that depends on who formed them.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-observational-experimental-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What makes a study an experiment and not an observational study?</p><ol class="bst-opts"><li>It takes place in a laboratory under fixed conditions</li><li>The researchers decide who gets which condition</li><li>It measures something with instruments</li><li>It compares two or more groups</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Ask one thing: did the researchers set the explanatory variable, or did they find it as it was?</p><ul><li>It takes place in a laboratory under fixed conditions: Experiments are also run in fields, lakes and clinics, and some lab studies just record.</li><li><b>Correct:</b> The researchers decide who gets which condition: Right: setting the explanatory variable is what makes it an experiment.</li><li>It measures something with instruments: Both kinds of study use instruments.</li><li>It compares two or more groups: Observational studies compare groups too. The question is who formed them.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="observational-experimental-s1" aria-labelledby="stim-observational-experimental-s1"><p class="bst-stim-k">Data</p><h3 id="stim-observational-experimental-s1">Six studies of plants and their enemies</h3><div class="bst-stim-text">Six teams study what harms or protects plants.</div><div class="table-wrap" tabindex="0" role="region" aria-label="What each team does (invented data for practice)"><table class="bst-data"><caption>What each team does (invented data for practice)</caption><thead><tr><th scope="col">Study</th><th scope="col">What the team does</th></tr></thead><tbody><tr><th scope="row">1</th><td>Counts aphids on roses in 40 gardens. Some gardeners also grow garlic, others do not.</td></tr><tr><th scope="row">2</th><td>Takes 40 potted roses and tosses a coin for each one to decide whether garlic is planted beside it. Counts aphids.</td></tr><tr><th scope="row">3</th><td>Measures leaf damage on 30 wild milkweeds in the sun and 30 in the shade.</td></tr><tr><th scope="row">4</th><td>Puts shade cloth over 15 of 30 milkweed plots, chosen at random. Measures leaf damage.</td></tr><tr><th scope="row">5</th><td>Follows 200 oak seedlings for three years and records which ones deer have eaten.</td></tr><tr><th scope="row">6</th><td>Builds fences around 10 of 20 oak plots, chosen at random. Compares the seedlings after three years.</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-observational-experimental-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> How many of the six studies are experiments?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Studies 2, 4 and 6. In each of them the team sets the condition: garlic, shade cloth, fence. In the other three the team records conditions that were already there.</p><ul><li>Answer: 3</li></ul></details></div><div class="bst-q" data-qid="bst-observational-experimental-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> In study 1, gardens with garlic turn out to have fewer aphids. Which conclusion fits this study?</p><ol class="bst-opts"><li>Garlic keeps aphids away from roses and other plants</li><li>Garlic has no effect on aphids</li><li>Garlic in a garden goes with fewer aphids</li><li>Aphids keep gardeners from growing garlic</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>"Goes with", "is linked to" and "is associated with" are the words for observational results.</p><ul><li>Garlic keeps aphids away from roses and other plants: The gardeners chose to grow garlic. They may also weed more or spray more.</li><li>Garlic has no effect on aphids: A difference was found. The study just cannot say what caused it.</li><li><b>Correct:</b> Garlic in a garden goes with fewer aphids: Right: this states the link and leaves the cause open.</li><li>Aphids keep gardeners from growing garlic: That claims a cause as well, in the other direction.</li></ul></details></div><div class="bst-q" data-qid="bst-observational-experimental-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> Studies 3 and 4 ask nearly the same question. Why is study 4 the stronger test of whether shade itself changes leaf damage?</p><ol class="bst-opts"><li>It uses plots, and plots are larger than plants</li><li>It has fewer units, so the results vary less</li><li>It measures damage more exactly than study 3</li><li>Its two groups of plots differ in little else</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Wild milkweeds in the shade grow near trees, in damper soil, with other insects around. The cloth changes the light on plots that were alike.</p><ul><li>It uses plots, and plots are larger than plants: Size of the unit is not what separates them.</li><li>It has fewer units, so the results vary less: Fewer units make results vary more, not less.</li><li>It measures damage more exactly than study 3: Both measure leaf damage in the same way.</li><li><b>Correct:</b> Its two groups of plots differ in little else: Right: chance picked the plots. Wild plants in the shade also differ in soil, water and insects.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="observational-experimental-s2" aria-labelledby="stim-observational-experimental-s2"><p class="bst-stim-k">Data</p><h3 id="stim-observational-experimental-s2">Mangrove seedlings in salty water</h3><div class="bst-stim-text">A team grows mangrove seedlings, one in each of 48 pots. Each pot is given water with one of three salt levels, decided by lot. After 8 weeks the team measures growth.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Growth in 8 weeks (invented data for practice)"><table class="bst-data"><caption>Growth in 8 weeks (invented data for practice)</caption><thead><tr><th scope="col">Salt (g per liter)</th><th scope="col">Pots</th><th scope="col">Mean growth (cm)</th></tr></thead><tbody><tr><th scope="row">0</th><td>16</td><td>14.2</td></tr><tr><th scope="row">15</th><td>16</td><td>11.8</td></tr><tr><th scope="row">30</th><td>16</td><td>6.5</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-observational-experimental-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> How much less, on average, did the seedlings at 30 g per liter grow than those with no salt, in cm?</p><p class="bst-small">Type a number, then its unit (cm).</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mn>14.2</mn><mo>−</mo><mn>6.5</mn><mo>=</mo><mn>7.7</mn></mrow><annotation encoding="application/x-tex">14.2 - 6.5 = 7.7</annotation></semantics></math> cm.</p><ul><li>Answer: 7.7 cm</li></ul></details></div><div class="bst-q" data-qid="bst-observational-experimental-8"><p class="bst-q-stem"><span class="bst-q-n">6.</span> In a second run the team puts four seedlings in each of 48 pots and salts the water pot by pot. What is the experimental unit now?</p><ol class="bst-opts"><li>A seedling</li><li>A pot</li><li>A salt level</li><li>A leaf</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Ask what gets its treatment independently of the rest.</p><ul><li>A seedling: Four seedlings share one pot of water. None of them gets a salt level on its own.</li><li><b>Correct:</b> A pot: Right: the salt level is given to a whole pot, so there are 48 units and not 192.</li><li>A salt level: That is a treatment. Units receive treatments.</li><li>A leaf: Leaves may be measured, but salt is not given leaf by leaf.</li></ul></details></div></div><div class="bst-q" data-qid="bst-observational-experimental-15"><p class="bst-q-stem"><span class="bst-q-n">7.</span> Two variables are associated. What does that mean?</p><ol class="bst-opts"><li>One of them causes the other to rise or to fall</li><li>They are measured in the same units on the same people</li><li>Values of one tend to go with values of the other</li><li>Both were set by the researchers</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Association is what the data show. Cause is a claim about why.</p><ul><li>One of them causes the other to rise or to fall: It may, but association alone does not say so.</li><li>They are measured in the same units on the same people: Height in cm and weight in kg can be associated.</li><li><b>Correct:</b> Values of one tend to go with values of the other: Right: knowing one tells you something about the other.</li><li>Both were set by the researchers: Associations show up in observational data as well.</li></ul></details></div><div class="bst-q" data-qid="bst-observational-experimental-16"><p class="bst-q-stem"><span class="bst-q-n">8.</span> An observational study of 90,000 people and an experiment with 200 people disagree on whether a tea lowers blood pressure. What should you ask first?</p><ol class="bst-opts"><li>Which study has the larger sample</li><li>How people came to drink the tea</li><li>Which study was published more recently</li><li>Which study found the larger effect</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The answer to "who decided?" matters more than the number of people.</p><ul><li>Which study has the larger sample: Size makes an estimate precise. It does not remove differences between tea drinkers and others.</li><li><b>Correct:</b> How people came to drink the tea: Right: 90,000 people who chose tea may differ from the rest in many ways.</li><li>Which study was published more recently: A newer study is not a better one for that reason.</li><li>Which study found the larger effect: The size of a result does not tell you whether the study was sound.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Researchers record in an observational study and set conditions in an experiment. Observational studies show associations, and they are the right choice when setting the condition is impossible or wrong. Experiments give treatments to experimental units and can support a claim about cause, for the conditions tested. In a natural experiment, something outside the study made the groups.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="confounding-cause.html">Confounding and cause &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/variable-types.html">Back: Types of variables and data tables (1.2)</a></li><li><a href="confounding-cause.html">Next: Confounding and cause (3.2)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="confounding-cause.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:observational-experimental">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"observational-experimental","unit":"study-design","free":false,"prereq":[{"id":"observational-experimental-pre-1","type":"single","unit":"study-design","topic":"observational-experimental","q":"A table lists fertilizer amount and plant height for 60 plants. Which is the explanatory variable, if you ask whether fertilizer affects height?","options":["Fertilizer amount","Plant height","Number of plants"],"correct":0,"why":{"correct":"The explanatory variable is the one thought to do the explaining. Height is the response.","options":["","",""]},"reviewHref":"../notes/variable-types.html","reviewTitle":"Types of variables and data tables"},{"id":"observational-experimental-pre-2","type":"single","unit":"study-design","topic":"observational-experimental","q":"A survey of 50,000 volunteers has volunteer bias. Would 500,000 volunteers fix it?","options":["No, the same kind of person would answer","Yes, a larger sample removes bias","Yes, but just if they answer online"],"correct":0,"why":{"correct":"More of the same keeps the lean. Size does not cure a bad method, and that is true of comparisons as well.","options":["","",""]},"reviewHref":"../notes/sampling-bias-error.html","reviewTitle":"Sampling bias, sampling error and precision"}],"check":[{"id":"bst-observational-experimental-1","type":"single","unit":"study-design","topic":"observational-experimental","practice":"1","level":"recall","diff":1,"q":"What makes a study an experiment and not an observational study?","options":["It takes place in a laboratory under fixed conditions","The researchers decide who gets which condition","It measures something with instruments","It compares two or more groups"],"correct":1,"why":{"correct":"Ask one thing: did the researchers set the explanatory variable, or did they find it as it was?","options":["Experiments are also run in fields, lakes and clinics, and some lab studies just record.","Right: setting the explanatory variable is what makes it an experiment.","Both kinds of study use instruments.","Observational studies compare groups too. The question is who formed them."]}},{"id":"bst-observational-experimental-2","type":"numeric","unit":"study-design","topic":"observational-experimental","practice":"1","level":"apply","diff":1,"stimulus":"observational-experimental-s1","q":"How many of the six studies are experiments?","numeric":{"from":{"fn":"add","args":[{"fn":"add","args":[1,1]},1]},"prob":false,"tol":0.1,"mistakes":[{"value":6,"why":"Counting, measuring and comparing do not make a study an experiment. Look for a condition that the team set."},{"value":2,"why":"Check each study once more. Garlic, shade cloth and fences are all put in place by the team."}],"answer":3},"why":{"correct":"Studies 2, 4 and 6. In each of them the team sets the condition: garlic, shade cloth, fence. In the other three the team records conditions that were already there."}},{"id":"bst-observational-experimental-3","type":"single","unit":"study-design","topic":"observational-experimental","practice":"5","level":"apply","diff":2,"stimulus":"observational-experimental-s1","q":"In study 1, gardens with garlic turn out to have fewer aphids. Which conclusion fits this study?","options":["Garlic keeps aphids away from roses and other plants","Garlic has no effect on aphids","Garlic in a garden goes with fewer aphids","Aphids keep gardeners from growing garlic"],"correct":2,"why":{"correct":"\"Goes with\", \"is linked to\" and \"is associated with\" are the words for observational results.","options":["The gardeners chose to grow garlic. They may also weed more or spray more.","A difference was found. The study just cannot say what caused it.","Right: this states the link and leaves the cause open.","That claims a cause as well, in the other direction."]}},{"id":"bst-observational-experimental-4","type":"single","unit":"study-design","topic":"observational-experimental","practice":"3","level":"analyze","diff":2,"stimulus":"observational-experimental-s1","q":"Studies 3 and 4 ask nearly the same question. Why is study 4 the stronger test of whether shade itself changes leaf damage?","options":["It uses plots, and plots are larger than plants","It has fewer units, so the results vary less","It measures damage more exactly than study 3","Its two groups of plots differ in little else"],"correct":3,"why":{"correct":"Wild milkweeds in the shade grow near trees, in damper soil, with other insects around. The cloth changes the light on plots that were alike.","options":["Size of the unit is not what separates them.","Fewer units make results vary more, not less.","Both measure leaf damage in the same way.","Right: chance picked the plots. Wild plants in the shade also differ in soil, water and insects."]}},{"id":"bst-observational-experimental-6","type":"numeric","unit":"study-design","topic":"observational-experimental","practice":"2","level":"apply","diff":1,"stimulus":"observational-experimental-s2","q":"How much less, on average, did the seedlings at 30 g per liter grow than those with no salt, in cm?","numeric":{"from":{"fn":"sub","args":[14.2,6.5]},"prob":false,"unit":"cm","askUnit":false,"tol":0.05,"mistakes":[{"from":{"fn":"sub","args":[11.8,6.5]},"why":"That compares 30 g per liter with 15 g per liter. The question asks about no salt.","value":5.3}],"answer":7.7},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>14.2\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>6.5\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>7.7\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">14.2 - 6.5 = 7.7\u003c/annotation>\u003c/semantics>\u003c/math> cm."}},{"id":"bst-observational-experimental-8","type":"single","unit":"study-design","topic":"observational-experimental","practice":"1","level":"analyze","diff":2,"stimulus":"observational-experimental-s2","q":"In a second run the team puts four seedlings in each of 48 pots and salts the water pot by pot. What is the experimental unit now?","options":["A seedling","A pot","A salt level","A leaf"],"correct":1,"why":{"correct":"Ask what gets its treatment independently of the rest.","options":["Four seedlings share one pot of water. None of them gets a salt level on its own.","Right: the salt level is given to a whole pot, so there are 48 units and not 192.","That is a treatment. Units receive treatments.","Leaves may be measured, but salt is not given leaf by leaf."]}},{"id":"bst-observational-experimental-15","type":"single","unit":"study-design","topic":"observational-experimental","practice":"1","level":"recall","diff":1,"q":"Two variables are associated. What does that mean?","options":["One of them causes the other to rise or to fall","They are measured in the same units on the same people","Values of one tend to go with values of the other","Both were set by the researchers"],"correct":2,"why":{"correct":"Association is what the data show. Cause is a claim about why.","options":["It may, but association alone does not say so.","Height in cm and weight in kg can be associated.","Right: knowing one tells you something about the other.","Associations show up in observational data as well."]}},{"id":"bst-observational-experimental-16","type":"single","unit":"study-design","topic":"observational-experimental","practice":"4","level":"analyze","diff":2,"q":"An observational study of 90,000 people and an experiment with 200 people disagree on whether a tea lowers blood pressure. What should you ask first?","options":["Which study has the larger sample","How people came to drink the tea","Which study was published more recently","Which study found the larger effect"],"correct":1,"why":{"correct":"The answer to \"who decided?\" matters more than the number of people.","options":["Size makes an estimate precise. It does not remove differences between tea drinkers and others.","Right: 90,000 people who chose tea may differ from the rest in many ways.","A newer study is not a better one for that reason.","The size of a result does not tell you whether the study was sound."]}}],"stimuli":{"observational-experimental-s1":{"kind":"quantitative","title":"Six studies of plants and their enemies","html":"\u003cdiv class=\"bst-stim-text\">Six teams study what harms or protects plants.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"What each team does (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>What each team does (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Study\u003c/th>\u003cth scope=\"col\">What the team does\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>Counts aphids on roses in 40 gardens. Some gardeners also grow garlic, others do not.\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>Takes 40 potted roses and tosses a coin for each one to decide whether garlic is planted beside it. Counts aphids.\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>Measures leaf damage on 30 wild milkweeds in the sun and 30 in the shade.\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>Puts shade cloth over 15 of 30 milkweed plots, chosen at random. Measures leaf damage.\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>Follows 200 oak seedlings for three years and records which ones deer have eaten.\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">6\u003c/th>\u003ctd>Builds fences around 10 of 20 oak plots, chosen at random. Compares the seedlings after three years.\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"observational-experimental-s2":{"kind":"quantitative","title":"Mangrove seedlings in salty water","html":"\u003cdiv class=\"bst-stim-text\">A team grows mangrove seedlings, one in each of 48 pots. Each pot is given water with one of three salt levels, decided by lot. After 8 weeks the team measures growth.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Growth in 8 weeks (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Growth in 8 weeks (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Salt (g per liter)\u003c/th>\u003cth scope=\"col\">Pots\u003c/th>\u003cth scope=\"col\">Mean growth (cm)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0\u003c/th>\u003ctd>16\u003c/td>\u003ctd>14.2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">15\u003c/th>\u003ctd>16\u003c/td>\u003ctd>11.8\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">30\u003c/th>\u003ctd>16\u003c/td>\u003ctd>6.5\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

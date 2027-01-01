@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checking assumptions… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Eight seeds sprout after 12, 14, 15, 15, 16, 17, 18 and 45 days (invented data). The seed packet says that the mean is 20 days.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/checking-assumptions.html">
+<meta property="og:title" content="Checking assumptions… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Eight seeds sprout after 12, 14, 15, 15, 16, 17, 18 and 45 days (invented data). The seed packet says that the mean is 20 days.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/checking-assumptions.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/checking-assumptions.html#reading",
+      "name": "Checking assumptions: normality, spread and independence",
+      "url": "https://levlprep.com/biostatistics/notes/checking-assumptions.html",
+      "description": "Eight seeds sprout after 12, 14, 15, 15, 16, 17, 18 and 45 days (invented data). The seed packet says that the mean is 20 days.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "checking assumptions normality spread and independence explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Assumptions, ranks and resampling",
+          "item": "https://levlprep.com/biostatistics/chapters/assumptions-nonparametric.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Checking assumptions: normality, spread and independence: notes",
+          "item": "https://levlprep.com/biostatistics/notes/checking-assumptions.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="checking-assumptions" data-unit="assumptions-nonparametric">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/assumptions-nonparametric.html">Assumptions, ranks and resampling</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Checking assumptions: normality, spread and independence: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.1</p>
+<h1 class="deck bk-title" id="r3Title">Checking assumptions: normality, <span>spread and independence</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=checking-assumptions">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/checking-assumptions.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="checking-assumptions">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+    <a class="bk-toc-chap" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-chap-n">10</span><span><b>Assumptions, ranks and resampling</b><small>6 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="assumptions-nonparametric"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="checking-assumptions"><a href="#main" aria-current="page"><span class="bk-toc-n">10.1</span>Checking assumptions: normality, spread and independence</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-a-t-test-takes-for">What a t-test takes for granted</a><a href="#independence-comes-from-the-design">Independence comes from the design</a><a href="#shape-the-normal-quantile-plot">Shape: the normal quantile plot</a><a href="#normality-tests">Normality tests</a><a href="#how-much-does-shape-matter">How much does shape matter?</a><a href="#when-you-find-an-outlier">When you find an outlier</a><a href="#what-to-do-when-the-check">What to do when the check fails</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="data-transformations"><a href="data-transformations.html"><span class="bk-toc-n">10.2</span>Transforming data</a></li><li data-toc-t="sign-signed-rank"><a href="sign-signed-rank.html"><span class="bk-toc-n">10.3</span>The sign test and Wilcoxon signed-rank test</a></li><li data-toc-t="mann-whitney"><a href="mann-whitney.html"><span class="bk-toc-n">10.4</span>The Mann-Whitney U test (Wilcoxon rank-sum)</a></li><li data-toc-t="permutation-tests"><a href="permutation-tests.html"><span class="bk-toc-n">10.5</span>Permutation tests</a></li><li data-toc-t="bootstrap-intervals"><a href="bootstrap-intervals.html"><span class="bk-toc-n">10.6</span>The bootstrap</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/categorical-tests.html"><span class="bk-toc-n">11</span>Counts and categories</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Eight seeds sprout after 12, 14, 15, 15, 16, 17, 18 and 45 days (invented data). The seed packet says that the mean is 20 days. A t-test gives t = −0.27: no sign of a difference. Now look at the numbers again. Seven of the eight seeds needed less than 19 days. What happened?</p>
+<p>One value, 45, pulled the mean up to 19.0 and blew the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> up to 10.7. Without it the mean is 15.3 and t = −6.3. A test can give you a number in either case. It is your job to see whether the number means anything.</p>
+
+<h2 id="what-a-t-test-takes-for">What a t-test takes for granted</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Assumption</th><th>How to check</th><th>If it fails</th></tr></thead>
+<tbody>
+<tr><th>Independent units</th><td>Read how the study was done</td><td>Serious at any <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> size</td></tr>
+<tr><th>No strong outliers</th><td><a class="gl" href="../notes/histograms-shape.html" data-c="dot-plot">Dot plot</a>, <a class="gl" href="../notes/quartiles-box-plots.html" data-c="box-plot">box plot</a></td><td>Serious in small samples</td></tr>
+<tr><th>Equal spreads (pooled test)</th><td>Compare the standard deviations</td><td>Serious if the sizes differ too. Use Welch</td></tr>
+<tr><th>Normal shape</th><td><a class="gl" href="../notes/histograms-shape.html" data-c="histogram">Histogram</a>, <span class="gl" tabindex="0" data-c="normal-quantile-plot">normal quantile plot</span></td><td>Mild if n is not small</td></tr>
+</tbody>
+</table></div>
+<p>Check from the top. Many students start with the last row, which usually matters least.</p>
+<figure id="fig-hurts"  class="bst-figure"><div class="bst-figimg" data-fig="checking-what-hurts"><img src="../figures/checking-what-hurts.svg" alt="Bars show the rate of false alarms at α = 5%. Skewed data in two groups of 10: 4.4%. Skewed data in one sample of 10: 10%. Unequal spread and sizes with a pooled test: 21%. Clustered data, 3 tanks of 10 fish per treatment taken as 30 fish: 33%." width="640" height="435" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Computer simulations with no true effect. A sound test rejects 5% of the time. The skewed data come from a very skewed population. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="independence-comes-from-the-design">Independence comes from the design</h2>
+<p>Ten fish in one tank share water, light and neighbors. Two eyes share one person. These are <b><span class="gl" tabindex="0" data-c="clustered-data">clustered data</span></b>: values from the same cluster are more alike than others. If you count each fish as a unit, the <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a> comes out too small, and false alarms pile up. In the simulation they reached 33%.</p>
+<p>No plot shows this, and a larger sample does not cure it. Ask how the data were collected. The simplest repair is to use one value for each independent unit, such as the mean of each tank.</p>
+
+<h2 id="shape-the-normal-quantile-plot">Shape: the normal quantile plot</h2>
+<p>A histogram of 10 values says little about shape. A <b>normal quantile plot</b> (also called a Q-Q plot or normal <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> plot) is easier to judge. It asks: if these data were normal, where would each value lie?</p>
+<div class="worked">
+<p><b>Worked problem: a quantile plot by hand.</b> Five patches of lichen grew by 3.0, 4.2, 4.6, 5.1 and 9.8 mm. Do they look normal?</p>
+<p><b>1. Sort the values.</b> They are in order already.</p>
+<p><b>2. Give each one an area.</b> With <math class="bst-m"><semantics><mrow><mfrac><mrow><mi>i</mi><mo>−</mo><mn>0.5</mn></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{i - 0.5}{n}</annotation></semantics></math> for i = 1 to 5, the areas are 0.1, 0.3, 0.5, 0.7 and 0.9.</p>
+<p><b>3. Find the <a class="gl" href="../notes/z-scores-normal-areas.html" data-c="z-score">z-scores</a> with these areas below them.</b> −1.28, −0.52, 0, 0.52 and 1.28.</p>
+<p><b>4. Plot.</b> Put <i>z</i> on the horizontal axis and the data on the vertical one: (−1.28, 3.0), (−0.52, 4.2), (0, 4.6), (0.52, 5.1), (1.28, 9.8).</p>
+<p><b>5. Read it.</b> The three middle points rise by about 0.9 mm for each unit of <i>z</i>. On that line, the last point should be near 5.7. It is 9.8. That patch is an <a class="gl" href="../notes/histograms-shape.html" data-c="outlier">outlier</a>.</p>
+</div>
+<figure id="fig-qq"  class="bst-figure"><div class="bst-figimg" data-fig="checking-quantile-plots"><img src="../figures/checking-quantile-plots.svg" alt="Three normal quantile plots with a dashed line. Data close to normal stay near the line. Right-skewed data bend like a U, above the line at both ends. A low outlier sits far below the line at the left end while the other points follow it." width="640" height="381" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Three shapes to know. Some programs swap the two axes, and then the bend for right skew turns the other way. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Do this for each group on its own. For <a class="gl" href="../notes/paired-t.html" data-c="paired-data">paired data</a>, plot the differences.</p>
+
+<h2 id="normality-tests">Normality tests</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="normality-test">normality test</span></b>, such as the Shapiro-Wilk test, takes "the data are normal" as its <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a>. A small <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> speaks against normal data. Some classes require it. Know its weakness: it answers the wrong question. With 10 values from a strongly <a class="gl" href="../notes/histograms-shape.html" data-c="skewed-distribution">skewed</a> <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a>, it noticed the skew in fewer than half of our simulated samples. With 2,000 values it flags a bend that harms nothing. So it is silent when skew hurts, and loud when it does not.</p>
+
+<h2 id="how-much-does-shape-matter">How much does shape matter?</h2>
+<p>From the last chapters you know why means forgive a lot: the <a class="gl" href="../notes/central-limit.html" data-c="central-limit-theorem">central limit theorem</a>. The t-test is a <a class="gl" href="../notes/t-distribution-interval.html" data-c="robust-method">robust method</a> for mild skew, and two groups with the same shape do better than one sample, since the skew partly cancels in the difference. A rough guide:</p>
+<ul>
+<li><b>Fewer than about 15 values:</b> the plot should look close to normal, with no outliers.</li>
+<li><b>About 15 to 40:</b> some skew is fine, but not strong skew or outliers.</li>
+<li><b>More than about 40:</b> even clear skew does little harm. Outliers still can.</li>
+</ul>
+<p>Books give slightly different cutoffs. None of them is a law.</p>
+
+<h2 id="when-you-find-an-outlier">When you find an outlier</h2>
+<div class="worked">
+<p><b>Worked problem: the seed that took 45 days.</b> What should the student do?</p>
+<p><b>1. Look for an error.</b> The notebook says 45, not 15. The value stays.</p>
+<p><b>2. Do not delete it because it is odd.</b> Some seeds really do sprout late.</p>
+<p><b>3. Run the test both ways.</b> With it: t = −0.27. Without it: t = −6.3. The conclusions differ.</p>
+<p><b>4. Report that.</b> Say that the result hangs on one seed. Then use a method that outliers affect less, or collect more seeds.</p>
+</div>
+<p>Step 3 is a <b><span class="gl" tabindex="0" data-c="sensitivity-analysis">sensitivity analysis</span></b>. It shows how much your conclusion depends on one choice.</p>
+
+<h2 id="what-to-do-when-the-check">What to do when the check fails</h2>
+<p><a class="gl" href="../notes/welch-t.html" data-c="unequal-variances">Unequal spreads</a>: use Welch. Clusters: use one value for each cluster, or a model for clustered data. Strong skew: transform the data, the next topic. Outliers or skew that a transformation does not repair: use ranks or resampling, the rest of this chapter.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>"The sample is large, so the data are normal."</b> The data keep their shape. The <i>sample mean</i> becomes well behaved.</li>
+<li><b>Checking both groups in one pile.</b> Two groups with different means make two humps.</li>
+<li><b>Trying test after test</b> until one gives a small p-value. Decide on the plan first.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:checking-assumptions">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="planning-sample-size.html"><span>&larr; Previous topic</span><b>Planning a study: power and sample size</b></a><a class="tb-chapter-link next" href="data-transformations.html"><span>Next topic &rarr;</span><b>Transforming data</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/checking-assumptions.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:checking-assumptions">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

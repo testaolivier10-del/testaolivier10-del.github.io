@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residuals, R squared and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A student follows a mold spot on bread and fits a line to its area. R ² is 0.92 and p is 0.002. All good?">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/residuals-r-squared.html">
+<meta property="og:title" content="Residuals, R squared and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A student follows a mold spot on bread and fits a line to its area. R ² is 0.92 and p is 0.002. All good?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/residuals-r-squared.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/residuals-r-squared.html#reading",
+      "name": "Residuals, R squared and influential points",
+      "url": "https://levlprep.com/biostatistics/notes/residuals-r-squared.html",
+      "description": "A student follows a mold spot on bread and fits a line to its area. R ² is 0.92 and p is 0.002. All good?",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "residuals r squared and influential points explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Linear regression",
+          "item": "https://levlprep.com/biostatistics/chapters/linear-regression.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Residuals, R squared and influential points: notes",
+          "item": "https://levlprep.com/biostatistics/notes/residuals-r-squared.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="residuals-r-squared" data-unit="linear-regression">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/linear-regression.html">Linear regression</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Residuals, R squared and influential points: notes</span></nav>
+<p class="issue">Chapter 15 <i></i> Topic 15.3</p>
+<h1 class="deck bk-title" id="r3Title">Residuals, R squared <span>and influential points</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=residuals-r-squared">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/residuals-r-squared.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="residuals-r-squared">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 15 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/correlation.html"><span class="bk-toc-n">14</span>Correlation</a>
+    <a class="bk-toc-chap" href="../chapters/linear-regression.html"><span class="bk-toc-chap-n">15</span><span><b>Linear regression</b><small>5 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="linear-regression"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="least-squares-line"><a href="least-squares-line.html"><span class="bk-toc-n">15.1</span>The least squares line</a></li><li data-toc-t="regression-slope-inference"><a href="regression-slope-inference.html"><span class="bk-toc-n">15.2</span>Testing the slope</a></li><li class="current" data-toc-t="residuals-r-squared"><a href="#main" aria-current="page"><span class="bk-toc-n">15.3</span>Residuals, R squared and influential points</a><div class="bk-toc-onpage"><p>On this page</p><a href="#look-at-what-is-left-over">Look at what is left over</a><a href="#r-how-much-does-the-line">R ²: how much does the line explain?</a><a href="#points-that-pull">Points that pull</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="regression-prediction"><a href="regression-prediction.html"><span class="bk-toc-n">15.4</span>Prediction intervals and extrapolation</a></li><li data-toc-t="curved-relationships"><a href="curved-relationships.html"><span class="bk-toc-n">15.5</span>Curved relationships and nonlinear regression</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/many-variables.html"><span class="bk-toc-n">16</span>Models with several variables</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A student follows a mold spot on bread and fits a line to its area. <i>R</i>² is 0.92 and p is 0.002. All good? The <a class="gl" href="../notes/least-squares-line.html" data-c="residual">residuals</a>, in order of time, are +3.3, −0.7, −2.7, −2.7, −0.7 and +3.3 cm². High, low, low, low, low, high. The mold grows faster and faster, and a straight line cannot follow it. No single number told her that. The residuals did.</p>
+
+<h2 id="look-at-what-is-left-over">Look at what is left over</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="residual-plot">residual plot</span></b> shows each residual against <i>x</i> or against the <a class="gl" href="../notes/least-squares-line.html" data-c="predicted-value">predicted value</a>. The line is now the flat level at 0. If the line describes the data well, only shapeless scatter is left.</p>
+<figure id="fig-plots"  class="bst-figure"><div class="bst-figimg" data-fig="residuals-three-plots"><img src="../figures/residuals-three-plots.svg" alt="Three residual plots with a dashed line at 0. Left: an even band with no pattern. Middle: the points form a U, positive at both ends and negative in the middle. Right: the points spread out more and more toward the right." width="640" height="400" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> What you hope for, and two common problems. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>You see</th><th>It means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th>A flat band</th><td>line and equal spread are fine</td><td>go on</td></tr>
+<tr><th>A bend</th><td>the form is not a line</td><td>transform, or fit a curve</td></tr>
+<tr><th>A funnel</th><td>the spread is not constant</td><td>often a log of <i>y</i> helps</td></tr>
+<tr><th>One far point</th><td>an <a class="gl" href="../notes/histograms-shape.html" data-c="outlier">outlier</a></td><td>check it, compare fits</td></tr>
+<tr><th>Runs in time order</th><td>neighbors are alike, so not independent</td><td>a method for data in time</td></tr>
+</tbody>
+</table></div>
+<p><b>Constant spread</b> has a long name, homoscedasticity. A funnel is called <span class="gl" tabindex="0" data-c="constant-spread">heteroscedasticity</span>. For the normal condition, draw a <a class="gl" href="../notes/checking-assumptions.html" data-c="normal-quantile-plot">normal quantile plot</a> of the residuals, as in Checking assumptions. Check the residuals, not <i>y</i> itself.</p>
+
+<h2 id="r-how-much-does-the-line"><i>R</i>²: how much does the line explain?</h2>
+<p>Without <i>x</i>, your best prediction for every unit is the mean of <i>y</i>. The squared misses then add up to SS total. With the line, they add up to SS residual. <b><span class="gl" tabindex="0" data-c="r-squared">R squared</span></b>, also called the coefficient of determination, is the share that the line saves:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>r</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>d</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">R^2 = 1 - \frac{SS_{residual}}{SS_{total}}</annotation></semantics></math></p>
+<p>It runs from 0 (the line is no better than the mean) to 1 (all points on the line). With one <a class="gl" href="../notes/variable-types.html" data-c="explanatory-variable">explanatory variable</a> it is the square of the <a class="gl" href="../notes/correlation-coefficient-r.html" data-c="correlation-coefficient">correlation</a>, so you may also see <i>r</i>². It is the same idea as <a class="gl" href="../notes/anova-assumptions.html" data-c="eta-squared">eta squared</a> in <a class="gl" href="../notes/anova-idea.html" data-c="analysis-of-variance">ANOVA</a>.</p>
+<div class="worked">
+<p><b>Worked problem: salt and tadpoles again.</b> The lengths were 14, 13, 11, 10 and 7 mm. The squared residuals from the line added up to 1.10. Find <i>R</i>² and explain it.</p>
+<p><b>1. Total.</b> The mean is 11. Squared deviations: <math class="bst-m"><semantics><mrow><mn>9</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">9 + 4 + 0 + 1 + 16 = 30</annotation></semantics></math>.</p>
+<p><b>2. Share.</b> <math class="bst-m"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1.10</mn><mn>30</mn></mfrac></mrow><annotation encoding="application/x-tex">= 1 - \frac{1.10}{30}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>−</mo><mn>0.037</mn></mrow><annotation encoding="application/x-tex">= 1 - 0.037</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.96</mn></mrow><annotation encoding="application/x-tex">= 0.96</annotation></semantics></math>.</p>
+<p><b>3. Check.</b> <math class="bst-m"><semantics><mrow><mi>r</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.98</mn></mrow><annotation encoding="application/x-tex">r = -0.98</annotation></semantics></math>, and <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.98</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>0.96</mn></mrow><annotation encoding="application/x-tex">(-0.98)^2 = 0.96</annotation></semantics></math>.</p>
+<p><b>4. Say it.</b> About 96% of the variation in length among these five tanks goes along with the salt.</p>
+</div>
+<p>Textbooks say "explained by <i>x</i>". Read it as arithmetic, not as a cause. Three more warnings:</p>
+<ul>
+<li><i>R</i>² does not say whether a line is the right form. The mold had 0.92.</li>
+<li>It has no fixed cutoff for "good". In a field study 0.2 can be useful.</li>
+<li>It grows with the range of <i>x</i>. To judge predictions, use the <a class="gl" href="../notes/regression-slope-inference.html" data-c="residual-standard-deviation">residual standard deviation</a>. It has the units of <i>y</i>.</li>
+</ul>
+
+<h2 id="points-that-pull">Points that pull</h2>
+<p>The line is built from squares, so far points pull hard. How hard depends on where they are.</p>
+<figure id="fig-influence"  class="bst-figure"><div class="bst-figimg" data-fig="residuals-influential"><img src="../figures/residuals-influential.svg" alt="Three panels with the same six black points and one red point. A red point high above the middle lifts the line and leaves the slope unchanged. A red point far to the right on the line changes nothing. A red point far to the right and far below the line tilts the line until it is almost flat." width="640" height="410" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The six black points are the same in each panel. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A point whose <i>x</i> is far from the mean of <i>x</i> has high <b><span class="gl" tabindex="0" data-c="leverage">leverage</span></b>. It could tilt the line, like a child at the end of a seesaw. Whether it does depends on its <i>y</i>. An <b><span class="gl" tabindex="0" data-c="influential-point">influential point</span></b> is one that changes the line a great deal when you leave it out. Its own residual may be small, because it has pulled the line toward itself. So do not search for influence in the residuals alone. Software prints Cook's distance for each point, a number that joins leverage and residual. A value far above all others deserves a look.</p>
+<div class="worked">
+<p><b>Worked problem: one busy owl nest.</b> In six owl nests, the parents bring 1, 2, 3, 4, 5 and 12 voles a night. The chicks gain 5, 4, 6, 5, 5 and 12 g a day. Is the relationship real?</p>
+<p><b>1. All six.</b> Slope 0.69 g per vole, <i>R</i>² = 0.86, p = 0.007.</p>
+<p><b>2. Leverage.</b> The mean is 4.5 voles. The nest with 12 lies far out.</p>
+<p><b>3. Without it.</b> Slope 0.10 g per vole, <i>R</i>² = 0.05, p = 0.72.</p>
+<p><b>4. Judge.</b> The nest is very influential. The trend rests on it alone.</p>
+<p><b>5. Report.</b> Check that nest. If it is real, keep it, give both fits, and look for nests with 6 to 11 voles.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Starting with <i>R</i>².</b> Plot first.</li>
+<li><b>"96% of the tanks".</b> It is 96% of the variation.</li>
+<li><b>Losing the sign.</b> From <i>R</i>² = 0.64 you get <i>r</i> = 0.8 or −0.8. The slope decides.</li>
+<li><b>Deleting a point because it is influential.</b> It may be the most interesting unit you have.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:residuals-r-squared">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="regression-slope-inference.html"><span>&larr; Previous topic</span><b>Testing the slope</b></a><a class="tb-chapter-link next" href="regression-prediction.html"><span>Next topic &rarr;</span><b>Prediction intervals and extrapolation</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/residuals-r-squared.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:residuals-r-squared">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

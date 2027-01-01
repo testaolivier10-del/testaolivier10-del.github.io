@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Z-scores and areas under… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Adult foxes in a valley have a mean mass of 6.2 kg with a standard deviation of 0.9 kg, and the distribution is close to normal (invented data).">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/z-scores-normal-areas.html">
+<meta property="og:title" content="Z-scores and areas under… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Adult foxes in a valley have a mean mass of 6.2 kg with a standard deviation of 0.9 kg, and the distribution is close to normal (invented data).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/z-scores-normal-areas.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/z-scores-normal-areas.html#reading",
+      "name": "Z-scores and areas under the normal curve",
+      "url": "https://levlprep.com/biostatistics/notes/z-scores-normal-areas.html",
+      "description": "Adult foxes in a valley have a mean mass of 6.2 kg with a standard deviation of 0.9 kg, and the distribution is close to normal (invented data).",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "z-scores and areas under the normal curve explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability distributions",
+          "item": "https://levlprep.com/biostatistics/chapters/distributions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Z-scores and areas under the normal curve: notes",
+          "item": "https://levlprep.com/biostatistics/notes/z-scores-normal-areas.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="z-scores-normal-areas" data-unit="distributions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/distributions.html">Probability distributions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Z-scores and areas under the normal curve: notes</span></nav>
+<p class="issue">Chapter 6 <i></i> Topic 6.6</p>
+<h1 class="deck bk-title" id="r3Title">Z-scores and areas under <span>the normal curve</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=z-scores-normal-areas">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/z-scores-normal-areas.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="z-scores-normal-areas">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 6 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/rates-risk-screening.html"><span class="bk-toc-n">5</span>Rates, risk and screening tests</a>
+    <a class="bk-toc-chap" href="../chapters/distributions.html"><span class="bk-toc-chap-n">6</span><span><b>Probability distributions</b><small>6 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="distributions"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="random-variable-mean-variance"><a href="random-variable-mean-variance.html"><span class="bk-toc-n">6.1</span>Random variables and expected value</a></li><li data-toc-t="binomial-probabilities"><a href="binomial-probabilities.html"><span class="bk-toc-n">6.2</span>The binomial distribution</a></li><li data-toc-t="poisson-counts"><a href="poisson-counts.html"><span class="bk-toc-n">6.3</span>The Poisson distribution</a></li><li data-toc-t="geometric-hypergeometric"><a href="geometric-hypergeometric.html"><span class="bk-toc-n">6.4</span>Geometric and hypergeometric distributions</a></li><li data-toc-t="normal-curve"><a href="normal-curve.html"><span class="bk-toc-n">6.5</span>The normal distribution and density curves</a></li><li class="current" data-toc-t="z-scores-normal-areas"><a href="#main" aria-current="page"><span class="bk-toc-n">6.6</span>Z-scores and areas under the normal curve</a><div class="bk-toc-onpage"><p>On this page</p><a href="#count-standard-deviations">Count standard deviations</a><a href="#one-curve-for-all-normal-variables">One curve for all normal variables</a><a href="#backward-from-area-to-value">Backward: from area to value</a><a href="#what-a-z-score-cannot-do">What a z-score cannot do</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Adult foxes in a valley have a mean mass of 6.2 kg with a <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> of 0.9 kg, and the <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a> is close to normal (invented data). You catch one that weighs 7.5 kg. Is that a remarkable fox? The <a class="gl" href="../notes/standard-deviation-variance.html" data-c="empirical-rule">68-95-99.7 rule</a> helps for 7.1 or 8.0 kg, which lie exactly 1 or 2 standard deviations up. For 7.5 you need something finer.</p>
+
+<h2 id="count-standard-deviations">Count standard deviations</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="z-score">z-score</span></b> of a value is its distance from the mean, measured in standard deviations.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{x - \mu}{\sigma}</annotation></semantics></math></p>
+<p>For the fox, <math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>7.5</mn><mo>−</mo><mn>6.2</mn></mrow><mn>0.9</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{7.5 - 6.2}{0.9}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1.44</mn></mrow><annotation encoding="application/x-tex">= 1.44</annotation></semantics></math>. It is 1.44 standard deviations above the mean. A negative z-score means below the mean, and 0 means right at it.</p>
+<p>Because the units cancel, z-scores make different things comparable. If mice have a mean of 20 g and a standard deviation of 3 g, a mouse of 27 g has <math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2.33</mn></mrow><annotation encoding="application/x-tex">z = 2.33</annotation></semantics></math>. Among mice, it is a more unusual animal than our fox among foxes. Doctors use the same idea for the growth of children.</p>
+<p>Bone density is reported as a "T-score", which is a z-score with healthy young adults as the comparison group. A T-score of −2.5 or lower counts as osteoporosis. Among the young adults themselves, just 0.6% would lie that low if their bone density is normal.</p>
+
+<h2 id="one-curve-for-all-normal-variables">One curve for all normal variables</h2>
+<p>If a variable is normal, its z-scores follow the <b><span class="gl" tabindex="0" data-c="standard-normal">standard normal distribution</span></b>, with a mean of 0 and a standard deviation of 1. So one table is enough for foxes, mice and everything else.</p>
+<figure id="fig-two"  class="bst-figure"><div class="bst-figimg" data-fig="z-score-two-scales"><img src="../figures/z-score-two-scales.svg" alt="A normal curve of fox body mass with a mean of 6.2 kg and a standard deviation of 0.9 kg. Under the axis in kilograms runs a second axis with z-scores from −3 to 3. The area above 7.5 kg, a z-score of 1.44, is shaded and equals 0.074." width="640" height="448" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The shaded area does not care which scale you read. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A <b><span class="gl" tabindex="0" data-c="normal-table">normal table</span></b> (or a program) gives the area to the left of <i>z</i>, which is the chance of a smaller value. Some books print the area between 0 and <i>z</i> instead. If your table says 0.341 for <i>z</i> = 1, it is of that kind: add 0.5 for a positive <i>z</i>.</p>
+<figure id="fig-areas"  class="bst-figure"><div class="bst-figimg" data-fig="normal-three-areas"><img src="../figures/normal-three-areas.svg" alt="Three small normal curves. In the first the area to the left of 1 is shaded, 0.841. In the second the area to the right of 1, which is 1 minus 0.841, or 0.159. In the third the area from −0.6 to 1, which is 0.841 minus 0.274, or 0.567." width="640" height="355" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Left of, right of and between. Shade first, then subtract. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from value to area.</b> What share of the foxes weigh more than 7.5 kg? What share weigh between 5.0 and 7.0 kg?</p>
+<p><b>1. More than 7.5.</b> <math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1.44</mn></mrow><annotation encoding="application/x-tex">z = 1.44</annotation></semantics></math>. The area to the left is 0.925, so the area to the right is 1 − 0.925 = 0.075. About 1 fox in 13 is heavier. Our fox is big, but not remarkable. (A program that does not round <i>z</i> gives 0.074.)</p>
+<p><b>2. Two z-scores.</b> For 5.0 kg: <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>5.0</mn><mo>−</mo><mn>6.2</mn></mrow><mn>0.9</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.33</mn></mrow><annotation encoding="application/x-tex">\frac{5.0 - 6.2}{0.9} = -1.33</annotation></semantics></math>. For 7.0 kg: <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>7.0</mn><mo>−</mo><mn>6.2</mn></mrow><mn>0.9</mn></mfrac><mo>=</mo><mn>0.89</mn></mrow><annotation encoding="application/x-tex">\frac{7.0 - 6.2}{0.9} = 0.89</annotation></semantics></math>.</p>
+<p><b>3. Two left areas:</b> 0.092 and 0.813.</p>
+<p><b>4. Between:</b> 0.813 − 0.092 = 0.721, or about 72%.</p>
+<p><b>5. Check with a sketch.</b> The range covers most of the middle, so 72% is sensible.</p>
+</div>
+
+<h2 id="backward-from-area-to-value">Backward: from area to value</h2>
+<p>Sometimes you know the share and want the value. This is an <b><span class="gl" tabindex="0" data-c="inverse-normal">inverse normal</span></b> problem. Find the area inside the table (or let a program do it), read off <i>z</i>, and turn the formula round:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>z</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">x = \mu + z\sigma</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: the lightest tenth.</b> A biologist wants to look again at the lightest 10% of the foxes. Below which mass?</p>
+<p><b>1. Area to the left:</b> 0.10.</p>
+<p><b>2. z-score:</b> −1.28. It is negative, because the value lies below the mean.</p>
+<p><b>3. Value:</b> 6.2 + (−1.28)(0.9) = 5.05 kg.</p>
+<p><b>4. Check:</b> 5.05 kg is below the mean and above 4.4 kg (2 standard deviations down). Good.</p>
+</div>
+<p>A few z-scores come up so often that they are worth knowing.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>z</th><th>Area to the left</th><th>Middle area from −z to z</th></tr></thead>
+<tbody>
+<tr><td>1.28</td><td>0.900</td><td>80%</td></tr>
+<tr><td>1.645</td><td>0.950</td><td>90%</td></tr>
+<tr><td>1.96</td><td>0.975</td><td>95%</td></tr>
+<tr><td>2.576</td><td>0.995</td><td>99%</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="what-a-z-score-cannot-do">What a z-score cannot do</h2>
+<p>You can work out a z-score for any variable. It says how far out a value is, whatever the shape. But the table is only for normal variables. The time patients spend in the hospital has a long tail to the right. After you turn it into z-scores, it still has one, and the table would give wrong areas.</p>
+<p>A z-score also depends on the group you compare with. A height that is ordinary for a man of 25 may give a z-score of 2 among women. Always say which group the mean and the standard deviation come from.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Giving the left area when "more than" is asked for.</b> Shade the curve first.</li>
+<li><b>Losing the minus sign.</b> Use value minus mean, in that order.</li>
+<li><b>Dividing by the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a>.</b> A z-score uses the standard deviation.</li>
+<li><b>Mixing up <i>z</i> and area.</b> Areas lie between 0 and 1. Z-scores can be negative or larger than 1.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:z-scores-normal-areas">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="normal-curve.html"><span>&larr; Previous topic</span><b>The normal distribution and density curves</b></a><a class="tb-chapter-link next" href="sampling-distribution-idea.html"><span>Next topic &rarr;</span><b>Sampling distributions</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/z-scores-normal-areas.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:z-scores-normal-areas">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>
