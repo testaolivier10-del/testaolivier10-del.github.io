@@ -118,7 +118,7 @@ test('the course home has its own headline, forest green and the unit-circle ico
 const lum = h => { const c = [0, 2, 4].map(i => parseInt(h.slice(1 + i, 3 + i), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const over = (rgb, a, bg) => '#' + rgb.map((v, i) => Math.round(v * a + parseInt(bg.slice(1 + 2 * i, 3 + 2 * i), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
-test('the accent holds 7:1 in light and dark, and its hue is apart from every other course', () => {
+test('the accent holds 7:1 in light and dark, and its hue is apart from every other AP® course', () => {
   const A = IDENTITY.accent;
   for (const [fg, bg] of [[A.ink, '#FFFFFF'], [A.ink, A.tint], [A.ink, '#F7F9FC'], ['#F7F9FC', A.ink]]) assert.ok(ratio(fg, bg) >= 7, `${fg} on ${bg}: ${ratio(fg, bg).toFixed(2)}`);
   const dt = [80, 200, 130];
@@ -130,7 +130,7 @@ test('the accent holds 7:1 in light and dark, and its hue is apart from every ot
   assert.ok(ratio(A.soft, '#0B4A33') >= 7 && ratio('#FFFFFF', '#0B4A33') >= 7);
   const hue = h => { const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(1 + i, 3 + i), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (!d) return 0; const H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (H * 60 + 360) % 360; };
   const theme = readFileSync('assets/theme.css', 'utf8');
-  const others = [...theme.matchAll(/^body\[data-course="([a-z]+)"\]\{--ctint:#[0-9A-F]{6};--cink:(#[0-9A-F]{6});\}/gm)].filter(m => m[1] !== 'apprecalc');
+  const others = [...theme.matchAll(/^body\[data-course="([a-z]+)"\]\{--ctint:#[0-9A-F]{6};--cink:(#[0-9A-F]{6});\}/gm)].filter(m => m[1].startsWith('ap') && m[1] !== 'apprecalc'); // the college courses share the wheel: too many to hold 25° apart
   assert.ok(others.length >= 9);
   for (const [, k, ink] of others) { const d = Math.abs(hue(ink) - hue(A.ink)); assert.ok(Math.min(d, 360 - d) >= 25, `${k} hue ${hue(ink).toFixed(0)} vs ${hue(A.ink).toFixed(0)}`); }
 });

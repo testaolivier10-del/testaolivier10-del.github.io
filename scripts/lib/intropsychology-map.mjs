@@ -426,6 +426,7 @@ export function preStrip(html) {
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<head[\s\S]*?<\/head>/gi, ' ');
   s = removeClassBlocks(s, 'ips-preview');
+  s = removeClassBlocks(s, 'hero-ctas'); // the title "Retrieval" beside its button "Practice this lesson" is not the term
   return removeClassBlocks(s, 'ips-nav-ref');
 }
 
