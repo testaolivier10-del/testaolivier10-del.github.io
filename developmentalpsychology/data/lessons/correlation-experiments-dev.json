@@ -1,0 +1,72 @@
+{
+ "topic": "correlation-experiments-dev",
+ "hook": "Children who eat dinner with their families do better at school. Should every family sit down at six? Perhaps. Or perhaps families with time for dinner also have time for homework.",
+ "prereq": [
+  {
+   "q": "A measure that gives the same result again is",
+   "options": [
+    "reliable",
+    "valid",
+    "structured"
+   ],
+   "correct": 0,
+   "why": "You need a consistent measure before you can look for links.",
+   "review": "development-methods"
+  },
+  {
+   "q": "What is a quick way to learn how parents see their children?",
+   "options": [
+    "A self-report",
+    "A structured observation",
+    "A looking-time test"
+   ],
+   "correct": 0,
+   "why": "It has limits: memory and the wish to look good.",
+   "review": "development-methods"
+  }
+ ],
+ "figure": {
+  "figure": "chance-makes-fair-groups",
+  "caption": "Random assignment spreads differences over both groups."
+ },
+ "chain": [
+  {
+   "cause": "Two measures rise together",
+   "effect": "there is a correlation, and three explanations are open"
+  },
+  {
+   "cause": "The researcher changes one thing",
+   "effect": "a cause can be tested"
+  },
+  {
+   "cause": "Chance decides who goes where",
+   "effect": "the groups start out alike on average"
+  },
+  {
+   "cause": "The groups end up different",
+   "effect": "the thing that was changed is the likely reason"
+  }
+ ],
+ "ideas": [
+  "<b>r</b> runs from −1 to +1. The sign gives direction and the distance from zero gives strength.",
+  "A link between X and Y: X may lead to Y, Y to X, or a third variable to both.",
+  "<b>Independent</b> is changed. <b>Dependent</b> is measured.",
+  "<b>Random assignment</b> is what lets an experiment speak about causes.",
+  "Age cannot be assigned, so comparisons of ages are not true experiments."
+ ],
+ "misconception": {
+  "wrong": "A strong correlation, such as 0.89, shows that one thing causes the other.",
+  "right": "Strength says how closely two things go together. It does not say why. Even a perfect correlation could come from a third variable."
+ },
+ "check": [
+  "dvp-correlation-experiments-dev-1",
+  "dvp-correlation-experiments-dev-2",
+  "dvp-correlation-experiments-dev-3",
+  "dvp-correlation-experiments-dev-5",
+  "dvp-correlation-experiments-dev-6",
+  "dvp-correlation-experiments-dev-7",
+  "dvp-correlation-experiments-dev-12",
+  "dvp-correlation-experiments-dev-13"
+ ],
+ "summary": "A correlation tells how closely two measures go together, and it leaves the reason open: either one may affect the other, or a third variable may affect both. An experiment changes one thing and uses random assignment, so a difference at the end points to a cause. When people cannot be assigned, researchers use quasi-experiments."
+}

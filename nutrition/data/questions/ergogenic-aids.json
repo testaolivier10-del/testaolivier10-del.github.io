@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "ergogenic-aids-s1": {
+   "kind": "quantitative",
+   "title": "Which products pass?",
+   "text": "A review by US government scientists, in short form.",
+   "source": "NIH Office of Dietary Supplements, Dietary Supplements for Exercise and Athletic Performance (read December 2026)",
+   "table": {
+    "caption": "Five products and the evidence",
+    "cols": [
+     "Product",
+     "What trials show",
+     "Main concern"
+    ],
+    "rows": [
+     [
+      "Caffeine",
+      "Helps in endurance and long team sports; effect differs between people",
+      "Poor sleep, fast heartbeat; pure powder can kill"
+     ],
+     [
+      "Creatine",
+      "Helps in short, repeated, hard efforts and strength work; little value for endurance",
+      "1 to 2 kg more weight in a month, mostly water"
+     ],
+     [
+      "Beetroot juice",
+      "May help in endurance time trials, more in recreational athletes",
+      "Pink urine"
+     ],
+     [
+      "Vitamins C and E in high doses",
+      "No gain; may weaken the effect of training",
+      "Bleeding and other risks at high doses"
+     ],
+     [
+      "Tribulus",
+      "No effect on strength or hormones",
+      "Not well studied"
+     ]
+    ]
+   }
+  },
+  "ergogenic-aids-s2": {
+   "kind": "quantitative",
+   "title": "Forty kilometers against the clock",
+   "text": "Twelve invented cyclists ride a time trial three times, in random order: with a caffeine capsule, with a placebo, and with nothing.",
+   "invented": true,
+   "table": {
+    "caption": "Average time for 40 km (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Average time (seconds)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "3,720"
+     ],
+     [
+      "Placebo",
+      "3,680"
+     ],
+     [
+      "Caffeine",
+      "3,606"
+     ]
+    ]
+   }
+  },
+  "ergogenic-aids-s3": {
+   "kind": "text",
+   "title": "A letter after the test",
+   "text": "Read the letter. Then answer the questions.",
+   "source": "Invented letter for practice",
+   "passage": "<p>Dear Ms. Varga,</p><p>Your sample from the regional swim meet of 8 June contained a stimulant that is on the Prohibited List. In your answer you wrote that you took no drugs, but that you used a pre-workout powder from an online store. A lab has now tested the powder. It holds the stimulant, and the label does not name it.</p><p>We believe that you did not know this. Under the rules an athlete is responsible for each substance in her body. The panel will take the lab report into account when it decides how long you may not compete.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-ergogenic-aids-1",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which product fits the kind of work in a series of short sprints with pauses?",
+   "stimulus": "ergogenic-aids-s1",
+   "options": [
+    "Beetroot juice",
+    "Tribulus",
+    "Creatine",
+    "Vitamins C and E in high doses"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fitting the evidence is one thing. Whether an athlete needs it is another.",
+    "options": [
+     "Its evidence is from endurance efforts.",
+     "Trials found no effect.",
+     "Right: it supports the fastest way of making ATP.",
+     "They bring no gain and may weaken the effect of training."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-2",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An athlete adds creatine, and the scale shows 1.5 kg more after three weeks. What is the most likely reason?",
+   "stimulus": "ergogenic-aids-s1",
+   "options": [
+    "1.5 kg of new muscle",
+    "Water held in the muscles",
+    "1.5 kg of fat",
+    "Creatine itself has piled up in the muscles and weighs 1.5 kg"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In sports where body weight has to be carried, this can be a drawback.",
+    "options": [
+     "Three weeks are too short.",
+     "Right: muscle grows more slowly than that.",
+     "This would take a large surplus of energy.",
+     "The body holds a fraction of this."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-3",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might vitamin C and E pills weaken the effect of training?",
+   "stimulus": "ergogenic-aids-s1",
+   "options": [
+    "They bring extra energy, so muscles work less",
+    "Radicals made in exercise are also a signal to adapt",
+    "They turn into fat",
+    "They block the iron in red blood cells, so that less oxygen reaches the muscles during a race"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is one more example of a nutrient that is useful in food and doubtful in large amounts.",
+    "options": [
+     "Vitamins give no energy.",
+     "Right: a high dose may mute that signal.",
+     "They do not.",
+     "They do not do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-4",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was the time shorter with caffeine than with the placebo?",
+   "stimulus": "ergogenic-aids-s2",
+   "why": {
+    "correct": "$\\frac{3680 - 3606}{3680} \\times 100 = 2.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3680,
+        3606
+       ]
+      },
+      3680
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3720,
+          3606
+         ]
+        },
+        3720
+       ]
+      },
+      "why": "That compares with taking nothing. The fair comparison is the placebo."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-5",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The placebo ride was 40 seconds faster than the ride with nothing. What does this teach?",
+   "stimulus": "ergogenic-aids-s2",
+   "options": [
+    "Believing in a product can itself make people faster",
+    "The placebo held caffeine by mistake",
+    "The first ride is in each case the slowest",
+    "A placebo is an effective drug, and it should be sold to cyclists before their races"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without the placebo ride, caffeine would get credit for 114 seconds, not 74.",
+    "options": [
+     "Right: that is why a placebo is needed.",
+     "Nothing suggests this.",
+     "The order was random, so this evens out.",
+     "It works through hope, and selling it as a drug would be a lie."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-6",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In this group nine got faster with caffeine, one did not change, and two got slower. What should one of them conclude?",
+   "stimulus": "ergogenic-aids-s2",
+   "options": [
+    "It works for each person, since the average is faster",
+    "It does not work, since two were slower",
+    "More caffeine would surely repair the result of the two who were slower",
+    "The average may not fit me, so I would test it in training"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The average of a group hides differences between people.",
+    "options": [
+     "Two were slower.",
+     "The average and nine riders improved.",
+     "More can cause trembling, a racing heart and stomach trouble.",
+     "Right: people clear caffeine at very different speeds."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-7",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can she be punished although she did not know?",
+   "stimulus": "ergogenic-aids-s3",
+   "options": [
+    "The panel thinks that she lied",
+    "The label named the stimulant",
+    "The rule is strict liability",
+    "She bought the powder in an online store, and buying supplements online is against the rules of sport"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Her case shows why \"it was in the supplement\" does not end the matter.",
+    "options": [
+     "The letter says the opposite.",
+     "It did not.",
+     "Right: the athlete answers for what is found, whatever the reason.",
+     "The rule is about the substance in her body."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-8",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step would have lowered her risk the most?",
+   "stimulus": "ergogenic-aids-s3",
+   "options": [
+    "Reading the label twice",
+    "Buying the most expensive brand",
+    "Not using it, or choosing a product tested by an independent lab for banned substances",
+    "Asking teammates whether they had had a problem with it at their last meet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "NSF Certified for Sport and Informed Sport are two such programs.",
+    "options": [
+     "The stimulant was not on the label.",
+     "Price is no test.",
+     "Right: no seal is a full promise, but it helps.",
+     "They may just have been lucky."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-9",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pre-workout powders, muscle builders and weight loss pills lead the lists of tainted products. Why these?",
+   "stimulus": "ergogenic-aids-s3",
+   "options": [
+    "They are made in larger tubs",
+    "Buyers want an effect they can feel, and a hidden drug gives it",
+    "They are checked by the FDA before sale, which slows the makers down",
+    "They are made from plants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The stronger the promise, the better the reason to doubt.",
+    "options": [
+     "Size does not matter.",
+     "Right: a harmless powder would disappoint them.",
+     "No supplement is approved before sale.",
+     "Plants are not the reason."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-10",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an ergogenic aid?",
+   "options": [
+    "Anything used to improve performance",
+    "A drug that is banned in sport",
+    "A bandage for injured muscles",
+    "A food that has much energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask of each one: does it work, is it safe, is it allowed?",
+    "options": [
+     "Right: from caffeine to a lighter bicycle.",
+     "Some aids are banned, many are not.",
+     "It protects, but it is not meant by the word.",
+     "The Greek root means work, not kilocalories."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-11",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How is creatine thought to help in repeated sprints?",
+   "options": [
+    "It thins the blood",
+    "It blocks the feeling of tiredness in the brain",
+    "It gives as many kilocalories as sugar, and the muscles burn them in the sprint",
+    "Muscles hold more phosphocreatine and refill it faster"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Vegetarians often start with lower stores, since creatine in food comes from meat and fish.",
+    "options": [
+     "It does not.",
+     "Caffeine acts in the brain.",
+     "Its energy content does not matter here.",
+     "Right: so ATP comes back sooner."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-12",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What harms are known from anabolic steroids? Select all that apply.",
+   "options": [
+    "Heart disease at a young age",
+    "Mood swings and depression",
+    "Shrinking testes and loss of fertility",
+    "Weaker bones on the first day",
+    "Sunburn"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "In women the voice can deepen for good. In teenagers bones may stop growing too early.",
+    "options": [
+     "Right: cholesterol worsens, and the heart muscle thickens.",
+     "Right: also after stopping.",
+     "Right: the body turns its own hormone production down.",
+     "Not right: this is not how they act.",
+     "Not right: this is not a known harm."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-13",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gym sells a \"testosterone booster\" made from plants. What is true? Select all that apply.",
+   "options": [
+    "Trials of the common ingredients found no gain in muscle or testosterone",
+    "It is approved by the FDA as a drug",
+    "It is surely safe, since it is sold openly",
+    "It is allowed in each sport, since it is natural"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "If a booster does work, a hidden drug is a likely reason.",
+    "options": [
+     "Right: tribulus is the best known example.",
+     "Not right: supplements are not approved.",
+     "Not right: safety was not checked before sale.",
+     "Not right: some such products hold banned hormones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-14",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 15-year-old wants creatine and a pre-workout drink because older players use them. What do groups of doctors for children and school sports advise?",
+   "options": [
+    "To use half of what adults take",
+    "To use them on game days",
+    "To take them, since school sport has no drug rules and the products are sold without a prescription",
+    "Not to use them, and to look at sleep, food and training first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At that age growth and training bring larger gains than any powder.",
+    "options": [
+     "They do not advise use at all.",
+     "They do not advise use.",
+     "The advice is about health.",
+     "Right: safety in teenagers has hardly been studied."
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-15",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab buys 60 pre-workout powders. In 9 of them it finds a stimulant that is not on the label. If a web store sells 340 such powders and they are alike, how many would hold a hidden stimulant?",
+   "why": {
+    "correct": "$\\frac{9}{60} = 0.15$, and $340 \\times 0.15 = 51$ powders."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      340,
+      {
+       "fn": "div",
+       "args": [
+        9,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        340,
+        {
+         "fn": "div",
+         "args": [
+          51,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "That is the number of clean powders. Take 9 of 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-16",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sort three products by the way they act.",
+   "why": {
+    "correct": "That is why each helps, if at all, in a certain kind of effort."
+   },
+   "specific": {
+    "frame": "Caffeine acts mostly on [a]. Beta-alanine and baking soda help to handle [b]. Beetroot juice lets muscles work with a little less [c].",
+    "slots": {
+     "a": {
+      "label": "caffeine",
+      "options": [
+       "the brain",
+       "the bones",
+       "the liver stores"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bones are not its target.",
+       "2": "It does not refill glycogen."
+      }
+     },
+     "b": {
+      "label": "buffer",
+      "options": [
+       "acid",
+       "water loss",
+       "a lack of iron"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They do not replace sweat.",
+       "2": "They bring no iron."
+      }
+     },
+     "c": {
+      "label": "nitrate",
+      "options": [
+       "oxygen",
+       "protein",
+       "calcium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It does not change protein needs.",
+       "2": "It does not act through calcium."
+      }
+     }
+    },
+    "model": "Caffeine acts mostly on the brain. Beta-alanine and baking soda help to handle acid. Beetroot juice lets muscles work with a little less oxygen."
+   }
+  },
+  {
+   "id": "ntr-ergogenic-aids-17",
+   "unit": "sports-nutrition",
+   "topic": "ergogenic-aids",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An aid improves a 10 km time of 50 minutes by 1.5%. Eight weeks of regular training improve it by 7%. How many seconds more does the training bring?",
+   "why": {
+    "correct": "50 minutes are 3,000 seconds. Training: $3000 \\times 0.07 = 210$ s. Aid: $3000 \\times 0.015 = 45$ s. The difference is 165 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3000,
+      {
+       "fn": "sub",
+       "args": [
+        0.07,
+        0.015
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3000,
+        0.07
+       ]
+      },
+      "why": "That is the gain from training. Take away the gain from the aid."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        0.055
+       ]
+      },
+      "why": "That is the answer in minutes. Turn 50 minutes into seconds first."
+     }
+    ]
+   }
+  }
+ ]
+}

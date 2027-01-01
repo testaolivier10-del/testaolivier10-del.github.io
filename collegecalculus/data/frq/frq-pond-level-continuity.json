@@ -1,0 +1,150 @@
+{
+ "id": "frq-pond-level-continuity",
+ "type": "problem",
+ "points": 9,
+ "title": "The level of a storm pond",
+ "units": [
+  "continuity"
+ ],
+ "topics": [
+  "continuity-point",
+  "types-discontinuity",
+  "intermediate-value-theorem"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Rain, then a drain",
+  "invented": true,
+  "text": "A storm pond fills during a rain. After 4 hours the rain stops and a drain is opened. The model gives the depth $D(t)$ in meters, $t$ hours after the rain begins, where $k$ is a constant.",
+  "table": {
+   "caption": "The model (invented for practice)",
+   "cols": [
+    "Time",
+    "Depth $D(t)$"
+   ],
+   "rows": [
+    [
+     "$0 \\le t \\le 4$",
+     "$3 + \\frac{t^2}{4}$"
+    ],
+    [
+     "$4 \\lt t \\le 10$",
+     "$k - \\frac{t}{2}$"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the value of $k$ that makes $D$ continuous at $t = 4$.",
+   "rubric": [
+    {
+     "point": "Finds the two one-sided limits at 4: $7$ and $k - 2$.",
+     "accept": [
+      "sets the two rules equal at t = 4"
+     ]
+    },
+    {
+     "point": "$k = 9$.",
+     "accept": [
+      "9"
+     ]
+    }
+   ],
+   "sample": "From the left the limit is $3 + \\frac{16}{4} = 7$. From the right it is $k - 2$. They must be equal, so $k - 2 = 7$ and $k = 9$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       7,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 7,
+       "why": "That is the depth at 4 hours. The second rule subtracts 2 there, so k is 2 more."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "With this $k$, explain why $D$ is continuous on the whole interval $[0, 10]$.",
+   "rubric": [
+    {
+     "point": "Each rule is a polynomial, so $D$ is continuous away from $t = 4$.",
+     "accept": [
+      "both pieces are continuous"
+     ]
+    },
+    {
+     "point": "At 4 the left-hand limit, the right-hand limit and the value $D(4)$ are all 7.",
+     "accept": [
+      "the limit at 4 equals D(4) = 7"
+     ]
+    }
+   ],
+   "sample": "Each piece is a polynomial, so there is no trouble inside a piece or at the ends 0 and 10. At $t = 4$ both one-sided limits are 7, and $D(4) = 7$ as well, so $D$ is continuous there too."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Without solving any equation, show that the depth is exactly 5 meters at two different times at least.",
+   "rubric": [
+    {
+     "point": "Uses continuity of $D$ on $[0, 4]$ and on $[4, 10]$.",
+     "accept": [
+      "names the intermediate value theorem and its condition"
+     ]
+    },
+    {
+     "point": "$D(0) = 3 \\lt 5 \\lt 7 = D(4)$, so there is a time in $(0, 4)$.",
+     "accept": [
+      "5 is between 3 and 7"
+     ]
+    },
+    {
+     "point": "$D(4) = 7 \\gt 5 \\gt 4 = D(10)$, so there is another time in $(4, 10)$.",
+     "accept": [
+      "5 is between 7 and 4"
+     ]
+    }
+   ],
+   "sample": "$D$ is continuous on $[0, 4]$ with $D(0) = 3$ and $D(4) = 7$. Since 5 is between 3 and 7, the intermediate value theorem gives a time in $(0, 4)$ with depth 5. $D$ is also continuous on $[4, 10]$, with $D(4) = 7$ and $D(10) = 4$, so there is a second time in $(4, 10)$."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A classmate uses $k = 11$. What type of discontinuity does the model have then at $t = 4$, and why does it not fit a real pond?",
+   "rubric": [
+    {
+     "point": "A jump discontinuity, from 7 to 9 meters.",
+     "accept": [
+      "jump of 2 meters"
+     ]
+    },
+    {
+     "point": "The water would have to rise 2 meters in no time.",
+     "accept": [
+      "a real depth cannot change suddenly"
+     ]
+    }
+   ],
+   "sample": "The left-hand limit is 7 and the right-hand limit is $11 - 2 = 9$, so there is a jump of 2 meters. A real pond cannot rise 2 meters in an instant, least of all when the drain opens."
+  }
+ ]
+}

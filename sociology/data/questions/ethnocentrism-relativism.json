@@ -1,0 +1,582 @@
+{
+ "stimuli": {
+  "ethnocentrism-relativism-s1": {
+   "kind": "quantitative",
+   "title": "Rating each other's customs",
+   "text": "Adults in two villages, Orley and Tamm, are shown short films of greetings, meals and funerals from both. They rate how sensible each custom is, from 0 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "How sensible is it? (0 to 10) (invented data for practice)",
+    "cols": [
+     "Raters",
+     "Average for Orley customs",
+     "Average for Tamm customs"
+    ],
+    "rows": [
+     [
+      "Orley, have not lived elsewhere",
+      "8.6",
+      "4.1"
+     ],
+     [
+      "Orley, have lived in Tamm for a year or more",
+      "8.2",
+      "7.3"
+     ],
+     [
+      "Tamm, have not lived elsewhere",
+      "3.9",
+      "8.8"
+     ]
+    ]
+   }
+  },
+  "ethnocentrism-relativism-s2": {
+   "kind": "text",
+   "title": "Notes on the people of the moving floor",
+   "text": "A visitor from far away sends home this report.",
+   "source": "Invented passage for practice",
+   "passage": "The people here own machines that carry them everywhere, so that they need not walk. Yet many drive one of these machines to a hall, pay to get in, and walk there for an hour on a floor that slides backward, so that they arrive nowhere. They lift heavy plates and put them down in the same place. Mirrors cover the walls, and they look at themselves and not at one another. No one speaks. They leave tired and say that they feel wonderful. The elders tell me that it wards off death."
+  },
+  "ethnocentrism-relativism-s3": {
+   "kind": "quantitative",
+   "title": "A year abroad",
+   "text": "Sixty exchange students rate how well they feel, from 0 to 10, during a year in another country. The same students answer each time.",
+   "invented": true,
+   "table": {
+    "caption": "Sixty students, one year (invented data for practice)",
+    "cols": [
+     "Month",
+     "Average rating",
+     "Students who thought of going home"
+    ],
+    "rows": [
+     [
+      "1",
+      "7.4",
+      "5"
+     ],
+     [
+      "3",
+      "5.2",
+      "24"
+     ],
+     [
+      "6",
+      "5.9",
+      "15"
+     ],
+     [
+      "11",
+      "7.6",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-ethnocentrism-relativism-1",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is cultural relativism?",
+   "options": [
+    "Understanding a practice in terms of its own culture",
+    "Judging a practice by the rules of your own culture",
+    "Believing that foreign goods and ideas are better than your own",
+    "Feeling lost and tired in an unfamiliar country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is first of all a method: understand before you judge.",
+    "options": [
+     "Right: the question is what it means to the people who do it.",
+     "That is ethnocentrism.",
+     "That is xenocentrism.",
+     "That is culture shock."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-2",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among Orley raters who have not lived elsewhere, how many points higher do they rate their own customs?",
+   "stimulus": "ethnocentrism-relativism-s1",
+   "why": {
+    "correct": "$8.6 - 4.1 = 4.5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8.6,
+      4.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "You compared the two groups from Orley. Stay in one row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-3",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points is that gap smaller among Orley raters who have lived in Tamm?",
+   "stimulus": "ethnocentrism-relativism-s1",
+   "why": {
+    "correct": "Their gap is $8.2 - 7.3 = 0.9$. That is $4.5 - 0.9 = 3.6$ points smaller."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8.6,
+        4.1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        8.2,
+        7.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is their own gap. Subtract it from 4.5."
+     },
+     {
+      "value": 3.2,
+      "why": "That is the difference in the ratings of Tamm. The question asks how the gap changed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-4",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first and third rows show together?",
+   "stimulus": "ethnocentrism-relativism-s1",
+   "options": [
+    "The customs of Orley are more sensible than those of Tamm",
+    "Each village finds its own ways more sensible",
+    "The villages dislike each other for political reasons",
+    "People in Tamm are more ethnocentric than people in Orley by a wide margin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ethnocentrism is not a fault of one odd group. It is where nearly everyone starts.",
+    "options": [
+     "People in Tamm rate them the other way round. The numbers measure judgments, not customs.",
+     "Right: the same films get opposite ratings, depending on who is watching.",
+     "The films and ratings say nothing about politics.",
+     "The gaps are 4.9 and 4.5 points. That is hardly a difference."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-5",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Living in Tamm made these people more open.\" What else could explain the second row?",
+   "stimulus": "ethnocentrism-relativism-s1",
+   "options": [
+    "Open people may be the ones who move to Tamm",
+    "The customs of Tamm changed while they lived there",
+    "The raters may have forgotten the customs of Orley",
+    "A scale from 0 to 10 has too many steps to be used by villagers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To tell, measure the same people before they go and after they return.",
+    "options": [
+     "Right: the order could be the other way round.",
+     "Then both groups of raters would have seen the same changed customs on film.",
+     "They still rate those customs at 8.2.",
+     "The same scale was used by all three groups."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-6",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the visitor describing?",
+   "stimulus": "ethnocentrism-relativism-s2",
+   "options": [
+    "A temple where the sick are healed by priests",
+    "A factory with a moving assembly line",
+    "A prison yard with a guard on each wall",
+    "A gym"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Horace Miner used this device in 1956, in a well-known essay about Americans as a strange tribe.",
+    "options": [
+     "No priest or healing is described. The comparison is in the reader's mind.",
+     "They pay to enter and make nothing.",
+     "They come and leave as they please.",
+     "Right: cars, treadmills, weights and mirrors, seen by someone who does not know their purpose."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-7",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does an ordinary place sound absurd here?",
+   "stimulus": "ethnocentrism-relativism-s2",
+   "options": [
+    "The visitor has made up things that do not happen there",
+    "The people really are foolish",
+    "The visitor gives the actions without the reasons",
+    "The visitor uses long and difficult scientific words"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reports about \"strange\" peoples often have the same gap.",
+    "options": [
+     "Each action in the report can be seen in a gym.",
+     "They have reasons that the report leaves out: health, looks, rest from work.",
+     "Right: without its meaning, nearly any practice looks foolish.",
+     "The words are plain. What is missing is purpose."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-8",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would a cultural relativist add to the report?",
+   "stimulus": "ethnocentrism-relativism-s2",
+   "options": [
+    "A judgment on whether it is a waste of time",
+    "What the people say that the hour is for",
+    "A comparison to show how much better walking outdoors is",
+    "A list of rules for improving the hall and its machines"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what it means here. Only then ask what you think of it.",
+    "options": [
+     "That weighs the practice before it is understood.",
+     "Right: their work keeps them seated, and strength is a sign of health and self-control here.",
+     "That measures it by an outside standard.",
+     "The task is to understand, not to repair."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-9",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the students thought of going home in month 3?",
+   "stimulus": "ethnocentrism-relativism-s3",
+   "why": {
+    "correct": "$\\frac{24}{60} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the number of students. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-10",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is happening around month 3?",
+   "stimulus": "ethnocentrism-relativism-s3",
+   "options": [
+    "The host country has become less friendly to foreigners",
+    "The students have become ethnocentric for good",
+    "The students who disliked the country have already left the study",
+    "Culture shock: small unknown rules wear people down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is strain from unfamiliar rules, not a dislike of the people.",
+    "options": [
+     "Then ratings would hardly recover by month 11.",
+     "Ratings rise again as they learn how things work.",
+     "The same sixty students answer each time.",
+     "Right: the first excitement is over and daily life still takes effort."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-11",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many books draw a U-shaped curve for such a year. Reviews of studies find that many people do not follow it. How should you treat the table?",
+   "stimulus": "ethnocentrism-relativism-s3",
+   "options": [
+    "As proof that each student went through a dip in month 3",
+    "As worthless, since the reviews disagree with it",
+    "As one group's average, which may hide other paths",
+    "As a law that holds for any stay abroad"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An average curve is not a timetable for persons.",
+    "options": [
+     "36 of 60 did not think of going home.",
+     "These sixty did show a dip. The question is how general it is.",
+     "Right: some may have been low from the first day, and others may not have dipped.",
+     "The reviews say otherwise."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-12",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements describe cultural relativism as a method fairly? Select all that apply.",
+   "options": [
+    "To understand a practice is not the same as to approve of it",
+    "It asks what a practice does and means for the people involved",
+    "It says that a practice is good for those who follow it, whatever it is",
+    "It rules out talk of human rights"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "There is a method and there is a stronger moral claim. Do not mix them up.",
+    "options": [
+     "Right: you can explain a custom well and still oppose it.",
+     "Right: that is the heart of it.",
+     "Not right: some members may be harmed by a custom, and many cultures have critics of their own.",
+     "Not right: many who use the method also defend such rights. How to join the two is debated."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-13",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Real chocolate comes from Europe. Ours is embarrassing,\" says someone who has not compared the two. What is this?",
+   "options": [
+    "Xenocentrism",
+    "Ethnocentrism",
+    "Cultural relativism",
+    "Culture shock"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Preferring a foreign product after a fair test is just a preference.",
+    "options": [
+     "Right: the foreign product is taken to be better because it is foreign.",
+     "That would favor the home product.",
+     "That would not rank the two.",
+     "That is strain felt in an unfamiliar setting."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-14",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "George Murdock listed dozens of things found in every known culture, among them funerals, jokes and rules about sex and marriage. What is the best reading of such a list?",
+   "options": [
+    "Cultures are at bottom the same, so comparing them is pointless",
+    "Customs are fixed by human biology down to the details",
+    "One early culture taught its customs to the others",
+    "The need is shared, and the way of meeting it differs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These are cultural universals: general heads with many different contents.",
+    "options": [
+     "The forms differ enormously.",
+     "Shared needs may have biological roots. The details do not.",
+     "Shared problems can lead to like answers without any contact.",
+     "Right: each culture has funerals, but some bury and others burn the dead."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-15",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main criticism of using cultural relativism as a rule for judging, and not just as a method?",
+   "options": [
+    "It makes field research impossible to carry out",
+    "It claims that one culture is better than the others",
+    "It leaves no ground for objecting to harm done in the name of custom",
+    "It was invented too recently to have been tested in practice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The reply is that quick judgment by outsiders has a harmful history too. The debate is about where to draw the line.",
+    "options": [
+     "Fieldworkers rely on the method.",
+     "That is ethnocentrism.",
+     "Right: critics ask who gets to say what \"the culture\" wants.",
+     "Franz Boas and his students used it more than a century ago."
+    ]
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-16",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the pair of reactions to a country where shops close from one to four.",
+   "why": {
+    "correct": "One reaction ends the inquiry. The other begins it."
+   },
+   "specific": {
+    "frame": "\"How lazy\" is ___. \"It is very hot then, and families eat together\" is closer to ___.",
+    "slots": {
+     "a": {
+      "label": "First reaction",
+      "options": [
+       "ethnocentrism",
+       "xenocentrism",
+       "culture shock"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would favor the foreign way.",
+       "2": "That is strain. This is a judgment."
+      }
+     },
+     "b": {
+      "label": "Second reaction",
+      "options": [
+       "cultural relativism",
+       "ethnocentrism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It does not measure the custom by the speaker's own habits."
+      }
+     }
+    },
+    "model": "\"How lazy\" is ethnocentrism. \"It is very hot then, and families eat together\" is closer to cultural relativism."
+   }
+  },
+  {
+   "id": "sgy-ethnocentrism-relativism-17",
+   "unit": "culture",
+   "topic": "ethnocentrism-relativism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new coach from abroad finds that her players look at the floor when she speaks to them, and she thinks that they are hiding something. What should she check first?",
+   "options": [
+    "Whether looking down shows respect where they grew up",
+    "Whether the players have broken a rule of the club",
+    "Whether other coaches have more honest players",
+    "Whether the players would do better with some extra training"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When a gesture offends or puzzles you, ask what it says at home.",
+    "options": [
+     "Right: the same act may mean the opposite of what it means to her.",
+     "That starts from her own reading of the look.",
+     "That takes her reading as proved.",
+     "Training does not touch the misunderstanding."
+    ]
+   }
+  }
+ ]
+}

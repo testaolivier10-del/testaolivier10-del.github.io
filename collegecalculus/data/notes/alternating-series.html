@@ -1,0 +1,54 @@
+<p>All tests of the last two topics need terms that are not negative. Then the partial sums only rise, and the one question is whether there is a ceiling. With minus signs a series has a second way to settle. What it gains in one step, it can lose in the next. The most regular case is a strict change: plus, minus, plus, minus.</p>
+
+<h2>Forward and back</h2>
+<p>An <b>alternating series</b> has the form</p>
+<p>$$a_1 - a_2 + a_3 - a_4 + \dots = \sum_{n=1}^\infty (-1)^{n+1}a_n \quad \text{with } a_n \gt 0$$</p>
+<p>or the same with all signs turned round. Here $a_n$ is the <i>size</i> of the term, without the sign. Sometimes the change of sign is hidden. Since $\cos\pi = -1$, $\cos 2\pi = 1$ and so on, $\cos(n\pi)$ is just $(-1)^n$.</p>
+<figure id="fig-robot" data-fig="alternating-series-robot"><figcaption>Step n has the length 6/(n + 1) meters. The robot passes the final place at each step, but by less and less.</figcaption></figure>
+<p>Look at the robot. Each step is shorter than the one before. So a step back never takes it behind the last turning point on the left, and a step forward never past the last one on the right. It is caught between two walls, and the walls move together. This is the <b>alternating series test</b>, also called the Leibniz test:</p>
+<p><b>If $a_{n+1} \le a_n$ from some place on, and $a_n \to 0$, then the alternating series converges.</b></p>
+<p>The proof is the picture. The partial sums $S_1, S_3, S_5, \dots$ fall, and $S_2, S_4, S_6, \dots$ rise. The even ones lie below the odd ones. So both lists are monotone and bounded, and both have a limit. Their gap $S_{n+1} - S_n$ has the size $a_{n+1}$ and goes to 0. So the two limits are the same number.</p>
+<figure id="fig-zigzag" data-fig="alternating-series-zigzag"><figcaption>The same partial sums as dots. From above they come down, from below they go up.</figcaption></figure>
+
+<h2>Using the test</h2>
+<div class="worked">
+<p><b>Worked problem: check both conditions.</b> Does $\sum_{n=1}^\infty (-1)^n\frac{n}{n^2 + 20}$ converge?</p>
+<p><b>1. Signs:</b> they alternate. The size is $a_n = \frac{n}{n^2 + 20}$.</p>
+<p><b>2. Limit:</b> $a_n \to 0$, since the bottom has the higher power.</p>
+<p><b>3. Do the sizes fall?</b> For $f(x) = \frac{x}{x^2 + 20}$, $f'(x) = \frac{20 - x^2}{(x^2 + 20)^2}$. This is negative for $x \gt \sqrt{20} \approx 4.5$. So the sizes fall from $n = 5$ on, and that is enough.</p>
+<p><b>4. Conclusion:</b> the series converges by the alternating series test.</p>
+</div>
+<p>Without the signs this series diverges, because it behaves like $\frac{1}{n}$. The most famous pair is the harmonic series and the <b>alternating harmonic series</b>:</p>
+<p>$$1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots = \ln 2 \approx 0.693$$</p>
+<p>The test shows that it converges. That the sum is $\ln 2$ is another matter, and a later chapter gives the reason.</p>
+<p>What if a condition fails? If the sizes do not go to 0, then the terms do not either, and the series diverges by the test for divergence. If the sizes go to 0 but not in order, the test is silent. Such series can really diverge. Take the sizes $1, 1, \frac{1}{2}, \frac{1}{4}, \frac{1}{3}, \frac{1}{9}$: the steps forward belong to the harmonic series, and the steps back are too small to hold them.</p>
+
+<h2>The best error bound of all</h2>
+<p>When you stop after $n$ terms, the final place lies between where you are and where the next step would take you. So the error is at most the length of the next step. This is the <b>alternating series estimation theorem</b>:</p>
+<p>$$|S - S_n| \le a_{n+1}$$</p>
+<p>You also know the direction. If the first missing term is negative, $S_n$ is too large. If it is positive, $S_n$ is too small.</p>
+<div class="worked">
+<p><b>Worked problem: three correct decimals.</b> Find $S = \sum_{n=1}^\infty \frac{(-1)^{n+1}}{n^4}$ with an error below 0.0005.</p>
+<p><b>1. Conditions:</b> $\frac{1}{n^4}$ falls to 0, so the theorem applies.</p>
+<p><b>2. First term you may leave out:</b> $\frac{1}{6^4} \approx 0.00077$ is too large. $\frac{1}{7^4} \approx 0.00042$ is small enough. So use six terms.</p>
+<p><b>3. Add:</b> $1 - 0.06250 + 0.01235 - 0.00391 + 0.00160 - 0.00077 = 0.94677$.</p>
+<p><b>4. Direction:</b> term 7 is positive, so $S$ is a bit larger: between 0.94677 and 0.94719.</p>
+</div>
+<table class="compare">
+<thead><tr><th></th><th>Positive terms, $f$ falling</th><th>Alternating, sizes falling to 0</th></tr></thead>
+<tbody>
+<tr><th>Partial sums</th><td>rise</td><td>jump over the sum</td></tr>
+<tr><th>Error after $n$ terms</th><td>at most $\int_n^\infty f(x)\,dx$</td><td>at most $a_{n+1}$</td></tr>
+<tr><th>sizes $\frac{1}{n^3}$, $n = 10$</th><td>at most 0.005</td><td>at most 0.00075</td></tr>
+</tbody>
+</table>
+<p>Do not carry the second column over to the first. For $\sum \frac{1}{n^3}$ the first missing term after ten terms is 0.00075, but the error is about 0.0045, six times as much.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Checking only that the sizes go to 0.</b> They have to fall as well, from some place on.</li>
+<li><b>Writing "diverges by the alternating series test".</b> The test shows convergence or stays silent.</li>
+<li><b>Off by one.</b> If $a_7$ is small enough, add six terms.</li>
+<li><b>Using the error bound for any series.</b> Without the change of signs it is false.</li>
+<li><b>Missing the sign of the first term.</b> $\sum \frac{(-1)^n}{n}$, starting at 1, is $-\ln 2$.</li>
+</ul>

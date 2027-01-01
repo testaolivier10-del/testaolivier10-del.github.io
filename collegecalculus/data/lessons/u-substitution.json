@@ -1,0 +1,71 @@
+{
+ "topic": "u-substitution",
+ "hook": "Some integrals look terrible and are easy. Others look easy, and no formula exists for them. The difference is often a single factor. If the derivative of the inner function happens to stand next to it, the whole thing folds up into something from your table.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $\\sin(x^3)$?",
+   "options": [
+    "$3x^2\\cos(x^3)$",
+    "$\\cos(x^3)$",
+    "$\\cos(3x^2)$"
+   ],
+   "correct": 0,
+   "why": "Outer derivative at the inner function, times the inner derivative.",
+   "review": "chain-rule"
+  },
+  {
+   "q": "$u = x^2 + 1$. What is $du$?",
+   "options": [
+    "$2x\\,dx$",
+    "$2x$",
+    "$x^2\\,dx$"
+   ],
+   "correct": 0,
+   "why": "The differential is the derivative times $dx$.",
+   "review": "differentials-error"
+  }
+ ],
+ "figure": {
+  "figure": "u-substitution-strips",
+  "caption": "Look at the first strip on the left. It is wide and low. On the right it becomes narrow and high. Its area stays the same."
+ },
+ "chain": [
+  {
+   "cause": "You see an inner function $u(x)$",
+   "effect": "and its derivative is a factor"
+  },
+  {
+   "cause": "Write $du = u'(x)\\,dx$",
+   "effect": "the factor and $dx$ merge into $du$"
+  },
+  {
+   "cause": "Only $u$ is left",
+   "effect": "the integral is in your table"
+  },
+  {
+   "cause": "Put $u(x)$ back",
+   "effect": "the answer is a function of $x$"
+  }
+ ],
+ "ideas": [
+  "Look for an inner function whose derivative is a factor of the integrand.",
+  "A missing constant can be repaired. A missing variable factor cannot.",
+  "No $x$ may be left next to $du$. If one remains, express it by $u$.",
+  "Differentiate the answer to check it."
+ ],
+ "misconception": {
+  "wrong": "$\\int \\cos(x^2)\\,dx = \\frac{\\sin(x^2)}{2x} + C$.",
+  "right": "You may not divide by a variable to repair a missing factor. The derivative of the right side is not $\\cos(x^2)$. This integral has no formula with the usual functions."
+ },
+ "check": [
+  "ccl-u-substitution-9",
+  "ccl-u-substitution-1",
+  "ccl-u-substitution-2",
+  "ccl-u-substitution-3",
+  "ccl-u-substitution-5",
+  "ccl-u-substitution-6",
+  "ccl-u-substitution-10",
+  "ccl-u-substitution-16"
+ ],
+ "summary": "Substitution is the chain rule read backward. Choose an inner function u whose derivative is a factor of the integrand, replace that factor and dx by du, and integrate with respect to u. Constants can be repaired. At the end put the formula for u back and check by differentiating."
+}

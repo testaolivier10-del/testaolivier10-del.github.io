@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "touch-pain-balance-s1": {
+   "kind": "quantitative",
+   "title": "One point or two?",
+   "text": "A volunteer looks away while a tester touches the skin with one or two blunt tips. The table gives the smallest distance at which the volunteer reliably feels two tips.",
+   "invented": true,
+   "table": {
+    "caption": "One volunteer's two-point thresholds (invented data for practice)",
+    "cols": [
+     "Place",
+     "Smallest distance felt as two (mm)"
+    ],
+    "rows": [
+     [
+      "Fingertip",
+      "3"
+     ],
+     [
+      "Cheek",
+      "8"
+     ],
+     [
+      "Forearm",
+      "36"
+     ],
+     [
+      "Calf",
+      "45"
+     ]
+    ]
+   }
+  },
+  "touch-pain-balance-s2": {
+   "kind": "quantitative",
+   "title": "Cold water and a busy mind",
+   "text": "Thirty volunteers hold a hand in water at 5 °C for one minute, twice. Once they just look at a cross on a screen. Once they do a hard number task. The order is mixed. They rate the pain from 0 (none) to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Pain in the same cold water (invented data for practice)",
+    "cols": [
+     "During the cold water",
+     "Mean pain rating",
+     "Standard deviation"
+    ],
+    "rows": [
+     [
+      "Looking at a cross",
+      "6.4",
+      "1.6"
+     ],
+     [
+      "Hard number task",
+      "4.8",
+      "1.7"
+     ]
+    ]
+   }
+  },
+  "touch-pain-balance-s3": {
+   "kind": "quantitative",
+   "title": "Feeling a limb that is gone",
+   "text": "In 2020 Katleho Limakatso and colleagues combined studies of how many people with an amputation have pain in the missing limb.",
+   "source": "Limakatso and others, 2020, PLOS ONE",
+   "table": {
+    "caption": "Combined results, rounded",
+    "cols": [
+     "Studies from",
+     "Number of studies",
+     "People with phantom limb pain (%)"
+    ],
+    "rows": [
+     [
+      "Developed countries",
+      "32",
+      "67"
+     ],
+     [
+      "Developing countries",
+      "7",
+      "54"
+     ],
+     [
+      "All together",
+      "39",
+      "64"
+     ]
+    ]
+   }
+  },
+  "touch-pain-balance-s4": {
+   "kind": "quantitative",
+   "title": "Standing still with less to go on",
+   "text": "People stand on one spot for up to 30 seconds. The table gives the mean time until they have to take a step. The second group has lost the function of the balance organs in both inner ears.",
+   "invented": true,
+   "table": {
+    "caption": "Time standing still (invented data for practice)",
+    "cols": [
+     "Condition",
+     "No known balance trouble (s)",
+     "Balance organs lost (s)"
+    ],
+    "rows": [
+     [
+      "Firm floor, eyes open",
+      "30",
+      "30"
+     ],
+     [
+      "Firm floor, eyes closed",
+      "30",
+      "25"
+     ],
+     [
+      "Soft foam, eyes closed",
+      "28",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-touch-pain-balance-1",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large is the threshold on the forearm as on the fingertip?",
+   "stimulus": "touch-pain-balance-s1",
+   "why": {
+    "correct": "$36/3 = 12$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That is the difference in millimeters. \"How many times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-2",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two tips 20 mm apart are placed on the calf. What will the volunteer most likely report?",
+   "stimulus": "touch-pain-balance-s1",
+   "options": [
+    "Two touches",
+    "Pain",
+    "One touch",
+    "No touch"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A larger threshold means poorer detail.",
+    "options": [
+     "That needs a distance of about 45 mm here. On the cheek, 20 mm would do.",
+     "Blunt tips press gently.",
+     "Right: 20 mm is below the 45 mm that this place needs.",
+     "The threshold is about telling two from one, not about feeling anything."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-3",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the difference between fingertip and calf?",
+   "stimulus": "touch-pain-balance-s1",
+   "options": [
+    "The fingertip has more receptors for its size, and more cortex",
+    "The fingertip lies farther from the brain, so signals are sorted on the way",
+    "The calf adapts so fast that two touches turn into one",
+    "The calf has no receptors for touch"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You have met this map before: space in the cortex follows the need for detail.",
+    "options": [
+     "Right: a dense set of receptors is matched by a large share of the somatosensory cortex.",
+     "Distance does not sharpen touch. The toes are farther still and are poor at this.",
+     "The touches come at the same time, so adaptation is not the cause.",
+     "It does feel touch, with less detail."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-4",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the mean rating lower during the number task?",
+   "stimulus": "touch-pain-balance-s2",
+   "why": {
+    "correct": "The drop is $6.4 - 4.8 = 1.6$, and $1.6/6.4 = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.4,
+        4.8
+       ]
+      },
+      6.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.6,
+        4.8
+       ]
+      },
+      "why": "You divided by the rating during the task. Divide by the starting value, 6.4."
+     },
+     {
+      "value": 1.6,
+      "why": "That is the drop in points. Turn it into a percent of 6.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-5",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does gate control theory explain the result?",
+   "stimulus": "touch-pain-balance-s2",
+   "options": [
+    "The task makes the water feel warm to the skin",
+    "The cold water damages fewer nerve endings during the task, because the hand moves",
+    "Messages from the brain partly close the gate in the spinal cord",
+    "The task shuts down the nociceptors in the hand"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gate can be moved from below, by touch, and from above, by the brain.",
+    "options": [
+     "The volunteers rate pain. The change happens on the way to the brain.",
+     "The water and the time are the same, and nothing says that the hand moves.",
+     "Right: attention and expectation can lower the number of pain signals that get through.",
+     "The endings respond as before. What changes is what gets through."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-6",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says, \"During the task they were too busy to notice how much it hurt, so the later rating is off.\" Which extra measure would help most?",
+   "stimulus": "touch-pain-balance-s2",
+   "options": [
+    "The number of right answers in the task",
+    "The favorite subject of each volunteer",
+    "Activity in the spinal cord during the cold water",
+    "A second rating one week later"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Self-reports are the best way into pain, but another kind of measure can rule out some objections. Brain imaging studies have found such a drop.",
+    "options": [
+     "That shows effort, not pain.",
+     "It has no clear link to the question.",
+     "Right: a weaker response there would show that fewer signals get through, not just poorer memory of them.",
+     "Memory would be even less certain then."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-7",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At the combined rate, how many of 250 people with an amputation would you expect to have phantom limb pain?",
+   "stimulus": "touch-pain-balance-s3",
+   "why": {
+    "correct": "$0.64 \\times 250 = 160$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.64,
+      250
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That is the percentage. Take 64% of 250."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-8",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pain in a hand that is no longer there: what does this tell us about pain?",
+   "stimulus": "touch-pain-balance-s3",
+   "options": [
+    "It is imagined by people who miss the limb, so it does not hurt",
+    "It is made by the brain and nerves, not in the hand",
+    "It is stored in the bones of the arm",
+    "It shows that nociceptors in the hand are still active"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pain is an experience that the nervous system creates, most often in answer to harm.",
+    "options": [
+     "The pain is real. The people suffer from it.",
+     "Right: signals from the hand are normally part of the cause, but the brain can produce the feeling without them.",
+     "No such store is known.",
+     "There is no hand and there are no endings in it."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-9",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should you be careful with the difference between the two groups of countries?",
+   "stimulus": "touch-pain-balance-s3",
+   "options": [
+    "Pain was not measured in the studies, so there is nothing to compare",
+    "The percentages were rounded, so the difference may be zero",
+    "A meta-analysis works with one country at a time, not with whole groups of them",
+    "The studies may differ in people, questions and causes of amputation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Groups of studies differ in many ways. A gap between them is a clue, not a cause.",
+    "options": [
+     "People reported whether they had it.",
+     "Rounding shifts a value by less than one point. The gap is 13.",
+     "It can combine many countries.",
+     "Right: the countries were not the only difference, and the second row rests on just 7 studies."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-10",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the second group fail in the last row but not in the first?",
+   "stimulus": "touch-pain-balance-s4",
+   "options": [
+    "Foam harms the balance organs of people who stand on it",
+    "They are more tired by the third test",
+    "Their leg muscles are weak",
+    "Eyes and feet can stand in for the lost sense until both are weakened"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Balance rests on three sources: sight, body position and the vestibular sense.",
+    "options": [
+     "The organs lie in the inner ear and are not affected by foam.",
+     "Tiredness would not take the time down from 25 to 4 seconds.",
+     "Then a firm floor would be hard for them as well.",
+     "Right: closed eyes remove sight, and foam blurs what muscles and joints report."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-11",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What advice about the home follows for a person in the second group?",
+   "stimulus": "touch-pain-balance-s4",
+   "options": [
+    "Walk barefoot on thick carpets",
+    "Keep a light on at night",
+    "Close the eyes to concentrate on the steps",
+    "Turn off the radio while standing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A person who has lost one source needs the other two.",
+    "options": [
+     "Soft ground takes away information from the feet.",
+     "Right: in the dark they lose a source that they depend on.",
+     "That removes the help of sight.",
+     "Hearing plays a small part in standing."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-12",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many seconds does the time of the second group fall when they go from firm floor to foam with eyes closed?",
+   "stimulus": "touch-pain-balance-s4",
+   "why": {
+    "correct": "$25 - 4 = 21$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That compares foam with the first row. The question keeps the eyes closed in both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-13",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You bang your elbow on a door and rub it, and it hurts less. Which explanation fits gate control theory?",
+   "options": [
+    "Rubbing cuts the pain fibers off from the skin",
+    "Touch signals from rubbing help close the gate",
+    "Rubbing repairs the damaged skin",
+    "Rubbing makes the blood carry the pain away"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The rubbing gives the spinal cord something else to pass on.",
+    "options": [
+     "The fibers stay in place and keep sending.",
+     "Right: fast fibers for touch dampen the slower pain signals in the spinal cord.",
+     "Repair takes days. The relief comes at once.",
+     "Pain is not a substance in the blood."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-14",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A few people are born unable to feel pain. A magazine calls them \"the luckiest people alive\". What does the evidence say?",
+   "options": [
+    "They get hurt often, since nothing warns them",
+    "They lack the sense of touch as well, so they live more carefully than others",
+    "They heal faster, since pain slows healing",
+    "They feel no emotion, since emotion is a kind of pain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An alarm is unpleasant by design.",
+    "options": [
+     "Right: burns, bitten tongues and unnoticed fractures are common. Pain protects.",
+     "Most of them do feel touch.",
+     "No such advantage is known, and injuries go untreated for longer.",
+     "They have emotions like other people."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-15",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With your eyes shut you can touch your nose with a finger. Which sense tells you where your hand is on the way?",
+   "options": [
+    "The two-point threshold of the finger",
+    "Sound localization",
+    "The vestibular sense",
+    "Kinesthesis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It works so quietly that most people do not know they have it.",
+    "options": [
+     "This is about detail in touch, and the finger touches nothing until the end.",
+     "Your arm makes no sound that you could follow.",
+     "It reports movement and tilt of the head.",
+     "Right: receptors in muscles, tendons and joints report the position of the arm."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-16",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You step off a spinning ride, and the park keeps turning. What is going on in your body?",
+   "options": [
+    "The eyes are still turning in circles in their sockets",
+    "Fluid in the inner ear is still moving",
+    "The fluid in the cochlea has run dry",
+    "The muscles of the legs have lost their sense of position"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The vestibular sense reports change in motion, and for a moment its report is out of date.",
+    "options": [
+     "They may jerk a little, but as an answer to the inner ear.",
+     "Right: it bends the hair cells as if you were still turning.",
+     "The cochlea serves hearing and stays filled.",
+     "They work. The false news comes from the inner ear."
+    ]
+   }
+  },
+  {
+   "id": "ips-touch-pain-balance-17",
+   "unit": "sensation-perception",
+   "topic": "touch-pain-balance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would you expect to make the same injury hurt more? Select all that apply.",
+   "options": [
+    "Fear of what it might mean",
+    "Listening to a gripping story",
+    "Trust that help has arrived",
+    "Pressing gently on the skin beside it"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Ask in which direction each one moves the gate.",
+    "options": [
+     "Right: fear works from above and opens the gate.",
+     "Distraction helps close the gate.",
+     "Calm and the belief that help is there tend to lower pain.",
+     "Touch signals help close the gate."
+    ]
+   }
+  }
+ ]
+}

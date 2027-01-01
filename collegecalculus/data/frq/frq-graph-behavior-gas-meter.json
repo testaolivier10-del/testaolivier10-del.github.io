@@ -1,0 +1,160 @@
+{
+ "id": "frq-graph-behavior-gas-meter",
+ "type": "problem",
+ "points": 9,
+ "title": "What a gas meter proves",
+ "units": [
+  "graph-behavior"
+ ],
+ "topics": [
+  "mean-value-theorem",
+  "concavity-second-test"
+ ],
+ "practices": [
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Heating a greenhouse",
+  "invented": true,
+  "text": "A meter shows the total amount $G(t)$ of gas, in cubic meters, that a greenhouse heater has used $t$ hours after it was switched on. Assume that $G$ has a first and a second derivative at each time.",
+  "table": {
+   "caption": "Readings of the meter (invented for practice)",
+   "cols": [
+    "$t$ (hours)",
+    "0",
+    "4",
+    "10",
+    "14"
+   ],
+   "rows": [
+    [
+     "$G(t)$ (m³)",
+     "0",
+     "6",
+     "18",
+     "32"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Show that at some moment the heater was using gas at a rate of exactly 2 cubic meters per hour.",
+   "rubric": [
+    {
+     "point": "Names the mean value theorem and its conditions: $G$ is differentiable, so it is also continuous.",
+     "accept": [
+      "conditions stated and checked"
+     ]
+    },
+    {
+     "point": "$\\frac{18 - 6}{10 - 4} = 2$, so $G'(c) = 2$ for some $c$ between 4 and 10.",
+     "accept": [
+      "average rate on [4, 10] is 2"
+     ]
+    }
+   ],
+   "sample": "$G$ is differentiable, so it is continuous too, and the mean value theorem applies on $[4, 10]$. The average rate there is $\\frac{18 - 6}{10 - 4} = 2$. So $G'(c) = 2$ for some time $c$ between 4 and 10 hours."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Show that $G''$ was positive at some moment.",
+   "rubric": [
+    {
+     "point": "$G'(c_1) = 1.5$ for some $c_1$ in $(0, 4)$.",
+     "accept": [
+      "average rate 6/4 on the first stretch"
+     ]
+    },
+    {
+     "point": "$G'(c_2) = 3.5$ for some $c_2$ in $(10, 14)$.",
+     "accept": [
+      "average rate 14/4 on the last stretch"
+     ]
+    },
+    {
+     "point": "Uses the theorem for $G'$ on $[c_1, c_2]$: $G''(d) = \\frac{3.5 - 1.5}{c_2 - c_1} \\gt 0$.",
+     "accept": [
+      "G' went up, so its derivative was positive somewhere"
+     ]
+    }
+   ],
+   "sample": "The average rates are $\\frac{6}{4} = 1.5$ on $[0, 4]$ and $\\frac{14}{4} = 3.5$ on $[10, 14]$. So there are times $c_1 \\lt c_2$ with $G'(c_1) = 1.5$ and $G'(c_2) = 3.5$. Now use the theorem for $G'$, which is differentiable: for some $d$ between them, $G''(d) = \\frac{3.5 - 1.5}{c_2 - c_1}$, and this is positive."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The heater can burn at most 5 cubic meters per hour. What is the largest reading that is possible at $t = 20$ hours?",
+   "rubric": [
+    {
+     "point": "$G(20) - G(14) = G'(c) \\cdot 6 \\le 5 \\cdot 6 = 30$.",
+     "accept": [
+      "at most 30 m³ in 6 hours, from the bound on the rate"
+     ]
+    },
+    {
+     "point": "The largest possible reading is 62 cubic meters.",
+     "accept": [
+      "62"
+     ]
+    }
+   ],
+   "sample": "By the mean value theorem $G(20) - G(14) = 6G'(c)$ for some $c$, and $G'(c) \\le 5$. So $G(20) \\le 32 + 30 = 62$ cubic meters.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       32,
+       {
+        "fn": "mul",
+        "args": [
+         5,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "That is the largest increase after 14 hours. Add the reading at 14 hours."
+      },
+      {
+       "value": 100,
+       "why": "That uses 5 m³ per hour from the start, but the readings up to 14 hours are known."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Suppose that $G''(t) \\gt 0$ for the whole time from 10 to 14 hours. Explain why the reading at 12 hours was less than 25 cubic meters.",
+   "rubric": [
+    {
+     "point": "25 is the height of the secant line from $(10, 18)$ to $(14, 32)$ at $t = 12$.",
+     "accept": [
+      "25 is the middle between 18 and 32"
+     ]
+    },
+    {
+     "point": "The graph is concave up, so it lies below this secant line. Or: with $G(12) \\ge 25$ the average rate would not go up from $[10, 12]$ to $[12, 14]$, although $G'$ increases.",
+     "accept": [
+      "increasing rate means less than half of the gas in the first half of the time"
+     ]
+    }
+   ],
+   "sample": "The gas used from 10 to 14 hours is 14 cubic meters. Since $G'' \\gt 0$, the rate $G'$ increases, so less gas is used in the first two hours than in the last two. That is less than 7 cubic meters. So $G(12) \\lt 18 + 7 = 25$."
+  }
+ ]
+}

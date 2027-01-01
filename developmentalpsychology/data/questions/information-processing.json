@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "information-processing-s1": {
+   "kind": "quantitative",
+   "title": "How many letters?",
+   "text": "Children hear a list of letters, one each second, and repeat it. The span is the longest list that they get right about half the time.",
+   "invented": true,
+   "table": {
+    "caption": "Letter span and naming time (invented data for practice)",
+    "cols": [
+     "Age",
+     "Mean span",
+     "Time to name six pictures (seconds)"
+    ],
+    "rows": [
+     [
+      "5",
+      "3.8",
+      "6.6"
+     ],
+     [
+      "7",
+      "4.7",
+      "5.0"
+     ],
+     [
+      "9",
+      "5.4",
+      "4.1"
+     ],
+     [
+      "12",
+      "6.3",
+      "3.4"
+     ],
+     [
+      "20",
+      "7.0",
+      "3.0"
+     ]
+    ]
+   }
+  },
+  "information-processing-s2": {
+   "kind": "quantitative",
+   "title": "Four ways to add",
+   "text": "Sunniva, 6, solves sums such as 3 + 8. A researcher watches her once a week and notes how she does each of 20 sums.",
+   "invented": true,
+   "table": {
+    "caption": "Sums solved in each way, out of 20 (invented data for practice)",
+    "cols": [
+     "Week",
+     "Guesses",
+     "Counts everything from 1",
+     "Counts on from the larger number",
+     "Knows it"
+    ],
+    "rows": [
+     [
+      "1",
+      "6",
+      "12",
+      "1",
+      "1"
+     ],
+     [
+      "5",
+      "3",
+      "8",
+      "6",
+      "3"
+     ],
+     [
+      "9",
+      "1",
+      "4",
+      "9",
+      "6"
+     ],
+     [
+      "13",
+      "0",
+      "1",
+      "7",
+      "12"
+     ]
+    ]
+   }
+  },
+  "information-processing-s3": {
+   "kind": "text",
+   "title": "Get your shoes",
+   "source": "Invented case for practice",
+   "passage": "\"Baptiste, go upstairs, put your book away, bring your blue sweater and the shoes with the laces, and close the window.\" Baptiste, 5, goes up. He comes back with the book in his hand and without the rest. His sister, 11, hears the same list and says to herself, \"Book, sweater, shoes, window: B, S, S, W.\" She does all four."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-information-processing-1",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of memory holds a phone number while you walk across the room to dial it?",
+   "options": [
+    "Sensory memory",
+    "Long-term memory",
+    "Working memory",
+    "Automatic memory, which needs no attention"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say it to yourself, and it stays. Get interrupted, and it is gone.",
+    "options": [
+     "That trace is gone within a few seconds at most.",
+     "That holds the numbers that you know by heart.",
+     "Right: a small workspace for what you are using now.",
+     "Holding a new number takes a great deal of attention."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-2",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the span of the 12-year-olds larger than that of the 5-year-olds?",
+   "stimulus": "information-processing-s1",
+   "why": {
+    "correct": "$\\frac{6.3 - 3.8}{3.8} = \\frac{2.5}{3.8} = 66\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      3.8,
+      6.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.5,
+        6.3
+       ]
+      },
+      "why": "You divided by the older group. Compare with the 5-year-olds, 3.8."
+     },
+     {
+      "value": 2.5,
+      "why": "That is the difference in letters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-3",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which link does the table show?",
+   "stimulus": "information-processing-s1",
+   "options": [
+    "Children who name pictures faster get shorter lists right",
+    "From age to age, naming gets faster and the span grows",
+    "Naming time falls by the same amount between each two ages",
+    "The span stops growing at 9"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read both columns downward and say how they move together.",
+    "options": [
+     "The spans grow as the times shrink.",
+     "Right: 6.6 to 3.0 seconds, and 3.8 to 7.0 letters.",
+     "It falls by 1.6, 0.9, 0.7 and 0.4 seconds.",
+     "It goes on to 6.3 and 7.0."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-4",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Faster naming causes the larger span.\" Which finding would support this best?",
+   "stimulus": "information-processing-s1",
+   "options": [
+    "Adults with a large span also read more books",
+    "Children of 5 and children of 7 differ in the span and in the naming time as well",
+    "Children with a small span are often tired in the afternoon",
+    "Adults who are made to name unfamiliar words slowly have a child's span"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To test a cause, change it and hold the rest still. Studies of this kind have been done, and speed does seem to be part of the story.",
+    "options": [
+     "Reading is another matter and shows no cause here.",
+     "That repeats the link.",
+     "That offers another cause of a small span.",
+     "Right: age stays the same, speed changes, and the span follows."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-5",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On what percent of the sums in week 9 did Sunniva count on from the larger number?",
+   "stimulus": "information-processing-s2",
+   "why": {
+    "correct": "$\\frac{9}{20} = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is a number of sums. Divide it by 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-6",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which picture of change do these data support?",
+   "stimulus": "information-processing-s2",
+   "options": [
+    "Overlapping waves: several ways side by side, and better ones gain ground",
+    "A staircase: one way until a certain week, then a new way for each sum",
+    "No change: she uses the same ways in week 13 as in week 1",
+    "A loss of skill: she guesses more and more over the weeks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children often know a better way and still use an old one some of the time.",
+    "options": [
+     "Right: in weeks 5 and 9 she uses all four.",
+     "No week shows a single way.",
+     "The same names appear, but the counts are turned around.",
+     "Guessing falls from 6 to 0."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-7",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is it a gain for later mathematics that Sunniva \"knows\" 12 of the sums in week 13?",
+   "stimulus": "information-processing-s2",
+   "options": [
+    "She will no longer make mistakes in mathematics",
+    "She can stop learning new ways to solve problems",
+    "Her working memory is free for the harder parts of a problem",
+    "Her sensory memory grows with each fact that she learns"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of long division: a child who has to count on fingers for each step loses the thread.",
+    "options": [
+     "Facts help, and mistakes remain possible.",
+     "Harder problems will ask for new ways.",
+     "Right: what is automatic takes up little room.",
+     "The senses hold their traces as before."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-8",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What most likely went wrong for Baptiste?",
+   "stimulus": "information-processing-s3",
+   "options": [
+    "He did not hear his mother, since his senses are not yet mature",
+    "The list was too long for his working memory",
+    "His long-term memory lost the words for sweater and shoes",
+    "He chose not to obey, as children of 5 often do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What looks like not listening is often a full workspace.",
+    "options": [
+     "He went up and had the book in his hand, so he heard at least part of it.",
+     "Right: four orders with details are a great deal at 5.",
+     "He knows these words well.",
+     "He set off at once and tried."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-9",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did his sister do that he did not do?",
+   "stimulus": "information-processing-s3",
+   "options": [
+    "She used a larger sensory memory for the sounds",
+    "She relied on automaticity, because she had done the four tasks before",
+    "She asked for the list to be repeated until she knew it",
+    "She used a strategy to shorten the list and hold it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Older children have more capacity, and they also use it better.",
+    "options": [
+     "Nothing suggests a difference there.",
+     "Baptiste knows these tasks as well.",
+     "She heard it once.",
+     "Right: four letters take less room than four long orders."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-10",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Baptiste's mother wonders whether forgetting three of four orders is a cause for worry. What is the best general answer?",
+   "stimulus": "information-processing-s3",
+   "options": [
+    "At 5 this is common; shorter lists would show what he can do",
+    "It is a sure sign of a problem with memory that will last",
+    "It is of no interest, because children of 5 have no memory",
+    "He should practice lists of letters each day until he is as good as his sister"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If a child often fails with one or two short orders, or loses skills, that is a reason to ask a doctor or teacher.",
+    "options": [
+     "Right: compare him with other children of 5, with a fair task.",
+     "One long list tells nothing certain.",
+     "They have a good deal of it, for a start for places and stories.",
+     "She is six years older, and training on lists helps mostly with lists."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-11",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the information.",
+   "why": {
+    "correct": "Trace, workspace, store."
+   },
+   "specific": {
+    "frame": "A bell rings, and the sound lingers for a moment in ___. You attend to it and think, \"That is my class,\" in ___. You know what the bell means because of ___.",
+    "slots": {
+     "a": {
+      "label": "The sound lingers",
+      "options": [
+       "sensory memory",
+       "long-term memory",
+       "automaticity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That holds things for years.",
+       "2": "That is about practiced acts."
+      }
+     },
+     "b": {
+      "label": "You think about it",
+      "options": [
+       "working memory",
+       "sensory memory",
+       "processing speed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is only a brief trace, before you attend.",
+       "2": "That is how fast you do it, and not where."
+      }
+     },
+     "c": {
+      "label": "You know the meaning",
+      "options": [
+       "long-term memory",
+       "sensory memory",
+       "overlapping waves"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A trace of a sound carries no meaning.",
+       "2": "That is a picture of how strategies change."
+      }
+     }
+    },
+    "model": "A bell rings, and the sound lingers for a moment in sensory memory. You attend to it and think, \"That is my class,\" in working memory. You know what the bell means because of long-term memory."
+   }
+  },
+  {
+   "id": "dvp-information-processing-12",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the information-processing approach differ from Piaget's theory? Select all that apply.",
+   "options": [
+    "It sees change as mostly gradual",
+    "It sees the child as passive",
+    "It leaves out what children know",
+    "It breaks a task down into small steps"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Piaget asked what kind of thinker a child is. This approach asks which step is hard.",
+    "options": [
+     "Right: more speed, room, knowledge and strategies, and no overall stages.",
+     "No difference of this kind: in both the child is active.",
+     "Not right: knowledge is one of the things that grow.",
+     "Right: it asks where exactly a child gets stuck."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-13",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a simple button task, children of 7 take 0.84 seconds on average and adults of 25 take 0.48 seconds. By what percent is the adults' time shorter? Write the setup, then the number.",
+   "why": {
+    "correct": "$\\frac{0.84 - 0.48}{0.84} \\times 100 = \\frac{0.36}{0.84} \\times 100 = 43\\%$."
+   },
+   "setup": {
+    "answer": "(0.84 - 0.48)/0.84*100",
+    "mistakes": [
+     {
+      "expr": "(0.84 - 0.48)/0.48*100",
+      "why": "You divided by the adults' time. Compare with the time of the children."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         0.84,
+         0.48
+        ]
+       },
+       0.84
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "dvp-information-processing-14",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change to a page of instructions for 7-year-olds would lighten the load on working memory most?",
+   "options": [
+    "Printing the page in color, with a border of animals around it",
+    "Adding the reasons for each step in small print below",
+    "Giving one short step at a time, with a picture beside it",
+    "Asking the children to read the page faster than usual"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whatever stays on the page does not have to stay in the head.",
+    "options": [
+     "Decoration takes attention without helping.",
+     "This adds more to hold at once.",
+     "Right: little to hold, and the picture stays in view.",
+     "Speed under pressure costs accuracy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-15",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child of 10 and an adult both learn to type. After a month the child still looks at the keys, and the adult, who practiced twice as long, does not. What should you conclude about age?",
+   "options": [
+    "Adults gain automaticity faster than children do at such skills",
+    "Nothing yet, since practice and age differ together",
+    "Children of 10 are unable to do things without paying attention",
+    "The child has a smaller long-term memory than the adult"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Automaticity comes from practice. Before you credit age, check the hours.",
+    "options": [
+     "The adult had twice the practice, so age is not the one difference.",
+     "Right: compare them after the same number of hours.",
+     "They walk, ride and read easy words that way.",
+     "The store is not what limits typing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-16",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chess club has children of 10 who play well and adults who hardly know the game. Shown a real position for five seconds, who will remember it better, and why? Select all that apply.",
+   "options": [
+    "The adults, because their working memory is larger",
+    "The children, because they see familiar patterns",
+    "Neither, because five seconds is too short for memory to work",
+    "The adults, because children under 12 have no strategies"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "What you know changes how much you can hold.",
+    "options": [
+     "Not right: on lists of numbers they would win, but this is chess.",
+     "Right: knowledge lets them hold several pieces as one unit. Such results have been found.",
+     "Not right: five seconds is enough to take in a good deal.",
+     "Not right: children of 10 use several."
+    ]
+   }
+  },
+  {
+   "id": "dvp-information-processing-17",
+   "unit": "development-theories",
+   "topic": "information-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child reads a word in 0.9 seconds before practice and in 0.6 seconds after it. How many more words can the child read in one minute after practice? Round to the nearest whole word.",
+   "why": {
+    "correct": "After: $\\frac{60}{0.6} = 100$ words. Before: $\\frac{60}{0.9} = 66.7$ words. That is 33 more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        60,
+        0.6
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        60,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the number after practice. Subtract the number before."
+     },
+     {
+      "value": 18,
+      "why": "You multiplied 60 by the 0.3 seconds saved. Divide 60 by each time first."
+     }
+    ]
+   }
+  }
+ ]
+}

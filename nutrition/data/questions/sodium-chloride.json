@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "sodium-chloride-s1": {
+   "kind": "quantitative",
+   "title": "Where the sodium came from",
+   "text": "Researchers asked 450 adults in three US regions about four days of eating. They also collected samples of the salt that people added at home. The average intake was 3,501 mg of sodium a day.",
+   "source": "Harnack and others, Circulation, 2017",
+   "table": {
+    "caption": "Sources of sodium in 450 adults",
+    "cols": [
+     "Source",
+     "Share of all sodium (%)"
+    ],
+    "rows": [
+     [
+      "Added outside the home (factories, restaurants)",
+      "70.9"
+     ],
+     [
+      "Naturally in food",
+      "14.2"
+     ],
+     [
+      "Added while cooking at home",
+      "5.6"
+     ],
+     [
+      "Added at the table",
+      "4.9"
+     ]
+    ]
+   }
+  },
+  "sodium-chloride-s2": {
+   "kind": "quantitative",
+   "title": "Three soups in a store",
+   "text": "The numbers are for one serving. The Daily Value for sodium is 2,300 mg.",
+   "invented": true,
+   "table": {
+    "caption": "Three cans of tomato soup (invented data for practice)",
+    "cols": [
+     "Soup",
+     "Calories",
+     "Sodium (mg)"
+    ],
+    "rows": [
+     [
+      "Regular tomato",
+      "120",
+      "760"
+     ],
+     [
+      "\"Reduced sodium\" tomato",
+      "120",
+      "540"
+     ],
+     [
+      "\"Low sodium\" tomato",
+      "130",
+      "135"
+     ]
+    ]
+   }
+  },
+  "sodium-chloride-s3": {
+   "kind": "quantitative",
+   "title": "Four weeks with less salt",
+   "text": "In an invented study 30 adults eat the same bread at the start and after four weeks. In between, their food has a third less sodium. They mark how salty the bread tastes, from 1 (not at all) to 10 (too much).",
+   "invented": true,
+   "table": {
+    "caption": "How salty does the bread taste? (invented data for practice)",
+    "cols": [
+     "Test",
+     "Bread with 1.0% salt",
+     "Bread with 1.6% salt"
+    ],
+    "rows": [
+     [
+      "At the start",
+      "3.1",
+      "5.4"
+     ],
+     [
+      "After four weeks",
+      "5.0",
+      "7.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-sodium-chloride-1",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What share of the weight of table salt is sodium?",
+   "options": [
+    "100%",
+    "About 60%",
+    "About 40%",
+    "About 4%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Labels in the US give sodium. Many other countries give salt.",
+    "options": [
+     "Salt is sodium together with chloride.",
+     "That is the share of chloride.",
+     "Right: 1 g of salt has about 400 mg of sodium.",
+     "It is ten times as much."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-2",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams of sodium a day were added at the table?",
+   "stimulus": "sodium-chloride-s1",
+   "why": {
+    "correct": "$3501 \\times 0.049 = 172$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3501,
+      0.049
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3501,
+        0.056
+       ]
+      },
+      "why": "That is the line for cooking at home."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3501,
+        0.709
+       ]
+      },
+      "why": "That is what factories and restaurants added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-3",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An average adult in this study stops adding any salt at home, at the stove and at the table. By how many milligrams does the daily sodium fall?",
+   "stimulus": "sodium-chloride-s1",
+   "why": {
+    "correct": "$5.6 + 4.9 = 10.5\\%$, and $3501 \\times 0.105 = 368$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3501,
+      0.105
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3501,
+        0.049
+       ]
+      },
+      "why": "Count the salt used in cooking as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-4",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the average intake above the CDRR of 2,300 mg?",
+   "stimulus": "sodium-chloride-s1",
+   "why": {
+    "correct": "$\\frac{3501 - 2300}{2300} \\times 100 = 52\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      2300,
+      3501
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3501,
+          2300
+         ]
+        },
+        3501
+       ]
+      },
+      "why": "Compare with the CDRR. Divide by 2,300."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-5",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion does the table support best?",
+   "stimulus": "sodium-chloride-s1",
+   "options": [
+    "What is bought matters more than the shaker",
+    "Most sodium comes from the shaker",
+    "Fresh foods hold no sodium",
+    "People in the study knew how much sodium they ate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why labels and recipes of companies matter so much.",
+    "options": [
+     "Right: about 7 of 10 mg were in the food before it was served.",
+     "Only about 5% does.",
+     "14% was there by nature.",
+     "The table does not tell us that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-6",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The adults were volunteers from three areas. How does this limit the result?",
+   "stimulus": "sodium-chloride-s1",
+   "options": [
+    "It makes the numbers useless",
+    "It means that the salt was not weighed",
+    "It proves that the rest of the country eats less sodium",
+    "The shares may differ in other places and groups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In some countries, such as China, most sodium is added in the kitchen at home.",
+    "options": [
+     "They are careful measurements, and other studies point the same way.",
+     "People brought samples of the salt they used.",
+     "Nothing in the study tells us so.",
+     "Right: these people were not a random sample of the US."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-7",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the Daily Value does a serving of the regular soup have?",
+   "stimulus": "sodium-chloride-s2",
+   "why": {
+    "correct": "$\\frac{760}{2300} \\times 100 = 33\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dailyValue",
+     "args": [
+      760,
+      2300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        760,
+        1500
+       ]
+      },
+      "why": "That compares it with the Adequate Intake. The label uses 2,300 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-8",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A shopper takes the \"reduced sodium\" soup to eat little sodium. What does the table show?",
+   "stimulus": "sodium-chloride-s2",
+   "options": [
+    "It has less than 5% of the Daily Value",
+    "It still has much sodium",
+    "It has more Calories, which makes up for the sodium",
+    "It has the least sodium on the shelf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Reduced\" is a comparison. \"Low\" is a limit: 140 mg or less per serving.",
+    "options": [
+     "540 mg is about 23%.",
+     "Right: 23% of the Daily Value is high. \"Reduced\" compares it with the regular soup.",
+     "Both have 120.",
+     "The \"low sodium\" soup has far less."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-9",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of salt are in a serving of the regular soup? Salt is 40% sodium.",
+   "stimulus": "sodium-chloride-s2",
+   "why": {
+    "correct": "760 mg is 0.76 g of sodium. $\\frac{0.76}{0.40} = 1.9$ g of salt."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.76,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.76,
+        0.4
+       ]
+      },
+      "why": "Salt weighs more than the sodium in it. Divide by 0.40."
+     },
+     {
+      "value": 0.76,
+      "why": "That is the sodium alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-10",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happened to the taste of the 1.0% bread?",
+   "stimulus": "sodium-chloride-s3",
+   "options": [
+    "It tasted less salty after four weeks",
+    "It did not change",
+    "It came to taste nearly as the 1.6% bread did at first",
+    "It tasted sweet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The bread was the same. The people had changed.",
+    "options": [
+     "The mark went up, from 3.1 to 5.0.",
+     "It rose by almost 2 points.",
+     "Right: 5.0 after four weeks, next to 5.4 at the start.",
+     "The study did not ask about that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-11",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cafeteria wants to use less salt without complaints. Which plan fits the study?",
+   "stimulus": "sodium-chloride-s3",
+   "options": [
+    "Lower it in small steps over months",
+    "Halve it on one day and announce it with a sign",
+    "Leave the salt out for one week and then put it back",
+    "Raise it first so that people get tired of it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Countries and companies have lowered salt in bread this way.",
+    "options": [
+     "Right: taste has time to follow.",
+     "Most people would notice a sudden change at once.",
+     "A week is too short, and then taste goes back.",
+     "People get used to more salt as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-12",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would make the evidence stronger?",
+   "stimulus": "sodium-chloride-s3",
+   "options": [
+    "Asking the people which result the study hoped for",
+    "A second group whose food stays the same",
+    "Leaving out the first test",
+    "Using a different bread after four weeks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A control group shows what happens without the change.",
+    "options": [
+     "That would invite answers to please.",
+     "Right: without it, simple practice in tasting could explain the change.",
+     "Then no change could be seen.",
+     "Then two things would change at once."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-13",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two electrolytes, several jobs.",
+   "why": {
+    "correct": "Sodium also takes glucose along into the cells of the gut."
+   },
+   "specific": {
+    "frame": "Sodium is the main positive electrolyte ___ cells. It holds water there and helps ___ send signals. Chloride goes with it, and the stomach uses chloride to make ___.",
+    "slots": {
+     "a": {
+      "label": "Where is sodium?",
+      "options": [
+       "outside",
+       "inside"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Potassium is the main one inside."
+      }
+     },
+     "b": {
+      "label": "Signals",
+      "options": [
+       "nerves",
+       "bones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bone holds some sodium, and signals travel in nerves."
+      }
+     },
+     "c": {
+      "label": "Made in the stomach",
+      "options": [
+       "hydrochloric acid",
+       "bile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bile is made in the liver."
+      }
+     }
+    },
+    "model": "Sodium is the main positive electrolyte outside cells. It holds water there and helps nerves send signals. Chloride goes with it, and the stomach uses chloride to make hydrochloric acid."
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-14",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A recipe for four uses 1 1/2 teaspoons of salt. A teaspoon of salt has about 2,300 mg of sodium. How many milligrams does each person get?",
+   "why": {
+    "correct": "$1.5 \\times 2300 = 3450$ mg, and $\\frac{3450}{4} = 863$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        2300
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        2300
+       ]
+      },
+      "why": "That is for the whole pot. Divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-15",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Adequate Intake of sodium is 1,500 mg, and the CDRR is 2,300 mg. What does the second number mean?",
+   "options": [
+    "Below it, deficiency begins",
+    "It is the amount to aim for",
+    "At this amount sodium becomes poisonous",
+    "Above it, cutting back lowers the risk of chronic disease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both values are from the 2019 review and count for ages 14 and up.",
+    "options": [
+     "Intakes near 1,500 mg are enough for healthy adults.",
+     "It is a limit and not a target.",
+     "It is about long-term disease, not poison.",
+     "Right: CDRR stands for Chronic Disease Risk Reduction Intake."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-16",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Sea salt is better for blood pressure than table salt.\" What is true?",
+   "options": [
+    "Both are nearly all sodium chloride",
+    "Sea salt has no sodium",
+    "Sea salt has half the sodium",
+    "Table salt has more sodium, since it is iodized"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The minerals that give sea salt its color are too few to matter.",
+    "options": [
+     "Right: gram for gram, the sodium is about the same.",
+     "It is about as salty for that very reason.",
+     "Coarse grains fill a spoon less, so a spoon may weigh less. A gram is still a gram.",
+     "The iodine is a tiny amount and does not change the sodium."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sodium-chloride-17",
+   "unit": "water-electrolytes",
+   "topic": "sodium-chloride",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these foods usually bring much sodium although they do not taste very salty? Select all that apply.",
+   "options": [
+    "Sliced bread, several slices a day",
+    "An apple",
+    "Unsalted oats",
+    "Breakfast cereal and flavored rice mixes"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Taste is a poor guide. The label is a better one.",
+    "options": [
+     "Right: each slice has 100 to 200 mg, and it adds up.",
+     "Not right: it has almost none.",
+     "Not right: they have almost none until salt is added.",
+     "Right: a serving can have 200 mg to more than 700 mg."
+    ]
+   }
+  }
+ ]
+}

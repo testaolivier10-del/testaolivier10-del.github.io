@@ -1,0 +1,72 @@
+{
+ "topic": "lines-planes",
+ "hook": "In the plane, you describe a line by its slope. In space there is no such number: a line can go up, to the side and toward you at the same time. A vector does the job. And for a plane, one arrow that stands straight up on it says everything about its tilt.",
+ "prereq": [
+  {
+   "q": "What is $\\left\\langle 4, 0, 2 \\right\\rangle  \\cdot \\left\\langle -1, -1, 2 \\right\\rangle $, and what does it mean?",
+   "options": [
+    "0, so they are perpendicular",
+    "0, so they are parallel",
+    "8, so the angle is acute"
+   ],
+   "correct": 0,
+   "why": "$-4 + 0 + 4 = 0$.",
+   "review": "dot-product"
+  },
+  {
+   "q": "Which vector is perpendicular to both $\\mathbf{a}$ and $\\mathbf{b}$?",
+   "options": [
+    "$\\mathbf{a} \\times \\mathbf{b}$",
+    "$\\mathbf{a} + \\mathbf{b}$",
+    "$\\mathbf{a} - \\mathbf{b}$"
+   ],
+   "correct": 0,
+   "why": "That is what the cross product is for.",
+   "review": "cross-product"
+  }
+ ],
+ "figure": {
+  "figure": "lines-planes-line",
+  "caption": "The blue arrow leads to the line. Multiples of the orange arrow lead to all its points."
+ },
+ "chain": [
+  {
+   "cause": "A point and a direction",
+   "effect": "r = r₀ + t v gives a line"
+  },
+  {
+   "cause": "A point and a normal vector",
+   "effect": "n · (r − r₀) = 0 gives a plane"
+  },
+  {
+   "cause": "Put the line into the plane",
+   "effect": "one equation for t gives the common point"
+  },
+  {
+   "cause": "Project onto the normal vector",
+   "effect": "you get the distance from a plane"
+  }
+ ],
+ "ideas": [
+  "Line: $\\mathbf{r} = \\mathbf{r}_0 + t\\mathbf{v}$, or $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$.",
+  "Plane: $ax + by + cz = d$ with the normal vector $\\left\\langle a, b, c \\right\\rangle $.",
+  "Three points: two edges, cross product, one point for $d$.",
+  "Angle between planes: angle between the normal vectors. Between a line and a plane: $90^\\circ$ minus the angle to the normal vector.",
+  "Distance from $(x_1, y_1, z_1)$ to the plane: $\\frac{|ax_1 + by_1 + cz_1 - d|}{\\sqrt{a^2 + b^2 + c^2}}$."
+ ],
+ "misconception": {
+  "wrong": "The vector $\\left\\langle 2, 1, 3 \\right\\rangle $ lies in the plane $2x + y + 3z = 6$.",
+  "right": "It is perpendicular to this plane. A vector in the plane has the dot product 0 with it, for example $\\left\\langle 1, -2, 0 \\right\\rangle $."
+ },
+ "check": [
+  "ccl-lines-planes-14",
+  "ccl-lines-planes-1",
+  "ccl-lines-planes-2",
+  "ccl-lines-planes-3",
+  "ccl-lines-planes-9",
+  "ccl-lines-planes-11",
+  "ccl-lines-planes-13",
+  "ccl-lines-planes-15"
+ ],
+ "summary": "A line in space is given by a point and a direction vector, a plane by a point and a normal vector. In the equation ax + by + cz = d you can read the normal vector at once. Angles and distances come from the dot product, normal vectors from the cross product. Two lines that do not meet may be parallel or skew."
+}

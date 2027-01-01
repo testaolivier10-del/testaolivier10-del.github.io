@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "experiments-soc-s1": {
+   "kind": "quantitative",
+   "title": "Three letters to new residents",
+   "text": "A town council wants more new residents at its open meetings. Chance decides which of three letters each of 900 newcomers gets.",
+   "invented": true,
+   "table": {
+    "caption": "Letters and attendance (invented data for practice)",
+    "cols": [
+     "Letter",
+     "People",
+     "Came to a meeting"
+    ],
+    "rows": [
+     [
+      "Plain notice of the date",
+      "300",
+      "15"
+     ],
+     [
+      "Notice, plus \"bring one idea for your street\"",
+      "300",
+      "36"
+     ],
+     [
+      "Notice, plus a phone call from a neighbor",
+      "300",
+      "60"
+     ]
+    ]
+   }
+  },
+  "experiments-soc-s2": {
+   "kind": "quantitative",
+   "title": "A criminal record and a job search",
+   "text": "In 2001 the sociologist Devah Pager sent pairs of young men to apply for 350 entry-level jobs in and around Milwaukee. The men were matched in age, manner and work history. In each pair one man, by turns, told the employer about a drug conviction. White and Black pairs visited different employers.",
+   "source": "Devah Pager, Focus 23(2), Institute for Research on Poverty (2004); American Journal of Sociology (2003)",
+   "table": {
+    "caption": "Callbacks by race and record",
+    "cols": [
+     "Applicant",
+     "Called back (%)"
+    ],
+    "rows": [
+     [
+      "White, no record",
+      "34"
+     ],
+     [
+      "White, record",
+      "17"
+     ],
+     [
+      "Black, no record",
+      "14"
+     ],
+     [
+      "Black, record",
+      "5"
+     ]
+    ]
+   }
+  },
+  "experiments-soc-s3": {
+   "kind": "text",
+   "title": "Two islands and a ferry",
+   "text": "Read this summary.",
+   "source": "Invented passage for practice",
+   "passage": "Two small islands were alike in size, work and age of residents. In 2016 a storm wrecked the ferry dock of one of them, and it took three years to rebuild. For that time, trips to the mainland took a full day. A sociologist compared the two islands. Before the storm, about 30% of adults on each took part in an island club or choir. By 2019 the share was 47% on the cut-off island and 31% on the other."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-experiments-soc-1",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is random assignment for?",
+   "options": [
+    "To choose people who represent the whole country",
+    "To give each person the treatment that suits them best",
+    "To keep the researcher from knowing how the study came out",
+    "To make the groups alike on average before the test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sampling decides who is in the study. Assignment decides who gets what.",
+    "options": [
+     "That is random sampling. Assignment happens after people are in the study.",
+     "Chance pays no attention to what suits anyone.",
+     "Random assignment settles who gets what. Results are still seen.",
+     "Right: then a later difference can be traced to the thing being tested."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-2",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group is the control group?",
+   "stimulus": "experiments-soc-s1",
+   "options": [
+    "The people who got a phone call from a neighbor",
+    "The people in town who came to a meeting on their own",
+    "The people who got the plain notice",
+    "The people who were asked to bring one idea for their street"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A control group often gets the ordinary treatment, not nothing.",
+    "options": [
+     "They got something extra, so they are an experimental group.",
+     "They were not assigned to any letter.",
+     "Right: it shows what happens with the usual letter and nothing extra.",
+     "They too got something extra."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-3",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people who got a phone call came to a meeting?",
+   "stimulus": "experiments-soc-s1",
+   "why": {
+    "correct": "$\\frac{60}{300} = 0.20$, or 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      60,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the number of people. Divide by the 300 in the group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-4",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely to come were people with a phone call as people with the plain notice?",
+   "stimulus": "experiments-soc-s1",
+   "why": {
+    "correct": "20% against 5% is 4 times as likely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      60,
+      300,
+      15,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference in percentage points. The question asks for a ratio."
+     },
+     {
+      "value": 0.25,
+      "why": "That is upside down: the plain notice against the call."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-5",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Perhaps the people who got a call were just more sociable to start with.\" What answers this worry best?",
+   "stimulus": "experiments-soc-s1",
+   "options": [
+    "Sociable people do not go to council meetings",
+    "The council asked people afterward whether they were sociable",
+    "Three hundred is a round number, which makes groups easier to compare",
+    "Chance decided who got a call, so sociable people are spread over the groups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Random assignment deals even with differences that nobody thought to measure.",
+    "options": [
+     "That is a guess, and it is not needed.",
+     "The table reports no such question. Assignment by chance already deals with it.",
+     "Equal sizes help with the arithmetic. They do not make people alike.",
+     "Right: with 300 people in each group, the groups should be close to alike."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-6",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What may the council conclude?",
+   "stimulus": "experiments-soc-s1",
+   "options": [
+    "A call from a neighbor raises attendance at any meeting in any town",
+    "People who like meetings ask their neighbors to call them",
+    "A call from a neighbor raised attendance among newcomers in this town",
+    "Letters are a waste of money and should be replaced by calls"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cause shown here still needs a test elsewhere.",
+    "options": [
+     "One town is a narrow base. Other places may differ.",
+     "The calls were assigned by chance. Nobody asked for one.",
+     "Right: the design supports a cause, for these people and this place.",
+     "The plain letter brought some people, and the table says nothing about cost."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-7",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among white applicants, by how many percentage points did a record lower callbacks?",
+   "stimulus": "experiments-soc-s2",
+   "why": {
+    "correct": "34% minus 17% is 17 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      34,
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the drop as a percent of 34. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-8",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the callback rate for Black applicants without a record was lost with a record? Give the drop as a percent of 14.",
+   "stimulus": "experiments-soc-s2",
+   "why": {
+    "correct": "The drop is 9 points, and $\\frac{9}{14} = 64\\%$. For white applicants the same sum gives 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        14,
+        5
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the drop in points. Divide it by the starting rate, 14."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        14
+       ]
+      },
+      "why": "That is the share that remained. The question asks for the share that was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-9",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison was hardest to explain without racial discrimination?",
+   "stimulus": "experiments-soc-s2",
+   "options": [
+    "White applicants did better without a record than with one",
+    "Black applicants with a record had the lowest rate",
+    "Callbacks were below 50% in each of the four groups of applicants",
+    "White applicants with a record did about as well as Black applicants with none"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The men had matching histories and behavior, so the gap points to how employers responded.",
+    "options": [
+     "That compares men of the same race, so it shows the effect of a record.",
+     "This mixes the effects of race and record.",
+     "That reflects how hard it is to get an entry-level job.",
+     "Right: 17% and 14% are close, though one group reported a conviction."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-10",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can this study not show?",
+   "stimulus": "experiments-soc-s2",
+   "options": [
+    "Whether a record lowered the chance of a call",
+    "Whether Black and white applicants were treated differently",
+    "How the applicants would have done once they were hired",
+    "Whether a record hurt in both of the two racial groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is also one city in one year. Later studies elsewhere looked at the same questions.",
+    "options": [
+     "That is just what the matched pairs were built to show.",
+     "The pairs were matched, so the difference in calls speaks to that.",
+     "Right: it measured the first step only: who got a call.",
+     "The table shows a drop in both."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-11",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is this a natural experiment?",
+   "stimulus": "experiments-soc-s3",
+   "options": [
+    "It took place outdoors and involved a natural disaster",
+    "A storm, not a researcher, decided which island lost its ferry",
+    "People on the islands behaved naturally, since they were at home",
+    "The sociologist assigned one of the islands to lose its ferry for three years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some questions can only be studied this way.",
+    "options": [
+     "The word \"natural\" is not about nature. A new law or a lottery can do the same.",
+     "Right: the split came from outside, and the islands were alike before it.",
+     "That is true of most field studies.",
+     "Nobody assigned it, and it would have been wrong to do so."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-12",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many percentage points more did club membership rise on the cut-off island than on the other island?",
+   "stimulus": "experiments-soc-s3",
+   "why": {
+    "correct": "It rose 17 points on one and 1 point on the other. The difference is 16 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        47,
+        30
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "Take away the change on the other island, 1 point. That much might have happened anyway."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-13",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which fact would weaken the conclusion that isolation raised club membership?",
+   "stimulus": "experiments-soc-s3",
+   "options": [
+    "Both islands had about the same share of members before the storm",
+    "Some residents of the cut-off island did not join anything",
+    "The storm was a surprise to people on both islands",
+    "A new community hall opened on the cut-off island in 2017"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for anything else that changed at the same time in just one group.",
+    "options": [
+     "That makes the comparison stronger.",
+     "A rise in the average leaves room for exceptions.",
+     "A surprise helps: nobody could prepare or move away in advance.",
+     "Right: then two things changed there, and either could explain the rise."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-14",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions could a sociologist study with random assignment in an ethical way? Select all that apply.",
+   "options": [
+    "Does a phone reminder raise the number of parents at school meetings?",
+    "Does growing up in poverty lower income later in life?",
+    "Does losing a parent change how teenagers choose friends?",
+    "Does losing the right to vote make people distrust officials?"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Ethics rules out many experiments. Surveys, fieldwork and natural experiments fill the gap.",
+    "options": [
+     "Right: a reminder is harmless, and chance can decide who gets one first.",
+     "Not right: nobody may assign children to be poor.",
+     "Not right: this can be studied only by following what happens to people.",
+     "Not right: taking a right away for a study would be wrong."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-15",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study tests whether round tables lead students to talk more than rows of desks. Chance decides which of 40 classes gets which. Complete the description.",
+   "why": {
+    "correct": "Change one thing, measure another, and compare with the usual."
+   },
+   "specific": {
+    "frame": "The seating is the ___. The amount of talk is the ___. The classes with ordinary rows are the ___.",
+    "slots": {
+     "a": {
+      "label": "Seating",
+      "options": [
+       "independent variable",
+       "dependent variable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The seating is what the researcher changes."
+      }
+     },
+     "b": {
+      "label": "Talk",
+      "options": [
+       "dependent variable",
+       "independent variable",
+       "control variable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Talk is what may be affected.",
+       "2": "A control variable is held steady. Talk is being measured."
+      }
+     },
+     "c": {
+      "label": "Rows",
+      "options": [
+       "control group",
+       "experimental group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They keep the usual seating, so they serve as the comparison."
+      }
+     }
+    },
+    "model": "The seating is the independent variable. The amount of talk is the dependent variable. The classes with ordinary rows are the control group."
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-16",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Students in a lab share pretend money with a stranger behind a screen. They share generously. Why might this not hold at a workplace?",
+   "options": [
+    "The lab has no history, no future dealings and only pretend stakes",
+    "Labs are cleaner and quieter than most workplaces",
+    "Students are unable to think about money in a serious way",
+    "Random assignment does not work inside a lab"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Labs give control. The field gives realism.",
+    "options": [
+     "Right: external validity is weak when the setting leaves out what matters outside.",
+     "Noise is a small matter next to stakes and relationships.",
+     "There is no reason to believe that. The setting is the issue.",
+     "It works well there. That is the great strength of a lab."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experiments-soc-17",
+   "unit": "sociology-research",
+   "topic": "experiments-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do field experiments appeal to sociologists in particular?",
+   "options": [
+    "They remove the need for a control group in most cases",
+    "They cost less than sending out a survey",
+    "They allow a researcher to skip asking whether the study is ethical",
+    "They test causes among people in their usual surroundings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The gain is realism. The price is less control over what else happens.",
+    "options": [
+     "A comparison group is still needed.",
+     "They are often slow and costly.",
+     "People in the field are owed the same care, and often do not know that they are being studied.",
+     "Right: relationships, habits and rules are all still in place."
+    ]
+   }
+  }
+ ]
+}

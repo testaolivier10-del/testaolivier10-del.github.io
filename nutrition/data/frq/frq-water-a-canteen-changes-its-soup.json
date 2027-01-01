@@ -1,0 +1,206 @@
+{
+ "id": "frq-water-a-canteen-changes-its-soup",
+ "type": "problem",
+ "points": 9,
+ "title": "A canteen changes its soup",
+ "units": [
+  "water-electrolytes"
+ ],
+ "topics": [
+  "sodium-chloride",
+  "potassium",
+  "blood-pressure-diet"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Old soup, new soup",
+  "invented": true,
+  "text": "The canteen of a bus company serves a vegetable soup each working day. The cook makes a new version with beans, more vegetables and a mix of salt and potassium chloride. For ten weeks 60 drivers eat the new soup, and 60 drivers at another depot go on with the old one. Blood pressure is measured at the start and the end.",
+  "table": {
+   "caption": "One bowl of soup, and the change in upper blood pressure (invented data for practice)",
+   "cols": [
+    "",
+    "Old soup",
+    "New soup"
+   ],
+   "rows": [
+    [
+     "Sodium in a bowl (mg)",
+     "1,150",
+     "460"
+    ],
+    [
+     "Potassium in a bowl (mg)",
+     "300",
+     "870"
+    ],
+    [
+     "Average change in systolic pressure (mm Hg)",
+     "−1.0",
+     "−4.2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many grams of salt would hold the sodium in a bowl of the old soup? Salt is 40% sodium.",
+   "rubric": [
+    {
+     "point": "1,150 mg is 1.15 g of sodium.",
+     "accept": [
+      "1.15 g"
+     ]
+    },
+    {
+     "point": "$\\frac{1.15}{0.40} = 2.9$ g of salt.",
+     "accept": [
+      "2.9 g",
+      "about 3 g"
+     ]
+    }
+   ],
+   "sample": "1,150 mg is 1.15 g of sodium, and $\\frac{1.15}{0.40} = 2.9$ g of salt.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.15,
+       0.4
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1.15,
+         0.4
+        ]
+       },
+       "why": "Salt weighs more than its sodium. Divide by 0.40."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent did the sodium in a bowl fall?",
+   "rubric": [
+    {
+     "point": "The fall is $1150 - 460 = 690$ mg.",
+     "accept": [
+      "690 mg"
+     ]
+    },
+    {
+     "point": "$\\frac{690}{1150} \\times 100 = 60\\%$.",
+     "accept": [
+      "60%"
+     ]
+    }
+   ],
+   "sample": "The fall is $1150 - 460 = 690$ mg, which is $\\frac{690}{1150} \\times 100 = 60\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       690,
+       1150
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         460,
+         1150
+        ]
+       },
+       "why": "That is the share that is left."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What part of the 4.2 mm Hg can be put down to the new soup? Explain why the second depot is needed.",
+   "rubric": [
+    {
+     "point": "$4.2 - 1.0 = 3.2$ mm Hg.",
+     "accept": [
+      "3.2 mm Hg"
+     ]
+    },
+    {
+     "point": "The drivers with the old soup show what would have happened anyway (season, getting used to the measurement).",
+     "accept": [
+      "control group",
+      "change without the new soup"
+     ]
+    }
+   ],
+   "sample": "The pressure fell by 1.0 without any change of soup, so $4.2 - 1.0 = 3.2$ mm Hg are left for the new soup. The second depot is the control group."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A newspaper writes: \"Potassium lowers blood pressure of bus drivers.\" Give two reasons why the study does not show this.",
+   "rubric": [
+    {
+     "point": "Sodium went down at the same time, so the effect cannot be given to potassium alone.",
+     "accept": [
+      "two things changed",
+      "beans and vegetables changed as well"
+     ]
+    },
+    {
+     "point": "The depots were not chosen by chance for each driver, so the groups may differ in other ways.",
+     "accept": [
+      "not randomized by person",
+      "the two depots may differ in work, age or food"
+     ]
+    }
+   ],
+   "sample": "Sodium fell while potassium rose, and there were more beans and vegetables, so nobody can tell which change did it. The two groups also come from different depots and may differ in age, routes or meals."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "One driver has kidney failure. Which change in the soup matters most for this person, and why?",
+   "rubric": [
+    {
+     "point": "The extra potassium: failing kidneys cannot remove it, and a high level in blood can upset the heartbeat.",
+     "accept": [
+      "hyperkalemia",
+      "potassium builds up and is dangerous for the heart"
+     ]
+    }
+   ],
+   "sample": "The potassium. It nearly tripled. Failing kidneys cannot remove the extra, so the level in the blood can rise and upset the rhythm of the heart. The driver should ask the kidney clinic."
+  }
+ ]
+}

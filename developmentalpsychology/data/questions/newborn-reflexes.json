@@ -1,0 +1,625 @@
+{
+ "stimuli": {
+  "newborn-reflexes-s1": {
+   "kind": "quantitative",
+   "title": "One day of a two-week-old",
+   "text": "A nurse watches Bjorn through video for 24 hours and notes his state minute by minute.",
+   "invented": true,
+   "table": {
+    "caption": "Minutes in each state in 24 hours (1,440 minutes) (invented data for practice)",
+    "cols": [
+     "State",
+     "Minutes"
+    ],
+    "rows": [
+     [
+      "Quiet sleep",
+      "460"
+     ],
+     [
+      "Active sleep",
+      "500"
+     ],
+     [
+      "Drowsy",
+      "90"
+     ],
+     [
+      "Quiet and alert",
+      "150"
+     ],
+     [
+      "Active, fussing or crying",
+      "240"
+     ]
+    ]
+   }
+  },
+  "newborn-reflexes-s2": {
+   "kind": "quantitative",
+   "title": "Which responses are still there?",
+   "text": "A doctor checks four healthy babies who were born at term.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from four checkups (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Age",
+     "What the doctor sees"
+    ],
+    "rows": [
+     [
+      "Keiko",
+      "3 weeks",
+      "grasps a finger firmly; toes fan out when the sole is stroked"
+     ],
+     [
+      "Jorah",
+      "5 months",
+      "reaches for a toy; no longer startles with both arms"
+     ],
+     [
+      "Nkechi",
+      "11 months",
+      "picks up crumbs; toes fan out when the sole is stroked"
+     ],
+     [
+      "Ilias",
+      "9 months",
+      "throws out both arms when his head drops; does not sit"
+     ]
+    ]
+   }
+  },
+  "newborn-reflexes-s3": {
+   "kind": "quantitative",
+   "title": "Does carrying reduce crying?",
+   "text": "Ninety families are assigned at random when their babies are 3 weeks old. Half are asked to carry the baby for at least three hours a day, even when it is calm. The others get a picture to hang above the crib. Parents keep a diary.",
+   "invented": true,
+   "table": {
+    "caption": "Average crying (invented data for practice)",
+    "cols": [
+     "Age",
+     "Carried more (minutes of crying a day)",
+     "Picture (minutes of crying a day)"
+    ],
+    "rows": [
+     [
+      "3 weeks",
+      "104",
+      "106"
+     ],
+     [
+      "6 weeks",
+      "92",
+      "138"
+     ],
+     [
+      "12 weeks",
+      "62",
+      "68"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-newborn-reflexes-1",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A nurse strokes a newborn's cheek, and he turns toward her finger with an open mouth. Which reflex is this?",
+   "options": [
+    "The Moro reflex",
+    "The Babinski reflex",
+    "The rooting reflex",
+    "The stepping reflex"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rooting comes first, then sucking.",
+    "options": [
+     "That is a startle with the arms thrown out.",
+     "That is a response of the toes.",
+     "Right: it leads the mouth to the nipple.",
+     "That needs feet on a surface."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-2",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours did Bjorn sleep?",
+   "stimulus": "newborn-reflexes-s1",
+   "why": {
+    "correct": "$\\frac{460 + 500}{60} = \\frac{960}{60} = 16$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        460,
+        500
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            460,
+            500
+           ]
+          },
+          90
+         ]
+        },
+        60
+       ]
+      },
+      "why": "Drowsy is a state between sleep and waking. Count the two kinds of sleep."
+     },
+     {
+      "value": 960,
+      "why": "That is in minutes. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-3",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of his sleep was active sleep?",
+   "stimulus": "newborn-reflexes-s1",
+   "why": {
+    "correct": "$\\frac{500}{960} = 52\\%$. In adults this kind of sleep makes up about a fifth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      500,
+      {
+       "fn": "add",
+       "args": [
+        460,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        500,
+        1440
+       ]
+      },
+      "why": "That is the share of the whole day. The question asks for a share of his sleep."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-4",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher wants to know if Bjorn prefers one picture to another. In which state should she test him?",
+   "stimulus": "newborn-reflexes-s1",
+   "options": [
+    "Quiet and alert",
+    "Drowsy",
+    "Active and fussing",
+    "Active sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The state is there about 2.5 hours a day, in short pieces. That makes studies with newborns slow work.",
+    "options": [
+     "Right: eyes open, body still, ready to look.",
+     "His eyes close now and then, and he hardly responds.",
+     "He moves and cries, and takes in little.",
+     "His eyes move, but he is asleep."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-5",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The researcher tests 30 newborns. Eighteen fall asleep or cry, and she reports the results of the other 12. What is the main worry?",
+   "stimulus": "newborn-reflexes-s1",
+   "options": [
+    "Newborns are too young to give assent",
+    "Twelve babies are too few for a study",
+    "Crying babies see the pictures better than calm ones",
+    "Calm babies may differ from the others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Babies who drop out are the newborn version of attrition.",
+    "options": [
+     "True, and parents give permission. It does not affect the result.",
+     "Small samples are common here. The larger worry is which babies are left.",
+     "There is no reason to think so.",
+     "Right: the 12 who stayed alert are not a random part of the 30."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-6",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which baby's notes call for a closer look?",
+   "stimulus": "newborn-reflexes-s2",
+   "options": [
+    "Keiko",
+    "Ilias",
+    "Nkechi",
+    "Jorah"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A reflex that stays too long can show that the brain is not taking over control as it usually does.",
+    "options": [
+     "Both responses are typical at three weeks.",
+     "Right: this startle usually fades by 4 to 6 months, and most babies sit by 9 months.",
+     "Fanning toes are typical until 1 to 2 years.",
+     "Reaching on purpose while the startle fades is what one expects."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-7",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Keiko grasps, and so does Nkechi. What is the difference?",
+   "stimulus": "newborn-reflexes-s2",
+   "options": [
+    "Nothing, since both hands close around an object",
+    "Keiko chooses to hold on, and Nkechi does not",
+    "Keiko's grasp is automatic, and Nkechi's is on purpose",
+    "Keiko has stronger muscles than Nkechi"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Between the two lies a period in which the reflex fades and planned reaching begins.",
+    "options": [
+     "The movements may look alike, but what starts them differs.",
+     "It is the other way round.",
+     "Right: a touch triggers the first. A goal drives the second.",
+     "An older baby is stronger. Strength is not the point."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-8",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grandfather sees Nkechi's toes fan out and is alarmed: in his own test at the hospital, that was a bad sign. How would the doctor explain it?",
+   "stimulus": "newborn-reflexes-s2",
+   "options": [
+    "It is typical in babies and a warning sign in adults",
+    "It is a bad sign at any age",
+    "It means that Nkechi will walk early",
+    "The grandfather remembers it wrongly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same behavior can be typical at one age and a sign of trouble at another.",
+    "options": [
+     "Right: in an adult it can point to injury in the brain or spinal cord.",
+     "It is expected in the first year or two.",
+     "The response does not predict walking.",
+     "He may be right: the same response has a different meaning in him."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-9",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent less did the carried babies cry at 6 weeks, compared with the other group?",
+   "stimulus": "newborn-reflexes-s3",
+   "why": {
+    "correct": "$\\frac{138 - 92}{138} = 33\\%$ less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        138,
+        92
+       ]
+      },
+      138
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          138,
+          92
+         ]
+        },
+        92
+       ]
+      },
+      "why": "Divide by the comparison group, 138 minutes."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        138,
+        92
+       ]
+      },
+      "why": "That is the difference in minutes. Turn it into a percent of 138."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-10",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two columns together show about crying at 12 weeks?",
+   "stimulus": "newborn-reflexes-s3",
+   "options": [
+    "Carrying has made the babies cry more",
+    "It drops in both groups, carried or not",
+    "The picture has worked better than carrying",
+    "Crying does not change with age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Whatever parents try at week 7 will seem to work, since the peak is passing.",
+    "options": [
+     "62 is less than 68.",
+     "Right: crying tends to peak at around 6 weeks and then falls by itself.",
+     "At 6 and at 12 weeks that group cried more.",
+     "It goes up and then down."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-11",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Parents kept the diaries and knew their group. How could this affect the results?",
+   "stimulus": "newborn-reflexes-s3",
+   "options": [
+    "It could not, since parents know their babies best",
+    "It would make the groups differ from the start",
+    "Diaries record sleep and not crying",
+    "Parents who carry may expect and note less crying"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A first trial of this kind in 1986 found a large effect. Later trials found less or nothing.",
+    "options": [
+     "They do, but knowing what is expected can still shape what they write.",
+     "Groups were formed by chance before any diary was kept.",
+     "These diaries were about crying.",
+     "Right: sound recordings would be a safer measure."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-12",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which responses still help a newborn to live today? Select all that apply.",
+   "options": [
+    "Making steps when held upright",
+    "Sucking on what touches the roof of the mouth",
+    "Fanning the toes when the sole is stroked",
+    "Blinking when something comes near the eyes"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Some responses may be left over from ancestors whose babies had to cling to fur.",
+    "options": [
+     "It has no clear use at this age.",
+     "Useful: it is how the baby feeds.",
+     "It has no known use for the baby.",
+     "Useful: it protects the eyes, and it stays for life."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-13",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might newborns spend so much time in active sleep? Which idea fits the evidence best? Select all that apply.",
+   "options": [
+    "They dream about their day in full stories",
+    "They are ill and need the rest",
+    "The brain gets activity of its own, which helps it to grow",
+    "They are kept awake by hunger and make up for it"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The idea is called autostimulation: the sleeping brain exercises itself.",
+    "options": [
+     "Nobody can ask them, and rich dreams seem to need more memory and language.",
+     "It is found in healthy babies everywhere.",
+     "Fits best: preterm babies, who see and hear less, have even more of it.",
+     "Hunger wakes babies. It does not explain this kind of sleep."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-14",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about colic is accurate?",
+   "options": [
+    "It is caused by poor parenting",
+    "It passes, usually by 3 to 4 months",
+    "It shows that the baby has pain in the stomach",
+    "It leads to a difficult character later on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hours of crying wear parents down. A baby should never be shaken. Putting it down in a safe bed and taking a few minutes away is a good choice.",
+    "options": [
+     "Colic is found in all kinds of families, and parents are not the cause.",
+     "Right: and most of these babies are healthy.",
+     "That is a guess. No cause has been proven for most babies.",
+     "Most babies with colic do not differ from others later."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-reflexes-15",
+   "unit": "birth-newborn",
+   "topic": "newborn-reflexes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the reflex in each case.",
+   "why": {
+    "correct": "Look at what sets the response off and which part of the body moves."
+   },
+   "specific": {
+    "frame": "A door slams, and the baby's arms fly out: ___. A finger touches the palm, and the hand closes: ___. The feet touch the table, and the legs move as if walking: ___.",
+    "slots": {
+     "a": {
+      "label": "Door slams",
+      "options": [
+       "the Moro reflex",
+       "the rooting reflex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about turning toward a touch on the cheek."
+      }
+     },
+     "b": {
+      "label": "Palm",
+      "options": [
+       "the grasp reflex",
+       "the Babinski reflex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about the sole and the toes."
+      }
+     },
+     "c": {
+      "label": "Feet on the table",
+      "options": [
+       "the stepping reflex",
+       "the grasp reflex"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a response of the hand."
+      }
+     }
+    },
+    "model": "A door slams: the Moro reflex. A finger in the palm: the grasp reflex. Feet on the table: the stepping reflex."
+   }
+  }
+ ]
+}

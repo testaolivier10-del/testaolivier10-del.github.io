@@ -1,0 +1,71 @@
+{
+ "topic": "hyperbolic-functions",
+ "hook": "Look at the wire between two power poles, or a rope fence in front of a museum. The curve is always of one kind, and it is not a parabola. It is the average of a growing and a shrinking exponential.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $e^{-x}$?",
+   "options": [
+    "$-e^{-x}$",
+    "$e^{-x}$",
+    "$-xe^{-x - 1}$"
+   ],
+   "correct": 0,
+   "why": "The inside, $-x$, has the derivative $-1$.",
+   "review": "chain-rule"
+  },
+  {
+   "q": "Which function is even?",
+   "options": [
+    "$x^2 + 1$",
+    "$x^3$",
+    "$e^x$"
+   ],
+   "correct": 0,
+   "why": "Even means $f(-x) = f(x)$.",
+   "review": "function-basics"
+  }
+ ],
+ "figure": {
+  "figure": "hyperbolic-functions-rope",
+  "caption": "A hanging rope is a hyperbolic cosine, moved down by 3 m."
+ },
+ "chain": [
+  {
+   "cause": "Average $e^x$ and $e^{-x}$",
+   "effect": "you get $\\cosh x$, an even valley with lowest value 1"
+  },
+  {
+   "cause": "Take half of their difference",
+   "effect": "you get $\\sinh x$, odd and climbing"
+  },
+  {
+   "cause": "Differentiate $e^{-x}$",
+   "effect": "a minus sign appears and swaps the two functions"
+  },
+  {
+   "cause": "Divide one by the other",
+   "effect": "you get $\\tanh x$, which stays between −1 and 1"
+  }
+ ],
+ "ideas": [
+  "$\\cosh x = \\frac{e^x + e^{-x}}{2}$ and $\\sinh x = \\frac{e^x - e^{-x}}{2}$.",
+  "$\\cosh^2 x - \\sinh^2 x = 1$. Mind the minus.",
+  "$\\frac{d}{dx}(\\sinh x) = \\cosh x$, $\\frac{d}{dx}(\\cosh x) = \\sinh x$, $\\frac{d}{dx}(\\tanh x) = \\operatorname{sech}^2 x$.",
+  "A hanging chain has the shape $y = a\\cosh\\frac{x}{a}$, a catenary."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{d}{dx}(\\cosh x) = -\\sinh x$",
+  "right": "That copies the rule for the ordinary cosine. Differentiate $\\frac{e^x + e^{-x}}{2}$ and you get $\\frac{e^x - e^{-x}}{2} = +\\sinh x$."
+ },
+ "check": [
+  "ccl-hyperbolic-functions-9",
+  "ccl-hyperbolic-functions-10",
+  "ccl-hyperbolic-functions-11",
+  "ccl-hyperbolic-functions-1",
+  "ccl-hyperbolic-functions-2",
+  "ccl-hyperbolic-functions-3",
+  "ccl-hyperbolic-functions-12",
+  "ccl-hyperbolic-functions-14"
+ ],
+ "summary": "The hyperbolic functions are halves of sums and differences of $e^x$ and $e^{-x}$. They have identities and derivatives like those of sine and cosine, with a few signs changed: $\\cosh^2 x - \\sinh^2 x = 1$, and the derivative of $\\cosh x$ is $+\\sinh x$. If a sign is in doubt, go back to the exponentials."
+}

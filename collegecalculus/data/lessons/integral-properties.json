@@ -1,0 +1,71 @@
+{
+ "topic": "integral-properties",
+ "hook": "Computing integrals from the definition is slow. So before you compute anything, it pays to ask what you already know. If you know two integrals, you know a lot of others for free. And if you cannot find an integral at all, you can often still say between which two numbers it lies.",
+ "prereq": [
+  {
+   "q": "$\\int_a^b f(x)\\,dx$ is a limit of which sums?",
+   "options": [
+    "$\\sum f(x_k^*)\\,\\Delta x$",
+    "$\\sum f(x_k^*)$",
+    "$\\sum \\Delta x$"
+   ],
+   "correct": 0,
+   "why": "Heights times widths, added up.",
+   "review": "definite-integral-definition"
+  },
+  {
+   "q": "$\\sum_{k=1}^{10} 4a_k$ is equal to what?",
+   "options": [
+    "$4\\sum_{k=1}^{10} a_k$",
+    "$40\\sum_{k=1}^{10} a_k$",
+    "$4 + \\sum_{k=1}^{10} a_k$"
+   ],
+   "correct": 0,
+   "why": "A common factor can be taken out of a sum.",
+   "review": "sigma-notation"
+  }
+ ],
+ "figure": {
+  "figure": "integral-properties-boxes",
+  "caption": "The region under the curve is larger than the small box and smaller than the large one. Without any formula you know that the integral is between 2 and 6."
+ },
+ "chain": [
+  {
+   "cause": "An integral is a limit of sums",
+   "effect": "it follows the rules of sums"
+  },
+  {
+   "cause": "Constant factors and sums",
+   "effect": "can be taken apart"
+  },
+  {
+   "cause": "Neighboring intervals",
+   "effect": "have integrals that add up"
+  },
+  {
+   "cause": "A higher graph",
+   "effect": "has a larger integral"
+  }
+ ],
+ "ideas": [
+  "Cut the interval where the rule of the function changes, or where you know something.",
+  "Reverse the limits and you reverse the sign.",
+  "A constant $c$ contributes $c(b - a)$, not $c$.",
+  "To bound an integral, use the smallest and the largest output, or a simpler function above or below."
+ ],
+ "misconception": {
+  "wrong": "$\\int_a^b f(x)g(x)\\,dx = \\int_a^b f(x)\\,dx \\cdot \\int_a^b g(x)\\,dx$.",
+  "right": "There is no product rule of this kind. Test $f = g = 1$ on $[0, 2]$: the left side is 2, the right side is 4."
+ },
+ "check": [
+  "ccl-integral-properties-9",
+  "ccl-integral-properties-1",
+  "ccl-integral-properties-2",
+  "ccl-integral-properties-3",
+  "ccl-integral-properties-5",
+  "ccl-integral-properties-6",
+  "ccl-integral-properties-10",
+  "ccl-integral-properties-14"
+ ],
+ "summary": "Integrals inherit the rules of sums: constant factors come out, sums split, and neighboring intervals add up. Reversed limits change the sign, and an interval without width gives 0. If one function lies above another, so does its integral. This gives bounds even when no formula helps."
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuity at a point — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Growing, warming and rolling have something in common: they pass through every value on the way. Prices, scores and shoe sizes do not. They skip.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/continuity-point.html">
+<meta property="og:title" content="Continuity at a point — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Growing, warming and rolling have something in common: they pass through every value on the way. Prices, scores and shoe sizes do not. They skip.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/continuity-point.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/continuity-point.html#reading",
+      "name": "Continuity at a point",
+      "url": "https://levlprep.com/collegecalculus/notes/continuity-point.html",
+      "description": "Growing, warming and rolling have something in common: they pass through every value on the way. Prices, scores and shoe sizes do not. They skip.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "continuity at a point explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Continuity",
+          "item": "https://levlprep.com/collegecalculus/chapters/continuity.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Continuity at a point: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/continuity-point.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="continuity-point" data-unit="continuity">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/continuity.html">Continuity</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Continuity at a point: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.1</p>
+<h1 class="deck bk-title" id="r3Title">Continuity <span>at a point</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=continuity-point">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/continuity-point.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="continuity-point">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/limits.html"><span class="bk-toc-n">2</span>Limits</a>
+    <a class="bk-toc-chap" href="../chapters/continuity.html"><span class="bk-toc-chap-n">3</span><span><b>Continuity</b><small>3 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="continuity"><div class="tb-progress-row"><span><b>0</b> of 3 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="continuity-point"><a href="#main" aria-current="page"><span class="bk-toc-n">3.1</span>Continuity at a point</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-could-go-wrong-at-one">What could go wrong at one point</a><a href="#most-functions-pass">Most functions pass</a><a href="#choosing-a-constant-so-that-pieces">Choosing a constant so that pieces meet</a><a href="#one-side-at-a-time">One side at a time</a><a href="#why-continuity-makes-limits-easy">Why continuity makes limits easy</a><a href="#where-books-differ">Where books differ</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="types-discontinuity"><a href="types-discontinuity.html"><span class="bk-toc-n">3.2</span>Types of discontinuity</a></li><li data-toc-t="intermediate-value-theorem"><a href="intermediate-value-theorem.html"><span class="bk-toc-n">3.3</span>The intermediate value theorem</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-idea.html"><span class="bk-toc-n">4</span>The derivative</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Growing, warming and rolling have something in common: they pass through every value on the way. Prices, scores and shoe sizes do not. They skip. Calculus works best with functions that do not skip, so we need a precise test for it.</p>
+
+<h2 id="what-could-go-wrong-at-one">What could go wrong at one point</h2>
+<p>People often say that a graph is <span class="gl" tabindex="0" data-c="continuous-at-point">continuous</span> if you can draw it without lifting the pen. That is a good picture. It is not a test, because many functions have no graph you could draw completely. So we look at one input <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and ask three questions:</p>
+<ol>
+<li>Is there a value <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math>?</li>
+<li>Is there a <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x \to a} f(x)</annotation></semantics></math>? The left and right sides must agree.</li>
+<li>Are the two the same number?</li>
+</ol>
+<figure id="fig-three"  class="ccl-figure"><div class="ccl-figimg" data-fig="continuity-point-three-questions"><img src="../figures/continuity-point-three-questions.svg" alt="Four small graphs at an input a. In the first, a line has an open circle and no dot. In the second, the left and right pieces reach different heights. In the third, a line has an open circle and a dot below it. In the fourth, the line passes through a filled dot." width="640" height="586" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The first three graphs each fail a different question. The last one passes all three. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Three times yes, and <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is <b>continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></b>. One equation says it all:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x \to a} f(x) = f(a)</annotation></semantics></math></p>
+<p>In words: the height the curve is heading for is the height it has. If <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is defined near <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and the test fails, <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has a <b><span class="gl" tabindex="0" data-c="discontinuity">discontinuity</span></b> at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</p>
+
+<h2 id="most-functions-pass">Most functions pass</h2>
+<p>The <a class="gl" href="../notes/limit-laws.html" data-c="limit-laws">limit laws</a> hand you a long list for free. Polynomials, roots, sine, cosine, tangent, exponentials, logarithms and the inverse trig functions are continuous at each point inside their domains. Adding, subtracting, multiplying and dividing continuous functions gives a continuous <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> again, as long as you do not divide by 0.</p>
+<p>Compositions work too. If <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> is continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous at <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(a)</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(g(x))</annotation></semantics></math> is continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>. A useful version: when the inside only has a limit <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous at <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>, you may move the limit inside:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mrow><mo fence="true" stretchy="true">(</mo><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow></munder><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lim_{x \to a} f(g(x)) = f\left(\lim_{x \to a} g(x)\right)</annotation></semantics></math></p>
+<p>So you do not test every point. You go to the suspects:</p>
+<ul>
+<li>inputs that make a denominator 0,</li>
+<li>edges of the <a class="gl" href="../notes/function-basics.html" data-c="domain">domain</a> of a root or a <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a>,</li>
+<li>joins, where a <a class="gl" href="../notes/function-basics.html" data-c="piecewise-function">piecewise function</a> changes its rule.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: check a join.</b> Is <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo stretchy="true">{</mo><mtable columnalign="left left" columnspacing="1em"><mtr><mtd><mrow><mn>7</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mtd><mtd><mrow><mi>x</mi><mo>&lt;</mo><mn>2</mn></mrow></mtd></mtr><mtr><mtd><mfrac><mn>6</mn><mi>x</mi></mfrac></mtd><mtd><mrow><mi>x</mi><mo>≥</mo><mn>2</mn></mrow></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">= \begin{cases} 7 - x^2 &amp; x \lt 2 \\ \frac{6}{x} &amp; x \ge 2 \end{cases}</annotation></semantics></math> continuous at 2? What about the rest of the line?</p>
+<p><b>1. Value:</b> the second rule covers 2, so <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>6</mn><mn>2</mn></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(2) = \frac{6}{2} = 3</annotation></semantics></math>.</p>
+<p><b>2. Limits:</b> from the left, <math class="ccl-m"><semantics><mrow><mn>7</mn><mo>−</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">7 - 2^2 = 3</annotation></semantics></math>. From the right, <math class="ccl-m"><semantics><mrow><mfrac><mn>6</mn><mn>2</mn></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{6}{2} = 3</annotation></semantics></math>. The limit is 3.</p>
+<p><b>3. Compare:</b> the limit equals the value, so <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous at 2.</p>
+<p><b>4. The rest:</b> <math class="ccl-m"><semantics><mrow><mn>7</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">7 - x^2</annotation></semantics></math> is a <a class="gl" href="../notes/function-families.html" data-c="polynomial">polynomial</a>. <math class="ccl-m"><semantics><mrow><mfrac><mn>6</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{6}{x}</annotation></semantics></math> breaks only at 0, and at 0 the other rule is in charge. So <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous everywhere.</p>
+</div>
+
+<h2 id="choosing-a-constant-so-that-pieces">Choosing a constant so that pieces meet</h2>
+<p>This is the most common homework question. Write each side's limit with the letter in it, set them equal, and solve.</p>
+<div class="worked">
+<p><b>Worked problem: one constant, two rules.</b> Find <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> so that <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo stretchy="true">{</mo><mtable columnalign="left left" columnspacing="1em"><mtr><mtd><mrow><mi>m</mi><mi>x</mi><mo>−</mo><mn>5</mn></mrow></mtd><mtd><mrow><mi>x</mi><mo>≤</mo><mn>3</mn></mrow></mtd></mtr><mtr><mtd><mrow><msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></msqrt><mo>+</mo><mi>m</mi></mrow></mtd><mtd><mrow><mi>x</mi><mo>&gt;</mo><mn>3</mn></mrow></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">= \begin{cases} mx - 5 &amp; x \le 3 \\ \sqrt{x + 1} + m &amp; x \gt 3 \end{cases}</annotation></semantics></math> is continuous.</p>
+<p><b>1. Left side and value at 3:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>m</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3m - 5</annotation></semantics></math>.</p>
+<p><b>2. Right side at 3:</b> <math class="ccl-m"><semantics><mrow><msqrt><mn>4</mn></msqrt><mo>+</mo><mi>m</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">\sqrt{4} + m = 2 + m</annotation></semantics></math>.</p>
+<p><b>3. Set them equal:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>m</mi><mo>−</mo><mn>5</mn><mo>=</mo><mn>2</mn><mo>+</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">3m - 5 = 2 + m</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>m</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2m = 7</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>m</mi><mo>=</mo><mn>3.5</mn></mrow><annotation encoding="application/x-tex">m = 3.5</annotation></semantics></math>.</p>
+<p><b>4. Check:</b> the left side gives <math class="ccl-m"><semantics><mrow><mn>10.5</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>5.5</mn></mrow><annotation encoding="application/x-tex">10.5 - 5 = 5.5</annotation></semantics></math> and the right side gives <math class="ccl-m"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3.5</mn><mo>=</mo><mn>5.5</mn></mrow><annotation encoding="application/x-tex">2 + 3.5 = 5.5</annotation></semantics></math>. They meet.</p>
+</div>
+
+<h2 id="one-side-at-a-time">One side at a time</h2>
+<p>A function can join up on one side only. It is <b><span class="gl" tabindex="0" data-c="one-sided-continuity">continuous from the left</span></b> at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> when <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo>−</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x \to a^-} f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f(a)</annotation></semantics></math>, and <b>continuous from the right</b> when <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo>+</mo></msup></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x \to a^+} f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f(a)</annotation></semantics></math>. It is continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> when both hold.</p>
+<p>We need this for intervals with ends. The function <math class="ccl-m"><semantics><mrow><msqrt><mrow><mn>4</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{4 - x^2}</annotation></semantics></math> lives on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-2, 2]</annotation></semantics></math>. It has no values beyond 2, so a two-sided limit at 2 makes no sense. We say it is <b><span class="gl" tabindex="0" data-c="continuous-on-interval">continuous on an interval</span></b> when it is continuous at each inside point, and at each end that belongs to the interval it is continuous from the inside.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Interval</th><th>What to test</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math></th><td>each point inside, both sides</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[a, b)</annotation></semantics></math></th><td>the same, and at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> the <a class="gl" href="../notes/one-sided-limits.html" data-c="right-hand-limit">right-hand limit</a></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math></th><td>the same, and at <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> the <a class="gl" href="../notes/one-sided-limits.html" data-c="left-hand-limit">left-hand limit</a> too</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="why-continuity-makes-limits-easy">Why continuity makes limits easy</h2>
+<p>Turn the definition around. If you know that <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, then the limit is just <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math>. That is the reason putting in the number works for <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mo stretchy="false">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lim_{x \to 2} (x^3 - x)</annotation></semantics></math> and fails for <math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x^2 - 4}{x - 2}</annotation></semantics></math>, which has no value at 2. In the second case you first replace the function by a continuous one, <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x + 2</annotation></semantics></math>, that agrees with it near 2.</p>
+
+<h2 id="where-books-differ">Where books differ</h2>
+<p>Is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> a continuous function? It is continuous at every point of its domain, so many books say yes. Others say it has a discontinuity at 0, because it breaks there. Both describe the same graph. To be safe, name the interval: "continuous on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-\infty, 0)</annotation></semantics></math> and on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, \infty)</annotation></semantics></math>".</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Stopping when the limit exists.</b> Compare it with the value. That third step is the point of the definition.</li>
+<li><b>Calling a join broken because the rule changes.</b> A change of rule is only a suspect. Test it.</li>
+<li><b>Testing a closed end from outside.</b> There is nothing out there. Use the inside limit.</li>
+<li><b>Writing "it is continuous because I can draw it".</b> On paper, name the value and both limits.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:continuity-point">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="epsilon-delta.html"><span>&larr; Previous topic</span><b>The precise definition of a limit</b></a><a class="tb-chapter-link next" href="types-discontinuity.html"><span>Next topic &rarr;</span><b>Types of discontinuity</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/continuity-point.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:continuity-point">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

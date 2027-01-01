@@ -1,0 +1,198 @@
+{
+ "id": "frq-the-reading-room-on-elm-street",
+ "type": "problem",
+ "points": 10,
+ "title": "The reading room on Elm Street",
+ "units": [
+  "late-adulthood-physical-cognitive"
+ ],
+ "topics": [
+  "late-body-senses",
+  "late-health",
+  "late-memory",
+  "dementia",
+  "wisdom"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A town library and its older readers",
+  "invented": true,
+  "text": "A town library offers two courses for people over 70 and gives out the 240 places by lot: a balance group, or a talk about safety. The staff also keep notes on three regular visitors. Leopold, 79, holds the page to the side and says that the middle of each word is missing. Apolonia, 84, was clear on Monday. On Wednesday she does not know where she is, dozes, and then pulls at her sleeves; she has had a new sleeping tablet since Tuesday. Barnabas, 73, finds the right book at once if he is shown three covers, but cannot say its title.",
+  "table": {
+   "caption": "Falls within one year (invented data for practice)",
+   "cols": [
+    "Course",
+    "People",
+    "Fell at least once"
+   ],
+   "rows": [
+    [
+     "Balance group",
+     "120",
+     "30"
+    ],
+    [
+     "Talk about safety",
+     "120",
+     "42"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is the risk ratio for a fall (balance group compared with the talk)? Say in one sentence what it means.",
+   "rubric": [
+    {
+     "point": "(30/120) ÷ (42/120) = 25%/35% = 0.71.",
+     "accept": [
+      "0.71",
+      "0.714"
+     ]
+    },
+    {
+     "point": "The risk was about 29% lower in the balance group.",
+     "accept": [
+      "nearly a third lower",
+      "about 0.7 times the risk"
+     ]
+    }
+   ],
+   "sample": "30/120 = 25% and 42/120 = 35%. The ratio is 0.71: in the balance group the risk of a fall was about 29% lower.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "riskRatio",
+      "args": [
+       30,
+       120,
+       42,
+       120
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "riskRatio",
+        "args": [
+         42,
+         120,
+         30,
+         120
+        ]
+       },
+       "why": "Put the balance group on top."
+      },
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         35,
+         25
+        ]
+       },
+       "why": "That is the difference in percentage points."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "In the balance group 18 people stopped coming. The librarian wants to leave them out of the table. Explain why this would be a mistake.",
+   "rubric": [
+    {
+     "point": "People who stop may be weaker or have fallen, so leaving them out makes the group look better than it is.",
+     "accept": [
+      "the frail ones drop out",
+      "selection"
+     ]
+    },
+    {
+     "point": "Counting everyone as assigned keeps the groups alike, as the lot made them.",
+     "accept": [
+      "keeps the random assignment",
+      "compare as assigned"
+     ]
+    }
+   ],
+   "sample": "Those who stopped were probably not a random part. Some may have stopped because they were weak or had fallen. Without them the group would look too good. If everyone is counted where the lot had placed them, the two groups stay alike."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Which eye disease fits Leopold best, and which other disease takes the opposite part of the picture? Suggest one change in the library that would help him.",
+   "rubric": [
+    {
+     "point": "Macular degeneration, because the center is missing.",
+     "accept": [
+      "center of the retina"
+     ]
+    },
+    {
+     "point": "Glaucoma takes the edges.",
+     "accept": [
+      "glaucoma: side vision"
+     ]
+    },
+    {
+     "point": "A fitting change: large print, a magnifier, spoken books, or bright light without glare.",
+     "accept": [
+      "audio books",
+      "magnifying lamp"
+     ]
+    }
+   ],
+   "sample": "The middle is missing, which fits macular degeneration. Glaucoma would take the edges first. Large print, a magnifier with a lamp or spoken books would help him."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What is probably happening to Apolonia, and what should the staff do? Give one detail that speaks against Alzheimer's disease.",
+   "rubric": [
+    {
+     "point": "Delirium, an emergency: get medical help the same day and mention the new tablet.",
+     "accept": [
+      "call a doctor at once",
+      "delirium from the new medicine"
+     ]
+    },
+    {
+     "point": "A detail: it came within two days, or her alertness changes (dozing and then restless), or there is a new medicine.",
+     "accept": [
+      "sudden beginning",
+      "goes up and down"
+     ]
+    }
+   ],
+   "sample": "This looks like delirium. The staff should get medical help at once and mention the new sleeping tablet. Alzheimer's disease begins over months and years, and she was clear on Monday."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Is Barnabas's trouble a sign of dementia? Use the difference between storing and finding.",
+   "rubric": [
+    {
+     "point": "Probably not: he knows the book when he sees it, so it was stored, and finding the title is the hard part. This is common in healthy later life.",
+     "accept": [
+      "recognition is good, recall is weak",
+      "hints help him"
+     ]
+    }
+   ],
+   "sample": "Probably not. He recognizes the right book, so it is stored in memory. What fails is finding the title without a hint, and that is typical of healthy aging."
+  }
+ ]
+}

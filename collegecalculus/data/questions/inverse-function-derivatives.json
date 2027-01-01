@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "inverse-function-derivatives-s1": {
+   "kind": "quantitative",
+   "title": "A falling function",
+   "text": "$f$ is differentiable, one-to-one and falling. Let $g = f^{-1}$.",
+   "invented": true,
+   "table": {
+    "caption": "A falling function (invented data for practice)",
+    "cols": [
+     "$x$",
+     "$f(x)$",
+     "$f'(x)$"
+    ],
+    "rows": [
+     [
+      "0",
+      "5",
+      "−3"
+     ],
+     [
+      "1",
+      "3",
+      "−2"
+     ],
+     [
+      "3",
+      "1",
+      "$-\\frac{1}{2}$"
+     ],
+     [
+      "5",
+      "0",
+      "$-\\frac{1}{4}$"
+     ]
+    ]
+   }
+  },
+  "inverse-function-derivatives-s2": {
+   "kind": "quantitative",
+   "title": "Filling a vase",
+   "text": "$V(h)$ is the volume of water in a vase, in cm³, when the water is $h$ cm deep. $V'(h)$ equals the area of the water surface, in cm².",
+   "invented": true,
+   "table": {
+    "caption": "Filling a vase (invented data for practice)",
+    "cols": [
+     "Depth $h$ (cm)",
+     "Volume $V$ (cm³)",
+     "$V'(h)$ (cm²)"
+    ],
+    "rows": [
+     [
+      "4",
+      "280",
+      "90"
+     ],
+     [
+      "10",
+      "1,080",
+      "160"
+     ],
+     [
+      "18",
+      "1,870",
+      "40"
+     ]
+    ]
+   },
+   "figure": "inverse-function-derivatives-vase"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-inverse-function-derivatives-1",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $g'(3)$.",
+   "stimulus": "inverse-function-derivatives-s1",
+   "why": {
+    "correct": "$f(1) = 3$, so $g(3) = 1$ and $g'(3) = \\frac{1}{f'(1)} = -\\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "That is $\\frac{1}{f'(3)}$, or $f'(1)$. Find the input that $f$ sends to 3, then take one over the slope there."
+     },
+     {
+      "value": 0.5,
+      "why": "The inverse of a falling function is falling too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-2",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $h(x) = g(x^2)$. Find $h'(1)$.",
+   "stimulus": "inverse-function-derivatives-s1",
+   "why": {
+    "correct": "$h'(1) = g'(1) \\cdot 2$. Since $f(3) = 1$, $g'(1) = \\frac{1}{f'(3)} = -2$. The product is −4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        -0.5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "The chain rule factor $2x = 2$ is missing."
+     },
+     {
+      "value": -1,
+      "why": "$g'(1)$ is $\\frac{1}{f'(3)}$, because $f(3) = 1$. You used the row with $x = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-3",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which line is tangent to the graph of $g$ at $x = 5$?",
+   "stimulus": "inverse-function-derivatives-s1",
+   "options": [
+    "$y = 5 - 3x$",
+    "$y = -4(x - 5)$",
+    "$y = -\\frac{1}{3}(x - 5)$",
+    "$y = \\frac{1}{3}(x - 5)$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$f(0) = 5$, so $g(5) = 0$.",
+    "options": [
+     "This is the tangent line of $f$ at 0. The graph of $g$ has the mirrored point $(5, 0)$.",
+     "The slope is $\\frac{1}{f'(0)}$, not $\\frac{1}{f'(5)}$. The input of $f$ that gives 5 is 0.",
+     "Right: the point is $(5, 0)$ and the slope is $\\frac{1}{f'(0)}$.",
+     "The sign stays the same: mirrored slopes multiply to 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-4",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The graph of $f$ gets flatter from left to right. How does the graph of $g$ change from left to right?",
+   "stimulus": "inverse-function-derivatives-s1",
+   "options": [
+    "It gets flatter too",
+    "It gets steeper",
+    "It keeps the same slope",
+    "It turns from falling to rising"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inputs of $g$ in order: 0, 1, 3, 5. Their slopes: −4, −2, $-\\frac{1}{2}$, $-\\frac{1}{3}$.",
+    "options": [
+     "Right: as $x$ goes from 0 to 5, $g'$ goes from −4 to $-\\frac{1}{3}$.",
+     "The slopes of $g$ are reciprocals, but the order of the points is also turned around.",
+     "Its slopes at the four points are −4, −2, −0.5 and about −0.33.",
+     "Reciprocal slopes keep their sign."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-5",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The depth is a function of the volume, $h = V^{-1}$. Find its derivative at 1,080 cm³. Give four decimals.",
+   "stimulus": "inverse-function-derivatives-s2",
+   "why": {
+    "correct": "$\\frac{dh}{dV} = \\frac{1}{V'(10)} = \\frac{1}{160} \\approx 0.0063$ cm per cm³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      160
+     ]
+    },
+    "prob": false,
+    "tol": 0.0001,
+    "mistakes": [
+     {
+      "value": 160,
+      "why": "That is the rate of the volume for each centimeter of depth. Turn it over."
+     },
+     {
+      "value": 0.0093,
+      "why": "That is the depth divided by the volume, an average and not the rate now."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-6",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You pour in one more small glass of water. At which of the three depths does the level climb the most?",
+   "stimulus": "inverse-function-derivatives-s2",
+   "options": [
+    "At 4 cm, where the vase holds the least water",
+    "At 10 cm, where the surface is largest",
+    "It climbs the same at these depths",
+    "At 18 cm, where the vase is narrow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{dh}{dV} = \\frac{1}{V'(h)}$ is large where the surface is small.",
+    "options": [
+     "The amount already inside does not matter. The size of the surface does.",
+     "The water spreads out there, so the level climbs least.",
+     "The rate $\\frac{1}{V'(h)}$ is different at each one.",
+     "Right: $\\frac{1}{40}$ is the largest of the three rates."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-7",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tap adds 20 cm³ of water per second. How fast is the level climbing, in cm per second, when the water is 18 cm deep?",
+   "stimulus": "inverse-function-derivatives-s2",
+   "why": {
+    "correct": "$\\frac{dh}{dt} = \\frac{dh}{dV} \\cdot \\frac{dV}{dt} = \\frac{1}{40} \\cdot 20 = 0.5$ cm per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "Multiply 20 by one over 40, not by 40."
+     },
+     {
+      "value": 0.125,
+      "why": "That is the rate at a depth of 10 cm. Use the surface at 18 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-8",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the unit of $\\frac{1}{V'(h)}$ make sense?",
+   "stimulus": "inverse-function-derivatives-s2",
+   "options": [
+    "cm² is an area, and $\\frac{1}{\\text{cm}^2}$ is a small area",
+    "$\\frac{1}{\\text{cm}^2}$ is cm per cm³: depth for each bit of volume",
+    "It has no unit, because the units cancel",
+    "It is cm³ per cm, like the unit of the first derivative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The inverse swaps input and output, so it swaps the two parts of the unit.",
+    "options": [
+     "One over an area is not an area.",
+     "Right: $\\frac{\\text{cm}}{\\text{cm}^3} = \\frac{1}{\\text{cm}^2}$.",
+     "cm³ per cm leaves cm², so one over it still has a unit.",
+     "Taking one over a rate also turns its unit over."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-9",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$f(a) = b$ and $f'(a) \\ne 0$. What is $(f^{-1})'(b)$?",
+   "options": [
+    "$\\frac{1}{f'(b)}$",
+    "$-\\frac{1}{f'(a)}$",
+    "$\\frac{1}{f'(a)}$",
+    "$\\frac{1}{f(a)}$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The mirrored point is $(b, a)$, and its slope is one over the slope at $(a, b)$.",
+    "options": [
+     "$b$ is an output of $f$. The slope of $f$ is taken at the input $a$.",
+     "That is the slope of a perpendicular line. A mirror image in the diagonal keeps the sign.",
+     "Right: rise and run change places.",
+     "The slope comes from the derivative of $f$, not from its value."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-10",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = x^3 + 4x - 2$. Find $(f^{-1})'(14)$. Type a fraction or four decimals.",
+   "why": {
+    "correct": "First solve $f(x) = 14$ by trying small numbers: $f(2) = 8 + 8 - 2 = 14$. Then $f'(2) = 12 + 4 = 16$, so the answer is $\\frac{1}{16}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "derivAt",
+       "args": [
+        "x^3+4x-2",
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is $f'(2)$. Take one over it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        592
+       ]
+      },
+      "why": "You put 14 into $f'$. The input of $f'$ is the number that $f$ sends to 14."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-11",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = 3x + e^{2x}$. Find $(f^{-1})'(1)$. Type a fraction or a decimal.",
+   "why": {
+    "correct": "$f(0) = 0 + 1 = 1$, and $f'(x) = 3 + 2e^{2x}$ gives $f'(0) = 5$. So the answer is $\\frac{1}{5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "The derivative of $e^{2x}$ is $2e^{2x}$. A factor 2 is missing."
+     },
+     {
+      "value": 5,
+      "why": "That is $f'(0)$. Take one over it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          3,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            {
+             "fn": "exp",
+             "args": [
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You put 1 into $f'$. Find the $x$ with $f(x) = 1$ first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-12",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A one-to-one function satisfies $f'(x) = 1 + [f(x)]^2$ for each $x$ in its domain. Let $g = f^{-1}$. Find $g'(x)$.",
+   "why": {
+    "correct": "$g'(x) = \\frac{1}{f'(g(x))} = \\frac{1}{1 + [f(g(x))]^2}$, and $f(g(x)) = x$."
+   },
+   "expr": {
+    "answer": "1/(1+x^2)",
+    "lhs": "g'(x) =",
+    "mistakes": [
+     {
+      "expr": "1+x^2",
+      "why": "Take one over the slope of $f$."
+     },
+     {
+      "expr": "2x",
+      "why": "You differentiated $1 + x^2$. The rule asks for one over $1 + [f(g(x))]^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-13",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f(x) = x^3$ has the inverse $\\sqrt[3]{x}$, and $f'(0) = 0$. What does the graph of the inverse do at 0?",
+   "options": [
+    "It has a vertical tangent line",
+    "It has a horizontal tangent line",
+    "It has a jump",
+    "It has a corner"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rule needs $f'(a) \\ne 0$. Where the slope is 0, the inverse has no derivative.",
+    "options": [
+     "Right: the horizontal tangent line of $f$ is mirrored into a vertical one.",
+     "The mirror image of a horizontal line in the diagonal is vertical.",
+     "$\\sqrt[3]{x}$ is continuous everywhere.",
+     "A corner has two different directions. Here both sides point straight up."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-14",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ is differentiable with $f'(x) \\gt 0$ for each real $x$. What follows for $f^{-1}$? Select all that apply.",
+   "options": [
+    "Its slope is negative",
+    "It rises",
+    "It is differentiable at each real number",
+    "Its slope at $f(2)$ is one over $f'(2)$",
+    "It is flat where $f$ is flat"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The inverse rises with $f$, and its slope at each output is the reciprocal of the slope at the input.",
+    "options": [
+     "Reciprocals of positive numbers are positive.",
+     "Right: positive slopes stay positive.",
+     "It is differentiable on its own domain, which may be smaller. $e^x$ has an inverse on $(0, \\infty)$.",
+     "Right: that is the inverse function rule with $a = 2$.",
+     "$f$ is flat nowhere here, and a nearly flat part of $f$ gives a steep part of the inverse."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-15",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $g = f^{-1}$ with $f(2) = 5$, $f'(2) = 2$ and $f''(2) = 12$. Differentiate $g'(x) = \\frac{1}{f'(g(x))}$ to find $g''(5)$.",
+   "why": {
+    "correct": "$g''(x) = -\\frac{f''(g(x)) \\cdot g'(x)}{[f'(g(x))]^2}$. At 5: $-\\frac{12 \\cdot \\frac{1}{2}}{4} = -\\frac{3}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -12,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        12
+       ]
+      },
+      "why": "The rule for first derivatives does not carry over to second derivatives."
+     },
+     {
+      "value": -3,
+      "why": "The inside function $g(x)$ also has a derivative, $g'(5) = \\frac{1}{2}$."
+     },
+     {
+      "value": 1.5,
+      "why": "The derivative of one over a function starts with a minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-16",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "$D(t)$ is the distance a delivery bike has covered after $t$ hours, and $D'(2) = 16$ km per hour. What is $(D^{-1})'$ at the distance $D(2)$?",
+   "options": [
+    "16 hours per km",
+    "$\\frac{1}{16}$ km per hour",
+    "$-\\frac{1}{16}$ hour per km",
+    "$\\frac{1}{16}$ hour per km"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The inverse gives the time from the distance, so its rate is time per distance.",
+    "options": [
+     "Take one over the number as well as over the unit.",
+     "The number is right. The unit has to be turned over too.",
+     "The time grows with the distance, so the rate is positive.",
+     "Right: about 3.75 minutes for each kilometer."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-function-derivatives-17",
+   "unit": "more-derivatives",
+   "topic": "inverse-function-derivatives",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Derive the inverse function rule.",
+   "why": {
+    "correct": "This assumes that $g$ has a derivative. It does if $f$ is differentiable and one-to-one on an interval and $f'(g(x)) \\ne 0$."
+   },
+   "specific": {
+    "frame": "Let $g = f^{-1}$. Then $f(g(x))$ = {a} for each $x$ in the domain of $g$. Differentiate both sides: {b}. So $g'(x)$ = {c}, as long as the bottom is not 0.",
+    "slots": {
+     "a": {
+      "label": "Undoing",
+      "options": [
+       "$x$",
+       "$1$",
+       "$f(x) \\cdot g(x)$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$f$ undoes $g$ and returns the input. It is not a product of a number and its reciprocal.",
+       "2": "This is a composite function, not a product."
+      }
+     },
+     "b": {
+      "label": "The chain rule",
+      "options": [
+       "$f'(g(x)) \\cdot g'(x) = 1$",
+       "$f'(g'(x)) = 1$",
+       "$f'(x) \\cdot g'(x) = 1$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Keep the inside, $g(x)$, as it is and multiply by its derivative.",
+       "2": "The slope of $f$ is taken at $g(x)$, not at $x$."
+      }
+     },
+     "c": {
+      "label": "The rule",
+      "options": [
+       "$\\frac{1}{f'(g(x))}$",
+       "$1 - f'(g(x))$",
+       "$\\frac{1}{f'(x)}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two factors are multiplied, so you divide.",
+       "2": "The slope of $f$ is taken at $g(x)$, the input of $f$."
+      }
+     }
+    },
+    "model": "$f(g(x)) = x$ gives $f'(g(x)) \\cdot g'(x) = 1$, so $g'(x) = \\frac{1}{f'(g(x))}$."
+   }
+  }
+ ]
+}

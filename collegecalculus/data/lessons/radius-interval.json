@@ -1,0 +1,76 @@
+{
+ "topic": "radius-interval",
+ "hook": "A radio signal reaches you up to some distance from the mast. Inside the circle it is clear, outside there is only noise, and right at the edge you cannot say. A power series works the same way. This topic measures how far it reaches.",
+ "prereq": [
+  {
+   "q": "A power series converges at one point. Where else?",
+   "options": [
+    "At all points closer to the center",
+    "At all points to the left",
+    "At all points with the same distance"
+   ],
+   "correct": 0,
+   "why": "What counts is the distance from the center.",
+   "review": "power-series"
+  },
+  {
+   "q": "What does the ratio test say for $L = 1$?",
+   "options": [
+    "Nothing",
+    "The series converges",
+    "The series diverges"
+   ],
+   "correct": 0,
+   "why": "That is the borderline case. Use another test.",
+   "review": "ratio-test"
+  }
+ ],
+ "figure": {
+  "figure": "radius-interval-ratio",
+  "caption": "The limit L of the ratios is a function of x. Where it lies below 1, the power series converges."
+ },
+ "chain": [
+  {
+   "cause": "Take the ratio of neighboring terms, without signs",
+   "effect": "a limit L that contains x"
+  },
+  {
+   "cause": "Solve L < 1",
+   "effect": "the radius R and the open interval"
+  },
+  {
+   "cause": "L = 1 at the two ends",
+   "effect": "the ratio test is silent there"
+  },
+  {
+   "cause": "Put each end into the series",
+   "effect": "two series of numbers to test"
+  },
+  {
+   "cause": "Collect the results",
+   "effect": "the interval of convergence"
+  }
+ ],
+ "ideas": [
+  "Ratio test first: solve $L \\lt 1$ for $|x - a|$. That gives $|x - a| \\lt R$.",
+  "$L = 0$ for all $x$: $R = \\infty$. $L = \\infty$ except at the center: $R = 0$.",
+  "Test $a - R$ and $a + R$ separately. All four results can happen.",
+  "Factor first: $|3x - 2| \\lt 1$ means $\\left|x - \\frac{2}{3}\\right| \\lt \\frac{1}{3}$.",
+  "Inside: absolute convergence. Outside: divergence."
+ ],
+ "misconception": {
+  "wrong": "The ratio test gives the interval of convergence.",
+  "right": "It gives the radius. At the two endpoints $L = 1$, so the test cannot decide. You need two more tests."
+ },
+ "check": [
+  "ccl-radius-interval-11",
+  "ccl-radius-interval-1",
+  "ccl-radius-interval-2",
+  "ccl-radius-interval-3",
+  "ccl-radius-interval-5",
+  "ccl-radius-interval-12",
+  "ccl-radius-interval-14",
+  "ccl-radius-interval-16"
+ ],
+ "summary": "A power series converges inside a distance R from its center and diverges outside. The ratio test finds R: solve L < 1. At the two endpoints the ratio test is silent, so put them in and test the two series of numbers. The radius can also be 0 or infinite."
+}

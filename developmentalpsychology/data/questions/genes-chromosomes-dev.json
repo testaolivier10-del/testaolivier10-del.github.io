@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "genes-chromosomes-dev-s1": {
+   "kind": "quantitative",
+   "title": "Four cells under the microscope",
+   "text": "A lab counts the chromosomes in four human cells. All four people have the usual number of chromosomes.",
+   "invented": true,
+   "table": {
+    "caption": "Chromosome counts (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Chromosomes counted",
+     "Sex chromosomes seen"
+    ],
+    "rows": [
+     [
+      "P",
+      "46",
+      "X and Y"
+     ],
+     [
+      "Q",
+      "23",
+      "Y"
+     ],
+     [
+      "R",
+      "46",
+      "X and X"
+     ],
+     [
+      "S",
+      "23",
+      "X"
+     ]
+    ]
+   }
+  },
+  "genes-chromosomes-dev-s2": {
+   "kind": "quantitative",
+   "title": "How many different gametes?",
+   "text": "For each pair of chromosomes, a gamete gets one member at random. Three imaginary species and humans are compared. Crossing over is ignored.",
+   "invented": true,
+   "table": {
+    "caption": "Pairs and combinations (invented data for practice)",
+    "cols": [
+     "Species",
+     "Pairs of chromosomes",
+     "Possible combinations"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "4"
+     ],
+     [
+      "2",
+      "3",
+      "8"
+     ],
+     [
+      "3",
+      "5",
+      "?"
+     ],
+     [
+      "Human",
+      "23",
+      "about 8.4 million"
+     ]
+    ]
+   }
+  },
+  "genes-chromosomes-dev-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of division",
+   "text": "A teacher follows two human cells as they divide. The table is only partly filled in.",
+   "invented": true,
+   "table": {
+    "caption": "Two divisions compared (invented data for practice)",
+    "cols": [
+     "Feature",
+     "Division 1",
+     "Division 2"
+    ],
+    "rows": [
+     [
+      "Chromosomes at the start",
+      "46",
+      "46"
+     ],
+     [
+      "Chromosomes in each new cell",
+      "46",
+      "23"
+     ],
+     [
+      "New cells at the end",
+      "2",
+      "up to 4"
+     ],
+     [
+      "Are the new cells alike?",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-genes-chromosomes-dev-1",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many chromosomes does a human egg cell normally hold?",
+   "options": [
+    "46, in 23 pairs",
+    "23, one from each pair",
+    "22, because an egg has no sex chromosome",
+    "2, both of them X chromosomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Eggs and sperm carry half a set of pairs. Joining them restores the pairs.",
+    "options": [
+     "That is a body cell. An egg has one from each pair.",
+     "Right: meiosis halves the number, so egg and sperm together make 46.",
+     "An egg carries an X as well as 22 autosomes.",
+     "An egg carries one X, plus one of each autosome."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-2",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list goes from the largest thing to the smallest?",
+   "options": [
+    "Gene, chromosome, cell nucleus",
+    "Chromosome, cell nucleus, gene",
+    "Cell nucleus, chromosome, gene",
+    "Cell nucleus, gene, chromosome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Genes sit along chromosomes, and chromosomes sit in the nucleus.",
+    "options": [
+     "This runs from small to large.",
+     "The nucleus holds the chromosomes, so it comes first.",
+     "Right: the nucleus holds chromosomes, and each chromosome holds hundreds of genes or more.",
+     "A gene is a short stretch of a chromosome."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-3",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cell must be a sperm?",
+   "stimulus": "genes-chromosomes-dev-s1",
+   "options": [
+    "Cell P",
+    "Cell Q",
+    "Cell R",
+    "Cell S"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Half the sperm carry an X and half a Y, so an X alone does not settle the question.",
+    "options": [
+     "It has pairs, so it is a body cell of a male.",
+     "Right: 23 chromosomes means a gamete, and an egg from a person with two X chromosomes cannot carry a Y.",
+     "It has pairs, so it is a body cell of a female.",
+     "This is a gamete with an X. It could be an egg or a sperm."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-4",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cell S could come from whom?",
+   "stimulus": "genes-chromosomes-dev-s1",
+   "options": [
+    "A male, but not a female",
+    "A female, but not a male",
+    "Neither, because 23 is too few",
+    "Either a male or a female"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An X in a gamete does not tell you who made it. A Y does.",
+    "options": [
+     "Eggs carry an X too.",
+     "About half of all sperm carry an X.",
+     "It is the normal number for a gamete.",
+     "Right: every usual egg carries an X, and so do about half of all sperm."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-5",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "If cell Q joins an egg, how many chromosomes will the zygote have?",
+   "stimulus": "genes-chromosomes-dev-s1",
+   "why": {
+    "correct": "$23 + 23 = 46$: one of each pair from the sperm and one from the egg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      23,
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is one gamete alone. The egg brings 23 as well."
+     },
+     {
+      "value": 92,
+      "why": "Doubling 46 would happen if two body cells joined. Gametes have 23 each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-6",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you predict about the baby if cell Q fertilizes the egg?",
+   "stimulus": "genes-chromosomes-dev-s1",
+   "options": [
+    "It would most likely develop as a male",
+    "It would most likely develop as a female",
+    "It would have a single sex chromosome",
+    "It would depend on which X the egg carried"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The sperm's sex chromosome sets the usual path. In a few people the outcome differs, for example when a gene on that path is changed.",
+    "options": [
+     "Right: the egg gives an X and this sperm gives a Y, and a gene on the Y starts the development of testes.",
+     "That needs a sperm with an X.",
+     "The egg brings an X, so there are two.",
+     "Either X gives the same answer. The sperm makes the difference here."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-7",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What number belongs in the empty cell for species 3?",
+   "stimulus": "genes-chromosomes-dev-s2",
+   "why": {
+    "correct": "Each pair offers 2 choices: $2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      },
+      "why": "Choices multiply from pair to pair. They do not add up."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        5,
+        2
+       ]
+      },
+      "why": "Two choices for each of five pairs is $2^5$, not $5^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-8",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many different zygotes could two parents of species 2 make, counting combinations of an egg and a sperm?",
+   "stimulus": "genes-chromosomes-dev-s2",
+   "why": {
+    "correct": "There are 8 kinds of egg and 8 kinds of sperm, so $8 \\times 8 = 64$ combinations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        8,
+        8
+       ]
+      },
+      "why": "Any egg can meet any sperm, so multiply."
+     },
+     {
+      "value": 8,
+      "why": "That is one parent alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-9",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The human figure in the table is lower than the real variety. Why?",
+   "stimulus": "genes-chromosomes-dev-s2",
+   "options": [
+    "Humans also shuffle genes during mitosis",
+    "A gamete can hold both members of a pair",
+    "Paired chromosomes swap pieces in meiosis",
+    "Some gametes hold 46 chromosomes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Random sorting gives millions of combinations. Swapping pieces adds far more.",
+    "options": [
+     "Mitosis copies the chromosomes unchanged.",
+     "It normally gets one from each pair.",
+     "Right: this crossing over makes chromosomes that neither grandparent had, so the variety is practically endless.",
+     "That is not the usual result, and it is not where most variety comes from."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-10",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which process is division 2, and what does it make?",
+   "stimulus": "genes-chromosomes-dev-s3",
+   "options": [
+    "Meiosis, which makes gametes",
+    "Mitosis, which makes gametes",
+    "Meiosis, which makes skin cells",
+    "Fertilization, which makes a zygote"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Halving is the mark of meiosis.",
+    "options": [
+     "Right: the number is halved and the new cells differ from one another.",
+     "Mitosis keeps the number at 46.",
+     "Skin cells have 46 chromosomes and come from mitosis.",
+     "Fertilization joins two cells. Here one cell divides."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-11",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A child scrapes a knee and new skin grows. Which division is at work, and why is that the useful one?",
+   "stimulus": "genes-chromosomes-dev-s3",
+   "options": [
+    "Division 2, because healing needs variety",
+    "Division 2, because skin needs fewer genes",
+    "Division 1, because it gives four cells",
+    "Division 1, because it gives matching cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Growth and repair both run on mitosis.",
+    "options": [
+     "The new skin should match the old.",
+     "Skin cells hold the full 46 chromosomes.",
+     "It gives two cells at a time.",
+     "Right: repair needs cells with the same 46 chromosomes as the ones that were lost."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-12",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose gametes were made by division 1. What would happen over the generations?",
+   "stimulus": "genes-chromosomes-dev-s3",
+   "options": [
+    "The number would stay at 46",
+    "The number would double each time",
+    "The number would halve each time",
+    "Children would be copies of one parent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Meiosis halves, fertilization restores. The number stays the same from parent to child.",
+    "options": [
+     "That works only because meiosis halves it first.",
+     "Right: 46 and 46 make 92, then 184, and so on. Halving is what keeps the number steady.",
+     "Joining two cells adds chromosomes together.",
+     "Two cells would still join, one from each parent."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-13",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about genes are correct? Select all that apply.",
+   "options": [
+    "A brain cell and a skin cell of one person hold nearly the same genes",
+    "Each gene builds one trait such as shyness",
+    "Two unrelated people share most of their DNA",
+    "More complex animals have far more genes than simple ones"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Genes are instructions for molecules. They do not carry finished traits.",
+    "options": [
+     "Correct: the cells differ in which genes they use.",
+     "Not correct: genes carry instructions for molecules. Behavior depends on many genes and on experience.",
+     "Correct: about 99.9% of the letters are the same when single letters are compared.",
+     "Not correct: a tiny roundworm has about as many as we do, close to 20,000."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-14",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two sisters have the same parents and are not twins. Which statement follows? Select all that apply.",
+   "options": [
+    "They share exactly half of the genes that vary",
+    "They got the same 23 chromosomes from their mother",
+    "They got different X chromosomes from their father",
+    "Each got one member of every pair from each parent"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Brothers and sisters come from different draws out of the same two sets.",
+    "options": [
+     "Half is the average. Any one pair of sisters may share somewhat more or less.",
+     "Each egg is a new draw from the mother's pairs.",
+     "He has one X, so both daughters got the same one, apart from tiny changes.",
+     "Follows: that is how all 23 pairs are filled."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-15",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A father says, \"My daughter is like me because she got more of my chromosomes than her mother's.\" What is the best reply?",
+   "options": [
+    "Right, daughters get more from the father",
+    "Right, likeness shows who gave more",
+    "She got 23 from each of you",
+    "She got 22 from you and 24 from her mother"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal numbers do not mean equal likeness.",
+    "options": [
+     "A daughter gets 23 from each parent.",
+     "Likeness depends on which genes were passed on and used, and on shared life.",
+     "Right: the numbers are equal. Looking or acting alike does not mean a larger share.",
+     "Each parent gives one member of every pair, 23 in all."
+    ]
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-16",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the first cell of a new person.",
+   "why": {
+    "correct": "Joining restores 46, and copying keeps it."
+   },
+   "specific": {
+    "frame": "A sperm with ___ chromosomes joins an egg to form a ___. That cell then divides by ___, so nearly all body cells carry the same genes.",
+    "slots": {
+     "a": {
+      "label": "Number",
+      "options": [
+       "23",
+       "46"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sperm has half the number of a body cell."
+      }
+     },
+     "b": {
+      "label": "Cell",
+      "options": [
+       "zygote",
+       "gamete"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gamete is the egg or the sperm before they join."
+      }
+     },
+     "c": {
+      "label": "Division",
+      "options": [
+       "mitosis",
+       "meiosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Meiosis would halve the number. Growth needs full copies."
+      }
+     }
+    },
+    "model": "A sperm with 23 chromosomes joins an egg to form a zygote. That cell then divides by mitosis, so nearly all body cells carry the same genes."
+   }
+  },
+  {
+   "id": "dvp-genes-chromosomes-dev-17",
+   "unit": "genes-environment",
+   "topic": "genes-chromosomes-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chromosome does a son get from his father but a daughter does not?",
+   "options": [
+    "The X chromosome",
+    "The Y chromosome",
+    "Chromosome 21",
+    "One extra autosome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This matters later: a gene on the X passes from father to daughter, not from father to son.",
+    "options": [
+     "The father gives his X to daughters. A son's X comes from his mother.",
+     "Right: a sperm with a Y leads to a son, and a sperm with an X to a daughter.",
+     "Both get one copy of every autosome from each parent.",
+     "Each child gets 22 autosomes from the father."
+    ]
+   }
+  }
+ ]
+}

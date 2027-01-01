@@ -1,0 +1,44 @@
+/* Water Sodium Lab (nutrition/assets/tools/water-sodium-lab.js). OWNED BY THIS TOOL ONLY.
+   One colour per idea: low in pink-red, high in amber, water in blue, sodium in dark blue. */
+.ws-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .ws-stage{flex:1;}
+.ws-stage [hidden]{display:none !important;}
+.ws-stage > .tk2-prog{flex:0 0 auto;}
+.ws-scene{position:relative;flex:1 1 auto;min-height:380px;border-radius:18px;overflow:hidden;background:#CDE9F4;font-family:var(--font-ui);}
+.ws-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the controls read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.ws-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.ws-bar{position:absolute;top:8px;left:12px;display:flex;gap:7px;z-index:3;} .ws-bar[hidden]{display:none;}
+.ws-chip,.ws-sel{min-height:44px;min-width:44px;padding:0 13px;margin:0;border:2px solid #5A6670;border-radius:999px;background:#fff;color:#22303A;font:900 14px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(10,20,30,.3);touch-action:manipulation;}
+.ws-sel{padding:0 10px 0 14px;color-scheme:light;max-width:62vw;} .ws-chip:hover{background:#EEF3F6;} .ws-chip[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;}
+.ws-chip:focus-visible,.ws-sel:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.ws-stage .tk2-play{position:absolute;z-index:4;}
+.ws-why{flex:none;min-height:72px;/* three lines at every width, so the picture keeps its height while the words change: a 52px reserve on a wide screen let a two line sentence resize the scene mid drag, which killed the drag */} 
+.ws-why .is-na{--cz-ink:#B3124A;} .ws-why .is-water{--cz-ink:#2E86AB;} .ws-why .is-salt{--cz-ink:#1D5A8A;}
+:root[data-theme="dark"] .ws-why .is-na{--cz-ink:#FF9CBC;} :root[data-theme="dark"] .ws-why .is-water{--cz-ink:#9ED5EE;} :root[data-theme="dark"] .ws-why .is-salt{--cz-ink:#AFCCE4;}
+/* Test yourself */
+.ws-num{display:flex;flex-direction:column;gap:5px;} .ws-l{font:800 14px var(--font-ui);color:var(--ink);}
+.ws-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.ws-in input{width:140px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.ws-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .ws-num.is-no input{border-color:var(--bad);} .ws-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.ws-q,.ws-form,.ws-msg,.ws-act{display:flex;flex-direction:column;gap:12px;}
+.ws-msg:empty,.ws-act:empty,.ws-sol:empty,.ws-q:empty,.ws-below:empty{display:none;}
+.ws-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.ws-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ws-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 15.5px/1.3 var(--font-ui);cursor:pointer;}
+.ws-op:hover{border-color:var(--cink);} .ws-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .ws-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.ws-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .ws-op input{color-scheme:dark;}
+.ws-op.is-no{border-color:var(--bad);} .ws-op.is-ok{border-color:var(--good);} .ws-op.is-off{opacity:.55;cursor:default;}
+.ws-below .tk2-ok-t{margin-top:4px;} .ws-below .ws-msg:has(.tk2-ok-t) ~ .ws-form .ws-ops{display:none;}
+.ws-check{align-self:flex-start;min-width:130px;} .ws-check[hidden]{display:none;}
+.ws-msg .tk2-ok-t{margin:0;}
+.ws-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.ws-act .tk2-btn{align-self:stretch;}
+.ws-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.ws-ref p{margin:0 0 10px;} .ws-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .ws-scene{min-height:460px;} .ls-root.tk2-qs .ws-scene{flex:0 0 auto;min-height:0;height:330px;} }
+@media (max-width:640px){ .ws-scene{border-radius:14px;min-height:0;} .ws-bar{left:6px;} .ws-chip{font-size:13px;padding:0 10px;} }
+@media (max-width:379px){ .ws-sel{font-size:13px;padding:0 4px 0 9px;max-width:160px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ws-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and a table or four answers hid the Check button in it. */
+@media (max-width: 999px){ .tk2-qs .ls-dock{ max-height: none; } }

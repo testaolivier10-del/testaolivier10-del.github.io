@@ -1,0 +1,61 @@
+<p>How would you differentiate $x^x$? The power rule wants a fixed exponent. The rule for exponentials wants a fixed base. Here both move, and neither rule fits. A logarithm solves this in one line, because it pulls the exponent down to the ground.</p>
+
+<h2>Take logs, then differentiate</h2>
+<p><b>Logarithmic differentiation</b> works like this for a positive function $y$.</p>
+<ol>
+<li>Take $\ln$ of both sides.</li>
+<li>Use the laws of logarithms to break up the right side.</li>
+<li>Differentiate both sides. The left side is always $\frac{1}{y}\frac{dy}{dx}$.</li>
+<li>Multiply by $y$, and write $y$ in terms of $x$ again.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: base and exponent both move.</b> Differentiate $y = x^x$ for $x \gt 0$.</p>
+<p><b>1. Logs:</b> $\ln y = \ln\left(x^x\right) = x\ln x$.</p>
+<p><b>2. Differentiate:</b> $\frac{1}{y}\frac{dy}{dx} = 1 \cdot \ln x + x \cdot \frac{1}{x} = \ln x + 1$.</p>
+<p><b>3. Multiply by $y$:</b> $\frac{dy}{dx} = x^x(\ln x + 1)$.</p>
+<p><b>4. Check:</b> at $x = 1$ the slope is $1 \cdot (0 + 1) = 1$. The graph does climb there, at 45 degrees if both axes have the same scale.</p>
+</div>
+<figure id="fig-tower" data-fig="logarithmic-differentiation-power-tower"><figcaption>The slope of $x^x$ is 0 where $\ln x = -1$, at $x = \frac{1}{e} \approx 0.37$.</figcaption></figure>
+<p>There is a second way that some classes prefer. Write $x^x = e^{x\ln x}$ and use the chain rule. You get the same result, because it is the same idea in other clothes.</p>
+
+<h2>Which rule for which power?</h2>
+<table class="compare">
+<thead><tr><th>Base</th><th>Exponent</th><th>Example</th><th>What to use</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><th>moves</th><td>fixed</td><td>$x^3$</td><td>power rule</td><td>$3x^2$</td></tr>
+<tr><th>fixed</th><td>moves</td><td>$3^x$</td><td>exponential rule</td><td>$3^x\ln 3$</td></tr>
+<tr><th>moves</th><td>moves</td><td>$x^x$</td><td>logs first</td><td>$x^x(\ln x + 1)$</td></tr>
+<tr><th>fixed</th><td>fixed</td><td>$3^3$</td><td>it is a number</td><td>$0$</td></tr>
+</tbody>
+</table>
+
+<h2>Long products and quotients</h2>
+<p>The method also saves work when a function is one long chain of factors. The product and quotient rules would pile up brackets. Logarithms turn the whole thing into a sum.</p>
+<div class="worked">
+<p><b>Worked problem: four factors.</b> Differentiate $y = \frac{x^2(3x - 1)^5}{(x + 2)^3}$ for $x \gt \frac{1}{3}$.</p>
+<p><b>1. Logs:</b> $\ln y = 2\ln x + 5\ln(3x - 1) - 3\ln(x + 2)$.</p>
+<p><b>2. Differentiate:</b> $\frac{1}{y}\frac{dy}{dx} = \frac{2}{x} + \frac{15}{3x - 1} - \frac{3}{x + 2}$.</p>
+<p><b>3. Multiply by $y$:</b> $\frac{dy}{dx} = \frac{x^2(3x - 1)^5}{(x + 2)^3}\left(\frac{2}{x} + \frac{15}{3x - 1} - \frac{3}{x + 2}\right)$.</p>
+<p><b>4. A value:</b> at $x = 1$, $y = \frac{32}{27}$ and the bracket is $2 + \frac{15}{2} - 1 = 8.5$. The slope is about $10.07$.</p>
+</div>
+<p>You can leave the answer in this form. It shows at a glance how much each factor adds to the slope.</p>
+<p><b>What about negative values?</b> $\ln y$ needs $y \gt 0$. If $y$ is negative somewhere, use $\ln|y|$ instead. Its derivative is also $\frac{1}{y}\frac{dy}{dx}$, so the steps stay the same. The one place to be careful is where $y = 0$: there the logarithm does not exist, and you need the ordinary rules.</p>
+
+<h2>Relative rates</h2>
+<p>The quantity in step 3 of the method deserves a name. For a function $f$,</p>
+<p>$$\frac{d}{dx}\ln|f(x)| = \frac{f'(x)}{f(x)}$$</p>
+<p>is called the <b>logarithmic derivative</b> of $f$. In applied work the same quotient is the <b>relative rate of change</b>. It compares the rate with the size of the thing that changes. A town that gains 500 people a year may be booming or standing nearly still. It depends on whether it has 5,000 people or 5 million.</p>
+<p>Now use the laws of logarithms. $\ln(fg) = \ln f + \ln g$, so</p>
+<p>$$\frac{(fg)'}{fg} = \frac{f'}{f} + \frac{g'}{g}$$</p>
+<p>In a product, relative rates add. In a quotient, they are subtracted. In a power $f^n$ with a fixed $n$, the relative rate is multiplied by $n$. These three facts make many rate questions easy enough to do in your head.</p>
+<figure id="fig-strips" data-fig="logarithmic-differentiation-strips"><figcaption>One side grows by 2%, the other by 3%. The area grows by 5% and a tiny corner that vanishes for small steps.</figcaption></figure>
+<p>If the number of shops in a chain grows by 6% a year and the sales per shop fall by 2% a year, total sales grow by about 4% a year. You do not need to know a single dollar amount.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to multiply by $y$ at the end.</b> $\ln x + 1$ is not the derivative of $x^x$.</li>
+<li><b>Forgetting the product rule.</b> $x\ln x$ is a product.</li>
+<li><b>Taking logs of a sum.</b> For $y = x^x + 3$, $\ln y$ does not split. Differentiate the two terms on their own.</li>
+<li><b>Using logs for everything.</b> For $x^3e^x$ the product rule is quicker.</li>
+<li><b>Adding rates that are not relative.</b> 1 truck a month and 0.6 ton a month have different units. Turn both into percents first.</li>
+</ul>

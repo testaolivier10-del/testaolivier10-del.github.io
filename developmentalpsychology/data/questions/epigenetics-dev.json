@@ -1,0 +1,631 @@
+{
+ "stimuli": {
+  "epigenetics-dev-s1": {
+   "kind": "quantitative",
+   "title": "A hungry winter",
+   "text": "From late 1944 to spring 1945, food was cut off in the western Netherlands. About 60 years later, Heijmans and colleagues (2008) measured methylation of a growth gene, <i>IGF2</i>, in the blood of people whose mothers had been through the famine while pregnant. Each was compared with a brother or sister of the same sex who had not been exposed.",
+   "source": "Heijmans and colleagues, PNAS, 2008",
+   "table": {
+    "caption": "Average share of DNA copies with the tag",
+    "cols": [
+     "When the famine came",
+     "Pairs",
+     "Exposed person",
+     "Unexposed sibling"
+    ],
+    "rows": [
+     [
+      "around conception",
+      "60",
+      "0.488",
+      "0.515"
+     ],
+     [
+      "late in pregnancy",
+      "62",
+      "0.514",
+      "0.519"
+     ]
+    ]
+   }
+  },
+  "epigenetics-dev-s2": {
+   "kind": "quantitative",
+   "title": "Swapped at birth",
+   "text": "Rat mothers differ in how much they lick and groom their pups. In an imagined experiment, pups are given to another mother within 12 hours of birth. As adults they are put in a small tube, and a stress hormone is measured in their blood.",
+   "invented": true,
+   "table": {
+    "caption": "Stress response in adult rats (invented data for practice)",
+    "cols": [
+     "Born to",
+     "Raised by",
+     "Stress hormone 20 minutes later (units)"
+    ],
+    "rows": [
+     [
+      "high licking",
+      "high licking",
+      "42"
+     ],
+     [
+      "high licking",
+      "low licking",
+      "71"
+     ],
+     [
+      "low licking",
+      "low licking",
+      "73"
+     ],
+     [
+      "low licking",
+      "high licking",
+      "44"
+     ]
+    ]
+   }
+  },
+  "epigenetics-dev-s3": {
+   "kind": "quantitative",
+   "title": "Growing apart",
+   "text": "Researchers compare monozygotic twins of different ages. For each pair they count, out of 10,000 places in the DNA, how many carry a tag in one twin but not in the other.",
+   "invented": true,
+   "table": {
+    "caption": "Differences in tags between twins (invented data for practice)",
+    "cols": [
+     "Age of the pair",
+     "Places that differ"
+    ],
+    "rows": [
+     [
+      "3",
+      "120"
+     ],
+     [
+      "20",
+      "260"
+     ],
+     [
+      "50",
+      "900"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-epigenetics-dev-1",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do epigenetic changes alter?",
+   "options": [
+    "The order of the letters in the DNA",
+    "How strongly genes are used",
+    "The number of chromosomes in a cell",
+    "Which parent a chromosome came from"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same text, different use. Some pages are open and others are clipped shut.",
+    "options": [
+     "That is a mutation. Epigenetic marks leave the letters as they are.",
+     "Right: marks on the DNA or on its packing make a gene easier or harder to read.",
+     "That is nondisjunction, a different event.",
+     "That is settled at conception."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-2",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a heavy load of methyl groups near the start of a gene usually do?",
+   "options": [
+    "It copies the gene onto another chromosome",
+    "It turns a recessive allele into a dominant one",
+    "It keeps the gene quiet",
+    "It makes the cell divide by meiosis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of the tags as clips that hold a page shut.",
+    "options": [
+     "Tags do not move genes.",
+     "The allele itself is unchanged.",
+     "Right: the cell reads that gene less, or not at all.",
+     "Meiosis happens in the ovaries and testes for other reasons."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-3",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was methylation lower in people exposed around conception than in their siblings? Give a positive number.",
+   "stimulus": "epigenetics-dev-s1",
+   "why": {
+    "correct": "$\\frac{0.515 - 0.488}{0.515} = \\frac{0.027}{0.515} = 5.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.515,
+          0.488
+         ]
+        },
+        0.515
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          0.515,
+          0.488
+         ]
+        }
+       ]
+      },
+      "why": "That is the difference in points. Divide by the siblings' value to compare with it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-4",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gap after late exposure was under 1% and could easily be chance. What does that suggest?",
+   "stimulus": "epigenetics-dev-s1",
+   "options": [
+    "Timing matters for this mark",
+    "Hunger late in pregnancy has no effects of any kind",
+    "The exposed group was fed better late in the famine",
+    "Siblings share too few genes for a comparison"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The timing fits the idea of a sensitive period from chapter 1.",
+    "options": [
+     "Right: hunger near conception went with a difference 60 years later, and hunger near birth did not.",
+     "Only one mark in one tissue was measured. Late exposure is linked to being born small.",
+     "The table says nothing about food.",
+     "The same comparison showed a gap for early exposure."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-5",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the researchers compare siblings, not strangers?",
+   "stimulus": "epigenetics-dev-s1",
+   "options": [
+    "Siblings have the same DNA",
+    "Siblings went through the famine together before birth",
+    "Strangers have no methylation on this gene",
+    "Siblings share parents and a home"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a good comparison and still not an experiment. Siblings were born in different years, for example.",
+    "options": [
+     "Only monozygotic twins do.",
+     "Then there would be nobody to compare with.",
+     "Everyone has some.",
+     "Right: with half of the varying genes as well, that rules out many other reasons for a difference."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-6",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says: \"Famine rewrote their genes and made them ill.\" What is wrong with it?",
+   "stimulus": "epigenetics-dev-s1",
+   "options": [
+    "The famine lasted too short a time to matter",
+    "The letters stayed the same, and illness was not measured",
+    "Blood contains no DNA, so nothing was measured",
+    "The change was seen in the siblings, not in the exposed people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what was measured, and keep the claim to that.",
+    "options": [
+     "It was long enough to be linked to effects on health.",
+     "Right: a tag on one gene differed a little. A link from this mark to illness would need its own test.",
+     "White blood cells have DNA. That is what was tested.",
+     "The siblings are the standard of comparison."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-7",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two groups should you compare to see the effect of care alone?",
+   "stimulus": "epigenetics-dev-s2",
+   "options": [
+    "High raised by high, and low raised by low mothers",
+    "High raised by low, and low raised by high",
+    "High raised by high, and high raised by low",
+    "High raised by low, and low raised by low"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hold one thing still and change the other.",
+    "options": [
+     "Both the birth mother and the care differ.",
+     "Both differ here too.",
+     "Right: the birth mothers are of one kind, and only the care differs.",
+     "Here the care is the same and the birth mothers differ."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-8",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much lower is the hormone level, on average, in the pups raised by high-licking mothers than in the pups raised by low-licking mothers?",
+   "stimulus": "epigenetics-dev-s2",
+   "why": {
+    "correct": "Raised by low: $\\frac{71 + 73}{2} = 72$. Raised by high: $\\frac{42 + 44}{2} = 43$. The difference is 29."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         71,
+         73
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         42,
+         44
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "average",
+         "args": [
+          [
+           73,
+           44
+          ]
+         ]
+        },
+        {
+         "fn": "average",
+         "args": [
+          [
+           42,
+           71
+          ]
+         ]
+        }
+       ]
+      },
+      "why": "You averaged by birth mother. Sort the groups by who raised them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-9",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four numbers show?",
+   "stimulus": "epigenetics-dev-s2",
+   "options": [
+    "The response follows the care",
+    "The stress response follows the birth mother",
+    "Birth mother and care matter about equally",
+    "The swap itself caused stress in the pups"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Weaver, Meaney and colleagues (2004) did real experiments of this kind and found less methylation of a stress gene in the brains of well-licked pups.",
+    "options": [
+     "Right: pups raised alike respond alike, whoever gave birth to them.",
+     "High-licking birth mothers have pups at 42 and at 71, depending on care.",
+     "The birth mother makes a difference of 1 or 2 units. Care makes about 29.",
+     "A pup swapped to a high-licking mother responds as calmly as one that stayed with the same kind."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-10",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Can we conclude that cuddled human babies grow up calm because of methylation?",
+   "stimulus": "epigenetics-dev-s2",
+   "options": [
+    "Yes, because rats and people are mammals with similar genes",
+    "Yes, because the experiment was a controlled one",
+    "No, because humans have no methylation",
+    "No, because the experiment was done on rats"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Animal experiments show what is possible. Whether it happens in people is a separate question.",
+    "options": [
+     "Genes are similar, but licking by rats is not the same thing as care by people.",
+     "It was controlled for rats. That does not carry over to people by itself.",
+     "Humans have it on many genes.",
+     "Right: studies in people are correlational, mostly use blood, and find small effects."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-11",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more places differ at 50 than at 3?",
+   "stimulus": "epigenetics-dev-s3",
+   "why": {
+    "correct": "$\\frac{900}{120} = 7.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        900,
+        120
+       ]
+      },
+      "why": "That is how many more places. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-12",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The twins started with practically the same DNA. What can explain the pattern?",
+   "stimulus": "epigenetics-dev-s3",
+   "options": [
+    "One twin in each pair lost chromosomes with age",
+    "Different lives and chance changed the tags",
+    "The older pairs were dizygotic",
+    "Recessive alleles became dominant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A real study by Fraga and colleagues (2005) found the same direction. This is one source of the nonshared environment.",
+    "options": [
+     "The count is about tags, not chromosomes.",
+     "Right: smoking, illness, diet, work and random copying errors all leave marks over the years.",
+     "The set says that all pairs are monozygotic.",
+     "Alleles do not switch in that way."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-13",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The study compared pairs of different ages at one time. What should make us careful?",
+   "stimulus": "epigenetics-dev-s3",
+   "options": [
+    "Twins are not typical of other people in most ways",
+    "There were more places counted than twins",
+    "Older pairs also grew up in a different time",
+    "Tags are too hard to count in people over 50"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Following the same pairs for years would separate the two.",
+    "options": [
+     "For this question that is not the main problem.",
+     "Counting many places is not the weakness.",
+     "Right: this is a cross-sectional design, so age and cohort are mixed together.",
+     "The table shows that they were."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-14",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about epigenetic marks are correct? Select all that apply.",
+   "options": [
+    "They help a brain cell and a skin cell with the same DNA to stay different",
+    "Once a mark is set in childhood, it stays for life",
+    "They prove that acquired skills are inherited by children",
+    "Experience is one of the things that can affect them"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Marks can last without being permanent.",
+    "options": [
+     "Correct: each kind of cell keeps its own set of genes quiet.",
+     "Not correct: some marks last and others change. Certain marks linked to smoking fade after a person quits.",
+     "Not correct: most marks are wiped when eggs, sperm and the zygote form, and skills are not passed on that way.",
+     "Correct: so are age, genes and chance."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-15",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A company sells a blood test that \"reads your childhood stress from your epigenetics\". Which question is most useful before you believe it? Select all that apply.",
+   "options": [
+    "Is the DNA in blood arranged in chromosomes?",
+    "In how many new people did the test tell high from low stress correctly?",
+    "Do methyl groups exist?",
+    "Is the company's founder a twin?"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Average differences between groups are often far too small to tell anything about one person.",
+    "options": [
+     "It is, and that says nothing about the claim.",
+     "Useful: a claim about one person needs proof in people who were not used to build the test.",
+     "They do. Their existence does not make this test work.",
+     "That has no bearing on the evidence."
+    ]
+   }
+  },
+  {
+   "id": "dvp-epigenetics-dev-16",
+   "unit": "genes-environment",
+   "topic": "epigenetics-dev",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "Expression means that the gene is read and used."
+   },
+   "specific": {
+    "frame": "Two cells with the same DNA can work differently because of differences in gene ___. Tags on the DNA can keep a gene quiet. They change the ___ of the gene and not its letters.",
+    "slots": {
+     "a": {
+      "label": "Word",
+      "options": [
+       "expression",
+       "dominance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes how two alleles show in the phenotype."
+      }
+     },
+     "b": {
+      "label": "What changes",
+      "options": [
+       "use",
+       "order"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The order of the letters stays the same."
+      }
+     }
+    },
+    "model": "Two cells with the same DNA can work differently because of differences in gene expression. Tags change the use of the gene and not its letters."
+   }
+  }
+ ]
+}

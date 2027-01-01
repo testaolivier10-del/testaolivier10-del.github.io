@@ -1,0 +1,56 @@
+/* Crime Count Lab (sociology/assets/tools/crime-count-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: green all thefts (the survey), blue reports and the log, rust what is not written down. */
+.cc-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .cc-stage{flex:1;}
+.cc-stage [hidden],.cc-bar [hidden]{display:none !important;}
+.cc-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#CFE8F3;font-family:var(--font-ui);}
+.cc-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knob reads this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.cc-cv{position:absolute;left:0;top:0;display:block;}
+.cc-bar{position:absolute;top:8px;left:12px;display:flex;flex-wrap:wrap;gap:8px;z-index:3;max-width:calc(100% - 24px);}
+.cc-bar[hidden]{display:none;}
+.cc-sel,.cc-st{box-sizing:border-box;height:46px;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);box-shadow:0 3px 8px rgba(11,27,51,.2);}
+.cc-sel{width:236px;padding:0 10px 0 15px;cursor:pointer;color-scheme:light;text-overflow:ellipsis;}
+.cc-st{display:flex;align-items:center;padding-left:9px;overflow:hidden;}
+.cc-l{display:flex;align-items:center;gap:5px;white-space:nowrap;} .cc-l i{width:13px;height:13px;border-radius:4px;flex:none;background:#1E6B45;} .is-write .cc-l i{background:#A83E00;} .cc-ls{display:none;}
+.cc-st button{width:44px;height:44px;margin:0;padding:0;border:0;background:transparent;color:inherit;font:900 23px/1 var(--font-ui);cursor:pointer;touch-action:manipulation;}
+.cc-st button:hover:not(:disabled){background:#E6EEF3;} .cc-st button:disabled{color:#8C9AA4;cursor:default;}
+.cc-st output{min-width:46px;text-align:center;font:900 18px/1 var(--font-ui);}
+.cc-sel:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;} .cc-st button:focus-visible{outline:3px solid #0B1B33;outline-offset:-4px;border-radius:999px;}
+/* a phone on its side: one row, short names */
+.cc-bar.is-land .cc-sel{width:132px;} .cc-bar.is-land .cc-st button{width:38px;} .cc-bar.is-land .cc-st output{min-width:42px;font-size:16px;} .cc-bar.is-land .cc-lt{display:none;} .cc-bar.is-land .cc-ls{display:inline;}
+/* the picture keeps its colors in both themes, and so does its knob */
+.cc-scene .tk2-drag{--white:#fff;--card:#fff;--cink:#1F4E8C;} :root[data-theme="dark"] .cc-scene .tk2-dot{background:#fff;} .cc-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(15,45,60,.65) 0 6px,transparent 6px 10px);}
+/* why */
+.cc-why{flex:none;min-height:43px;} .cc-why .is-all{--cz-ink:#1E6B45;} .cc-why .is-log{--cz-ink:#1F4E8C;}
+:root[data-theme="dark"] .cc-why .is-all{--cz-ink:#A5E3BF;} :root[data-theme="dark"] .cc-why .is-log{--cz-ink:#B4D3F8;}
+/* Test yourself */
+.cc-num{display:flex;flex-direction:column;gap:5px;} .cc-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.cc-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.cc-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.cc-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .cc-num.is-no input{border-color:var(--bad);} .cc-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.cc-sg{min-height:46px;padding:0 13px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:900 15px var(--font-ui);cursor:pointer;} .cc-sg:hover{background:var(--ctint);} .cc-sg:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .cc-sg[hidden]{display:none;}
+.cc-q,.cc-form,.cc-msg,.cc-act{display:flex;flex-direction:column;gap:12px;}
+.cc-msg:empty,.cc-act:empty,.cc-sol:empty,.cc-q:empty,.cc-below:empty{display:none;}
+.cc-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.cc-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.cc-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.cc-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.cc-op:hover{border-color:var(--cink);} .cc-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .cc-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.cc-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .cc-op input{color-scheme:dark;}
+.cc-op.is-no{border-color:var(--bad);} .cc-op.is-ok{border-color:var(--good);} .cc-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.cc-below .tk2-ok-t{margin-top:4px;} .cc-below .cc-msg:has(.tk2-ok-t) ~ .cc-form .cc-ops{display:none;}
+.cc-check{align-self:flex-start;min-width:130px;} .cc-check[hidden]{display:none;}
+.cc-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .cc-msg .tk2-ok-t{margin:0;}
+.cc-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.cc-act .tk2-btn{align-self:stretch;} .cc-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.cc-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.cc-ref p{margin:0 0 10px;} .cc-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .cc-scene{min-height:430px;} }
+@media (max-width:640px){
+  .cc-scene{border-radius:14px;min-height:0;} .cc-bar{left:6px;top:6px;gap:6px;width:calc(100% - 12px);max-width:none;} .cc-sel{width:100%;flex:1 0 100%;}
+  .cc-st{flex:1 1 0;justify-content:space-between;padding-left:8px;} .cc-lt{display:none;} .cc-ls{display:inline;} .cc-st output{min-width:42px;font-size:16px;} .cc-st button{width:40px;} .cc-l{gap:4px;} .cc-bar.is-one .cc-lt{display:inline;} .cc-bar.is-one .cc-ls{display:none;}
+}
+@media (max-width:350px){ .cc-l i{display:none;} .cc-st{padding-left:9px;font-size:14px;} .cc-st button{width:34px;} .cc-st output{min-width:38px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

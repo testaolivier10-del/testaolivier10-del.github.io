@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "media-influence-s1": {
+   "kind": "quantitative",
+   "title": "What Port Selby worried about",
+   "text": "The table compares front pages of the only newspaper in an invented city with a survey of its residents in the same spring.",
+   "invented": true,
+   "table": {
+    "caption": "Front pages, worries and records (invented data for practice)",
+    "cols": [
+     "Topic",
+     "Front-page stories",
+     "Residents who call it the main problem",
+     "What official records show"
+    ],
+    "rows": [
+     [
+      "Break-ins",
+      "45",
+      "38%",
+      "down 4%"
+     ],
+     [
+      "Rents",
+      "24",
+      "27%",
+      "up 3%"
+     ],
+     [
+      "Schools",
+      "10",
+      "12%",
+      "no change"
+     ],
+     [
+      "Burst water pipes",
+      "6",
+      "5%",
+      "up 60%"
+     ],
+     [
+      "Other",
+      "15",
+      "18%",
+      "mixed"
+     ]
+    ]
+   }
+  },
+  "media-influence-s2": {
+   "kind": "text",
+   "title": "Two reports on one morning",
+   "text": "Read the openings of two invented news reports. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Report 1: ‘Thousands stood at cold stops this morning as bus drivers walked out for a third day. Anja Holm, 34, missed her daughter's hospital visit. The company called the strike reckless.’ Report 2: ‘Bus drivers stayed out for a third day. They have worked shifts of up to fourteen hours since 2021, when the city cut one driver in six. The company called the strike reckless. The union says that tired drivers are a danger to passengers.’"
+  },
+  "media-influence-s3": {
+   "kind": "quantitative",
+   "title": "Where Americans get news online",
+   "text": "Share of each age group in the United States that regularly gets news on the site.",
+   "source": "Pew Research Center, Social Media and News Fact Sheet (survey of August 24 to 30, 2026)",
+   "table": {
+    "caption": "Regular news use by age",
+    "cols": [
+     "Site",
+     "18 to 29",
+     "30 to 49",
+     "50 to 64",
+     "65 and over"
+    ],
+    "rows": [
+     [
+      "Facebook",
+      "40%",
+      "49%",
+      "39%",
+      "30%"
+     ],
+     [
+      "YouTube",
+      "39%",
+      "38%",
+      "33%",
+      "26%"
+     ],
+     [
+      "Instagram",
+      "43%",
+      "28%",
+      "15%",
+      "8%"
+     ],
+     [
+      "TikTok",
+      "39%",
+      "25%",
+      "11%",
+      "4%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-media-influence-1",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does agenda-setting change, according to the theory?",
+   "options": [
+    "Which side people take on each topic, once they have heard about it",
+    "How many newspapers are sold",
+    "Which laws a parliament may pass",
+    "Which topics people find important"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Media may not tell people what to think, and still tell them what to think about.",
+    "options": [
+     "That would be persuasion. The theory claims less.",
+     "This may follow from good stories. It is not the claim.",
+     "Laws may follow later. The theory is about the public's list.",
+     "Right: coverage moves a topic up or down people's list."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-2",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "There were 100 front-page stories in all. How many times as many were about break-ins as about burst pipes?",
+   "stimulus": "media-influence-s1",
+   "why": {
+    "correct": "$\\frac{45}{6} = 7.5$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45,
+        6
+       ]
+      },
+      "why": "That is the difference in stories. \"Times as many\" asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        38,
+        5
+       ]
+      },
+      "why": "You used the shares of residents. The question is about stories."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-3",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With what do the residents' worries go together?",
+   "stimulus": "media-influence-s1",
+   "options": [
+    "With the records, since residents see each problem with their own eyes",
+    "With the coverage, not the records",
+    "With neither the coverage nor the records",
+    "With the number of schools in the city"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In 1968 Maxwell McCombs and Donald Shaw found a match of this kind in Chapel Hill, North Carolina, and gave agenda-setting its name.",
+    "options": [
+     "Break-ins fell and still came first.",
+     "Right: break-ins lead both lists though they fell, and pipes are last though breaks rose by 60%.",
+     "The order of worries is the same as the order of coverage.",
+     "The table does not give it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-4",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other reading also fits the table?",
+   "stimulus": "media-influence-s1",
+   "options": [
+    "The paper prints what residents already worry about",
+    "The survey was paid for by the water company, which wanted people to worry about pipes",
+    "Break-ins rose sharply, and both the paper and the residents noticed",
+    "Residents do not read or hear any news"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To sort out the order, Shanto Iyengar and Donald Kinder showed people edited newscasts for a week. Those who saw more on one problem came to rate it as more important.",
+    "options": [
+     "Right: then the arrow runs from readers to front pages.",
+     "If so, pipes would hardly come last.",
+     "The records show a fall.",
+     "Then the match would be hard to explain."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-5",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What differs most between the two reports?",
+   "stimulus": "media-influence-s2",
+   "options": [
+    "The facts, since one of the two reports is lying about the strike",
+    "The day",
+    "The company's statement",
+    "The frame"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A frame works by choice, order and wording. Each sentence can be true and the whole can still lean.",
+    "options": [
+     "The two do not contradict each other. Each picks other facts.",
+     "Both are about the third day.",
+     "It is the same in both.",
+     "Right: one tells of stranded passengers, the other of overworked drivers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-6",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who is likely to seem at fault to a reader of Report 1 alone?",
+   "stimulus": "media-influence-s2",
+   "options": [
+    "The city, for cutting drivers",
+    "Anja Holm, for not driving",
+    "The drivers",
+    "The company, whose view opens the report and is then questioned by the union"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Iyengar found that stories about single cases led viewers to blame persons. Stories with background led them to look at policy.",
+    "options": [
+     "That fact is found in Report 2.",
+     "She is shown as the one who suffers.",
+     "Right: the harm has a face, and the reasons for the strike are missing.",
+     "The company's view closes the report, and the union does not appear."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-7",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An editor wants to know if the two frames change opinions. Which study would show this best?",
+   "stimulus": "media-influence-s2",
+   "options": [
+    "Ask readers which report they liked",
+    "Give readers one report each, chosen by chance",
+    "Compare people who choose Report 1 with people who choose Report 2",
+    "Count how often the word strike is used in each report"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is random assignment from Chapter 3.",
+    "options": [
+     "Liking is not a change of opinion.",
+     "Right: then the groups differ in little but the frame.",
+     "They probably differed before they read a word.",
+     "This describes the reports and not their effect on readers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-8",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does TikTok differ between the youngest and the oldest group?",
+   "stimulus": "media-influence-s3",
+   "why": {
+    "correct": "$39 - 4 = 35$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      39,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        39,
+        4
+       ]
+      },
+      "why": "That is a ratio. Percentage points come from subtracting."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        39,
+        11
+       ]
+      },
+      "why": "You took the group of 50 to 64."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-9",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence does the table support?",
+   "stimulus": "media-influence-s3",
+   "options": [
+    "Older people do not use the internet for news",
+    "Young people know less about the news than old people do",
+    "Each young adult gets news on four sites",
+    "Age matters more for Instagram than for YouTube"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The table covers people, not minutes. Someone who sees one headline a day may count as regular.",
+    "options": [
+     "30% of the oldest group regularly get news on Facebook.",
+     "The table is about places and not about knowledge.",
+     "The columns overlap. They do not say how many sites one person uses.",
+     "Right: 43 down to 8, against 39 down to 26."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-10",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you need before saying that TikTok will be the main news source of 65-year-olds in 2070?",
+   "stimulus": "media-influence-s3",
+   "options": [
+    "The number of videos on TikTok",
+    "The exact age of each person asked",
+    "To know if habits stay with a cohort",
+    "A larger sample, since a survey in one year can predict the future if it is large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Age and cohort look alike in one survey. You need several years to tell them apart.",
+    "options": [
+     "This says little about what people will do in 44 years.",
+     "The four groups are fine enough for this question.",
+     "Right: young adults of today may change sites as they age.",
+     "Size does not turn one year into a trend."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-11",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rafe watches five hours of crime dramas a day. His street has had no crime for years, yet he thinks that one neighbor in ten is a criminal. Which theory fits?",
+   "options": [
+    "Agenda-setting, since the news puts crime at the top of its list",
+    "Cultivation theory",
+    "The third-person effect",
+    "Strain theory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "George Gerbner called the result a \"mean world\". Later studies found the link in many countries, and found it to be weak. Critics add that anxious people may stay in and watch more.",
+    "options": [
+     "He watches dramas. The point is a picture of the world, built up over years.",
+     "Right: many hours of a violent screen world color his view of the real one.",
+     "That is about judging the influence on others.",
+     "This explains crime by blocked goals."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-12",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 40 invented TV series 1,500 characters speak. Of these, 30 use a wheelchair, hearing aid or white cane. Of all adults in that country 14% have such a disability. By how many percentage points do the series fall short?",
+   "why": {
+    "correct": "$\\frac{30}{1500} = 2\\%$. $14 - 2 = 12$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "pct",
+       "args": [
+        30,
+        1500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        1500
+       ]
+      },
+      "why": "That is the share on the screen. Compare it with 14%."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "div",
+         "args": [
+          1500,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "You divided the wrong way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-13",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "In the same series 24 of the 30 are either villains or objects of pity. Which idea covers both the low number and these parts?",
+   "options": [
+    "Cultural omnivores",
+    "Third-person effect",
+    "Code-switching, since the characters change their way of speaking",
+    "Symbolic annihilation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gaye Tuchman used the term in 1978 for women on American television. Count first, then look at the parts. Numbers can rise while the parts stay the same.",
+    "options": [
+     "These are people with a wide range of tastes.",
+     "This is about how strongly we think others are swayed.",
+     "That is a change of language to fit a setting.",
+     "Right: a group is missing or made small, and so seems not to count."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-14",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Ads don't work on me,\" says Kiran, in the shoes that everyone in his class wears. \"They work on other people.\" What does this show?",
+   "options": [
+    "Media literacy",
+    "Proof that ads have no effect",
+    "The third-person effect",
+    "Reverse socialization"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "W. Phillips Davison described it in 1983. It has a use for politics: people support bans on content that they think harms others.",
+    "options": [
+     "That would mean asking how the ad might work on him as well.",
+     "His shoes hint at the opposite, though one case proves little.",
+     "Right: he sees influence on others and overlooks it in himself.",
+     "This is a child teaching a parent."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-15",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps belong to media literacy? Select all that apply.",
+   "options": [
+    "Asking who paid for a message",
+    "Trusting the post that most of your friends have shared",
+    "Looking for the same claim in a source with other aims",
+    "Judging a photo to be true because it looks sharp"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Distrusting everything is not literacy. It treats careful and careless sources alike.",
+    "options": [
+     "Right: money and aims shape what is said and left out.",
+     "Not right: shares measure interest, not truth.",
+     "Right: agreement between rivals is worth more.",
+     "Not right: sharp pictures can be old, cut or made by software."
+    ]
+   }
+  },
+  {
+   "id": "sgy-media-influence-16",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on false information.",
+   "why": {
+    "correct": "A study of Twitter from 2006 to 2017 found that false stories traveled faster than true ones, and that people, more than automated accounts, were behind it (Vosoughi and colleagues, 2018)."
+   },
+   "specific": {
+    "frame": "False information that a person passes on in good faith is ___. If it is made in order to deceive, it is ___. Both spread best when they ___.",
+    "slots": {
+     "a": {
+      "label": "In good faith",
+      "options": [
+       "misinformation",
+       "propaganda"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Propaganda is made with an aim. This person has none."
+      }
+     },
+     "b": {
+      "label": "On purpose",
+      "options": [
+       "disinformation",
+       "a rumor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rumor may start without any wish to deceive."
+      }
+     },
+     "c": {
+      "label": "What helps it",
+      "options": [
+       "surprise people",
+       "are long and careful"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Few people pass on long and careful texts."
+      }
+     }
+    },
+    "model": "False information that a person passes on in good faith is misinformation. If it is made in order to deceive, it is disinformation. Both spread best when they surprise people."
+   }
+  },
+  {
+   "id": "sgy-media-influence-17",
+   "unit": "media-technology",
+   "topic": "media-influence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A site has no editors. A program shows each reader what similar readers clicked on. Who is the gatekeeper now?",
+   "options": [
+    "Nobody, since a program has no opinions",
+    "The reader alone, who is free to click on whatever appears",
+    "The government, in each country",
+    "The program and the people who set its goals"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The gate has moved and is harder to see. An editor could at least be written to.",
+    "options": [
+     "It has goals, such as more clicks, and they favor some stories.",
+     "Readers choose from what they are shown.",
+     "Some governments block sites. Here a company's program does the sorting.",
+     "Right: it decides what is seen, by rules that somebody wrote."
+    ]
+   }
+  }
+ ]
+}

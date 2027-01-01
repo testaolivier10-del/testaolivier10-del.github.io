@@ -1,0 +1,72 @@
+{
+ "topic": "therapy-effectiveness",
+ "hook": "In 1952 a psychologist claimed that two thirds of people get better with or without psychotherapy. How would you find out if he was right?",
+ "prereq": [
+  {
+   "q": "What does a meta-analysis do?",
+   "options": [
+    "It combines the results of many studies",
+    "It repeats one study many times",
+    "It asks experts for their opinion"
+   ],
+   "correct": 0,
+   "why": "It gave the first broad answer.",
+   "review": "replication-open-science"
+  },
+  {
+   "q": "What is regression toward the mean?",
+   "options": [
+    "After an extreme value, a more ordinary one is likely",
+    "An average falls when people leave",
+    "A line through a scatterplot always slopes down"
+   ],
+   "correct": 0,
+   "why": "People come to therapy at their worst.",
+   "review": "confounds-bias"
+  }
+ ],
+ "figure": {
+  "figure": "therapy-effectiveness-curves",
+  "caption": "Shifted to the right, with a wide overlap."
+ },
+ "chain": [
+  {
+   "cause": "People come when they feel worst",
+   "effect": "many improve in any case"
+  },
+  {
+   "cause": "A control group is formed by chance",
+   "effect": "the effect of the therapy itself can be seen"
+  },
+  {
+   "cause": "Many trials are combined",
+   "effect": "therapy helps on average, more than waiting does"
+  },
+  {
+   "cause": "Therapies are compared with one another",
+   "effect": "shared factors matter, and for some problems the method does, too"
+  }
+ ],
+ "ideas": [
+  "\"I got better\" does not show why. Time, regression toward the mean and hope help as well.",
+  "Therapy works on average, and about 4 in 10 people with depression respond.",
+  "The alliance goes together with better results in each school.",
+  "For OCD, phobias and panic, exposure does better than general talk.",
+  "Evidence-based practice joins research, experience and the person’s values."
+ ],
+ "misconception": {
+  "wrong": "All therapies are equally good, so it does not matter which one you choose.",
+  "right": "For depression several do about equally well. For OCD, phobias and PTSD certain methods clearly do better."
+ },
+ "check": [
+  "ips-therapy-effectiveness-1",
+  "ips-therapy-effectiveness-2",
+  "ips-therapy-effectiveness-4",
+  "ips-therapy-effectiveness-5",
+  "ips-therapy-effectiveness-6",
+  "ips-therapy-effectiveness-8",
+  "ips-therapy-effectiveness-10",
+  "ips-therapy-effectiveness-12"
+ ],
+ "summary": "Psychotherapy helps on average more than waiting, though not everybody. Control groups show how much of the change it brings. A good alliance and other shared factors matter, and for some disorders so does the method. Good practice joins research, experience and the wishes of the person."
+}

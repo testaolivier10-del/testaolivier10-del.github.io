@@ -1,0 +1,187 @@
+{
+ "id": "frq-memory-ferry-robbery",
+ "type": "problem",
+ "points": 10,
+ "title": "What the ferry passengers saw",
+ "units": [
+  "memory"
+ ],
+ "topics": [
+  "encoding",
+  "retrieval",
+  "memory-errors"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two ways to question witnesses",
+  "invented": true,
+  "text": "During a drill on a ferry, an actor takes a bag from the front desk and runs off. None of the 80 passengers in the hall knows that it is a drill until the study is over. Then they are assigned at random to two kinds of interview. Interview A begins with \"Tell me all that you noticed\", and the officer has no information about the case. Interview B begins with \"What did the man with the red cap do?\" The actor wore no cap. A week later everyone answers a written list of questions.",
+  "table": {
+   "caption": "Answers a week later (invented data for practice)",
+   "cols": [
+    "Interview",
+    "Passengers",
+    "Say that the man wore a cap",
+    "Pick the actor from six photos"
+   ],
+   "rows": [
+    [
+     "A: open question",
+     "40",
+     "4",
+     "22"
+    ],
+    [
+     "B: \"the red cap\"",
+     "40",
+     "18",
+     "14"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the passengers in interview B said a week later that the man wore a cap? By how many percentage points is this higher than in A?",
+   "rubric": [
+    {
+     "point": "18/40 = 45%.",
+     "accept": [
+      "45 percent"
+     ]
+    },
+    {
+     "point": "A: 4/40 = 10%, so the gap is 35 points.",
+     "accept": [
+      "35 percentage points"
+     ]
+    }
+   ],
+   "sample": "In B it is $18/40 = 45\\%$. In A it is $4/40 = 10\\%$. The gap is 35 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       18,
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 18,
+       "why": "That is the number of passengers. Divide it by the 40 in interview B."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         18,
+         80
+        ]
+       },
+       "why": "You divided by all the passengers. Interview B had 40."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the effect behind this gap, and explain how it comes about.",
+   "rubric": [
+    {
+     "point": "The misinformation effect.",
+     "accept": [
+      "misleading information after the event"
+     ]
+    },
+    {
+     "point": "Memory is reconstructive: the cap mentioned in the question was built into the memory of the event.",
+     "accept": [
+      "later information is mixed in",
+      "a source monitoring error: heard in the question, taken for seen"
+     ]
+    }
+   ],
+   "sample": "It is the misinformation effect. Remembering means rebuilding an event from pieces. The question mentioned a red cap after the event, and many passengers built it into their memory. They then took for seen what they had only heard."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Four passengers in interview A also reported a cap, although nobody had mentioned one. Suggest an explanation from this chapter.",
+   "rubric": [
+    {
+     "point": "A schema: people have an idea of what a thief looks like, and it fills a gap.",
+     "accept": [
+      "schema of a thief",
+      "talked to other passengers from B"
+     ]
+    },
+    {
+     "point": "It is linked with the case: they did not see the head clearly (weak encoding) or heard of the cap from others during the week.",
+     "accept": [
+      "the detail was not encoded",
+      "misinformation from other witnesses"
+     ]
+    }
+   ],
+   "sample": "They may not have noticed what was on his head. A schema of what a thief looks like can fill this gap with a cap. It is also possible that they talked to passengers from interview B during the week."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "One passenger did not notice the theft at all. She was reading a message and stood three meters away. Name the reason in terms of memory, and say whether a better interview could help her.",
+   "rubric": [
+    {
+     "point": "Encoding failure: without attention, the event was not taken in.",
+     "accept": [
+      "she did not attend to it"
+     ]
+    },
+    {
+     "point": "No. A cue can bring back only what was stored.",
+     "accept": [
+      "nothing to retrieve"
+     ]
+    }
+   ],
+   "sample": "This is encoding failure. Her attention was on the message, so the event never got into memory. A better interview cannot help, because cues bring back only what has been stored."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "In court, a passenger from interview B says, \"I am completely sure about the cap.\" How much weight should this have? Give one rule for police interviews that follows from the study.",
+   "rubric": [
+    {
+     "point": "Little weight: confidence that is expressed later is a weak sign of accuracy, and false details can feel certain.",
+     "accept": [
+      "sure is not the same as right"
+     ]
+    },
+    {
+     "point": "A rule that fits: begin with open questions; do not mention details that the witness has not named; question witnesses separately; use an officer who does not know the case.",
+     "accept": [
+      "open questions",
+      "do not suggest details"
+     ]
+    }
+   ],
+   "sample": "It should have little weight. A detail that was suggested can feel just as certain as a true one, and confidence grows with retelling. Police should begin with open questions and should not mention details that the witness has not brought up."
+  }
+ ]
+}

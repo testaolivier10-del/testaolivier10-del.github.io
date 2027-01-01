@@ -1,0 +1,58 @@
+<p>Two graphs can both rise and look quite different. One gets steeper and steeper, the other levels off. The first derivative is positive for both. What separates them is the second derivative.</p>
+
+<h2>Cup and cap</h2>
+<p>A graph is <b>concave up</b> on an interval if its slopes increase from left to right. It is <b>concave down</b> if its slopes decrease. A cup holds water, a cap sheds it. A graph can switch from one to the other as often as it likes.</p>
+<figure id="fig-cup" data-fig="concavity-second-test-cup-cap"><figcaption>Slopes that grow make a cup. Slopes that shrink make a cap.</figcaption></figure>
+<p>Some books call a cup convex and a cap concave, without the words up and down. The idea is the same.</p>
+<p>Slopes increase where $f'$ is an increasing function, and that is where its derivative $f''$ is positive. This gives the <b>concavity test</b>: on an interval, $f'' \gt 0$ means concave up, and $f'' \lt 0$ means concave down.</p>
+<p>Direction and bend are independent. A falling graph can bend either way:</p>
+<table class="compare">
+<thead><tr><th></th><th>$f'' \gt 0$, cup</th><th>$f'' \lt 0$, cap</th></tr></thead>
+<tbody>
+<tr><th>$f' \gt 0$</th><td>rises faster and faster</td><td>rises more and more slowly</td></tr>
+<tr><th>$f' \lt 0$</th><td>falls more and more slowly</td><td>falls faster and faster</td></tr>
+</tbody>
+</table>
+<p>The figure shows one more fact. A cup lies above its tangent lines and a cap lies below them. So a tangent line gives an estimate that is too low for a cup and too high for a cap.</p>
+
+<h2>Inflection points</h2>
+<p>An <b>inflection point</b> is a point on a continuous graph where the concavity changes. On a road seen from above, it is the moment when the steering wheel passes through the middle, between a left bend and a right bend.</p>
+<p>To find inflection points, find where $f''$ is 0 or does not exist. Then check that $f''$ changes its sign there. It is the same work as in the first derivative test, one derivative later.</p>
+<div class="worked">
+<p><b>Worked problem: bend and turns of a quartic.</b> Let $f(x) = x^4 - 6x^2 + 8x$. Where is the graph concave up, and what are the inflection points?</p>
+<p><b>1. Derivatives:</b> $f'(x) = 4x^3 - 12x + 8$ and $f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1)$.</p>
+<p><b>2. Signs of $f''$:</b> + for $x \lt -1$, − between −1 and 1, + for $x \gt 1$.</p>
+<p><b>3. Answer:</b> concave up on $(-\infty, -1)$ and on $(1, \infty)$, concave down on $(-1, 1)$.</p>
+<p><b>4. Inflection points:</b> the sign changes at both, so they are $(-1, -13)$ and $(1, 3)$.</p>
+<p>At 1 the slope is $4 - 12 + 8 = 0$ as well. So the graph is level at $(1, 3)$, but it does not turn there.</p>
+</div>
+<p>What does an inflection point mean in a story? The slope is largest or smallest there, compared with nearby. A sales curve that is a cup and then a cap has its fastest growth exactly at the inflection point.</p>
+
+<h2>The second derivative test</h2>
+<p>At a level spot, a cup has its bottom and a cap has its top. That gives a quick way to sort critical numbers. Suppose $f'(c) = 0$ and $f''$ is continuous near $c$.</p>
+<ul>
+<li>$f''(c) \gt 0$: local minimum.</li>
+<li>$f''(c) \lt 0$: local maximum.</li>
+<li>$f''(c) = 0$: no information. Use the first derivative test.</li>
+</ul>
+<p>This is the <b>second derivative test</b>. The signs feel upside down at first. Think of the shape: positive is a cup, and a cup has a bottom.</p>
+<div class="worked">
+<p><b>Worked problem: one answer, one silence.</b> Sort the critical numbers of $f(x) = x^5 - 5x^4$.</p>
+<p><b>1. Critical numbers:</b> $f'(x) = 5x^4 - 20x^3 = 5x^3(x - 4)$, so 0 and 4.</p>
+<p><b>2. Second derivative:</b> $f''(x) = 20x^3 - 60x^2 = 20x^2(x - 3)$.</p>
+<p><b>3. At 4:</b> $f''(4) = 320 \gt 0$. Local minimum, with $f(4) = -256$.</p>
+<p><b>4. At 0:</b> $f''(0) = 0$. The test is silent, so look at $f'$. At −1 it is $25 \gt 0$, and at 1 it is $-15 \lt 0$. Local maximum, with $f(0) = 0$.</p>
+<p><b>5. Inflection:</b> $f''$ changes its sign at 3, but not at 0, because of the square. So $(3, -162)$ is the one inflection point.</p>
+</div>
+
+<h2>Which test should you use?</h2>
+<p>The second derivative test needs one value and no chart, so it is quick when $f''$ is easy to find. The first derivative test works in every case, also at corners, and it gives the intervals as well. If the second derivative is a long quotient, stay with the first.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"$f'' = 0$, so inflection point."</b> Check the change of sign. $x^4$ is the standard example against it.</li>
+<li><b>Reading "concave down" as "going down".</b> The left half of a cap goes up.</li>
+<li><b>Turning the test around.</b> Positive second derivative, minimum.</li>
+<li><b>Naming an inflection point where the graph has a gap.</b> $\frac{1}{x}$ changes its bend at 0, but no point of the graph is there.</li>
+<li><b>Using the second derivative test where $f'(c)$ is not 0.</b> The bend alone does not make a maximum or a minimum.</li>
+</ul>

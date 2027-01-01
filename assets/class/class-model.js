@@ -69,9 +69,14 @@
     biostatistics: { dir: 'biostatistics', name: 'Biostatistics', cur: 'biostatistics/assets/bst-curriculum.js', g: 'BstCurriculum', ap: false, unitWord: 'Chapter' },
     humanphysiology: { dir: 'humanphysiology', name: 'Human Physiology', cur: 'humanphysiology/assets/hph-curriculum.js', g: 'HphCurriculum', ap: false, unitWord: 'Chapter' },
     ecology: { dir: 'ecology', name: 'Ecology', cur: 'ecology/assets/eco-curriculum.js', g: 'EcoCurriculum', ap: false, unitWord: 'Chapter' },
-    immunology: { dir: 'immunology', name: 'Immunology', cur: 'immunology/assets/imm-curriculum.js', g: 'ImmCurriculum', ap: false, unitWord: 'Chapter' }
+    immunology: { dir: 'immunology', name: 'Immunology', cur: 'immunology/assets/imm-curriculum.js', g: 'ImmCurriculum', ap: false, unitWord: 'Chapter' },
+    collegecalculus: { dir: 'collegecalculus', name: 'Calculus', cur: 'collegecalculus/assets/ccl-curriculum.js', g: 'CclCurriculum', ap: false, unitWord: 'Chapter' },
+    intropsychology: { dir: 'intropsychology', name: 'Introductory Psychology', cur: 'intropsychology/assets/ips-curriculum.js', g: 'IpsCurriculum', ap: false, unitWord: 'Chapter' },
+    sociology: { dir: 'sociology', name: 'Sociology', cur: 'sociology/assets/sgy-curriculum.js', g: 'SgyCurriculum', ap: false, unitWord: 'Chapter' },
+    developmentalpsychology: { dir: 'developmentalpsychology', name: 'Developmental Psychology', cur: 'developmentalpsychology/assets/dvp-curriculum.js', g: 'DvpCurriculum', ap: false, unitWord: 'Chapter' },
+    nutrition: { dir: 'nutrition', name: 'Nutrition', cur: 'nutrition/assets/ntr-curriculum.js', g: 'NtrCurriculum', ap: false, unitWord: 'Chapter' }
   };
-  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology'];
+  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology', 'collegecalculus', 'intropsychology', 'sociology', 'developmentalpsychology', 'nutrition'];
 
   function readJson(get, k){ try{ var v = JSON.parse(get(k) || 'null'); return v && typeof v === 'object' ? v : null; }catch(e){ return null; } }
   function isAp(course){ var C = COURSES[course]; return !!C && C.ap !== false; }

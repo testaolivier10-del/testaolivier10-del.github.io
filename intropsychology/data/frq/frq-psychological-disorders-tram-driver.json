@@ -1,0 +1,193 @@
+{
+ "id": "frq-psychological-disorders-tram-driver",
+ "type": "problem",
+ "points": 10,
+ "title": "The tram driver who takes the stairs",
+ "units": [
+  "psychological-disorders"
+ ],
+ "topics": [
+  "defining-disorders",
+  "causes-disorders",
+  "anxiety-disorders"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Eight weeks of Miro",
+  "invented": true,
+  "text": "Miro, 39, drives a tram. In March, on a hot day in a tunnel, his heart began to pound, his hands tingled, and he was sure that he was dying. It passed in ten minutes, and a doctor found him healthy. It has happened four more times, twice while he was reading at home. He now carries water and a phone in his hand at all times, takes only lines without tunnels, and spends each evening waiting for the next attack. His mother has always been anxious, and Miro had slept badly for weeks before March because of a dispute over his apartment. The table shows his fear on days when he was sent to a tunnel line.",
+  "table": {
+   "caption": "Fear from 0 to 100 on tunnel days (invented data for practice)",
+   "cols": [
+    "Day",
+    "Fear at the tunnel mouth",
+    "What he did",
+    "Fear 15 minutes later"
+   ],
+   "rows": [
+    [
+     "1",
+     "88",
+     "Handed the tram to a colleague",
+     "18"
+    ],
+    [
+     "2",
+     "90",
+     "Handed the tram to a colleague",
+     "20"
+    ],
+    [
+     "3",
+     "90",
+     "Drove through",
+     "45"
+    ],
+    [
+     "4",
+     "72",
+     "Drove through",
+     "30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which disorder does the description fit best? Name two facts from the text that support it.",
+   "rubric": [
+    {
+     "point": "Panic disorder.",
+     "accept": [
+      "panic disorder"
+     ]
+    },
+    {
+     "point": "Two supporting facts, such as repeated sudden attacks, some without any trigger (reading at home), and constant dread of the next one.",
+     "accept": [
+      "attacks that come without warning and dread of the next",
+      "he waits each evening for the next attack",
+      "he has attacks at home, not in tunnels alone"
+     ]
+    }
+   ],
+   "sample": "It fits panic disorder. The attacks are sudden and repeated, and two came while he was reading at home, so they are not tied to one place. Between attacks he lives in dread of the next one."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use the diathesis-stress model to explain why the first attack came in March. Name the diathesis and the stress.",
+   "rubric": [
+    {
+     "point": "Diathesis: a tendency toward anxiety, seen in his mother (genes, home or both).",
+     "accept": [
+      "family tendency",
+      "inherited vulnerability"
+     ]
+    },
+    {
+     "point": "Stress: the dispute over the apartment and weeks of poor sleep.",
+     "accept": [
+      "apartment dispute",
+      "lost sleep",
+      "heat in the tunnel"
+     ]
+    }
+   ],
+   "sample": "His tendency toward anxiety, which his mother shares, is the diathesis. The dispute over the apartment and weeks of poor sleep are the stress. Together they passed the limit in March."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "By how many points did the fear fall in 15 minutes on day 1, and how did the fear at the tunnel mouth change from day 1 to day 2? Explain with a term from learning why handing over the tram does not help in the long run.",
+   "rubric": [
+    {
+     "point": "It fell by 70 points (88 to 18), but at the next tunnel it was just as high (90).",
+     "accept": [
+      "70 points, and no change the next day"
+     ]
+    },
+    {
+     "point": "Relief rewards the avoiding: negative reinforcement.",
+     "accept": [
+      "negative reinforcement",
+      "avoiding is rewarded by relief"
+     ]
+    }
+   ],
+   "sample": "The fear fell by $88 - 18 = 70$ points, but on day 2 it was 90, no lower than before. Handing over the tram takes away the fear at once, and this relief makes him do it again. This is negative reinforcement.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       88,
+       18
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 18,
+       "why": "This is the fear that was left after 15 minutes. Subtract it from 88."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What do days 3 and 4 suggest? Why are two days not enough to be sure?",
+   "rubric": [
+    {
+     "point": "When he drove through, the fear at the tunnel mouth was lower the next time (90 to 72).",
+     "accept": [
+      "the fear begins to fade",
+      "extinction begins"
+     ]
+    },
+    {
+     "point": "Two days are too few: chance, sleep or a good day could explain the drop.",
+     "accept": [
+      "too few observations",
+      "no comparison"
+     ]
+    }
+   ],
+   "sample": "After he drove through on day 3, the fear at the next tunnel was 72 and not 90, as one would expect if extinction had begun. But one drop can also come from a good night or from chance. More days would be needed."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A colleague says, \"He is just weak.\" Another says, \"He has panic attacks because he has panic disorder.\" Say what is wrong with each sentence.",
+   "rubric": [
+    {
+     "point": "The first blames character: a tendency, stress and learning explain it, and he did drive through.",
+     "accept": [
+      "it is not weakness",
+      "causes are genes, stress and learning"
+     ]
+    },
+    {
+     "point": "The second goes in a circle: the name sums up the signs and does not explain them.",
+     "accept": [
+      "circular",
+      "a label is not a cause"
+     ]
+    }
+   ],
+   "sample": "The first sentence blames his character, although a tendency, stress and learning explain what happened. The second goes in a circle: he got the name because of the attacks, so the name cannot be their cause."
+  }
+ ]
+}

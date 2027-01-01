@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Types of discontinuity — Calculus Notes | LevlPrep</title>
+<meta name="description" content="&quot;Not continuous&quot; covers very different situations. A missing dot is a small thing. A wall that the graph climbs forever is not.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/types-discontinuity.html">
+<meta property="og:title" content="Types of discontinuity — Calculus Notes | LevlPrep">
+<meta property="og:description" content="&quot;Not continuous&quot; covers very different situations. A missing dot is a small thing. A wall that the graph climbs forever is not.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/types-discontinuity.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/types-discontinuity.html#reading",
+      "name": "Types of discontinuity",
+      "url": "https://levlprep.com/collegecalculus/notes/types-discontinuity.html",
+      "description": "\"Not continuous\" covers very different situations. A missing dot is a small thing. A wall that the graph climbs forever is not.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "types of discontinuity explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Continuity",
+          "item": "https://levlprep.com/collegecalculus/chapters/continuity.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Types of discontinuity: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/types-discontinuity.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="types-discontinuity" data-unit="continuity">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/continuity.html">Continuity</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Types of discontinuity: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.2</p>
+<h1 class="deck bk-title" id="r3Title">Types <span>of discontinuity</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=types-discontinuity">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/types-discontinuity.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="types-discontinuity">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/limits.html"><span class="bk-toc-n">2</span>Limits</a>
+    <a class="bk-toc-chap" href="../chapters/continuity.html"><span class="bk-toc-chap-n">3</span><span><b>Continuity</b><small>3 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="continuity"><div class="tb-progress-row"><span><b>0</b> of 3 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="continuity-point"><a href="continuity-point.html"><span class="bk-toc-n">3.1</span>Continuity at a point</a></li><li class="current" data-toc-t="types-discontinuity"><a href="#main" aria-current="page"><span class="bk-toc-n">3.2</span>Types of discontinuity</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-limits-decide">The limits decide</a><a href="#removable-one-point-is-wrong">Removable: one point is wrong</a><a href="#infinite-a-wall">Infinite: a wall</a><a href="#jump-two-heights">Jump: two heights</a><a href="#oscillating-no-decision">Oscillating: no decision</a><a href="#where-books-differ">Where books differ</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="intermediate-value-theorem"><a href="intermediate-value-theorem.html"><span class="bk-toc-n">3.3</span>The intermediate value theorem</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-idea.html"><span class="bk-toc-n">4</span>The derivative</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>"Not <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a>" covers very different situations. A missing dot is a small thing. A wall that the graph climbs forever is not. Sorting the breaks tells you what you may still do with the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>: fill it in, split it in two, or stay away from that point.</p>
+
+<h2 id="the-limits-decide">The limits decide</h2>
+<p>Suppose <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is <a class="gl" href="../notes/continuity-point.html" data-c="discontinuity">discontinuous</a> at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>. Forget the value <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math> for a moment and look at the two <a class="gl" href="../notes/one-sided-limits.html" data-c="one-sided-limit">one-sided limits</a>.</p>
+<figure id="fig-kinds"  class="ccl-figure"><div class="ccl-figimg" data-fig="types-discontinuity-four-kinds"><img src="../figures/types-discontinuity-four-kinds.svg" alt="Four small graphs that break at an input a. Removable: a curve with one open circle. Jump: a left piece ending low and a right piece starting high. Infinite: a curve that shoots up on the left of a and comes from far below on the right. Oscillating: a wave that swings faster and faster as it nears a." width="640" height="595" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Cover the line at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and ask what each side is doing. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Type</th><th>One-sided limits at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></th><th>Example at 0</th></tr></thead>
+<tbody>
+<tr><th>Removable</th><td>both are the same number</td><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sin x}{x}</annotation></semantics></math></td></tr>
+<tr><th>Jump</th><td>two different numbers</td><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{|x|}{x}</annotation></semantics></math></td></tr>
+<tr><th>Infinite</th><td>at least one is <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^2}</annotation></semantics></math></td></tr>
+<tr><th>Oscillating</th><td>at least one does not exist, with no growth to blame</td><td><math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\cos\left(\frac{1}{x}\right)</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="removable-one-point-is-wrong">Removable: one point is wrong</h2>
+<p>In a <b><span class="gl" tabindex="0" data-c="removable-discontinuity">removable discontinuity</span></b> the curve heads for one definite height from both sides. The value is either missing or sitting somewhere else. Give the point the height of the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> and the break is gone. The repaired function is called the <b><span class="gl" tabindex="0" data-c="continuous-extension">continuous extension</span></b> of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>.</p>
+<p>These breaks are easy to miss, because a screen draws dots of a certain size and a single missing point is smaller than any dot. Algebra finds them.</p>
+
+<h2 id="infinite-a-wall">Infinite: a wall</h2>
+<p>At an <b><span class="gl" tabindex="0" data-c="infinite-discontinuity">infinite discontinuity</span></b> the outputs grow without bound on at least one side. The graph has a <a class="gl" href="../notes/infinite-limits.html" data-c="vertical-asymptote">vertical asymptote</a>. No number works as a value, since the outputs near <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> do not stay near any number.</p>
+<div class="worked">
+<p><b>Worked problem: sort the breaks of a quotient.</b> Classify each discontinuity of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>10</mn><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{x^2 - 5x}{x^3 - 3x^2 - 10x}</annotation></semantics></math>.</p>
+<p><b>1. Factor:</b> the top is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(x - 5)</annotation></semantics></math> and the bottom is <math class="ccl-m"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(x - 5)(x + 2)</annotation></semantics></math>.</p>
+<p><b>2. Suspects:</b> the bottom is 0 at 0, 5 and −2.</p>
+<p><b>3. Cancel:</b> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \ne 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x \ne 5</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{1}{x + 2}</annotation></semantics></math>.</p>
+<p><b>4. Limits:</b> at 0 the limit is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math> and at 5 it is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>7</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{7}</annotation></semantics></math>. Both are numbers, so both breaks are removable.</p>
+<p><b>5. What is left:</b> near −2 the bottom goes to 0 and the top is 1. That break is infinite.</p>
+</div>
+<p>Cancel with care when factors repeat. In <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x - 1}{(x - 1)^2}</annotation></semantics></math> one factor of <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x - 1</annotation></semantics></math> stays in the bottom, so the break at 1 is infinite even though something canceled.</p>
+
+<h2 id="jump-two-heights">Jump: two heights</h2>
+<p>In a <b><span class="gl" tabindex="0" data-c="jump-discontinuity">jump discontinuity</span></b> each side has a limit, and the two limits are different numbers. The size of the jump is the distance between them. Prices with steps, tax rules and switches behave like this. In formulas, look for <a class="gl" href="../notes/function-basics.html" data-c="piecewise-function">piecewise</a> rules, rounding and absolute values.</p>
+<div class="worked">
+<p><b>Worked problem: an absolute value in a quotient.</b> What does <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi></mrow><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">g(x) = \frac{x^2 + 3x}{|x|}</annotation></semantics></math> do at 0?</p>
+<p><b>1. Right of 0:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">|x| = x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">g(x) = x + 3</annotation></semantics></math>. The limit is 3.</p>
+<p><b>2. Left of 0:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">|x| = -x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(x) = -(x + 3)</annotation></semantics></math>. The limit is −3.</p>
+<p><b>3. Sort:</b> two different numbers, so this is a jump. Its size is <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">3 - (-3) = 6</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="oscillating-no-decision">Oscillating: no decision</h2>
+<p>As <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> approaches 0, <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> runs through every large number. So <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sin\left(\frac{1}{x}\right)</annotation></semantics></math> completes endless full waves before <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> gets to 0. It reaches 1 and −1 again and again, however close you look. This is an <b><span class="gl" tabindex="0" data-c="oscillating-discontinuity">oscillating discontinuity</span></b>. The function is bounded, and still it has no limit.</p>
+<p>Multiply by <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and everything changes. The waves of <math class="ccl-m"><semantics><mrow><mi>x</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">x \sin\left(\frac{1}{x}\right)</annotation></semantics></math> are squeezed between <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">-|x|</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math>, so the limit at 0 is 0 and the break is removable. Wiggles alone do not make a discontinuity oscillating. They have to keep their size.</p>
+
+<h2 id="where-books-differ">Where books differ</h2>
+<p>Some books call any break that cannot be repaired "essential", or use that word only for the infinite and oscillating kinds. Some count jumps and removable ones together as "first kind" and the rest as "second kind". The one-sided limits you need are the same in every system.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Calling every zero of the denominator an asymptote.</b> Factor first. It may be a hole.</li>
+<li><b>Saying the function is continuous once you have canceled.</b> The simplified formula is a new function. The old one still has no value there.</li>
+<li><b>Letting the value decide the type.</b> A filled dot can sit on either end of a jump, or nowhere. The type stays the same.</li>
+<li><b>Splitting <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x - a|</annotation></semantics></math> the wrong way.</b> Test one number on each side of <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:types-discontinuity">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="continuity-point.html"><span>&larr; Previous topic</span><b>Continuity at a point</b></a><a class="tb-chapter-link next" href="intermediate-value-theorem.html"><span>Next topic &rarr;</span><b>The intermediate value theorem</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/types-discontinuity.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:types-discontinuity">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "drugs-behavior-s1": {
+   "kind": "quantitative",
+   "title": "Four arrivals",
+   "text": "Four people come to an emergency department after taking an unknown substance. The staff write down the signs.",
+   "invented": true,
+   "table": {
+    "caption": "Signs on arrival (invented data for practice)",
+    "cols": [
+     "Person",
+     "Breathing",
+     "Heart",
+     "Pupils",
+     "Behavior"
+    ],
+    "rows": [
+     [
+      "1",
+      "Very slow",
+      "Slow",
+      "Tiny",
+      "Cannot be woken"
+     ],
+     [
+      "2",
+      "Fast",
+      "Racing",
+      "Wide",
+      "Restless, talks without pause"
+     ],
+     [
+      "3",
+      "Usual",
+      "A little fast",
+      "Wide",
+      "Awake; says that the walls are breathing"
+     ],
+     [
+      "4",
+      "Slow",
+      "A little slow",
+      "Usual",
+      "Slurred speech, stumbles"
+     ]
+    ]
+   }
+  },
+  "drugs-behavior-s2": {
+   "kind": "quantitative",
+   "title": "What each drug does in the gap",
+   "text": "The table names one main action of each drug. Most have others as well.",
+   "source": "Standard textbook knowledge, put together for this set",
+   "table": {
+    "caption": "Five drugs and their actions",
+    "cols": [
+     "Drug",
+     "Main action"
+    ],
+    "rows": [
+     [
+      "Alcohol",
+      "Strengthens the effect of GABA and weakens that of glutamate"
+     ],
+     [
+      "Cocaine",
+      "Blocks the reuptake of dopamine"
+     ],
+     [
+      "Morphine",
+      "Fits the receptor sites for endorphins"
+     ],
+     [
+      "Caffeine",
+      "Blocks the receptor sites for adenosine"
+     ],
+     [
+      "Nicotine",
+      "Fits one kind of receptor site for acetylcholine"
+     ]
+    ]
+   }
+  },
+  "drugs-behavior-s3": {
+   "kind": "quantitative",
+   "title": "What people think they drank",
+   "text": "A team tests a drink with alcohol against one that tastes the same. Half of each group is told that it contains alcohol, and half is told that it does not. All 120 volunteers are healthy adults over 21, and the study was approved by an ethics board.",
+   "invented": true,
+   "table": {
+    "caption": "Averages of 30 people in each row (invented data for practice)",
+    "cols": [
+     "Told",
+     "Drink",
+     "How sociable they felt (0 to 10)",
+     "Reaction time (ms)"
+    ],
+    "rows": [
+     [
+      "Alcohol",
+      "Alcohol",
+      "7.1",
+      "345"
+     ],
+     [
+      "Alcohol",
+      "No alcohol",
+      "6.8",
+      "301"
+     ],
+     [
+      "No alcohol",
+      "Alcohol",
+      "5.2",
+      "342"
+     ],
+     [
+      "No alcohol",
+      "No alcohol",
+      "5.0",
+      "300"
+     ]
+    ]
+   }
+  },
+  "drugs-behavior-s4": {
+   "kind": "quantitative",
+   "title": "Overdose deaths",
+   "text": "The table shows how many people died of a drug overdose in the United States and how many of these deaths involved each kind of drug. One death can involve more than one drug.",
+   "source": "National Center for Health Statistics, Data Brief 580",
+   "table": {
+    "caption": "Deaths from drug overdose",
+    "cols": [
+     "",
+     "2024",
+     "2025"
+    ],
+    "rows": [
+     [
+      "All drug overdoses",
+      "79,384",
+      "69,391"
+     ],
+     [
+      "Synthetic opioids (mostly fentanyl)",
+      "47,735",
+      "37,713"
+     ],
+     [
+      "Stimulants such as methamphetamine",
+      "28,722",
+      "25,556"
+     ],
+     [
+      "Cocaine",
+      "21,945",
+      "19,571"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-drugs-behavior-1",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a drug psychoactive?",
+   "options": [
+    "It leads to addiction in the people who take it",
+    "It is against the law in most countries",
+    "It is made in a laboratory and not by a plant",
+    "It changes mind or behavior by acting on the brain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most adults have caffeine on a typical day, so most of us use a psychoactive drug.",
+    "options": [
+     "Some psychoactive drugs carry a high risk of that and others little.",
+     "Law and brain chemistry are separate questions. Alcohol and nicotine are legal and psychoactive.",
+     "Nicotine, caffeine and morphine come from plants.",
+     "Right: coffee counts, and so do many prescribed medicines."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-2",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which class of drug fits person 1 best?",
+   "stimulus": "drugs-behavior-s1",
+   "options": [
+    "A hallucinogen",
+    "An opioid",
+    "A stimulant",
+    "Caffeine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slow or stopped breathing is what kills. Call 911 at once. Naloxone can bring breathing back.",
+    "options": [
+     "Perception changes, but breathing is seldom affected like this.",
+     "Right: slow breathing, tiny pupils and a person who cannot be woken are the warning signs of an opioid overdose.",
+     "A stimulant speeds things up and widens the pupils.",
+     "Caffeine speeds things up a little."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-3",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which class fits person 2?",
+   "stimulus": "drugs-behavior-s1",
+   "options": [
+    "A depressant",
+    "An opioid",
+    "A stimulant",
+    "A sedative medicine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sympathetic nervous system is running at full speed.",
+    "options": [
+     "That would slow the person down.",
+     "Pupils would be tiny and breathing slow.",
+     "Right: racing heart, wide pupils, fast talk. It looks like the fight-or-flight response.",
+     "It would make the person sleepy."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-4",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person 4 had wine and then took a prescribed sedative to sleep. Why are the staff worried although the breathing is just a little slow?",
+   "stimulus": "drugs-behavior-s1",
+   "options": [
+    "Depressants cause vivid visions when they are mixed",
+    "Both slow the brain, and together they can stop breathing",
+    "Wine destroys the sedative, so the person will not sleep",
+    "One of the drugs is a stimulant, and it will soon make the heart race"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why the labels on sedatives and opioids warn against alcohol.",
+    "options": [
+     "Visions are typical of hallucinogens.",
+     "Right: two depressants add up, and the full effect of the pill may still be on its way.",
+     "The effects add up. They do not cancel.",
+     "Alcohol and sedatives are both depressants."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-5",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does alcohol slow a person down?",
+   "stimulus": "drugs-behavior-s2",
+   "options": [
+    "It blocks the receptor sites for adenosine",
+    "It cuts the axons of the motor neurons",
+    "It strengthens the slow signal and weakens the go signal",
+    "It stops dopamine from being released anywhere in the brain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Judgment goes first, and that can feel like energy. The brake is being slowed, not the engine sped up.",
+    "options": [
+     "That is caffeine, and it makes people more alert.",
+     "Drinking does not cut axons. It changes signals.",
+     "Right: GABA tells neurons to hold back, and glutamate tells them to fire.",
+     "It raises dopamine in the reward areas at first. That is part of its pull."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-6",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to dopamine in the gap when cocaine is present?",
+   "stimulus": "drugs-behavior-s2",
+   "options": [
+    "It is pulled back into the sending neuron faster than usual",
+    "It is broken down at once",
+    "It stays longer and keeps acting",
+    "It turns into adenosine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When the drug wears off, dopamine is low for a time, and the person feels flat. This is the crash.",
+    "options": [
+     "That would be the opposite of blocking reuptake.",
+     "Then the drug would weaken the signal.",
+     "Right: the way back into the sending neuron is blocked.",
+     "These are different chemicals, and one does not become the other."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-7",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two of the drugs in the table work by copying a natural messenger. Which two?",
+   "stimulus": "drugs-behavior-s2",
+   "options": [
+    "Caffeine and morphine",
+    "Cocaine and caffeine",
+    "Alcohol and cocaine",
+    "Morphine and nicotine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Caffeine is an antagonist: a key that fits the lock and does not turn.",
+    "options": [
+     "Morphine does. Caffeine sits in the site without setting off the effect.",
+     "Cocaine blocks reuptake, and caffeine blocks a receptor site.",
+     "Neither copies a messenger. They change how strongly or how long others act.",
+     "Right: each fits the receptor sites of a natural messenger and sets off its effect, so both are agonists."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-8",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Averaged over what people were told, how much slower were those who really had alcohol, in milliseconds?",
+   "stimulus": "drugs-behavior-s3",
+   "why": {
+    "correct": "With alcohol: $(345 + 342)/2 = 343.5$. Without: $(301 + 300)/2 = 300.5$. The gap is 43 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         345,
+         342
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         301,
+         300
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "You compared just the two groups that were told \"alcohol\". Use all four groups."
+     },
+     {
+      "value": 3,
+      "why": "You compared what people were told. Compare what was in the glass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-9",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What seems to drive how sociable people felt?",
+   "stimulus": "drugs-behavior-s3",
+   "options": [
+    "What they believed was in the glass",
+    "What was in the glass",
+    "How fast they reacted",
+    "Neither the belief nor the drink"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Expectation is part of how a drug works on us. It is the placebo effect in a party hat.",
+    "options": [
+     "Right: about 7 when told \"alcohol\" and about 5 when told \"no alcohol\", whatever was in it.",
+     "Alcohol itself moves the rating by 0.3 points at most.",
+     "The slow groups are found in both belief conditions.",
+     "The belief moves the rating by almost two points."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-10",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion about reaction time is safe?",
+   "stimulus": "drugs-behavior-s3",
+   "options": [
+    "Alcohol makes people faster, because it makes them sociable",
+    "Believing in alcohol slows people as much as alcohol does",
+    "People can stay fast if they decide not to feel the alcohol",
+    "Alcohol slowed people even when they did not know about it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You can talk yourself into feeling sociable. You cannot talk yourself into a fast brake.",
+    "options": [
+     "The groups with alcohol were slower.",
+     "Belief alone gave 301 ms, no slower than 300 ms.",
+     "The table gives no sign of that.",
+     "Right: 342 ms against 300 ms among those who were told \"no alcohol\"."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-11",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did all overdose deaths fall from 2024 to 2025?",
+   "stimulus": "drugs-behavior-s4",
+   "why": {
+    "correct": "The number fell by $79384 - 69391 = 9993$, and $9993/79384 = 0.126$, about 13%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        79384,
+        69391
+       ]
+      },
+      79384
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          79384,
+          69391
+         ]
+        },
+        69391
+       ]
+      },
+      "why": "You divided by the later year. A change is measured against the starting value, 79,384."
+     },
+     {
+      "value": 9993,
+      "why": "That is the number of deaths fewer. Divide it by the 2024 total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-12",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The three rows for 2025 add up to more than the total for 2025. Why?",
+   "stimulus": "drugs-behavior-s4",
+   "options": [
+    "Some of the people were counted in both years",
+    "Many deaths involved more than one drug",
+    "The numbers for 2025 are guesses",
+    "The total leaves out opioids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fentanyl is often hidden in other drugs, so people may take an opioid without knowing it.",
+    "options": [
+     "A death is counted in one year.",
+     "Right: a person who had taken fentanyl and cocaine is counted in both rows.",
+     "They come from death certificates.",
+     "The total covers all drugs."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-13",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A politician says, \"Deaths fell because of my new law.\" What do these numbers allow us to say?",
+   "stimulus": "drugs-behavior-s4",
+   "options": [
+    "Nothing changed, since the fall is small",
+    "Deaths fell, but the table does not say why",
+    "The law failed, since people still died",
+    "The law worked, since the fall came after it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To test the law, compare places with it and places without it, before and after.",
+    "options": [
+     "A drop of about ten thousand deaths is not small.",
+     "Right: treatment, naloxone, the drug supply and many other things may have changed as well.",
+     "A fall and a remaining problem can both be true.",
+     "Coming after is not enough. Other causes changed at the same time."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-14",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain.",
+   "why": {
+    "correct": "The faster a drug reaches the brain, the higher the risk of addiction tends to be."
+   },
+   "specific": {
+    "frame": "Smoke in the lungs passes into the blood. Small molecules that dissolve in fat, such as nicotine, cross the ___ easily. They reach receptor sites at the ___, and the effect is felt within ___.",
+    "slots": {
+     "a": {
+      "label": "Gate",
+      "options": [
+       "blood-brain barrier",
+       "corpus callosum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the bridge between the two hemispheres."
+      }
+     },
+     "b": {
+      "label": "Place",
+      "options": [
+       "synapses",
+       "myelin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Myelin wraps axons. The messages between cells pass at synapses."
+      }
+     },
+     "c": {
+      "label": "Time",
+      "options": [
+       "seconds",
+       "hours"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Smoke takes the shortest way to the brain. A swallowed drug takes longer."
+      }
+     }
+    },
+    "model": "Nicotine crosses the blood-brain barrier easily, acts at synapses, and is felt within seconds."
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-15",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a wedding Lars drank a great deal, danced and gave a speech. The next day he recalls nothing after the cake. What most likely happened?",
+   "options": [
+    "Alcohol erased the memories of his whole life up to the cake",
+    "Alcohol kept his hippocampus from storing the evening",
+    "He was unconscious from the cake onward",
+    "He stored the memories, and guilt now hides them from him"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A gap like this is a sign that the brain had far too much alcohol. It is a warning and not a joke.",
+    "options": [
+     "He recalls the time before it.",
+     "Right: he was awake and active, but the memories were never made, so hints will not bring them back.",
+     "He danced and spoke, so he was awake.",
+     "The simpler explanation fits: they were not stored."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-16",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trial finds that a hallucinogen, given in a clinic with weeks of therapy, eases depression in some patients. A friend concludes that taking it at a party would help as well. What is the main flaw?",
+   "options": [
+    "The friend did not say which party",
+    "Depression is not affected by drugs",
+    "Trials are unable to test the effects of drugs on mood",
+    "The setting, screening and therapy were part of the treatment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Purity, amount, health risks and a trained person nearby are all unknown outside a trial.",
+    "options": [
+     "More detail would not fix the reasoning.",
+     "Several medicines help many people with depression.",
+     "They can, though blinding is hard, because people notice a strong drug.",
+     "Right: the trial tested the whole package with chosen patients. It says nothing about a party."
+    ]
+   }
+  },
+  {
+   "id": "ips-drugs-behavior-17",
+   "unit": "consciousness",
+   "topic": "drugs-behavior",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about cannabis are well supported? Select all that apply.",
+   "options": [
+    "It belongs clearly to the depressants",
+    "It is free of risk, since it is a plant",
+    "It slows reactions and makes driving less safe",
+    "THC acts on receptor sites that the brain has for its own messengers"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Laws about cannabis differ by state and country and keep changing. The effects on the brain do not depend on the law.",
+    "options": [
+     "It can relax, distort perception and speed up the heart. It does not fit one class.",
+     "Tobacco and poppies are plants too. Heavy use in the teens is linked to later problems, though causes are still debated.",
+     "Right: this has been shown in driving simulators and on test tracks.",
+     "Right: the body makes its own chemicals of this family."
+    ]
+   }
+  }
+ ]
+}

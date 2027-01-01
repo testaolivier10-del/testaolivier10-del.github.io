@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivatives of logarithms and… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The derivatives of powers of x are again powers of x . Go through the list: x³ gives 3x² , x² gives 2x , x gives 1, x⁻¹ gives −x⁻² .">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/log-derivatives.html">
+<meta property="og:title" content="Derivatives of logarithms and… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The derivatives of powers of x are again powers of x . Go through the list: x³ gives 3x² , x² gives 2x , x gives 1, x⁻¹ gives −x⁻² .">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/log-derivatives.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/log-derivatives.html#reading",
+      "name": "Derivatives of logarithms and other bases",
+      "url": "https://levlprep.com/collegecalculus/notes/log-derivatives.html",
+      "description": "The derivatives of powers of x are again powers of x . Go through the list: x³ gives 3x² , x² gives 2x , x gives 1, x⁻¹ gives −x⁻² .",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "derivatives of logarithms and other bases explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Implicit, inverse and logarithmic derivatives",
+          "item": "https://levlprep.com/collegecalculus/chapters/more-derivatives.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Derivatives of logarithms and other bases: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/log-derivatives.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="log-derivatives" data-unit="more-derivatives">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/more-derivatives.html">Implicit, inverse and logarithmic derivatives</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Derivatives of logarithms and other bases: notes</span></nav>
+<p class="issue">Chapter 6 <i></i> Topic 6.2</p>
+<h1 class="deck bk-title" id="r3Title">Derivatives of logarithms <span>and other bases</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=log-derivatives">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/log-derivatives.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="log-derivatives">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 6 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-rules.html"><span class="bk-toc-n">5</span>Derivative rules</a>
+    <a class="bk-toc-chap" href="../chapters/more-derivatives.html"><span class="bk-toc-chap-n">6</span><span><b>Implicit, inverse and logarithmic derivatives</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="more-derivatives"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="implicit-differentiation"><a href="implicit-differentiation.html"><span class="bk-toc-n">6.1</span>Implicit differentiation</a></li><li class="current" data-toc-t="log-derivatives"><a href="#main" aria-current="page"><span class="bk-toc-n">6.2</span>Derivatives of logarithms and other bases</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-slope-of-the-natural-logarithm">The slope of the natural logarithm</a><a href="#simplify-first">Simplify first</a><a href="#negative-inputs">Negative inputs</a><a href="#other-bases">Other bases</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="logarithmic-differentiation"><a href="logarithmic-differentiation.html"><span class="bk-toc-n">6.3</span>Logarithmic differentiation</a></li><li data-toc-t="inverse-function-derivatives"><a href="inverse-function-derivatives.html"><span class="bk-toc-n">6.4</span>Derivatives of inverse functions</a></li><li data-toc-t="inverse-trig-derivatives"><a href="inverse-trig-derivatives.html"><span class="bk-toc-n">6.5</span>Derivatives of inverse trig functions</a></li><li data-toc-t="hyperbolic-functions"><a href="hyperbolic-functions.html"><span class="bk-toc-n">6.6</span>Hyperbolic functions</a></li><li data-toc-t="inverse-hyperbolic-functions"><a href="inverse-hyperbolic-functions.html"><span class="bk-toc-n">6.7</span>Inverse hyperbolic functions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-applications.html"><span class="bk-toc-n">7</span>Rates and approximation</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The derivatives of powers of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> are again powers of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. Go through the list: <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^3</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3x^2</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> gives 1, <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{-1}</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">-x^{-2}</annotation></semantics></math>. One power never shows up as an answer, and that is <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{-1}</annotation></semantics></math> itself. So which <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> has the slope <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math>? It is the <a class="gl" href="../notes/exponentials-logs.html" data-c="natural-logarithm">natural logarithm</a>.</p>
+
+<h2 id="the-slope-of-the-natural-logarithm">The slope of the natural logarithm</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y = \ln x</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>. Then <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>y</mi></msup><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">e^y = x</annotation></semantics></math>. Now <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiate</a> both sides with respect to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, treating <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> as a function of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msup><mi>e</mi><mi>y</mi></msup><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mtext>so</mtext><mspace width="1em"></mspace><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><msup><mi>e</mi><mi>y</mi></msup></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">e^y\frac{dy}{dx} = 1, \quad \text{so} \quad \frac{dy}{dx} = \frac{1}{e^y} = \frac{1}{x}</annotation></semantics></math></p>
+<p>That is the <b><span class="gl" tabindex="0" data-c="derivative-of-ln">derivative of the natural logarithm</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(\ln x) = \frac{1}{x}, \quad x \gt 0</annotation></semantics></math></p>
+<figure id="fig-slopes"  class="ccl-figure"><div class="ccl-figimg" data-fig="log-derivatives-slopes"><img src="../figures/log-derivatives-slopes.svg" alt="The graph of the natural logarithm with short tangent lines at x equals one half, 1 and 4. Their slopes are 2, 1 and one quarter." width="640" height="528" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Near 0 the curve is steep. At <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x = 4</annotation></semantics></math> it climbs by a quarter of a unit for each step to the right. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The graph agrees. It climbs forever, but more and more slowly. At <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">x = 100</annotation></semantics></math> the slope is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{100}</annotation></semantics></math>.</p>
+<p>With the <a class="gl" href="../notes/chain-rule.html" data-c="chain-rule">chain rule</a> you get the form you will use most, for an inside function <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> that is positive:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>u</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(\ln u) = \frac{u'}{u}</annotation></semantics></math></p>
+<p>In words: the <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> of the inside, over the inside.</p>
+
+<h2 id="simplify-first">Simplify first</h2>
+<p>The <a class="gl" href="../notes/exponentials-logs.html" data-c="laws-of-logarithms">laws of logarithms</a> turn products into sums, quotients into differences and powers into factors. Use them before you differentiate, and the product and quotient rules often disappear.</p>
+<div class="worked">
+<p><b>Worked problem: laws before rules.</b> Differentiate <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">y = \ln\frac{x^3}{\sqrt{x^2 + 5}}</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math>.</p>
+<p><b>1. Take it apart:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 3\ln x - \frac{1}{2}\ln(x^2 + 5)</annotation></semantics></math>.</p>
+<p><b>2. Differentiate each piece:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>3</mn><mi>x</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{x} - \frac{1}{2} \cdot \frac{2x}{x^2 + 5}</annotation></semantics></math>.</p>
+<p><b>3. Tidy up:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mi>x</mi></mfrac><mo>−</mo><mfrac><mi>x</mi><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \frac{3}{x} - \frac{x}{x^2 + 5}</annotation></semantics></math>.</p>
+</div>
+<p>There is no law for the <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a> of a sum, so <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(x^2 + 5)</annotation></semantics></math> has to stay whole.</p>
+
+<h2 id="negative-inputs">Negative inputs</h2>
+<p><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math> needs a positive <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, but <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\ln|x|</annotation></semantics></math> accepts each number except 0. For <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \lt 0</annotation></semantics></math> it is <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(-x)</annotation></semantics></math>, and the chain rule gives <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{-1}{-x} = \frac{1}{x}</annotation></semantics></math>. So on both sides of 0</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(\ln|x|) = \frac{1}{x}, \quad x \ne 0</annotation></semantics></math></p>
+<p>The left half of the graph is the mirror image of the right half. It falls, and there <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> is negative. You will need this version when you run the rule backward.</p>
+
+<h2 id="other-bases">Other bases</h2>
+<p>For the base 2 or 10 you do not need a new idea. Rewrite with <math class="ccl-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math>, because that is the base whose derivative you know. For a base <math class="ccl-m"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b \gt 0</annotation></semantics></math> we have <math class="ccl-m"><semantics><mrow><msup><mi>b</mi><mi>x</mi></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>x</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow></msup></mrow><annotation encoding="application/x-tex">b^x = e^{x\ln b}</annotation></semantics></math>. The exponent has the derivative <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\ln b</annotation></semantics></math>, so the <b><span class="gl" tabindex="0" data-c="derivative-general-exponential">derivative of a general exponential</span></b> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mrow><mo fence="true" stretchy="true">(</mo><msup><mi>b</mi><mi>x</mi></msup><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><msup><mi>b</mi><mi>x</mi></msup><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\left(b^x\right) = b^x\ln b</annotation></semantics></math></p>
+<p>That settles an old question. When you first met exponentials, the slope of <math class="ccl-m"><semantics><mrow><msup><mn>2</mn><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">2^x</annotation></semantics></math> at 0 came out near 0.693 and that of <math class="ccl-m"><semantics><mrow><msup><mn>10</mn><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">10^x</annotation></semantics></math> near 2.303. Those numbers are <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\ln 2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\ln 10</annotation></semantics></math>.</p>
+<p>For logarithms, change the base: <math class="ccl-m"><semantics><mrow><msub><mi>log</mi><mi>b</mi></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\log_b x = \frac{\ln x}{\ln b}</annotation></semantics></math>. The bottom is a constant, so the <b><span class="gl" tabindex="0" data-c="derivative-general-log">derivative of a general logarithm</span></b> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><msub><mi>log</mi><mi>b</mi></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>b</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(\log_b x) = \frac{1}{x\ln b}, \quad b \ne 1</annotation></semantics></math></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Function</th><th>Derivative</th><th>Where does <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\ln b</annotation></semantics></math> go?</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ln e = 1</annotation></semantics></math>, so you do not see it</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>b</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">b^x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><msup><mi>b</mi><mi>x</mi></msup><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">b^x\ln b</annotation></semantics></math></td><td>on top</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ln e = 1</annotation></semantics></math> again</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msub><mi>log</mi><mi>b</mi></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\log_b x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>x</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x\ln b}</annotation></semantics></math></td><td>in the bottom</td></tr>
+</tbody>
+</table></div>
+<p>To remember which is which, think of a large base such as 10. <math class="ccl-m"><semantics><mrow><msup><mn>10</mn><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">10^x</annotation></semantics></math> climbs very fast, so <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>10</mn><mo>≈</mo><mn>2.3</mn></mrow><annotation encoding="application/x-tex">\ln 10 \approx 2.3</annotation></semantics></math> makes the slope larger. <math class="ccl-m"><semantics><mrow><msub><mi>log</mi><mn>10</mn></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\log_{10} x</annotation></semantics></math> climbs very slowly, so <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\ln 10</annotation></semantics></math> makes the slope smaller.</p>
+<div class="worked">
+<p><b>Worked problem: an earthquake scale.</b> The size of a small quake is reported as <math class="ccl-m"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mi>log</mi><mn>10</mn></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>A</mi><msub><mi>A</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">M = \log_{10}\frac{A}{A_0}</annotation></semantics></math>, where <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> is the height of the wave on the record and <math class="ccl-m"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A_0</annotation></semantics></math> is a reference height that is fixed for a given distance from the quake. How does <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> respond to <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>?</p>
+<p><b>1. Split off the constant:</b> <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msub><mi>log</mi><mn>10</mn></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>A</mi><mo>−</mo><msub><mi>log</mi><mn>10</mn></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">= \log_{10} A - \log_{10} A_0</annotation></semantics></math>.</p>
+<p><b>2. Differentiate:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>M</mi></mrow><mrow><mi>d</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>A</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>10</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dM}{dA} = \frac{1}{A\ln 10}</annotation></semantics></math>.</p>
+<p><b>3. Read it:</b> the step in <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> depends on the step in <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> compared with <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> itself. If a wave grows by 1 percent, so that the step is <math class="ccl-m"><semantics><mrow><mn>0.01</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">0.01A</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> grows by about <math class="ccl-m"><semantics><mrow><mfrac><mn>0.01</mn><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>10</mn></mrow></mfrac><mo>≈</mo><mn>0.004</mn></mrow><annotation encoding="application/x-tex">\frac{0.01}{\ln 10} \approx 0.004</annotation></semantics></math>, no matter how large the wave is.</p>
+</div>
+<p>That is what logarithmic scales are for. Equal percent changes give equal steps.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using the <a class="gl" href="../notes/power-sum-rules.html" data-c="power-rule">power rule</a> on <math class="ccl-m"><semantics><mrow><msup><mn>3</mn><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">3^x</annotation></semantics></math>.</b> The result <math class="ccl-m"><semantics><mrow><mi>x</mi><msup><mn>3</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x3^{x - 1}</annotation></semantics></math> is wrong. The variable is in the exponent.</li>
+<li><b>Stopping at one over the inside.</b> For <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(x^2 + 5)</annotation></semantics></math> the <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math> belongs on top.</li>
+<li><b>Mixing up <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(x^3)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">(\ln x)^3</annotation></semantics></math>.</b> The first is <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">3\ln x</annotation></semantics></math> with the derivative <math class="ccl-m"><semantics><mrow><mfrac><mn>3</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{x}</annotation></semantics></math>. The second needs the chain rule and gives <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>3</mn><mo stretchy="false">(</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{3(\ln x)^2}{x}</annotation></semantics></math>.</li>
+<li><b>Differentiating a constant.</b> <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\ln 7</annotation></semantics></math> is a number. Its derivative is 0, not <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>7</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{7}</annotation></semantics></math>.</li>
+<li><b>Splitting the log of a sum.</b> <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ln(x + 6)</annotation></semantics></math> is not <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\ln x + \ln 6</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:log-derivatives">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="implicit-differentiation.html"><span>&larr; Previous topic</span><b>Implicit differentiation</b></a><a class="tb-chapter-link next" href="logarithmic-differentiation.html"><span>Next topic &rarr;</span><b>Logarithmic differentiation</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/log-derivatives.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:log-derivatives">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

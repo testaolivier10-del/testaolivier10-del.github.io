@@ -1,0 +1,72 @@
+{
+ "topic": "telescoping-harmonic",
+ "hook": "Keep adding smaller and smaller numbers: 1, then 1/2, then 1/3, then 1/4. After a million steps you have only reached 14.4. Surely this stops somewhere? It does not. Around 1350 Nicole Oresme found an argument that takes four lines.",
+ "prereq": [
+  {
+   "q": "What are the partial fractions of $\\frac{1}{n(n + 1)}$?",
+   "options": [
+    "$\\frac{1}{n} - \\frac{1}{n + 1}$",
+    "$\\frac{1}{n} + \\frac{1}{n + 1}$",
+    "$\\frac{1}{n + 1} - \\frac{1}{n}$"
+   ],
+   "correct": 0,
+   "why": "Cover one factor and put in its zero.",
+   "review": "partial-fractions-linear"
+  },
+  {
+   "q": "A series has $S_N = 1 - \\frac{1}{N + 1}$. What is its sum?",
+   "options": [
+    "1",
+    "0",
+    "$\\frac{1}{2}$"
+   ],
+   "correct": 0,
+   "why": "The sum is the limit of the partial sums.",
+   "review": "series-partial-sums"
+  }
+ ],
+ "figure": {
+  "figure": "telescoping-harmonic-blocks",
+  "caption": "The bars get lower, but the blocks get wider. Each block after the first bar gives at least one half."
+ },
+ "chain": [
+  {
+   "cause": "Write the term as a difference",
+   "effect": "the middle cancels, and a short formula is left"
+  },
+  {
+   "cause": "Take its limit",
+   "effect": "the exact sum, or divergence"
+  },
+  {
+   "cause": "For 1/n there is no such trick",
+   "effect": "cut the series into doubling blocks"
+  },
+  {
+   "cause": "Each block gives at least 1/2",
+   "effect": "the partial sums have no ceiling"
+  }
+ ],
+ "ideas": [
+  "Telescoping: use partial fractions, a law of logarithms or simply look for $b_n - b_{n+1}$. Write out the first and the last few terms.",
+  "If the gap is 2 or 3, then two or three pieces are left at each end.",
+  "$\\sum \\frac{1}{n}$ diverges, although $\\frac{1}{n} \\to 0$.",
+  "It grows like $\\ln n$: slowly, but without a ceiling.",
+  "Constant multiples and tails of the harmonic series diverge too."
+ ],
+ "misconception": {
+  "wrong": "The terms go to 0, so the series has to converge.",
+  "right": "Going to 0 is needed, but it is not enough. What counts is how fast. $\\frac{1}{n}$ is too slow, and $\\frac{1}{n(n + 1)}$ is fast enough."
+ },
+ "check": [
+  "ccl-telescoping-harmonic-9",
+  "ccl-telescoping-harmonic-1",
+  "ccl-telescoping-harmonic-2",
+  "ccl-telescoping-harmonic-3",
+  "ccl-telescoping-harmonic-4",
+  "ccl-telescoping-harmonic-10",
+  "ccl-telescoping-harmonic-11",
+  "ccl-telescoping-harmonic-14"
+ ],
+ "summary": "In a telescoping series each term is a difference, and the partial sums shrink to a few pieces. Their limit is the sum, if there is one. The harmonic series 1 + 1/2 + 1/3 + … has terms that go to 0, and still it diverges: blocks of 2, 4, 8 and more terms each add at least one half. Its partial sums grow about like the natural logarithm."
+}

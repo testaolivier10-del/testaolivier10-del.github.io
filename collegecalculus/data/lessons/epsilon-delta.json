@@ -1,0 +1,71 @@
+{
+ "topic": "epsilon-delta",
+ "hook": "A friend claims to hit the bullseye as closely as you ask. \"Within a centimeter?\" Fine. \"Within a millimeter?\" Fine, from closer up. To win for good, the friend needs an answer for every distance you could name. That is how mathematicians say \"limit\".",
+ "prereq": [
+  {
+   "q": "What does $|x - 4| < 0.5$ say?",
+   "options": [
+    "$x$ is within 0.5 of 4",
+    "$x$ is less than 4.5",
+    "$x$ is more than 3.5"
+   ],
+   "correct": 0,
+   "why": "It means $3.5 < x < 4.5$, both sides at once.",
+   "review": "function-basics"
+  },
+  {
+   "q": "$\\lim_{x \\to a} f(x) = L$. Does $f(a)$ have to be $L$ ?",
+   "options": [
+    "No",
+    "Yes",
+    "Yes, if $f(a)$ exists"
+   ],
+   "correct": 0,
+   "why": "The limit leaves out $x = a$.",
+   "review": "limit-idea"
+  }
+ ],
+ "figure": {
+  "figure": "epsilon-delta-two-windows",
+  "caption": "The green strip is the challenge. The orange strip is the answer. The graph has to stay green while it is orange."
+ },
+ "chain": [
+  {
+   "cause": "Someone names an allowed error $\\varepsilon$ for the outputs",
+   "effect": "you get a strip around $L$"
+  },
+  {
+   "cause": "You look for the inputs whose outputs stay in the strip",
+   "effect": "you find a distance $\\delta$ around $a$"
+  },
+  {
+   "cause": "You can do this for every $\\varepsilon$, however small",
+   "effect": "the limit is $L$, and you have proved it"
+  },
+  {
+   "cause": "One $\\varepsilon$ has no $\\delta$",
+   "effect": "the limit is not $L$"
+  }
+ ],
+ "ideas": [
+  "For every $\\varepsilon > 0$ there is a $\\delta > 0$ such that $0 < |x - a| < \\delta$ gives $|f(x) - L| < \\varepsilon$.",
+  "For a line with slope $m \\ne 0$: $\\delta = \\frac{\\varepsilon}{|m|}$.",
+  "From a graph: find where the curve leaves the strip, and take the smaller distance to $a$.",
+  "For $x^2$ and the like: first keep $x$ within 1 of $a$, bound the extra factor, and take the smaller of two numbers."
+ ],
+ "misconception": {
+  "wrong": "If $\\varepsilon = 0.1$ and $\\delta = 0.05$ work, the limit is proved.",
+  "right": "That settles one challenge. The definition says \"for every $\\varepsilon$\", so you need a rule that gives a $\\delta$ for each one."
+ },
+ "check": [
+  "ccl-epsilon-delta-2",
+  "ccl-epsilon-delta-3",
+  "ccl-epsilon-delta-4",
+  "ccl-epsilon-delta-9",
+  "ccl-epsilon-delta-10",
+  "ccl-epsilon-delta-11",
+  "ccl-epsilon-delta-14",
+  "ccl-epsilon-delta-16"
+ ],
+ "summary": "The precise definition turns \"as close as you like\" into a game with two distances. ε is the allowed error in the output, and δ is how close x has to be to a. The limit is L when every ε has a δ. For a line you divide ε by the size of the slope. Proofs are found backward, from the outputs to the inputs, and written forward."
+}

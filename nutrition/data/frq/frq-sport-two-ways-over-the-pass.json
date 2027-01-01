@@ -1,0 +1,253 @@
+{
+ "id": "frq-sport-two-ways-over-the-pass",
+ "type": "problem",
+ "points": 9,
+ "title": "Two ways over the pass",
+ "units": [
+  "sports-nutrition"
+ ],
+ "topics": [
+  "exercise-fuels",
+  "carbohydrate-exercise",
+  "fluids-exercise"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A long ride in the mountains",
+  "invented": true,
+  "text": "Two friends ride the same mountain route in 4 hours. Both weigh 72.0 kg at the start and have about 1,900 kcal of glycogen in the muscles they use and in the liver. Neither uses the toilet on the way. One liter of sweat weighs 1 kg.",
+  "table": {
+   "caption": "What a bike computer, a scale and a notebook show (invented data for practice)",
+   "cols": [
+    "",
+    "Joris",
+    "Mina"
+   ],
+   "rows": [
+    [
+     "Energy used (kcal an hour)",
+     "700",
+     "700"
+    ],
+    [
+     "Share from carbohydrate",
+     "75%",
+     "60%"
+    ],
+    [
+     "Carbohydrate eaten on the way (g an hour)",
+     "0",
+     "50"
+    ],
+    [
+     "Weight at the end (kg)",
+     "69.5",
+     "71.6"
+    ],
+    [
+     "Drank (L)",
+     "1.0",
+     "3.2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many kilocalories of carbohydrate does Joris burn in an hour? After how many hours would his glycogen be used up?",
+   "rubric": [
+    {
+     "point": "$700 \\times 0.75 = 525$ kcal an hour.",
+     "accept": [
+      "525 kcal"
+     ]
+    },
+    {
+     "point": "$\\frac{1900}{525} = 3.6$ hours.",
+     "accept": [
+      "about 3.6 hours"
+     ]
+    }
+   ],
+   "sample": "He burns $700 \\times 0.75 = 525$ kcal of carbohydrate an hour. His stores last $\\frac{1900}{525} = 3.6$ hours, less than the ride.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1900,
+       {
+        "fn": "mul",
+        "args": [
+         700,
+         0.75
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "h",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1900,
+         700
+        ]
+       },
+       "why": "Glycogen supplies 75% of the energy, not all of it. Use 525 kcal an hour."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Mina eats 50 g of carbohydrate an hour. Show that she still has glycogen at the end.",
+   "rubric": [
+    {
+     "point": "She burns $700 \\times 0.60 = 420$ kcal of carbohydrate an hour, and eating covers $50 \\times 4 = 200$ of it.",
+     "accept": [
+      "420 kcal burned, 200 kcal eaten"
+     ]
+    },
+    {
+     "point": "Her stores give $4 \\times 220 = 880$ kcal, so about 1,020 kcal are left.",
+     "accept": [
+      "about 1,020 kcal left"
+     ]
+    }
+   ],
+   "sample": "She burns $700 \\times 0.60 = 420$ kcal of carbohydrate an hour and eats $50 \\times 4 = 200$ kcal. So 220 kcal an hour come from her stores, 880 kcal in 4 hours. About $1900 - 880 = 1020$ kcal are left."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "The two ride at the same power. Suggest why Mina gets a larger share of her energy from fat.",
+   "rubric": [
+    {
+     "point": "She may be better trained: more mitochondria and capillaries, so the same power is easier for her.",
+     "accept": [
+      "endurance training",
+      "lower share of her maximal oxygen uptake"
+     ]
+    }
+   ],
+   "sample": "She is probably better trained. More mitochondria and capillaries let her muscles use more fat, and the same power is a smaller share of her maximal oxygen uptake."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Calculate the sweat rate of Joris, and his weight loss in percent.",
+   "rubric": [
+    {
+     "point": "Sweat: $(72.0 - 69.5) + 1.0 = 3.5$ L, or 0.88 L an hour.",
+     "accept": [
+      "0.88 L an hour"
+     ]
+    },
+    {
+     "point": "Loss: $\\frac{2.5}{72.0} \\times 100 = 3.5\\%$.",
+     "accept": [
+      "3.5%"
+     ]
+    }
+   ],
+   "sample": "He sweated $(72.0 - 69.5) + 1.0 = 3.5$ L, which is $\\frac{3.5}{4} = 0.88$ L an hour. He lost $\\frac{2.5}{72.0} \\times 100 = 3.5\\%$ of his weight.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           72,
+           69.5
+          ]
+         },
+         1
+        ]
+       },
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           72,
+           69.5
+          ]
+         },
+         4
+        ]
+       },
+       "why": "Add the liter that he drank."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           72,
+           69.5
+          ]
+         },
+         1
+        ]
+       },
+       "why": "That is the sweat of 4 hours. Divide by 4."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "In the last half hour Joris becomes slow, dizzy and clumsy. Give two causes that the data support.",
+   "rubric": [
+    {
+     "point": "Glycogen ran out after about 3.6 hours, and his blood glucose may have fallen (\"the wall\").",
+     "accept": [
+      "glycogen depletion",
+      "low blood glucose"
+     ]
+    },
+    {
+     "point": "He lost 3.5% of his weight as water, so blood volume fell and he may be too hot.",
+     "accept": [
+      "dehydration",
+      "less blood to muscle and skin"
+     ]
+    }
+   ],
+   "sample": "His glycogen was used up after about 3.6 hours, so his muscles had to rely on slow fat, and his blood glucose may have dropped. He had also lost 3.5% of his weight as water, which lowers blood volume and makes it harder to cool the body."
+  }
+ ]
+}

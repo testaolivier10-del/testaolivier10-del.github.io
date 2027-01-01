@@ -1,0 +1,71 @@
+{
+ "topic": "ftc-part-two",
+ "hook": "Remember how long it took to find the area under a parabola with sigmas and limits? The same result takes one line if you know an antiderivative. The second part of the fundamental theorem is the reason why integrals became a tool for everybody and not just for people with a lot of patience.",
+ "prereq": [
+  {
+   "q": "$A(x) = \\int_1^x \\cos t\\,dt$. What is $A'(x)$?",
+   "options": [
+    "$\\cos x$",
+    "$-\\sin x$",
+    "$\\cos x - \\cos 1$"
+   ],
+   "correct": 0,
+   "why": "Part 1: the derivative is the integrand at the moving end.",
+   "review": "ftc-part-one"
+  },
+  {
+   "q": "What is an antiderivative of $\\frac{1}{x^2}$ for $x \\gt 0$?",
+   "options": [
+    "$-\\frac{1}{x}$",
+    "$\\ln x^2$",
+    "$-\\frac{2}{x^3}$"
+   ],
+   "correct": 0,
+   "why": "Add 1 to the exponent −2 and divide by −1.",
+   "review": "antiderivatives"
+  }
+ ],
+ "figure": {
+  "figure": "ftc-part-two-rise",
+  "caption": "On the left is an area, on the right a height difference. Both are 26/3. To find the first, compute the second."
+ },
+ "chain": [
+  {
+   "cause": "$f$ is continuous on $[a, b]$",
+   "effect": "the theorem applies"
+  },
+  {
+   "cause": "Find any antiderivative $F$",
+   "effect": "the constant will not matter"
+  },
+  {
+   "cause": "Compute $F(b)$ and $F(a)$",
+   "effect": "two values are enough"
+  },
+  {
+   "cause": "Subtract",
+   "effect": "the difference is the integral"
+  }
+ ],
+ "ideas": [
+  "Check first: is the function continuous on the whole interval?",
+  "Find an antiderivative and leave out the constant.",
+  "Upper limit first, lower limit second, with brackets around the second value.",
+  "Compare the sign of the result with the graph."
+ ],
+ "misconception": {
+  "wrong": "$\\int_{-1}^{1} \\frac{1}{x^2}\\,dx = -2$.",
+  "right": "A positive function cannot have a negative integral from left to right. $\\frac{1}{x^2}$ is not continuous at 0, so the theorem does not apply."
+ },
+ "check": [
+  "ccl-ftc-part-two-9",
+  "ccl-ftc-part-two-1",
+  "ccl-ftc-part-two-2",
+  "ccl-ftc-part-two-5",
+  "ccl-ftc-part-two-6",
+  "ccl-ftc-part-two-7",
+  "ccl-ftc-part-two-10",
+  "ccl-ftc-part-two-14"
+ ],
+ "summary": "If f is continuous on [a, b] and F is an antiderivative of f, then the integral of f from a to b is F(b) − F(a). The limit of sums becomes one subtraction. Check the continuity first, and put brackets around the value at the lower limit."
+}

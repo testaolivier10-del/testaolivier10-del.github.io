@@ -1,0 +1,194 @@
+{
+ "id": "frq-first-bell-at-a-quarter-to-eight",
+ "type": "problem",
+ "points": 9,
+ "title": "First bell at a quarter to eight: sleep, risk and a trial",
+ "units": [
+  "adolescence-physical-cognitive"
+ ],
+ "topics": [
+  "puberty-timing",
+  "teen-brain",
+  "teen-health"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Tidewater High moves its bell",
+  "invented": true,
+  "text": "Nerea, 15, lies awake until midnight although she goes to bed at ten. School begins at 7:45. Her father says that she is lazy. Her brother Unai, 14 years and 3 months, is the shortest in his class and has no sign of puberty. In the same county 20 high schools take part in a study. By lot 10 of them begin at 8:45 for a year, and 10 keep 7:45. Sleep is measured with wrist sensors. The county also counts crashes of drivers aged 16 to 18 on the way to school.",
+  "table": {
+   "caption": "After one school year (invented data for practice)",
+   "cols": [
+    "Measure",
+    "Start 7:45",
+    "Start 8:45"
+   ],
+   "rows": [
+    [
+     "Median sleep on school nights",
+     "6 h 40 min",
+     "7 h 16 min"
+    ],
+    [
+     "Student drivers",
+     "1,600",
+     "1,500"
+    ],
+    [
+     "Drivers with a crash on the way to school",
+     "48",
+     "30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain to the father what happens in Nerea's body in the evening, and why going to bed at ten does not solve it.",
+   "rubric": [
+    {
+     "point": "In puberty the inner clock shifts later: melatonin rises later in the evening (sleep phase delay).",
+     "accept": [
+      "sleep phase delay",
+      "her body gets sleepy later"
+     ]
+    },
+    {
+     "point": "Her body is not ready for sleep at ten, so she lies awake, while the early bell still cuts the morning.",
+     "accept": [
+      "she cannot fall asleep before the clock allows it, and has to get up early"
+     ]
+    }
+   ],
+   "sample": "In puberty the inner clock moves. Melatonin rises later, so she gets sleepy one to two hours later than as a child. At ten her body is not ready and she lies awake. The early bell then cuts off the last part of her sleep. This is biology and not laziness."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Does Unai need a medical check? Give the usual border, and name the most common harmless explanation.",
+   "rubric": [
+    {
+     "point": "Yes: no growth of the testes by about 14 in boys counts as delayed puberty and should be checked.",
+     "accept": [
+      "yes, 14 is the border for boys"
+     ]
+    },
+    {
+     "point": "The most common explanation is constitutional delay: a healthy late start that often runs in the family.",
+     "accept": [
+      "late bloomer, often like his father"
+     ]
+    }
+   ],
+   "sample": "Yes, a check is sensible, since boys without a first sign by about 14 have delayed puberty by the usual definition. Most often it is constitutional delay, a healthy late start that runs in the family."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the crash rate per 1,000 student drivers for each start time and the difference.",
+   "rubric": [
+    {
+     "point": "48/1,600 is 30 per 1,000 and 30/1,500 is 20 per 1,000.",
+     "accept": [
+      "30 and 20 per 1,000"
+     ]
+    },
+    {
+     "point": "The rate is lower by 10 per 1,000 drivers.",
+     "accept": [
+      "10 fewer per 1,000"
+     ]
+    }
+   ],
+   "sample": "With the early start it is 48/1,600 = 30 per 1,000. With the later start it is 30/1,500 = 20 per 1,000. The difference is 10 crashes per 1,000 drivers.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "ratePer",
+        "args": [
+         48,
+         1600,
+         1000
+        ]
+       },
+       {
+        "fn": "ratePer",
+        "args": [
+         30,
+         1500,
+         1000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         48,
+         30
+        ]
+       },
+       "why": "This is the difference in counts. The numbers of drivers differ, so use rates."
+      },
+      {
+       "from": {
+        "fn": "ratePer",
+        "args": [
+         30,
+         1500,
+         1000
+        ]
+       },
+       "why": "This is one of the rates. Subtract it from the other."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "The bell moved by 60 minutes. How much did sleep grow, and what does this tell you about the other minutes? Then name one feature of the study that lets us speak of a cause.",
+   "rubric": [
+    {
+     "point": "Sleep grew by 36 minutes, from 6 h 40 min to 7 h 16 min.",
+     "accept": [
+      "36 minutes"
+     ]
+    },
+    {
+     "point": "The other 24 minutes went to something else, such as a later bedtime or a slower morning.",
+     "accept": [
+      "they went to bed a little later",
+      "part of the hour was used for other things"
+     ]
+    },
+    {
+     "point": "Schools were assigned by lot, with a comparison group in the same year.",
+     "accept": [
+      "random assignment",
+      "a control group with the old start"
+     ]
+    }
+   ],
+   "sample": "Sleep grew by 36 minutes, so most of the hour became sleep. The other 24 minutes went to a later bedtime or a slower morning. We may speak of a cause because the schools were assigned by lot and compared with schools that kept the old time in the same year."
+  }
+ ]
+}

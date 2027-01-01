@@ -1,0 +1,62 @@
+<p>By now you can find an integral in three ways: with rectangles, with geometry and with a limit of sums. All three are slow, or work for a few functions. The fourth way is short, and it works whenever you know an antiderivative.</p>
+
+<h2>From rate to total</h2>
+<p>The <b>fundamental theorem of calculus, part 2</b> says: if $f$ is continuous on $[a, b]$ and $F$ is any antiderivative of $f$ there, then</p>
+<p>$$\int_a^b f(x)\,dx = F(b) - F(a)$$</p>
+<p>Some books call it the evaluation theorem. The right side is often written with an <b>evaluation bracket</b>:</p>
+<p>$$\Big[F(x)\Big]_a^b = F(b) - F(a)$$</p>
+<p>Others use a vertical bar with the two limits, $\left.F(x)\right|_a^b$. The meaning is the same.</p>
+<figure id="fig-rise" data-fig="ftc-part-two-rise"><figcaption>The area under f from 1 to 3 is how much F climbs from 1 to 3.</figcaption></figure>
+
+<h2>Why it is true</h2>
+<p>Part 1 gave us one antiderivative of $f$, the accumulation function $A(x) = \int_a^x f(t)\,dt$. Your $F$ is perhaps a different one, but it can differ only by a constant: $F(x) = A(x) + C$. In a difference this constant cancels:</p>
+<p>$$F(b) - F(a) = A(b) - A(a) = \int_a^b f(t)\,dt - 0$$</p>
+<p>That is the whole proof. There is also a picture for it. Cut $[a, b]$ into small pieces. On each piece $F$ changes by about slope times width, which is $f(x_k)\,\Delta x$. So the Riemann sum adds up all the little changes of $F$. In the total the neighbors cancel, and the change from start to end remains. You have seen this before: it is a telescoping sum.</p>
+<p>Now it is also clear why antiderivatives and areas share the symbol $\int$.</p>
+
+<h2>How to use it</h2>
+<div class="worked">
+<p><b>Worked problem: powers and roots.</b> Find $\int_1^4 \frac{x^2 - 6}{\sqrt{x}}\,dx$.</p>
+<p><b>1. Condition:</b> on $[1, 4]$ the denominator is not 0, so the function is continuous.</p>
+<p><b>2. Rewrite:</b> $x^{3/2} - 6x^{-1/2}$.</p>
+<p><b>3. Antiderivative:</b> $F(x) = \frac{2}{5}x^{5/2} - 12\sqrt{x}$.</p>
+<p><b>4. Values:</b> $F(4) = \frac{64}{5} - 24 = -11.2$ and $F(1) = \frac{2}{5} - 12 = -11.6$.</p>
+<p><b>5. Subtract:</b> $-11.2 - (-11.6) = 0.4$.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: with an absolute value.</b> Find $\int_0^2 |e^x - 2|\,dx$.</p>
+<p><b>1. Cut:</b> $e^x = 2$ at $x = \ln 2 \approx 0.693$. Before that the inside is negative, after that positive.</p>
+<p><b>2. First part:</b> $\int_0^{\ln 2} (2 - e^x)\,dx = \Big[2x - e^x\Big]_0^{\ln 2} = (2\ln 2 - 2) - (0 - 1) = 2\ln 2 - 1$.</p>
+<p><b>3. Second part:</b> $\int_{\ln 2}^{2} (e^x - 2)\,dx = \Big[e^x - 2x\Big]_{\ln 2}^{2} = (e^2 - 4) - (2 - 2\ln 2) = e^2 - 6 + 2\ln 2$.</p>
+<p><b>4. Total:</b> $e^2 - 7 + 4\ln 2 \approx 3.16$.</p>
+</div>
+<p>You do not write $+ C$ in a definite integral. If you did, it would cancel in the last step anyway.</p>
+
+<h2>Check the condition</h2>
+<p>The theorem has one condition, and the <b>continuity condition for evaluation</b> is easy to forget, because the calculation runs smoothly without it. Take $\int_{-1}^{1} \frac{1}{x^2}\,dx$. With $F(x) = -\frac{1}{x}$ you get $-1 - 1 = -2$. But the function is positive, so the answer makes no sense. The reason is the vertical asymptote at 0, in the middle of the interval. $F$ is an antiderivative on each side of 0, but not across it. What such an integral means, if anything, is a question for a later chapter.</p>
+<p>A jump is less dangerous. Cut the interval there and treat the parts one by one. Each part has its own antiderivative, and the single value at the jump does not matter.</p>
+<p>So make it a habit to look at the integrand before you start. Is there a denominator? Then ask where it is 0. Is there a logarithm or a root? Then ask where its input is negative. Is there a tangent or a secant? Then look for odd multiples of $\frac{\pi}{2}$. If one of these places lies in $[a, b]$, stop.</p>
+
+<h2>Is the answer plausible?</h2>
+<p>A quick look at the graph catches most errors. If the function is positive on the interval, the integral has to be positive. If it is positive and never higher than 5 on an interval of length 2, the integral is at most 10. In the first worked problem the integrand is $-5$ at $x = 1$ and $5$ at $x = 4$, so the parts nearly cancel, and a small number like 0.4 is what you would expect. If you had got 40, you would know that something is wrong, even without finding the error.</p>
+<p>You can also check the antiderivative by itself. Differentiate $F$. If you do not get the integrand back, the rest of the work is wasted, no matter how carefully you subtract.</p>
+
+<h2>Both parts together</h2>
+<table class="compare">
+<thead><tr><th></th><th>Part 1</th><th>Part 2</th></tr></thead>
+<tbody>
+<tr><th>Says</th><td>$\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$</td><td>$\int_a^b F'(x)\,dx = F(b) - F(a)$</td></tr>
+<tr><th>In words</th><td>integrate, then differentiate: you are back at $f$</td><td>differentiate, then integrate: you get the change of $F$</td></tr>
+<tr><th>Good for</th><td>derivatives of functions defined by an integral</td><td>finding the number</td></tr>
+<tr><th>Needs</th><td>$f$ continuous</td><td>$F'$ continuous on $[a, b]$</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Losing the brackets.</b> $F(b) - F(a)$ with a negative $F(a)$ turns into a sum.</li>
+<li><b>Assuming that $F(0) = 0$.</b> For $e^x$ and $\cos x$ the value at 0 is 1.</li>
+<li><b>Putting the limits into $f$.</b> First the antiderivative, then the values.</li>
+<li><b>Running over an asymptote.</b> Look for zeros in each denominator.</li>
+<li><b>Calling the result an area</b> when the graph crosses the axis.</li>
+</ul>

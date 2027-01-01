@@ -1,0 +1,669 @@
+{
+ "stimuli": {
+  "reading-tables-soc-s1": {
+   "kind": "quantitative",
+   "title": "Degrees among working adults",
+   "text": "Each figure is the percent of employed people aged 25 and over who have a bachelor's degree or more.",
+   "source": "U.S. Bureau of Labor Statistics, The Economics Daily (2026)",
+   "table": {
+    "caption": "Bachelor's degree or higher, employed people aged 25 and over, United States",
+    "cols": [
+     "Year",
+     "Women (%)",
+     "Men (%)"
+    ],
+    "rows": [
+     [
+      "2000",
+      "30.1",
+      "31.6"
+     ],
+     [
+      "2010",
+      "37.1",
+      "34.9"
+     ],
+     [
+      "2020",
+      "47.7",
+      "40.8"
+     ],
+     [
+      "2025",
+      "49.6",
+      "41.7"
+     ]
+    ]
+   }
+  },
+  "reading-tables-soc-s2": {
+   "kind": "quantitative",
+   "title": "Union members, then and now",
+   "text": "Union members among wage and salary workers.",
+   "source": "U.S. Bureau of Labor Statistics, Union Members 2025 (February 2026)",
+   "table": {
+    "caption": "Union membership, United States",
+    "cols": [
+     "Year",
+     "Members (millions)",
+     "Share of wage and salary workers (%)"
+    ],
+    "rows": [
+     [
+      "1983",
+      "17.7",
+      "20.1"
+     ],
+     [
+      "2025",
+      "14.7",
+      "10.0"
+     ]
+    ]
+   }
+  },
+  "reading-tables-soc-s3": {
+   "kind": "quantitative",
+   "title": "Shifts and sleep",
+   "text": "A hospital asks 400 staff members which shift they work and whether they usually sleep seven hours or more.",
+   "invented": true,
+   "table": {
+    "caption": "Shift and usual sleep, number of staff (invented data for practice)",
+    "cols": [
+     "",
+     "Day shift",
+     "Night shift",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Seven hours or more",
+      "180",
+      "30",
+      "210"
+     ],
+     [
+      "Less than seven",
+      "120",
+      "70",
+      "190"
+     ],
+     [
+      "Total",
+      "300",
+      "100",
+      "400"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-reading-tables-soc-1",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "What should you read first in a table?",
+   "options": [
+    "The largest number in the table",
+    "The bottom row, where the total usually is",
+    "The title, the units and who was counted",
+    "The text that comes with the table in the article"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Title, source, units, base. Then the numbers.",
+    "options": [
+     "A large number may be a percent, a count or thousands of people.",
+     "Totals help only after you know what is being added.",
+     "Right: without them you cannot say what any number means.",
+     "The text is someone's reading of the table. Form your own first."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-2",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the women's figure rise from 2000 to 2025?",
+   "stimulus": "reading-tables-soc-s1",
+   "why": {
+    "correct": "$49.6 - 30.1 = 19.5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      49.6,
+      30.1
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        30.1,
+        49.6
+       ]
+      },
+      "why": "That is the percent change. The question asks for points: subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-3",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the percent change in the men's figure from 2000 to 2025?",
+   "stimulus": "reading-tables-soc-s1",
+   "why": {
+    "correct": "$\\frac{41.7 - 31.6}{31.6} = \\frac{10.1}{31.6} = 32\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      31.6,
+      41.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10.1,
+      "why": "That is the change in points. Divide it by the starting value, 31.6."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10.1,
+        41.7
+       ]
+      },
+      "why": "You divided by the later value. A change is compared with where it began."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-4",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement does the table support?",
+   "stimulus": "reading-tables-soc-s1",
+   "options": [
+    "In 2025 about half of the women in the United States had a degree",
+    "More women than men with degrees had jobs in 2025",
+    "Degrees helped women to find jobs after the year 2000",
+    "In 2025 a larger share of employed women than employed men had a degree"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Say the base out loud: percent of whom?",
+    "options": [
+     "The base is employed people aged 25 and over. Other women are not counted here.",
+     "The table gives shares. Counts would also need the number of employed women and men.",
+     "That is a cause. The table shows shares over time.",
+     "Right: 49.6% against 41.7%, among employed people aged 25 and over."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-5",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between which two years in the table did women pass men?",
+   "stimulus": "reading-tables-soc-s1",
+   "options": [
+    "Between 2010 and 2020",
+    "Between 2020 and 2025",
+    "Between 2000 and 2010",
+    "The table shows that women were ahead from the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The yearly data put the crossing in 2005. A table with gaps can show only the interval.",
+    "options": [
+     "Women were already ahead in 2010, by 2.2 points.",
+     "The gap was already 6.9 points in 2020.",
+     "Right: women were behind in 2000, at 30.1 against 31.6, and ahead in 2010.",
+     "In 2000 the men's figure was higher by 1.5 points."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-6",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the percent change in the number of members? Type a minus sign for a fall.",
+   "stimulus": "reading-tables-soc-s2",
+   "why": {
+    "correct": "$\\frac{14.7 - 17.7}{17.7} = \\frac{-3.0}{17.7} = -17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      17.7,
+      14.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "That is the change in millions. Divide by 17.7."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        17.7
+       ]
+      },
+      "why": "The size is right. It is a fall, so the sign is minus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-7",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About how many wage and salary workers, in millions, were there in 2025?",
+   "stimulus": "reading-tables-soc-s2",
+   "why": {
+    "correct": "14.7 million members are 10.0% of the workers, so there were $\\frac{14.7}{0.100} = 147$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14.7,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 1.47,
+      "why": "You took 10% of the members. The members are 10% of the workers, so divide by 0.10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-8",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The number of members fell by about a sixth, but the share fell by half. How can that be?",
+   "stimulus": "reading-tables-soc-s2",
+   "options": [
+    "One of the two columns has to contain a mistake",
+    "Many members left the labor force when they retired",
+    "Shares fall faster than counts, whatever is being measured",
+    "The number of workers grew a great deal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A share depends on two numbers. Check what happened to both.",
+    "options": [
+     "Both can be right, because they measure different things.",
+     "That would lower the count. It does not explain why the share fell so much more.",
+     "No such rule exists. If the workforce had shrunk, the share could have risen.",
+     "Right: 14.7 million out of 147 million is a smaller share than 17.7 million out of about 88 million."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-9",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of night shift staff sleep seven hours or more?",
+   "stimulus": "reading-tables-soc-s3",
+   "why": {
+    "correct": "$\\frac{30}{100} = 30\\%$ of the night shift."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      30,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        210
+       ]
+      },
+      "why": "That is the share of good sleepers who work nights. The question starts from the night shift."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        400
+       ]
+      },
+      "why": "That is out of all staff. The base should be the 100 on nights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-10",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points higher is that figure for the day shift?",
+   "stimulus": "reading-tables-soc-s3",
+   "why": {
+    "correct": "$\\frac{180}{300} = 60\\%$, and $60 - 30 = 30$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        180,
+        300
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        30,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "You subtracted the counts. The day shift has three times as many people, so compare percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-11",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Of the staff who sleep seven hours or more, 86% work days. So day work helps people sleep.\" What is wrong with this use of the table?",
+   "stimulus": "reading-tables-soc-s3",
+   "options": [
+    "The 86% is high partly because most staff work days anyway",
+    "The 86% is a mistake in arithmetic",
+    "The table shows that day work and sleep are unrelated",
+    "Percents should not be worked out from counts like these"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work out percents within each group of the independent variable. Here that is the shift.",
+    "options": [
+     "Right: three quarters of all staff are on days, so compare within each shift instead.",
+     "$\\frac{180}{210}$ is 86%. The sum is right.",
+     "60% against 30% is a clear difference.",
+     "They should be. The question is which total to use."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-12",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence reads the table correctly?",
+   "stimulus": "reading-tables-soc-s3",
+   "options": [
+    "Half of the night staff sleep seven hours or more",
+    "Night work cuts each person's sleep in half",
+    "Good sleepers were half as likely to work at the hospital",
+    "Night staff were half as likely as day staff to sleep seven hours or more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the shares, and keep the wording about groups.",
+    "options": [
+     "30% of them do.",
+     "The table counts people above and below a line. It does not give hours.",
+     "Everyone in the table works there.",
+     "Right: 30% is half of 60%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-13",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bar graph shows approval of a mayor at 51% and then 54%. The second bar is four times as tall as the first. What has the graph maker done?",
+   "options": [
+    "Used percent change where points were called for",
+    "Left out the people who had no opinion about the mayor",
+    "Started the axis at 50%",
+    "Mixed up the two years on the horizontal axis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With bars the eye compares lengths, so a bar axis should start at zero.",
+    "options": [
+     "The labels are plain percents. The heights are the trouble.",
+     "That may be so, but it would not make one bar four times as tall.",
+     "Right: the bars show 1 and 4 points above 50, not 51 and 54.",
+     "The order of the years does not affect the heights."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-14",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts would you need before comparing \"divorces\" in two countries? Select all that apply.",
+   "options": [
+    "Whether the figures are counts or rates",
+    "The year of each figure",
+    "Which people the rate is worked out for",
+    "Which country has the longer history",
+    "Whether you approve of divorce",
+    "How large each country is in square miles"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Compare like with like: same measure, same base, same time.",
+    "options": [
+     "Right: a large country has more divorces even if they are less common there.",
+     "Right: comparing 1995 with 2020 mixes place with time.",
+     "Right: per 1,000 people and per 1,000 married couples give very different numbers.",
+     "Not right: that may help explain a gap. It is not needed to compare the figures.",
+     "Not right: your view does not change what the figures say.",
+     "Not right: land area has no part in a count or a rate of divorces."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-15",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a village of nine households, eight earn 40,000 a year and one earns 940,000. Which figure describes a typical household?",
+   "options": [
+    "The median, 40,000",
+    "The mean, 140,000",
+    "The highest income, 940,000",
+    "The range, 900,000"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For incomes and house prices, the median is usually the better summary.",
+    "options": [
+     "Right: the middle household of the nine earns 40,000.",
+     "One very high income pulls the mean up. No household earns anything near it.",
+     "That is the least typical household of all.",
+     "That is the distance from lowest to highest. It describes spread."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-16",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A headline says, \"Risk of losing a job doubles in small firms.\" What do you need to know most?",
+   "options": [
+    "How many people read the headline",
+    "Whether the firms are proud of their record",
+    "How long the writer has covered the labor market",
+    "What the risk was before it doubled"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask for the actual rates whenever you see \"double\" or \"half\".",
+    "options": [
+     "Readers do not change the finding.",
+     "Pride is not evidence about risk.",
+     "Experience is good, but the number still needs its starting point.",
+     "Right: from 1% to 2% and from 20% to 40% are both a doubling."
+    ]
+   }
+  },
+  {
+   "id": "sgy-reading-tables-soc-17",
+   "unit": "sociology-research",
+   "topic": "reading-tables-soc",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A town's poverty rate goes from 10% to 12%. Complete the statement.",
+   "why": {
+    "correct": "Subtract for points. Divide by the start for percent."
+   },
+   "specific": {
+    "frame": "The rate rose by 2 ___, which is a rise of 20 ___.",
+    "slots": {
+     "a": {
+      "label": "First unit",
+      "options": [
+       "percentage points",
+       "percent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two percent of 10% would be 0.2. The rate rose from 10 to 12, which is 2 points."
+      }
+     },
+     "b": {
+      "label": "Second unit",
+      "options": [
+       "percent",
+       "percentage points"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rise of 20 points would bring the rate to 30%."
+      }
+     }
+    },
+    "model": "The rate rose by 2 percentage points, which is a rise of 20 percent."
+   }
+  }
+ ]
+}

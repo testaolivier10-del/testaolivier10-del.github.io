@@ -1,0 +1,52 @@
+<p>Two questions about a curve in space are still open. How long is it? And how sharply does it bend? The first one takes one line. The second leads to a new idea, and to a number that road engineers use every day.</p>
+
+<h2>Length</h2>
+<p>The length is the integral of the speed, as in the plane. The root just gets a third square:</p>
+<p>$$L = \int_a^b |\mathbf{r}'(t)|\,dt = \int_a^b \sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}\,dt$$</p>
+<p>The components of $\mathbf{r}'$ have to be continuous, and the curve should be run once.</p>
+<p>If you let the upper end move, you get the arc length function $s(t) = \int_a^t |\mathbf{r}'(u)|\,du$ with $\frac{ds}{dt} = |\mathbf{r}'(t)|$. Sometimes one describes a curve by $s$ itself. "The place 200 m down the road" makes sense whether you walk or drive. With the parameter $s$ the speed is 1 everywhere.</p>
+
+<h2>Turning per length</h2>
+<p>To measure the bend, look only at the direction. Divide the velocity by its magnitude. This gives the <b>unit tangent vector</b></p>
+<p>$$\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}.$$</p>
+<p>Its length is always 1. So if it changes, it can only turn.</p>
+<figure id="fig-turning" data-fig="curvature-turning"><figcaption>The arrows start at equal distances along the curve. At the hump the direction changes a lot from one to the next.</figcaption></figure>
+<p>The <b>curvature</b> $\kappa$ (kappa) is the rate at which $\mathbf{T}$ changes per unit of length:</p>
+<p>$$\kappa = \left|\frac{d\mathbf{T}}{ds}\right| = \frac{|\mathbf{T}'(t)|}{|\mathbf{r}'(t)|}$$</p>
+<p>Why per length and not per second? Because the bend belongs to the road, not to the driver. If you drive twice as fast, the direction changes twice as fast in time, but the road is the same.</p>
+<div class="worked">
+<p><b>Worked problem: a circle.</b> Take $\mathbf{r}(t) = \left\langle R\cos t, R\sin t \right\rangle $.</p>
+<p><b>1. Speed:</b> $|\mathbf{r}'| = R$.</p>
+<p><b>2. Unit tangent:</b> $\mathbf{T} = \left\langle -\sin t, \cos t \right\rangle $.</p>
+<p><b>3. Derivative:</b> $\mathbf{T}' = \left\langle -\cos t, -\sin t \right\rangle $, with the magnitude 1.</p>
+<p><b>4. Curvature:</b> $\kappa = \frac{1}{R}$. A small circle bends sharply, a huge one hardly at all. That fits what we want.</p>
+</div>
+<p>For each other curve, $\frac{1}{\kappa}$ is called the <b>radius of curvature</b>. It is the radius of the circle that fits the curve best at this point, the osculating circle ("kissing circle").</p>
+<figure id="fig-circles" data-fig="curvature-circles"><figcaption>At the vertex a small circle fits. Farther out you need a larger one.</figcaption></figure>
+
+<h2>Formulas for daily use</h2>
+<p>Differentiating $\mathbf{T}$ is often messy, because of the root in the bottom. These two formulas avoid it:</p>
+<p>$$\kappa = \frac{|\mathbf{r}' \times \mathbf{r}''|}{|\mathbf{r}'|^3} \qquad \text{and for a graph } y = f(x)\text{:} \qquad \kappa = \frac{|f''(x)|}{\left(1 + f'(x)^2\right)^{3/2}}$$</p>
+<p>The second follows from the first with $\mathbf{r} = \left\langle x, f(x), 0 \right\rangle $. Then the cross product is $\left\langle 0, 0, f''(x) \right\rangle $.</p>
+<div class="worked">
+<p><b>Worked problem: a curve in space.</b> Find the curvature of $\mathbf{r}(t) = \left\langle t, t^2, 2t \right\rangle $ at $t = 0$ and at $t = 1$.</p>
+<p><b>1. Derivatives:</b> $\mathbf{r}' = \left\langle 1, 2t, 2 \right\rangle $ and $\mathbf{r}'' = \left\langle 0, 2, 0 \right\rangle $.</p>
+<p><b>2. Cross product:</b> $\left\langle 2t \cdot 0 - 2 \cdot 2,\ 0,\ 2 \right\rangle  = \left\langle -4, 0, 2 \right\rangle $, with the magnitude $\sqrt{20}$.</p>
+<p><b>3. Speed:</b> $|\mathbf{r}'| = \sqrt{5 + 4t^2}$.</p>
+<p><b>4. At $t = 0$:</b> $\kappa = \frac{\sqrt{20}}{5\sqrt{5}} = \frac{2}{5} = 0.4$.</p>
+<p><b>5. At $t = 1$:</b> $\kappa = \frac{\sqrt{20}}{27} \approx 0.17$. The curve gets flatter.</p>
+</div>
+
+<h2>The direction of the bend</h2>
+<p>$\mathbf{T}$ has a constant length, so $\mathbf{T}'$ is orthogonal to $\mathbf{T}$. (You saw this argument with the dot product.) The unit vector in this direction is the <b>unit normal vector</b> $\mathbf{N} = \frac{\mathbf{T}'}{|\mathbf{T}'|}$. It points to the inside of the bend.</p>
+<p>With $\mathbf{T}$ and $\mathbf{N}$ you can split the acceleration of a moving point into the two parts that you met before. If $v$ is the speed, then</p>
+<p>$$\mathbf{a} = \frac{dv}{dt}\,\mathbf{T} + v^2\kappa\,\mathbf{N}.$$</p>
+<p>The first part makes you faster or slower. The second one is what presses you to the side in a bend. It grows with the <i>square</i> of the speed. If you enter a bend at twice the speed, the push to the side is four times as strong.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking the second derivative for the curvature.</b> That works only where the slope is 0.</li>
+<li><b>Forgetting to divide by the speed.</b> $|\mathbf{T}'(t)|$ is the turning per unit of $t$, not per unit of length.</li>
+<li><b>Mixing up $\kappa$ and $R$.</b> A large curvature means a small radius.</li>
+<li><b>The wrong power.</b> It is $|\mathbf{r}'|^3$ with the cross product, and the exponent $\frac{3}{2}$ for a graph.</li>
+</ul>

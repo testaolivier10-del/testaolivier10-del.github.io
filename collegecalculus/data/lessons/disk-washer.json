@@ -1,0 +1,71 @@
+{
+ "topic": "disk-washer",
+ "hook": "On a lathe a piece of wood spins, and a sharp tool cuts it into a bowl or a chess piece. Whatever the shape is, one thing is certain: each slice across the axis is round. For round slices you know the area at once.",
+ "prereq": [
+  {
+   "q": "What is the volume of a solid with the cross-sectional area $A(x)$ from $a$ to $b$?",
+   "options": [
+    "$\\int_a^b A(x)\\,dx$",
+    "$\\pi\\int_a^b A(x)\\,dx$",
+    "$A(b) - A(a)$"
+   ],
+   "correct": 0,
+   "why": "Face times thickness, added up.",
+   "review": "volume-slicing"
+  },
+  {
+   "q": "How long is the strip between $y = 8$ and $y = x^3$ at $x = 1$?",
+   "options": [
+    "7",
+    "8",
+    "1"
+   ],
+   "correct": 0,
+   "why": "$8 - 1 = 7$.",
+   "review": "area-between-curves"
+  }
+ ],
+ "figure": {
+  "figure": "disk-washer-slices",
+  "caption": "Left the region touches the axis. Right there is a gap, and the gap becomes the hole."
+ },
+ "chain": [
+  {
+   "cause": "Turn a region about a line",
+   "effect": "each point runs around a circle"
+  },
+  {
+   "cause": "Cut at right angles to that line",
+   "effect": "the slice is a disk or a ring"
+  },
+  {
+   "cause": "Measure the far and the near edge from the axis",
+   "effect": "you get the outer and the inner radius"
+  },
+  {
+   "cause": "Add up π(R² − r²) times the thickness",
+   "effect": "you get the volume"
+  }
+ ],
+ "ideas": [
+  "Disk: V = π ∫ R² dx. Washer: V = π ∫ (R² − r²) dx.",
+  "A radius is a distance to the axis of revolution. For the axis y = c it is the difference between c and the curve.",
+  "Slices across a level axis use dx. Slices across an upright axis use dy, so solve for x.",
+  "Square first, then subtract. (R − r)² is something else."
+ ],
+ "misconception": {
+  "wrong": "For a washer I square the length of the strip.",
+  "right": "The strip is R − r long, but a ring is a large circle minus a small one: πR² − πr². For R = 5 and r = 4 this is 9π, while (R − r)² would give π."
+ },
+ "check": [
+  "ccl-disk-washer-15",
+  "ccl-disk-washer-1",
+  "ccl-disk-washer-2",
+  "ccl-disk-washer-3",
+  "ccl-disk-washer-9",
+  "ccl-disk-washer-12",
+  "ccl-disk-washer-14",
+  "ccl-disk-washer-17"
+ ],
+ "summary": "If you turn a region about a line, slices at right angles to that line are round. If the region touches the axis they are disks with the area πR². If there is a gap they are washers with the area πR² − πr². Measure both radii from the axis of revolution, square them, subtract, and integrate."
+}

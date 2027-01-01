@@ -1,0 +1,71 @@
+{
+ "topic": "hydrostatic-force",
+ "hook": "Dive to the bottom of a deep pool, and your ears hurt. At the surface you feel nothing. Water presses harder the deeper you go. A dam has to stand this pressure along its whole height, so its base is built much thicker than its top.",
+ "prereq": [
+  {
+   "q": "What is the weight of a layer of water with the area $A$ and the thickness $\\Delta y$?",
+   "options": [
+    "$wA\\,\\Delta y$, with the weight density $w$",
+    "$A\\,\\Delta y$",
+    "$wA$"
+   ],
+   "correct": 0,
+   "why": "Volume times weight per cubic meter.",
+   "review": "work-pumping"
+  },
+  {
+   "q": "How long is a flat strip of a region?",
+   "options": [
+    "right end minus left end",
+    "top minus bottom",
+    "the height $y$"
+   ],
+   "correct": 0,
+   "why": "Its ends lie to the left and to the right.",
+   "review": "area-between-curves"
+  }
+ ],
+ "figure": {
+  "figure": "hydrostatic-force-pressure",
+  "caption": "The arrows grow in even steps, because the pressure grows in step with the depth."
+ },
+ "chain": [
+  {
+   "cause": "Pressure grows with the depth",
+   "effect": "one pressure for the whole wall does not exist"
+  },
+  {
+   "cause": "Cut the wall into level strips",
+   "effect": "each strip has one depth and one pressure"
+  },
+  {
+   "cause": "Pressure times area of the strip",
+   "effect": "is the force on the strip"
+  },
+  {
+   "cause": "Add the strips",
+   "effect": "the force is the integral of w · z · L(z)"
+  }
+ ],
+ "ideas": [
+  "Pressure at the depth z: P = w · z. For fresh water w is 9,800 N/m³ or 62.4 lb/ft³.",
+  "Force on an upright plate: F = ∫ w · z · L(z) dz, with the width L(z) at the depth z.",
+  "Depth is measured from the water level, not from the top of the plate.",
+  "If a surface is level, all of it has one pressure. Then force = pressure × area."
+ ],
+ "misconception": {
+  "wrong": "The more water there is behind a dam, the larger the force on it.",
+  "right": "The force depends on the depth and on the shape of the wall. A narrow lake and a long lake of the same depth press equally hard."
+ },
+ "check": [
+  "ccl-hydrostatic-force-9",
+  "ccl-hydrostatic-force-1",
+  "ccl-hydrostatic-force-2",
+  "ccl-hydrostatic-force-3",
+  "ccl-hydrostatic-force-10",
+  "ccl-hydrostatic-force-11",
+  "ccl-hydrostatic-force-13",
+  "ccl-hydrostatic-force-16"
+ ],
+ "summary": "Water at rest presses with weight density times depth. On an upright plate the pressure changes from top to bottom. So cut the plate into level strips, multiply the pressure at each depth by the area of the strip, and integrate. How much water there is behind the plate does not matter."
+}

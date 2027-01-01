@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "digestive-control-s1": {
+   "kind": "quantitative",
+   "title": "Drops into the duodenum",
+   "text": "Through a thin tube, a volunteer gets a small amount of liquid straight into the duodenum. The response of the pancreas and gallbladder is measured for 30 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Responses in 30 minutes (invented data for practice)",
+    "cols": [
+     "Liquid",
+     "Pancreatic fluid and bicarbonate (mL)",
+     "Pancreatic enzymes (units)",
+     "Gallbladder emptied (%)"
+    ],
+    "rows": [
+     [
+      "Salt water",
+      "12",
+      "4",
+      "5"
+     ],
+     [
+      "Acid",
+      "88",
+      "6",
+      "8"
+     ],
+     [
+      "Fat",
+      "22",
+      "61",
+      "70"
+     ],
+     [
+      "Acid and fat",
+      "97",
+      "64",
+      "72"
+     ]
+    ]
+   }
+  },
+  "digestive-control-s2": {
+   "kind": "quantitative",
+   "title": "Acid before and during a meal",
+   "text": "Acid release in one volunteer, on a usual day and on a day when a drug blocks the signals of the vagus nerve to the stomach. Units are mmol per hour.",
+   "invented": true,
+   "table": {
+    "caption": "Acid release (mmol per hour) (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Usual day",
+     "Vagus blocked"
+    ],
+    "rows": [
+     [
+      "Resting, no food in sight",
+      "3",
+      "2"
+     ],
+     [
+      "Seeing and smelling a grilled meal",
+      "12",
+      "2"
+     ],
+     [
+      "Meal in the stomach",
+      "32",
+      "19"
+     ]
+    ]
+   }
+  },
+  "digestive-control-s3": {
+   "kind": "quantitative",
+   "title": "How fast does a drink leave the stomach?",
+   "text": "A volunteer drinks 500 mL of each liquid on a different day.",
+   "invented": true,
+   "table": {
+    "caption": "Emptying of the stomach (invented data for practice)",
+    "cols": [
+     "Drink",
+     "Energy (kcal)",
+     "Time until half has left (minutes)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "0",
+      "15"
+     ],
+     [
+      "Fruit drink",
+      "280",
+      "70"
+     ],
+     [
+      "Milkshake",
+      "560",
+      "130"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-digestive-control-1",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which hormone tells the pancreas to send bicarbonate?",
+   "options": [
+    "Secretin",
+    "Gastrin",
+    "Cholecystokinin",
+    "Pepsin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Acid in, secretin out, bicarbonate in: the acid is neutralized.",
+    "options": [
+     "Right: acid in the duodenum sets it off.",
+     "This hormone raises acid release in the stomach.",
+     "This one mainly calls for enzymes and bile.",
+     "That is an enzyme. It cuts protein and carries no message."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-2",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the salt water for?",
+   "stimulus": "digestive-control-s1",
+   "options": [
+    "It starts the release of both hormones",
+    "It washes the acid out before the next test",
+    "It shows what happens without acid or fat",
+    "It feeds the volunteer during the test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A liquid with nothing special in it tells you how much of the response is due to the tube and the volume.",
+    "options": [
+     "Its values are the lowest of the four.",
+     "The table treats it as a test of its own.",
+     "Right: every other row is compared with it.",
+     "Salt water has no energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-3",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which hormone explains the row for acid?",
+   "stimulus": "digestive-control-s1",
+   "options": [
+    "CCK, because the gallbladder emptied fully",
+    "Secretin",
+    "Gastrin, because it deals with acid",
+    "No hormone, because the values equal those of salt water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Secretin answers acid with bicarbonate. That fits a large volume with few enzymes in it.",
+    "options": [
+     "It emptied by only 8%, close to salt water.",
+     "Right: much fluid with bicarbonate, and few enzymes.",
+     "It raises acid release. It does not call on the pancreas in this way.",
+     "88 mL is more than seven times 12 mL."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-4",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "After salt water is taken into account, how many units of enzymes were due to fat?",
+   "stimulus": "digestive-control-s1",
+   "why": {
+    "correct": "$61 - 4 = 57$ units above what the salt water gave."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      61,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "That includes the 4 units that came with salt water alone."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        61,
+        6
+       ]
+      },
+      "why": "6 is the row for acid. The comparison row is salt water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-5",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a person with badly damaged villi, the duodenum releases little CCK. What would you expect after a fatty meal?",
+   "stimulus": "digestive-control-s1",
+   "options": [
+    "Too much bile, since nothing holds it back",
+    "Fluid with too much bicarbonate in it",
+    "A stomach that empties more slowly than before",
+    "Poor fat digestion, with little bile and lipase released"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Organs can be healthy and still fail to act when the message does not arrive.",
+    "options": [
+     "CCK calls for bile. It does not hold it back.",
+     "That is the work of secretin.",
+     "CCK slows the stomach, so less CCK means less slowing.",
+     "Right: the message that asks for them is weak."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-6",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the usual day, what percent of the acid release during the meal was already reached by sight and smell?",
+   "stimulus": "digestive-control-s2",
+   "why": {
+    "correct": "$\\frac{12}{32} \\times 100 = 38\\%$, before any food reached the stomach."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        32
+       ]
+      },
+      "why": "2 is the value with the vagus blocked. Use the usual day."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        32
+       ]
+      },
+      "why": "3 is the resting value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-7",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for sight and smell show?",
+   "stimulus": "digestive-control-s2",
+   "options": [
+    "The response to seeing food needs the vagus nerve",
+    "Smelling food puts acid into the stomach from outside",
+    "The drug damaged the cells that make acid",
+    "Seeing food has no effect on the stomach"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The brain is involved, and the vagus is its line to the stomach.",
+    "options": [
+     "Right: it rises from 3 to 12 on the usual day and stays at 2 when the nerve is blocked.",
+     "The acid comes from the stomach wall.",
+     "They still release 19 when the meal arrives.",
+     "On the usual day the release went up fourfold."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-8",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With the vagus blocked, a meal in the stomach still raises acid to 19. What could cause this?",
+   "stimulus": "digestive-control-s2",
+   "options": [
+    "The memory of the meal",
+    "The bile stored in the gallbladder",
+    "Stretch of the stomach wall, and gastrin",
+    "Secretin released by the duodenum"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gut has three layers of control: its own nerves, hormones and the brain. Remove one and the others still work.",
+    "options": [
+     "That would need the brain and its nerve.",
+     "Bile goes to the duodenum and does not raise stomach acid.",
+     "Right: nerves in the wall and a hormone act on the spot.",
+     "Secretin tends to lower acid release."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-9",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, how many kcal per minute left the stomach during the first half of the milkshake?",
+   "stimulus": "digestive-control-s3",
+   "why": {
+    "correct": "Half of 560 kcal is 280 kcal. $\\frac{280}{130} = 2.2$ kcal per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        560,
+        2
+       ]
+      },
+      130
+     ]
+    },
+    "prob": false,
+    "unit": "kcal/min",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        560,
+        130
+       ]
+      },
+      "why": "Only half of the drink has left after 130 minutes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        130,
+        280
+       ]
+      },
+      "why": "That is minutes per kcal. Divide energy by time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-10",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The fruit drink has half the energy of the milkshake and leaves in about half the time. What does this suggest?",
+   "stimulus": "digestive-control-s3",
+   "options": [
+    "The stomach empties each liquid at the same number of mL per minute",
+    "The stomach is held to about 2 kcal per minute",
+    "Sugar waits in the stomach until its digestion is finished",
+    "Cold drinks stay longer than warm ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The duodenum senses nutrients and slows the stomach. That gives digestion time to keep up.",
+    "options": [
+     "The volumes were equal and the times were not.",
+     "Right: 140 kcal in 70 minutes and 280 kcal in 130 minutes are close to the same pace.",
+     "The fruit drink has sugar and it left faster.",
+     "Temperature was not measured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-11",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The volunteer adds oil to the fruit drink, with the volume kept at 500 mL. What do you predict for the time until half has left?",
+   "stimulus": "digestive-control-s3",
+   "options": [
+    "Shorter, because oil is slippery",
+    "The same, because the volume is the same",
+    "Zero, because oil floats on top",
+    "Longer, because fat adds energy and brings CCK"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More energy, and fat in particular, sends a stronger \"slow down\".",
+    "options": [
+     "Pace is set by messages from the duodenum, not by slipperiness.",
+     "Water and the milkshake had the same volume and very different times.",
+     "The drink still has to pass the exit gate.",
+     "Right: CCK slows the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-12",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gallbladder holds 36 mL of bile before a meal and 9 mL half an hour after CCK arrives. What percent of the bile was squeezed out?",
+   "why": {
+    "correct": "$36 - 9 = 27$ mL, and $\\frac{27}{36} \\times 100 = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        9
+       ]
+      },
+      36
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        36
+       ]
+      },
+      "why": "That is the share that stayed behind."
+     },
+     {
+      "value": 27,
+      "why": "That is the volume in mL. Divide it by the starting volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-13",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A meal of 660 kcal leaves the stomach at a steady 2.2 kcal per minute. Write the setup for the time in hours. Then give the number.",
+   "why": {
+    "correct": "$\\frac{660}{2.2} = 300$ minutes, and $\\frac{300}{60} = 5$ hours."
+   },
+   "setup": {
+    "answer": "660/2.2/60",
+    "mistakes": [
+     {
+      "expr": "660*2.2/60",
+      "why": "That multiplies by the pace. Divide the energy by the pace to get time."
+     },
+     {
+      "expr": "2.2*60/660",
+      "why": "Upside down: that is meals per hour. The energy goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         660,
+         2.2
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "unit": "h",
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-digestive-control-14",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe the feedback loop that protects the duodenum.",
+   "why": {
+    "correct": "The response removes its own cause. That is negative feedback."
+   },
+   "specific": {
+    "frame": "___ enters from the stomach. The duodenum releases secretin, and the pancreas sends ___. The pH goes ___, and secretin release falls.",
+    "slots": {
+     "a": {
+      "label": "What arrives",
+      "options": [
+       "Acid",
+       "Bile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bile comes from the liver and gallbladder."
+      }
+     },
+     "b": {
+      "label": "Response",
+      "options": [
+       "bicarbonate",
+       "pepsin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pepsin is from the stomach, and it needs acid."
+      }
+     },
+     "c": {
+      "label": "Change in pH",
+      "options": [
+       "up",
+       "down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Down means more acidic. Bicarbonate does the opposite."
+      }
+     }
+    },
+    "model": "Acid enters from the stomach. The duodenum releases secretin, and the pancreas sends bicarbonate. The pH goes up, and secretin release falls."
+   }
+  },
+  {
+   "id": "ntr-digestive-control-15",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which event belongs to the cephalic phase?",
+   "options": [
+    "Your mouth waters as you read a menu",
+    "CCK is released as fat reaches the duodenum",
+    "The stomach wall is stretched by a large meal",
+    "The colon takes back water overnight"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Cephalic\" means \"of the head\". This phase needs no food in the stomach.",
+    "options": [
+     "Right: thinking about food is enough to start it.",
+     "That happens much later, once chyme leaves the stomach.",
+     "That belongs to the stage when food is in the stomach.",
+     "That is long after the meal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-16",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does CCK do? Select all that apply.",
+   "options": [
+    "Raises acid release in the stomach",
+    "Makes the gallbladder squeeze",
+    "Cuts fat into fatty acids",
+    "Slows the emptying of the stomach"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Fat and protein in the small intestine set it off. It brings what they need and buys time.",
+    "options": [
+     "Not right: gastrin does that.",
+     "Right: its name means \"gallbladder mover\".",
+     "Not right: a hormone carries a message. Lipase cuts fat.",
+     "Right: this gives fat more time to be digested."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-control-17",
+   "unit": "digestion-absorption",
+   "topic": "digestive-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the enteric nervous system are right? Select all that apply.",
+   "options": [
+    "It can run gut movements without the brain",
+    "It lies in the spinal cord",
+    "It is a hormone",
+    "It stops working when the vagus nerve is quiet"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It has hundreds of millions of nerve cells and is sometimes called the second brain.",
+    "options": [
+     "Right: a piece of gut keeps squeezing even when it is cut off from the brain.",
+     "Not right: it lies in the wall of the gut.",
+     "Not right: it is a network of nerve cells.",
+     "Not right: the vagus can speed or slow it, but it works on its own."
+    ]
+   }
+  }
+ ]
+}

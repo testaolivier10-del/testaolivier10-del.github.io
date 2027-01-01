@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "neurons-glia-s1": {
+   "kind": "quantitative",
+   "title": "Stubbing a toe",
+   "text": "Two axons carry news of a stubbed toe up the leg to the spinal cord. Both are 0.90 meters long.",
+   "invented": true,
+   "table": {
+    "caption": "Two axons from the same toe (invented data for practice)",
+    "cols": [
+     "Axon",
+     "Covering",
+     "Speed (meters per second)"
+    ],
+    "rows": [
+     [
+      "Thin, bare axon",
+      "No myelin",
+      "1.2"
+     ],
+     [
+      "Thicker, covered axon",
+      "Some myelin",
+      "18"
+     ]
+    ]
+   }
+  },
+  "neurons-glia-s2": {
+   "kind": "quantitative",
+   "title": "Counting the cells of the brain",
+   "text": "In 2009 a team led by Frederico Azevedo turned the brains of adult men into a uniform liquid and counted the cell nuclei in small samples of it. The numbers are averages. \"Other cells\" are mostly glia.",
+   "source": "Azevedo and others, 2009, Journal of Comparative Neurology",
+   "table": {
+    "caption": "Average cell counts",
+    "cols": [
+     "Cell type",
+     "Billions in the whole brain"
+    ],
+    "rows": [
+     [
+      "Neurons",
+      "86.1"
+     ],
+     [
+      "Other cells",
+      "84.6"
+     ]
+    ]
+   }
+  },
+  "neurons-glia-s3": {
+   "kind": "quantitative",
+   "title": "When myelin is lost",
+   "text": "In multiple sclerosis the body's own defenses damage myelin. A clinic measured how long a signal took to travel from the eye to the back of the brain. Dee has multiple sclerosis. Marlow does not.",
+   "invented": true,
+   "table": {
+    "caption": "Travel time of a visual signal (invented data for practice)",
+    "cols": [
+     "Person",
+     "Right eye (ms)",
+     "Left eye (ms)"
+    ],
+    "rows": [
+     [
+      "Marlow",
+      "101",
+      "102"
+     ],
+     [
+      "Dee",
+      "103",
+      "139"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-neurons-glia-1",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of a neuron receives most of the signals that come from other cells?",
+   "options": [
+    "The axon terminals",
+    "The myelin sheath",
+    "The axon",
+    "The dendrites"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of a one-way route: dendrites, cell body, axon, axon terminals.",
+    "options": [
+     "These pass the signal on at the far end.",
+     "Myelin covers the axon and speeds up the signal. It receives nothing.",
+     "The axon carries the signal away, toward the next cell.",
+     "Right: their many branches give other cells a large surface to connect to."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-2",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does the signal in the covered axon take to reach the spinal cord, in milliseconds? (1 second is 1,000 milliseconds.)",
+   "stimulus": "neurons-glia-s1",
+   "why": {
+    "correct": "Time is distance divided by speed: $0.90 / 18 = 0.050$ seconds, which is 50 milliseconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.9,
+        18
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is in seconds. Multiply by 1,000 to get milliseconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-3",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does the signal in the bare axon take, in milliseconds?",
+   "stimulus": "neurons-glia-s1",
+   "why": {
+    "correct": "$0.90 / 1.2 = 0.75$ seconds, or 750 milliseconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.9,
+        1.2
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That is in seconds. Multiply by 1,000."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.2,
+          0.9
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "You divided speed by distance. Time is distance divided by speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-4",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which experience do these two axons explain best?",
+   "stimulus": "neurons-glia-s1",
+   "options": [
+    "The ache fades sooner in a tall person",
+    "The toe goes numb and then starts to hurt",
+    "The pain is felt in the spinal cord instead of the toe",
+    "A sharp pain comes first, and a dull ache follows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One injury, two messages, two arrival times.",
+    "options": [
+     "Height changes the travel time, not how long an ache lasts.",
+     "Both axons are sending signals. Nothing here blocks them.",
+     "The signals pass through the spinal cord, but we feel the pain in the toe.",
+     "Right: the fast axon delivers its message about 0.7 seconds before the slow one."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-5",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same two kinds of axon run from the shoulder, only 0.15 meters from the spinal cord. What happens to the gap between the two pains?",
+   "stimulus": "neurons-glia-s1",
+   "options": [
+    "It shrinks, because both trips are shorter",
+    "It reverses, and the ache comes first",
+    "It grows, because the shoulder is closer",
+    "It stays the same, because the speeds are the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The head start of a fast runner is small in a short race.",
+    "options": [
+     "Right: 125 milliseconds against about 8, a gap of roughly 0.12 seconds instead of 0.7.",
+     "The covered axon is faster at any distance.",
+     "A shorter trip leaves less time for the fast signal to pull ahead.",
+     "The speeds are the same, but the gap depends on distance too."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-6",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all the cells counted were neurons?",
+   "stimulus": "neurons-glia-s2",
+   "why": {
+    "correct": "$86.1 / (86.1 + 84.6) = 86.1 / 170.7 = 0.504$, or about 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      86.1,
+      {
+       "fn": "add",
+       "args": [
+        86.1,
+        84.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        84.6,
+        86.1
+       ]
+      },
+      "why": "You compared the other cells with the neurons. The whole is both numbers added together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-7",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 19% of the neurons sat in the folded outer layer of the brain. How many billion neurons is that?",
+   "stimulus": "neurons-glia-s2",
+   "why": {
+    "correct": "$0.19 \\times 86.1 = 16.4$ billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.19,
+      86.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.19,
+        {
+         "fn": "add",
+         "args": [
+          86.1,
+          84.6
+         ]
+        }
+       ]
+      },
+      "why": "That is 19% of all the cells. The 19% is a share of the neurons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-8",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A website says that glia outnumber neurons ten to one. What do these data say?",
+   "stimulus": "neurons-glia-s2",
+   "options": [
+    "Glia outnumber neurons, but by two to one",
+    "The question is open, since glia were not counted",
+    "Neurons outnumber glia by ten to one",
+    "The two kinds of cells are about equal in number"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The ten to one figure was repeated for decades before anyone counted carefully.",
+    "options": [
+     "The table shows slightly fewer other cells than neurons.",
+     "The other cells were counted, and most of them are glia.",
+     "That would leave about 9 billion other cells, not 84.6 billion.",
+     "Right: 84.6 billion against 86.1 billion, close to one to one."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-9",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature of the study should make you careful about applying the averages to all people?",
+   "stimulus": "neurons-glia-s2",
+   "options": [
+    "The numbers were given in billions",
+    "The brains came from adult men",
+    "The researchers counted cells instead of asking people",
+    "The team counted two kinds of cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask who was studied before you say who a result is about.",
+    "options": [
+     "The unit does not limit who the result describes.",
+     "Right: women, children and other groups were not in this sample, so their averages may differ.",
+     "Counting is what the question needs.",
+     "That is the comparison the study was built to make."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-10",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milliseconds longer does the signal from Dee's left eye take than the signal from Dee's right eye?",
+   "stimulus": "neurons-glia-s3",
+   "why": {
+    "correct": "$139 - 103 = 36$ milliseconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      139,
+      103
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        139,
+        102
+       ]
+      },
+      "why": "You compared Dee's left eye with Marlow's. The question compares Dee's two eyes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-11",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation of Dee's results?",
+   "stimulus": "neurons-glia-s3",
+   "options": [
+    "Dee was not paying attention to the test",
+    "Myelin is missing along both paths equally",
+    "The neurons from the left eye have died",
+    "Myelin is damaged on the path from the left eye"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lost myelin slows a signal or blocks it. Here it is slowed on one side.",
+    "options": [
+     "That should slow both eyes, not one.",
+     "The right eye is close to Marlow's times.",
+     "Then no signal would arrive from that eye.",
+     "Right: the signal still arrives, but late, and on one side."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-12",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is it useful that Dee's own right eye was tested as well?",
+   "stimulus": "neurons-glia-s3",
+   "options": [
+    "It proves that multiple sclerosis affects one eye at a time",
+    "It makes the left eye's signal travel at its usual speed",
+    "It is a comparison that shares Dee's age, health and effort",
+    "It removes the need for a person without the condition"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Comparing two sides of one person rules out many other explanations.",
+    "options": [
+     "One person's result cannot show what is typical.",
+     "Testing one eye does not change the other.",
+     "Right: whatever is true of Dee as a person applies to both eyes, so the difference points to the pathway.",
+     "Marlow still shows what typical times look like."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-13",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cook touches a hot pan and pulls away. Complete the statement.",
+   "why": {
+    "correct": "Sensory in, motor out, interneurons between."
+   },
+   "specific": {
+    "frame": "News of the heat travels toward the spinal cord in ___. The command to pull back travels to the arm muscles in ___. Cells that link the two inside the spinal cord are ___.",
+    "slots": {
+     "a": {
+      "label": "Incoming",
+      "options": [
+       "sensory neurons",
+       "motor neurons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Motor neurons carry commands outward, to muscles and glands."
+      }
+     },
+     "b": {
+      "label": "Outgoing",
+      "options": [
+       "motor neurons",
+       "sensory neurons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sensory neurons bring information in from the body."
+      }
+     },
+     "c": {
+      "label": "Between",
+      "options": [
+       "interneurons",
+       "glia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glia support neurons. They do not relay this kind of message."
+      }
+     }
+    },
+    "model": "News of the heat travels in sensory neurons, the command travels in motor neurons, and interneurons link the two."
+   }
+  },
+  {
+   "id": "ips-neurons-glia-14",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are jobs of glia? Select all that apply.",
+   "options": [
+    "Carrying commands from the brain to the leg muscles",
+    "Wrapping axons in myelin",
+    "Clearing away waste and damaged cells",
+    "Turning light into a signal in the eye"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Glia feed, insulate, clean and protect. They also help connections form and disappear.",
+    "options": [
+     "Motor neurons do this.",
+     "Right: certain glia form the sheath.",
+     "Right: some glia act as the cleaning and defense crew.",
+     "That is work for sense cells in the eye, not glia."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-15",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug in development blocks the axon terminals of motor neurons and touches nothing else. What would you expect? Select all that apply.",
+   "options": [
+    "Signals would travel backward to the brain",
+    "Touch on the skin would go unnoticed",
+    "Muscles would stop getting commands",
+    "The axons would lose their myelin"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Find the part, then ask which step of the route it handles.",
+    "options": [
+     "Blocking the exit does not turn the signal around.",
+     "Touch travels in sensory neurons, which are not affected.",
+     "Right: the signal reaches the end of the axon and goes no further.",
+     "The drug acts at the endings, not on the covering."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-16",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A neuron in the lower back sends an axon to a muscle in the foot. Which description fits it?",
+   "options": [
+    "A motor neuron with a very long axon",
+    "An interneuron with a very long axon",
+    "A glial cell with many dendrites",
+    "A sensory neuron with a short axon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Name a neuron by the direction of its message.",
+    "options": [
+     "Right: it carries a command outward, and the axon can be about a meter long.",
+     "Interneurons connect neurons inside the brain and spinal cord.",
+     "Glia do not send commands to muscles.",
+     "Sensory neurons carry information in, and this route is long."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurons-glia-17",
+   "unit": "brain-behavior",
+   "topic": "neurons-glia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An advertisement says, \"We use just 10% of our neurons. Our app wakes the rest.\" What is the strongest reason to doubt it?",
+   "options": [
+    "Apps are too new to have been studied",
+    "Glia do most of the thinking instead",
+    "Neurons are too small to be measured",
+    "Brain recordings show activity across the whole brain over a day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The number has no study behind it. Healthy tissue that did nothing would be a costly waste: the brain uses about a fifth of the body's energy at rest.",
+    "options": [
+     "Newness is not evidence for or against the 10% claim.",
+     "Glia matter, but that is not what the evidence against 10% shows.",
+     "They have been counted and recorded for decades.",
+     "Right: no large region sits unused, and damage almost anywhere has some effect."
+    ]
+   }
+  }
+ ]
+}

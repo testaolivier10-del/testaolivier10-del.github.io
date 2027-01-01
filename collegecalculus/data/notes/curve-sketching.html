@@ -1,0 +1,56 @@
+<p>By now you can find gaps, limits, turns and bends one at a time. Curve sketching puts them together. The goal is a picture in which each important feature is at the right place. It does not have to be beautiful.</p>
+
+<h2>Four arcs</h2>
+<p>Take a piece of a smooth graph on which neither $f'$ nor $f''$ changes its sign. It has one of just four shapes, the <b>four basic arcs</b>.</p>
+<figure id="fig-arcs" data-fig="curve-sketching-four-arcs"><figcaption>Two signs pick the arc.</figcaption></figure>
+<p>So a sketch is a row of arcs. The sign charts tell you which arc comes next, and a few exact points tell you where the joints are.</p>
+
+<h2>The plan</h2>
+<table class="compare">
+<thead><tr><th>Step</th><th>What to find</th></tr></thead>
+<tbody>
+<tr><th>1. Domain</th><td>inputs that are not allowed</td></tr>
+<tr><th>2. Symmetry</th><td>even, odd, or repeating. Half the work may be enough</td></tr>
+<tr><th>3. Intercepts</th><td>$f(0)$, and the roots if they are easy</td></tr>
+<tr><th>4. Asymptotes</th><td>limits at the gaps and at $\pm\infty$</td></tr>
+<tr><th>5. First derivative</th><td>sign chart, turns with their heights</td></tr>
+<tr><th>6. Second derivative</th><td>sign chart, inflection points with their heights</td></tr>
+<tr><th>7. Draw</th><td>asymptotes first, then the points, then the arcs</td></tr>
+</tbody>
+</table>
+<p>This is a <b>curve sketching plan</b>. Books order the steps a little differently. Skip a step if it is too hard to be worth it. Roots of a quintic, for example, can wait.</p>
+<div class="worked">
+<p><b>Worked problem: an even function.</b> Sketch $f(x) = \frac{x^2 - 4}{x^2 + 4}$.</p>
+<p><b>1. Domain:</b> all real numbers, since the bottom is at least 4.</p>
+<p><b>2. Symmetry:</b> $f(-x) = f(x)$, so the graph is a mirror image of itself in the $y$-axis.</p>
+<p><b>3. Intercepts:</b> $f(0) = -1$, and the roots are −2 and 2.</p>
+<p><b>4. Asymptotes:</b> no vertical ones. The limit on both sides is 1, so $y = 1$ is a horizontal asymptote.</p>
+<p><b>5. First derivative:</b> $f'(x) = \frac{16x}{(x^2 + 4)^2}$. Negative for $x \lt 0$, positive for $x \gt 0$. The minimum is $(0, -1)$.</p>
+<p><b>6. Second derivative:</b> $f''(x) = \frac{16(4 - 3x^2)}{(x^2 + 4)^3}$ is 0 at $x = \pm\frac{2}{\sqrt{3}} \approx \pm 1.15$. Positive between them, negative outside. Both inflection points have height $-\frac{1}{2}$.</p>
+<p><b>7. Draw:</b> from the left the graph comes down from just below the line $y = 1$ as a cap, changes to a cup at −1.15, reaches its bottom at $(0, -1)$, and mirrors all of this on the right.</p>
+</div>
+
+<h2>Slant asymptotes</h2>
+<p>Suppose the top of a quotient has a degree one higher than the bottom. Then the outputs grow without end, but in an orderly way: the graph gets close to a line that is not horizontal, a <b>slant asymptote</b>. Long division finds it. For example</p>
+<p>$$\frac{x^2 + 3}{x - 1} = x + 1 + \frac{4}{x - 1}$$</p>
+<p>Far out the last fraction is close to 0, so the graph runs along $y = x + 1$. For large positive $x$ the fraction is positive and the graph is a little above the line. For large negative $x$ it is a little below.</p>
+<div class="worked">
+<p><b>Worked problem: finish a sketch.</b> In the topic on the first derivative test we found that this function has a local maximum $(-1, -2)$ and a local minimum $(3, 6)$. Complete the picture.</p>
+<p><b>1. Domain and intercept:</b> $x \ne 1$, and $f(0) = -3$. The top $x^2 + 3$ is never 0, so the graph does not cross the $x$-axis.</p>
+<p><b>2. Asymptotes:</b> at $x = 1$ the top is 4 and the bottom changes its sign. The outputs go to $-\infty$ on the left of 1 and to $\infty$ on the right. The slant asymptote is $y = x + 1$.</p>
+<p><b>3. Second derivative:</b> from the divided form, $f'(x) = 1 - \frac{4}{(x - 1)^2}$ and $f''(x) = \frac{8}{(x - 1)^3}$. So the left branch is a cap and the right branch is a cup. There is no inflection point, since 1 is not in the domain.</p>
+</div>
+<figure id="fig-finished" data-fig="curve-sketching-finished"><figcaption>Two dashed lines, two turns, one intercept. That is all the sketch needs.</figcaption></figure>
+<p>Notice how much easier the second derivative was from the divided form. Rewriting before you differentiate pays off here again.</p>
+
+<h2>Let the facts check each other</h2>
+<p>The plan gives you more facts than you need, and that is useful. If a graph has to rise from $(1, 4)$ to $(3, 2)$, there is a mistake somewhere. If two neighboring turns are both maxima, you have missed a gap or a minimum between them. A calculator graph is a good last check, too. Draw first and compare afterward.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling each root of the bottom an asymptote.</b> If the factor cancels, there is a hole.</li>
+<li><b>Joining the graph across a vertical asymptote.</b> The branches are separate.</li>
+<li><b>Refusing to cross a horizontal asymptote.</b> A graph may do so in the middle.</li>
+<li><b>Marking a turn without its height.</b> Work out the output for each special input.</li>
+<li><b>Reading the slant asymptote off the leading terms.</b> Do the division, because the constant matters.</li>
+</ul>

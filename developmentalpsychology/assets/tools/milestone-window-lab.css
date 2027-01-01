@@ -1,0 +1,58 @@
+/* First Weeks Lab (developmentalpsychology/assets/tools/milestone-window-lab.js). OWNED BY THIS TOOL ONLY.
+   The picture keeps its colours in both themes; one colour per part, set in the script. */
+.mw-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .mw-stage{flex:1;}
+.mw-stage [hidden]{display:none !important;}
+.mw-scene{position:relative;flex:1 1 auto;min-height:470px;border-radius:18px;overflow:hidden;background:#F7EFE2;font-family:var(--font-ui);}
+.mw-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.mw-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.mw-bar{position:absolute;top:5px;right:8px;display:flex;gap:8px;z-index:3;}
+.mw-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.mw-b:hover{background:#EDF3F7;} .mw-b .tk2-i{width:18px;height:18px;} .mw-b.is-main{background:#22323F;border-color:#22323F;color:#fff;} .mw-b.is-main:hover{background:#34495A;} .mw-b[hidden]{display:none;}
+.mw-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.mw-b.is-on{background:#22323F;border-color:#22323F;color:#fff;} :root[data-theme="dark"] .mw-row .mw-b.is-on{background:#DCE7EE;border-color:#DCE7EE;color:#22323F;}
+/* the picture keeps its colours in both themes, and so does its knob */
+.mw-scene .tk2-drag{--cink:#2A2233;--white:#fff;--card:#fff;} :root[data-theme="dark"] .mw-scene .tk2-dot{background:#fff;} .mw-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(60,50,30,.6) 0 6px,transparent 6px 10px);}
+.mw-row{flex:none;display:flex;align-items:center;gap:10px;} .mw-row .mw-pre{flex:1 1 auto;} .mw-row .mw-bar{position:static;flex:none;box-shadow:none;} .mw-row .mw-b{box-shadow:none;}
+:root[data-theme="dark"] .mw-row .mw-b{border-color:#9FB0BC;}
+.mw-pre{flex:none;display:flex;flex-wrap:wrap;gap:8px;}
+.mw-p{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 15px/1 var(--font-ui);cursor:pointer;white-space:nowrap;} .mw-p:hover{background:var(--ctint);} .mw-p.is-on{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .mw-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .mw-short{display:none;}
+@keyframes mw-fade{from{opacity:.35;} to{opacity:1;}} .mw-scene.is-fade .mw-cv{animation:mw-fade .22s ease-out;}
+/* why, and the line that sends a real question to a clinician */
+.mw-why{flex:none;min-height:43px;} .mw-why .tk2-cause{min-height:0;}
+.mw-why .is-snap{--cz-ink:#2E6F4E;} .mw-why .is-film{--cz-ink:#B8651F;}
+:root[data-theme="dark"] .mw-why .is-snap{--cz-ink:#A9E6C4;} :root[data-theme="dark"] .mw-why .is-film{--cz-ink:#FFD6A8;}
+.mw-care{flex:none;margin:0;font:700 13px/1.4 var(--font-ui);color:var(--muted);}
+.mw-careref{padding:10px 12px;border-radius:10px;background:var(--ctint);}
+/* Test yourself */
+.mw-num{display:flex;flex-direction:column;gap:5px;} .mw-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.mw-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.mw-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .mw-num.is-no input{border-color:var(--bad);} .mw-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.mw-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.mw-q,.mw-form,.mw-msg,.mw-act{display:flex;flex-direction:column;gap:12px;}
+.mw-msg:empty,.mw-act:empty,.mw-sol:empty,.mw-q:empty,.mw-below:empty{display:none;}
+.mw-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.mw-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.mw-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.mw-op:hover{border-color:var(--cink);} .mw-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .mw-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.mw-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .mw-op input{color-scheme:dark;}
+.mw-op.is-no{border-color:var(--bad);} .mw-op.is-ok{border-color:var(--good);} .mw-op.is-off{opacity:.55;cursor:default;}
+.mw-below .tk2-ok-t{margin-top:4px;} .mw-below .mw-msg:has(.tk2-ok-t) ~ .mw-form .mw-ops{display:none;}
+.mw-check{align-self:flex-start;min-width:130px;} .mw-check[hidden]{display:none;}
+.mw-msg .tk2-ok-t{margin:0;}
+.mw-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.mw-act .tk2-btn{align-self:stretch;}
+.mw-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.mw-ref p{margin:0 0 10px;} .mw-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .mw-scene{min-height:440px;} }
+@media (min-width:641px) and (max-width:860px),(min-width:1000px) and (max-width:1280px){ .mw-long{display:none;} .mw-short{display:inline;} }
+@media (max-width:640px){
+  .mw-why{min-height:86px;} .mw-pre{gap:5px;flex-wrap:nowrap;} .mw-p{flex:1 1 auto;padding:0 4px;font-size:13px;min-width:44px;} .mw-long{display:none;} .mw-short{display:inline;}
+  .mw-bar{left:6px;right:6px;justify-content:space-between;} .mw-scene{border-radius:14px;min-height:0;} .mw-b{padding:0 10px;font-size:13.5px;}
+}
+@media (max-width:379px){ .ls-root .mw-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .mw-why .tk2-cause{gap:4px;} .mw-b{padding:0 8px;font-size:12.5px;gap:4px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root .mw-scene{min-height:0;flex:none;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .mw-stage > .tk2-head{display:none;} .mw-long{display:none;} .mw-short{display:inline;} .mw-p{padding:0 10px;} .mw-row .mw-pre{gap:5px;flex-wrap:nowrap;} .mw-row .mw-b{padding:0 10px;font-size:14px;} .mw-care{display:none;} }
+
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, which hides Check behind four answers. */
+@media (max-width: 999px){ .tk2-qs .ls-dock{ max-height: none; } }

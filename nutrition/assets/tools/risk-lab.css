@@ -1,0 +1,48 @@
+/* Risk Lab (nutrition/assets/tools/risk-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: orange gets it anyway, crimson is extra, teal is spared. */
+.rk-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .rk-stage{flex:1;}
+.rk-stage [hidden]{display:none !important;}
+.rk-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#7DBA5E;font-family:var(--font-ui);}
+.rk-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.rk-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.rk-bar{position:absolute;top:7px;left:12px;display:flex;gap:7px;z-index:3;} .rk-bar[hidden]{display:none;}
+.rk-chip,.rk-sel{min-height:44px;min-width:44px;padding:0 14px;margin:0;border:2px solid #5A6670;border-radius:999px;background:#fff;color:#22303A;font:900 14.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(30,30,20,.2);touch-action:manipulation;}
+.rk-sel{padding:0 10px 0 14px;color-scheme:light;max-width:60vw;} .rk-chip:hover{background:#EEF3F6;} .rk-chip[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;} .rk-chip:focus-visible,.rk-sel:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.rk-scene .tk2-drag{--white:#fff;--card:#fff;--cink:#1E3A5F;transition:none;} :root[data-theme="dark"] .rk-scene .tk2-dot{background:#fff;}
+.rk-scene .tk2-groove{visibility:hidden;/* the ruler is drawn: its scale is a log scale */}
+.rk-why{flex:none;min-height:52px;}
+.rk-why .is-any{--cz-ink:#A63C00;} .rk-why .is-ext{--cz-ink:#B3124A;} .rk-why .is-spa{--cz-ink:#0A6E7D;}
+:root[data-theme="dark"] .rk-why .is-any{--cz-ink:#FFB98A;} :root[data-theme="dark"] .rk-why .is-ext{--cz-ink:#FFA3BF;} :root[data-theme="dark"] .rk-why .is-spa{--cz-ink:#8FDDE8;}
+/* Test yourself */
+.rk-num{display:flex;flex-direction:column;gap:5px;} .rk-l{font:800 14px var(--font-ui);color:var(--ink);}
+.rk-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.rk-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.rk-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .rk-num.is-no input{border-color:var(--bad);} .rk-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.rk-q,.rk-form,.rk-msg,.rk-act{display:flex;flex-direction:column;gap:12px;}
+.rk-msg:empty,.rk-act:empty,.rk-sol:empty,.rk-q:empty,.rk-below:empty{display:none;}
+.rk-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.rk-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.rk-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.rk-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.rk-op:hover{border-color:var(--cink);} .rk-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .rk-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.rk-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .rk-op input{color-scheme:dark;}
+.rk-op.is-no{border-color:var(--bad);} .rk-op.is-ok{border-color:var(--good);} .rk-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.rk-below .tk2-ok-t{margin-top:4px;} .rk-below .rk-msg:has(.tk2-ok-t) ~ .rk-form .rk-ops{display:none;}
+.rk-check{align-self:flex-start;min-width:130px;} .rk-check[hidden]{display:none;}
+.rk-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .rk-msg .tk2-ok-t{margin:0;}
+.rk-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+/* rewrite the headline: a sentence with gaps, a tray of numbers */
+.rk-line{margin:0;font:700 17px/2.35 var(--font-ui);color:var(--ink);}
+.rk-gap,.rk-n{min-width:56px;min-height:44px;margin:0;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:900 17px/1 var(--font-ui);cursor:pointer;touch-action:manipulation;}
+.rk-gap{min-height:36px;border-style:dashed;vertical-align:middle;} .rk-gap.is-next{border-color:var(--cink);background:var(--ctint);} .rk-gap.is-no{border-color:var(--bad);border-style:solid;} .rk-gap.is-ok{border-color:var(--good);border-style:solid;}
+.rk-tray{display:flex;flex-wrap:wrap;gap:9px;} .rk-tray[hidden]{display:none;} .rk-n:hover:not(:disabled){border-color:var(--cink);} .rk-n:disabled{opacity:.35;cursor:default;} .rk-gap:focus-visible,.rk-n:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.rk-act .tk2-btn{align-self:stretch;} .rk-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.rk-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.rk-ref p{margin:0 0 10px;} .rk-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .rk-scene{min-height:430px;} }
+@media (max-width:640px){ .rk-scene{border-radius:14px;min-height:0;} .rk-bar{left:6px;} }
+@media (max-width:379px){ .rk-sel{font-size:13px;padding:0 4px 0 9px;max-width:150px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .rk-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

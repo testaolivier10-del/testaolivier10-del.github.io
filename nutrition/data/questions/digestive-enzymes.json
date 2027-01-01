@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "digestive-enzymes-s1": {
+   "kind": "quantitative",
+   "title": "Three unknown juices",
+   "text": "A student has three liquids, called K, L and M. Each is mixed with starch, protein and fat at body temperature and pH 7. The table shows how much was cut after 30 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "What each liquid can cut (invented data for practice)",
+    "cols": [
+     "Liquid",
+     "Starch cut (%)",
+     "Protein cut (%)",
+     "Fat cut (%)"
+    ],
+    "rows": [
+     [
+      "K",
+      "72",
+      "0",
+      "0"
+     ],
+     [
+      "L",
+      "65",
+      "70",
+      "18"
+     ],
+     [
+      "M",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "L and M together",
+      "66",
+      "69",
+      "81"
+     ]
+    ]
+   }
+  },
+  "digestive-enzymes-s2": {
+   "kind": "quantitative",
+   "title": "Two proteases and their favorite pH",
+   "text": "How fast two proteases cut the same protein. One is from the stomach and one from the pancreas. Values are percent of each enzyme's own best speed.",
+   "invented": true,
+   "table": {
+    "caption": "Speed at different pH (invented data for practice)",
+    "cols": [
+     "pH",
+     "Enzyme P",
+     "Enzyme Q"
+    ],
+    "rows": [
+     [
+      "2",
+      "100",
+      "0"
+     ],
+     [
+      "4",
+      "38",
+      "4"
+     ],
+     [
+      "6",
+      "3",
+      "47"
+     ],
+     [
+      "8",
+      "0",
+      "100"
+     ]
+    ]
+   }
+  },
+  "digestive-enzymes-s3": {
+   "kind": "quantitative",
+   "title": "How much enzyme is enough?",
+   "text": "Six groups of adults, sorted by how much lipase their pancreas releases. Everyone ate 100 g of fat a day, and the fat in the stool was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Lipase and fat in stool (invented data for practice)",
+    "cols": [
+     "Lipase released (% of typical)",
+     "Fat in stool (g per day)"
+    ],
+    "rows": [
+     [
+      "100",
+      "5"
+     ],
+     [
+      "50",
+      "5"
+     ],
+     [
+      "25",
+      "6"
+     ],
+     [
+      "10",
+      "8"
+     ],
+     [
+      "5",
+      "23"
+     ],
+     [
+      "2",
+      "41"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-digestive-enzymes-1",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the gallbladder do?",
+   "options": [
+    "Stores bile and makes it more concentrated",
+    "Makes bile from old red blood cells and fat",
+    "Makes the enzymes that cut starch and protein",
+    "Filters the blood that comes from the intestine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Made in the liver, kept in the gallbladder, used in the duodenum.",
+    "options": [
+     "Right: it squeezes the bile out when a meal with fat arrives.",
+     "The liver makes bile. The gallbladder keeps it.",
+     "That is work for the pancreas.",
+     "That is the liver."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-2",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which liquid could be saliva?",
+   "stimulus": "digestive-enzymes-s1",
+   "options": [
+    "L, because it cuts a great deal of starch",
+    "K",
+    "M, because it is mostly water",
+    "L and M together, because saliva is a mixture"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Saliva has plenty of amylase. That fits a liquid that acts on starch.",
+    "options": [
+     "It also cuts protein and fat, which saliva does not do to this degree.",
+     "Right: it cuts starch and nothing else, as the amylase in saliva does.",
+     "It does not cut starch.",
+     "The mix cuts protein and fat as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-3",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Liquid M cuts nothing by itself, but fat digestion rises from 18% to 81% when it is added to L. What is M?",
+   "stimulus": "digestive-enzymes-s1",
+   "options": [
+    "Stomach juice",
+    "A second lipase from the pancreas",
+    "Bile",
+    "Saliva from another person"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bile is a helper, not an enzyme. Alone it cuts no molecules.",
+    "options": [
+     "That would cut protein, and it works in acid.",
+     "A lipase would have cut some fat by itself.",
+     "Right: it breaks fat into tiny drops, and the lipase in L does the cutting.",
+     "Saliva would cut starch."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-4",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more fat was cut with L and M together than with L alone?",
+   "stimulus": "digestive-enzymes-s1",
+   "why": {
+    "correct": "$\\frac{81}{18} = 4.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      81,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That is the difference in percentage points. Divide instead."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        81
+       ]
+      },
+      "why": "Upside down: the mixture goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-5",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Liquid L is boiled, cooled and tested again with starch. What do you predict?",
+   "stimulus": "digestive-enzymes-s1",
+   "options": [
+    "It cuts more starch, because heat speeds up enzymes",
+    "It cuts the same amount, because it has cooled down",
+    "It cuts starch but no longer cuts protein",
+    "It cuts close to nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An enzyme works because of its shape. Boiling changes the shape, as it does in an egg.",
+    "options": [
+     "A little warmth does. Boiling ruins them.",
+     "The damage does not undo itself on cooling.",
+     "Boiling ruins all of its enzymes.",
+     "Right: enzymes are proteins, and boiling unfolds them for good."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-6",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which enzyme is pepsin?",
+   "stimulus": "digestive-enzymes-s2",
+   "options": [
+    "Enzyme P",
+    "Enzyme Q, because it is fastest at pH 8",
+    "Both, since they cut the same protein",
+    "Neither, because they stop at pH 5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the best pH with the place: stomach, strong acid.",
+    "options": [
+     "Right: it is fastest at pH 2, like the inside of the stomach.",
+     "The stomach is nowhere near pH 8. This one is from the pancreas.",
+     "Several proteases can cut one protein. They differ in where they work.",
+     "Both still work a little between pH 4 and 6."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-7",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Chyme at pH 2 enters the duodenum, and the juice there brings it to about pH 7. What happens to pepsin?",
+   "stimulus": "digestive-enzymes-s2",
+   "options": [
+    "It speeds up, because it now has more food",
+    "It turns into the enzyme of the pancreas",
+    "It nearly stops, and the pancreatic protease takes over",
+    "It keeps its pace until the protein has been cut into amino acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each protease has its own workplace. The change in pH hands the work over.",
+    "options": [
+     "Its speed at pH 6 is 3% and still falling.",
+     "One enzyme does not change into another.",
+     "Right: the table shows one falling as the other climbs.",
+     "Its pace depends on pH, and the pH has changed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-8",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The pancreas also releases bicarbonate, which neutralizes acid. What would you expect in a person whose pancreas releases too little of it?",
+   "stimulus": "digestive-enzymes-s2",
+   "options": [
+    "Pepsin would stop working inside the stomach",
+    "The pancreatic enzymes would work slowly",
+    "Bile would no longer be made by the liver",
+    "Starch digestion in the mouth would stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The enzymes may be there and still do little, because the conditions are wrong.",
+    "options": [
+     "The stomach stays acidic. The change is in the duodenum.",
+     "Right: in the table, enzyme Q reaches 4% of its best speed at pH 4.",
+     "The liver makes bile regardless of the pH in the duodenum.",
+     "The mouth comes before the pancreas and is not affected."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-9",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the fat eaten was taken in by the group that releases 5% of the typical amount?",
+   "stimulus": "digestive-enzymes-s3",
+   "why": {
+    "correct": "They ate 100 g and lost 23 g, so 77 g was taken in: 77%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        23
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is the share that was lost. Subtract it from what was eaten."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          100,
+          5
+         ]
+        },
+        100
+       ]
+      },
+      "why": "5 is the lipase, not the fat in the stool."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-10",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about the pancreas?",
+   "stimulus": "digestive-enzymes-s3",
+   "options": [
+    "Each drop in lipase brings an equal drop in fat digestion",
+    "Fat digestion in adults does not depend on lipase",
+    "A person with half of the lipase loses half of the fat",
+    "It makes far more lipase than a usual meal needs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A large reserve hides early damage. By the time fat shows up in the stool, much of the pancreas has stopped working.",
+    "options": [
+     "From 100% to 25% of the lipase, almost nothing changes.",
+     "Below 10% the loss of fat climbs steeply.",
+     "That group lost 5 g, the same as the group with full output.",
+     "Right: trouble starts only when about nine tenths is gone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-11",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more kcal a day does the 2% group lose in stool fat than the 100% group? Fat has 9 kcal per gram.",
+   "stimulus": "digestive-enzymes-s3",
+   "why": {
+    "correct": "$(41 - 5) \\times 9 = 324$ kcal a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        41,
+        5
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        41,
+        5
+       ]
+      },
+      "why": "That is the extra fat in grams. Multiply by 9 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        41,
+        9
+       ]
+      },
+      "why": "Everyone loses some fat. Subtract the 5 g of the 100% group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-12",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A drop of oil is broken into 1,000 equal small drops. Each small drop is 10 times narrower, so its surface is 100 times smaller. How many times larger is the total surface now?",
+   "why": {
+    "correct": "There are 1,000 drops, each with $\\frac{1}{100}$ of the old surface: $\\frac{1000}{100} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That counts the drops but forgets that each one is small."
+     },
+     {
+      "value": 100,
+      "why": "That is how much smaller the surface of one drop is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-13",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow a fatty meal in the duodenum.",
+   "why": {
+    "correct": "First more surface, then cutting."
+   },
+   "specific": {
+    "frame": "The liver made the ___, and the gallbladder squeezes it out. It breaks fat into tiny drops, which is called ___. Then ___ from the pancreas cuts fatty acids off the fat.",
+    "slots": {
+     "a": {
+      "label": "Liquid",
+      "options": [
+       "bile",
+       "pepsin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pepsin is an enzyme of the stomach."
+      }
+     },
+     "b": {
+      "label": "Process",
+      "options": [
+       "emulsification",
+       "hydrolysis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the cutting of molecules. Bile only divides the drops."
+      }
+     },
+     "c": {
+      "label": "Enzyme",
+      "options": [
+       "lipase",
+       "amylase",
+       "pepsin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Amylase cuts starch.",
+       "2": "Pepsin cuts protein, and it comes from the stomach."
+      }
+     }
+    },
+    "model": "The liver made the bile, and the gallbladder squeezes it out. It breaks fat into tiny drops, which is called emulsification. Then lipase from the pancreas cuts fatty acids off the fat."
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-14",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pepsin and the pancreatic proteases are released in an inactive form and switched on later. Why does that make sense?",
+   "options": [
+    "They would digest the cells that make them",
+    "They would use up the energy of the meal",
+    "They are too large to leave the cells that make them",
+    "They need to be cooled down before they can work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A tool that cuts protein is dangerous to carry around open. It is unlocked where the food is.",
+    "options": [
+     "Right: cells are built of protein too.",
+     "Enzymes do not use up the meal. They cut it.",
+     "The inactive form is in fact a little larger.",
+     "They work at body temperature."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-15",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label says: \"Contains amylase. Burns body fat.\" What is the best reply?",
+   "options": [
+    "It is right, because amylase cuts fat into fatty acids",
+    "It is right if the capsule is taken with a fatty meal",
+    "Amylase cuts starch in the gut, not fat in the body",
+    "It is wrong because the body makes no amylase of its own"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check two things in a claim about an enzyme: what it cuts, and where it works.",
+    "options": [
+     "Amylase cuts starch.",
+     "The meal makes no difference. The enzyme does not act on fat.",
+     "Right: wrong molecule and wrong place.",
+     "Saliva and pancreatic juice both contain it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-16",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which organs release digestive enzymes into the tract? Select all that apply.",
+   "options": [
+    "The liver",
+    "The pancreas",
+    "The gallbladder",
+    "The salivary glands"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Bile helps with fat, but it cuts nothing.",
+    "options": [
+     "Not right: its bile has no digestive enzymes.",
+     "Right: it sends amylase, lipase and proteases.",
+     "Not right: it stores bile.",
+     "Right: saliva brings amylase."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-enzymes-17",
+   "unit": "digestion-absorption",
+   "topic": "digestive-enzymes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about hydrolysis are right? Select all that apply.",
+   "options": [
+    "A water molecule is split at each cut",
+    "It joins small molecules into a large one",
+    "It happens in the mouth and nowhere else",
+    "It is what bile does to a drop of fat"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "\"Hydro\" is water and \"lysis\" is splitting.",
+    "options": [
+     "Right: its parts close the two new ends.",
+     "Not right: that is the reverse.",
+     "Not right: it goes on in the stomach and small intestine too.",
+     "Not right: bile divides drops without cutting molecules."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The comparison tests — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Does ∑ 1/(n² + √n) converge? The integral of 1/(x² + √x) is no fun. But look at the terms. Each one is a little smaller than 1/n² , and ∑ 1/n² converges.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/comparison-tests.html">
+<meta property="og:title" content="The comparison tests — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Does ∑ 1/(n² + √n) converge? The integral of 1/(x² + √x) is no fun. But look at the terms. Each one is a little smaller than 1/n² , and ∑ 1/n² converges.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/comparison-tests.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/comparison-tests.html#reading",
+      "name": "The comparison tests",
+      "url": "https://levlprep.com/collegecalculus/notes/comparison-tests.html",
+      "description": "Does ∑ 1/(n² + √n) converge? The integral of 1/(x² + √x) is no fun. But look at the terms. Each one is a little smaller than 1/n² , and ∑ 1/n² converges.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the comparison tests explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Convergence tests",
+          "item": "https://levlprep.com/collegecalculus/chapters/convergence-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The comparison tests: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/comparison-tests.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="comparison-tests" data-unit="convergence-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/convergence-tests.html">Convergence tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The comparison tests: notes</span></nav>
+<p class="issue">Chapter 17 <i></i> Topic 17.2</p>
+<h1 class="deck bk-title" id="r3Title">The comparison <span>tests</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=comparison-tests">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/comparison-tests.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="comparison-tests">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 17 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/sequences-series.html"><span class="bk-toc-n">16</span>Sequences and series</a>
+    <a class="bk-toc-chap" href="../chapters/convergence-tests.html"><span class="bk-toc-chap-n">17</span><span><b>Convergence tests</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="convergence-tests"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="integral-test-p-series"><a href="integral-test-p-series.html"><span class="bk-toc-n">17.1</span>The integral test and p-series</a></li><li class="current" data-toc-t="comparison-tests"><a href="#main" aria-current="page"><span class="bk-toc-n">17.2</span>The comparison tests</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-ceiling-or-a-floor">A ceiling or a floor</a><a href="#finding-the-benchmark">Finding the benchmark</a><a href="#when-the-inequality-is-awkward-take">When the inequality is awkward: take a quotient</a><a href="#which-of-the-two-and-how">Which of the two, and how to write it</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="alternating-series"><a href="alternating-series.html"><span class="bk-toc-n">17.3</span>Alternating series and their error</a></li><li data-toc-t="absolute-conditional"><a href="absolute-conditional.html"><span class="bk-toc-n">17.4</span>Absolute and conditional convergence</a></li><li data-toc-t="ratio-test"><a href="ratio-test.html"><span class="bk-toc-n">17.5</span>The ratio test</a></li><li data-toc-t="root-test"><a href="root-test.html"><span class="bk-toc-n">17.6</span>The root test</a></li><li data-toc-t="choosing-convergence-test"><a href="choosing-convergence-test.html"><span class="bk-toc-n">17.7</span>Choosing a convergence test</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/power-taylor-series.html"><span class="bk-toc-n">18</span>Power and Taylor series</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Does <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n^2 + \sqrt{n}}</annotation></semantics></math> converge? The integral of <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^2 + \sqrt{x}}</annotation></semantics></math> is no fun. But look at the terms. Each one is a little smaller than <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n^2}</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n^2}</annotation></semantics></math> converges. A sum of smaller positive numbers cannot get larger. So this <a class="gl" href="../notes/series-partial-sums.html" data-c="convergent-series">series converges</a> too, and we are done in two lines. With <a class="gl" href="../notes/improper-infinite-interval.html" data-c="improper-integral">improper integrals</a> you have used the same idea.</p>
+
+<h2 id="a-ceiling-or-a-floor">A ceiling or a floor</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> be the <a class="gl" href="../notes/series-partial-sums.html" data-c="infinite-series">series</a> you want to know about. Let <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> be one that you know, a <b><span class="gl" tabindex="0" data-c="benchmark-series">benchmark</span></b>. No terms may be negative. The <b><span class="gl" tabindex="0" data-c="direct-comparison-test">direct comparison test</span></b> says:</p>
+<ul>
+<li>If <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>≤</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_n \le b_n</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> converges, then <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> converges.</li>
+<li>If <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>≥</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_n \ge b_n</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> diverges, then <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> diverges.</li>
+</ul>
+<p>The proof is short. The partial sums of <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> rise. In the first case they stay below the sum of the benchmark, so they have a ceiling. In the second case they lie above partial sums without a ceiling. The inequality has to hold only from some place on.</p>
+<figure id="fig-floor"  class="ccl-figure"><div class="ccl-figimg" data-fig="comparison-tests-ceiling-floor"><img src="../figures/comparison-tests-ceiling-floor.svg" alt="Left: the green partial sums of 1 over n squared plus root n stay below the gray ones of 1 over n squared, which stay below pi squared over 6. Right: the orange partial sums lie above the gray ones of the harmonic series, which rise without end." width="640" height="506" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Partial sums for n up to 30. The gray dots belong to the benchmark, the colored ones to the series in question. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>benchmark converges</th><th>benchmark diverges</th></tr></thead>
+<tbody>
+<tr><th>your terms are smaller</th><td>yours converges</td><td>no information</td></tr>
+<tr><th>your terms are larger</th><td>no information</td><td>yours diverges</td></tr>
+</tbody>
+</table></div>
+<p>Two of the four fields are empty, and that is where most points get lost. "Smaller than something infinite" can be finite or infinite.</p>
+
+<h2 id="finding-the-benchmark">Finding the benchmark</h2>
+<p>Nearly always it is a <a class="gl" href="../notes/integral-test-p-series.html" data-c="p-series">p-series</a> or a <a class="gl" href="../notes/geometric-series.html" data-c="geometric-series">geometric series</a>. To find it, keep only the <b><span class="gl" tabindex="0" data-c="dominant-part-of-a-term">dominant part</span></b> on top and below, the part that grows fastest. In <math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow><msqrt><mrow><msup><mi>n</mi><mn>5</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{n^2 + 3}{\sqrt{n^5 + 1}}</annotation></semantics></math> these are <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mrow><mn>5</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n^{5/2}</annotation></semantics></math>, so the term behaves like <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>n</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n^{1/2}}</annotation></semantics></math>. You expect divergence. In <math class="ccl-m"><semantics><mrow><mfrac><msup><mn>5</mn><mi>n</mi></msup><mrow><msup><mn>8</mn><mi>n</mi></msup><mo>−</mo><msup><mn>3</mn><mi>n</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{5^n}{8^n - 3^n}</annotation></semantics></math> they are <math class="ccl-m"><semantics><mrow><msup><mn>5</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">5^n</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mn>8</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">8^n</annotation></semantics></math>, so you expect convergence. Now you know what you want to prove.</p>
+<p>Bounded parts such as <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\sin n</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\arctan n</annotation></semantics></math> are easy guests. <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>4</mn><mo>+</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>n</mi></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{4 + \sin n}{n^2}</annotation></semantics></math> is at most <math class="ccl-m"><semantics><mrow><mfrac><mn>5</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{5}{n^2}</annotation></semantics></math>. That is all you need.</p>
+<div class="worked">
+<p><b>Worked problem: repair an inequality.</b> Show that <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mi>n</mi><mrow><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=1}^\infty \frac{n}{n^3 + 8n + 1}</annotation></semantics></math> converges and that <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><msup><mi>n</mi><mn>2</mn></msup><mrow><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=1}^\infty \frac{n^2}{n^3 + 8n + 1}</annotation></semantics></math> diverges.</p>
+<p><b>1. First series:</b> behaves like <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n^2}</annotation></semantics></math>. A larger bottom makes a smaller fraction, so <math class="ccl-m"><semantics><mrow><mfrac><mi>n</mi><mrow><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>&lt;</mo><mfrac><mi>n</mi><msup><mi>n</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{n}{n^3 + 8n + 1} \lt \frac{n}{n^3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{n^2}</annotation></semantics></math>. Below a convergent series: it converges.</p>
+<p><b>2. Second series:</b> behaves like <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n}</annotation></semantics></math>. The same step gives <math class="ccl-m"><semantics><mrow><mo>&lt;</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\lt \frac{1}{n}</annotation></semantics></math>, and that is useless, because we need a floor.</p>
+<p><b>3. Find a floor:</b> for <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n \ge 1</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mn>8</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>≤</mo><mn>9</mn><msup><mi>n</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">8n + 1 \le 9n^3</annotation></semantics></math>. So the bottom is at most <math class="ccl-m"><semantics><mrow><mn>10</mn><msup><mi>n</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">10n^3</annotation></semantics></math>.</p>
+<p><b>4. Then</b> <math class="ccl-m"><semantics><mrow><mfrac><msup><mi>n</mi><mn>2</mn></msup><mrow><msup><mi>n</mi><mn>3</mn></msup><mo>+</mo><mn>8</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>≥</mo><mfrac><mn>1</mn><mrow><mn>10</mn><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{n^2}{n^3 + 8n + 1} \ge \frac{1}{10n}</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mrow><mn>10</mn><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{10n}</annotation></semantics></math> diverges. So the series diverges.</p>
+</div>
+
+<h2 id="when-the-inequality-is-awkward-take">When the inequality is awkward: take a quotient</h2>
+<p>Step 3 was a small trick. Often you can avoid tricks. For positive terms, look at</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><msub><mi>a</mi><mi>n</mi></msub><msub><mi>b</mi><mi>n</mi></msub></mfrac><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\lim_{n \to \infty} \frac{a_n}{b_n} = c</annotation></semantics></math></p>
+<p>If <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> is a positive finite number, then <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum a_n</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> both converge or both diverge. This is the <b><span class="gl" tabindex="0" data-c="limit-comparison-test-for-series">limit comparison test for series</span></b>. Why? Far out the quotient lies between <math class="ccl-m"><semantics><mrow><mfrac><mi>c</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{c}{2}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">2c</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_n</annotation></semantics></math> lies between <math class="ccl-m"><semantics><mrow><mfrac><mi>c</mi><mn>2</mn></mfrac><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\frac{c}{2}b_n</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>c</mi><mspace width="0.1667em"></mspace><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">2c\,b_n</annotation></semantics></math>, and these two are a floor and a ceiling that behave like <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math>.</p>
+<figure id="fig-quotient"  class="ccl-figure"><div class="ccl-figimg" data-fig="comparison-tests-quotient"><img src="../figures/comparison-tests-quotient.svg" alt="Forty dots. The quotient starts at 4, rises to about 4.6, and then falls slowly toward the dashed line at 3." width="640" height="454" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The quotient of (3n² + 5n)/(√(n⁷) + n) and 1/n^(3/2). It never has to be equal to its limit. It only has to settle there. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a minus sign below.</b> Does <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mrow><msqrt><mi>n</mi></msqrt><mo>+</mo><mn>3</mn></mrow><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=2}^\infty \frac{\sqrt{n} + 3}{2n^2 - n}</annotation></semantics></math> converge?</p>
+<p><b>1. Dominant parts:</b> <math class="ccl-m"><semantics><mrow><mfrac><msqrt><mi>n</mi></msqrt><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>n</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sqrt{n}}{2n^2} = \frac{1}{2n^{3/2}}</annotation></semantics></math>. Take <math class="ccl-m"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><mfrac><mn>1</mn><msup><mi>n</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">b_n = \frac{1}{n^{3/2}}</annotation></semantics></math>.</p>
+<p><b>2. Quotient:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><msqrt><mi>n</mi></msqrt><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><msup><mi>n</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{(\sqrt{n} + 3)\,n^{3/2}}{2n^2 - n}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mi>n</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mi>n</mi></mrow></mfrac><mo>→</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{n^2 + 3n^{3/2}}{2n^2 - n} \to \frac{1}{2}</annotation></semantics></math>.</p>
+<p><b>3. Benchmark:</b> <math class="ccl-m"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p = \frac{3}{2} \gt 1</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> converges.</p>
+<p><b>4. Conclusion:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math> is positive and finite, so the series converges as well.</p>
+</div>
+<p>What if the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> is 0 or infinity? If <math class="ccl-m"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c = 0</annotation></semantics></math>, your terms are much smaller than <math class="ccl-m"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">b_n</annotation></semantics></math>. This helps if <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> converges: then yours does too. If <math class="ccl-m"><semantics><mrow><mi>c</mi><mo>=</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">c = \infty</annotation></semantics></math>, your terms are much larger, and this helps if <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sum b_n</annotation></semantics></math> diverges. In the other cases choose a different benchmark. For <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>n</mi></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{\ln n}{n^2}</annotation></semantics></math>, the benchmark <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>n</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n^{3/2}}</annotation></semantics></math> works, because the <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a> is slower than <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n^{1/2}</annotation></semantics></math>.</p>
+
+<h2 id="which-of-the-two-and-how">Which of the two, and how to write it</h2>
+<p>Try the direct way first if the inequality is easy to see: a sine or a cosine that you can bound, or an extra positive part below that you can drop. Take the quotient if there are minus signs, roots of sums or many parts. Both ways lead to the same answer, and some classes prefer one of them.</p>
+<p>A full answer has three pieces: the benchmark, the reason why it converges or diverges, and the link between the two series. "By comparison" alone is not a proof. Write, for example: "Each term is at most <math class="ccl-m"><semantics><mrow><mfrac><mn>5</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{5}{n^2}</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>5</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{5}{n^2}</annotation></semantics></math> converges as 5 times a p-series with <math class="ccl-m"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p = 2</annotation></semantics></math>. So the series converges by direct comparison."</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using an empty field of the table.</b> Smaller than divergent, or larger than convergent, proves nothing.</li>
+<li><b>Turning the fraction the wrong way.</b> A larger bottom means a smaller term.</li>
+<li><b>Dropping only what you like.</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n^2 - n}</annotation></semantics></math> is <i>larger</i> than <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{n^2}</annotation></semantics></math>.</li>
+<li><b>Forgetting to name the benchmark and why it converges or diverges.</b> The comparison is only half of the proof.</li>
+<li><b>Using the tests with changing signs.</b> They need terms that are not negative.</li>
+<li><b>Taking <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> for the quotient of the sums.</b> It describes only the far terms.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:comparison-tests">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="integral-test-p-series.html"><span>&larr; Previous topic</span><b>The integral test and p-series</b></a><a class="tb-chapter-link next" href="alternating-series.html"><span>Next topic &rarr;</span><b>Alternating series and their error</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/comparison-tests.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:comparison-tests">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

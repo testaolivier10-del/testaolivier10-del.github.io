@@ -1,0 +1,197 @@
+{
+ "id": "frq-motivation-emotion-rope-bridge-class",
+ "type": "problem",
+ "points": 10,
+ "title": "Nerves on the climbing course",
+ "units": [
+  "motivation-emotion"
+ ],
+ "topics": [
+  "emotion-theories",
+  "emotion-regulation",
+  "motivation-theories"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two messages before the climb",
+  "invented": true,
+  "text": "At a climbing course, 90 beginners are about to cross a rope between two trees, 8 meters up. They are assigned at random to three groups. One group is told: \"A pounding heart helps your muscles. It means that you are ready.\" The second is told: \"Do not let anyone see that you are nervous.\" The third hears nothing special. Each person’s pulse is measured, and each rates their fear from 0 to 10. Observers who do not know the groups rate how frightened each person looks.",
+  "table": {
+   "caption": "Averages on the platform (invented data for practice)",
+   "cols": [
+    "Message",
+    "Pulse",
+    "Fear (own rating)",
+    "Looks frightened (observers)"
+   ],
+   "rows": [
+    [
+     "\"It means that you are ready\"",
+     "124",
+     "4.2",
+     "4.5"
+    ],
+    [
+     "\"Do not let anyone see it\"",
+     "131",
+     "6.4",
+     "3.1"
+    ],
+    [
+     "No message",
+     "125",
+     "6.3",
+     "6.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the strategy of emotion regulation that each of the two messages asks for.",
+   "rubric": [
+    {
+     "point": "First message: cognitive reappraisal.",
+     "accept": [
+      "reappraisal",
+      "rethinking the meaning",
+      "cognitive change"
+     ]
+    },
+    {
+     "point": "Second message: expressive suppression.",
+     "accept": [
+      "suppression",
+      "hiding the feeling",
+      "response modulation"
+     ]
+    }
+   ],
+   "sample": "The first message gives the pounding heart a new meaning, so it asks for cognitive reappraisal. The second asks people to hide what they feel, which is expressive suppression."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent was the fear in the first group lower than in the group without a message? Did the pulse differ as much?",
+   "rubric": [
+    {
+     "point": "(6.3 − 4.2)/6.3 = 33%.",
+     "accept": [
+      "about a third"
+     ]
+    },
+    {
+     "point": "The pulse was almost the same, 124 against 125.",
+     "accept": [
+      "no real difference in pulse"
+     ]
+    }
+   ],
+   "sample": "$(6.3 - 4.2)/6.3 = 0.33$, so fear was about 33% lower. The pulse hardly differed: 124 against 125 beats a minute.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         6.3,
+         4.2
+        ]
+       },
+       6.3
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 50,
+       "why": "You divided by the lower rating, 4.2. The question compares with the group without a message, 6.3."
+      },
+      {
+       "value": 2.1,
+       "why": "That is the difference in points. Divide it by 6.3."
+      }
+     ],
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain what the first and the third group together mean for the James-Lange theory and for the two-factor theory.",
+   "rubric": [
+    {
+     "point": "James-Lange: with nearly the same body state, the fear should be nearly the same. It was not, so this theory has trouble with the result.",
+     "accept": [
+      "same pulse but different fear speaks against James-Lange"
+     ]
+    },
+    {
+     "point": "Two-factor theory: the same arousal with another label can give another feeling, which fits.",
+     "accept": [
+      "the label changed",
+      "arousal plus label"
+     ]
+    }
+   ],
+   "sample": "The two groups had the same pulse and very different fear. If the feeling were just the sensing of the body, as James and Lange said, the fear should have been alike. The two-factor theory fits: the arousal was the same, and the message changed its label."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What did the second message achieve, and what did it not achieve? Use numbers.",
+   "rubric": [
+    {
+     "point": "It changed what others saw: 3.1 against 6.0.",
+     "accept": [
+      "they looked less frightened"
+     ]
+    },
+    {
+     "point": "It did not lower the fear (6.4 against 6.3), and the pulse was higher, not lower (131 against 125).",
+     "accept": [
+      "fear stayed the same",
+      "arousal rose"
+     ]
+    }
+   ],
+   "sample": "People looked calmer: observers gave 3.1 and not 6.0. Their fear was as high as without a message, 6.4 against 6.3, and their pulse was 6 beats higher."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The rope is a hard task for beginners. What does the Yerkes-Dodson law say about a trainer who tries to excite them even more? Add one caution about the law.",
+   "rubric": [
+    {
+     "point": "For a hard task the best level of arousal is rather low, and they are probably past it, so more excitement would hurt performance.",
+     "accept": [
+      "too much arousal for a hard task"
+     ]
+    },
+    {
+     "point": "Caution: the evidence in people is mixed, or the best level differs between persons.",
+     "accept": [
+      "it is a rule of thumb",
+      "it was first found in mice"
+     ]
+    }
+   ],
+   "sample": "Hard tasks go best at a fairly low level of arousal. With a pulse around 125 the beginners are likely above it, so more excitement would make things worse. The law is a rule of thumb, though: the evidence in people is mixed, and the best level differs between persons."
+  }
+ ]
+}

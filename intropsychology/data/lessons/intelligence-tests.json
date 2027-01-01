@@ -1,0 +1,71 @@
+{
+ "topic": "intelligence-tests",
+ "hook": "\"I have an IQ of 121.\" What does this person know about themselves now? Less than most people think, and more than nothing.",
+ "prereq": [
+  {
+   "q": "What does a z score of 1 mean?",
+   "options": [
+    "One standard deviation above the mean",
+    "One point above the mean",
+    "The top 1%"
+   ],
+   "correct": 0,
+   "why": "A z score counts standard deviations.",
+   "review": "describing-data-psych"
+  },
+  {
+   "q": "A measure gives the same result each time. What do we call this?",
+   "options": [
+    "Reliability",
+    "Validity",
+    "Replication"
+   ],
+   "correct": 0,
+   "why": "Validity asks a different question: does it measure the right thing?",
+   "review": "replication-open-science"
+  }
+ ],
+ "figure": {
+  "figure": "intelligence-curve",
+  "caption": "A score is a place on this curve, among people of the same age."
+ },
+ "chain": [
+  {
+   "cause": "A large norm group takes the test",
+   "effect": "we learn which scores are typical"
+  },
+  {
+   "cause": "The average is set at 100",
+   "effect": "each score shows a place among people of the same age"
+  },
+  {
+   "cause": "The test is given twice",
+   "effect": "close scores show that it is reliable"
+  },
+  {
+   "cause": "Scores are compared with later results",
+   "effect": "a clear link shows that it is valid for this purpose"
+  }
+ ],
+ "ideas": [
+  "IQ compares you with people of your age: mean 100, standard deviation 15.",
+  "Standardization needs equal rules and a representative norm group.",
+  "Reliability means consistent scores. Validity means that the test measures or predicts what it should.",
+  "Intellectual disability needs three things: low test scores, limits in daily skills, and a start before adulthood."
+ ],
+ "misconception": {
+  "wrong": "An IQ score is a fixed amount of intelligence, like height.",
+  "right": "It is a rank among people of the same age on one day, with an error of several points. Schooling and health can change it."
+ },
+ "check": [
+  "ips-intelligence-tests-2",
+  "ips-intelligence-tests-3",
+  "ips-intelligence-tests-4",
+  "ips-intelligence-tests-5",
+  "ips-intelligence-tests-7",
+  "ips-intelligence-tests-9",
+  "ips-intelligence-tests-10",
+  "ips-intelligence-tests-12"
+ ],
+ "summary": "An IQ score shows where a person stands among others of the same age. Good tests are standardized, reliable and valid for their purpose. Scores predict grades fairly well and much else less well. For intellectual disability, everyday skills and an early start count as well as the score."
+}

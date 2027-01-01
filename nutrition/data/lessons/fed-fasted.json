@@ -1,0 +1,71 @@
+{
+ "topic": "fed-fasted",
+ "hook": "You eat perhaps three times a day. Your cells need fuel every second. The trick that closes the gap runs all by itself: fill the stores, then live on them, and change over without a bump.",
+ "prereq": [
+  {
+   "q": "What does the liver do when glucagon rises?",
+   "options": [
+    "It releases glucose",
+    "It stores glucose",
+    "It makes insulin"
+   ],
+   "correct": 0,
+   "why": "Glucagon speaks to the liver.",
+   "review": "blood-glucose"
+  },
+  {
+   "q": "What does lipolysis release?",
+   "options": [
+    "Fatty acids and glycerol",
+    "Glucose",
+    "Amino acids"
+   ],
+   "correct": 0,
+   "why": "It takes triglyceride apart in fat cells.",
+   "review": "fat-metabolism"
+  }
+ ],
+ "figure": {
+  "figure": "fed-fasted-flows",
+  "caption": "Compare the arrows. Which organ gives out glucose on the left, and which on the right?"
+ },
+ "chain": [
+  {
+   "cause": "A meal comes in and insulin rises",
+   "effect": "cells burn glucose, and glycogen and fat are stored"
+  },
+  {
+   "cause": "Hours pass, insulin falls and glucagon rises",
+   "effect": "the liver releases glucose, and fat cells release fatty acids"
+  },
+  {
+   "cause": "Muscles burn fat",
+   "effect": "glucose is saved for the brain"
+  },
+  {
+   "cause": "Liver glycogen runs low",
+   "effect": "more glucose is made from amino acids, glycerol and lactate"
+  }
+ ],
+ "ideas": [
+  "<b>Fed state:</b> insulin high, glucose burned, stores filled.",
+  "<b>Fasted state:</b> insulin low, glucagon up, stores opened, fat burned.",
+  "The <b>RQ</b> tells the fuel: 1.0 for glucose, about 0.7 for fat.",
+  "The plan makes sense once you ask who needs glucose: the brain and the red blood cells."
+ ],
+ "misconception": {
+  "wrong": "After dinner, everything you eat turns into fat, since you do not burn it at night.",
+  "right": "The body uses energy all night. What counts is the total over days. The clock has a small effect at most."
+ },
+ "check": [
+  "ntr-fed-fasted-2",
+  "ntr-fed-fasted-3",
+  "ntr-fed-fasted-4",
+  "ntr-fed-fasted-8",
+  "ntr-fed-fasted-10",
+  "ntr-fed-fasted-12",
+  "ntr-fed-fasted-13",
+  "ntr-fed-fasted-16"
+ ],
+ "summary": "After a meal insulin is high, tissues burn glucose, and glycogen and fat are stored. Some hours later insulin falls and glucagon rises. The liver sends out glucose, fat cells send out fatty acids, and muscles burn fat, so that glucose is left for the brain. The respiratory quotient shows the change of fuel."
+}

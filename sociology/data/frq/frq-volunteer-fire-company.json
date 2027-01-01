@@ -1,0 +1,161 @@
+{
+ "id": "frq-volunteer-fire-company",
+ "type": "problem",
+ "points": 8,
+ "title": "The fire company that ran out of volunteers",
+ "units": [
+  "sociological-perspective"
+ ],
+ "topics": [
+  "sociological-imagination",
+  "what-sociology-is",
+  "sociology-origins",
+  "sociology-social-sciences"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Forty years in one town",
+  "invented": true,
+  "text": "In a small town the fire company has always been run by volunteers. At a town meeting, a retired chief says, \"Young people today just do not care about their neighbors.\" A student gathers these figures.",
+  "table": {
+   "caption": "One town in 1985 and 2025 (invented data for practice)",
+   "cols": [
+    "",
+    "1985",
+    "2025"
+   ],
+   "rows": [
+    [
+     "Adults aged 20 to 40",
+     "1,000",
+     "1,000"
+    ],
+    [
+     "Volunteers aged 20 to 40",
+     "60",
+     "15"
+    ],
+    [
+     "Adults aged 20 to 40 who work in the town",
+     "700",
+     "200"
+    ],
+    [
+     "Hours of training required",
+     "20",
+     "160"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the share of adults aged 20 to 40 who volunteered in each year. Then state the social pattern in one sentence that does not describe any single person.",
+   "rubric": [
+    {
+     "point": "6% in 1985 and 1.5% in 2025.",
+     "accept": [
+      "60/1,000 and 15/1,000 as percents",
+      "the share fell to a quarter"
+     ]
+    },
+    {
+     "point": "A sentence about the group: the share of young adults who volunteer fell to a quarter of what it was.",
+     "accept": [
+      "any wording that speaks of a share, a rate or \"less common\", not of \"each\" or \"every\" young person"
+     ]
+    }
+   ],
+   "sample": "The shares are $\\frac{60}{1000} = 6\\%$ and $\\frac{15}{1000} = 1.5\\%$. Volunteering for the fire company became much less common among adults aged 20 to 40: the share fell to a quarter of its 1985 level.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       15,
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 15,
+       "why": "That is the number of volunteers. Divide by the 1,000 adults and turn it into a percent."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Is the shortage better described as a personal trouble or a public issue? Use the idea and two figures from the table.",
+   "rubric": [
+    {
+     "point": "Public issue: many people are affected, and the likely causes lie in changed arrangements.",
+     "accept": [
+      "a cause shared by many, not a flaw of one person"
+     ]
+    },
+    {
+     "point": "Uses two changes in arrangement: far fewer work in the town (700 to 200), and required training rose (20 to 160 hours).",
+     "accept": [
+      "fewer can leave work for a fire nearby; eight times as much training"
+     ]
+    }
+   ],
+   "sample": "It is a public issue. The number of young adults did not change, but their situation did. Only 200 of them now work in the town, down from 700, so few are near when an alarm sounds. Training rose from 20 to 160 hours. These changes touch everyone of that age, whatever they feel about their neighbors."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The chief's explanation and the student's explanation can both be tested. Describe one comparison that would help to decide between them, and say what each explanation predicts.",
+   "rubric": [
+    {
+     "point": "A comparison in which the arrangement differs and the generation is the same, such as young adults who work in the town and those who commute.",
+     "accept": [
+      "towns with short and long training",
+      "nearby towns with many local jobs"
+     ]
+    },
+    {
+     "point": "Predictions that differ: if caring is the cause, both groups volunteer equally little; if the arrangement is the cause, those who work in the town volunteer more.",
+     "accept": [
+      "any pair of clearly different predictions"
+     ]
+    }
+   ],
+   "sample": "Compare young adults who work in the town with those who commute. They belong to the same generation. If young people simply do not care, both groups should volunteer equally rarely. If jobs far away are the obstacle, those who work in the town should volunteer much more often."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What would Durkheim notice about volunteering in 1985, and what would Weber want to know that the table leaves out?",
+   "rubric": [
+    {
+     "point": "Durkheim: volunteering was a social fact, a custom outside each person that pressed on them.",
+     "accept": [
+      "a new adult found the custom there and felt expected to join"
+     ]
+    },
+    {
+     "point": "Weber: what volunteering means to those who do it (verstehen), such as duty, friendship or pride.",
+     "accept": [
+      "the reasons and meaning for the volunteers"
+     ]
+    }
+   ],
+   "sample": "Durkheim would see a social fact: in 1985 a young adult found the custom of joining already there and felt pressed to follow it. Weber would ask what joining meant to the volunteers. For one it may have been a duty to neighbors, for another a place among friends. The table counts them and does not say."
+  }
+ ]
+}

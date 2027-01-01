@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work: pumping a liquid — Calculus Notes | LevlPrep</title>
+<meta name="description" content="To lift a stone of 100 newtons by 3 meters takes 300 joules. But what if you lift water out of a tank? The water near the top has a short way.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/work-pumping.html">
+<meta property="og:title" content="Work: pumping a liquid — Calculus Notes | LevlPrep">
+<meta property="og:description" content="To lift a stone of 100 newtons by 3 meters takes 300 joules. But what if you lift water out of a tank? The water near the top has a short way.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/work-pumping.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/work-pumping.html#reading",
+      "name": "Work: pumping a liquid",
+      "url": "https://levlprep.com/collegecalculus/notes/work-pumping.html",
+      "description": "To lift a stone of 100 newtons by 3 meters takes 300 joules. But what if you lift water out of a tank? The water near the top has a short way.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "work pumping a liquid explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Length, work and mass",
+          "item": "https://levlprep.com/collegecalculus/chapters/physical-applications.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Work: pumping a liquid: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/work-pumping.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="work-pumping" data-unit="physical-applications">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/physical-applications.html">Length, work and mass</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Work: pumping a liquid: notes</span></nav>
+<p class="issue">Chapter 12 <i></i> Topic 12.4</p>
+<h1 class="deck bk-title" id="r3Title">Work: pumping <span>a liquid</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=work-pumping">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/work-pumping.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="work-pumping">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 12 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/area-volume.html"><span class="bk-toc-n">11</span>Area and volume</a>
+    <a class="bk-toc-chap" href="../chapters/physical-applications.html"><span class="bk-toc-chap-n">12</span><span><b>Length, work and mass</b><small>6 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="physical-applications"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="arc-length"><a href="arc-length.html"><span class="bk-toc-n">12.1</span>Arc length</a></li><li data-toc-t="surface-area-revolution"><a href="surface-area-revolution.html"><span class="bk-toc-n">12.2</span>Surface area of revolution</a></li><li data-toc-t="work-springs-ropes"><a href="work-springs-ropes.html"><span class="bk-toc-n">12.3</span>Work: springs and ropes</a></li><li class="current" data-toc-t="work-pumping"><a href="#main" aria-current="page"><span class="bk-toc-n">12.4</span>Work: pumping a liquid</a><div class="bk-toc-onpage"><p>On this page</p><a href="#one-layer-at-a-time">One layer at a time</a><a href="#upright-walls">Upright walls</a><a href="#tanks-that-change-their-width">Tanks that change their width</a><a href="#where-to-put-the-zero">Where to put the zero</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="hydrostatic-force"><a href="hydrostatic-force.html"><span class="bk-toc-n">12.5</span>Hydrostatic force</a></li><li data-toc-t="center-of-mass"><a href="center-of-mass.html"><span class="bk-toc-n">12.6</span>Moments and center of mass</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/integration-techniques.html"><span class="bk-toc-n">13</span>Techniques of integration</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>To lift a stone of 100 newtons by 3 meters takes 300 joules. But what if you lift water out of a tank? The water near the top has a short way. The water at the bottom has a long one. There is no single distance. The way out is by now familiar: cut the water into pieces for which the distance is the same.</p>
+
+<h2 id="one-layer-at-a-time">One layer at a time</h2>
+<p>Cut the liquid into thin level <b>layers</b>. All of one layer lies at the same height, so all of it travels the same way. For the <b><span class="gl" tabindex="0" data-c="liquid-layer">layer of water</span></b> at the height <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> you need three things:</p>
+<ol>
+<li><b>Its volume:</b> area times thickness, <math class="ccl-m"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">A(y)\,\Delta y</annotation></semantics></math>.</li>
+<li><b>Its weight:</b> volume times the <b><span class="gl" tabindex="0" data-c="weight-density">weight density</span></b> <math class="ccl-m"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math>, the weight per cubic meter. Fresh water has <math class="ccl-m"><semantics><mrow><mi>w</mi><mo>≈</mo><mn>9800</mn></mrow><annotation encoding="application/x-tex">w \approx 9800</annotation></semantics></math> N/m³, or 62.4 lb/ft³. (Some books use 62.5, or round 9.8 to 10.)</li>
+<li><b>Its <span class="gl" tabindex="0" data-c="lifting-distance">lifting distance</span>:</b> from <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> up to the outlet, <math class="ccl-m"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(y)</annotation></semantics></math>.</li>
+</ol>
+<p>Weight times distance is the work for this layer. The integral adds them:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>w</mi><mo>⋅</mo><mi>A</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>D</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">W = \int_a^b w \cdot A(y) \cdot D(y)\,dy</annotation></semantics></math></p>
+<p>Here <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> are the lowest and the highest place where there is liquid. The outlet may be much higher. It appears in <math class="ccl-m"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(y)</annotation></semantics></math>, not in the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limits</a>.</p>
+<figure id="fig-cone"  class="ccl-figure"><div class="ccl-figimg" data-fig="work-pumping-cone"><img src="../figures/work-pumping-cone.svg" alt="A cone stands on its tip. It is 3 meters deep and 1.5 meters wide from the middle to the rim. One thin layer lies at the height y above the tip and has to be lifted by 3 minus y." width="640" height="458" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The height <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> tells you how wide the layer is. The rest of the way to the rim, <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">3 - y</annotation></semantics></math>, tells you how far it goes. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="upright-walls">Upright walls</h2>
+<div class="worked">
+<p><b>Worked problem: a rain barrel.</b> A round barrel has the radius 0.4 m and the height 1.2 m. The water stands 1 m high. How much work does it take to pump all of it over the rim?</p>
+<p><b>1. Axis:</b> let <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> be the height above the bottom. The water reaches from <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 1</annotation></semantics></math>.</p>
+<p><b>2. Layer:</b> the area is <math class="ccl-m"><semantics><mrow><mi>π</mi><mo>⋅</mo><msup><mn>0.4</mn><mn>2</mn></msup><mo>=</mo><mn>0.16</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi \cdot 0.4^2 = 0.16\pi</annotation></semantics></math>, for each <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>.</p>
+<p><b>3. Distance:</b> to the rim it is <math class="ccl-m"><semantics><mrow><mn>1.2</mn><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">1.2 - y</annotation></semantics></math>.</p>
+<p><b>4. Integrate:</b> <math class="ccl-m"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>9800</mn><mo>⋅</mo><mn>0.16</mn><mi>π</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy="false">(</mo><mn>1.2</mn><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">= 9800 \cdot 0.16\pi\int_0^1 (1.2 - y)\,dy</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1568</mn><mi>π</mi><mo stretchy="false">(</mo><mn>1.2</mn><mo>−</mo><mn>0.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 1568\pi(1.2 - 0.5)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>3450</mn></mrow><annotation encoding="application/x-tex">\approx 3450</annotation></semantics></math> J.</p>
+<p><b>5. Check:</b> the water weighs <math class="ccl-m"><semantics><mrow><mn>1568</mn><mi>π</mi><mo>≈</mo><mn>4926</mn></mrow><annotation encoding="application/x-tex">1568\pi \approx 4926</annotation></semantics></math> N. Its middle layer has to go up by 0.7 m. <math class="ccl-m"><semantics><mrow><mn>4926</mn><mo>⋅</mo><mn>0.7</mn><mo>≈</mo><mn>3450</mn></mrow><annotation encoding="application/x-tex">4926 \cdot 0.7 \approx 3450</annotation></semantics></math> J.</p>
+</div>
+<p>The check in step 5 works for tanks with upright walls: the work is the total weight times the way of the middle layer. The picture shows what lies behind it. The deep layers cost more, and the shallow ones cost less, in even steps.</p>
+<figure id="fig-layers"  class="ccl-figure"><div class="ccl-figimg" data-fig="work-pumping-layers"><img src="../figures/work-pumping-layers.svg" alt="Left: a tank with upright walls and five layers of the same size. Right: bars for the work. The bars grow from the top layer to the bottom layer in steps like 1, 3, 5, 7 and 9." width="640" height="429" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Five layers of the same size. From top to bottom the work grows like 1, 3, 5, 7, 9. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="tanks-that-change-their-width">Tanks that change their width</h2>
+<p>For a cone, a ball or a trough the area depends on the height. Find it with the picture of the tank: <a class="gl" href="../notes/related-rates.html" data-c="similar-triangles">similar triangles</a> for a cone, the equation of a circle for a ball.</p>
+<div class="worked">
+<p><b>Worked problem: a trough with slanted walls.</b> A trough is 5 m long. Its ends are triangles, 2 m wide at the top and 1 m deep, with the tip down. It is full of water. How much work does it take to pump the water over the rim?</p>
+<p><b>1. Width:</b> at the height <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> above the tip the width grows in step with <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and is 2 at <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 1</annotation></semantics></math>. So it is <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">2y</annotation></semantics></math>.</p>
+<p><b>2. Layer:</b> a rectangle with the area <math class="ccl-m"><semantics><mrow><mn>5</mn><mo>⋅</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>10</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">5 \cdot 2y = 10y</annotation></semantics></math>.</p>
+<p><b>3. Distance:</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">1 - y</annotation></semantics></math>.</p>
+<p><b>4. Integrate:</b> <math class="ccl-m"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>9800</mn><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mn>10</mn><mi>y</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">= 9800\int_0^1 10y(1 - y)\,dy</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>98000</mn><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= 98000\left(\frac{1}{2} - \frac{1}{3}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>16</mn><mo>,</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">\approx 16{,}300</annotation></semantics></math> J.</p>
+</div>
+
+<h2 id="where-to-put-the-zero">Where to put the zero</h2>
+<p>You are free to choose. Measured from the bottom, a cone or a trough has a simple width, and the distance is a difference. Measured down from the rim, the distance is simply the depth <math class="ccl-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math>, and the width gets a little harder. Both lead to the same number. Choose once, write it down, and stay with it.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Tank (rim at the top, depth <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>)</th><th><math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> from the bottom</th><th><math class="ccl-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math> from the rim</th></tr></thead>
+<tbody>
+<tr><th>Way to the rim</th><td><math class="ccl-m"><semantics><mrow><mi>h</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">h - y</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></td></tr>
+<tr><th>Way to an outlet 1 m above the rim</th><td><math class="ccl-m"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">h + 1 - y</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>z</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z + 1</annotation></semantics></math></td></tr>
+<tr><th>Cone, tip down, radius <math class="ccl-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> at the rim</th><td>radius <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>R</mi><mi>y</mi></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{Ry}{h}</annotation></semantics></math></td><td>radius <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{R(h - z)}{h}</annotation></semantics></math></td></tr>
+<tr><th>Half ball, radius <math class="ccl-m"><semantics><mrow><mi>R</mi><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">R = h</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><mo stretchy="false">(</mo><mi>R</mi><mo>−</mo><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2 = R^2 - (R - y)^2</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2 = R^2 - z^2</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>If a tank is filled instead of emptied, the idea is the same. Each layer comes from the source and stops at its place in the tank.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two lengths.</b> The height <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> gives the width of the layer. The distance to the outlet gives the way. They are different, except by chance.</li>
+<li><b>Limits up to the outlet.</b> Where there is no liquid, there is nothing to lift.</li>
+<li><b>Mass density without <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math>.</b> 1000 kg/m³ is a mass density. Multiply by 9.8 m/s² to get 9800 N/m³. In pounds and feet the 62.4 is already a weight.</li>
+<li><b>One distance for all.</b> The total weight times the full depth is too much, because only the lowest layer goes that far.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:work-pumping">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="work-springs-ropes.html"><span>&larr; Previous topic</span><b>Work: springs and ropes</b></a><a class="tb-chapter-link next" href="hydrostatic-force.html"><span>Next topic &rarr;</span><b>Hydrostatic force</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/work-pumping.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:work-pumping">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

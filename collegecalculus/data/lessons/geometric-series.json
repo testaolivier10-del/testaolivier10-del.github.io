@@ -1,0 +1,72 @@
+{
+ "topic": "geometric-series",
+ "hook": "Give a kitchen door a push. It swings through 90 degrees, then back through 72, then through 58, each time 80% of the last swing. How far does it turn in all? You can answer with one division, because each swing is a copy of the last one, only smaller.",
+ "prereq": [
+  {
+   "q": "What is $\\lim_{n \\to \\infty} 0.8^n$?",
+   "options": [
+    "0",
+    "1",
+    "0.8"
+   ],
+   "correct": 0,
+   "why": "The powers of a number between $-1$ and 1 shrink to 0.",
+   "review": "sequences"
+  },
+  {
+   "q": "What is the sum of a series?",
+   "options": [
+    "The limit of its partial sums",
+    "The limit of its terms",
+    "Its last term"
+   ],
+   "correct": 0,
+   "why": "Add the first $n$ terms, then let $n$ grow.",
+   "review": "series-partial-sums"
+  }
+ ],
+ "figure": {
+  "figure": "geometric-series-door",
+  "caption": "Swings of 90°, 72°, 57.6° and so on. All of them together make 450°."
+ },
+ "chain": [
+  {
+   "cause": "Each term is r times the last one",
+   "effect": "a geometric series"
+  },
+  {
+   "cause": "Multiply the sum by r and subtract",
+   "effect": "all middle terms cancel"
+  },
+  {
+   "cause": "What is left is a − arⁿ",
+   "effect": "a formula for the partial sums"
+  },
+  {
+   "cause": "If r is between −1 and 1, the power vanishes",
+   "effect": "the sum is a/(1 − r)"
+  }
+ ],
+ "ideas": [
+  "$\\sum_{n=0}^{\\infty} ar^n = \\frac{a}{1 - r}$ for $-1 \\lt r \\lt 1$. Otherwise the series diverges (if $a \\ne 0$).",
+  "Say it in words: first term over one minus ratio. Then the start of the index cannot fool you.",
+  "The first $n$ terms: $a\\frac{1 - r^n}{1 - r}$.",
+  "Find $r$ by dividing a term by the one before it. If the quotient depends on $n$, the series is not geometric.",
+  "A repeating decimal is a geometric series, so it is a fraction."
+ ],
+ "misconception": {
+  "wrong": "$\\sum_{n=1}^{\\infty} \\left(\\frac{1}{3}\\right)^n = \\frac{1}{1 - 1/3} = \\frac{3}{2}$.",
+  "right": "The first term is $\\frac{1}{3}$ and not 1, because $n$ starts at 1. So the sum is $\\frac{1/3}{2/3} = \\frac{1}{2}$."
+ },
+ "check": [
+  "ccl-geometric-series-9",
+  "ccl-geometric-series-1",
+  "ccl-geometric-series-2",
+  "ccl-geometric-series-3",
+  "ccl-geometric-series-4",
+  "ccl-geometric-series-11",
+  "ccl-geometric-series-12",
+  "ccl-geometric-series-15"
+ ],
+ "summary": "A geometric series multiplies by the same number r from term to term. It converges exactly when r lies between −1 and 1, and then its sum is the first term divided by 1 − r. For the first n terms there is a formula too. Watch where the index starts, bring all powers into the form r to the n, and check the size of r before you use the formula."
+}

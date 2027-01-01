@@ -12,10 +12,11 @@ class Topic:
     def put(s, rel, o):
         p = f'{s.c}/data/{rel}'; os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, 'w').write(rep(o) if isinstance(o, str) else json.dumps(rep(o), ensure_ascii=False, indent=1) + '\n')
-    def set(s, title, text, cols=None, rows=None, caption=None, source=None, kind='quantitative', figure=None):
+    def set(s, title, text, cols=None, rows=None, caption=None, source=None, kind='quantitative', figure=None, passage=None):
         k = f'{s.t}-s{len(s.stims) + 1}'; d = dict(kind=kind, title=title, text=text); d.update(source=source) if source else d.update(invented=True)
         if cols: d['table'] = dict(caption=(caption or title) + ('' if source else ' (invented data for practice)'), cols=cols, rows=rows)
         if figure: d['figure'] = figure
+        if passage: d['passage'] = passage   # kind='text': our own words, source='Invented passage for practice' or the document it summarizes
         s.stims[k] = d; s.cur = k
     def alone(s): s.cur = None
     def _add(s, type, p, level, diff, q, **k):
@@ -26,6 +27,8 @@ class Topic:
     def many(s, p, level, diff, q, keys, opts, why): s._add('multi', p, level, diff, q + ' Select all that apply.', options=[o[0] for o in opts], correct=keys, why=dict(correct=why, options=[o[1] for o in opts]))
     def _m(s, ms): return [({'from': a} if isinstance(a, dict) else {'value': a}) | {'why': w} for a, w in ms]
     def num(s, p, level, diff, q, recipe, why, mistakes=(), **n): s._add('numeric', p, level, diff, q, why=dict(correct=why), numeric={'from': recipe, 'prob': False, **n, 'mistakes': s._m(mistakes)})
+    def expr(s, p, level, diff, q, answer, why, mistakes=(), **e):   # Calculus only: lhs="f'(x) =", vars=['x'], domain=[0.5, 3], mode='constant' for + C
+        s._add('expr', p, level, diff, q, why=dict(correct=why), expr=dict(answer=answer, **e, mistakes=[dict(expr=a, why=w) for a, w in mistakes]))
     def setup(s, p, level, diff, q, expr, recipe, why, mistakes=(), units=None, **n):
         d = dict(answer=expr, mistakes=[dict(expr=a, why=w) for a, w in mistakes], then={'from': recipe, 'prob': False, **n})
         if units: d['units'] = units

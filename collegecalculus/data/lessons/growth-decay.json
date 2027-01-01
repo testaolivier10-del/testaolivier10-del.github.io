@@ -1,0 +1,71 @@
+{
+ "topic": "growth-decay",
+ "hook": "A hospital in the morning orders four times as much of a tracer as the noon scan needs. That is no waste. The stuff decays on the way, and it always loses half in the same time. The math of this delivery is the same as that of a growing savings account, with one sign changed.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $5e^{3t}$?",
+   "options": [
+    "$15e^{3t}$",
+    "$5e^{3t}$",
+    "$15te^{3t - 1}$"
+   ],
+   "correct": 0,
+   "why": "The chain rule brings down the 3.",
+   "review": "chain-rule"
+  },
+  {
+   "q": "Solve $e^{4k} = 7$.",
+   "options": [
+    "$k = \\frac{\\ln 7}{4}$",
+    "$k = \\ln\\frac{7}{4}$",
+    "$k = \\frac{7}{4e}$"
+   ],
+   "correct": 0,
+   "why": "Take the natural logarithm of both sides, then divide by 4.",
+   "review": "exponentials-logs"
+  }
+ ],
+ "figure": {
+  "figure": "growth-decay-tracer",
+  "caption": "Equal times, equal factors: each 110 minutes leave half of what was there."
+ },
+ "chain": [
+  {
+   "cause": "The rate is proportional to the amount",
+   "effect": "$\\frac{dy}{dt} = ky$"
+  },
+  {
+   "cause": "The function is its own derivative up to a factor",
+   "effect": "$y = y_0e^{kt}$"
+  },
+  {
+   "cause": "Equal times pass",
+   "effect": "the amount changes by equal factors"
+  },
+  {
+   "cause": "The factor is 2 or one half",
+   "effect": "the time is $\\frac{\\ln 2}{|k|}$"
+  }
+ ],
+ "ideas": [
+  "$y' = ky$ means $y = y_0e^{kt}$.",
+  "$k = \\frac{y'}{y}$ is the relative rate of change: positive for growth, negative for decay.",
+  "Doubling time or half-life: $\\frac{\\ln 2}{|k|}$, from any starting moment.",
+  "Continuous compounding: $A = Pe^{rt}$."
+ ],
+ "misconception": {
+  "wrong": "If half is gone after 110 minutes, all is gone after 220 minutes.",
+  "right": "After 220 minutes half of the half is left: 25%. The loss is a share of what is there, so it gets smaller with time."
+ },
+ "check": [
+  "ccl-growth-decay-9",
+  "ccl-growth-decay-10",
+  "ccl-growth-decay-1",
+  "ccl-growth-decay-2",
+  "ccl-growth-decay-3",
+  "ccl-growth-decay-5",
+  "ccl-growth-decay-6",
+  "ccl-growth-decay-11"
+ ],
+ "summary": "When a rate is proportional to the amount, $y' = ky$, the amount is $y_0e^{kt}$. In equal times it changes by equal factors, so it has a fixed doubling time or half-life, $\\frac{\\ln 2}{|k|}$. Use one known value to find $k$, and remember that real growth runs into limits."
+}

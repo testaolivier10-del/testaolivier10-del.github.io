@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "class-united-states-s1": {
+   "kind": "quantitative",
+   "title": "Who is in the middle?",
+   "text": "The Pew Research Center sorts people in the United States by household income, adjusted for household size. The middle runs from two-thirds of the median to twice the median. The shares for 1971 add to 99 because of rounding.",
+   "source": "Pew Research Center, The State of the American Middle Class, May 31, 2024",
+   "table": {
+    "caption": "Share of people and share of all household income in each tier",
+    "cols": [
+     "Income tier",
+     "People, 1971",
+     "People, 2023",
+     "All income, 1970",
+     "All income, 2022"
+    ],
+    "rows": [
+     [
+      "Lower",
+      "27%",
+      "30%",
+      "10%",
+      "8%"
+     ],
+     [
+      "Middle",
+      "61%",
+      "51%",
+      "62%",
+      "43%"
+     ],
+     [
+      "Upper",
+      "11%",
+      "19%",
+      "29%",
+      "48%"
+     ]
+    ]
+   }
+  },
+  "class-united-states-s2": {
+   "kind": "text",
+   "title": "Four households on Alder Road",
+   "text": "A student describes four homes in one small city.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Home 1.</b> Two retired sisters live from the rents of nine buildings that their grandfather bought. Neither has had a paid job.<br><b>Home 2.</b> She is a pharmacist, he runs the city's water department. Both have master's degrees. They save for college and worry about the mortgage.<br><b>Home 3.</b> He repairs elevators and is in a union. She answers phones at a dental office. With overtime they earn more than some teachers.<br><b>Home 4.</b> He stocks shelves at night, and she cleans rooms at a motel. Their hours change each week. They have moved three times in four years."
+  },
+  "class-united-states-s3": {
+   "kind": "quantitative",
+   "title": "Whose signature is on the watch?",
+   "text": "A shop asks 160 buyers of the same expensive watch why they chose it. They are sorted by how long their family has been rich.",
+   "invented": true,
+   "table": {
+    "caption": "Reasons for buying a watch (invented data for practice)",
+    "cols": [
+     "Buyers",
+     "Number",
+     "\"So that people notice it\"",
+     "\"It was my grandfather's brand\""
+    ],
+    "rows": [
+     [
+      "Rich for one generation",
+      "100",
+      "62",
+      "8"
+     ],
+     [
+      "Rich for three or more",
+      "60",
+      "12",
+      "33"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-class-united-states-1",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What mainly sets the upper class apart from the upper-middle class?",
+   "options": [
+    "Having finished a university degree",
+    "Working longer hours than other people in the same town do",
+    "Living in a large city on one of the coasts",
+    "Living from what they own, not from a salary"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The line is fuzzy, and most models draw it at large wealth: firms, land, shares.",
+    "options": [
+     "Most of the upper-middle class have one too.",
+     "Hours of work do not mark this line.",
+     "Both classes are found in many places.",
+     "Right: a surgeon has a high income, but it stops when the surgeon stops working."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-2",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share of people in the middle tier fall from 1971 to 2023?",
+   "stimulus": "class-united-states-s1",
+   "why": {
+    "correct": "$61 - 51 = 10$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      61,
+      51
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "That is the fall in the middle's share of income, 62 minus 43."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        61
+       ]
+      },
+      "why": "That is the fall as a percent of 61. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-3",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where did the people who are missing from the middle go?",
+   "stimulus": "class-united-states-s1",
+   "options": [
+    "Mostly down: the lower tier grew the most",
+    "Mostly up: upper gained 8 points, lower 3",
+    "Half up and half down, in equal parts",
+    "Nowhere, since the shares have stayed the same since 1971"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"The middle is shrinking\" is true, and it does not mean that everyone who left it became poorer.",
+    "options": [
+     "It grew by 3 points, and the upper tier by 8.",
+     "Right: 19 minus 11 is 8, and 30 minus 27 is 3.",
+     "8 points against 3 is far from equal.",
+     "The middle fell from 61% to 51%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-4",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare people with income. Which statement is right for the most recent years in the table?",
+   "stimulus": "class-united-states-s1",
+   "options": [
+    "The upper tier has 19% of the people and 48% of the income",
+    "The middle tier has half of the people and more than half of the income",
+    "The lower tier has 30% of the people and 30% of the income",
+    "The three tiers each have about a third of the income"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Divide the share of income by the share of people. A result above 1 means more than an even share.",
+    "options": [
+     "Right: so its members receive about two and a half times their share by number.",
+     "It has 51% of the people and 43% of the income.",
+     "Its share of the income is 8%.",
+     "The shares are 8%, 43% and 48%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-5",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone says, \"Pew shows that 51% of Americans are middle class.\" What should you add?",
+   "stimulus": "class-united-states-s1",
+   "options": [
+    "That the figure is false, since more people call themselves middle class",
+    "That the study left out people who live in the South",
+    "That Pew asked people which class they belong to",
+    "That this is an income tier, one way to define the middle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a 2024 Gallup poll, 54% called themselves middle or upper-middle class.",
+    "options": [
+     "People's own labels measure something else. Neither figure is false.",
+     "It covers the country.",
+     "This study sorted households by income.",
+     "Right: it leaves out jobs, schooling, wealth and how people see themselves."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-6",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which home fits the usual description of the upper-middle class?",
+   "stimulus": "class-united-states-s2",
+   "options": [
+    "Home 1",
+    "Home 3",
+    "Home 2",
+    "Home 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many models of class in the United States start from two questions: where does the money come from, and how much say do you have at work?",
+    "options": [
+     "The sisters live from property, which points to the upper class.",
+     "Skilled manual work and routine office work are usually placed in the working class.",
+     "Right: professional and managerial jobs, high schooling, and a life built on salaries.",
+     "Low-paid work with changing hours is usually placed near the bottom."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-7",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The motel cleaner and the receptionist both work in fields staffed mostly by women, with modest pay. What are such jobs often called?",
+   "stimulus": "class-united-states-s2",
+   "options": [
+    "Blue-collar jobs",
+    "Pink-collar jobs",
+    "Management jobs",
+    "Jobs of the old money"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The three collars are a rough sorting. Many jobs, such as nursing, cross the lines.",
+    "options": [
+     "That is the term for manual work such as repair or building.",
+     "Right: the term dates from the 1970s and names service and care jobs held mostly by women.",
+     "Managers direct the work of others, and neither woman does so here.",
+     "Old money refers to inherited wealth."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-8",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Home 3 may earn as much as a teacher's household. Why would many sociologists still place the two in different classes?",
+   "stimulus": "class-united-states-s2",
+   "options": [
+    "Their jobs differ in schooling, control and security",
+    "The elevator repairer belongs to a union, and teachers do not have unions",
+    "Repair work is less useful to society than teaching",
+    "Overtime pay does not count as income"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Others would put both in one broad middle. The models are tools, and they draw lines in different places.",
+    "options": [
+     "Right: class is a bundle, and income is one part of it.",
+     "Many teachers do.",
+     "Use to society is a judgment. It is not how class is measured.",
+     "It does. It is less certain than a salary, which is part of the point."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-9",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Home 4 has moved three times in four years. How would the sociological imagination look at this?",
+   "stimulus": "class-united-states-s2",
+   "options": [
+    "By asking whether the couple are careless with money",
+    "By treating it as a matter of luck",
+    "By counting how many boxes they pack",
+    "By asking how rents, wages and shift rules shape such moves"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One family's story raises the question. Data on many families are needed to answer it.",
+    "options": [
+     "That looks for the cause in their character before looking at their situation.",
+     "Luck may play a part. A pattern across many homes needs another explanation.",
+     "That detail tells us nothing about causes.",
+     "Right: a private trouble may be tied to a pattern that many families share."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-10",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the buyers from families rich for three or more generations wanted people to notice the watch?",
+   "stimulus": "class-united-states-s3",
+   "why": {
+    "correct": "$\\frac{12}{60} = 20\\%$. In the other group it was 62%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of buyers. Divide it by the 60 in the row."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        160
+       ]
+      },
+      "why": "You divided by all 160 buyers. Use the 60 in this row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-11",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea explains the answer \"So that people notice it\"?",
+   "stimulus": "class-united-states-s3",
+   "options": [
+    "Status inconsistency",
+    "Conspicuous consumption",
+    "Life chances",
+    "A closed system"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thorstein Veblen coined the term in 1899 in a book about the leisure class.",
+    "options": [
+     "That is a mismatch between a person's own measures, such as schooling and pay.",
+     "Right: the watch is bought to be seen, and what it shows is money.",
+     "Those are the odds of getting things such as health and schooling.",
+     "Nothing keeps people from moving between layers here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-12",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The two groups own the same watch and give different reasons. What does this suggest about old and new money?",
+   "stimulus": "class-united-states-s3",
+   "options": [
+    "Quiet signs can mark position as well as loud ones",
+    "Old money has no interest in how others see it",
+    "New money is less honest than old money about its wealth",
+    "The two groups differ in how much money they have right now"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The line between the two is drawn by ties and manners, not by the size of the bank account.",
+    "options": [
+     "Right: \"my grandfather's brand\" also says who I am, to those who can read it.",
+     "A family brand is a sign too. It is aimed at a smaller audience.",
+     "The table is about reasons, not about honesty.",
+     "The table does not report how much they have."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-13",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented country the median income of a three-person household is \\$75,000. Use the rule \"from two-thirds of the median to twice the median\". What is the lowest income in the middle-income tier, in dollars?",
+   "why": {
+    "correct": "$75{,}000 \\times \\frac{2}{3} = \\$50{,}000$. The top of the tier is $2 \\times 75{,}000 = \\$150{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        75000,
+        2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 10,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 150000,
+      "why": "That is the top of the tier, twice the median."
+     },
+     {
+      "value": 37500,
+      "why": "That is half of the median. The rule says two-thirds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-14",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In 2022, 35% of adults with a bachelor's degree or more were in the upper income tier, against 5% of adults without a high school diploma (Pew Research Center, 2024). How many times as likely was the first group to be there?",
+   "why": {
+    "correct": "$\\frac{35}{5} = 7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      35,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the gap in percentage points. The question asks how many times as likely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-15",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which facts would lead most sociologists to place a household in the working class? Select all that apply.",
+   "options": [
+    "Both adults are paid by the hour and take orders for most of the day",
+    "Neither adult has a four-year degree",
+    "The family owns a chain of supermarkets",
+    "One adult is a judge"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "In studies of voting, the working class is often defined by schooling alone. Check the definition each time.",
+    "options": [
+     "Right: little control over one's work is a common mark.",
+     "Right: schooling is widely used to draw the line.",
+     "Not right: ownership on that scale points to the upper class.",
+     "Not right: that is a professional job with much authority."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-16",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In January 2026, 60% of adults in the United States told Pew that \"working class\" describes them very or extremely well. In 2024, 31% chose \"working class\" in a Gallup poll. What best explains the gap?",
+   "options": [
+    "Gallup made people pick one label, and Pew did not",
+    "The working class doubled in size in two years",
+    "One of the two polls was done with too few people",
+    "People lie about class to one company and not to the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before you compare two polls, compare the questions.",
+    "options": [
+     "Right: a person can feel that two labels fit.",
+     "Class structure does not change that fast.",
+     "Gallup asked about 1,000 adults and Pew over 8,000. Neither is small enough to explain 29 points.",
+     "Nothing points to this, and the wording is a simpler reason."
+    ]
+   }
+  },
+  {
+   "id": "sgy-class-united-states-17",
+   "unit": "social-class",
+   "topic": "class-united-states",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sketch of class in the United States.",
+   "why": {
+    "correct": "Models differ in the number of classes and in where the lines run."
+   },
+   "specific": {
+    "frame": "The upper class lives mainly from ___. The upper-middle class holds mostly ___. The working class does mostly ___.",
+    "slots": {
+     "a": {
+      "label": "Upper class",
+      "options": [
+       "what it owns",
+       "hourly wages",
+       "a monthly pension"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hourly wages are typical of the working class.",
+       "2": "Many retired people of each class have one."
+      }
+     },
+     "b": {
+      "label": "Upper-middle class",
+      "options": [
+       "professional and managerial jobs",
+       "routine jobs paid by the hour",
+       "inherited titles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are typical of the working class.",
+       "2": "The United States has no legal nobility."
+      }
+     },
+     "c": {
+      "label": "Working class",
+      "options": [
+       "manual, service and routine office work",
+       "work as owners of large firms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Large owners belong to the upper class."
+      }
+     }
+    },
+    "model": "The upper class lives mainly from what it owns. The upper-middle class holds mostly professional and managerial jobs. The working class does mostly manual, service and routine office work."
+   }
+  }
+ ]
+}

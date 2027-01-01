@@ -1,0 +1,182 @@
+{
+ "id": "frq-the-repair-shop-on-mill-street",
+ "type": "problem",
+ "points": 9,
+ "title": "The repair shop on Mill Street",
+ "units": [
+  "adolescence-social"
+ ],
+ "topics": [
+  "identity",
+  "parent-teen",
+  "teen-peers",
+  "delinquency"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A town, a workshop and a girl of 15",
+  "invented": true,
+  "text": "A town opens a workshop where teenagers repair bicycles with an adult mentor, two afternoons a week for a year. There are more applicants than places, so 160 teenagers aged 14 and 15 are assigned by lot to the workshop or to a waiting list. Henrike, 15, is in the workshop. She says: \"At home everybody expects me to take over the bakery. I have tried nursing for a week, and now this. I do not know yet.\" Her father says: \"I used to ask her each evening where she had been, and got one word. Now I pick her up from the shop, and she talks the whole way home.\"",
+  "table": {
+   "caption": "Teenagers with at least one police contact during the year (invented data for practice)",
+   "cols": [
+    "Group",
+    "Teenagers",
+    "With police contact"
+   ],
+   "rows": [
+    [
+     "Workshop",
+     "80",
+     "12"
+    ],
+    [
+     "Waiting list",
+     "80",
+     "20"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which identity status fits Henrike in the area of work? Use both of Marcia's questions in your answer. Then say which status she would be in if she simply took over the bakery without looking at anything else.",
+   "rubric": [
+    {
+     "point": "Moratorium: she is exploring (nursing, workshop) and has not committed (\"I do not know yet\").",
+     "accept": [
+      "searching without a commitment",
+      "moratorium, since she tries things and has not decided"
+     ]
+    },
+    {
+     "point": "Foreclosure: a commitment without exploration.",
+     "accept": [
+      "foreclosed",
+      "taking over a plan without looking at others"
+     ]
+    }
+   ],
+   "sample": "She has explored, since she tried nursing and now the workshop, and she has not committed (\"I do not know yet\"). This is moratorium. If she took over the bakery without looking at other work, it would be foreclosure: a commitment without exploration."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What changed in how her father learns about her life? Relate your answer to the research on parental knowledge.",
+   "rubric": [
+    {
+     "point": "Before, he asked and checked. Now she tells him on her own (disclosure).",
+     "accept": [
+      "from questioning to her telling",
+      "she discloses in the car"
+     ]
+    },
+    {
+     "point": "Studies find that most of what parents know comes from what teenagers tell, more than from checking.",
+     "accept": [
+      "Stattin and Kerr: knowledge rests on disclosure",
+      "trust and time together bring more knowledge than control"
+     ]
+    }
+   ],
+   "sample": "Before, he questioned her and learned little. Now she tells him on her own while they drive home. This fits the finding of Stattin and Kerr that parental knowledge comes mostly from what teenagers choose to tell, and less from asking and checking."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "For each group find the percent of teenagers with a police contact. By how many percentage points do the groups differ?",
+   "rubric": [
+    {
+     "point": "12/80 = 15% and 20/80 = 25%.",
+     "accept": [
+      "15% and 25%"
+     ]
+    },
+    {
+     "point": "A difference of 10 percentage points.",
+     "accept": [
+      "10 points"
+     ]
+    }
+   ],
+   "sample": "Workshop: 12/80 = 15%. Waiting list: 20/80 = 25%. The difference is 10 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         20,
+         80
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         12,
+         80
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         20,
+         12
+        ]
+       },
+       "why": "That is the difference in teenagers. Turn each number into a percent of 80 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Give one reason, from a theory or finding in this chapter, why the workshop could lower police contacts. Then name one feature of the study that supports cause and effect, and one limit of the measure \"police contact\".",
+   "rubric": [
+    {
+     "point": "A sound reason: adult tasks and trust narrow the maturity gap, or a steady adult is a protective factor, or friends in the workshop admire repairing and not rule breaking (positive influence).",
+     "accept": [
+      "real work makes teenagers feel grown up",
+      "a mentor protects",
+      "peers reward good acts"
+     ]
+    },
+    {
+     "point": "Assignment by lot (with a waiting list as the comparison).",
+     "accept": [
+      "random assignment",
+      "control group"
+     ]
+    },
+    {
+     "point": "Police contact misses acts that nobody noticed, and depends on where police look and whom they stop.",
+     "accept": [
+      "it does not measure behavior directly",
+      "unequal policing",
+      "self-reports would add to it"
+     ]
+    }
+   ],
+   "sample": "The workshop gives real, adult tasks, so rule breaking is less needed to feel grown up: the maturity gap gets smaller. The places were given by lot, so the groups were alike on average at the start. Police contact counts just what the police see and whom they stop. Anonymous self-reports would be a useful second measure."
+  }
+ ]
+}

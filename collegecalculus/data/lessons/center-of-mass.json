@@ -1,0 +1,67 @@
+{
+ "topic": "center-of-mass",
+ "hook": "Hold a broom on one finger. Somewhere it balances, but not in the middle: the brush is heavy, so the point lies closer to it. For a broom you can try it out. For an airplane or a crane you had better compute it.",
+ "prereq": [
+  {
+   "q": "A rod has the linear density $\\rho(x)$. What is its mass from $a$ to $b$?",
+   "options": [
+    "$\\int_a^b \\rho(x)\\,dx$",
+    "$\\rho(b) - \\rho(a)$",
+    "$\\rho(b) \\cdot b$"
+   ],
+   "correct": 0,
+   "why": "Density times length, added up.",
+   "review": "net-change"
+  },
+  {
+   "q": "A region is turned about the $y$-axis. What does a strip at $x$ add with shells?",
+   "options": [
+    "$2\\pi x \\cdot h(x)\\,dx$",
+    "$\\pi h(x)^2\\,dx$",
+    "$x \\cdot h(x)\\,dx$"
+   ],
+   "correct": 0,
+   "why": "Way around times height times thickness.",
+   "review": "cylindrical-shells"
+  }
+ ],
+ "figure": {
+  "figure": "center-of-mass-plate",
+  "caption": "The strip balances at half of its height. This is where the factor 1/2 in the second formula comes from."
+ },
+ "chain": [
+  {
+   "cause": "Each part pulls with mass times distance",
+   "effect": "this product is its moment"
+  },
+  {
+   "cause": "Add the moments of all parts",
+   "effect": "an integral takes care of a continuous object"
+  },
+  {
+   "cause": "Divide by the total mass",
+   "effect": "you get the place where one single mass would do the same"
+  }
+ ],
+ "ideas": [
+  "Points: x̄ = (sum of mass × position) ÷ (total mass). Rod: x̄ = ∫ xρ dx ÷ ∫ ρ dx.",
+  "Region with area A: x̄ = (1/A) ∫ x (top − bottom) dx and ȳ = (1/A) ∫ ½ (top² − bottom²) dx.",
+  "Use symmetry first. It often gives one coordinate for free.",
+  "Pappus: volume = area × 2π × distance of the centroid to the axis."
+ ],
+ "misconception": {
+  "wrong": "The center of mass splits the object into two halves of equal mass.",
+  "right": "It splits the moments evenly, not the masses. A small mass far out can balance a large mass close by."
+ },
+ "check": [
+  "ccl-center-of-mass-9",
+  "ccl-center-of-mass-1",
+  "ccl-center-of-mass-2",
+  "ccl-center-of-mass-3",
+  "ccl-center-of-mass-10",
+  "ccl-center-of-mass-13",
+  "ccl-center-of-mass-15",
+  "ccl-center-of-mass-17"
+ ],
+ "summary": "The center of mass is the average position, weighted by mass: moment divided by mass. For a plate of constant density it is called the centroid, and the areas take the place of the masses. Cut the region into strips and use the middle of each strip. The theorem of Pappus links the centroid with volumes of revolution."
+}

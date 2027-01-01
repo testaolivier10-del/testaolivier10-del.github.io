@@ -1,0 +1,273 @@
+{
+ "id": "frq-childhood-lunch-at-two-schools",
+ "type": "problem",
+ "points": 9,
+ "title": "Lunch at two schools",
+ "units": [
+  "childhood-aging-nutrition"
+ ],
+ "topics": [
+  "school-age-nutrition",
+  "toddler-nutrition",
+  "adolescent-nutrition"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A longer lunch",
+  "invented": true,
+  "text": "A district wants to know whether a longer lunch helps. At Harbor School lunch goes from 15 to 25 minutes. At Mill School it stays at 15. The menu is the same. The children are 9 to 13. Trays are weighed for two weeks in the fall and two in the spring.",
+  "table": {
+   "caption": "What children ate at lunch (invented data for practice)",
+   "cols": [
+    "",
+    "Harbor, fall",
+    "Harbor, spring",
+    "Mill, fall",
+    "Mill, spring"
+   ],
+   "rows": [
+    [
+     "Vegetables served (g)",
+     "90",
+     "90",
+     "90",
+     "90"
+    ],
+    [
+     "Vegetables eaten (g)",
+     "36",
+     "63",
+     "37",
+     "41"
+    ],
+    [
+     "Calcium eaten (mg)",
+     "310",
+     "420",
+     "305",
+     "315"
+    ],
+    [
+     "Children asked: \"Lunch is good\"",
+     "48%",
+     "71%",
+     "50%",
+     "52%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the served vegetables was eaten at Harbor in the fall and in the spring?",
+   "rubric": [
+    {
+     "point": "Fall: $\\frac{36}{90} \\times 100 = 40\\%$.",
+     "accept": [
+      "40%"
+     ]
+    },
+    {
+     "point": "Spring: $\\frac{63}{90} \\times 100 = 70\\%$.",
+     "accept": [
+      "70%"
+     ]
+    }
+   ],
+   "sample": "In the fall it was $\\frac{36}{90} = 40\\%$, in the spring $\\frac{63}{90} = 70\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       63,
+       90
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         36,
+         90
+        ]
+       },
+       "why": "That is the fall. Type the share in the spring."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         27,
+         90
+        ]
+       },
+       "why": "That is the rise in percentage points. Type the share in the spring."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use both schools to estimate how many grams of the rise at Harbor belong to the longer lunch.",
+   "rubric": [
+    {
+     "point": "Rise at Harbor: $63 - 36 = 27$ g. Rise at Mill: $41 - 37 = 4$ g.",
+     "accept": [
+      "27 and 4"
+     ]
+    },
+    {
+     "point": "$27 - 4 = 23$ g go beyond what happened without the change.",
+     "accept": [
+      "about 23 g"
+     ]
+    }
+   ],
+   "sample": "Harbor rose by 27 g. Mill rose by 4 g without any change, perhaps because the children got used to the menu. So about $27 - 4 = 23$ g belong to the longer lunch.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         63,
+         36
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         41,
+         37
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         63,
+         36
+        ]
+       },
+       "why": "Mill rose as well, without a longer lunch. Take that away."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The district says: \"This proves it for all our schools.\" Name one weakness of the study, and say how to improve it.",
+   "rubric": [
+    {
+     "point": "Just two schools, and they were not drawn by chance. Another change at Harbor, such as a new cook, could be behind it.",
+     "accept": [
+      "one school in each group",
+      "not randomized"
+     ]
+    },
+    {
+     "point": "Draw several schools by chance for the longer lunch and compare the groups.",
+     "accept": [
+      "randomize more schools"
+     ]
+    }
+   ],
+   "sample": "There is one school in each group, and chance did not decide which one changed. A friendlier cafeteria staff at Harbor could explain the rise. It would be better to draw ten or more schools by chance."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The RDA for calcium at 9 to 13 years is 1,300 mg. What percent did lunch at Harbor bring in the spring? Why is this RDA higher than that of adults?",
+   "rubric": [
+    {
+     "point": "$\\frac{420}{1300} \\times 100 = 32\\%$.",
+     "accept": [
+      "32%"
+     ]
+    },
+    {
+     "point": "The skeleton is growing: a large part of adult bone is laid down around these years.",
+     "accept": [
+      "bone growth",
+      "peak bone mass"
+     ]
+    }
+   ],
+   "sample": "Lunch brought $\\frac{420}{1300} \\times 100 = 32\\%$ of the RDA. The RDA is higher than for adults because the skeleton grows fast around puberty and stores calcium.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       420,
+       1300
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         420,
+         1000
+        ]
+       },
+       "why": "That is the RDA for adults of 19 to 50. At 9 to 13 it is 1,300 mg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A teacher suggests ice cream as a prize for empty trays. Use what is known about learning to like food to answer.",
+   "rubric": [
+    {
+     "point": "A prize makes the vegetable look like a price to pay and pushes children to eat past fullness. Small tastes again and again without pressure work better.",
+     "accept": [
+      "repeated exposure works better than prizes",
+      "pressure lowers liking"
+     ]
+    }
+   ],
+   "sample": "A prize tells children that the ice cream is the good part and the vegetable the price for it. It also teaches them to eat past fullness. Offering small tastes again and again, without pressure, works better."
+  }
+ ]
+}

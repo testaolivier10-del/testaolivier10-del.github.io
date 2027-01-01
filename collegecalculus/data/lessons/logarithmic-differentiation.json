@@ -1,0 +1,71 @@
+{
+ "topic": "logarithmic-differentiation",
+ "hook": "A chain opens 6% more shops this year, and each shop sells 2% less. Are total sales up or down, and by how much? You can answer in your head: about 4% up. The logic behind that shortcut also cracks functions such as $x^x$, on which each rule you know so far fails.",
+ "prereq": [
+  {
+   "q": "Which is equal to $\\ln\\left(x^5\\sqrt{x + 1}\\right)$ for $x \\gt 0$?",
+   "options": [
+    "$5\\ln x + \\frac{1}{2}\\ln(x + 1)$",
+    "$5\\ln x \\cdot \\frac{1}{2}\\ln(x + 1)$",
+    "$\\ln 5x + \\ln\\frac{x + 1}{2}$"
+   ],
+   "correct": 0,
+   "why": "Products turn into sums and exponents into factors.",
+   "review": "exponentials-logs"
+  },
+  {
+   "q": "$y$ is a positive function of $x$. What is $\\frac{d}{dx}(\\ln y)$?",
+   "options": [
+    "$\\frac{1}{y}\\frac{dy}{dx}$",
+    "$\\frac{1}{y}$",
+    "$\\frac{1}{x}$"
+   ],
+   "correct": 0,
+   "why": "The derivative of the inside goes on top.",
+   "review": "log-derivatives"
+  }
+ ],
+ "figure": {
+  "figure": "logarithmic-differentiation-power-tower",
+  "caption": "Base and exponent both move in $x^x$. A logarithm brings the exponent down."
+ },
+ "chain": [
+  {
+   "cause": "Take the logarithm of both sides",
+   "effect": "exponents become factors and products become sums"
+  },
+  {
+   "cause": "Differentiate both sides",
+   "effect": "the left side is $\\frac{1}{y}\\frac{dy}{dx}$"
+  },
+  {
+   "cause": "Multiply by $y$",
+   "effect": "$\\frac{dy}{dx}$ stands alone"
+  },
+  {
+   "cause": "Look at the step before",
+   "effect": "you see the relative rate of change"
+  }
+ ],
+ "ideas": [
+  "Variable in the base <i>and</i> in the exponent: take logs first.",
+  "$\\frac{d}{dx}\\left(x^x\\right) = x^x(\\ln x + 1)$ for $x \\gt 0$.",
+  "$\\frac{f'}{f}$ is the logarithmic derivative, or relative rate of change.",
+  "Relative rates add in a product and are subtracted in a quotient."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{d}{dx}\\left(x^x\\right) = x \\cdot x^{x - 1}$",
+  "right": "That freezes the exponent. The exponent moves too, and it adds $x^x\\ln x$. Together: $x^x(1 + \\ln x)$."
+ },
+ "check": [
+  "ccl-logarithmic-differentiation-9",
+  "ccl-logarithmic-differentiation-1",
+  "ccl-logarithmic-differentiation-2",
+  "ccl-logarithmic-differentiation-3",
+  "ccl-logarithmic-differentiation-5",
+  "ccl-logarithmic-differentiation-6",
+  "ccl-logarithmic-differentiation-7",
+  "ccl-logarithmic-differentiation-13"
+ ],
+ "summary": "When the variable sits in the base and the exponent, or when a function is a long string of factors, take logarithms first. Differentiate, then multiply by $y$. The middle step gives you the relative rate of change, and relative rates add in products and are subtracted in quotients."
+}

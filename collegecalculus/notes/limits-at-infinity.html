@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limits at infinity and… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="So far x came close to a number. Now let it grow without end and ask where the outputs settle.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/limits-at-infinity.html">
+<meta property="og:title" content="Limits at infinity and… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="So far x came close to a number. Now let it grow without end and ask where the outputs settle.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/limits-at-infinity.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/limits-at-infinity.html#reading",
+      "name": "Limits at infinity and horizontal asymptotes",
+      "url": "https://levlprep.com/collegecalculus/notes/limits-at-infinity.html",
+      "description": "So far x came close to a number. Now let it grow without end and ask where the outputs settle.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "limits at infinity and horizontal asymptotes explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Limits",
+          "item": "https://levlprep.com/collegecalculus/chapters/limits.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Limits at infinity and horizontal asymptotes: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/limits-at-infinity.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="limits-at-infinity" data-unit="limits">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/limits.html">Limits</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Limits at infinity and horizontal asymptotes: notes</span></nav>
+<p class="issue">Chapter 2 <i></i> Topic 2.8</p>
+<h1 class="deck bk-title" id="r3Title">Limits at infinity <span>and horizontal asymptotes</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=limits-at-infinity">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/limits-at-infinity.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="limits-at-infinity">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 2 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/functions-review.html"><span class="bk-toc-n">1</span>Functions you need</a>
+    <a class="bk-toc-chap" href="../chapters/limits.html"><span class="bk-toc-chap-n">2</span><span><b>Limits</b><small>9 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="limits"><div class="tb-progress-row"><span><b>0</b> of 9 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="tangent-velocity-problems"><a href="tangent-velocity-problems.html"><span class="bk-toc-n">2.1</span>The tangent and velocity problems</a></li><li data-toc-t="limit-idea"><a href="limit-idea.html"><span class="bk-toc-n">2.2</span>What a limit is</a></li><li data-toc-t="one-sided-limits"><a href="one-sided-limits.html"><span class="bk-toc-n">2.3</span>One-sided limits</a></li><li data-toc-t="limit-laws"><a href="limit-laws.html"><span class="bk-toc-n">2.4</span>Limit laws</a></li><li data-toc-t="algebraic-limits"><a href="algebraic-limits.html"><span class="bk-toc-n">2.5</span>Finding limits with algebra</a></li><li data-toc-t="squeeze-trig-limits"><a href="squeeze-trig-limits.html"><span class="bk-toc-n">2.6</span>The squeeze theorem and trig limits</a></li><li data-toc-t="infinite-limits"><a href="infinite-limits.html"><span class="bk-toc-n">2.7</span>Infinite limits and vertical asymptotes</a></li><li class="current" data-toc-t="limits-at-infinity"><a href="#main" aria-current="page"><span class="bk-toc-n">2.8</span>Limits at infinity and horizontal asymptotes</a><div class="bk-toc-onpage"><p>On this page</p><a href="#small-terms-vanish">Small terms vanish</a><a href="#quotients-of-polynomials">Quotients of polynomials</a><a href="#roots-and-the-trap-on-the">Roots, and the trap on the left</a><a href="#other-functions-to-know">Other functions to know</a><a href="#crossing-is-allowed">Crossing is allowed</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="epsilon-delta"><a href="epsilon-delta.html"><span class="bk-toc-n">2.9</span>The precise definition of a limit</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/continuity.html"><span class="bk-toc-n">3</span>Continuity</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>So far <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> came close to a number. Now let it grow without end and ask where the outputs settle. That is the question behind every "in the long run": the final temperature of the tea, the speed a learner levels off at, the size a population settles to.</p>
+
+<h2 id="small-terms-vanish">Small terms vanish</h2>
+<p>Everything starts from one fact. If the top stays fixed and the bottom grows without end, the quotient shrinks to 0:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>=</mo><mn>0</mn><mspace width="2em"></mspace><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mn>1</mn><msup><mi>x</mi><mi>n</mi></msup></mfrac><mo>=</mo><mn>0</mn><mtext> for </mtext><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">\lim_{x \to \infty} \frac{1}{x} = 0 \qquad \lim_{x \to -\infty} \frac{1}{x^n} = 0 \text{ for } n = 1, 2, 3, \ldots</annotation></semantics></math></p>
+<p>We write <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to \infty</annotation></semantics></math> when <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> grows past every number, and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to -\infty</annotation></semantics></math> when it falls below every number. If <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> settles on <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> at one of these ends, that is a <b><span class="gl" tabindex="0" data-c="limit-at-infinity">limit at infinity</span></b>, and the line <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">y = L</annotation></semantics></math> is a <b><span class="gl" tabindex="0" data-c="horizontal-asymptote">horizontal asymptote</span></b> of the graph. The <a class="gl" href="../notes/limit-laws.html" data-c="limit-laws">limit laws</a> hold here as well.</p>
+
+<h2 id="quotients-of-polynomials">Quotients of polynomials</h2>
+<p>Divide top and bottom by the highest power of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> in the <i>bottom</i>. Then all the small terms go to 0.</p>
+<div class="worked">
+<p><b>Worked problem.</b> Find <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mrow><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>9</mn><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lim_{x \to \infty} \frac{6x^2 - x + 1}{4x^2 + 9x}</annotation></semantics></math>.</p>
+<p><b>1. Divide by <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>6</mn><mo>−</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><mrow><mn>4</mn><mo>+</mo><mfrac><mn>9</mn><mi>x</mi></mfrac></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{6 - \frac{1}{x} + \frac{1}{x^2}}{4 + \frac{9}{x}}</annotation></semantics></math>.</p>
+<p><b>2. Let <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to \infty</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>6</mn><mo>−</mo><mn>0</mn><mo>+</mo><mn>0</mn></mrow><mrow><mn>4</mn><mo>+</mo><mn>0</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{6 - 0 + 0}{4 + 0}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{3}{2}</annotation></semantics></math>.</p>
+<p><b>3. Read the graph:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">y = \frac{3}{2}</annotation></semantics></math> is a horizontal asymptote. The left end gives the same number.</p>
+</div>
+<p>After a few of these you will see the answer at once. Far from 0 the <b><span class="gl" tabindex="0" data-c="dominant-term">dominant term</span></b>, the one with the highest power, outgrows the rest.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Degrees</th><th>Example</th><th>Behaves like</th><th>Limit as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to \infty</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><th>bottom higher</th><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>7</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{7x - 2}{x^2 + 5}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mn>7</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{7}{x}</annotation></semantics></math></td><td>0</td></tr>
+<tr><th>equal</th><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow><mrow><mn>8</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{3x^2 + x}{8x^2 - 1}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mn>3</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{8}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mn>3</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{8}</annotation></semantics></math></td></tr>
+<tr><th>top higher</th><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>4</mn></mrow><mrow><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x^3 + 4}{5x^2 + x}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mi>x</mi><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{x}{5}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="roots-and-the-trap-on-the">Roots, and the trap on the left</h2>
+<p><math class="ccl-m"><semantics><mrow><msqrt><msup><mi>x</mi><mn>2</mn></msup></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x^2}</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math>. For positive <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> that is <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. On the way to <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math> it is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: both ends.</b> Find the horizontal asymptotes of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><msqrt><mrow><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></msqrt><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\sqrt{9x^2 + 5}}{x - 2}</annotation></semantics></math>.</p>
+<p><b>1. Pull out <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><msqrt><mrow><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{9x^2 + 5}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><msqrt><mrow><mn>9</mn><mo>+</mo><mfrac><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">= |x|\sqrt{9 + \frac{5}{x^2}}</annotation></semantics></math>.</p>
+<p><b>2. Right end:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">|x| = x</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><msqrt><mrow><mn>9</mn><mo>+</mo><mn>5</mn><mo>/</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mo>/</mo><mi>x</mi></mrow></mfrac><mo>→</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">= \frac{\sqrt{9 + 5/x^2}}{1 - 2/x} \to 3</annotation></semantics></math>.</p>
+<p><b>3. Left end:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">|x| = -x</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msqrt><mrow><mn>9</mn><mo>+</mo><mn>5</mn><mo>/</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mo>/</mo><mi>x</mi></mrow></mfrac><mo>→</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">= \frac{-\sqrt{9 + 5/x^2}}{1 - 2/x} \to -3</annotation></semantics></math>.</p>
+<p><b>4. Asymptotes:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y = 3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">y = -3</annotation></semantics></math>. Check: <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>100</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(-100)</annotation></semantics></math> is about <math class="ccl-m"><semantics><mrow><mfrac><mn>300</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>102</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{300}{-102}</annotation></semantics></math>, near −3.</p>
+</div>
+<figure id="fig-levels"  class="ccl-figure"><div class="ccl-figimg" data-fig="limits-at-infinity-two-levels"><img src="../figures/limits-at-infinity-two-levels.svg" alt="A curve that runs close to the dashed line y = negative 2 on the far left, rises steeply through the origin, and runs close to the dashed line y = 2 on the far right." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{2x}{\sqrt{x^2 + 1}}</annotation></semantics></math> settles on a different level at each end. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For a difference such as <math class="ccl-m"><semantics><mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>10</mn><mi>x</mi></mrow></msqrt><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sqrt{x^2 + 10x} - x</annotation></semantics></math> both parts grow without end. You cannot say "<math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi><mo>−</mo><mi mathvariant="normal">∞</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\infty - \infty = 0</annotation></semantics></math>". Multiply by the <a class="gl" href="../notes/algebraic-limits.html" data-c="conjugate">conjugate</a> and divide by <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. The <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> turns out to be 5.</p>
+
+<h2 id="other-functions-to-know">Other functions to know</h2>
+<ul>
+<li><math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">e^x \to \infty</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to \infty</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e^x \to 0</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to -\infty</annotation></semantics></math>. For <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-x}</annotation></semantics></math> it is the other way round.</li>
+<li><math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>→</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\arctan x \to \frac{\pi}{2}</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to \infty</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mo>→</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\to -\frac{\pi}{2}</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to -\infty</annotation></semantics></math>.</li>
+<li><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\ln x \to \infty</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">x \to \infty</annotation></semantics></math>, but very slowly: at a million it is about 13.8.</li>
+<li><math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math> have no limit at infinity, because they swing forever. But <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mi>x</mi></mfrac><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{\sin x}{x} \to 0</annotation></semantics></math> by the <a class="gl" href="../notes/squeeze-trig-limits.html" data-c="squeeze-theorem">squeeze theorem</a>.</li>
+</ul>
+<p>With exponentials, divide by the one that grows fastest at that end. <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>6</mn><msup><mi>e</mi><mi>x</mi></msup></mrow><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{6e^x}{e^x + 1}</annotation></semantics></math> goes to 6 on the right. On the left <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> itself goes to 0, so you can just substitute 0 for it and get 0.</p>
+
+<p>There is an order in how fast these functions grow. Far out, an exponential such as <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> outgrows every power of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, and every positive power outgrows <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mfrac><msup><mi>x</mi><mn>5</mn></msup><msup><mi>e</mi><mi>x</mi></msup></mfrac><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{x^5}{e^x} \to 0</annotation></semantics></math>, although <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">x^5</annotation></semantics></math> is far ahead at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x = 5</annotation></semantics></math>. For now, take this as a fact that graphs and tables suggest. A later chapter proves it.</p>
+
+<h2 id="crossing-is-allowed">Crossing is allowed</h2>
+<figure id="fig-crossing"  class="ccl-figure"><div class="ccl-figimg" data-fig="limits-at-infinity-crossing"><img src="../figures/limits-at-infinity-crossing.svg" alt="A curve swings up and down around the dashed line y = 1. The swings get smaller to the right. From x = 9 on the curve stays inside a thin strip around the line." width="640" height="451" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> This graph crosses <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = 1</annotation></semantics></math> again and again. The line is still its horizontal asymptote. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A horizontal asymptote says something about the far end and nothing about the middle. To see whether a graph crosses it, solve <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">f(x) = L</annotation></semantics></math>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Losing the minus sign at <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math>.</b> Test one large negative number.</li>
+<li><b>Dividing the top only.</b> Divide each term of both parts by the same power.</li>
+<li><b>Giving "<math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = 2</annotation></semantics></math>" for a horizontal asymptote.</b> It is a line <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">y = L</annotation></semantics></math>.</li>
+<li><b>Checking one end.</b> The other end may have a different level, or none.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:limits-at-infinity">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="infinite-limits.html"><span>&larr; Previous topic</span><b>Infinite limits and vertical asymptotes</b></a><a class="tb-chapter-link next" href="epsilon-delta.html"><span>Next topic &rarr;</span><b>The precise definition of a limit</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/limits-at-infinity.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:limits-at-infinity">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

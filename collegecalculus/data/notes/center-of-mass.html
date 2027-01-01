@@ -1,0 +1,64 @@
+<p>Two children sit on a seesaw. The heavier one moves closer to the middle, and it balances. What counts is not the weight alone but weight times distance. This product is behind each balance problem, from a mobile over a baby's bed to the loading of a ship.</p>
+
+<h2>Points on a line</h2>
+<p>Put masses $m_1, m_2, \dots$ at the places $x_1, x_2, \dots$ on a light rod. The product $m_k x_k$ is the <b>moment</b> of a mass about the origin. Add all moments and divide by the total mass:</p>
+<p>$$\bar{x} = \frac{m_1x_1 + m_2x_2 + \dots}{m_1 + m_2 + \dots}$$</p>
+<p>This is the <b>center of mass</b>, the point where the rod balances. You can read the formula as an average of the positions in which heavy parts count more. Example: 4 kg at $x = 1$ and 2 kg at $x = 7$ give $\bar{x} = \frac{4 + 14}{6} = 3$. The distances to the balance point are 2 and 4, and $4 \cdot 2 = 2 \cdot 4$.</p>
+<p>A real rod or a paddle has its mass spread out. With the linear density $\rho(x)$ a short piece has the mass $\rho(x)\,dx$. The sums become integrals:</p>
+<p>$$\bar{x} = \frac{\int_a^b x\,\rho(x)\,dx}{\int_a^b \rho(x)\,dx}$$</p>
+<figure id="fig-paddle" data-fig="center-of-mass-paddle"><figcaption>The blade is short but heavy. It pulls the balance point away from the middle.</figcaption></figure>
+
+<h2>Flat plates</h2>
+<p>Now take a thin plate with the same density everywhere (books call it a uniform lamina). The density cancels, and only the shape matters. The balance point is then called the <b>centroid</b> of the region.</p>
+<p>Cut the region between $y = f(x)$ (top) and $y = g(x)$ (bottom) into upright strips. Think of each strip as a point at its own middle.</p>
+<ul>
+<li>Its area is $(f - g)\,dx$, and its distance to the $y$-axis is $x$.</li>
+<li>Its middle has the height $\frac{1}{2}(f + g)$, which is its distance to the $x$-axis.</li>
+</ul>
+<p>Area times distance, added and divided by the area $A$:</p>
+<p>$$\bar{x} = \frac{1}{A}\int_a^b x\,(f - g)\,dx, \qquad \bar{y} = \frac{1}{A}\int_a^b \frac{1}{2}\left(f^2 - g^2\right)dx$$</p>
+<p>The second formula uses $(f + g)(f - g) = f^2 - g^2$. The integral for $\bar{x}$ is called the moment about the $y$-axis, $M_y$. It contains the distance $x$. In the same way $M_x$, the moment about the $x$-axis, belongs to $\bar{y}$.</p>
+<figure id="fig-plate" data-fig="center-of-mass-plate"><figcaption>The region under $y = x^3$ is wide on the right and tall there. So its centroid lies on the right.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: under a parabola.</b> Find the centroid of the region between $y = 9 - x^2$ and the $x$-axis.</p>
+<p><b>1. Symmetry:</b> the $y$-axis is a line of symmetry, so $\bar{x} = 0$. No integral needed.</p>
+<p><b>2. Area:</b> $A = \int_{-3}^{3} (9 - x^2)\,dx = 54 - 18 = 36$.</p>
+<p><b>3. Moment about the $x$-axis:</b> $\frac{1}{2}\int_{-3}^{3} (9 - x^2)^2\,dx = \int_0^3 (81 - 18x^2 + x^4)\,dx = 243 - 162 + 48.6 = 129.6$.</p>
+<p><b>4. Divide:</b> $\bar{y} = \frac{129.6}{36} = 3.6$.</p>
+<p><b>5. Check:</b> the region is 9 tall and wider at the bottom. A centroid at 40% of the height is plausible.</p>
+</div>
+<p>Step 1 uses the <b>symmetry principle</b>: the centroid lies on each line of symmetry. A rectangle or a circle balances at its center. A triangle balances where the lines from its corners to the middles of the opposite sides meet, one third of the height above each side.</p>
+
+<h2>Shapes made of simple parts</h2>
+<p>If a region consists of rectangles, triangles and circles, you need no integral. Treat each part as a point at its own centroid, with its area as the mass. A hole counts with a negative area.</p>
+
+<h2>The theorem of Pappus</h2>
+<p>Turn a region of area $A$ about the $y$-axis, with shells: $V = 2\pi\int x\,(f - g)\,dx$. The integral is the moment $M_y$, and that is $\bar{x}A$. So</p>
+<p>$$V = 2\pi\bar{x} \cdot A$$</p>
+<p>In words: the volume is the area times the way that the centroid travels. This is the <b>theorem of Pappus</b>. It holds for each axis in the plane of the region that does not cut through it.</p>
+<div class="worked">
+<p><b>Worked problem: a ring.</b> A square with the side 2 cm is turned about an axis. The axis is parallel to one side and 6 cm from the center of the square. Find the volume.</p>
+<p><b>1. Area:</b> $A = 4$ cm².</p>
+<p><b>2. Way of the centroid:</b> $2\pi \cdot 6 = 12\pi$ cm.</p>
+<p><b>3. Volume:</b> $4 \cdot 12\pi = 48\pi \approx 151$ cm³.</p>
+<p><b>4. Check with washers:</b> $\pi(7^2 - 5^2) \cdot 2 = 48\pi$.</p>
+</div>
+
+<h2>The center helps elsewhere too</h2>
+<table class="compare">
+<thead><tr><th>Problem</th><th>Short cut with the center</th></tr></thead>
+<tbody>
+<tr><th>volume of a solid of revolution</th><td>area · $2\pi$ · distance of the centroid to the axis</td></tr>
+<tr><th>work to pump out a tank</th><td>weight of the liquid · lift of its center of mass</td></tr>
+<tr><th>force on an upright plate</th><td>area · pressure at the depth of the centroid</td></tr>
+</tbody>
+</table>
+<p>All three come from the same integral: something times distance, added up.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to divide.</b> The moment is not yet the coordinate. Divide by the area or the mass.</li>
+<li><b>The missing one half.</b> A strip balances in its middle, so $\bar{y}$ has the factor $\frac{1}{2}$.</li>
+<li><b>$(f - g)^2$ instead of $f^2 - g^2$.</b> The same trap as with washers.</li>
+<li><b>$M_x$ and $M_y$ swapped.</b> $M_y$ uses distances to the $y$-axis, which are values of $x$. So $\bar{x} = \frac{M_y}{A}$.</li>
+</ul>

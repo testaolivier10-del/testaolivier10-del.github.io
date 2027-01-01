@@ -1,0 +1,711 @@
+{
+ "stimuli": {
+  "rates-of-change-s1": {
+   "kind": "quantitative",
+   "title": "A cart on a straight track",
+   "text": "A cart moves on a straight track. Its position is $s(t) = 2t^2 - 12t + 10$ meters after $t$ seconds, for $0 \\le t \\le 5$. Positions below 0 lie on the other side of a mark.",
+   "invented": true,
+   "table": {
+    "caption": "Position of the cart (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "$s(t)$ (m)",
+      "10",
+      "0",
+      "−6",
+      "−8",
+      "−6",
+      "0"
+     ]
+    ]
+   },
+   "figure": "rates-of-change-cart-track"
+  },
+  "rates-of-change-s2": {
+   "kind": "quantitative",
+   "title": "Printing posters",
+   "text": "A shop can print up to 200 posters in one run. The cost of a run of $q$ posters is $C(q) = 250 + 6q - 0.01q^2$ dollars.",
+   "invented": true,
+   "table": {
+    "caption": "Cost of one run (invented data for practice)",
+    "cols": [
+     "Posters $q$",
+     "0",
+     "50",
+     "100",
+     "150",
+     "200"
+    ],
+    "rows": [
+     [
+      "Cost $C(q)$ (dollars)",
+      "250",
+      "525",
+      "750",
+      "925",
+      "1050"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-rates-of-change-1",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$W(d)$ is the weight of a sea turtle in kilograms at an age of $d$ days. What is the unit of $W'(d)$?",
+   "options": [
+    "kilograms",
+    "days per kilogram",
+    "kilogram days",
+    "kilograms per day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The unit comes straight from the difference quotient.",
+    "options": [
+     "That is the unit of $W(d)$.",
+     "The output goes on top.",
+     "A derivative is a quotient, so the units are divided.",
+     "Right: unit of the output over unit of the input."
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-2",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the definition to find the velocity $v(t) = \\frac{ds}{dt}$.",
+   "stimulus": "rates-of-change-s1",
+   "why": {
+    "correct": "$\\frac{4th + 2h^2 - 12h}{h} = 4t + 2h - 12$, which approaches $4t - 12$ meters per second."
+   },
+   "expr": {
+    "answer": "4t - 12",
+    "lhs": "v(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "2t - 12",
+      "why": "$2(t + h)^2$ contains $4th$, so the first term is $4t$."
+     },
+     {
+      "expr": "4t",
+      "why": "The term $-12t$ has the slope −12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-3",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "At what time is the cart at rest for an instant?",
+   "stimulus": "rates-of-change-s1",
+   "why": {
+    "correct": "At rest means velocity 0: $4t - 12 = 0$, so $t = 3$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "At 1 second the <i>position</i> is 0. The velocity there is −8."
+     },
+     {
+      "value": 5,
+      "why": "At 5 seconds the <i>position</i> is 0. The velocity there is 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-4",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many meters does the cart travel in the 5 seconds, counting both directions?",
+   "stimulus": "rates-of-change-s1",
+   "why": {
+    "correct": "It turns around at $t = 3$. From 10 to −8 is 18 m, and from −8 back to 0 is 8 m. Together 26 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        -8
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        0,
+        -8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is how far apart the start and the end are. The cart went farther and came back."
+     },
+     {
+      "value": 18,
+      "why": "Add the way back, from −8 to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-5",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare the cart at $t = 1$ and at $t = 4$. Which is right?",
+   "stimulus": "rates-of-change-s1",
+   "options": [
+    "It is faster at 1 second, moving toward lower positions",
+    "It is faster at 4 seconds, since 4 is more than −8",
+    "It has the same speed at both times",
+    "It is at rest at 1 second, since its position is 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speed is the size of the velocity.",
+    "options": [
+     "Right: $v(1) = -8$ and $v(4) = 4$. The speed is 8 against 4.",
+     "−8 is a smaller number but a greater speed. The sign gives the direction.",
+     "The sizes of the velocities are 8 and 4.",
+     "Position 0 is a place. At rest means velocity 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-6",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the definition to find the marginal cost $C'(q)$.",
+   "stimulus": "rates-of-change-s2",
+   "why": {
+    "correct": "$\\frac{6h - 0.01(2qh + h^2)}{h} = 6 - 0.02q - 0.01h$, which approaches $6 - 0.02q$ dollars per poster."
+   },
+   "expr": {
+    "answer": "6 - 0.02q",
+    "lhs": "C'(q) =",
+    "vars": [
+     "q"
+    ],
+    "domain": [
+     0,
+     200
+    ],
+    "mistakes": [
+     {
+      "expr": "6 - 0.01q",
+      "why": "$(q + h)^2$ contains $2qh$, so the coefficient doubles."
+     },
+     {
+      "expr": "256 - 0.02q",
+      "why": "The fixed 250 dollars do not depend on $q$, so they add nothing to the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-7",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the 101st poster really cost, in dollars? Give two decimals.",
+   "stimulus": "rates-of-change-s2",
+   "why": {
+    "correct": "$C(101) - C(100) = 753.99 - 750 = 3.99$ dollars. The derivative $C'(100) = 4$ comes very close."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "250+6x-0.01x^2",
+        101
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "250+6x-0.01x^2",
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "units": [
+     "$",
+     "USD"
+    ],
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "value",
+         "args": [
+          "250+6x-0.01x^2",
+          101
+         ]
+        },
+        101
+       ]
+      },
+      "why": "That is the average cost of each of the 101 posters. Subtract the cost of 100 from the cost of 101."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-8",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does $C'(100) = 4$ tell the shop?",
+   "stimulus": "rates-of-change-s2",
+   "options": [
+    "Each of the first 100 posters cost 4 dollars",
+    "A run of 100 posters costs 4 dollars",
+    "At 100 posters, one more adds about 4 dollars",
+    "The cost has gone up by 4 dollars since the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A marginal cost is about the next item, not about the ones already made.",
+    "options": [
+     "On average they cost $\\frac{750}{100} = 7.50$ dollars each, setup included.",
+     "That is $C(100)$, which is 750 dollars.",
+     "Right: it is the rate at which the cost grows at that point.",
+     "It has gone up by 500 dollars."
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-9",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each poster sells for 5 dollars. At 100 posters, by about how many dollars does the profit grow with one more poster?",
+   "stimulus": "rates-of-change-s2",
+   "why": {
+    "correct": "One more poster brings in 5 dollars and costs about 4 dollars, so the profit grows by about 1 dollar."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "units": [
+     "$",
+     "USD"
+    ],
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the extra income. Subtract the extra cost."
+     },
+     {
+      "value": -2.5,
+      "why": "You used the average cost of 7.50. For the next poster the marginal cost counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-10",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first $x$ centimeters of a thin rod have a mass of $m(x) = 3x^2 + 2x$ grams. Find the linear density at $x = 4$, in grams per centimeter.",
+   "why": {
+    "correct": "The density is $m'(x)$. The quotient is $6x + 3h + 2$, so $m'(x) = 6x + 2$ and $m'(4) = 26$ grams per centimeter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "3x^2+2x",
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "g/cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is $\\frac{m(4)}{4}$, the average density of the first 4 cm."
+     },
+     {
+      "value": 56,
+      "why": "That is the mass of the first 4 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-11",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A substance is used up in a reaction. Its concentration is 0.60 mol/L after 10 seconds and 0.48 mol/L after 14 seconds. Estimate the rate of reaction at 12 seconds, in mol/L per second.",
+   "why": {
+    "correct": "The change is $\\frac{0.48 - 0.60}{4} = -0.030$. The rate of reaction is given as a positive number for a substance that is used up: 0.030."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.6,
+        0.48
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": -0.03,
+      "why": "That is the rate of change of the concentration. A rate of reaction is given as a positive number, so put a minus sign in front."
+     },
+     {
+      "value": 0.12,
+      "why": "Divide the change by the 4 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-12",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "At a fixed temperature a gas has the volume $V = \\frac{50}{P}$ liters at a pressure of $P$ atmospheres. Find $\\frac{dV}{dP}$ from the definition.",
+   "why": {
+    "correct": "$\\frac{1}{h}\\left(\\frac{50}{P + h} - \\frac{50}{P}\\right) = \\frac{-50}{P(P + h)}$, which approaches $-\\frac{50}{P^2}$ liters per atmosphere. More pressure means less volume."
+   },
+   "expr": {
+    "answer": "-50/P^2",
+    "lhs": "\\frac{dV}{dP} =",
+    "vars": [
+     "P"
+    ],
+    "domain": [
+     0.5,
+     10
+    ],
+    "mistakes": [
+     {
+      "expr": "50/P^2",
+      "why": "The volume falls as the pressure rises, so the derivative is negative."
+     },
+     {
+      "expr": "-50/P",
+      "why": "The two bottoms $P$ and $P + h$ multiply to $P^2$ in the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-13",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A circle has the area $A = \\pi r^2$. Find $\\frac{dA}{dr}$, the rate at which the area grows with the radius.",
+   "why": {
+    "correct": "$\\frac{\\pi(r + h)^2 - \\pi r^2}{h} = 2\\pi r + \\pi h$, which approaches $2\\pi r$. That is the circumference: a slightly larger circle gains a thin ring, about as long as the circle and $h$ wide."
+   },
+   "expr": {
+    "answer": "2*pi*r",
+    "lhs": "\\frac{dA}{dr} =",
+    "vars": [
+     "r"
+    ],
+    "domain": [
+     0.5,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "pi*r",
+      "why": "$(r + h)^2$ contains $2rh$."
+     },
+     {
+      "expr": "2*r",
+      "why": "The constant $\\pi$ stays as a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-14",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tank drains. After $t$ minutes it holds $V(t) = 2(30 - t)^2$ liters, for $0 \\le t \\le 30$. Find $V'(10)$ in liters per minute.",
+   "why": {
+    "correct": "$V(10 + h) - V(10) = 2(20 - h)^2 - 2(20)^2 = -80h + 2h^2$. Divide by $h$ and let $h \\to 0$: $-80$ liters per minute. The minus sign means that water leaves."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "2(30-x)^2",
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "The volume is falling, so the rate is negative."
+     },
+     {
+      "value": 800,
+      "why": "That is $V(10)$, the volume left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-15",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "$P(t)$ is the population of a town in thousands, $t$ years after 2010, and $P'(6) = -0.4$. What does that mean?",
+   "options": [
+    "In 2016 the town had lost 400 people since 2010",
+    "In 2016 it was losing about 400 people a year",
+    "In 2016 the population was 0.4 thousand",
+    "In 2016 it was losing about 0.4% a year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Say when, what, how fast, in which unit, and in which direction.",
+    "options": [
+     "That is a total over six years. The derivative is a rate in 2016.",
+     "Right: 0.4 thousand per year, with a minus sign for a fall.",
+     "That would be a value of $P$, and a population is not negative.",
+     "The unit is thousands of people per year, not percent."
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-16",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "$E(x)$ is the height of a trail in meters, $x$ kilometers from the start, and $E'(12) = 45$. How steep is the trail there, in percent (meters climbed per 100 meters along)?",
+   "why": {
+    "correct": "45 meters per kilometer is 45 meters per 1000 meters, or 4.5 meters per 100 meters: 4.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "45 meters are gained over 1000 meters, not over 100."
+     },
+     {
+      "value": 0.045,
+      "why": "That is the slope as a decimal. Multiply by 100 for percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-17",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bakery sells $q$ cakes a week when the price is $40 - 0.1q$ dollars, so its revenue is $R(q) = 40q - 0.1q^2$. Find the marginal revenue at $q = 150$, in dollars per cake.",
+   "why": {
+    "correct": "$R'(q) = 40 - 0.2q$, so $R'(150) = 10$. The price is 25 dollars, but to sell one more cake the bakery lowers the price of each cake a little."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "40x-0.1x^2",
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "$/cake",
+    "units": [
+     "dollars/cake",
+     "dollars per cake",
+     "dollars",
+     "$"
+    ],
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the price at 150 cakes. The price cut on the other cakes takes something away."
+     },
+     {
+      "value": 40,
+      "why": "The term with $q^2$ also changes. It takes away $0.2q$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-rates-of-change-18",
+   "unit": "derivative-idea",
+   "topic": "rates-of-change",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these derivatives is negative? Select all that apply.",
+   "options": [
+    "Height of a growing sunflower, with respect to time",
+    "Cost of a taxi ride, with respect to distance",
+    "Air pressure, with respect to height above sea level",
+    "Area of a square, with respect to its side"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask what happens to the output when the input grows.",
+    "options": [
+     "The height goes up with time.",
+     "A longer ride costs more.",
+     "Right: the higher you go, the lower the pressure.",
+     "A longer side gives a larger area."
+    ]
+   }
+  }
+ ]
+}

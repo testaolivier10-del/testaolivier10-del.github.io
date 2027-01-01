@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "attention-perception-s1": {
+   "kind": "quantitative",
+   "title": "Would an expert miss it?",
+   "text": "Trafton Drew, Melissa Võ and Jeremy Wolfe asked 24 radiologists to search chest scans for small lung nodules. In the last scan, the team had placed a picture of a gorilla about 48 times the size of a typical nodule. Afterward they asked whether anyone had seen it. An eye tracker recorded where each person looked.",
+   "source": "Drew, Võ and Wolfe, 2013, Psychological Science",
+   "table": {
+    "caption": "Results of the search",
+    "cols": [
+     "Radiologists",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Took part",
+      "24"
+     ],
+     [
+      "Did not report the gorilla",
+      "20"
+     ],
+     [
+      "Of these, had looked right at it",
+      "12"
+     ]
+    ]
+   }
+  },
+  "attention-perception-s2": {
+   "kind": "quantitative",
+   "title": "Two messages, two ears",
+   "text": "Forty volunteers wear headphones. A different story plays in each ear. They repeat the left story aloud, word by word. Then they are asked about the right one.",
+   "invented": true,
+   "table": {
+    "caption": "What was noticed in the other ear (invented data for practice)",
+    "cols": [
+     "Question about the ear not followed",
+     "Correct (%)"
+    ],
+    "rows": [
+     [
+      "Was it a voice or music?",
+      "97"
+     ],
+     [
+      "Did the voice change from a man to a woman?",
+      "85"
+     ],
+     [
+      "What was the story about?",
+      "6"
+     ],
+     [
+      "Did you hear your own name in it?",
+      "35"
+     ]
+    ]
+   }
+  },
+  "attention-perception-s3": {
+   "kind": "quantitative",
+   "title": "Quizzes and messages",
+   "text": "Sixty students read the same text. By random assignment, half of them answer text messages on the way, and half put the phone in another room. The reading time of the first group does not include the time spent on messages.",
+   "invented": true,
+   "table": {
+    "caption": "Reading with and without messages (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mean reading time (minutes)",
+     "Mean quiz score (of 20)"
+    ],
+    "rows": [
+     [
+      "Messages while reading",
+      "27",
+      "12.5"
+     ],
+     [
+      "Phone in another room",
+      "20",
+      "15.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-attention-perception-1",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the radiologists did not report the gorilla?",
+   "stimulus": "attention-perception-s1",
+   "why": {
+    "correct": "$20/24 = 0.833$, or about 83%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        24
+       ]
+      },
+      "why": "That is the share who did report it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-2",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Twelve of them had looked straight at the gorilla. What does this show?",
+   "stimulus": "attention-perception-s1",
+   "options": [
+    "These twelve had poor eyesight and should not read scans",
+    "The gorilla was too small to be seen",
+    "The gorilla fell on the blind spot of these twelve",
+    "Pointing the eyes at something is not the same as noticing it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without attention, even a clear image may not reach awareness.",
+    "options": [
+     "They found nodules far better than untrained people did.",
+     "It was many times larger than the nodules they were looking for.",
+     "They looked right at it, so it fell on the fovea.",
+     "Right: the image fell on the fovea, but attention was on nodules."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-3",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People without medical training did the same search, and none of them reported the gorilla. Why is this comparison useful?",
+   "stimulus": "attention-perception-s1",
+   "options": [
+    "It shows that expertise did not remove the blindness",
+    "It shows that the scans were of poor quality",
+    "It shows that experts are worse at seeing than other people",
+    "It shows that untrained people had not tried"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The lesson is about attention, not about careless doctors.",
+    "options": [
+     "Right: experts missed it too, though a few saw it. Skill at a task does not switch attention to the unexpected.",
+     "Experts found many nodules in the same scans.",
+     "Four experts saw the gorilla, and none of the others did.",
+     "The numbers say nothing about effort."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-4",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which summary fits the first three rows?",
+   "stimulus": "attention-perception-s2",
+   "options": [
+    "The right ear hears less well than the left",
+    "Meaning gets through, but simple sound features do not",
+    "Simple sound features get through, but meaning mostly does not",
+    "The story in the ear that is not followed is blocked before any of it is heard"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A filter works on what you do not attend to. It lets some things pass.",
+    "options": [
+     "Each ear can follow a story well when it is the one attended to.",
+     "It is the reverse.",
+     "Right: pitch and kind of sound are noticed, while the story is lost.",
+     "Voice changes are noticed by 85%."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-5",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 40 volunteers noticed their name?",
+   "stimulus": "attention-perception-s2",
+   "why": {
+    "correct": "$0.35 \\times 40 = 14$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.35,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the percentage. Take 35% of 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-6",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the last row matter for ideas about attention?",
+   "stimulus": "attention-perception-s2",
+   "options": [
+    "It shows that attention plays no part in hearing",
+    "It proves that people were following both stories the whole time",
+    "Some meaning must be checked even in the ear that is ignored",
+    "Names are spoken louder than other words"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is part of the cocktail party effect. About a third noticed, not everyone.",
+    "options": [
+     "The third row shows how much it matters.",
+     "They knew almost nothing about the second story.",
+     "Right: a name can stand out just because its meaning is noticed. The filter is not a wall.",
+     "In such tests the loudness is kept equal."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-7",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was the reading time longer in the message group?",
+   "stimulus": "attention-perception-s3",
+   "why": {
+    "correct": "$27 - 20 = 7$, and $7/20 = 0.35$, or 35% longer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      20,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7,
+        27
+       ]
+      },
+      "why": "You divided by the longer time. The comparison is with the group without a phone."
+     },
+     {
+      "value": 7,
+      "why": "That is the difference in minutes. Turn it into a percent of 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-8",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The time for messages was taken out. Why did the group still need longer?",
+   "stimulus": "attention-perception-s3",
+   "options": [
+    "They read a longer text than the others",
+    "Each switch costs time to find the way back in",
+    "They did both tasks at the same moment, which takes longer",
+    "They were slower readers from the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multitasking is mostly task switching, and switching has a price.",
+    "options": [
+     "Both groups read the same text.",
+     "Right: after a message the reader has to pick up the thread again.",
+     "Reading and writing messages compete, so people switch between them.",
+     "Random assignment makes such a difference unlikely."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-9",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says, \"I am good at multitasking, so this does not apply to me.\" What is the best reply?",
+   "stimulus": "attention-perception-s3",
+   "options": [
+    "Young people have learned to do two hard tasks at once",
+    "The study is an experiment, so it holds for any task",
+    "Feeling good at it is weak evidence, so test it",
+    "The mean applies to each person, so you lose exactly 2.5 points"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Overconfidence is common here. A small test beats a feeling.",
+    "options": [
+     "No good evidence shows that growing up with phones removes the cost.",
+     "It holds for tasks like these. Folding laundry with music on is another matter.",
+     "Right: people judge this skill poorly. Reading with and without the phone would give an answer.",
+     "A mean does not describe each person."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-10",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You read \"The c?t sat on the m?t\" without trouble. Which process fills the gaps?",
+   "options": [
+    "Transduction",
+    "Sensory adaptation",
+    "Bottom-up processing",
+    "Top-down processing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Knowledge works from the top. Details work from the bottom.",
+    "options": [
+     "That turns light into signals. It does not fill in letters.",
+     "Nothing here stays the same long enough to fade.",
+     "The marks on the page alone do not give the missing letters.",
+     "Right: your knowledge of words and sentences supplies the letters."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-11",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which case comes closest to pure bottom-up processing?",
+   "options": [
+    "Reading a friend's messy note",
+    "Finding your own car in a crowded car park",
+    "Hearing the last word of a song before it is sung",
+    "Sorting out the lines of a letter in an alphabet you have never seen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask how much the person already knows.",
+    "options": [
+     "You know the friend and the language, and both help you.",
+     "You know what you are looking for.",
+     "You are using memory of the song.",
+     "Right: you have little knowledge to guide you, so the details have to do the work."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-12",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a film scene, a full glass is suddenly half empty after a cut to another actor. Hardly anyone in the audience notices. What is this?",
+   "options": [
+    "The cocktail party effect",
+    "Change blindness",
+    "Inattentional blindness, because a new object appeared in plain view",
+    "Prosopagnosia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change blindness: you miss that something is different. Inattentional blindness: you miss that something is there.",
+    "options": [
+     "That is about picking out a voice, or a name.",
+     "Right: the cut hides the moment of change, and nobody was tracking the glass.",
+     "Close, but here an object changed across an interruption.",
+     "That is trouble with recognizing faces."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-13",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company says that its hands-free system makes talking on the phone while driving safe. Which points count against this claim? Select all that apply.",
+   "options": [
+    "Most drivers feel safe when they use it",
+    "Drivers who listened to the radio did as badly as those on the phone",
+    "The talk itself takes attention, whatever the hands are doing",
+    "In a simulator study, drivers on hands-free phones missed about as many signals as drivers with a phone in the hand"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Ask which resource is short. Here it is attention.",
+    "options": [
+     "A feeling of safety is not evidence, and it would speak for the claim, not against it.",
+     "In that study the radio did not disturb the driving task.",
+     "Right: the limit is in the mind, not in the hands.",
+     "Right: David Strayer and William Johnston found this in 2001."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-14",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You are at a busy train station. Complete the statement.",
+   "why": {
+    "correct": "Choose, miss, fill in."
+   },
+   "specific": {
+    "frame": "You follow one announcement among many sounds, which is ___. You miss a clown on a unicycle because you are reading the timetable, which is ___. You understand a garbled word because you know the station names, which is ___.",
+    "slots": {
+     "a": {
+      "label": "Voice",
+      "options": [
+       "selective attention",
+       "sensory adaptation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a falling response to something that stays the same."
+      }
+     },
+     "b": {
+      "label": "Clown",
+      "options": [
+       "inattentional blindness",
+       "change blindness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing in the scene was swapped. The clown was simply not noticed."
+      }
+     },
+     "c": {
+      "label": "Word",
+      "options": [
+       "top-down processing",
+       "bottom-up processing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sounds alone were not enough. Knowledge did the rest."
+      }
+     }
+    },
+    "model": "Following one announcement is selective attention. Missing the clown is inattentional blindness. Using what you know to understand a garbled word is top-down processing."
+   }
+  },
+  {
+   "id": "ips-attention-perception-15",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "To test change blindness, a team flips between two pictures that differ in one detail, with a short blank between them. Why is the blank needed?",
+   "options": [
+    "Without it, the change itself would catch the eye",
+    "It lets people forget the first picture",
+    "It keeps people from guessing",
+    "Without it, the eyes would have no time to rest between the two pictures"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In real life a blink, a cut in a film or a passing truck does the same job.",
+    "options": [
+     "Right: a sudden difference looks like motion and draws attention. The blank hides it.",
+     "It lasts a fraction of a second. Most of the picture is simply not stored in detail.",
+     "They can still guess. The blank removes a cue.",
+     "Rest is not the point."
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-16",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nora writes a report and checks her messages 18 times. After each check she needs 40 seconds to find her place. How many minutes does she lose this way?",
+   "why": {
+    "correct": "$18 \\times 40 = 720$ seconds, and $720/60 = 12$ minutes, without counting the messages themselves."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        18,
+        40
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 720,
+      "why": "That is in seconds. Divide by 60 to get minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attention-perception-17",
+   "unit": "sensation-perception",
+   "topic": "attention-perception",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to find the typing errors in your own essay. Which method works against top-down processing?",
+   "options": [
+    "Read it backward, sentence by sentence",
+    "Think hard about the main argument while you read",
+    "Read it silently three times in a row in the same way",
+    "Read it fast, straight after you finish writing it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To see what is on the page, weaken what you expect to be there.",
+    "options": [
+     "Right: without the story line, your expectations help less and the letters count more.",
+     "This draws attention away from the letters.",
+     "You repeat the same expectations three times.",
+     "Then you know best what it should say, and you will see that."
+    ]
+   }
+  }
+ ]
+}

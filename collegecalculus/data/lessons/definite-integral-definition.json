@@ -1,0 +1,71 @@
+{
+ "topic": "definite-integral-definition",
+ "hook": "Your phone battery charges at night and drains by day. If you add up all the small gains and losses, you know how the level changed. In a sum like that, minus signs matter. The definite integral is this kind of sum, with infinitely many pieces, and it takes the sign seriously.",
+ "prereq": [
+  {
+   "q": "How wide is each piece if you cut $[1, 7]$ into $n$ equal parts?",
+   "options": [
+    "$\\frac{6}{n}$",
+    "$\\frac{7}{n}$",
+    "$\\frac{n}{6}$"
+   ],
+   "correct": 0,
+   "why": "The interval has the length $7 - 1 = 6$.",
+   "review": "area-riemann-sums"
+  },
+  {
+   "q": "What is $\\int 2x\\,dx$?",
+   "options": [
+    "$x^2 + C$",
+    "$x^2$",
+    "2"
+   ],
+   "correct": 0,
+   "why": "The indefinite integral is a whole family of functions.",
+   "review": "antiderivatives"
+  }
+ ],
+ "figure": {
+  "figure": "definite-integral-definition-signed",
+  "caption": "Each strip has a height with a sign. The orange ones are negative. Added up, orange wins."
+ },
+ "chain": [
+  {
+   "cause": "A strip below the axis",
+   "effect": "has a negative height"
+  },
+  {
+   "cause": "Height times width",
+   "effect": "is negative as well"
+  },
+  {
+   "cause": "Adding all strips",
+   "effect": "plus and minus areas partly cancel"
+  },
+  {
+   "cause": "Infinitely thin strips",
+   "effect": "the sum becomes the definite integral"
+  }
+ ],
+ "ideas": [
+  "The definite integral is one number: the limit of Riemann sums.",
+  "Above the axis counts as plus, below it as minus.",
+  "If the graph is made of lines and circles, use geometry.",
+  "To turn a limit into an integral, find $\\Delta x$, then the first and the last sample point."
+ ],
+ "misconception": {
+  "wrong": "$\\int_a^b f(x)\\,dx$ is the area between the graph and the axis.",
+  "right": "That is true only if $f$ is not negative there. In general it is the area above the axis minus the area below it."
+ },
+ "check": [
+  "ccl-definite-integral-definition-9",
+  "ccl-definite-integral-definition-1",
+  "ccl-definite-integral-definition-2",
+  "ccl-definite-integral-definition-3",
+  "ccl-definite-integral-definition-6",
+  "ccl-definite-integral-definition-7",
+  "ccl-definite-integral-definition-10",
+  "ccl-definite-integral-definition-12"
+ ],
+ "summary": "The definite integral of f from a to b is the limit of its Riemann sums as the pieces become thinner and thinner. It is a number. Area above the axis counts as positive and area below as negative. Continuous functions are integrable, and simple graphs can be integrated with geometry."
+}

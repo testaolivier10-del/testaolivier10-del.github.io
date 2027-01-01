@@ -1,0 +1,71 @@
+{
+ "topic": "parametric-length",
+ "hook": "A smartwatch does not know your route in advance. Each second it notes how far you moved to the east and to the north. From these pairs it finds the length of your run. Calculus does the same, with steps that are infinitely short.",
+ "prereq": [
+  {
+   "q": "Find $\\frac{dx}{dt}$ for $x = t - \\sin t$.",
+   "options": [
+    "$1 - \\cos t$",
+    "$1 + \\cos t$",
+    "$-\\cos t$"
+   ],
+   "correct": 0,
+   "why": "The derivative of $\\sin t$ is $\\cos t$.",
+   "review": "trig-derivatives"
+  },
+  {
+   "q": "What is the length element $ds$ in terms of $dx$ and $dy$?",
+   "options": [
+    "$\\sqrt{dx^2 + dy^2}$",
+    "$dx + dy$",
+    "$dx^2 + dy^2$"
+   ],
+   "correct": 0,
+   "why": "It is the long side of a tiny right triangle.",
+   "review": "arc-length"
+  }
+ ],
+ "figure": {
+  "figure": "parametric-length-steps",
+  "caption": "The points are half a second apart. Where they are far apart, the speed is high."
+ },
+ "chain": [
+  {
+   "cause": "In the time dt the point moves by dx and dy",
+   "effect": "the step is the long side of a right triangle"
+  },
+  {
+   "cause": "Divide the step by dt",
+   "effect": "you get the speed"
+  },
+  {
+   "cause": "Add speed times dt",
+   "effect": "you get the distance traveled"
+  },
+  {
+   "cause": "Make sure that nothing is run twice",
+   "effect": "the distance is the length of the curve"
+  }
+ ],
+ "ideas": [
+  "Length: $L = \\int_{\\alpha}^{\\beta} \\sqrt{x'(t)^2 + y'(t)^2}\\,dt$. Here $\\alpha \\lt \\beta$ are values of $t$.",
+  "The integrand is the speed. So the formula says: distance is the integral of the speed.",
+  "Look at the interval first. A circle that is run three times gives three times its length.",
+  "For a surface about the $x$-axis, multiply by $2\\pi y$ inside the integral. About the $y$-axis, by $2\\pi x$."
+ ],
+ "misconception": {
+  "wrong": "The length is the straight distance between the start and the end.",
+  "right": "That is only true for a straight path without turning back. For a full circle the straight distance is 0, and the length is $2\\pi r$."
+ },
+ "check": [
+  "ccl-parametric-length-14",
+  "ccl-parametric-length-5",
+  "ccl-parametric-length-6",
+  "ccl-parametric-length-7",
+  "ccl-parametric-length-1",
+  "ccl-parametric-length-9",
+  "ccl-parametric-length-10",
+  "ccl-parametric-length-12"
+ ],
+ "summary": "For a parametric curve the length is the integral of √(x′(t)² + y′(t)²). The integrand is the speed, so the integral is the distance traveled. It equals the length of the curve if no part is run twice. Times 2π and the distance from an axis, the same length element gives a surface area."
+}

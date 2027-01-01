@@ -97,7 +97,7 @@ test('every class course points at a curriculum file and a question folder that 
     if (c.ap === false) assert.doesNotMatch(c.name, /AP/, k);
   }
   // The non-AP courses come last, in the order they launched.
-  assert.deepEqual([...M.ORDER.slice(-15)], ['nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology']);
+  assert.deepEqual([...M.ORDER.slice(-20)], ['nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology', 'collegecalculus', 'intropsychology', 'sociology', 'developmentalpsychology', 'nutrition']);
 });
 
 test('mastery status: every topic at the target with at least min answers since it opened (v2)', () => {

@@ -1,0 +1,187 @@
+{
+ "id": "frq-community-fridge-neighbors",
+ "type": "problem",
+ "points": 10,
+ "title": "A community fridge and a claim about neighbors",
+ "units": [
+  "sociology-research"
+ ],
+ "topics": [
+  "ethics-objectivity",
+  "variables-causation-soc",
+  "surveys-sampling-soc",
+  "experiments-soc"
+ ],
+ "practices": [
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A fridge on the corner",
+  "invented": true,
+  "text": "A neighborhood group sets up a free fridge on a street corner, where anyone may leave or take food. Six months later a volunteer stands beside it for two weekends and questions people who stop. For comparison, the volunteer questions shoppers at a supermarket nearby. The group announces: \"The fridge has brought neighbors together.\"",
+  "table": {
+   "caption": "Answers to \"Do you know five or more neighbors by name?\" (invented data for practice)",
+   "cols": [
+    "Asked at",
+    "Lived here ten years or more: yes / asked",
+    "Lived here less than ten years: yes / asked",
+    "All: yes / asked"
+   ],
+   "rows": [
+    [
+     "The fridge",
+     "72 / 90",
+     "12 / 30",
+     "84 / 120"
+    ],
+    [
+     "The supermarket",
+     "24 / 30",
+     "36 / 90",
+     "60 / 120"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the percent of all people asked at each place who know five or more neighbors, and state the difference with its correct unit.",
+   "rubric": [
+    {
+     "point": "70% at the fridge and 50% at the supermarket.",
+     "accept": [
+      "0.70 and 0.50"
+     ]
+    },
+    {
+     "point": "The difference is 20 percentage points.",
+     "accept": [
+      "20 points"
+     ]
+    }
+   ],
+   "sample": "At the fridge 84 of 120 is 70%. At the supermarket 60 of 120 is 50%. The difference is 20 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         84,
+         120
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         60,
+         120
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 24,
+       "why": "That is the difference in people. Turn both counts into percents first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Use the two columns for length of residence to explain the difference that you found in part (a). Name this kind of link.",
+   "rubric": [
+    {
+     "point": "Within each length of residence the two places have the same percent: 80% among those with ten years or more, 40% among the others.",
+     "accept": [
+      "the gap disappears when length of residence is held steady"
+     ]
+    },
+    {
+     "point": "People at the fridge have mostly lived there longer (90 of 120, against 30 of 120).",
+     "accept": [
+      "the mix of people differs between the places"
+     ]
+    },
+    {
+     "point": "The link is a spurious correlation.",
+     "accept": [
+      "spurious",
+      "produced by a third variable, length of residence"
+     ]
+    }
+   ],
+   "sample": "Among people who have lived there ten years or more, 72 of 90 and 24 of 30 are both 80%. Among the rest, 12 of 30 and 36 of 90 are both 40%. The places do not differ once length of residence is held steady. The fridge simply drew more long-time residents, who know more neighbors. This is a spurious correlation."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Give one reason why the people asked at the fridge may not stand for all users of the fridge.",
+   "rubric": [
+    {
+     "point": "A reason tied to how they were chosen: only weekend visitors, or only those willing to stop and talk, were asked. It is a convenience sample.",
+     "accept": [
+      "people who come at night or on weekdays were missed",
+      "people who feel embarrassed may avoid the volunteer"
+     ]
+    }
+   ],
+   "sample": "It is a convenience sample. People who come at night, on weekdays, or who hurry past because they feel embarrassed had little chance to be asked."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The city will pay for fridges on 20 of 40 similar corners. Describe how the group could test its claim with an experiment.",
+   "rubric": [
+    {
+     "point": "Chance decides which 20 of the 40 corners get a fridge.",
+     "accept": [
+      "random assignment of corners"
+     ]
+    },
+    {
+     "point": "The corners without a fridge serve as the control group, and the same measure is used for both, such as a random sample of residents asked how many neighbors they know.",
+     "accept": [
+      "compare residents near both kinds of corner after some months"
+     ]
+    }
+   ],
+   "sample": "Draw 20 of the 40 corners by chance to get a fridge. The other 20 are the control group. After six months ask a random sample of residents near each corner how many neighbors they know by name, and compare the two sets of corners."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The volunteer wants to write down the names of people who take food, \"for our records\". State one ethical problem, and a way to learn what the group needs without causing it.",
+   "rubric": [
+    {
+     "point": "A real problem: people may be shamed or put at risk if the list is seen, or they have not given informed consent.",
+     "accept": [
+      "no confidentiality",
+      "people without legal papers could be exposed"
+     ]
+    },
+    {
+     "point": "A fitting solution: count visits without names, or offer an anonymous card in a box, with a clear statement that answering is optional.",
+     "accept": [
+      "any method that does not record who people are"
+     ]
+    }
+   ],
+   "sample": "A list of names could shame people or expose them to officials, and nobody has agreed to be listed. The volunteer could count visits without names, or leave optional cards and a closed box so that answers are anonymous."
+  }
+ ]
+}

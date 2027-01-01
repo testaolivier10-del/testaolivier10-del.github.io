@@ -1,0 +1,587 @@
+{
+ "stimuli": {
+  "motivation-theories-s1": {
+   "kind": "quantitative",
+   "title": "Water, soda and thirst",
+   "text": "Volunteers are asked not to drink for four hours, or to drink as they like. Then each group is given either water or a favorite soda and may drink as much as they want.",
+   "invented": true,
+   "table": {
+    "caption": "Average amount drunk, in milliliters (invented data for practice)",
+    "cols": [
+     "Before the test",
+     "Offered water",
+     "Offered a favorite soda"
+    ],
+    "rows": [
+     [
+      "Four hours without a drink",
+      "420",
+      "560"
+     ],
+     [
+      "Drank as they liked",
+      "60",
+      "240"
+     ]
+    ]
+   }
+  },
+  "motivation-theories-s2": {
+   "kind": "quantitative",
+   "title": "Coins and contracts",
+   "text": "Office workers do two tasks while music plays at four levels. Sorting coins is easy. Checking a contract for mistakes is hard. The score is the percent done correctly.",
+   "invented": true,
+   "table": {
+    "caption": "Percent correct (invented data for practice)",
+    "cols": [
+     "Music",
+     "Sorting coins",
+     "Checking a contract"
+    ],
+    "rows": [
+     [
+      "Silent",
+      "78",
+      "70"
+     ],
+     [
+      "Quiet",
+      "86",
+      "81"
+     ],
+     [
+      "Loud",
+      "93",
+      "64"
+     ],
+     [
+      "Very loud",
+      "85",
+      "40"
+     ]
+    ]
+   }
+  },
+  "motivation-theories-s3": {
+   "kind": "text",
+   "title": "Three ways to run a choir",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Choir in Eastfield.</b> The conductor picks every song and seats singers so that friends do not talk. Anyone who misses two evenings pays a fine. Attendance is good. When the fine was dropped for a month, half of the singers stayed away.</p><p><b>Choir in Westfield.</b> Singers vote on half of the songs. New voices start with easy parts and get harder ones when they are ready. After practice they eat soup together. There is no fine. Most singers come each week.</p><p><b>Choir in Northfield.</b> Singers vote on all of the songs, but the pieces are far too hard. After three months many have quit. \"I never once sang it right,\" one says.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-motivation-theories-1",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among the people who were offered water, how much more did the thirsty group drink?",
+   "stimulus": "motivation-theories-s1",
+   "why": {
+    "correct": "$420 - 60 = 360$ milliliters more. The drink was the same, so the difference comes from the state of the body."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      420,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "You compared the two soda numbers. Use the column for water."
+     },
+     {
+      "value": 180,
+      "why": "That compares water with soda in one row. Keep the drink the same and change the thirst."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-2",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows the pull of an incentive?",
+   "stimulus": "motivation-theories-s1",
+   "options": [
+    "Thirsty people with soda and people who are not thirsty with water",
+    "The largest number in the table and the smallest",
+    "Thirsty people and other people, both offered water",
+    "Soda and water in people who were not thirsty"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To see one cause, hold the other one still.",
+    "options": [
+     "Two things change here, so the result cannot be read.",
+     "These cells differ in both the need and the drink.",
+     "This shows the push of a need. The drink is the same.",
+     "Right: with no need to fill, 240 against 60 ml must come from the drink itself."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-3",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which number is hardest for drive-reduction theory to explain by itself?",
+   "stimulus": "motivation-theories-s1",
+   "options": [
+    "The 60 ml of water",
+    "The 240 ml of soda",
+    "The 420 ml of water",
+    "The 360 ml gap between the two groups with water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pushes from inside and pulls from outside work together. Neither idea is enough alone.",
+    "options": [
+     "People without a need drank little, which fits.",
+     "Right: these people had no lack of water, and yet they drank.",
+     "A lack of water, then drinking until it is filled: this is just what the theory predicts.",
+     "This gap is the drive at work."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-4",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which level of music is the hard task done best?",
+   "stimulus": "motivation-theories-s2",
+   "options": [
+    "Silent",
+    "Loud",
+    "Very loud",
+    "Quiet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The best level differs between the tasks. That is the main point of the Yerkes-Dodson law.",
+    "options": [
+     "It gives 70 percent, less than with quiet music.",
+     "That is best for the easy task.",
+     "This is the worst level for the hard task.",
+     "Right: 81 percent is the highest number in that column."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-5",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From its best level to very loud music, by how many percentage points does the hard task fall?",
+   "stimulus": "motivation-theories-s2",
+   "why": {
+    "correct": "$81 - 40 = 41$ percentage points. The easy task falls by $93 - 85 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      81,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "You started from loud music. The best level for this task is quiet, at 81."
+     },
+     {
+      "value": 8,
+      "why": "That is the fall of the easy task."
+     },
+     {
+      "value": 30,
+      "why": "You started from silence. The best level is quiet music."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-6",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hana is about to defend her thesis, which is hard, and her heart is already racing. Following this pattern, what should help most?",
+   "stimulus": "motivation-theories-s2",
+   "options": [
+    "Being told how much depends on it",
+    "A strong coffee, a fast song and a pep talk to wake her up before she goes in",
+    "Waiting in a noisy hall",
+    "Something that calms her"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For stacking chairs after the talk, the fast song would be fine.",
+    "options": [
+     "Higher stakes tend to raise arousal.",
+     "This would push her further to the right on the curve.",
+     "Noise adds arousal, as the loud music did.",
+     "Right: hard tasks go best at a lower level of arousal, and she is probably past it."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-7",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A blog writes: \"Science proves that a medium level of stress makes everyone perform at their best.\" Which reply is fairest?",
+   "stimulus": "motivation-theories-s2",
+   "options": [
+    "Stress has been shown to have no link with performance",
+    "The law was proved in 1908 in a large study of workers",
+    "The best level depends on the task and the person",
+    "The claim holds for hard tasks but is wrong for easy ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A neat curve is a useful idea. It is not a dial that you can set.",
+    "options": [
+     "There are links. They are less tidy than the curve in textbooks.",
+     "The 1908 study by Robert Yerkes and John Dodson trained mice to tell boxes apart.",
+     "Right: and the evidence in people is mixed, since many studies did not test several levels.",
+     "Even for hard tasks, the best level differs between people."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-8",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kept the singers in Eastfield coming?",
+   "stimulus": "motivation-theories-s3",
+   "options": [
+    "An extrinsic reason: the fine",
+    "A drive that singing reduces",
+    "An intrinsic love of the songs",
+    "An instinct to sing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Outside pressure can bring people through the door. It says little about what happens when it ends.",
+    "options": [
+     "Right: when it went, half of them went too.",
+     "No need of the body is described.",
+     "Then a month without the fine should have changed little.",
+     "An instinct would not depend on a fine."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-9",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Self-determination theory names three needs. Which one is missing in Northfield?",
+   "stimulus": "motivation-theories-s3",
+   "options": [
+    "Competence",
+    "Autonomy",
+    "Relatedness",
+    "Safety"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Choice does not help much if each choice ends in failure.",
+    "options": [
+     "Right: singers choose the songs, but they never feel that they can do it.",
+     "They vote on every song, so they have a choice.",
+     "Nothing says that people feel cut off from each other.",
+     "That is a step in Maslow’s hierarchy. It is not one of the three."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-10",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "specific",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Match what Westfield does with the needs of self-determination theory.",
+   "stimulus": "motivation-theories-s3",
+   "why": {
+    "correct": "The three needs work together. Westfield is the one choir that feeds all of them."
+   },
+   "specific": {
+    "frame": "Voting on songs supports {a}. Parts that match a singer’s skill support {b}. Soup after practice supports {c}.",
+    "slots": {
+     "a": {
+      "label": "Voting",
+      "options": [
+       "autonomy",
+       "competence",
+       "relatedness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A vote does not show that you can sing the piece.",
+       "2": "The vote gives a say. The soup brings people together."
+      }
+     },
+     "b": {
+      "label": "Matched parts",
+      "options": [
+       "competence",
+       "autonomy",
+       "relatedness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The conductor sets the level, so this is not about choice.",
+       "2": "A part at your level tells you that you are able, not that you belong."
+      }
+     },
+     "c": {
+      "label": "Soup",
+      "options": [
+       "relatedness",
+       "competence",
+       "autonomy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Eating soup does not make anyone feel skilled.",
+       "2": "A shared meal is about being with others, not about choosing."
+      }
+     }
+    },
+    "model": "Voting on songs supports autonomy, matched parts support competence, and the soup supports relatedness."
+   }
+  },
+  {
+   "id": "ips-motivation-theories-11",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the word \"motivation\" cover in psychology?",
+   "options": [
+    "The rewards that others offer for good work",
+    "How hard a person tries, whatever the person is trying to do",
+    "The feeling of wanting to do well at school or work",
+    "What starts, directs and sustains behavior"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When you ask why someone did something, you are asking about motivation.",
+    "options": [
+     "Rewards are one source among several.",
+     "Effort is one part. Direction matters as well.",
+     "Hunger, curiosity and friendship motivate too.",
+     "Right: energy, direction and staying power."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-12",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person comes in from the cold, shivers, and moves closer to the stove until they feel fine. Which idea fits best?",
+   "options": [
+    "An instinct shared by the whole species",
+    "An incentive that works without any need",
+    "Drive reduction that serves homeostasis",
+    "A search for a higher level of arousal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Homeostasis is the goal, and the drive is the push toward it.",
+    "options": [
+     "Going to a stove is learned. Shivering is a reflex.",
+     "There was a need: the body was too cold.",
+     "Right: body temperature had dropped, the discomfort pushed the person, and it stopped when the balance was back.",
+     "The person was looking for warmth, not excitement."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-13",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Skydivers pay to be frightened. Which theory handles this best?",
+   "options": [
+    "Homeostasis",
+    "Instinct theory",
+    "Arousal theory",
+    "Drive-reduction theory"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Curiosity and boredom are easier to explain in the same way: too little going on is unpleasant as well.",
+    "options": [
+     "Falling from a plane brings no body condition back into range.",
+     "Most members of our species do not jump from planes.",
+     "Right: people can seek more activation, not just less, and some like a high level.",
+     "It says that we act to lower tension. Skydivers go looking for it."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-14",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts count against reading Maslow’s hierarchy as a strict staircase? Select all that apply.",
+   "options": [
+    "In a large survey of 123 countries, people gained from friendship even where basic needs were poorly met",
+    "Artists have gone hungry to finish their work",
+    "Maslow believed that few people reach self-actualization",
+    "People who are starving think about food most of the time"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The list of needs has held up better than the order.",
+    "options": [
+     "Right: a study by Louis Tay and Ed Diener in 2011 found that the needs help well-being fairly independently.",
+     "Right: a higher goal came first while a lower need was unmet.",
+     "This is part of the theory, not evidence against it.",
+     "This fits the staircase: an unmet need of the body takes over."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-15",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1900, books explained fighting by a fighting instinct and saving money by a saving instinct. What is wrong with such explanations?",
+   "options": [
+    "They rename the behavior",
+    "They claim that evolution has shaped behavior",
+    "They can be tested too easily",
+    "They apply to animals and leave people out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good explanation tells you something that you could not read off from the behavior itself.",
+    "options": [
+     "Right: the fighting proves the instinct, and the instinct explains the fighting. Nothing new is said.",
+     "It has. The trouble is the empty label, not the idea of evolution.",
+     "They can hardly be tested at all, since each behavior gets an instinct of its own.",
+     "They were used for people. Some lists had dozens of human instincts."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-16",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A museum wants volunteers to stay longer. It follows self-determination theory. Which step fits best?",
+   "options": [
+    "Let them choose their hall and learn new skills",
+    "Hang up a chart with the hours that each person has missed",
+    "Give the longest serving volunteer a prize and post a ranking",
+    "Tell them that they ought to be grateful for the chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask three questions: do they have a say, can they do it well, and do they feel at home?",
+    "options": [
+     "Right: choice feeds autonomy, and growing skill feeds competence.",
+     "Pressure works against the feeling of having chosen to come.",
+     "A ranking controls from outside, and most people on it lose.",
+     "Guilt is pressure from inside. It does not feel like choice."
+    ]
+   }
+  },
+  {
+   "id": "ips-motivation-theories-17",
+   "unit": "motivation-emotion",
+   "topic": "motivation-theories",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are incentives? Select all that apply.",
+   "options": [
+    "A dry mouth after a long run",
+    "A coupon that brings you into a shop",
+    "An empty stomach",
+    "A fine for parking on the grass"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask where it is: in the world or in the body.",
+    "options": [
+     "This is a sign of a need inside you.",
+     "Right: something outside you pulls you in.",
+     "This is a state of the body. It creates a drive.",
+     "Right: an incentive can also push behavior away."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,608 @@
+{
+ "stimuli": {
+  "late-memory-s1": {
+   "kind": "quantitative",
+   "title": "Faces and names",
+   "text": "An invented study shows 40 faces, each with a name. An hour later people are asked three things. The table shows how many of 40 they get right after chance is taken out.",
+   "invented": true,
+   "table": {
+    "caption": "Right answers out of 40 (invented data for practice)",
+    "cols": [
+     "Question",
+     "People of 25",
+     "People of 72"
+    ],
+    "rows": [
+     [
+      "Have you seen this face before?",
+      "34",
+      "31"
+     ],
+     [
+      "Was this name on the list?",
+      "32",
+      "30"
+     ],
+     [
+      "Which name belongs to this face?",
+      "26",
+      "12"
+     ]
+    ]
+   }
+  },
+  "late-memory-s2": {
+   "kind": "text",
+   "title": "Monday at the garden club",
+   "text": "Four members, all over 70, tell each other about the week. Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ursel:</b> “I read that coffee grounds keep snails away. Was it in the paper, or did my nephew make it up?”</p><p><b>Horatio:</b> “I went into the shed and stood there. What did I want? Outside again, I knew. The string!”</p><p><b>Marguerite:</b> “The blue flower, you know, it begins with A. Not aster. Oh, wait. Agapanthus!”</p><p><b>Lorcan:</b> “My tablet at six I forget when I have to think of it. When I do it with the evening news, it works.”</p>"
+  },
+  "late-memory-s3": {
+   "kind": "quantitative",
+   "title": "Lists and hints",
+   "text": "An invented study reads 20 words to two groups. First they say all words they remember. Then they pick the words out of a longer list.",
+   "invented": true,
+   "table": {
+    "caption": "Words remembered out of 20 (invented data for practice)",
+    "cols": [
+     "Task",
+     "People of 25",
+     "People of 75"
+    ],
+    "rows": [
+     [
+      "Free recall",
+      "12",
+      "7"
+     ],
+     [
+      "Picking from a list",
+      "18",
+      "17"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-late-memory-1",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which kind of memory holds best in later life?",
+   "options": [
+    "Semantic memory",
+    "Episodic memory",
+    "Source memory",
+    "Memory for new names that belong to new faces"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a person of 75 may win at a quiz and forget who told her about it.",
+    "options": [
+     "Right: words and facts stay, though they may come more slowly.",
+     "This one declines most clearly.",
+     "Where one heard something is lost quite early.",
+     "This is one of the hardest tasks for older adults."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-2",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the pairs do people of 72 get right?",
+   "stimulus": "late-memory-s1",
+   "why": {
+    "correct": "$\\frac{12}{40} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        26,
+        40
+       ]
+      },
+      "why": "That is the group of 25."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        26
+       ]
+      },
+      "why": "That compares the two groups. Divide by the 40 pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-3",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the older group's main problem in this study?",
+   "stimulus": "late-memory-s1",
+   "options": [
+    "Seeing the faces",
+    "Remembering names as such",
+    "Tying a name to a face",
+    "Keeping awake for the whole hour, since older people get tired earlier in the day than younger ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the associative deficit. Naveh-Benjamin described it with word pairs, faces and names.",
+    "options": [
+     "They know 31 of 40 faces again.",
+     "They know 30 of 40 names again.",
+     "Right: the single things are there, and the link is missing.",
+     "Then each of the three rows would suffer."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-4",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would most likely help the older group with new names?",
+   "stimulus": "late-memory-s1",
+   "options": [
+    "Hearing twenty names at once",
+    "Making a picture that joins name and face",
+    "Being told that memory gets bad with age",
+    "Trying not to think about it, because names come back best if a person does nothing for them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With support for the linking, older people gain more than younger ones, who do it on their own.",
+    "options": [
+     "More pairs make the linking harder.",
+     "Right: \"Mr. Fields with a hat of straw\" builds the link on purpose.",
+     "Such a reminder makes results worse.",
+     "Names that were never linked do not come back."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-5",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of memory fails Ursel?",
+   "stimulus": "late-memory-s2",
+   "options": [
+    "Prospective memory",
+    "Semantic memory",
+    "Memory for skills",
+    "Source memory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This matters for false reports. What was heard often feels true, even if the source was poor.",
+    "options": [
+     "She does not have to do anything later.",
+     "She knows the fact about the coffee.",
+     "No skill is needed here.",
+     "Right: she has the news and has lost where it came from."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-6",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Marguerite go through?",
+   "stimulus": "late-memory-s2",
+   "options": [
+    "Terminal decline",
+    "A tip-of-the-tongue state",
+    "The loss of the word for good",
+    "An early stage of a disease of memory, since healthy people find the names of flowers at once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It happens mostly with names and rare words. The word is stored, and the way to its sound is weak.",
+    "options": [
+     "One word that comes back a moment later is far from this.",
+     "Right: she knows the first letter and that it is not aster.",
+     "It comes back.",
+     "Healthy people of each age know this state. It gets more frequent with the years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-7",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Lorcan's trick with the news work?",
+   "stimulus": "late-memory-s2",
+   "options": [
+    "An event reminds him, so he need not remind himself",
+    "The news trains his memory",
+    "Tablets work better in the evening",
+    "He is less old than the others, and at his age people do not yet forget tablets at six"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In daily life older adults often keep appointments better than students, because they use calendars and routines.",
+    "options": [
+     "Right: tasks tied to a cue suffer much less with age than tasks tied to a time.",
+     "He does not learn it by heart.",
+     "This is not about how they work.",
+     "We are not told his age. And he says that he does forget."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-8",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many words does the gap between the groups shrink by when a list is given?",
+   "stimulus": "late-memory-s3",
+   "why": {
+    "correct": "Gap in free recall: $12 - 7 = 5$. With a list: $18 - 17 = 1$. It shrinks by $5 - 1 = 4$ words."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        7
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        18,
+        17
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "words",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12,
+        7
+       ]
+      },
+      "why": "That is the gap in free recall."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17,
+        7
+       ]
+      },
+      "why": "That is how much the older group gains from the list."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-9",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this say about the ten words that the older group did not name at first but picked later?",
+   "stimulus": "late-memory-s3",
+   "options": [
+    "They were not stored",
+    "They were guessed",
+    "They were stored and hard to get at",
+    "They were learned during the second task, as the list shows the words one more time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A hint, a first letter or a photo often opens the door.",
+    "options": [
+     "Then nobody could pick them.",
+     "A few may have been, but not ten.",
+     "Right: the problem lies mostly in finding, not in storing.",
+     "The list also holds new words. One has to know which ones were read."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-10",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person of 78 hardly gains from hints and forgets what was said ten minutes ago. What does this suggest?",
+   "stimulus": "late-memory-s3",
+   "options": [
+    "Ordinary aging, since hints help nobody",
+    "More than ordinary aging, so an examination makes sense",
+    "Laziness",
+    "Tiredness that goes away if the person is left in peace and is not asked such questions"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low thyroid hormone, a lack of vitamin B12, depression or medicines can cause memory trouble, too, and can be treated.",
+    "options": [
+     "They helped the group in the table a great deal.",
+     "Right: if hints do not help, the storing itself may be failing.",
+     "It is unfair, and it delays help.",
+     "Waiting may lose time in which a cause could be treated."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-11",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lapses are usual in healthy people of 75? Select all that apply.",
+   "options": [
+    "Not knowing what a fork is for",
+    "Losing a word and finding it later",
+    "Forgetting now and then where the glasses are",
+    "Getting lost on the way home from the store"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Forgetting where the keys are is usual. Forgetting what keys are for is not.",
+    "options": [
+     "This is not usual at any age.",
+     "Correct: common and harmless.",
+     "Correct: it happens at 30 as well.",
+     "This should be examined."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-12",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two groups of 70 take the same word test. One is told, \"This is a memory test. Older people often do badly.\" The other is told, \"This is about words.\" The first group scores lower. What does this show? Select all that apply.",
+   "options": [
+    "The first group had worse memory from the start",
+    "Memory tests measure nothing",
+    "Older people do not understand instructions",
+    "Fear of a stereotype can lower a score"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The effect is small to medium, and some repeats did not find it. It is one reason to test people calmly and without such remarks.",
+    "options": [
+     "If the groups were made by lot, this is unlikely.",
+     "They measure memory, and expectations as well.",
+     "Both groups followed them.",
+     "Correct: worry takes up room in working memory."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-13",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people talk at a noisy family table. The older one loses the thread, and later remembers a remark from the next table. Which idea explains both?",
+   "options": [
+    "Inhibition deficit",
+    "Presbyopia",
+    "Tip-of-the-tongue state",
+    "Semantic memory, which gets so full in old age that nothing new will fit into it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lynn Hasher and Rose Zacks proposed this idea in 1988.",
+    "options": [
+     "Right: what does not matter gets in, takes up room, and is stored as well.",
+     "It concerns the eyes.",
+     "No word is being looked for.",
+     "Knowledge does not run out of room."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-14",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A long study tests people each year until they die. Counted from birth, scores fall slowly. Counted backward from death, they fall steeply in the last three or four years. What is this called, and what does it mean?",
+   "options": [
+    "Cohort effect: older cohorts die earlier",
+    "Practice effect: tests become boring",
+    "Terminal decline: some of the loss belongs to coming death",
+    "Attrition: people who left the study pulled the scores of the others down each year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So at 80 the average mixes people with small losses and people who are near the end of life.",
+    "options": [
+     "The same people are followed.",
+     "Practice would push scores up.",
+     "Right: illness near the end pulls the average of an age group down.",
+     "Those who have left no longer count."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-15",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Yolanda, 71, wants to remember to water her neighbor's plants each day. Which plan is best?",
+   "options": [
+    "Thinking of it firmly before going to sleep",
+    "Testing her memory with word lists each morning",
+    "Doing it at a different hour each day, so that the brain stays awake and does not fall into a habit",
+    "Putting the watering can next to the coffee machine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is not cheating to use the surroundings. It is what people do whose lives run well.",
+    "options": [
+     "A firm will helps little if nothing reminds her.",
+     "Lists train lists.",
+     "A habit is just what would help.",
+     "Right: the cue stands in the way of something that she does anyway."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-16",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cook of 74 and a cook of 24 are given a new recipe and a familiar kind of soup to make. What would you expect?",
+   "options": [
+    "The older is slower and worse at both",
+    "The older is slower with the new recipe and as good with the soup",
+    "The younger is better at both, since each kind of memory is at its best at 24",
+    "There is no difference in either"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first question about any age difference is always: which kind of memory does this task use?",
+    "options": [
+     "With the soup experience counts.",
+     "Right: skills and knowledge hold, and learning new steps takes longer.",
+     "Knowledge of cooking has had fifty years to grow.",
+     "With the new recipe the younger will mostly be faster."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-memory-17",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-memory",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on kinds of memory.",
+   "why": {
+    "correct": "With age the second suffers most, and the third can be helped by a note."
+   },
+   "specific": {
+    "frame": "\"Paris is the capital of France\" is ___ memory. \"I got lost in Paris in 1988\" is ___ memory. \"I must call Paris at four\" is ___ memory.",
+    "slots": {
+     "a": {
+      "label": "Fact",
+      "options": [
+       "semantic",
+       "source"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be where one learned it."
+      }
+     },
+     "b": {
+      "label": "Event",
+      "options": [
+       "episodic",
+       "semantic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is an event of one's own, with time and place."
+      }
+     },
+     "c": {
+      "label": "Plan",
+      "options": [
+       "prospective",
+       "episodic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It looks forward and not back."
+      }
+     }
+    },
+    "model": "\"Paris is the capital of France\" is semantic memory. \"I got lost in Paris in 1988\" is episodic memory. \"I must call Paris at four\" is prospective memory."
+   }
+  }
+ ]
+}

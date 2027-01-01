@@ -1,0 +1,55 @@
+<p>The bisection method finds a root slowly and surely. It uses the sign of the function and throws away the rest. If you also use the slope, you can get there in a few steps.</p>
+
+<h2>The idea</h2>
+<p>You are looking for a root of $f$. Take a rough guess $x_0$ and go to the point of the graph above it. Near this point the curve is close to its tangent line. The root of the curve is hard to find, but the root of the line is easy. Use it as the next guess and start again.</p>
+<figure id="fig-steps" data-fig="newtons-method-steps"><figcaption>Two steps from 5. The second one already lands close to the root.</figcaption></figure>
+<p>The tangent line at $x_0$ is $y = f(x_0) + f'(x_0)(x - x_0)$. Set $y = 0$ and solve for $x$. The result is the formula of <b>Newton's method</b>, which many books call the Newton-Raphson method:</p>
+<p>$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$</p>
+<p>In words: the step is height divided by slope. If the curve is 6 units above the axis and falls with a slope of −3, you have to go 2 units to the right. Each new guess is called an <b>iterate</b>, and the first one, $x_0$, is the <b>starting guess</b>.</p>
+
+<div class="worked">
+<p><b>Worked problem: a square root by hand.</b> Find $\sqrt{7}$.</p>
+<p><b>1. Equation:</b> $\sqrt{7}$ is the positive root of $f(x) = x^2 - 7$, and $f'(x) = 2x$.</p>
+<p><b>2. Start:</b> $2^2 = 4$ and $3^2 = 9$, so the root is between 2 and 3. Take $x_0 = 3$.</p>
+<p><b>3. First step:</b> $x_1 = 3 - \frac{2}{6} \approx 2.666667$.</p>
+<p><b>4. Second step:</b> $x_2 = 2.666667 - \frac{0.111111}{5.333333} \approx 2.645833$.</p>
+<p><b>5. Third step:</b> $x_3 \approx 2.645751$. The value to nine decimals is 2.645751311, so all six decimals are right.</p>
+</div>
+<p>Look at the errors: about 0.35, then 0.02, then 0.00008, then less than 0.00000001. The number of correct decimals roughly doubles in each step. That is typical when the slope at the root is not 0 and the start is good.</p>
+
+<h2>Equations without algebra</h2>
+<p>The method shines when no formula exists. Move everything to one side, find a change of sign, and start there.</p>
+<div class="worked">
+<p><b>Worked problem: a logarithm and a line.</b> Solve $\ln x = 3 - x$ to four decimals.</p>
+<p><b>1. One side:</b> $f(x) = \ln x + x - 3$, with $f'(x) = \frac{1}{x} + 1$.</p>
+<p><b>2. Start:</b> $f(2) \approx -0.307$ and $f(3) \approx 1.099$. The root is between them, closer to 2. Take $x_0 = 2$.</p>
+<p><b>3. First step:</b> $x_1 = 2 - \frac{-0.306853}{1.5} \approx 2.204569$.</p>
+<p><b>4. Second step:</b> $x_2 \approx 2.207939$.</p>
+<p><b>5. Third step:</b> $x_3 \approx 2.207940$. The first four decimals no longer change, so $x \approx 2.2079$.</p>
+<p><b>6. Check:</b> $\ln 2.20794 \approx 0.79206$ and $3 - 2.20794 = 0.79206$.</p>
+</div>
+<p>Keep all decimals of your calculator between the steps. Many calculators can do this with the answer key: store the start, type the formula once, and press enter again and again.</p>
+
+<h2>How it can go wrong</h2>
+<table class="compare">
+<thead><tr><th>Trouble</th><th>What you see</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th>Slope 0 at a guess</th><td>division by 0</td><td>move the start a little</td></tr>
+<tr><th>Slope close to 0</th><td>a huge jump</td><td>start on the steep side of the root</td></tr>
+<tr><th>A circle</th><td>the same guesses come back</td><td>start closer to the root</td></tr>
+<tr><th>The wrong root</th><td>a correct root, but not the one you want</td><td>use a sketch and a closer start</td></tr>
+</tbody>
+</table>
+<figure id="fig-cycle" data-fig="newtons-method-cycle"><figcaption>From 1 the tangent line leads to −1, and from −1 it leads back to 1.</figcaption></figure>
+<p>None of this is common when you start close to a root with a clear slope. But the method gives no promise by itself. The intermediate value theorem can tell you that a root is there, and a sketch tells you which one you are heading for.</p>
+
+<h2>Finding turns</h2>
+<p>In optimization you need a root of a derivative. If $g'(x) = 0$ cannot be solved by algebra, use the method on $g'$. The step is then $\frac{g'(x_n)}{g''(x_n)}$. Much of the software that fits models to data uses steps of this kind or close relatives of them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Not writing $f(x) = 0$ first.</b> For $\ln x = 3 - x$ the function is the difference of the two sides.</li>
+<li><b>Wrong sign.</b> The formula has a minus. If $f(x_n)$ is negative and the slope positive, the guess has to grow.</li>
+<li><b>Degrees.</b> With trig functions the calculator has to be in radians, or the derivative is wrong.</li>
+<li><b>Rounding in between.</b> Round once, at the end.</li>
+</ul>

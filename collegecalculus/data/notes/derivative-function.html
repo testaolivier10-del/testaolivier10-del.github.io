@@ -1,0 +1,67 @@
+<p>Suppose you need the slope of a curve at ten different points. Working out ten limits would be a waste, since the algebra is the same each time. Do it once, with a letter in place of the number, and you have all the slopes in one formula.</p>
+
+<h2>One formula for every slope</h2>
+<p>Replace the fixed input $a$ by $x$:</p>
+<p>$$f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}$$</p>
+<p>The result is the <b>derivative function</b> $f'$. You give it an input and it returns the slope of $f$ there. Finding it is called <b>differentiation</b>, and "differentiate $f$" means "find $f'$".</p>
+<p>During the limit $x$ stands still. Only $h$ moves.</p>
+<div class="worked">
+<p><b>Worked problem: a cubic.</b> Differentiate $f(x) = x^3 - 3x$.</p>
+<p><b>1. New height:</b> $f(x + h) = x^3 + 3x^2h + 3xh^2 + h^3 - 3x - 3h$.</p>
+<p><b>2. Subtract $f(x)$:</b> $3x^2h + 3xh^2 + h^3 - 3h$.</p>
+<p><b>3. Divide by $h$:</b> $3x^2 + 3xh + h^2 - 3$.</p>
+<p><b>4. Let $h \to 0$:</b> $f'(x) = 3x^2 - 3$.</p>
+<p><b>5. Use it:</b> the slope at 0 is −3, at 1 it is 0, and at 2 it is 9. No new limits needed.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: a root.</b> Differentiate $y = \sqrt{3x}$ for $x \gt 0$.</p>
+<p><b>1. Quotient:</b> $\frac{\sqrt{3x + 3h} - \sqrt{3x}}{h}$.</p>
+<p><b>2. Multiply top and bottom by $\sqrt{3x + 3h} + \sqrt{3x}$:</b> the top becomes $(3x + 3h) - 3x = 3h$.</p>
+<p><b>3. Cancel $h$:</b> $\frac{3}{\sqrt{3x + 3h} + \sqrt{3x}}$.</p>
+<p><b>4. Let $h \to 0$:</b> $\frac{dy}{dx} = \frac{3}{2\sqrt{3x}}$.</p>
+<p>The slope is large near 0 and gets smaller as $x$ grows. That matches a root graph, which starts steep and flattens.</p>
+</div>
+
+<h2>Two notations</h2>
+<table class="compare">
+<thead><tr><th></th><th>Prime notation</th><th>Leibniz notation</th></tr></thead>
+<tbody>
+<tr><th>The derivative</th><td>$f'(x)$ or $y'$</td><td>$\frac{dy}{dx}$ or $\frac{df}{dx}$</td></tr>
+<tr><th>At the input 3</th><td>$f'(3)$</td><td>$\left.\frac{dy}{dx}\right|_{x=3}$</td></tr>
+<tr><th>"Differentiate this"</th><td>$(x^2)'$</td><td>$\frac{d}{dx}(x^2)$</td></tr>
+<tr><th>Good for</th><td>short lines, a named function</td><td>showing which variable is the input, and the units</td></tr>
+</tbody>
+</table>
+<p><b>Leibniz notation</b> comes from $\frac{\Delta y}{\Delta x}$, the change in $y$ over the change in $x$. For now, read $\frac{dy}{dx}$ as one symbol and not as a fraction. The $\frac{d}{dx}$ in front of an expression is an instruction, and by itself it has no value. <b>Prime notation</b> is shorter. Get used to both, since most courses mix them. You may also meet $Df$ and, in physics, a dot over a letter for a derivative in time.</p>
+
+<h2>Reading one graph from the other</h2>
+<figure id="fig-pair" data-fig="derivative-function-slopes-to-heights"><figcaption>The curve $f(x) = x^3 - 3x$ and its derivative $f'(x) = 3x^2 - 3$, on the same inputs.</figcaption></figure>
+<p>To sketch $f'$ from a graph of $f$:</p>
+<ol>
+<li>Mark the inputs where $f$ has a horizontal tangent. There $f'$ is 0.</li>
+<li>Between them, ask whether $f$ rises or falls. Rising puts $f'$ above the axis, falling puts it below.</li>
+<li>Ask where $f$ is steepest. There $f'$ is farthest from 0.</li>
+</ol>
+<p>The height of $f$ does not matter in any of these steps. Slide the whole graph of $f$ up by 100 and $f'$ stays the same.</p>
+<table class="compare">
+<thead><tr><th>What $f$ does</th><th>What $f'$ shows</th></tr></thead>
+<tbody>
+<tr><th>rises</th><td>positive outputs</td></tr>
+<tr><th>falls</th><td>negative outputs</td></tr>
+<tr><th>has a smooth top or bottom</th><td>a zero</td></tr>
+<tr><th>is a straight line</th><td>a constant output</td></tr>
+</tbody>
+</table>
+
+<h2>When you have only data</h2>
+<p>A table has no formula to differentiate. Estimate $f'(a)$ with the readings just before and just after $a$: change in output over change in input. Using both neighbors usually comes closer than using one, because the errors on the two sides tend to cancel. The sign and the unit come along for free.</p>
+<p>Say a kettle reads 64 °C after 3 minutes, 71 °C after 4 and 77 °C after 5. Then the rate at 4 minutes is about $\frac{77 - 64}{5 - 3} = 6.5$ °C per minute. It is an estimate. The readings do not show what the temperature did between them, so a narrower table would give a better one.</p>
+<p>At the first or last row there is a neighbor on one side only. Use the one you have, and expect a rougher estimate.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Letting $x$ go to 0.</b> The limit is in $h$. The $x$ stays in the answer.</li>
+<li><b>Copying the shape.</b> The graph of $f'$ is not the graph of $f$ moved. Read slopes, not heights.</li>
+<li><b>Giving a formula when a number is asked.</b> $f'(x)$ is a function and $f'(3)$ is a number. Differentiate first, then put in 3. The other way around you would differentiate a constant.</li>
+<li><b>Leaving out brackets.</b> $f(x + h)$ for $x^2 - x$ is $(x + h)^2 - (x + h)$.</li>
+</ul>

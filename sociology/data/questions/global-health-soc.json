@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "global-health-soc-s1": {
+   "kind": "quantitative",
+   "title": "Where young children die",
+   "text": "The table is about children who died before their fifth birthday in 2024.",
+   "source": "World Health Organization and UNICEF, release on child mortality (March 18, 2026)",
+   "table": {
+    "caption": "Deaths of children under five, 2024",
+    "cols": [
+     "",
+     "2024"
+    ],
+    "rows": [
+     [
+      "Deaths before age five, world",
+      "4.9 million"
+     ],
+     [
+      "of these: in the first month of life",
+      "2.3 million"
+     ],
+     [
+      "Share of the deaths in sub-Saharan Africa",
+      "58%"
+     ],
+     [
+      "Share of the deaths in Southern Asia",
+      "25%"
+     ],
+     [
+      "Deaths due to infections, sub-Saharan Africa",
+      "54%"
+     ],
+     [
+      "Deaths due to infections, Europe and Northern America",
+      "9%"
+     ]
+    ]
+   }
+  },
+  "global-health-soc-s2": {
+   "kind": "text",
+   "title": "Two plans for Umbara",
+   "text": "Read about an invented district. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Umbara has 80,000 people, two nurses and one road. A foundation offers money.<br><b>Plan A</b> is a campaign against river fever. Teams come by truck, give each person a tablet once a year, and leave. The foundation can count the tablets. Within three years the fever could be gone.<br><b>Plan B</b> pays for eight health workers from the villages. They would treat coughs, watch over births, give vaccines and send people on to the hospital.<br>Old Seba says, \"The trucks came for the red spots, and then for the worms. My daughter died giving birth between two trucks.\" A man from the foundation says, \"I understand. But for Plan B I can't show our donors a number.\""
+  },
+  "global-health-soc-s3": {
+   "kind": "quantitative",
+   "title": "What did people die of?",
+   "text": "Causes of death in the invented country of Mirana, in percent of all deaths.",
+   "invented": true,
+   "table": {
+    "caption": "Causes of death in Mirana, percent (invented data for practice)",
+    "cols": [
+     "Cause",
+     "1960",
+     "1990",
+     "2020"
+    ],
+    "rows": [
+     [
+      "Infections, births and hunger",
+      "62",
+      "41",
+      "19"
+     ],
+     [
+      "Heart disease, stroke, cancer, diabetes",
+      "25",
+      "46",
+      "70"
+     ],
+     [
+      "Accidents and violence",
+      "13",
+      "13",
+      "11"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-global-health-soc-1",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What changes in the epidemiologic transition?",
+   "options": [
+    "The number of doctors who study epidemics",
+    "The main causes of death",
+    "The place where people are born",
+    "The way in which a virus is passed on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Abdel Omran described it in 1971. As water, food and care improve, fewer children die, and more people live long enough to have a stroke.",
+    "options": [
+     "It may change too, but the term is about how people die.",
+     "Right: infections give way to diseases of later life.",
+     "That is migration or a move to hospitals.",
+     "The term describes societies and not viruses."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-2",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many million young children died in sub-Saharan Africa?",
+   "stimulus": "global-health-soc-s1",
+   "why": {
+    "correct": "$0.58 \\times 4.9 = 2.84$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.9,
+      0.58
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.9,
+        0.25
+       ]
+      },
+      "why": "That is the figure for Southern Asia."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.9,
+        0.54
+       ]
+      },
+      "why": "The 54% is about causes and not about regions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-3",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the deaths took place after the first month of life?",
+   "stimulus": "global-health-soc-s1",
+   "why": {
+    "correct": "$4.9 - 2.3 = 2.6$ million. $\\frac{2.6}{4.9} = 53.1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.9,
+        2.3
+       ]
+      },
+      4.9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.3,
+        4.9
+       ]
+      },
+      "why": "That is the share in the first month."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.9,
+        2.3
+       ]
+      },
+      "why": "That is the number in millions. Divide it by the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-4",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Infections cause 54% of these deaths in one region and 9% in another. What does this suggest?",
+   "stimulus": "global-health-soc-s1",
+   "options": [
+    "Germs are stronger in hot countries than in cold ones",
+    "Children in Europe do not catch infections",
+    "Many of the deaths could be prevented with known means",
+    "Doctors in Africa are poorly trained"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The knowledge is there. What differs is who gets it. That turns a medical question into a sociological one.",
+    "options": [
+     "The same infections once killed children in London and New York.",
+     "They do. Few die of them.",
+     "Right: vaccines, clean water and simple drugs exist.",
+     "The table says nothing on it. There are too few of them, and many have moved to richer countries."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-5",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Can we conclude from the 58% that a child in sub-Saharan Africa is more likely to die than a child elsewhere?",
+   "stimulus": "global-health-soc-s1",
+   "options": [
+    "Yes, since 58% is more than half",
+    "Not from this share alone",
+    "No, since the figure is from the United Nations",
+    "Yes, since 58% of its children die"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The region has about three in ten of the world's births, so the risk is in fact much higher. A share of deaths and a rate for every 1,000 births answer two different questions.",
+    "options": [
+     "A region with more than half of the births would have more than half of the deaths at equal risk.",
+     "Right: we also need the number of births in each region.",
+     "The source is careful. The point is what a share can show.",
+     "The 58% is a share of deaths and not of children."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-6",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which name fits Plan A?",
+   "stimulus": "global-health-soc-s2",
+   "options": [
+    "A vertical program",
+    "Primary health care",
+    "The epidemiologic transition",
+    "Universal coverage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Vertical programs wiped out smallpox by 1980. That is their proudest success, and the last natural case was in 1977.",
+    "options": [
+     "Right: it fights one disease from the top down.",
+     "That is Plan B: all basic needs, close to home.",
+     "That is a long change in the causes of death.",
+     "A tablet once a year does not give people the care they need."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-7",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the strongest argument for each plan?",
+   "stimulus": "global-health-soc-s2",
+   "options": [
+    "A: it is cheaper. B: it is more expensive",
+    "A: villagers want it. B: donors want it",
+    "A: it trains local people. B: it brings in experts",
+    "A: a clear result, soon. B: help for whatever comes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two can support each other. Teams that come for one disease can build roads, records and trust that last, or they can draw the only two nurses away.",
+    "options": [
+     "The text gives no prices.",
+     "It is closer to the reverse.",
+     "These are swapped.",
+     "Right: each gives up something that the other has."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-8",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which structural fact is behind the man's last remark?",
+   "stimulus": "global-health-soc-s2",
+   "options": [
+    "He does not care about mothers, and he hides it behind a friendly face",
+    "Births can't be counted",
+    "Those who pay are far away and ask for numbers",
+    "The people of Umbara do not know what they need"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Power in global health often lies with rich states and foundations. They have saved many lives. They also decide what counts, and voters in Umbara can't vote them out.",
+    "options": [
+     "He says that he understands. The case points to his position.",
+     "They can. It takes longer to show a result.",
+     "Right: he answers to donors and not to Seba.",
+     "Seba is quite clear."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-9",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share of the first group fall between 1960 and 2020?",
+   "stimulus": "global-health-soc-s3",
+   "why": {
+    "correct": "$62 - 19 = 43$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      62,
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        62,
+        41
+       ]
+      },
+      "why": "That is the fall up to 1990."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        62,
+        19
+       ]
+      },
+      "why": "That is the change in percent of the first share. Subtract to get points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-10",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heart disease and the like rose from 25% to 70% of deaths. Does this show that people in Mirana became more likely to die of them at a given age?",
+   "stimulus": "global-health-soc-s3",
+   "options": [
+    "No, since other causes fell",
+    "Yes, since 70 is more than 25",
+    "Yes, since life in 2020 was unhealthy",
+    "No, since the table is about one country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To answer the question you need age-adjusted rates. In many rich countries the rate for heart disease fell by more than half after about 1970, and it is still the first cause of death.",
+    "options": [
+     "Right: someone who survives measles will die of something later.",
+     "These are shares of all deaths. A share can grow while the risk at each age falls.",
+     "It may have been. The table does not show risk by age.",
+     "That is no reason. The point is about shares and rates."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-11",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which year does the table show a double burden most clearly?",
+   "stimulus": "global-health-soc-s3",
+   "options": [
+    "1960",
+    "2020",
+    "There is no year of this kind",
+    "1990"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many middle-income countries are in this position today. A clinic has to treat malaria in one room and diabetes in the next, often with the same small budget.",
+    "options": [
+     "Infections, births and hunger dominate.",
+     "Diseases of later life dominate.",
+     "In 1990 the two groups are close to equal.",
+     "Right: both groups are above 40%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-12",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Paul Farmer, a doctor who worked in Haiti, wrote that poor patients with tuberculosis were killed by structural violence. What did he mean?",
+   "options": [
+    "They were victims of crime",
+    "Their doctors gave them the wrong drugs on purpose",
+    "The way society is set up put them in harm's way",
+    "The building of the clinic had collapsed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The term goes back to Johan Galtung (1969). Critics say that it stretches the word violence. Its users answer that the dead do not mind the word.",
+    "options": [
+     "Crime is done by persons who break a law.",
+     "Many never reached a doctor, or could not pay for all months of treatment.",
+     "Right: no one struck a blow, and the harm was real.",
+     "The word structural is about society here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-13",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country's under-five mortality rate fell from 90 to 45 in twenty years. Which facts would support the claim that better schooling for girls helped? Select all that apply.",
+   "options": [
+    "Rates fell more in districts where girls' schooling rose more",
+    "Within the same village, children of mothers with more schooling survive more often",
+    "The country has a new flag and a new anthem",
+    "Rates fell in the rest of the world too"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Many studies find this link. Schooling gives knowledge, standing in the family and income. Wealth and clinics come along with it, so good studies compare within districts and villages.",
+    "options": [
+     "Right: the two moved together from place to place.",
+     "Right: place and clinic are the same for both.",
+     "Not right: it has no link with the claim.",
+     "Not right: this points to causes that all countries shared."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-14",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1 child in 11 died before age five in 1990, and about 1 in 27 in 2024 (UNICEF). How many deaths for every 1,000 births is the second figure?",
+   "why": {
+    "correct": "$\\frac{1000}{27} = 37$ for every 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        11
+       ]
+      },
+      "why": "That is the figure for 1990, about 91."
+     },
+     {
+      "value": 27,
+      "why": "One in 27 is a fraction. Work out how many this makes in 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-15",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about health in the world.",
+   "why": {
+    "correct": "Drug firms earn little from patients who can't pay. This is why such infections are neglected."
+   },
+   "specific": {
+    "frame": "Malaria, which mosquitoes pass on, is a ___ disease. An infection of poor villages for which hardly any new drugs are made is called ___. A country that fights both malaria and diabetes has a ___ burden.",
+    "slots": {
+     "a": {
+      "label": "Malaria",
+      "options": [
+       "communicable",
+       "noncommunicable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is passed on, though by a mosquito."
+      }
+     },
+     "b": {
+      "label": "The infection",
+      "options": [
+       "neglected",
+       "eradicated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would mean that it has been wiped out."
+      }
+     },
+     "c": {
+      "label": "The burden",
+      "options": [
+       "double",
+       "single"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are two kinds of illness to fight."
+      }
+     }
+    },
+    "model": "Malaria, which mosquitoes pass on, is a communicable disease. An infection of poor villages for which hardly any new drugs are made is called neglected. A country that fights both malaria and diabetes has a double burden."
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-16",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cuba and Costa Rica have had life expectancies close to that of the United States with a fraction of its income. What does this suggest?",
+   "options": [
+    "Income has no effect on health",
+    "Their populations are younger, which makes life expectancy higher",
+    "Beyond a certain income, how it is used counts for more",
+    "People there have better genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Samuel Preston showed in 1975 that health rises steeply with income among poor countries and slowly among rich ones. Critics of praise for Cuba add that some of its figures are disputed.",
+    "options": [
+     "The poorest countries have the shortest lives.",
+     "Life expectancy does not depend on the mix of ages.",
+     "Right: basic care and schooling for all go a long way.",
+     "Their people come from many parts of the world, as in the United States."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-health-soc-17",
+   "unit": "health-medicine",
+   "topic": "global-health-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an invented country 30 of 1,000 babies die in villages with a midwife and 50 of 1,000 in villages without one. Villages with a midwife are also closer to the road. What should a careful report say?",
+   "options": [
+    "Midwives save 20 of 1,000 babies",
+    "The midwife may help, and the road may too",
+    "Roads save 20 of 1,000 babies",
+    "Neither has any effect, since the two can't be told apart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare villages at the same distance from the road, with and without a midwife. Or send new midwives to villages chosen by lot and look again in two years.",
+    "options": [
+     "This gives the whole gap to one of two possible causes.",
+     "Right: the two come together, so the effect can't be split yet.",
+     "This makes the same mistake with the other cause.",
+     "Not being able to separate them does not mean that there is no effect."
+    ]
+   }
+  }
+ ]
+}

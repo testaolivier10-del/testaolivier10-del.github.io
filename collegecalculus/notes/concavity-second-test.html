@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concavity and the second… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Two graphs can both rise and look quite different. One gets steeper and steeper, the other levels off. The first derivative is positive for both.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/concavity-second-test.html">
+<meta property="og:title" content="Concavity and the second… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Two graphs can both rise and look quite different. One gets steeper and steeper, the other levels off. The first derivative is positive for both.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/concavity-second-test.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/concavity-second-test.html#reading",
+      "name": "Concavity and the second derivative test",
+      "url": "https://levlprep.com/collegecalculus/notes/concavity-second-test.html",
+      "description": "Two graphs can both rise and look quite different. One gets steeper and steeper, the other levels off. The first derivative is positive for both.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "concavity and the second derivative test explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What derivatives say about a graph",
+          "item": "https://levlprep.com/collegecalculus/chapters/graph-behavior.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Concavity and the second derivative test: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/concavity-second-test.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="concavity-second-test" data-unit="graph-behavior">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graph-behavior.html">What derivatives say about a graph</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Concavity and the second derivative test: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.4</p>
+<h1 class="deck bk-title" id="r3Title">Concavity <span>and the second derivative test</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=concavity-second-test">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/concavity-second-test.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="concavity-second-test">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-applications.html"><span class="bk-toc-n">7</span>Rates and approximation</a>
+    <a class="bk-toc-chap" href="../chapters/graph-behavior.html"><span class="bk-toc-chap-n">8</span><span><b>What derivatives say about a graph</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="graph-behavior"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="extreme-values"><a href="extreme-values.html"><span class="bk-toc-n">8.1</span>Extreme values and critical numbers</a></li><li data-toc-t="mean-value-theorem"><a href="mean-value-theorem.html"><span class="bk-toc-n">8.2</span>Rolle's theorem and the mean value theorem</a></li><li data-toc-t="first-derivative-test"><a href="first-derivative-test.html"><span class="bk-toc-n">8.3</span>Increasing, decreasing and the first derivative test</a></li><li class="current" data-toc-t="concavity-second-test"><a href="#main" aria-current="page"><span class="bk-toc-n">8.4</span>Concavity and the second derivative test</a><div class="bk-toc-onpage"><p>On this page</p><a href="#cup-and-cap">Cup and cap</a><a href="#inflection-points">Inflection points</a><a href="#the-second-derivative-test">The second derivative test</a><a href="#which-test-should-you-use">Which test should you use?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="curve-sketching"><a href="curve-sketching.html"><span class="bk-toc-n">8.5</span>Curve sketching</a></li><li data-toc-t="lhospital-rule"><a href="lhospital-rule.html"><span class="bk-toc-n">8.6</span>L'Hôpital's rule</a></li><li data-toc-t="other-indeterminate-forms"><a href="other-indeterminate-forms.html"><span class="bk-toc-n">8.7</span>Other indeterminate forms</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Two graphs can both rise and look quite different. One gets steeper and steeper, the other levels off. The first <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> is positive for both. What separates them is the <a class="gl" href="../notes/higher-derivatives.html" data-c="second-derivative">second derivative</a>.</p>
+
+<h2 id="cup-and-cap">Cup and cap</h2>
+<p>A graph is <b><span class="gl" tabindex="0" data-c="concavity">concave up</span></b> on an interval if its slopes increase from left to right. It is <b>concave down</b> if its slopes decrease. A cup holds water, a cap sheds it. A graph can switch from one to the other as often as it likes.</p>
+<figure id="fig-cup"  class="ccl-figure"><div class="ccl-figimg" data-fig="concavity-second-test-cup-cap"><img src="../figures/concavity-second-test-cup-cap.svg" alt="Two curves. The left one is shaped like a cup: from left to right its three short tangent lines fall, lie level and rise, and they are below the curve. The right one is shaped like a cap: its tangent lines rise, lie level and fall, and they are above the curve." width="640" height="429" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Slopes that grow make a cup. Slopes that shrink make a cap. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Some books call a cup convex and a cap concave, without the words up and down. The idea is the same.</p>
+<p>Slopes increase where <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> is an increasing <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>, and that is where its derivative <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> is positive. This gives the <b><span class="gl" tabindex="0" data-c="concavity-test">concavity test</span></b>: on an interval, <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'' \gt 0</annotation></semantics></math> means concave up, and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'' \lt 0</annotation></semantics></math> means concave down.</p>
+<p>Direction and bend are independent. A falling graph can bend either way:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'' \gt 0</annotation></semantics></math>, cup</th><th><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'' \lt 0</annotation></semantics></math>, cap</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f' \gt 0</annotation></semantics></math></th><td>rises faster and faster</td><td>rises more and more slowly</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f' \lt 0</annotation></semantics></math></th><td>falls more and more slowly</td><td>falls faster and faster</td></tr>
+</tbody>
+</table></div>
+<p>The figure shows one more fact. A cup lies above its tangent lines and a cap lies below them. So a <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a> gives an estimate that is too low for a cup and too high for a cap.</p>
+
+<h2 id="inflection-points">Inflection points</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="inflection-point">inflection point</span></b> is a point on a <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> graph where the concavity changes. On a road seen from above, it is the moment when the steering wheel passes through the middle, between a left bend and a right bend.</p>
+<p>To find inflection points, find where <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> is 0 or does not exist. Then check that <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> changes its sign there. It is the same work as in the <a class="gl" href="../notes/first-derivative-test.html" data-c="first-derivative-test">first derivative test</a>, one derivative later.</p>
+<div class="worked">
+<p><b>Worked problem: bend and turns of a quartic.</b> Let <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = x^4 - 6x^2 + 8x</annotation></semantics></math>. Where is the graph concave up, and what are the inflection points?</p>
+<p><b>1. Derivatives:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>12</mn><mi>x</mi><mo>+</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">f'(x) = 4x^3 - 12x + 8</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f''(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">= 12x^2 - 12</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>12</mn><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 12(x - 1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x + 1)</annotation></semantics></math>.</p>
+<p><b>2. Signs of <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math>:</b> + for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x \lt -1</annotation></semantics></math>, − between −1 and 1, + for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x \gt 1</annotation></semantics></math>.</p>
+<p><b>3. Answer:</b> concave up on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-\infty, -1)</annotation></semantics></math> and on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, \infty)</annotation></semantics></math>, concave down on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-1, 1)</annotation></semantics></math>.</p>
+<p><b>4. Inflection points:</b> the sign changes at both, so they are <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>13</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-1, -13)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 3)</annotation></semantics></math>.</p>
+<p>At 1 the slope is <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>−</mo><mn>12</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4 - 12 + 8 = 0</annotation></semantics></math> as well. So the graph is level at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 3)</annotation></semantics></math>, but it does not turn there.</p>
+</div>
+<p>What does an inflection point mean in a story? The slope is largest or smallest there, compared with nearby. A sales curve that is a cup and then a cap has its fastest growth exactly at the inflection point.</p>
+
+<h2 id="the-second-derivative-test">The second derivative test</h2>
+<p>At a level spot, a cup has its bottom and a cap has its top. That gives a quick way to sort <a class="gl" href="../notes/extreme-values.html" data-c="critical-number">critical numbers</a>. Suppose <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(c) = 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> is continuous near <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
+<ul>
+<li><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f''(c) \gt 0</annotation></semantics></math>: <a class="gl" href="../notes/extreme-values.html" data-c="local-maximum">local minimum</a>.</li>
+<li><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f''(c) \lt 0</annotation></semantics></math>: local maximum.</li>
+<li><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f''(c) = 0</annotation></semantics></math>: no information. Use the first derivative test.</li>
+</ul>
+<p>This is the <b><span class="gl" tabindex="0" data-c="second-derivative-test">second derivative test</span></b>. The signs feel upside down at first. Think of the shape: positive is a cup, and a cup has a bottom.</p>
+<div class="worked">
+<p><b>Worked problem: one answer, one silence.</b> Sort the critical numbers of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>5</mn></msup><mo>−</mo><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">f(x) = x^5 - 5x^4</annotation></semantics></math>.</p>
+<p><b>1. Critical numbers:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>20</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">= 5x^4 - 20x^3</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>5</mn><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 5x^3(x - 4)</annotation></semantics></math>, so 0 and 4.</p>
+<p><b>2. Second derivative:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f''(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>20</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>60</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 20x^3 - 60x^2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>20</mn><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 20x^2(x - 3)</annotation></semantics></math>.</p>
+<p><b>3. At 4:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>320</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f''(4) = 320 \gt 0</annotation></semantics></math>. Local minimum, with <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">f(4) = -256</annotation></semantics></math>.</p>
+<p><b>4. At 0:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f''(0) = 0</annotation></semantics></math>. The test is silent, so look at <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>. At −1 it is <math class="ccl-m"><semantics><mrow><mn>25</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">25 \gt 0</annotation></semantics></math>, and at 1 it is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>15</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-15 \lt 0</annotation></semantics></math>. Local maximum, with <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(0) = 0</annotation></semantics></math>.</p>
+<p><b>5. Inflection:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> changes its sign at 3, but not at 0, because of the square. So <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>162</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3, -162)</annotation></semantics></math> is the one inflection point.</p>
+</div>
+
+<h2 id="which-test-should-you-use">Which test should you use?</h2>
+<p>The second derivative test needs one value and no chart, so it is quick when <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> is easy to find. The first derivative test works in every case, also at corners, and it gives the intervals as well. If the second derivative is a long quotient, stay with the first.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>"<math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'' = 0</annotation></semantics></math>, so inflection point."</b> Check the change of sign. <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">x^4</annotation></semantics></math> is the standard example against it.</li>
+<li><b>Reading "concave down" as "going down".</b> The left half of a cap goes up.</li>
+<li><b>Turning the test around.</b> Positive second derivative, minimum.</li>
+<li><b>Naming an inflection point where the graph has a gap.</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> changes its bend at 0, but no point of the graph is there.</li>
+<li><b>Using the second derivative test where <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(c)</annotation></semantics></math> is not 0.</b> The bend alone does not make a maximum or a minimum.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:concavity-second-test">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="first-derivative-test.html"><span>&larr; Previous topic</span><b>Increasing, decreasing and the first derivative test</b></a><a class="tb-chapter-link next" href="curve-sketching.html"><span>Next topic &rarr;</span><b>Curve sketching</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/concavity-second-test.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:concavity-second-test">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

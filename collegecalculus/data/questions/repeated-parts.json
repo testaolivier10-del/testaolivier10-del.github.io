@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "repeated-parts-s1": {
+   "kind": "quantitative",
+   "title": "A table with a gap",
+   "text": "To find $\\int (2x^2 + x)\\cos 2x\\,dx$ a student sets up the table for the tabular method. One entry is missing.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "A table with a gap",
+    "cols": [
+     "Sign",
+     "Differentiate",
+     "Integrate"
+    ],
+    "rows": [
+     [
+      "$+$",
+      "$2x^2 + x$",
+      "$\\cos 2x$"
+     ],
+     [
+      "$-$",
+      "$4x + 1$",
+      "$\\frac{1}{2}\\sin 2x$"
+     ],
+     [
+      "$+$",
+      "$4$",
+      "?"
+     ],
+     [
+      "$-$",
+      "$0$",
+      "$-\\frac{1}{8}\\sin 2x$"
+     ]
+    ]
+   }
+  },
+  "repeated-parts-s2": {
+   "kind": "visual",
+   "title": "Powers of a logarithm",
+   "text": "Let $J_n = \\int_1^e (\\ln x)^n\\,dx$ for $n = 0, 1, 2, \\dots$ Parts with $u = (\\ln x)^n$ and $dv = dx$ gives $J_n = e - nJ_{n-1}$ for $n \\ge 1$.",
+   "invented": true,
+   "figure": "repeated-parts-logs"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-repeated-parts-1",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which function belongs in the gap?",
+   "stimulus": "repeated-parts-s1",
+   "why": {
+    "correct": "Integrate $\\frac{1}{2}\\sin 2x$. The antiderivative of $\\sin 2x$ is $-\\frac{1}{2}\\cos 2x$, so you get $-\\frac{1}{4}\\cos 2x$."
+   },
+   "expr": {
+    "answer": "-cos(2x)/4",
+    "lhs": "? =",
+    "mistakes": [
+     {
+      "expr": "cos(2x)/4",
+      "why": "The antiderivative of the sine is minus the cosine."
+     },
+     {
+      "expr": "cos(2x)",
+      "why": "That is a derivative. In this column you integrate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-2",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the integral. Include $+ C$.",
+   "stimulus": "repeated-parts-s1",
+   "why": {
+    "correct": "Multiply along the diagonals: $(2x^2 + x) \\cdot \\frac{1}{2}\\sin 2x - (4x + 1) \\cdot \\left(-\\frac{1}{4}\\cos 2x\\right) + 4 \\cdot \\left(-\\frac{1}{8}\\sin 2x\\right) + C$."
+   },
+   "expr": {
+    "answer": "(2x^2+x)sin(2x)/2+(4x+1)cos(2x)/4-sin(2x)/2",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "(2x^2+x)sin(2x)/2-(4x+1)cos(2x)/4-sin(2x)/2",
+      "why": "The second term has two minus signs, one from the sign column and one from $-\\frac{1}{4}\\cos 2x$."
+     },
+     {
+      "expr": "(2x^2+x)sin(2x)/2+(4x+1)cos(2x)/4",
+      "why": "The table has three diagonals. The one that starts at 4 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-3",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_0^{\\pi} (2x^2 + x)\\cos 2x\\,dx$. Give the exact value.",
+   "stimulus": "repeated-parts-s1",
+   "why": {
+    "correct": "At both limits $\\sin 2x = 0$ and $\\cos 2x = 1$. So only the middle term counts: $\\frac{1}{4}(4\\pi + 1) - \\frac{1}{4}(1) = \\pi$."
+   },
+   "expr": {
+    "answer": "pi",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "pi+1/4",
+      "why": "At the lower limit the middle term is $\\frac{1}{4}$. Subtract it."
+     },
+     {
+      "expr": "0",
+      "why": "The sines vanish, but the cosine term does not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-4",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "numeric",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many diagonal products do you need for $\\int (x^5 - 2x)\\cos 2x\\,dx$?",
+   "stimulus": "repeated-parts-s1",
+   "why": {
+    "correct": "The left column is a polynomial of degree 5, then of degree 4, 3, 2, 1 and 0. Then comes the entry 0. So six rows give a product."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Count the constant too. Its derivative is 0, but the constant itself still gives a product."
+     },
+     {
+      "value": 7,
+      "why": "The row that starts with 0 adds nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-5",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $J_2$. Give the exact value.",
+   "stimulus": "repeated-parts-s2",
+   "why": {
+    "correct": "$J_0 = \\int_1^e 1\\,dx = e - 1$. So $J_1 = e - (e - 1) = 1$ and $J_2 = e - 2 \\cdot 1 = e - 2 \\approx 0.72$."
+   },
+   "expr": {
+    "answer": "e-2",
+    "lhs": "J_2 =",
+    "mistakes": [
+     {
+      "expr": "e-1",
+      "why": "That is $J_0$. Go up two steps from there."
+     },
+     {
+      "expr": "2-e",
+      "why": "The integrand is not negative, so the integral cannot be. It is $e$ minus $2J_1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-6",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $J_3$. Give the exact value.",
+   "stimulus": "repeated-parts-s2",
+   "why": {
+    "correct": "$J_3 = e - 3J_2 = e - 3(e - 2) = 6 - 2e \\approx 0.56$."
+   },
+   "expr": {
+    "answer": "6-2e",
+    "lhs": "J_3 =",
+    "mistakes": [
+     {
+      "expr": "-2e-6",
+      "why": "$-3(e - 2) = -3e + 6$. Both terms in the bracket change their sign."
+     },
+     {
+      "expr": "e-3",
+      "why": "The formula subtracts $3J_2$, not 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-7",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does $J_n$ get smaller when $n$ grows?",
+   "stimulus": "repeated-parts-s2",
+   "options": [
+    "Because $e - nJ_{n-1}$ subtracts more and more, so $J_n$ becomes negative at some point",
+    "Because the interval gets shorter",
+    "Because $\\ln x$ is negative there",
+    "Because $0 \\le \\ln x \\le 1$ there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the three curves in the picture.",
+    "options": [
+     "It never does: the integrand is not negative.",
+     "It is $[1, e]$ for each $n$.",
+     "On $[1, e]$ the logarithm goes from 0 to 1.",
+     "Right: higher powers of a number between 0 and 1 are smaller, so the curve sinks."
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-8",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$J_{10}$ is positive. Which upper bound for $J_9$ follows from this and the formula? Round to three decimals.",
+   "stimulus": "repeated-parts-s2",
+   "why": {
+    "correct": "$J_{10} = e - 10J_9 \\gt 0$ gives $J_9 \\lt \\frac{e}{10} \\approx 0.272$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "exp",
+       "args": [
+        1
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.302,
+      "why": "With $n = 10$ the formula contains $10J_9$, not $9J_9$."
+     },
+     {
+      "value": 2.718,
+      "why": "Divide by 10 after you have moved $10J_9$ to the other side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-9",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a reduction formula do?",
+   "options": [
+    "It gives the value of an integral at once, without any more work",
+    "It writes an integral by the same kind with a lower power",
+    "It removes the constant of integration",
+    "It shortens the interval of integration"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of what gets reduced.",
+    "options": [
+     "Usually an integral is left on the right side.",
+     "Right: you apply it until the power is small enough for your table.",
+     "The constant stays, as with each indefinite integral.",
+     "The limits stay the same."
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-10",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int (x^2 + 1)e^{-x}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "The table has $x^2 + 1$, $2x$, $2$, $0$ and $e^{-x}$, $-e^{-x}$, $e^{-x}$, $-e^{-x}$. So $-(x^2 + 1)e^{-x} - 2xe^{-x} - 2e^{-x} + C = -(x^2 + 2x + 3)e^{-x} + C$."
+   },
+   "expr": {
+    "answer": "-(x^2+2x+3)e^(-x)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "-(x^2-2x+3)e^(-x)",
+      "why": "The signs of the table and of the exponentials combine. All terms come out negative."
+     },
+     {
+      "expr": "-(x^2+2x+1)e^(-x)",
+      "why": "The constants are 1 from the first term and 2 from the last."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-11",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int e^{2x}\\cos 3x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Call the integral $I$. Two rounds with $u = e^{2x}$ give $I = \\frac{1}{3}e^{2x}\\sin 3x + \\frac{2}{9}e^{2x}\\cos 3x - \\frac{4}{9}I$. So $\\frac{13}{9}I = \\frac{1}{9}e^{2x}(3\\sin 3x + 2\\cos 3x)$, and $I = \\frac{1}{13}e^{2x}(2\\cos 3x + 3\\sin 3x) + C$."
+   },
+   "expr": {
+    "answer": "e^(2x)(2cos(3x)+3sin(3x))/13",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "e^(2x)(2cos(3x)+3sin(3x))/9",
+      "why": "Bring $-\\frac{4}{9}I$ to the left side and divide by $\\frac{13}{9}$."
+     },
+     {
+      "expr": "e^(2x)(2cos(3x)-3sin(3x))/13",
+      "why": "Differentiate to check. The sine terms have to cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-12",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int x(\\ln x)^2\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "First round, $u = (\\ln x)^2$: $\\frac{x^2}{2}(\\ln x)^2 - \\int x\\ln x\\,dx$. Second round, $u = \\ln x$: $\\int x\\ln x\\,dx = \\frac{x^2}{2}\\ln x - \\frac{x^2}{4}$. Subtract it."
+   },
+   "expr": {
+    "answer": "x^2*ln(x)^2/2-x^2*ln(x)/2+x^2/4",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "x^2*ln(x)^2/2-x^2*ln(x)/2-x^2/4",
+      "why": "The minus sign in front of the second integral belongs to both of its terms."
+     },
+     {
+      "expr": "x^2*ln(x)^3/6",
+      "why": "You integrated both factors on their own."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-13",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int \\sin(\\ln x)\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "With $dv = dx$ the factor $\\frac{1}{x}$ from the chain rule cancels $v = x$. Two rounds give $I = x\\sin(\\ln x) - x\\cos(\\ln x) - I$. So $2I = x(\\sin(\\ln x) - \\cos(\\ln x))$."
+   },
+   "expr": {
+    "answer": "x(sin(ln(x))-cos(ln(x)))/2",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "x(sin(ln(x))-cos(ln(x)))",
+      "why": "The integral came back with a minus sign. Add it to both sides and divide by 2."
+     },
+     {
+      "expr": "-cos(ln(x))",
+      "why": "Differentiate this: the inner derivative $\\frac{1}{x}$ appears."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-14",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_0^{\\pi} e^{-x}\\sin x\\,dx$. Round to two decimals.",
+   "why": {
+    "correct": "Two rounds give the antiderivative $-\\frac{1}{2}e^{-x}(\\sin x + \\cos x)$. Between the limits: $-\\frac{1}{2}e^{-\\pi}(-1) + \\frac{1}{2} = \\frac{1}{2}(1 + e^{-\\pi}) \\approx 0.52$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "e^(-x)*sin(x)",
+      0,
+      3.141592653589793
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.478,
+      "why": "$\\cos \\pi = -1$, so the two terms add up."
+     },
+     {
+      "value": 1.043,
+      "why": "After you bring the integral to the left side, divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-15",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $n \\ge 2$, $\\int_0^{\\pi/2} \\sin^n x\\,dx = \\frac{n - 1}{n}\\int_0^{\\pi/2} \\sin^{n-2} x\\,dx$. Find $\\int_0^{\\pi/2} \\sin^6 x\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "Go down in steps of 2: $\\frac{5}{6} \\cdot \\frac{3}{4} \\cdot \\frac{1}{2} \\cdot \\int_0^{\\pi/2} 1\\,dx = \\frac{15}{48} \\cdot \\frac{\\pi}{2} = \\frac{5\\pi}{32} \\approx 0.49$."
+   },
+   "expr": {
+    "answer": "5pi/32",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "5/16",
+      "why": "The last integral, with the power 0, is $\\frac{\\pi}{2}$ and not 1."
+     },
+     {
+      "expr": "5pi/12",
+      "why": "You used the formula once and then stopped too early. Go on until the power is 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-16",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reduction formula is right for $K_n = \\int x^ne^{-x}\\,dx$ with $n \\ge 1$?",
+   "options": [
+    "$K_n = -x^ne^{-x} + nK_{n-1}$",
+    "$K_n = -x^ne^{-x} - nK_{n-1}$",
+    "$K_n = x^ne^{-x} - nK_{n-1}$",
+    "$K_n = -x^ne^{-x} + \\frac{1}{n}K_{n-1}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take $u = x^n$ and $dv = e^{-x}\\,dx$.",
+    "options": [
+     "Right: $u = x^n$, $v = -e^{-x}$, and the two minus signs in $-\\int v\\,du$ cancel.",
+     "$v$ is negative, so $-\\int v\\,du$ is positive.",
+     "That fits $e^x$, not $e^{-x}$.",
+     "Differentiating $x^n$ brings the factor $n$, not $\\frac{1}{n}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-17",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $\\int e^x\\sin x\\,dx$ a student takes $u = e^x$ in the first round and $u = \\cos x$ in the second. The result is $I = I$. What went wrong?",
+   "options": [
+    "Two rounds are too few for this one",
+    "The integral has no formula with the usual functions",
+    "The roles were swapped, so round two undid round one",
+    "In the first round $u$ has to be the sine, because of LIATE"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No step is false, but nothing was gained either.",
+    "options": [
+     "Two rounds are enough if you stay with the same roles.",
+     "It has one: $\\frac{1}{2}e^x(\\sin x - \\cos x) + C$.",
+     "Right: keep the exponential as $u$ in both rounds, or as part of $dv$ in both.",
+     "Both choices work for this integral."
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-18",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which cases does the left column of the table reach 0, so that the tabular method ends by itself? Select all that apply.",
+   "options": [
+    "$\\int x^4e^{x}\\,dx$ with $x^4$ on the left",
+    "$\\int e^{x}\\cos x\\,dx$ with $e^x$ on the left",
+    "$\\int x^2\\sin 5x\\,dx$ with $x^2$ on the left",
+    "$\\int x^3\\ln x\\,dx$ with $\\ln x$ on the left"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Which functions have a derivative that is 0 after a few steps?",
+    "options": [
+     "Right: after five derivatives you have 0.",
+     "$e^x$ stays $e^x$. Here you solve for the integral.",
+     "Right: $x^2$, $2x$, $2$, $0$.",
+     "The derivatives are $\\frac{1}{x}$, $-\\frac{1}{x^2}$ and so on. One round of parts is enough here."
+    ]
+   }
+  },
+  {
+   "id": "ccl-repeated-parts-19",
+   "unit": "integration-techniques",
+   "topic": "repeated-parts",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for I, the integral of eˣ cos x.",
+   "why": {
+    "correct": "The integral returns with a minus sign. That is lucky: with a plus sign it would cancel."
+   },
+   "specific": {
+    "frame": "First round with u = eˣ: I = eˣ sin x ___ the integral of eˣ sin x dx. Second round, again with u = ___: that integral is −eˣ cos x + I. So I = eˣ sin x + eˣ cos x ___. Solving for I gives ___ + C.",
+    "slots": {
+     "a": {
+      "label": "Sign",
+      "options": [
+       "minus",
+       "plus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The formula is uv minus the integral of v du."
+      }
+     },
+     "b": {
+      "label": "u",
+      "options": [
+       "eˣ",
+       "sin x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Swapping the roles leads back to the start."
+      }
+     },
+     "c": {
+      "label": "Last term",
+      "options": [
+       "− I",
+       "+ I"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bracket after the minus sign holds + I, so the sign changes."
+      }
+     },
+     "d": {
+      "label": "Result",
+      "options": [
+       "½ eˣ(sin x + cos x)",
+       "eˣ(sin x + cos x)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You have 2I on the left. Divide by 2."
+      }
+     }
+    },
+    "model": "First round with u = eˣ: I = eˣ sin x minus the integral of eˣ sin x dx. Second round, again with u = eˣ: that integral is −eˣ cos x + I. So I = eˣ sin x + eˣ cos x − I. Solving for I gives ½ eˣ(sin x + cos x) + C."
+   }
+  }
+ ]
+}

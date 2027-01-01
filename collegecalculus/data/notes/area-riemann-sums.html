@@ -1,0 +1,61 @@
+<p>What is an area? For a rectangle it is width times height. A triangle is half a rectangle, and each shape with straight sides can be cut into triangles. But how large is a region with a curved edge? Here the old tricks fail, and we need a limit.</p>
+
+<h2>Slices instead of a curve</h2>
+<p>We want the area between the graph of a positive function $f$ and the $x$-axis, from $x = a$ to $x = b$. The plan has four steps.</p>
+<ol>
+<li><b>Cut.</b> Divide $[a, b]$ into $n$ pieces of equal width $\Delta x = \frac{b - a}{n}$. Each piece is a <b>subinterval</b>.</li>
+<li><b>Choose.</b> In each subinterval pick one input, the <b>sample point</b> $x_k^*$.</li>
+<li><b>Multiply and add.</b> The rectangle on piece $k$ has the height $f(x_k^*)$ and the area $f(x_k^*)\,\Delta x$. Add them all.</li>
+<li><b>Refine.</b> Take more and more pieces, and look for a limit.</li>
+</ol>
+<p>The sum in step 3 is a <b>Riemann sum</b>, after the mathematician Bernhard Riemann:</p>
+<p>$$\sum_{k=1}^{n} f(x_k^*)\,\Delta x$$</p>
+<p>If you always choose the left end of the piece, you get a <b>left sum</b> $L_n$. With the right ends it is a <b>right sum</b> $R_n$, and with the middles a <b>midpoint sum</b> $M_n$.</p>
+<figure id="fig-choices" data-fig="area-riemann-sums-choices"><figcaption>Same curve, same interval. What changes is the choice of the heights and the number of pieces.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three estimates.</b> Estimate the area under $y = \sqrt{x}$ from 0 to 4 with four pieces.</p>
+<p><b>1. Width:</b> $\Delta x = \frac{4 - 0}{4} = 1$. The cuts are at 0, 1, 2, 3 and 4.</p>
+<p><b>2. Left:</b> $L_4 = \sqrt{0} + \sqrt{1} + \sqrt{2} + \sqrt{3} \approx 4.15$.</p>
+<p><b>3. Right:</b> $R_4 = \sqrt{1} + \sqrt{2} + \sqrt{3} + \sqrt{4} \approx 6.15$.</p>
+<p><b>4. Middle:</b> $M_4 = \sqrt{0.5} + \sqrt{1.5} + \sqrt{2.5} + \sqrt{3.5} \approx 5.38$.</p>
+<p>The width is 1 here, so it does not show. With eight pieces each term would be multiplied by $\frac{1}{2}$.</p>
+</div>
+
+<h2>Too large or too small?</h2>
+<p>The square root rises. So on each piece the left end is the lowest point, and the rectangle fits under the curve. The right end is the highest point, and the rectangle sticks out. That locks in the area: it lies between 4.15 and 6.15. For a decreasing function the two change roles. And if a function goes up and down, a left sum may land on either side.</p>
+<p>How far apart are the two sums? They use the same heights, except that $L_n$ has $f(a)$ and $R_n$ has $f(b)$. So</p>
+<p>$$R_n - L_n = (f(b) - f(a))\,\Delta x$$</p>
+<p>With more pieces $\Delta x$ shrinks to 0, and the two sums squeeze the area between them. For an increasing function this is already a proof that both have the same limit. For other continuous functions the same is true, but the proof is harder, and most first courses leave it out.</p>
+
+<h2>The exact area</h2>
+<p>The <b>area as a limit of sums</b> can be computed directly if you know a formula for the sum. Now the work with sigmas pays off.</p>
+<div class="worked">
+<p><b>Worked problem: a limit you can finish.</b> Find the area under $y = x^2 + 1$ from 0 to 2.</p>
+<p><b>1. Pieces:</b> $\Delta x = \frac{2}{n}$. The right end of piece $k$ is $x_k = \frac{2k}{n}$.</p>
+<p><b>2. Sum:</b> $R_n = \sum_{k=1}^{n} \left(\frac{4k^2}{n^2} + 1\right)\frac{2}{n} = \frac{8}{n^3}\sum_{k=1}^{n} k^2 + \frac{2}{n} \cdot n$.</p>
+<p><b>3. Formula:</b> $\frac{8}{n^3} \cdot \frac{n(n + 1)(2n + 1)}{6} + 2 = \frac{4(n + 1)(2n + 1)}{3n^2} + 2$.</p>
+<p><b>4. Limit:</b> the fraction goes to $\frac{4 \cdot 2}{3} = \frac{8}{3}$. So the area is $\frac{8}{3} + 2 = \frac{14}{3} \approx 4.67$.</p>
+</div>
+<p>In step 2, $k$ counts and $n$ stands still. That is why $\frac{8}{n^3}$ may leave the sum. Only at the end does $n$ start to move.</p>
+
+<h2>An area that is not an area</h2>
+<p>Nothing in this plan says that the axes have to measure length. Suppose the height is a rate, such as liters per minute, and the width is a time. Then each rectangle is a rate times a time, which is a number of liters. The area under the graph is the total number of liters. In the same way, speed times time gives distance, and power times time gives energy.</p>
+<table class="compare">
+<thead><tr><th>Height</th><th>Width</th><th>Area under the graph</th></tr></thead>
+<tbody>
+<tr><th>speed (km/h)</th><td>time (h)</td><td>distance (km)</td></tr>
+<tr><th>flow (L/min)</th><td>time (min)</td><td>volume (L)</td></tr>
+<tr><th>power (W)</th><td>time (h)</td><td>energy (watt-hours)</td></tr>
+<tr><th>marginal cost (dollars per item)</th><td>number of items</td><td>extra cost (dollars)</td></tr>
+</tbody>
+</table>
+<p>Real data often comes as a table, without any formula. Then a Riemann sum is all you can do, and usually it is good enough. If the readings are not equally spaced, use the true width of each piece.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>One height too many.</b> Five cut points make four pieces. A left sum skips the last reading, a right sum the first.</li>
+<li><b>Forgetting the width.</b> Adding heights gives the right number only if $\Delta x = 1$.</li>
+<li><b>Forgetting the start.</b> On $[a, b]$ the right end of piece $k$ is $a + k\Delta x$, not $k\Delta x$.</li>
+<li><b>Averaging inputs instead of outputs.</b> For the midpoint sum, find the middle first and then its output.</li>
+<li><b>"Right means too large."</b> Only if the function rises.</li>
+</ul>

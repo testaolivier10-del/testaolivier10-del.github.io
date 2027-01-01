@@ -45,6 +45,11 @@
     { key: 'humanphysiology', name: 'Human Physiology', path: '/humanphysiology/' },
     { key: 'ecology', name: 'Ecology', path: '/ecology/' },
     { key: 'immunology', name: 'Immunology', path: '/immunology/' },
+    { key: 'collegecalculus', name: 'Calculus', path: '/collegecalculus/' },
+    { key: 'intropsychology', name: 'Introductory Psychology', path: '/intropsychology/' },
+    { key: 'sociology', name: 'Sociology', path: '/sociology/' },
+    { key: 'developmentalpsychology', name: 'Developmental Psychology', path: '/developmentalpsychology/' },
+    { key: 'nutrition', name: 'Nutrition', path: '/nutrition/' },
   ];
   // courses:end
   var PREF_KEY = 'levl_prefs_v1';

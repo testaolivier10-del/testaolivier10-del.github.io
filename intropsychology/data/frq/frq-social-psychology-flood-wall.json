@@ -1,0 +1,205 @@
+{
+ "id": "frq-social-psychology-flood-wall",
+ "type": "problem",
+ "points": 10,
+ "title": "The night on the flood wall",
+ "units": [
+  "social-psychology"
+ ],
+ "topics": [
+  "attribution",
+  "conformity",
+  "group-behavior",
+  "helping"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Sandbags after dark",
+  "invented": true,
+  "text": "A river rises, and a town asks for help with sandbags. Volunteers come in teams. At some places a helper counts aloud how many bags each person has filled. At other places nobody counts. At midnight a volunteer sees water seeping through the wall. The nine others near him look calm, so he says nothing. A newspaper later writes, \"The volunteers were careless people.\"",
+  "table": {
+   "caption": "Bags filled in one hour (invented data for practice)",
+   "cols": [
+    "Team size",
+    "Bags for each person, counted aloud",
+    "Bags for each person, not counted"
+   ],
+   "rows": [
+    [
+     "2 people",
+     "42",
+     "40"
+    ],
+    [
+     "5 people",
+     "41",
+     "32"
+    ],
+    [
+     "12 people",
+     "40",
+     "24"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "By what percent do people in teams of 12 fill fewer bags when nobody counts, compared with teams of 12 that are counted? Name the effect.",
+   "rubric": [
+    {
+     "point": "(40 − 24)/40 = 40 percent.",
+     "accept": [
+      "40% fewer"
+     ]
+    },
+    {
+     "point": "Social loafing.",
+     "accept": [
+      "less effort when the own share is hidden"
+     ]
+    }
+   ],
+   "sample": "$(40 - 24)/40 = 0.40$, so 40% fewer. This is social loafing: people give less when their own share is hidden.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         40,
+         24
+        ]
+       },
+       40
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 16,
+       "why": "That is the difference in bags. Divide it by the 40 bags of the counted teams."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           40,
+           24
+          ]
+         },
+         24
+        ]
+       },
+       "why": "You divided by the uncounted value. The comparison starts from the counted teams."
+      }
+     ],
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Someone says, \"People in large teams are simply more tired.\" Use the table to answer.",
+   "rubric": [
+    {
+     "point": "Counted teams of 12 fill about as many bags each as counted teams of 2 (40 against 42).",
+     "accept": [
+      "no drop when counted"
+     ]
+    },
+    {
+     "point": "So size or tiredness alone does not explain the drop. It appears when nobody counts.",
+     "accept": [
+      "the drop depends on counting",
+      "the visible share is what matters"
+     ]
+    }
+   ],
+   "sample": "If large teams were more tired, the counted teams of 12 would also fill fewer bags. They fill 40 each, nearly as many as the teams of 2 with 42. The drop appears when nobody counts, so the hidden share is the likely cause."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain the silence of the volunteer who saw the water. Use two terms from the chapter.",
+   "rubric": [
+    {
+     "point": "Pluralistic ignorance or informational influence: he takes the calm of the others as a sign that there is no danger.",
+     "accept": [
+      "the others look calm so it seems safe"
+     ]
+    },
+    {
+     "point": "Diffusion of responsibility (someone else will report it) or normative influence (he does not want to look foolish).",
+     "accept": [
+      "nine others could speak",
+      "fear of standing out"
+     ]
+    }
+   ],
+   "sample": "He saw nine calm people and concluded that the water was harmless. This is pluralistic ignorance, since the others may have had doubts as well. There is also diffusion of responsibility: with nine others there, he felt that it was not up to him."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Which error does the newspaper make? Give the kind of explanation that it overlooks, with an example from the text.",
+   "rubric": [
+    {
+     "point": "The fundamental attribution error: it blames character.",
+     "accept": [
+      "dispositional attribution",
+      "correspondence bias"
+     ]
+    },
+    {
+     "point": "A situational explanation: darkness, many others who looked calm, nobody in charge of reports.",
+     "accept": [
+      "the situation: nine calm people",
+      "no counting",
+      "it was midnight"
+     ]
+    }
+   ],
+   "sample": "The newspaper makes the fundamental attribution error, since it explains the silence by character. It overlooks the situation: it was midnight, nine others looked calm, and nobody had been told to whom one reports a leak."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Suggest two changes for the next flood, one for the effort and one for the silence. Link each to its cause.",
+   "rubric": [
+    {
+     "point": "Effort: make shares visible (count bags, small teams), since loafing grows when they are hidden.",
+     "accept": [
+      "count each person’s bags",
+      "smaller teams"
+     ]
+    },
+    {
+     "point": "Silence: name one person for each stretch of wall, or tell everyone to report any water, which removes doubt about who should act and whether it matters.",
+     "accept": [
+      "assign responsibility",
+      "say clearly that every leak is to be reported"
+     ]
+    }
+   ],
+   "sample": "Count the bags of each person or keep teams small, so that effort can be seen. Make one named person responsible for each stretch of wall, and tell all volunteers to report any water at once. Then nobody has to guess whether it matters or whose job it is."
+  }
+ ]
+}

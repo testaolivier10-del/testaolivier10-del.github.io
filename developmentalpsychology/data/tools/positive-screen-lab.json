@@ -1,0 +1,17 @@
+{
+ "slug": "positive-screen-lab",
+ "kind": "simulator",
+ "topic": "genetic-counseling",
+ "intro": "<p>A town stands for 100,000 pregnancies. All of them take the same screening test, and everyone with a positive result comes to one room. Change the mother’s age or the condition and count who is there. The test stays the same, and still the share of real results changes a great deal.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>The counts.</b> The age and the condition set how many of the 100,000 are affected. The test finds a fixed share of them, and raises a false alarm in a fixed, very small share of all the others.</p><p><b>The share that is real.</b> Real positive results divided by all positive results. This is the positive predictive value.</p><p>The tool explains what each test can say. It does not say what anyone should choose.</p>",
+ "contexts": [
+  { "id": "count", "types": ["count"], "topic": "genetic-counseling" },
+  { "id": "share", "types": ["share"], "topic": "genetic-counseling" },
+  { "id": "term", "types": ["term"], "topic": "genetic-counseling" },
+  { "id": "group", "types": ["group"], "topic": "genetic-counseling" },
+  { "id": "neg", "types": ["neg"], "topic": "genetic-counseling" },
+  { "id": "next", "types": ["next"], "topic": "genetic-counseling" },
+  { "id": "make", "types": ["make"], "topic": "genetic-counseling" }
+ ]
+}

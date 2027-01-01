@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The dot product — Calculus Notes | LevlPrep</title>
+<meta name="description" content="You can add vectors and multiply them by numbers. Can you also multiply two vectors with each other? There are two useful ways.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/dot-product.html">
+<meta property="og:title" content="The dot product — Calculus Notes | LevlPrep">
+<meta property="og:description" content="You can add vectors and multiply them by numbers. Can you also multiply two vectors with each other? There are two useful ways.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/dot-product.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/dot-product.html#reading",
+      "name": "The dot product",
+      "url": "https://levlprep.com/collegecalculus/notes/dot-product.html",
+      "description": "You can add vectors and multiply them by numbers. Can you also multiply two vectors with each other? There are two useful ways.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the dot product explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Into three dimensions",
+          "item": "https://levlprep.com/collegecalculus/chapters/three-dimensions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The dot product: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/dot-product.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="dot-product" data-unit="three-dimensions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/three-dimensions.html">Into three dimensions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The dot product: notes</span></nav>
+<p class="issue">Chapter 21 <i></i> Topic 21.2</p>
+<h1 class="deck bk-title" id="r3Title">The dot <span>product</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=dot-product">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/dot-product.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="dot-product">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 21 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+    <a class="bk-toc-chap" href="../chapters/three-dimensions.html"><span class="bk-toc-chap-n">21</span><span><b>Into three dimensions</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="three-dimensions"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="space-vectors"><a href="space-vectors.html"><span class="bk-toc-n">21.1</span>Points and vectors in space</a></li><li class="current" data-toc-t="dot-product"><a href="#main" aria-current="page"><span class="bk-toc-n">21.2</span>The dot product</a><div class="bk-toc-onpage"><p>On this page</p><a href="#multiply-and-add">Multiply and add</a><a href="#what-does-the-number-mean">What does the number mean?</a><a href="#the-shadow-of-a-vector">The shadow of a vector</a><a href="#work">Work</a><a href="#the-product-rule">The product rule</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="cross-product"><a href="cross-product.html"><span class="bk-toc-n">21.3</span>The cross product</a></li><li data-toc-t="lines-planes"><a href="lines-planes.html"><span class="bk-toc-n">21.4</span>Lines and planes</a></li><li data-toc-t="quadric-surfaces"><a href="quadric-surfaces.html"><span class="bk-toc-n">21.5</span>Surfaces in space</a></li><li data-toc-t="space-curves"><a href="space-curves.html"><span class="bk-toc-n">21.6</span>Space curves</a></li><li data-toc-t="curvature"><a href="curvature.html"><span class="bk-toc-n">21.7</span>Arc length and curvature</a></li><li data-toc-t="first-partial-derivatives"><a href="first-partial-derivatives.html"><span class="bk-toc-n">21.8</span>A first look at partial derivatives</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You can add <a class="gl" href="../notes/plane-vectors.html" data-c="vector-quantity">vectors</a> and multiply them by numbers. Can you also multiply two vectors with each other? There are two useful ways. The first one gives a number, and it answers the question: how much do the two vectors point in the same direction?</p>
+
+<h2 id="multiply-and-add">Multiply and add</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="dot-product-def">dot product</span></b> of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} = \left\langle a_1, a_2, a_3 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><msub><mi>b</mi><mn>3</mn></msub></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{b} = \left\langle b_1, b_2, b_3 \right\rangle</annotation></semantics></math> is the number</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>2</mn></msub><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub><msub><mi>b</mi><mn>3</mn></msub><mo>.</mo></mrow><annotation encoding="application/x-tex">\mathbf{a} \cdot \mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3.</annotation></semantics></math></p>
+<p>In the plane, leave out the last term. For example, <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>⋅</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>1</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 2, -1, 3 \right\rangle  \cdot \left\langle 4, 5, 1 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>8</mn><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">= 8 - 5</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">+ 3</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">= 6</annotation></semantics></math>. Because the result is a <a class="gl" href="../notes/plane-vectors.html" data-c="scalar-quantity">scalar</a>, it is also called the scalar product.</p>
+<p>The usual rules hold: <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi><mo>=</mo><mi mathvariant="bold">b</mi><mo>⋅</mo><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mo stretchy="false">(</mo><mi mathvariant="bold">b</mi><mo>+</mo><mi mathvariant="bold">c</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi><mo>+</mo><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">c</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \cdot (\mathbf{b} + \mathbf{c}) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}</annotation></semantics></math>. A number can be pulled out. One more rule is used all the time:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">a</mi><mo>=</mo><msubsup><mi>a</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>a</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>a</mi><mn>3</mn><mn>2</mn></msubsup><mo>=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbf{a} \cdot \mathbf{a} = a_1^2 + a_2^2 + a_3^2 = |\mathbf{a}|^2</annotation></semantics></math></p>
+
+<h2 id="what-does-the-number-mean">What does the number mean?</h2>
+<p>Draw both arrows from one point, with the angle <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> between them (<math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>≤</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le \theta \le \pi</annotation></semantics></math>). The third side of the triangle is <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>−</mo><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{b} - \mathbf{a}</annotation></semantics></math>. The law of cosines from trigonometry says</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo>−</mo><mi mathvariant="bold">a</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">|\mathbf{b} - \mathbf{a}|^2 = |\mathbf{a}|^2 + |\mathbf{b}|^2 - 2|\mathbf{a}||\mathbf{b}|\cos\theta.</annotation></semantics></math></p>
+<p>Work out the left side with the dot product: <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">b</mi><mo>−</mo><mi mathvariant="bold">a</mi><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mi mathvariant="bold">b</mi><mo>−</mo><mi mathvariant="bold">a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\mathbf{b} - \mathbf{a}) \cdot (\mathbf{b} - \mathbf{a})</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn><mspace width="0.1667em"></mspace><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">= |\mathbf{b}|^2 - 2\,\mathbf{a} \cdot \mathbf{b}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">+ |\mathbf{a}|^2</annotation></semantics></math>. Compare the two. What is left is the geometric meaning:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi><mo>=</mo><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} \cdot \mathbf{b} = |\mathbf{a}||\mathbf{b}|\cos\theta</annotation></semantics></math></p>
+<p>So a calculation with components gives you an angle in space, without any drawing.</p>
+<figure id="fig-signs"  class="ccl-figure"><div class="ccl-figimg" data-fig="dot-product-signs"><img src="../figures/dot-product-signs.svg" alt="Three pairs of arrows. With an acute angle the dot product is positive, with a right angle it is 0, with an obtuse angle it is negative." width="640" height="358" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The magnitudes are positive, so the cosine decides about the sign. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The case in the middle is the most important one. Two vectors are <b><span class="gl" tabindex="0" data-c="orthogonal-vectors">orthogonal</span></b>, or perpendicular, exactly when <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf{a} \cdot \mathbf{b} = 0</annotation></semantics></math>. (The zero vector counts as orthogonal to all vectors.)</p>
+<div class="worked">
+<p><b>Worked problem: an angle in a triangle.</b> A triangle has the corners <math class="ccl-m"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P = (1, 0, 2)</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>Q</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q = (3, 1, 4)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>R</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R = (1, 4, 5)</annotation></semantics></math>. Find the angle at <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>.</p>
+<p><b>1. Vectors from <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} = \left\langle 2, 1, 2 \right\rangle</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{b} = \left\langle 0, 4, 3 \right\rangle</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math>. Both have to start at the corner.</p>
+<p><b>2. Dot product:</b> <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">0 + 4 + 6 = 10</annotation></semantics></math>.</p>
+<p><b>3. <a class="gl" href="../notes/plane-vectors.html" data-c="vector-magnitude">Magnitudes</a>:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|\mathbf{a}| = 3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|\mathbf{b}| = 5</annotation></semantics></math>.</p>
+<p><b>4. Angle:</b> <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mfrac><mn>10</mn><mn>15</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\cos\theta = \frac{10}{15} = \frac{2}{3}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>≈</mo><msup><mn>48.2</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta \approx 48.2^\circ</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="the-shadow-of-a-vector">The shadow of a vector</h2>
+<p>Imagine light that falls at a right angle on the line of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math>. Then <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{b}</annotation></semantics></math> throws a shadow on this line. Its signed length is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">b</mi><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">|\mathbf{b}|\cos\theta</annotation></semantics></math>. With the dot product you get it without the angle. It is called the <b><span class="gl" tabindex="0" data-c="vector-projection">scalar projection</span></b> of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">b</mi></mrow><annotation encoding="application/x-tex">\mathbf{b}</annotation></semantics></math> onto <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\mathbf{a}</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msub><mi>comp</mi><mi mathvariant="bold">a</mi></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi mathvariant="bold">b</mi><mo>=</mo><mfrac><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi></mrow><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{comp}_{\mathbf{a}} \mathbf{b} = \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|}</annotation></semantics></math></p>
+<figure id="fig-shadow"  class="ccl-figure"><div class="ccl-figimg" data-fig="dot-product-shadow"><img src="../figures/dot-product-shadow.svg" alt="Two arrows a and b start at the same point with the angle theta between them. A dashed line drops from the tip of b at a right angle onto the line of a. The thick orange piece from the start to the foot of this line is the projection. Its length is the magnitude of b times the cosine of theta." width="640" height="442" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> So the dot product is the length of a times the length of the shadow. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>If you want the shadow as an arrow, multiply this length by the <a class="gl" href="../notes/plane-vectors.html" data-c="unit-vector">unit vector</a> <math class="ccl-m"><semantics><mrow><mfrac><mi mathvariant="bold">a</mi><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\mathbf{a}}{|\mathbf{a}|}</annotation></semantics></math>. This is the <b>vector projection</b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msub><mi>proj</mi><mi mathvariant="bold">a</mi></msub><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi mathvariant="bold">b</mi><mo>=</mo><mfrac><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">b</mi></mrow><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi mathvariant="bold">a</mi></mrow><annotation encoding="application/x-tex">\operatorname{proj}_{\mathbf{a}} \mathbf{b} = \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|^2}\,\mathbf{a}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: split a force.</b> A box of 200 N stands on a ramp that goes 4 m to the right and 3 m up. How strongly does its weight pull it down the ramp, and how strongly does it press on the ramp?</p>
+<p><b>1. Vectors:</b> the weight is <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">w</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>200</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{w} = \left\langle 0, -200 \right\rangle</annotation></semantics></math>. The direction down the ramp is <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{a} = \left\langle -4, -3 \right\rangle</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|\mathbf{a}| = 5</annotation></semantics></math>.</p>
+<p><b>2. Along the ramp:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi mathvariant="bold">a</mi><mo>⋅</mo><mi mathvariant="bold">w</mi></mrow><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\mathbf{a} \cdot \mathbf{w}}{|\mathbf{a}|}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>600</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{600}{5}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">= 120</annotation></semantics></math> N.</p>
+<p><b>3. As a vector:</b> <math class="ccl-m"><semantics><mrow><mn>120</mn><mo>⋅</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">120 \cdot \frac{1}{5}\left\langle -4, -3 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>96</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>72</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">= \left\langle -96, -72 \right\rangle</annotation></semantics></math>.</p>
+<p><b>4. The rest presses on the ramp:</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">w</mi><mo>−</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>96</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>72</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{w} - \left\langle -96, -72 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>96</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>128</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">= \left\langle 96, -128 \right\rangle</annotation></semantics></math>. Its magnitude is 160 N.</p>
+<p><b>5. Check:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>96</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>128</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow><mo>⋅</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 96, -128 \right\rangle  \cdot \left\langle -4, -3 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>384</mn></mrow><annotation encoding="application/x-tex">= -384</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>384</mn></mrow><annotation encoding="application/x-tex">+ 384</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>. The two parts are orthogonal.</p>
+</div>
+
+<h2 id="work">Work</h2>
+<p>If a constant force acts along a straight way, only its part in the direction of the way does work. So the work is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">F</mi><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">|\mathbf{F}|\cos\theta</annotation></semantics></math> times <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">d</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{d}|</annotation></semantics></math>. That is the dot product:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mi mathvariant="bold">F</mi><mo>⋅</mo><mi mathvariant="bold">d</mi></mrow><annotation encoding="application/x-tex">W = \mathbf{F} \cdot \mathbf{d}</annotation></semantics></math></p>
+<p>A force at a right angle to the motion does no work. A force against the motion does negative work.</p>
+
+<h2 id="the-product-rule">The product rule</h2>
+<p>For <a class="gl" href="../notes/vector-functions-plane.html" data-c="vector-function">vector functions</a> the <a class="gl" href="../notes/product-rule.html" data-c="product-rule">product rule</a> holds in the usual form: <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">u</mi><mo>⋅</mo><mi mathvariant="bold">v</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mi mathvariant="bold">u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>⋅</mo><mi mathvariant="bold">v</mi><mo>+</mo><mi mathvariant="bold">u</mi><mo>⋅</mo><mrow><mi mathvariant="bold">v</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">(\mathbf{u} \cdot \mathbf{v})' = \mathbf{u}' \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{v}'</annotation></semantics></math>. A nice result follows. If <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{r}(t)|</annotation></semantics></math> is constant, then <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo>⋅</mo><mi mathvariant="bold">r</mi></mrow><annotation encoding="application/x-tex">\mathbf{r} \cdot \mathbf{r}</annotation></semantics></math> is constant, so <math class="ccl-m"><semantics><mrow><mn>2</mn><mspace width="0.1667em"></mspace><mi mathvariant="bold">r</mi><mo>⋅</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">2\,\mathbf{r} \cdot \mathbf{r}' = 0</annotation></semantics></math>. The velocity is orthogonal to the position. That is the reason why the tangent of a circle is perpendicular to its radius.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Writing a vector as the result.</b> Add the products to get one number.</li>
+<li><b>Arrows that do not start together.</b> For the angle at <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>, use the vectors from <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>.</li>
+<li><b>Projecting the wrong way around.</b> The vector you divide by is the one that you project <i>onto</i>.</li>
+<li><b>Dividing by <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{a}|</annotation></semantics></math> just once</b> for the vector projection. There it is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi mathvariant="bold">a</mi><msup><mo stretchy="false">|</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|\mathbf{a}|^2</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:dot-product">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="space-vectors.html"><span>&larr; Previous topic</span><b>Points and vectors in space</b></a><a class="tb-chapter-link next" href="cross-product.html"><span>Next topic &rarr;</span><b>The cross product</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/dot-product.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:dot-product">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

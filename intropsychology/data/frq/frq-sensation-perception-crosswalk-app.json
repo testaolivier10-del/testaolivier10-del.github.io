@@ -1,0 +1,182 @@
+{
+ "id": "frq-sensation-perception-crosswalk-app",
+ "type": "problem",
+ "points": 9,
+ "title": "The driver and the cyclist",
+ "units": [
+  "sensation-perception"
+ ],
+ "topics": [
+  "attention-perception",
+  "perceptual-organization",
+  "depth-motion-constancy",
+  "perceptual-set-illusions"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A driving simulator study",
+  "invented": true,
+  "text": "Ninety adults drive a simulator at dusk. By random assignment they drive in silence, with music, or while planning a trip with a friend over a hands-free phone. At one crossing a cyclist in dark clothes rides slowly beside a dark hedge. Afterward the drivers are asked whether they saw a cyclist. A camera records where their eyes point.",
+  "table": {
+   "caption": "What the drivers reported (invented data for practice)",
+   "cols": [
+    "Group",
+    "Drivers",
+    "Did not report the cyclist",
+    "Of these, had looked right at the cyclist"
+   ],
+   "rows": [
+    [
+     "Silence",
+     "30",
+     "6",
+     "1"
+    ],
+    [
+     "Music",
+     "30",
+     "7",
+     "2"
+    ],
+    [
+     "Phone talk",
+     "30",
+     "18",
+     "11"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the phone group did not report the cyclist? How many times as high is this as in the silent group?",
+   "rubric": [
+    {
+     "point": "18/30 = 60%.",
+     "accept": [
+      "60 percent"
+     ]
+    },
+    {
+     "point": "60/20 = 3 times as high.",
+     "accept": [
+      "three times",
+      "18/6 = 3"
+     ]
+    }
+   ],
+   "sample": "In the phone group $18/30 = 60\\%$ did not report the cyclist. In the silent group it was $6/30 = 20\\%$. So the share is three times as high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       18,
+       30
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         11,
+         18
+        ]
+       },
+       "why": "That is the share of those who missed the cyclist and had looked at them. The question asks about all 30 drivers in the group."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Eleven drivers of the phone group looked right at the cyclist and still did not report one. Name the phenomenon and explain it.",
+   "rubric": [
+    {
+     "point": "Inattentional blindness.",
+     "accept": [
+      "blindness through lack of attention"
+     ]
+    },
+    {
+     "point": "The image reached the eyes, but attention was on the talk, so the cyclist was not noticed.",
+     "accept": [
+      "looking is not the same as attending"
+     ]
+    }
+   ],
+   "sample": "This is inattentional blindness. The image of the cyclist fell on the retina, but the talk took up the attention that is needed to notice something unexpected."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The company that sells the phone says, \"Hands-free is safe.\" What do the music group and the phone group together suggest about this claim?",
+   "rubric": [
+    {
+     "point": "Sound alone is not the problem, since the music group did almost as well as the silent group.",
+     "accept": [
+      "7 against 6"
+     ]
+    },
+    {
+     "point": "The talk itself takes attention even though the hands are free, so the claim is not supported.",
+     "accept": [
+      "divided attention",
+      "the cost is mental"
+     ]
+    }
+   ],
+   "sample": "The music group missed the cyclist about as often as the silent group, so hearing something is not the problem. The phone group had their hands free and still missed the cyclist three times as often. The talk itself takes attention, so the claim is not supported."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use one Gestalt principle to explain why the cyclist was hard to see beside the hedge, and one to explain what might make a moving cyclist stand out.",
+   "rubric": [
+    {
+     "point": "Figure-ground: dark clothes on a dark hedge give little contrast, so the cyclist does not stand out from the background.",
+     "accept": [
+      "similarity to the hedge",
+      "camouflage"
+     ]
+    },
+    {
+     "point": "Common fate: the parts of a moving cyclist move together against the still hedge.",
+     "accept": [
+      "parts that move together are seen as one thing"
+     ]
+    }
+   ],
+   "sample": "The dark clothes hardly differ from the dark hedge, so the cyclist does not separate from the background as a figure. When the cyclist moves, all parts of rider and bike move together against the still hedge. By common fate they are seen as one thing."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A driver in the silent group had just seen a road sign with a deer on it and reports \"a deer by the hedge\". Explain this report with a term from the chapter.",
+   "rubric": [
+    {
+     "point": "Perceptual set (top-down processing): the sign made the driver ready to see a deer, and an unclear dark shape was read that way.",
+     "accept": [
+      "expectation shaped perception"
+     ]
+    }
+   ],
+   "sample": "The sign set up a perceptual set. The driver expected a deer, and the dark, unclear shape at dusk was read to fit this expectation."
+  }
+ ]
+}

@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "urbanization-s1": {
+   "kind": "quantitative",
+   "title": "Seventy-five years of cities",
+   "text": "World figures. Cities are counted in the same way for each country.",
+   "source": "United Nations, World Urbanization Prospects 2025 (cities by the Degree of Urbanization)",
+   "table": {
+    "caption": "World population in cities",
+    "cols": [
+     "Year",
+     "World population",
+     "Share in cities"
+    ],
+    "rows": [
+     [
+      "1950",
+      "2.5 billion",
+      "20%"
+     ],
+     [
+      "2025",
+      "8.2 billion",
+      "45%"
+     ]
+    ]
+   }
+  },
+  "urbanization-s2": {
+   "kind": "quantitative",
+   "title": "How Belamo grew",
+   "text": "An invented city had 1,000,000 people at the start of the year and 1,050,000 at the end.",
+   "invented": true,
+   "table": {
+    "caption": "One year of growth in Belamo (invented data for practice)",
+    "cols": [
+     "Source of growth",
+     "People"
+    ],
+    "rows": [
+     [
+      "Births minus deaths",
+      "18,000"
+     ],
+     [
+      "Arrivals from the country's villages, net",
+      "22,000"
+     ],
+     [
+      "Arrivals from abroad, net",
+      "4,000"
+     ],
+     [
+      "Villages at the edge that were joined to the city",
+      "6,000"
+     ]
+    ]
+   }
+  },
+  "urbanization-s3": {
+   "kind": "text",
+   "title": "What is left in Hollen",
+   "text": "Read the notes of a visitor to an invented farm county. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "In 1995 the county had 12,000 people and four schools. Now it has 8,000 and one. The young leave at 18 for college or work, and most stay away. The last doctor retired in 2019, and the hospital is 70 miles off. Machines do in a day what twenty men did in a week. There are more funerals than baptisms. Yet the choir has a waiting list, the store is owned by those who shop in it, and forty families came from Guatemala to work at the dairy. Their children make up a third of the first grade."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-urbanization-1",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean to say that a country is urbanizing?",
+   "options": [
+    "The share of its people in cities rises",
+    "Its cities cover more land",
+    "Its total population is growing at a faster pace than that of other countries",
+    "Its villages get streetlights"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If city and countryside grow at the same pace, there is growth and no urbanization.",
+    "options": [
+     "Right: it is about proportion, not just about large numbers.",
+     "They may, or they may grow denser.",
+     "A country can grow and keep the same share in cities.",
+     "Village life may become more like city life. The share is not changed by this."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-2",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many billion people lived in cities in 2025?",
+   "stimulus": "urbanization-s1",
+   "why": {
+    "correct": "$8.2 \\times 0.45 = 3.69$ billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8.2,
+      0.45
+     ]
+    },
+    "prob": false,
+    "unit": "billion",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5,
+        0.2
+       ]
+      },
+      "why": "That is the number for 1950, 0.5 billion."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.2,
+        3.69
+       ]
+      },
+      "why": "That is the number outside cities, in towns and rural areas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-3",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many was that as in 1950?",
+   "stimulus": "urbanization-s1",
+   "why": {
+    "correct": "1950: $2.5 \\times 0.20 = 0.5$ billion. $\\frac{3.69}{0.5} \\approx 7.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8.2,
+        0.45
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2.5,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        20
+       ]
+      },
+      "why": "That compares the shares. The world has also grown, so compare the numbers of people."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8.2,
+        2.5
+       ]
+      },
+      "why": "That is the growth of the whole world."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-4",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An older UN report gave 55% urban for 2018. The new one gives 45% in cities for 2025. Have people been leaving cities?",
+   "stimulus": "urbanization-s1",
+   "options": [
+    "Yes, ten points in seven years",
+    "No, the way of counting has changed",
+    "No, but the older report was a forgery that has since been withdrawn",
+    "Yes, since the pandemic sent people back to the villages for good"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One country calls a place of 200 people urban, another begins at 50,000. The new method uses the same grid of population and density everywhere, and counts towns as a group of their own.",
+    "options": [
+     "No such movement took place. Cities have gone on growing.",
+     "Right: the old share added up each country's own idea of urban, towns included.",
+     "It used another definition, and said so.",
+     "Some moved for a time. This does not explain a change in method."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-5",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the growth came from people moving in, from villages or from abroad?",
+   "stimulus": "urbanization-s2",
+   "why": {
+    "correct": "$22 + 4 = 26$ thousand. $\\frac{26}{50} = 52\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        22,
+        4
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        22,
+        50
+       ]
+      },
+      "why": "You left out those from abroad."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          22,
+          4,
+          6
+         ]
+        },
+        50
+       ]
+      },
+      "why": "The 6,000 at the edge did not move. The border did."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-6",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mayor says, \"We will close the road from the villages, and growth will stop.\" What does the table answer?",
+   "stimulus": "urbanization-s2",
+   "options": [
+    "Growth would stop, since villages are its largest source",
+    "Growth would go faster",
+    "Births in the city would drop to zero within a year",
+    "Most of the growth would go on for some time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In most growing cities of the world natural increase now adds about as many people as migration, or more.",
+    "options": [
+     "The largest source is still less than half.",
+     "Nothing suggests this.",
+     "Births depend on those who live there already.",
+     "Right: 28,000 of the 50,000 came from other sources, and young arrivals have children."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-7",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many who arrive in Belamo find no regular job. They sell fruit, sort waste and build their own homes on a slope. Which idea sums this up?",
+   "stimulus": "urbanization-s2",
+   "options": [
+    "Cultural leveling",
+    "Deindustrialization",
+    "Overurbanization",
+    "Rural depopulation, seen from the side of the city that receives the people from the villages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Critics add that such work keeps the city going. People come because even this is often better than what they left.",
+    "options": [
+     "This is about cultures growing alike.",
+     "No factories have closed in this story.",
+     "Right: people come faster than the city can add jobs, homes and pipes.",
+     "This names what happens to the villages, not the lack in the city."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-8",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the county's population fall?",
+   "stimulus": "urbanization-s3",
+   "why": {
+    "correct": "$\\frac{12{,}000 - 8{,}000}{12{,}000} = 33.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4000,
+      12000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4000,
+        8000
+       ]
+      },
+      "why": "Divide by the number at the start, 12,000."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8000,
+        12000
+       ]
+      },
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-9",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two processes work together in Hollen's loss?",
+   "stimulus": "urbanization-s3",
+   "options": [
+    "Young people move out, and deaths exceed births",
+    "People move in, and births exceed deaths",
+    "The county lost land, and people were counted twice",
+    "Doctors retire, and stores close, which makes up the whole of the loss of 4,000 people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A school closes, so a young family looks elsewhere, so the next school closes. This is cumulative causation from Chapter 10.",
+    "options": [
+     "Right: the first leads to the second, since the young take future births with them.",
+     "Both would make the county grow.",
+     "The notes mention neither.",
+     "These are results that then drive further moves."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-10",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Rural places are simply dying.\" What in the notes speaks against this?",
+   "stimulus": "urbanization-s3",
+   "options": [
+    "The single school that is left",
+    "The machines, since they show that farming has become a modern and well-paid business",
+    "The distance to the hospital",
+    "The choir, the shared store and the new families"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rural America is not one thing. Places near mountains, lakes or large cities have grown, while many farm and mining counties have shrunk.",
+    "options": [
+     "Three of four have closed.",
+     "The notes do not mention pay, and machines cost most of the jobs.",
+     "This makes life harder.",
+     "Right: fewer people can still have strong ties and new beginnings."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-11",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The city of Paris has about 2 million people. With its suburbs it has about 11 million. Which term fits the second number?",
+   "options": [
+    "A global city",
+    "An informal settlement",
+    "Metropolitan area",
+    "A total institution, as people live, work and spend their free time in it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always ask where the border was drawn. The same city can be second in the world on one list and thirtieth on the next.",
+    "options": [
+     "This is about its part in the world economy, not its limits.",
+     "This is a neighborhood built without permits.",
+     "Right: city and suburbs form one market for jobs and homes.",
+     "A total institution cuts people off from the outside."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-12",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Saskia Sassen found that in global cities jobs for bankers grow together with jobs for cleaners and drivers. How are the two linked?",
+   "options": [
+    "Cleaners are trained to become bankers",
+    "High earners need many low-paid services",
+    "Bankers move to cities where wages for cleaners are the highest",
+    "They are not linked, since bankers work with other countries and not with their own city"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many of the low-paid workers are migrants. So the ties of globalization run through one street.",
+    "options": [
+     "This is rare.",
+     "Right: offices are cleaned at night, meals are brought, children are looked after.",
+     "They go where the banks and markets are.",
+     "The work of steering the world is done in real buildings by people who eat and sleep."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-13",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Farid, 24, left his village for a room with four others in the city. \"I was restless,\" he says. What else would a sociologist look for?",
+   "options": [
+    "What pushed others his age to go",
+    "Whether restless people tend to sleep badly",
+    "Whether he will be happy",
+    "Whether the city is a good or a bad place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Push and pull factors and chains of relatives work within a country as well as across borders.",
+    "options": [
+     "Right: falling farm prices, small plots, or a cousin with a room.",
+     "This stays inside one person.",
+     "This is a fair question and not an explanation.",
+     "This calls for a judgment and leaves out why people move."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-14",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about cities in 2025 fit the UN figures in this topic? Select all that apply.",
+   "options": [
+    "Fewer than half of the world's people live in cities, if towns are counted apart",
+    "Most city people live in megacities",
+    "The share in cities has more than doubled since 1950",
+    "Tokyo is the largest city of the world"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In 1975 there were 8 megacities. In 2025 there were 33, of which 19 were in Asia.",
+    "options": [
+     "Right: it is 45%.",
+     "Not right: smaller cities together have more people.",
+     "Right: it went from 20% to 45%.",
+     "Not right: with the new way of counting it is Jakarta, with nearly 42 million, followed by Dhaka."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-15",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on kinds of places.",
+   "why": {
+    "correct": "Size and power are two things. Zurich is small and steers a lot of money. Some megacities have little say."
+   },
+   "specific": {
+    "frame": "A city of at least 10 million people is a ___. A neighborhood that residents have built without legal title is an ___ settlement. A city that steers business worldwide is a ___ city.",
+    "slots": {
+     "a": {
+      "label": "10 million",
+      "options": [
+       "megacity",
+       "suburb"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A suburb lies at the edge of a city."
+      }
+     },
+     "b": {
+      "label": "No legal title",
+      "options": [
+       "informal",
+       "industrial"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This would mean a place with factories."
+      }
+     },
+     "c": {
+      "label": "Steers business",
+      "options": [
+       "global",
+       "rural"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rural place is outside the cities."
+      }
+     }
+    },
+    "model": "A city of at least 10 million people is a megacity. A neighborhood that residents have built without legal title is an informal settlement. A city that steers business worldwide is a global city."
+   }
+  },
+  {
+   "id": "sgy-urbanization-16",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A city tears down an informal settlement and gives nothing in its place. A year later there is a new one two miles on. What does this show?",
+   "options": [
+    "The residents like to live without water",
+    "The need that built it is still there",
+    "The first settlement should have been torn down with more speed",
+    "Cities stop growing when homes are torn down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many cities now bring in pipes, paths and papers, and leave people where they are. It costs less than moving them and keeps their ties whole.",
+    "options": [
+     "They live there because they can pay for nothing else nearby.",
+     "Right: people still have to live within reach of their work.",
+     "Speed does not create homes.",
+     "The new settlement shows the opposite."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urbanization-17",
+   "unit": "population-environment",
+   "topic": "urbanization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented country 14 of 40 million people lived in cities in 1990, and 33 of 60 million in 2025. By how many percentage points did the share in cities rise?",
+   "why": {
+    "correct": "$\\frac{33}{60} = 55\\%$ and $\\frac{14}{40} = 35\\%$. The rise is $20$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        33,
+        60
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        14,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        14,
+        33
+       ]
+      },
+      "why": "That is the growth in the number of city people."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19,
+        60
+       ]
+      },
+      "why": "You divided the added city people by the whole population. Work out the share for each year first."
+     }
+    ]
+   }
+  }
+ ]
+}

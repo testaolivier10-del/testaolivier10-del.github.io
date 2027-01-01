@@ -1,0 +1,71 @@
+{
+ "topic": "simpsons-rule",
+ "hook": "A chord cuts across a bend, and that is why trapezoids miss some area. What if the top of the strip could bend too? Then a few readings would go a long way. For three points there is a parabola that hits them all, and the area under a parabola is something you can find exactly. All the rest is bookkeeping with the numbers 1, 4 and 2.",
+ "prereq": [
+  {
+   "q": "What is the trapezoidal estimate for heights 6, 3, 2 and strips of width 1?",
+   "options": [
+    "7",
+    "11",
+    "5.5"
+   ],
+   "correct": 0,
+   "why": "$1 \\cdot \\left(\\frac{6}{2} + 3 + \\frac{2}{2}\\right) = 7$.",
+   "review": "trapezoid-midpoint"
+  },
+  {
+   "q": "What is $\\int_{-1}^{1} (Ax^2 + C)\\,dx$?",
+   "options": [
+    "$\\frac{2A}{3} + 2C$",
+    "$2A + 2C$",
+    "$\\frac{A}{3} + C$"
+   ],
+   "correct": 0,
+   "why": "$\\Big[\\frac{A}{3}x^3 + Cx\\Big]_{-1}^{1} = \\frac{2A}{3} + 2C$.",
+   "review": "ftc-part-two"
+  }
+ ],
+ "figure": {
+  "figure": "simpsons-rule-one-parabola",
+  "caption": "The parabola goes through three points of the curve. Between them the two are hard to tell apart."
+ },
+ "chain": [
+  {
+   "cause": "Take the strips in pairs",
+   "effect": "each pair has three heights"
+  },
+  {
+   "cause": "Put a parabola through the three points",
+   "effect": "its area is exactly $\\frac{h}{3}(\\text{left} + 4 \\cdot \\text{middle} + \\text{right})$"
+  },
+  {
+   "cause": "Add up all the pairs",
+   "effect": "heights where two parabolas meet count twice"
+  },
+  {
+   "cause": "The curve bends smoothly",
+   "effect": "a few strips already give several decimals"
+  }
+ ],
+ "ideas": [
+  "$S_n = \\frac{h}{3}\\big(f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\dots + 4f(x_{n-1}) + f(x_n)\\big)$, with $n$ even.",
+  "It is a mix of the older rules: $S_{2n} = \\frac{2M_n + T_n}{3}$.",
+  "It gives the exact value for polynomials up to degree 3.",
+  "For a volume, use slice areas as heights."
+ ],
+ "misconception": {
+  "wrong": "More decimals come only from more strips.",
+  "right": "The rule matters as much. For a smooth graph, four strips with parabolas often beat twenty trapezoids."
+ },
+ "check": [
+  "ccl-simpsons-rule-9",
+  "ccl-simpsons-rule-5",
+  "ccl-simpsons-rule-6",
+  "ccl-simpsons-rule-7",
+  "ccl-simpsons-rule-1",
+  "ccl-simpsons-rule-10",
+  "ccl-simpsons-rule-12",
+  "ccl-simpsons-rule-15"
+ ],
+ "summary": "Simpson's rule puts a parabola over each pair of strips. The heights get the weights 1, 4, 2, 4, and so on, up to 4, 1, and the factor in front is a third of the strip width. The number of strips must be even. For smooth functions it is far more accurate than chords or rectangles with the same heights."
+}

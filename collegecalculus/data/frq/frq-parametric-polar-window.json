@@ -1,0 +1,215 @@
+{
+ "id": "frq-parametric-polar-window",
+ "type": "problem",
+ "points": 10,
+ "title": "A window with three lobes",
+ "units": [
+  "parametric-polar"
+ ],
+ "topics": [
+  "polar-graphs",
+  "polar-tangents",
+  "polar-area",
+  "polar-length"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": "<p>The edge of a church window is the curve $r = 2 + \\cos 3\\theta$, in feet, with the pole in the middle of the window. A circular iron ring $r = 2$ holds the glass. (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What are the largest and the smallest distance of the edge from the middle? At which angles in $[0, 2\\pi)$ is the distance largest?",
+   "rubric": [
+    {
+     "point": "Largest 3 ft, smallest 1 ft.",
+     "accept": [
+      "3 and 1"
+     ]
+    },
+    {
+     "point": "Largest at $\\theta = 0, \\frac{2\\pi}{3}, \\frac{4\\pi}{3}$.",
+     "accept": [
+      "$0^\\circ, 120^\\circ, 240^\\circ$"
+     ]
+    }
+   ],
+   "sample": "$\\cos 3\\theta$ runs between $-1$ and 1, so $r$ runs between 1 and 3. $\\cos 3\\theta = 1$ for $3\\theta = 0, 2\\pi, 4\\pi$, so $\\theta = 0, \\frac{2\\pi}{3}, \\frac{4\\pi}{3}$."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the slope of the edge at $\\theta = \\frac{\\pi}{2}$.",
+   "rubric": [
+    {
+     "point": "$r = 2$ and $r' = -3\\sin\\frac{3\\pi}{2} = 3$.",
+     "accept": [
+      "both values right"
+     ]
+    },
+    {
+     "point": "$\\frac{dy}{d\\theta} = r'\\sin\\theta + r\\cos\\theta = 3$ and $\\frac{dx}{d\\theta} = r'\\cos\\theta - r\\sin\\theta = -2$.",
+     "accept": [
+      "derivatives of $x$ and $y$ in another form"
+     ]
+    },
+    {
+     "point": "Slope $-\\frac{3}{2}$.",
+     "accept": [
+      "$-1.5$"
+     ]
+    }
+   ],
+   "sample": "At $\\theta = \\frac{\\pi}{2}$, $r = 2 + \\cos\\frac{3\\pi}{2} = 2$ and $r' = -3\\sin\\frac{3\\pi}{2} = 3$. So $\\frac{dy}{d\\theta} = 3 \\cdot 1 + 2 \\cdot 0 = 3$ and $\\frac{dx}{d\\theta} = 3 \\cdot 0 - 2 \\cdot 1 = -2$. The slope is $-\\frac{3}{2}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3,
+       -2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 3,
+       "why": "That is $\\frac{dr}{d\\theta}$, not the slope."
+      },
+      {
+       "value": -0.6667,
+       "why": "The quotient is upside down."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the area of the window.",
+   "rubric": [
+    {
+     "point": "$\\frac{1}{2}\\int_0^{2\\pi} (4 + 4\\cos 3\\theta + \\cos^2 3\\theta)\\,d\\theta$.",
+     "accept": [
+      "three times the integral over one lobe"
+     ]
+    },
+    {
+     "point": "$\\frac{1}{2}(8\\pi + 0 + \\pi) = \\frac{9\\pi}{2} \\approx 14.1$ ft².",
+     "accept": [
+      "14.1"
+     ]
+    }
+   ],
+   "sample": "$A = \\frac{1}{2}\\int_0^{2\\pi} (2 + \\cos 3\\theta)^2\\,d\\theta = \\frac{1}{2}(8\\pi + 0 + \\pi) = \\frac{9\\pi}{2} \\approx 14.1$ square feet.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "9*pi/2",
+       0
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 28.3,
+       "why": "The factor $\\frac{1}{2}$ is missing."
+      },
+      {
+       "value": 12.6,
+       "why": "You left out the square of the cosine."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What area of the window lies outside of the iron ring?",
+   "rubric": [
+    {
+     "point": "Outside means $\\cos 3\\theta \\gt 0$. One lobe: $-\\frac{\\pi}{6} \\le \\theta \\le \\frac{\\pi}{6}$.",
+     "accept": [
+      "correct limits for one lobe"
+     ]
+    },
+    {
+     "point": "$3 \\cdot \\frac{1}{2}\\int_{-\\pi/6}^{\\pi/6} (4\\cos 3\\theta + \\cos^2 3\\theta)\\,d\\theta = 4 + \\frac{\\pi}{4} \\approx 4.79$ ft².",
+     "accept": [
+      "4.79"
+     ]
+    }
+   ],
+   "sample": "The edge is outside of the ring where $\\cos 3\\theta \\gt 0$, for example for $-\\frac{\\pi}{6} \\lt \\theta \\lt \\frac{\\pi}{6}$. Subtract the squares: $(2 + \\cos 3\\theta)^2 - 4 = 4\\cos 3\\theta + \\cos^2 3\\theta$. One lobe gives $\\frac{1}{2}\\left(\\frac{8}{3} + \\frac{\\pi}{6}\\right)$. Three lobes give $4 + \\frac{\\pi}{4} \\approx 4.79$ square feet.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "integral",
+        "args": [
+         "(4*cos(3x)+cos(3x)^2)/2",
+         {
+          "fn": "value",
+          "args": [
+           "-pi/6",
+           0
+          ]
+         },
+         {
+          "fn": "value",
+          "args": [
+           "pi/6",
+           0
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 1.6,
+       "why": "That is one lobe. There are three."
+      },
+      {
+       "value": 1.57,
+       "why": "That is the whole window minus the ring. But parts of the ring lie outside of the window."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Write an integral for the length of the edge. Do not work it out.",
+   "rubric": [
+    {
+     "point": "$\\int_0^{2\\pi} \\sqrt{(2 + \\cos 3\\theta)^2 + 9\\sin^2 3\\theta}\\,d\\theta$.",
+     "accept": [
+      "three times the integral over one third of a turn"
+     ]
+    }
+   ],
+   "sample": "With $r' = -3\\sin 3\\theta$ the length is $\\int_0^{2\\pi} \\sqrt{(2 + \\cos 3\\theta)^2 + 9\\sin^2 3\\theta}\\,d\\theta$. (A calculator gives about 18.1 feet.)"
+  }
+ ]
+}

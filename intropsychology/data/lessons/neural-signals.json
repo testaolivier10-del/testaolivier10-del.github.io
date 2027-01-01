@@ -1,0 +1,71 @@
+{
+ "topic": "neural-signals",
+ "hook": "A feather and a hammer can touch the same patch of skin. The neuron under it sends exactly the same kind of signal for both. So how do you know the difference?",
+ "prereq": [
+  {
+   "q": "Which part of a neuron carries a signal away from the cell body?",
+   "options": [
+    "The axon",
+    "A dendrite",
+    "The nucleus"
+   ],
+   "correct": 0,
+   "why": "The axon carries the signal to its terminals.",
+   "review": "neurons-glia"
+  },
+  {
+   "q": "What does myelin do for a signal?",
+   "options": [
+    "It makes the signal travel faster",
+    "It turns the signal around",
+    "It stores the signal"
+   ],
+   "correct": 0,
+   "why": "Covered axons are much faster than bare ones.",
+   "review": "neurons-glia"
+  }
+ ],
+ "figure": {
+  "figure": "neural-signals-action-potential",
+  "caption": "One neuron fires once. The whole event is over in a few thousandths of a second."
+ },
+ "chain": [
+  {
+   "cause": "Other cells send excitatory and inhibitory signals",
+   "effect": "the neuron adds them up"
+  },
+  {
+   "cause": "The total reaches about −55 mV",
+   "effect": "an action potential starts, always at full size"
+  },
+  {
+   "cause": "The signal is renewed along the axon",
+   "effect": "it arrives at the terminals undiminished"
+  },
+  {
+   "cause": "A chemical is released into the synapse",
+   "effect": "the next cell becomes more or less likely to fire"
+  }
+ ],
+ "ideas": [
+  "At rest the inside of a neuron is about −70 mV. Threshold is about −55 mV.",
+  "All or none: past the threshold, every action potential of a neuron has the same size.",
+  "Strength is coded by how often neurons fire and how many of them fire.",
+  "Within a neuron the signal is electrical. Between neurons it is usually chemical."
+ ],
+ "misconception": {
+  "wrong": "A stronger touch makes a neuron send a stronger signal.",
+  "right": "Each signal is the same size. A stronger touch makes neurons fire more often and brings in more of them."
+ },
+ "check": [
+  "ips-neural-signals-2",
+  "ips-neural-signals-3",
+  "ips-neural-signals-5",
+  "ips-neural-signals-7",
+  "ips-neural-signals-10",
+  "ips-neural-signals-14",
+  "ips-neural-signals-15",
+  "ips-neural-signals-17"
+ ],
+ "summary": "A neuron adds up excitatory and inhibitory signals. If the total reaches threshold, an action potential runs down the axon at full size, or else nothing happens. A stronger input is reported by faster firing and by more neurons. At the synapse a chemical carries the message to the next cell."
+}

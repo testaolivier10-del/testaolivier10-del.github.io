@@ -1,0 +1,190 @@
+{
+ "id": "frq-functions-review-pedal-height",
+ "type": "problem",
+ "points": 9,
+ "title": "A sculpture that breathes",
+ "units": [
+  "functions-review"
+ ],
+ "topics": [
+  "trig-review",
+  "inverse-trig-functions",
+  "inverse-functions"
+ ],
+ "practices": [
+  "4",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Air in, air out",
+  "invented": true,
+  "text": "A fan blows air into a cloth sculpture in a museum hall and lets it out again, over and over. Its width $w(t)$, in meters after $t$ seconds, follows a cosine wave. At $t = 0$ the sculpture is at its widest.",
+  "table": {
+   "caption": "The sculpture (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Greatest width",
+     "3.0 m"
+    ],
+    [
+     "Smallest width",
+     "1.4 m"
+    ],
+    [
+     "Time for one breath, from widest to widest",
+     "16 s"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the middle value and the amplitude of $w$, and write a formula for $w(t)$. Use radians.",
+   "rubric": [
+    {
+     "point": "The middle value is 2.2 m and the amplitude is 0.8 m.",
+     "accept": [
+      "half the sum and half the difference of 3.0 and 1.4"
+     ]
+    },
+    {
+     "point": "$w(t) = 2.2 + 0.8\\cos\\frac{\\pi t}{8}$.",
+     "accept": [
+      "an equal form with a shifted sine"
+     ]
+    }
+   ],
+   "sample": "The middle value is $\\frac{3.0 + 1.4}{2} = 2.2$ m and the amplitude is $\\frac{3.0 - 1.4}{2} = 0.8$ m. The period is 16 s, so $B = \\frac{2\\pi}{16} = \\frac{\\pi}{8}$. The wave starts at its highest value, so $w(t) = 2.2 + 0.8\\cos\\frac{\\pi t}{8}$. Check: $w(0) = 3.0$ and $w(8) = 1.4$."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Visitors may walk past the sculpture only while it is narrower than 2 m. For how many seconds of each breath is the way open? Give the time to two decimals.",
+   "rubric": [
+    {
+     "point": "Reaches $\\cos\\frac{\\pi t}{8} = -\\frac{1}{4}$.",
+     "accept": [
+      "an equal equation"
+     ]
+    },
+    {
+     "point": "Finds both times in one breath: $t \\approx 4.64$ and $t \\approx 11.36$.",
+     "accept": [
+      "the first time, and the symmetry about $t = 8$"
+     ]
+    },
+    {
+     "point": "The way is open for about 6.71 s.",
+     "accept": [
+      "$\\frac{16}{\\pi}\\arccos\\frac{1}{4}$"
+     ]
+    }
+   ],
+   "sample": "$2.2 + 0.8\\cos\\frac{\\pi t}{8} = 2$ gives $\\cos\\frac{\\pi t}{8} = -\\frac{1}{4}$. The first time is $t = \\frac{8}{\\pi}\\arccos\\left(-\\frac{1}{4}\\right) \\approx 4.64$ s. The wave is symmetric about $t = 8$, so the second time is $16 - 4.64 = 11.36$ s. In between the sculpture is narrower than 2 m. That is about 6.71 s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         16,
+         3.141592653589793
+        ]
+       },
+       {
+        "fn": "value",
+        "args": [
+         "arccos(x)",
+         0.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "askUnit": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 4.64,
+       "why": "That is the time at which the way opens. It closes again at the same width on the other side of $t = 8$."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           16,
+           3.141592653589793
+          ]
+         },
+         {
+          "fn": "value",
+          "args": [
+           "arccos(x)",
+           -0.25
+          ]
+         }
+        ]
+       },
+       "why": "That is how long the sculpture is wider than 2 m. Take the rest of the 16 seconds."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Restrict $w$ to $0 \\le t \\le 8$ and find the inverse $T$, which gives the time for a width $x$. State the domain and the range of $T$.",
+   "rubric": [
+    {
+     "point": "$T(x) = \\frac{8}{\\pi}\\arccos\\frac{x - 2.2}{0.8}$.",
+     "accept": [
+      "an equal formula"
+     ]
+    },
+    {
+     "point": "Domain $1.4 \\le x \\le 3.0$, range $0 \\le T \\le 8$.",
+     "accept": [
+      "the range and the domain of the restricted $w$, swapped"
+     ]
+    }
+   ],
+   "sample": "From $t = 0$ to $t = 8$ the width only falls, so it takes each value once. Solve $x = 2.2 + 0.8\\cos\\frac{\\pi t}{8}$ for $t$: $T(x) = \\frac{8}{\\pi}\\arccos\\frac{x - 2.2}{0.8}$. Its domain is $1.4 \\le x \\le 3.0$ and its range is $0 \\le T \\le 8$."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find $T(w(12))$. Why is the result not 12? Write a formula with $T$ that gives the right time for a width $x$ while the sculpture fills again, for $8 \\le t \\le 16$.",
+   "rubric": [
+    {
+     "point": "$T(w(12)) = T(2.2) = 4$, since 12 lies outside of the restricted domain and $T$ gives only times from 0 to 8.",
+     "accept": [
+      "the same width occurs at 4 s and at 12 s"
+     ]
+    },
+    {
+     "point": "$t = 16 - T(x)$.",
+     "accept": [
+      "$16 - \\frac{8}{\\pi}\\arccos\\frac{x - 2.2}{0.8}$"
+     ]
+    }
+   ],
+   "sample": "$w(12) = 2.2 + 0.8\\cos\\frac{3\\pi}{2} = 2.2$, and $T(2.2) = \\frac{8}{\\pi} \\cdot \\frac{\\pi}{2} = 4$. The sculpture is 2.2 m wide at 4 s and again at 12 s. $T$ undoes $w$ only on $0 \\le t \\le 8$, so it gives 4. By the symmetry about $t = 8$, the time while it fills is $t = 16 - T(x)$. Check: $16 - 4 = 12$."
+  }
+ ]
+}

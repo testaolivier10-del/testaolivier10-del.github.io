@@ -1,0 +1,23 @@
+/* Sweep for the Two Draws Lab (docs/tools-v2-two-draws-lab-brief.md): see ips-sweep-lib.mjs for how to run it. Real taps on both doors in every
+   order, tiny groups, 100 runs, keys; while people still walk neither the signs nor the line may give a verdict; everybody ends where the study says; one
+   wrong and one right answer to every kind of problem. */
+import { sweep } from './ips-sweep-lib.mjs';
+const CTL = '.td-row button, .td-door button';
+await sweep('two-draws-lab', async ({ p, tag, w, ok, open, box, wait, shot, answer, reduced }) => {
+  const look = () => p.evaluate(() => { const { S, F, G, settled, people } = __td, o = S.st.o, g = G(), inR = (q, R) => q.x >= R[0] - 2 && q.x <= R[0] + R[2] + 2 && q.y >= R[1] && q.y <= R[1] + R[3] + 2, avg = l => l.reduce((a, b) => a + b, 0) / l.length; const C = F.p.map((q, i) => [q, i]).filter(([q]) => inR(q, g.rc)).map(x => x[1]), R = F.p.map((q, i) => [q, i]).filter(([q]) => inR(q, g.rr)).map(x => x[1]);
+    return { settled: settled(), front: S.st.front, inner: S.st.inner, n: S.st.n, c: C.length, r: R.length, found: C.length && R.length ? avg(C.map(i => people[i].y1)) - avg(R.map(i => people[i].y0)) : null, said: o.found, why: document.querySelector('.td-why').textContent, cause: document.querySelector('.td-sign.is-cause').dataset.v, all: document.querySelector('.td-sign.is-all').dataset.v, home: F.p.filter(q => inR(q, g.sq)).length }; });
+  const wayTo = async at => { for (let i = 0; i < 3 && !reduced; i++) { const o = await look(); if (!o.settled) ok(!o.cause && !o.all && !/gap/.test(o.why), `${tag} ${at}: a verdict while people walk: ${o.why}`); await wait(400); } for (let i = 0; i < 40 && !(await look()).settled; i++) await p.waitForTimeout(200); const o = await look(), m = /[+−]\d+\.\d|\b0\.0/.exec(o.why);
+    ok(o.settled, `${tag} ${at}: never settles`); ok(o.c === o.n / 2 && o.r === o.n / 2 && o.home === 120 - o.n, `${tag} ${at}: ${o.c} and ${o.r} in the rooms, ${o.home} in the town`); ok(Math.abs(o.found - o.said) < 1e-9, `${tag} ${at}: the gap of the people drawn is ${o.found}`); ok(m && Math.abs(+m[0].replace('−', '-') - o.found) < 0.051, `${tag} ${at}: the line says ${o.why}`); ok(o.cause === (o.inner === 'hat' ? 'yes' : 'no') && o.all === (o.front === 'hat' ? 'yes' : 'no'), `${tag} ${at}: signs`); };
+  await open(); await box('start', '.td-stage', CTL); await wayTo('start'); await shot('start');
+  await p.click('.is-front .td-sb:nth-child(2)'); await wayTo('front hat'); await shot('front'); await p.click('.is-inner .td-sb:nth-child(2)'); await wayTo('both hats'); await box('both', '.td-stage', CTL); await shot('both'); await p.click('.is-front .td-sb:nth-child(1)'); await wayTo('inner hat'); await shot('inner');
+  await p.click('.td-b:nth-of-type(2)'); await wait(2600); ok(/100 studies/.test((await look()).why), `${tag}: 100 runs`); await shot('hundred'); await p.click('.td-size .td-sb:nth-child(2)'); await wayTo('ten people'); await shot('ten'); await p.click('.td-b:nth-of-type(1)'); await wayTo('again');
+  await p.focus('.is-front .td-sb[aria-checked="true"]'); await p.keyboard.press('ArrowRight'); await wayTo('keys'); ok((await look()).front === 'hat', `${tag}: arrow keys on a door`);
+  await p.click('.is-inner .td-sb:nth-child(1)'); await wait(300); await p.click('.is-front .td-sb:nth-child(1)'); await wait(200); await p.click('.is-inner .td-sb:nth-child(2)'); await wayTo('three quick taps');
+  for (const t of ['doors', 'draws', 'conclude', 'flaw', 'fix', 'read']) for (const seed of [4242, 777]) {
+    await open(`?seed=${seed}&type=${t}`); await box(t, '.td-scene', '.td-door button'); const q = await p.evaluate(() => JSON.parse(JSON.stringify(__td.S.q.p))); if (seed === 4242) await shot(t);
+    if (t === 'fix') { await p.click('.td-check'); ok((await p.textContent('.td-msg')).length > 12, `${tag} fix: no word`); if (q.needA && !q.a) await p.click('.is-front .td-sb:nth-child(2)'); if (q.needB && !q.b) await p.click('.is-inner .td-sb:nth-child(2)'); await p.click('.td-check'); }
+    else if (t === 'read') { await p.fill('.td-in input', String(q.key + 50)); await p.click('.td-check'); ok((await p.textContent('.td-msg')).length > 12, `${tag} read: no word`); await p.fill('.td-in input', String(q.key)); await p.click('.td-check'); }
+    else await answer('td', q, `${t} ${seed}`);
+    await wait(300); for (let i = 0; i < 40 && !(await p.evaluate(() => __td.settled())); i++) await p.waitForTimeout(250); ok(/Right/.test(await p.textContent('.td-msg')), `${tag} ${t} ${seed}: the right answer is not taken`); const o = await p.evaluate(() => __td.settled()); ok(o, `${tag} ${t}: the study does not run to its end`); if (seed === 4242) await shot(t + '-done');
+  }
+});

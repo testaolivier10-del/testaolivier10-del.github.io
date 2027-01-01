@@ -1,0 +1,194 @@
+{
+ "id": "frq-thinking-language-coin-scanner",
+ "type": "problem",
+ "points": 10,
+ "title": "The coin scanner",
+ "units": [
+  "thinking-language"
+ ],
+ "topics": [
+  "judgment-heuristics",
+  "problem-solving"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A machine that looks for fake coins",
+  "invented": true,
+  "text": "Hollis, a coin dealer, has bought a scanner for \\$9,000. In a trial with 2,000 old coins, experts first found out which were fake. Then each coin went through the scanner, which gives a red light for \"suspicious\". Last week a newspaper ran a long story, with photos, about a collector who was ruined by one fake coin.",
+  "table": {
+   "caption": "Results of the trial (invented data for practice)",
+   "cols": [
+    "Coins",
+    "Number",
+    "Red light"
+   ],
+   "rows": [
+    [
+     "Fake",
+     "80",
+     "72"
+    ],
+    [
+     "Real",
+     "1,920",
+     "192"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "The scanner shows a red light for a coin. What percent of the coins with a red light were fake? Show your steps.",
+   "rubric": [
+    {
+     "point": "All red lights: 72 + 192 = 264.",
+     "accept": [
+      "264 coins got a red light"
+     ]
+    },
+    {
+     "point": "72/264 = 27%.",
+     "accept": [
+      "about 27 percent",
+      "0.27"
+     ]
+    }
+   ],
+   "sample": "In all, $72 + 192 = 264$ coins got a red light. Of these, 72 were fake: $72/264 = 0.27$, about 27%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       72,
+       {
+        "fn": "add",
+        "args": [
+         72,
+         192
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         72,
+         80
+        ]
+       },
+       "why": "That is the share of fakes that got a red light. The question starts from all red lights."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         72,
+         192
+        ]
+       },
+       "why": "Divide by all red lights, the fakes included: 264."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Hollis says, \"It catches 90% of the fakes, so a coin with a red light is almost surely fake.\" Name what Hollis overlooks and explain why it matters here.",
+   "rubric": [
+    {
+     "point": "Hollis ignores the base rate: just 4% of the coins (80 of 2,000) are fake.",
+     "accept": [
+      "base-rate neglect",
+      "fakes are rare"
+     ]
+    },
+    {
+     "point": "Because real coins are so common, a small share of them (10%) still gives more red lights than the fakes do.",
+     "accept": [
+      "192 false alarms against 72 hits"
+     ]
+    }
+   ],
+   "sample": "Hollis ignores the base rate. Just 80 of 2,000 coins, or 4%, are fake. Ten percent of the many real coins is 192 false alarms, which is more than the 72 fakes that were caught. So most red lights belong to real coins."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Since the newspaper story, Hollis believes that about a third of all old coins on the market are fake. Name the heuristic and explain how it leads to this belief.",
+   "rubric": [
+    {
+     "point": "The availability heuristic.",
+     "accept": [
+      "availability"
+     ]
+    },
+    {
+     "point": "The vivid, recent story comes to mind easily, and Hollis takes this ease as a sign that fakes are common.",
+     "accept": [
+      "easy to recall, so judged as frequent"
+     ]
+    }
+   ],
+   "sample": "This is the availability heuristic. The story was long, recent and vivid, so it comes to mind at once. Hollis judges how common fakes are by how easily an example comes to mind."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The maker's leaflet says \"finds 9 of 10 fakes\". A rival writes \"misses 1 of 10 fakes\". Buyers like the scanner better after reading the first text. Name the effect, and state why the difference is not reasonable.",
+   "rubric": [
+    {
+     "point": "A framing effect.",
+     "accept": [
+      "framing"
+     ]
+    },
+    {
+     "point": "Both texts state the same result, so the choice should not change.",
+     "accept": [
+      "same facts in other words",
+      "90% found equals 10% missed"
+     ]
+    }
+   ],
+   "sample": "This is a framing effect. If 9 of 10 fakes are found, then 1 of 10 is missed. The facts are the same, and just the wording differs, so buyers have no reason to judge the scanner differently."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A friend shows Hollis that a \\$20 magnifying glass and a checklist find more fakes and give fewer false alarms. Hollis answers, \"I paid \\$9,000, so I have to use the scanner.\" Name the error and state what should decide.",
+   "rubric": [
+    {
+     "point": "The sunk cost fallacy.",
+     "accept": [
+      "sunk cost"
+     ]
+    },
+    {
+     "point": "The \\$9,000 is gone in either case. The decision should rest on future costs and results: errors, time and money from now on.",
+     "accept": [
+      "compare what lies ahead",
+      "selling the scanner would also count"
+     ]
+    }
+   ],
+   "sample": "This is the sunk cost fallacy. The \\$9,000 has been spent whatever Hollis does now. What should count is how well each method works from now on and what it will cost. If the scanner can be sold, that is one more reason to stop using it."
+  }
+ ]
+}

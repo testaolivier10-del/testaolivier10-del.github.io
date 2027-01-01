@@ -1,0 +1,56 @@
+<p>For the area you used only $r$ itself. For the length you also need to know how fast $r$ changes. A petal of a rose shows why: it runs almost straight out from the pole and back again. It hardly turns, and still there is a long way to go.</p>
+
+<h2>Sideways and outward</h2>
+<p>Turn by a tiny angle $d\theta$. The point of the curve makes a tiny step $ds$. It has two parts. Sideways, along a circle, the point moves by the arc $r\,d\theta$. Outward, along the ray, it moves by $dr$. The two directions are perpendicular. So</p>
+<p>$$ds^2 = (r\,d\theta)^2 + dr^2, \qquad ds = \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta.$$</p>
+<figure id="fig-triangle" data-fig="polar-length-triangle"><figcaption>The curved triangle becomes an ordinary right triangle when dθ gets very small.</figcaption></figure>
+<p>Add up the steps, and you have the length:</p>
+<p>$$L = \int_{\alpha}^{\beta} \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta$$</p>
+<p>The derivative has to be continuous, and the interval has to draw the curve once.</p>
+<p>You can also get this without a picture. Put $x = r\cos\theta$ and $y = r\sin\theta$ into the formula for parametric curves. With $r' = \frac{dr}{d\theta}$ you have $\frac{dx}{d\theta} = r'\cos\theta - r\sin\theta$ and $\frac{dy}{d\theta} = r'\sin\theta + r\cos\theta$. When you square and add, the mixed terms cancel. What is left is $(r')^2 + r^2$, because $\sin^2\theta + \cos^2\theta = 1$ twice.</p>
+<div class="worked">
+<p><b>Worked problem: around a cardioid.</b> Find the length of $r = a(1 + \cos\theta)$.</p>
+<p><b>1. Square and add:</b> $a^2\left(1 + 2\cos\theta + \cos^2\theta + \sin^2\theta\right) = 2a^2(1 + \cos\theta)$.</p>
+<p><b>2. Remove the root:</b> $1 + \cos\theta = 2\cos^2\frac{\theta}{2}$, so the root is $2a\left|\cos\frac{\theta}{2}\right|$.</p>
+<p><b>3. Mind the absolute value:</b> $\cos\frac{\theta}{2}$ is negative between $\pi$ and $2\pi$. Use symmetry: twice the part from 0 to $\pi$.</p>
+<p><b>4. Integrate:</b> $L = 2\int_0^{\pi} 2a\cos\frac{\theta}{2}\,d\theta = \left[8a\sin\frac{\theta}{2}\right]_0^{\pi} = 8a$.</p>
+<p>Without step 3 you would get 0, which no curve can have as its length.</p>
+</div>
+
+<h2>Spirals</h2>
+<p>Two spirals are important, and they behave in different ways.</p>
+<figure id="fig-spirals" data-fig="polar-length-spirals"><figcaption>Left: r grows by the same amount with each turn. Right: r grows by the same factor.</figcaption></figure>
+<p>For $r = e^{a\theta}$ the derivative is $a$ times $r$. So the root is $r\sqrt{1 + a^2}$, and the integral is easy. In fact the length between two points is $\frac{\sqrt{1 + a^2}}{a}$ times the change in $r$. If you follow the spiral inward, you make infinitely many turns before you reach the pole, but the way is finite.</p>
+<p>For $r = a\theta$ you need a trigonometric substitution.</p>
+<div class="worked">
+<p><b>Worked problem: the first turn of a spiral.</b> Find the length of $r = \theta$, $0 \le \theta \le 2\pi$.</p>
+<p><b>1. Set up:</b> $r' = 1$, so $L = \int_0^{2\pi} \sqrt{\theta^2 + 1}\,d\theta$.</p>
+<p><b>2. Antiderivative</b> (with $\theta = \tan u$, or from a table)<b>:</b> $\frac{1}{2}\left(\theta\sqrt{\theta^2 + 1} + \ln\left(\theta + \sqrt{\theta^2 + 1}\right)\right)$.</p>
+<p><b>3. Insert:</b> $L \approx \frac{1}{2}(39.97 + 2.54) \approx 21.26$.</p>
+<p><b>4. Check:</b> $\int r\,d\theta = \frac{(2\pi)^2}{2} \approx 19.74$ counts only the sideways part. The true length has to be a little larger. It is.</p>
+</div>
+<p>If a spiral is wound tightly, $r'$ is tiny compared with $r$. Then the simple integral $\int r\,d\theta$ is good enough. That is how you can find the length of a roll of tape, paper or cable.</p>
+
+<h2>Surfaces of revolution</h2>
+<p>If a polar curve turns about the $x$-axis, a piece $ds$ is at the distance $y = r\sin\theta$ from the axis. So</p>
+<p>$$S = \int_{\alpha}^{\beta} 2\pi r\sin\theta\,\sqrt{r^2 + (r')^2}\,d\theta.$$</p>
+<p>For the $y$-axis, use $x = r\cos\theta$ as the distance. For example, let the half circle $r = R$, $0 \le \theta \le \pi$, turn about the $x$-axis. Then $S = \int_0^{\pi} 2\pi R\sin\theta \cdot R\,d\theta = 4\pi R^2$. That is the sphere once more, for the third time in this course, and it has never been shorter.</p>
+
+<h2>All formulas for curves at a glance</h2>
+<table class="compare">
+<thead><tr><th>Curve</th><th>Length element $ds$</th></tr></thead>
+<tbody>
+<tr><td>$y = f(x)$</td><td>$\sqrt{1 + f'(x)^2}\,dx$</td></tr>
+<tr><td>$x = f(t)$, $y = g(t)$</td><td>$\sqrt{f'(t)^2 + g'(t)^2}\,dt$</td></tr>
+<tr><td>$r = f(\theta)$</td><td>$\sqrt{f(\theta)^2 + f'(\theta)^2}\,d\theta$</td></tr>
+</tbody>
+</table>
+<p>All three say the same: $ds$ is the long side of a tiny right triangle.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>A 1 under the root.</b> In polar coordinates the first part is $r^2$.</li>
+<li><b>Losing the absolute value.</b> $\sqrt{\cos^2 u} = |\cos u|$. Split the interval or use symmetry.</li>
+<li><b>Running the curve twice.</b> For $r = 2a\cos\theta$ the interval ends at $\pi$.</li>
+<li><b>Mixing up area and length.</b> The area has $\frac{1}{2}r^2$ and no derivative. The length has the derivative and a root.</li>
+</ul>

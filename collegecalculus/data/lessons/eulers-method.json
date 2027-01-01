@@ -1,0 +1,71 @@
+{
+ "topic": "eulers-method",
+ "hook": "You walk through fog with a compass. You cannot see the path, but at each spot a sign tells you which way to go. So you walk twenty steps, look at the next sign, turn a little, and go on. You will not end up exactly on the path. But the more often you look, the closer you stay.",
+ "prereq": [
+  {
+   "q": "$f(2) = 5$ and $f'(2) = -3$. Estimate $f(2.1)$.",
+   "options": [
+    "4.7",
+    "5.3",
+    "2"
+   ],
+   "correct": 0,
+   "why": "$5 + (-3) \\cdot 0.1 = 4.7$.",
+   "review": "linear-approximation"
+  },
+  {
+   "q": "$y' = x + y^2$. What slope belongs to the point $(1, 2)$?",
+   "options": [
+    "5",
+    "3",
+    "4"
+   ],
+   "correct": 0,
+   "why": "$1 + 2^2 = 5$.",
+   "review": "slope-fields"
+  }
+ ],
+ "figure": {
+  "figure": "eulers-method-four-steps",
+  "caption": "At each corner the chain takes the slope that the equation gives at that point, and not the slope of the green curve."
+ },
+ "chain": [
+  {
+   "cause": "You know one point",
+   "effect": "the equation gives the slope there"
+  },
+  {
+   "cause": "Walk a short step along the tangent line",
+   "effect": "you get a new point near the solution"
+  },
+  {
+   "cause": "Read the slope at the new point",
+   "effect": "the direction is corrected"
+  },
+  {
+   "cause": "Repeat with smaller steps",
+   "effect": "the chain comes closer to the solution"
+  }
+ ],
+ "ideas": [
+  "One step: $y_{n+1} = y_n + h\\,F(x_n, y_n)$ and $x_{n+1} = x_n + h$.",
+  "Take each slope at the newest point, with the new $x$ and the new $y$.",
+  "If the solutions bend upward, the estimate is too small. If they bend downward, it is too large.",
+  "Half the step size, about half the error."
+ ],
+ "misconception": {
+  "wrong": "Each step starts on the true solution.",
+  "right": "Only the first one does. After that you are a little off, and the slope is taken at the wrong height. So errors come from the steps and also from errors before."
+ },
+ "check": [
+  "ccl-eulers-method-9",
+  "ccl-eulers-method-1",
+  "ccl-eulers-method-2",
+  "ccl-eulers-method-3",
+  "ccl-eulers-method-4",
+  "ccl-eulers-method-10",
+  "ccl-eulers-method-14",
+  "ccl-eulers-method-12"
+ ],
+ "summary": "Euler's method turns a slope field into numbers. From a known point you walk along the tangent line for one step, take the new slope from the equation, and go on. The error at a fixed place is about proportional to the step size. The method is simple and works for equations that you cannot solve, but for accurate results better methods exist."
+}

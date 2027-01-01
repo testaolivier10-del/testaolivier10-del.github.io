@@ -1,0 +1,71 @@
+{
+ "topic": "log-derivatives",
+ "hook": "Play the lowest A on a guitar one hertz too high and a trained ear notices. Play a high A one hertz too high and hardly anyone does. Our ears hear pitch on a logarithmic scale, and the slope of a logarithm says exactly how much one more hertz matters.",
+ "prereq": [
+  {
+   "q": "If $y = \\ln x$, which equation is true?",
+   "options": [
+    "$e^y = x$",
+    "$e^x = y$",
+    "$y^e = x$"
+   ],
+   "correct": 0,
+   "why": "The logarithm is the exponent that turns $e$ into $x$.",
+   "review": "exponentials-logs"
+  },
+  {
+   "q": "What is $\\frac{d}{dx}\\left(e^y\\right)$ when $y$ is a function of $x$?",
+   "options": [
+    "$e^y\\frac{dy}{dx}$",
+    "$e^y$",
+    "$ye^{y - 1}$"
+   ],
+   "correct": 0,
+   "why": "The inside, $y$, changes with $x$, so its derivative is a factor.",
+   "review": "implicit-differentiation"
+  }
+ ],
+ "figure": {
+  "figure": "log-derivatives-slopes",
+  "caption": "The slope at $x$ is one over $x$: 2 at one half, 1 at 1, a quarter at 4."
+ },
+ "chain": [
+  {
+   "cause": "Write $y = \\ln x$ as $e^y = x$",
+   "effect": "no logarithm is left"
+  },
+  {
+   "cause": "Differentiate both sides",
+   "effect": "you get $e^y\\frac{dy}{dx} = 1$"
+  },
+  {
+   "cause": "Divide by $e^y$, which is $x$",
+   "effect": "the slope is $\\frac{1}{x}$"
+  },
+  {
+   "cause": "Rewrite any other base with $e$",
+   "effect": "a factor $\\ln b$ appears"
+  }
+ ],
+ "ideas": [
+  "$\\frac{d}{dx}(\\ln x) = \\frac{1}{x}$, and with an inside function $\\frac{d}{dx}(\\ln u) = \\frac{u'}{u}$.",
+  "Use the laws of logarithms before you differentiate.",
+  "$\\frac{d}{dx}\\left(b^x\\right) = b^x\\ln b$ and $\\frac{d}{dx}(\\log_b x) = \\frac{1}{x\\ln b}$.",
+  "$\\ln|x|$ has the derivative $\\frac{1}{x}$ on both sides of 0."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{d}{dx}\\left(2^x\\right) = x \\cdot 2^{x - 1}$",
+  "right": "The power rule is for a variable base and a fixed exponent. In $2^x$ it is the other way round, and the derivative is $2^x\\ln 2$."
+ },
+ "check": [
+  "ccl-log-derivatives-9",
+  "ccl-log-derivatives-10",
+  "ccl-log-derivatives-11",
+  "ccl-log-derivatives-1",
+  "ccl-log-derivatives-2",
+  "ccl-log-derivatives-12",
+  "ccl-log-derivatives-13",
+  "ccl-log-derivatives-15"
+ ],
+ "summary": "The natural logarithm has the slope $\\frac{1}{x}$. With an inside function, put its derivative on top and the inside below. For other bases rewrite with $e$: the factor $\\ln b$ lands on top for exponentials and in the bottom for logarithms. Break up a logarithm with its laws before you differentiate."
+}

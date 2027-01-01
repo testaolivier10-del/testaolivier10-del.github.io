@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistic growth — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Exponential growth cannot last. If 30 beavers grew by 50 percent a year without end, there would be more than a million after 26 years, in one valley.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/logistic-growth.html">
+<meta property="og:title" content="Logistic growth — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Exponential growth cannot last. If 30 beavers grew by 50 percent a year without end, there would be more than a million after 26 years, in one valley.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/logistic-growth.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/logistic-growth.html#reading",
+      "name": "Logistic growth",
+      "url": "https://levlprep.com/collegecalculus/notes/logistic-growth.html",
+      "description": "Exponential growth cannot last. If 30 beavers grew by 50 percent a year without end, there would be more than a million after 26 years, in one valley.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "logistic growth explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "First differential equations",
+          "item": "https://levlprep.com/collegecalculus/chapters/differential-equations.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Logistic growth: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/logistic-growth.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="logistic-growth" data-unit="differential-equations">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/differential-equations.html">First differential equations</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Logistic growth: notes</span></nav>
+<p class="issue">Chapter 15 <i></i> Topic 15.6</p>
+<h1 class="deck bk-title" id="r3Title">Logistic <span>growth</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=logistic-growth">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/logistic-growth.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="logistic-growth">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 15 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/numerical-improper.html"><span class="bk-toc-n">14</span>Numerical integrals, improper integrals and probability</a>
+    <a class="bk-toc-chap" href="../chapters/differential-equations.html"><span class="bk-toc-chap-n">15</span><span><b>First differential equations</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="differential-equations"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="differential-equation-solutions"><a href="differential-equation-solutions.html"><span class="bk-toc-n">15.1</span>What a differential equation is</a></li><li data-toc-t="slope-fields"><a href="slope-fields.html"><span class="bk-toc-n">15.2</span>Slope fields</a></li><li data-toc-t="eulers-method"><a href="eulers-method.html"><span class="bk-toc-n">15.3</span>Euler's method</a></li><li data-toc-t="separable-equations"><a href="separable-equations.html"><span class="bk-toc-n">15.4</span>Separable equations</a></li><li data-toc-t="mixing-cooling"><a href="mixing-cooling.html"><span class="bk-toc-n">15.5</span>Mixing and cooling problems</a></li><li class="current" data-toc-t="logistic-growth"><a href="#main" aria-current="page"><span class="bk-toc-n">15.6</span>Logistic growth</a><div class="bk-toc-onpage"><p>On this page</p><a href="#building-in-a-ceiling">Building in a ceiling</a><a href="#what-you-see-without-solving">What you see without solving</a><a href="#finding-the-formula">Finding the formula</a><a href="#taking-some-out">Taking some out</a><a href="#how-good-is-the-model">How good is the model?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="linear-first-order"><a href="linear-first-order.html"><span class="bk-toc-n">15.7</span>Linear first-order equations</a></li><li data-toc-t="second-order-linear"><a href="second-order-linear.html"><span class="bk-toc-n">15.8</span>Second-order linear equations</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/sequences-series.html"><span class="bk-toc-n">16</span>Sequences and series</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p><a class="gl" href="../notes/growth-decay.html" data-c="exponential-growth-decay">Exponential growth</a> cannot last. If 30 beavers grew by 50 percent a year without end, there would be more than a million after 26 years, in one valley. A better model needs a brake, and the brake should be soft: hardly felt when the valley is empty, and strong when it is full.</p>
+
+<h2 id="building-in-a-ceiling">Building in a ceiling</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> be the largest number that the valley can feed. Then <math class="ccl-m"><semantics><mrow><mfrac><mi>P</mi><mi>K</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{P}{K}</annotation></semantics></math> is the share of the space that is taken, and <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mi>P</mi><mi>K</mi></mfrac></mrow><annotation encoding="application/x-tex">1 - \frac{P}{K}</annotation></semantics></math> is the share that is still free. Multiply the exponential law by the free share:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>P</mi><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mi>P</mi><mi>K</mi></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{dP}{dt} = rP\left(1 - \frac{P}{K}\right)</annotation></semantics></math></p>
+<p>This is the <b><span class="gl" tabindex="0" data-c="logistic-equation">logistic equation</span></b>. The number <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> is the <b><span class="gl" tabindex="0" data-c="carrying-capacity">carrying capacity</span></b>. For small <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> the bracket is nearly 1, and the growth is nearly exponential with the constant <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>. For <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> near <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> the bracket is nearly 0. The Belgian mathematician Pierre François Verhulst proposed the model in the 19th century, for the population of countries.</p>
+
+<h2 id="what-you-see-without-solving">What you see without solving</h2>
+<ul>
+<li><b>Equilibria:</b> <math class="ccl-m"><semantics><mrow><mi>P</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P = 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>P</mi><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">P = K</annotation></semantics></math>.</li>
+<li><b>Signs:</b> between them <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> grows. Above <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> it falls. So <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> is stable, and 0 is unstable.</li>
+<li><b>Fastest growth:</b> the right side, as a <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> of <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>, is a parabola with zeros at 0 and <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>. Its top is in the middle, at <math class="ccl-m"><semantics><mrow><mfrac><mi>K</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{K}{2}</annotation></semantics></math>, and the largest rate is <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>⋅</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mi>r</mi><mi>K</mi></mrow><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">r \cdot \frac{K}{2} \cdot \frac{1}{2} = \frac{rK}{4}</annotation></semantics></math>.</li>
+</ul>
+<figure id="fig-beavers"  class="ccl-figure"><div class="ccl-figimg" data-fig="logistic-growth-beavers"><img src="../figures/logistic-growth-beavers.svg" alt="A curve in the shape of an S starts at 30, is steepest where it passes 120, and levels off below a dashed line at 240." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> r = 0.4 per year, K = 240, start 30. The curve bends upward until 120 and downward after that. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Where the rate is largest, the graph has an <a class="gl" href="../notes/concavity-second-test.html" data-c="inflection-point">inflection point</a>. If the population starts above <math class="ccl-m"><semantics><mrow><mfrac><mi>K</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{K}{2}</annotation></semantics></math>, there is none, and the curve only levels off.</p>
+
+<h2 id="finding-the-formula">Finding the formula</h2>
+<p>The equation is <a class="gl" href="../notes/separable-equations.html" data-c="separable-equation">separable</a>. Write it as <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>r</mi><mi>K</mi></mfrac><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{dP}{dt} = \frac{r}{K}P(K - P)</annotation></semantics></math> and sort:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mi>K</mi><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>P</mi><mo>=</mo><mo largeop="true" movablelimits="false">∫</mo><mi>r</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int \frac{K}{P(K - P)}\,dP = \int r\,dt</annotation></semantics></math></p>
+<p><a class="gl" href="../notes/partial-fractions-linear.html" data-c="partial-fractions">Partial fractions</a> turn the left <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">integrand</a> into <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>P</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>K</mi><mo>−</mo><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{P} + \frac{1}{K - P}</annotation></semantics></math>. So for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>P</mi><mo>&lt;</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">0 \lt P \lt K</annotation></semantics></math></p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>P</mi><mo>−</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo><mo>=</mo><mi>r</mi><mi>t</mi><mo>+</mo><mi>C</mi><mspace width="1em"></mspace><mtext>or</mtext><mspace width="1em"></mspace><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mi>K</mi><mo>−</mo><mi>P</mi></mrow><mi>P</mi></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>r</mi><mi>t</mi><mo>−</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln P - \ln(K - P) = rt + C \quad \text{or} \quad \ln\frac{K - P}{P} = -rt - C</annotation></semantics></math></p>
+<p>Undo the <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a>: <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>K</mi><mo>−</mo><mi>P</mi></mrow><mi>P</mi></mfrac><mo>=</mo><mi>A</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{K - P}{P} = Ae^{-rt}</annotation></semantics></math>, that is <math class="ccl-m"><semantics><mrow><mfrac><mi>K</mi><mi>P</mi></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mi>A</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{K}{P} - 1 = Ae^{-rt}</annotation></semantics></math>. Solve for <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>, and you have the <b><span class="gl" tabindex="0" data-c="logistic-function">logistic function</span></b></p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mi>K</mi><mrow><mn>1</mn><mo>+</mo><mi>A</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>r</mi><mi>t</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>A</mi><mo>=</mo><mfrac><mrow><mi>K</mi><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub></mrow><msub><mi>P</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">P = \frac{K}{1 + Ae^{-rt}}, \qquad A = \frac{K - P_0}{P_0}</annotation></semantics></math></p>
+<p>The same formula holds for a start above <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>. Then <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> is negative.</p>
+<div class="worked">
+<p><b>Worked problem: algae on a wall.</b> Algae cover 2 m² of a pool wall of 50 m². After 3 days they cover 5 m². Use the logistic model with <math class="ccl-m"><semantics><mrow><mi>K</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">K = 50</annotation></semantics></math>. When is 80% of the wall covered?</p>
+<p><b>1. Start:</b> <math class="ccl-m"><semantics><mrow><mi>A</mi><mo>=</mo><mfrac><mrow><mn>50</mn><mo>−</mo><mn>2</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">A = \frac{50 - 2}{2} = 24</annotation></semantics></math>.</p>
+<p><b>2. Find <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>:</b> at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t = 3</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mfrac><mn>50</mn><mn>5</mn></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mn>9</mn><mo>=</mo><mn>24</mn><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mi>r</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{50}{5} - 1 = 9 = 24e^{-3r}</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>24</mn><mn>9</mn></mfrac><mo>≈</mo><mn>0.327</mn></mrow><annotation encoding="application/x-tex">r = \frac{1}{3}\ln\frac{24}{9} \approx 0.327</annotation></semantics></math> per day.</p>
+<p><b>3. Goal:</b> 80% is 40 m². <math class="ccl-m"><semantics><mrow><mfrac><mn>50</mn><mn>40</mn></mfrac><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{50}{40} - 1</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">= 0.25</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>24</mn><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">= 24e^{-rt}</annotation></semantics></math>.</p>
+<p><b>4. Solve:</b> <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>96</mn></mrow><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\ln 96}{r}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mfrac><mn>4.564</mn><mn>0.327</mn></mfrac></mrow><annotation encoding="application/x-tex">\approx \frac{4.564}{0.327}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">\approx 14</annotation></semantics></math> days.</p>
+</div>
+<p>The quantity <math class="ccl-m"><semantics><mrow><mfrac><mi>K</mi><mi>P</mi></mfrac><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{K}{P} - 1</annotation></semantics></math> decays exponentially. With this in mind you can do most logistic problems without the long formula.</p>
+
+<h2 id="taking-some-out">Taking some out</h2>
+<p>Suppose <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> animals are taken out each year. In this model of <b><span class="gl" tabindex="0" data-c="growth-with-harvest">growth with harvest</span></b>, <math class="ccl-m"><semantics><mrow><mrow><mi>P</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>r</mi><mi>P</mi><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mi>P</mi><mi>K</mi></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">P' = rP\left(1 - \frac{P}{K}\right) - h</annotation></semantics></math>.</p>
+<figure id="fig-harvest"  class="ccl-figure"><div class="ccl-figimg" data-fig="logistic-growth-harvest"><img src="../figures/logistic-growth-harvest.svg" alt="The growth rate as a function of the population is an arch with its top 50 at P = 200. A level dashed line at 32 cuts the arch at P = 80 and P = 320. Between them the growth is larger than the harvest." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Another valley, with r = 0.5 and K = 400, and a harvest of 32 a year. The growth covers it between 80 and 320 animals. Below 80 the population dies out. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how much is too much?</b> For <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">r = 0.5</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>K</mi><mo>=</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">K = 400</annotation></semantics></math>, what is the largest harvest that the population can stand?</p>
+<p><b>1. Largest growth:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>r</mi><mi>K</mi></mrow><mn>4</mn></mfrac><mo>=</mo><mfrac><mrow><mn>0.5</mn><mo>⋅</mo><mn>400</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\frac{rK}{4} = \frac{0.5 \cdot 400}{4} = 50</annotation></semantics></math> animals a year, at <math class="ccl-m"><semantics><mrow><mi>P</mi><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">P = 200</annotation></semantics></math>.</p>
+<p><b>2. Compare:</b> if <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> is more than 50, then <math class="ccl-m"><semantics><mrow><mrow><mi>P</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P' \lt 0</annotation></semantics></math> for each <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math>, and the population goes to 0 from any start.</p>
+<p><b>3. At the border:</b> with <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">h = 50</annotation></semantics></math> exactly, there is one equilibrium, 200, and it is semistable. One bad winter, and the population falls to 0.</p>
+</div>
+<p>So a harvest close to the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> is risky, even if the average works out. Real managers also know <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> only roughly.</p>
+
+<h2 id="how-good-is-the-model">How good is the model?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Exponential</th><th>Logistic</th></tr></thead>
+<tbody>
+<tr><th>growth per animal</th><td>constant, <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></td><td>falls along a line to 0</td></tr>
+<tr><th>long run</th><td>without bound</td><td><math class="ccl-m"><semantics><mrow><mi>P</mi><mo>→</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">P \to K</annotation></semantics></math></td></tr>
+<tr><th>graph from a small start</th><td>bends upward throughout</td><td>an S</td></tr>
+</tbody>
+</table></div>
+<p>Yeast in a closed jar follows an S-shaped curve quite well. Animals in the wild often do not: winters differ, enemies come, and the effect of crowding is felt with a delay. The model is a first sketch, and a useful one.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> from the wrong form.</b> In <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0.02</mn><mi>y</mi><mo stretchy="false">(</mo><mn>50</mn><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y' = 0.02y(50 - y)</annotation></semantics></math> the capacity is 50, and <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mn>0.02</mn><mo>⋅</mo><mn>50</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0.02 \cdot 50 = 1</annotation></semantics></math>.</li>
+<li><b>Taking the start for <math class="ccl-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</b></li>
+<li><b>Fastest at the start?</b> No, at half of <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>.</li>
+<li><b>A plus sign in the exponent.</b> Then <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> would go to 0.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:logistic-growth">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="mixing-cooling.html"><span>&larr; Previous topic</span><b>Mixing and cooling problems</b></a><a class="tb-chapter-link next" href="linear-first-order.html"><span>Next topic &rarr;</span><b>Linear first-order equations</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/logistic-growth.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:logistic-growth">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

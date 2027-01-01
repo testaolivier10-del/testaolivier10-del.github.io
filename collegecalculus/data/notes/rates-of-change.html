@@ -1,0 +1,59 @@
+<p>The same limit turns up in physics, biology, chemistry and economics, each time with a new name. If you can read one of them, you can read them all. The skill is to turn $f'(a) = -3$ into a sentence that a person in that field would say.</p>
+
+<h2>Reading any rate</h2>
+<p>For an output $y$ and an input $x$, $\frac{dy}{dx}$ has the unit "unit of $y$ per unit of $x$". Use this checklist for the sentence:</p>
+<ul>
+<li><b>When or where:</b> the input $a$.</li>
+<li><b>What:</b> the output quantity.</li>
+<li><b>Which way:</b> growing if the derivative is positive, falling if it is negative.</li>
+<li><b>How fast:</b> the size, with its unit.</li>
+</ul>
+<p>If $H(t)$ is the temperature of an oven in °C after $t$ minutes, then $H'(5) = -7$ becomes: "Five minutes in, the oven is cooling at 7 °C per minute."</p>
+
+<h2>Motion along a line</h2>
+<p>If $s(t)$ is a position on a line, the velocity is $v(t) = s'(t)$. A positive velocity means moving toward larger positions and a negative one means moving toward smaller ones. The <b>speed</b> is $|v(t)|$. A car's dial shows speed. It does not know which way is positive.</p>
+<div class="worked">
+<p><b>Worked problem: up and down a cliff path.</b> A drone flies straight up and down beside a cliff. Its height above the launch pad is $s(t) = 18t - 3t^2$ meters for $0 \le t \le 7$ seconds. When does it turn around, and how far does it travel?</p>
+<p><b>1. Velocity:</b> $\frac{18h - 6th - 3h^2}{h} = 18 - 6t - 3h$, so $v(t) = 18 - 6t$ meters per second.</p>
+<p><b>2. Turning point:</b> $18 - 6t = 0$ at $t = 3$. Before that $v \gt 0$ (rising), after that $v \lt 0$ (sinking).</p>
+<p><b>3. Heights:</b> $s(0) = 0$, $s(3) = 27$ and $s(7) = 126 - 147 = -21$.</p>
+<p><b>4. Distance:</b> up 27 m, then down $27 - (-21) = 48$ m. In total 75 m.</p>
+<p>At the end the drone is 21 m below the pad. Distance traveled and change in position are different numbers whenever something turns around.</p>
+</div>
+
+<h2>Marginal cost and marginal revenue</h2>
+<p>Economists call a derivative "marginal". If $C(q)$ is the cost of making $q$ items, the <b>marginal cost</b> is $C'(q)$. With a step of one item, the difference quotient is</p>
+<p>$$\frac{C(q + 1) - C(q)}{1} \approx C'(q)$$</p>
+<p>so $C'(q)$ is close to the cost of the next item. For large runs one item is a tiny step, and the two numbers hardly differ. Some courses define marginal cost as the exact difference $C(q + 1) - C(q)$. In a calculus course it is nearly always the derivative.</p>
+<figure id="fig-marginal" data-fig="rates-of-change-marginal-cost"><figcaption>The blue bar is the true cost of one more item. The orange line climbs by almost as much.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: should we make one more?</b> A workshop makes $q$ stools a week at a cost of $C(q) = 300 + 20q + 0.1q^2$ dollars and sells each for 32 dollars. Now $q = 50$.</p>
+<p><b>1. Marginal cost:</b> the quotient is $20 + 0.2q + 0.1h$, so $C'(q) = 20 + 0.2q$ and $C'(50) = 30$ dollars per stool.</p>
+<p><b>2. Marginal revenue:</b> each stool brings 32 dollars, so $R(q) = 32q$ and $R'(q) = 32$.</p>
+<p><b>3. Compare:</b> one more stool brings 32 and costs about 30. The profit grows by about 2 dollars, so one more pays.</p>
+<p><b>4. Where it stops:</b> $20 + 0.2q = 32$ at $q = 60$. After that, each extra stool costs more than it brings.</p>
+</div>
+<p>Notice what we did not use: the average cost per stool. At 50 stools it is $\frac{1550}{50} = 31$ dollars, and it answers a different question.</p>
+
+<h2>The same idea elsewhere</h2>
+<table class="compare">
+<thead><tr><th>Field</th><th>Function</th><th>Its derivative</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><th>Physics</th><td>mass $m(x)$ of the first $x$ cm of a rod</td><td><b>linear density</b></td><td>g/cm</td></tr>
+<tr><th>Chemistry</th><td>concentration $c(t)$ of a substance</td><td>$c'(t)$. The <b>rate of reaction</b> is $-c'(t)$ for a substance used up.</td><td>mol/L per s</td></tr>
+<tr><th>Biology</th><td>number $N(t)$ in a population</td><td>growth rate</td><td>individuals per day</td></tr>
+<tr><th>Earth science</th><td>temperature $T(d)$ at depth $d$</td><td>temperature gradient</td><td>°C per m</td></tr>
+<tr><th>Engineering</th><td>volume $V(t)$ in a tank</td><td>flow rate</td><td>L/min</td></tr>
+</tbody>
+</table>
+<p>In chemistry, one reaction can use up two units of one substance for each unit of another. Books then divide by those counts so that the reaction has one single rate.</p>
+<p>A population is made of whole individuals, so its true graph has tiny steps and no derivative. With thousands of individuals, a smooth curve through the steps is a very good model, and we differentiate the model.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a rate as a total.</b> 7 °C per minute at one instant is not a drop of 7 °C since the start.</li>
+<li><b>Leaving out "per".</b> The unit of a derivative always has two parts.</li>
+<li><b>Saying "falling at −7 °C per minute".</b> The word "falling" already holds the minus sign.</li>
+<li><b>Calling a negative velocity slow.</b> At −20 m/s something moves faster than at 5 m/s.</li>
+<li><b>Mixing up average cost and marginal cost.</b> One looks back at all items, the other looks at the next one.</li>
+</ul>

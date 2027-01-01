@@ -1,0 +1,76 @@
+{
+ "topic": "using-taylor-series",
+ "hook": "You have collected series for a whole chapter. Now they go to work. Limits that take three rounds of L'Hôpital, areas without a formula, equations nobody can solve by hand: replace each function by a polynomial, and only algebra is left.",
+ "prereq": [
+  {
+   "q": "What are the first three terms of $\\cos u$?",
+   "options": [
+    "$1 - \\frac{u^2}{2} + \\frac{u^4}{24}$",
+    "$u - \\frac{u^3}{6} + \\frac{u^5}{120}$",
+    "$1 + u + \\frac{u^2}{2}$"
+   ],
+   "correct": 0,
+   "why": "Even powers, factorials, alternating signs.",
+   "review": "taylor-maclaurin-series"
+  },
+  {
+   "q": "An alternating series with falling sizes is cut off. How large is the error at most?",
+   "options": [
+    "As large as the first missing term",
+    "As large as the last term used",
+    "As large as the sum"
+   ],
+   "correct": 0,
+   "why": "The estimation theorem.",
+   "review": "alternating-series"
+  }
+ ],
+ "figure": {
+  "figure": "using-taylor-series-area",
+  "caption": "The area under cos(x²) has no formula. Under the orange polynomial it is easy to find."
+ },
+ "chain": [
+  {
+   "cause": "Replace each function by its series",
+   "effect": "polynomials with a few more terms"
+  },
+  {
+   "cause": "Cancel what cancels",
+   "effect": "the lowest power that is left"
+  },
+  {
+   "cause": "For a limit: divide by the bottom",
+   "effect": "the coefficient is the answer"
+  },
+  {
+   "cause": "For an integral: integrate each term",
+   "effect": "a number with an error bound"
+  },
+  {
+   "cause": "For a differential equation: compare powers",
+   "effect": "one coefficient after the other"
+  }
+ ],
+ "ideas": [
+  "Near 0 the lowest power that is left decides.",
+  "Write one term more than you think you need. Terms like to cancel.",
+  "Multiply like polynomials, and stop at the power you need.",
+  "$\\int_0^b \\cos(x^2)\\,dx$: series first, then integrate, then use the error bound.",
+  "Known sums: look for factorials, signs and odd or even powers."
+ ],
+ "misconception": {
+  "wrong": "You multiply two series term by term, like you add them.",
+  "right": "For sums, yes. In a product each term of the first meets each term of the second, as with brackets."
+ },
+ "check": [
+  "ccl-using-taylor-series-1",
+  "ccl-using-taylor-series-2",
+  "ccl-using-taylor-series-3",
+  "ccl-using-taylor-series-5",
+  "ccl-using-taylor-series-8",
+  "ccl-using-taylor-series-12",
+  "ccl-using-taylor-series-13",
+  "ccl-using-taylor-series-16"
+ ],
+ "summary": "Taylor series turn hard problems into algebra. For a 0/0 limit, replace the functions by series and compare the lowest powers. For an integral without an elementary antiderivative, integrate the series and bound the error. Series can be multiplied and divided like polynomials, and they can solve differential equations coefficient by coefficient."
+}

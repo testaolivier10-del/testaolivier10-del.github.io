@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integration by parts — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Try to find ∫ xcos x dx with a substitution. Nothing fits: there is no inner function whose derivative stands next to it.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/integration-by-parts.html">
+<meta property="og:title" content="Integration by parts — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Try to find ∫ xcos x dx with a substitution. Nothing fits: there is no inner function whose derivative stands next to it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/integration-by-parts.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/integration-by-parts.html#reading",
+      "name": "Integration by parts",
+      "url": "https://levlprep.com/collegecalculus/notes/integration-by-parts.html",
+      "description": "Try to find ∫ xcos x dx with a substitution. Nothing fits: there is no inner function whose derivative stands next to it.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "integration by parts explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Techniques of integration",
+          "item": "https://levlprep.com/collegecalculus/chapters/integration-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Integration by parts: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/integration-by-parts.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="integration-by-parts" data-unit="integration-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/integration-techniques.html">Techniques of integration</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Integration by parts: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.1</p>
+<h1 class="deck bk-title" id="r3Title">Integration <span>by parts</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=integration-by-parts">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/integration-by-parts.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="integration-by-parts">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/physical-applications.html"><span class="bk-toc-n">12</span>Length, work and mass</a>
+    <a class="bk-toc-chap" href="../chapters/integration-techniques.html"><span class="bk-toc-chap-n">13</span><span><b>Techniques of integration</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="integration-techniques"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="integration-by-parts"><a href="#main" aria-current="page"><span class="bk-toc-n">13.1</span>Integration by parts</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-product-rule-in-reverse">The product rule in reverse</a><a href="#which-factor-is-u">Which factor is u?</a><a href="#a-logarithm-on-its-own">A logarithm on its own</a><a href="#with-limits">With limits</a><a href="#parts-or-substitution">Parts or substitution?</a><a href="#a-model-ants-at-a-crumb">A model: ants at a crumb</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="repeated-parts"><a href="repeated-parts.html"><span class="bk-toc-n">13.2</span>Repeated parts and reduction formulas</a></li><li data-toc-t="trig-integrals"><a href="trig-integrals.html"><span class="bk-toc-n">13.3</span>Trigonometric integrals</a></li><li data-toc-t="trig-substitution"><a href="trig-substitution.html"><span class="bk-toc-n">13.4</span>Trigonometric substitution</a></li><li data-toc-t="partial-fractions-linear"><a href="partial-fractions-linear.html"><span class="bk-toc-n">13.5</span>Partial fractions with linear factors</a></li><li data-toc-t="partial-fractions-quadratic"><a href="partial-fractions-quadratic.html"><span class="bk-toc-n">13.6</span>Partial fractions with quadratic factors</a></li><li data-toc-t="integration-strategy"><a href="integration-strategy.html"><span class="bk-toc-n">13.7</span>Choosing an integration method</a></li><li data-toc-t="tables-software"><a href="tables-software.html"><span class="bk-toc-n">13.8</span>Integral tables and software</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/numerical-improper.html"><span class="bk-toc-n">14</span>Numerical integrals, improper integrals and probability</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Try to find <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>x</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int x\cos x\,dx</annotation></semantics></math> with a substitution. Nothing fits: there is no <a class="gl" href="../notes/transform-combine.html" data-c="inner-function">inner function</a> whose <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> stands next to it. The <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">integrand</a> is a plain product of two unlike factors. For products like this there is a second great method. It comes from the <a class="gl" href="../notes/product-rule.html" data-c="product-rule">product rule</a>, just as substitution comes from the <a class="gl" href="../notes/chain-rule.html" data-c="chain-rule">chain rule</a>.</p>
+
+<h2 id="the-product-rule-in-reverse">The product rule in reverse</h2>
+<p>For two functions with <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> derivatives, <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mi>v</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>v</mi><mo>+</mo><mi>u</mi><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">(uv)' = u'v + uv'</annotation></semantics></math>. Integrate both sides, and the left side is just <math class="ccl-m"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math> again. Move one of the two integrals over, and you have <b><span class="gl" tabindex="0" data-c="integration-by-parts">integration by parts</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>u</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>v</mi><mo>=</mo><mi>u</mi><mi>v</mi><mo>−</mo><mo largeop="true" movablelimits="false">∫</mo><mi>v</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int u\,dv = uv - \int v\,du</annotation></semantics></math></p>
+<p>Here <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math> is short for <math class="ccl-m"><semantics><mrow><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">v'(x)\,dx</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">u'(x)\,dx</annotation></semantics></math>. In <a class="gl" href="../notes/derivative-function.html" data-c="prime-notation">prime notation</a> the same line reads <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int u(x)v'(x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mo largeop="true" movablelimits="false">∫</mo><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">= u(x)v(x) - \int v(x)u'(x)\,dx</annotation></semantics></math>. Notice what the formula does and what it does not do. It does not finish the job. It hands you another integral and hopes that you like that one better.</p>
+<div class="worked">
+<p><b>Worked problem: x times a cosine.</b> Find <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>x</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int x\cos x\,dx</annotation></semantics></math>.</p>
+<p><b>1. Split:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u = x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv = \cos x\,dx</annotation></semantics></math>.</p>
+<p><b>2. Prepare:</b> <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du = dx</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>=</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">v = \sin x</annotation></semantics></math>.</p>
+<p><b>3. Formula:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>−</mo><mo largeop="true" movablelimits="false">∫</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\sin x - \int \sin x\,dx</annotation></semantics></math>.</p>
+<p><b>4. Finish:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x\sin x + \cos x + C</annotation></semantics></math>.</p>
+<p><b>5. Check:</b> the derivative is <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>x</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x + x\cos x - \sin x</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>x</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">= x\cos x</annotation></semantics></math>.</p>
+</div>
+<p>In step 2 you do not need a constant for <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math>. If you add one, it cancels by itself. Write a single <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> at the very end.</p>
+
+<h2 id="which-factor-is-u">Which factor is u?</h2>
+<p>Everything hangs on the <b><span class="gl" tabindex="0" data-c="choosing-u-dv">choice of u and dv</span></b>. Had you started with <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u = \cos x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv = x\,dx</annotation></semantics></math> above, the new integral would have been <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{x^2}{2}\sin x\,dx</annotation></semantics></math>. That is correct and useless, because the power has gone up. Two questions lead to a good split:</p>
+<ol>
+<li>Which factor gets simpler when I <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiate</a> it? That is <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>.</li>
+<li>Can I integrate the rest? The rest is <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math>, and it includes the <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>.</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Integrand</th><th>Take <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> =</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><th>power of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> times <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{kx}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin kx</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos kx</annotation></semantics></math></th><td>the power</td><td>its exponent goes down by one</td></tr>
+<tr><th>power of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> times <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math></td><td>its derivative <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> is a power</td></tr>
+<tr><th>power of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> times <math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arctan x</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arcsin x</annotation></semantics></math></th><td>the <a class="gl" href="../notes/inverse-functions.html" data-c="inverse-function">inverse function</a></td><td>its derivative has no inverse <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> in it</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arctan x</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arcsin x</annotation></semantics></math> alone</th><td>the function itself</td><td><math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv = dx</annotation></semantics></math> is easy to integrate</td></tr>
+</tbody>
+</table></div>
+<p>Many classes use the word <b>LIATE</b> as a reminder: <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a>, inverse trig, algebraic (powers), trig, exponential. The kind that comes first in the list becomes <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>. This is a rule of thumb and not a theorem. It fails now and then, for example when <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">dv</annotation></semantics></math> has to include a power of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> so that you can integrate it.</p>
+
+<h2 id="a-logarithm-on-its-own">A logarithm on its own</h2>
+<p><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \ln x\,dx</annotation></semantics></math> does not look like a product. But you can always write a factor 1, and then <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv = dx</annotation></semantics></math>. This little trick opens the integrals of all the inverse functions.</p>
+<div class="worked">
+<p><b>Worked problem: an <a class="gl" href="../notes/inverse-trig-functions.html" data-c="arctangent">arctangent</a> with <a class="gl" href="../notes/limit-idea.html" data-c="limit">limits</a>.</b> Find <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1 x\arctan x\,dx</annotation></semantics></math>.</p>
+<p><b>1. Split:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u = \arctan x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv = x\,dx</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du = \frac{1}{1 + x^2}\,dx</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">v = \frac{x^2}{2}</annotation></semantics></math>.</p>
+<p><b>2. Formula:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mn>0</mn><mn>1</mn></msubsup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Big[\frac{x^2}{2}\arctan x\Big]_0^1 - \frac{1}{2}\int_0^1 \frac{x^2}{1 + x^2}\,dx</annotation></semantics></math>.</p>
+<p><b>3. <span class="gl" tabindex="0" data-c="parts-with-limits">Boundary term</span>:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>−</mo><mn>0</mn><mo>=</mo><mfrac><mi>π</mi><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2} \cdot \frac{\pi}{4} - 0 = \frac{\pi}{8}</annotation></semantics></math>.</p>
+<p><b>4. New integral:</b> <math class="ccl-m"><semantics><mrow><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x^2}{1 + x^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= 1 - \frac{1}{1 + x^2}</annotation></semantics></math>, so it is <math class="ccl-m"><semantics><mrow><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mi>x</mi><mo>−</mo><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mn>0</mn><mn>1</mn></msubsup></mrow><annotation encoding="application/x-tex">\Big[x - \arctan x\Big]_0^1</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>−</mo><mfrac><mi>π</mi><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">= 1 - \frac{\pi}{4}</annotation></semantics></math>.</p>
+<p><b>5. Together:</b> <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>8</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mi>π</mi><mn>4</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{\pi}{8} - \frac{1}{2}\left(1 - \frac{\pi}{4}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\pi}{4} - \frac{1}{2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>0.285</mn></mrow><annotation encoding="application/x-tex">\approx 0.285</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="with-limits">With limits</h2>
+<p>As you saw, <b>integration by parts with limits</b> keeps the same limits in both places:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>u</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>v</mi><mo>=</mo><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mi>u</mi><mi>v</mi><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mi>a</mi><mi>b</mi></msubsup><mo>−</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>v</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int_a^b u\,dv = \Big[uv\Big]_a^b - \int_a^b v\,du</annotation></semantics></math></p>
+<p>The number <math class="ccl-m"><semantics><mrow><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mi>u</mi><mi>v</mi><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mi>a</mi><mi>b</mi></msubsup></mrow><annotation encoding="application/x-tex">\Big[uv\Big]_a^b</annotation></semantics></math> is called the <b>boundary term</b>. Nothing is converted, because the variable is still <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. That is different from a substitution. There is also a picture for this formula.</p>
+<figure id="fig-areas"  class="ccl-figure"><div class="ccl-figimg" data-fig="integration-by-parts-areas"><img src="../figures/integration-by-parts-areas.svg" alt="A rising curve from the point (1, 2) to the point (5, 6). The region below the curve down to the x-axis has the area 17. The region to the left of the curve, between the heights 2 and 6, has a question mark. A small rectangle at the origin is 1 wide and 2 high." width="640" height="528" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The rectangle with the corner (5, 6) is made of three pieces: the small rectangle, the region under the curve, and the region beside the curve. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Read the region under the curve as <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>y</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int y\,dx</annotation></semantics></math> and the region beside it as <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\int x\,dy</annotation></semantics></math>. Together with the small rectangle they fill the large one. If you know one of the two regions, you know the other. Parts trade a sum of <a class="gl" href="../notes/area-between-curves.html" data-c="vertical-strip">vertical strips</a> for a sum of <a class="gl" href="../notes/area-between-curves.html" data-c="horizontal-strip">horizontal strips</a>.</p>
+<p>The formula even works when a function is known only from a few facts. In the picture, no formula for <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is given. The end points and one area are enough to find <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>5</mn></msubsup><mi>x</mi><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^5 xf'(x)\,dx</annotation></semantics></math>.</p>
+
+<h2 id="parts-or-substitution">Parts or substitution?</h2>
+<p>Look for a substitution first, since it is shorter. <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>x</mi><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int xe^{x^2}\,dx</annotation></semantics></math> needs no parts, because <math class="ccl-m"><semantics><mrow><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\,dx</annotation></semantics></math> belongs to the derivative of <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>. <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int xe^{x}\,dx</annotation></semantics></math> does. And sometimes you need both: a substitution cleans up the integrand, and then parts finish it. The integral of <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><msqrt><mi>x</mi></msqrt></msup></mrow><annotation encoding="application/x-tex">e^{\sqrt{x}}</annotation></semantics></math> is of this kind. With <math class="ccl-m"><semantics><mrow><mi>w</mi><mo>=</mo><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">w = \sqrt{x}</annotation></semantics></math>, and so <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mi>w</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">dx = 2w\,dw</annotation></semantics></math>, it becomes <math class="ccl-m"><semantics><mrow><mn>2</mn><mo largeop="true" movablelimits="false">∫</mo><mi>w</mi><msup><mi>e</mi><mi>w</mi></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">2\int we^w\,dw</annotation></semantics></math>.</p>
+
+<h2 id="a-model-ants-at-a-crumb">A model: ants at a crumb</h2>
+<figure id="fig-ants"  class="ccl-figure"><div class="ccl-figimg" data-fig="integration-by-parts-ants"><img src="../figures/integration-by-parts-ants.svg" alt="A curve that starts at 0, rises to a peak of about 8.8 at t = 2 and then falls slowly toward 0. The region under it from 0 to 4 is shaded." width="640" height="483" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Few ants come at first, then many, then fewer again. The shaded area is the number that arrive in the first 4 minutes. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Rates that start at zero, rise, and fade away are often modeled by <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> times a falling exponential. To get from the rate to the total you integrate, and that takes parts with <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> equal to the factor <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>. You will do this in the questions.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Integrating factor by factor.</b> The integral of a product is not the product of the integrals.</li>
+<li><b>Losing a minus sign.</b> Put the whole second integral in brackets, with its constants.</li>
+<li><b>Evaluating <math class="ccl-m"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math> only at the top limit.</b> At the lower limit it is often 0, but not when an <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mn>0</mn></msup></mrow><annotation encoding="application/x-tex">e^0</annotation></semantics></math> or a cosine is involved.</li>
+<li><b>Swapping the roles halfway.</b> If you use the formula again, keep the same kind of function as <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>. Otherwise you undo your own work.</li>
+<li><b>Skipping the check.</b> Differentiating the answer takes ten seconds and finds nearly all of these slips.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integration-by-parts">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="center-of-mass.html"><span>&larr; Previous topic</span><b>Moments and center of mass</b></a><a class="tb-chapter-link next" href="repeated-parts.html"><span>Next topic &rarr;</span><b>Repeated parts and reduction formulas</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/integration-by-parts.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integration-by-parts">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

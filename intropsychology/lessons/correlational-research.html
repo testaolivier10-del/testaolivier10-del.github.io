@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correlation — Introductory Psychology Lesson | LevlPrep</title>
+<meta name="description" content="A correlation tells how two variables go together. The coefficient r gives direction by its sign and strength by its distance from 0. It lets us predict.">
+<link rel="canonical" href="https://levlprep.com/intropsychology/lessons/correlational-research.html">
+<meta property="og:title" content="Correlation — Introductory Psychology Lesson | LevlPrep">
+<meta property="og:description" content="A correlation tells how two variables go together. The coefficient r gives direction by its sign and strength by its distance from 0. It lets us predict.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/intropsychology/lessons/correlational-research.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/intropsychology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ips.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/intropsychology/lessons/correlational-research.html#lesson",
+      "name": "Correlation",
+      "url": "https://levlprep.com/intropsychology/lessons/correlational-research.html",
+      "description": "A correlation tells how two variables go together. The coefficient r gives direction by its sign and strength by its distance from 0. It lets us predict.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "correlation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "correlation coefficient"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "scatterplot"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "positive correlation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "negative correlation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "third variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "directionality problem"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "illusory correlation"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/intropsychology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Introductory Psychology",
+          "item": "https://levlprep.com/intropsychology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Research methods",
+          "item": "https://levlprep.com/intropsychology/chapters/research-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Correlation",
+          "item": "https://levlprep.com/intropsychology/lessons/correlational-research.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ips" data-topic="correlational-research" data-unit="research-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="intropsychology">
+<section class="band short r3-lband" aria-label="Introductory Psychology: Learn"><div class="hwrap"><div>
+<nav class="ips-crumb ips-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Introductory Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/research-methods.html">Research methods</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Correlation</span></nav>
+<p class="issue">Introductory Psychology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/intropsychology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="intropsychology">
+<button type="button" class="tb-toc-btn" aria-controls="ips-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail ips-nav-ref" id="ips-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="ips-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 130 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Psychology as a science</span><span class="tb-toc-count" data-toc-ch="psychology-science">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#research-methods"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Research methods</span><span class="tb-toc-count" data-toc-ch="research-methods">0/10</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/scientific-method-psych.html" data-toc-t="scientific-method-psych"><span class="tb-toc-tick"></span>Theories, hypotheses and operational definitions</a><a class="tb-toc-topic" href="../lessons/descriptive-research.html" data-toc-t="descriptive-research"><span class="tb-toc-tick"></span>Case studies, surveys and observation</a><a class="tb-toc-topic" href="../lessons/sampling-people.html" data-toc-t="sampling-people"><span class="tb-toc-tick"></span>Samples and populations</a><a class="tb-toc-topic on" href="../lessons/correlational-research.html" data-toc-t="correlational-research" aria-current="page"><span class="tb-toc-tick"></span>Correlation</a><a class="tb-toc-topic" href="../lessons/experimental-design.html" data-toc-t="experimental-design"><span class="tb-toc-tick"></span>Experiments</a><a class="tb-toc-topic" href="../lessons/confounds-bias.html" data-toc-t="confounds-bias"><span class="tb-toc-tick"></span>Confounds, placebos and bias</a><a class="tb-toc-topic" href="../lessons/describing-data-psych.html" data-toc-t="describing-data-psych"><span class="tb-toc-tick"></span>Describing data</a><a class="tb-toc-topic" href="../lessons/statistical-inference-psych.html" data-toc-t="statistical-inference-psych"><span class="tb-toc-tick"></span>Significance and effect size</a><a class="tb-toc-topic" href="../lessons/replication-open-science.html" data-toc-t="replication-open-science"><span class="tb-toc-tick"></span>Reliability, validity and replication</a><a class="tb-toc-topic" href="../lessons/research-ethics.html" data-toc-t="research-ethics"><span class="tb-toc-tick"></span>Research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#brain-behavior"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Brain and behavior</span><span class="tb-toc-count" data-toc-ch="brain-behavior">0/12</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sensation-perception"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Sensation and perception</span><span class="tb-toc-count" data-toc-ch="sensation-perception">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#consciousness"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Consciousness</span><span class="tb-toc-count" data-toc-ch="consciousness">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#learning"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Learning</span><span class="tb-toc-count" data-toc-ch="learning">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#memory"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Memory</span><span class="tb-toc-count" data-toc-ch="memory">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#thinking-language"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Thinking, language and intelligence</span><span class="tb-toc-count" data-toc-ch="thinking-language">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#development"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Development across life</span><span class="tb-toc-count" data-toc-ch="development">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#motivation-emotion"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Motivation and emotion</span><span class="tb-toc-count" data-toc-ch="motivation-emotion">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#stress-health"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Stress, health and work</span><span class="tb-toc-count" data-toc-ch="stress-health">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#personality"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Personality</span><span class="tb-toc-count" data-toc-ch="personality">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-psychology"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Social psychology</span><span class="tb-toc-count" data-toc-ch="social-psychology">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychological-disorders"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Psychological disorders</span><span class="tb-toc-count" data-toc-ch="psychological-disorders">0/11</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#treatment"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Treatment</span><span class="tb-toc-count" data-toc-ch="treatment">0/8</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="ips-ls cx-ls ips-stepped" data-course="intropsychology" data-next-title="Experiments" data-next-unit="research-methods" data-next-free="1">
+  <main id="main" class="ips-ls-main ips-lesson ls-main">
+  <header class="ips-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.4</div>
+    <h1>Correlation</h1>
+    <p class="lede">A correlation tells how two variables go together.</p>
+    <p class="ips-tags ips-nav-ref"><span class="ips-tag">Explain a concept</span><span class="ips-tag">Evaluate a study</span><span class="ips-tag">Interpret data</span><span class="ips-tag">Tell a claim from the evidence</span></p>
+  </header>
+  <aside class="ips-ls-rail ips-nav-ref" aria-label="Lesson parts">
+    <p class="ips-ls-k cx-ls-k">Chapter 2 · Research methods</p>
+    <p class="ips-ls-links"><a href="../chapters/research-methods.html">&larr; Back to the chapter</a><a href="../notes/correlational-research.html">Read the notes</a></p>
+    <div class="ips-ls-prog cx-ls-prog"><div class="ips-ls-track"><div class="ips-ls-fill"></div></div><span class="ips-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="ips-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="ips-ls-card">
+  <section class="ips-part ips-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="ips-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="ips-step-body ips-hook">Towns that borrow more library books have more car accidents. It is true, year after year. Should we close the libraries? One look at the size of the towns settles the matter.</div>
+  </section>
+  <section class="ips-part ips-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="ips-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Earlier topics"><ul class="ips-links"><li><a href="../notes/thinking-critically.html">Thinking critically about claims</a></li><li><a href="../notes/scientific-method-psych.html">Theories, hypotheses and operational definitions</a></li></ul></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="ips-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="ips-step-body"><div class="ips-qs" data-set="prereq"><div class="ips-q" data-qid="correlational-research-pre-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> What is a variable?</p><ol class="ips-opts"><li>Something that can differ between people or times</li><li>A prediction that a study can test</li><li>A group of people who are studied</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A correlation always involves two variables.</p><ul><li><b>Correct:</b> Something that can differ between people or times: </li><li>A prediction that a study can test: </li><li>A group of people who are studied: </li></ul></details></div><div class="ips-q" data-qid="correlational-research-pre-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> A convenience sample of students shows a link between two habits. What should you ask first?</p><ol class="ips-opts"><li>Whether it holds for other people too</li><li>Whether the students enjoyed the study</li><li>Whether the habits are good ones</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>The people in a study limit what it can say, whatever the method.</p><ul><li><b>Correct:</b> Whether it holds for other people too: </li><li>Whether the students enjoyed the study: </li><li>Whether the habits are good ones: </li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="figure" aria-labelledby="h-figure">
+    <p class="ips-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="ips-step-body"><figure class="ips-figure ips-lesson-fig"><div class="ips-figimg" data-fig="correlation-three-reasons"><img src="../figures/correlation-three-reasons.svg" alt="Three arrow diagrams. First, A affects B: overtime wears nurses out. Second, B affects A: unhappy colleagues quit and others fill in. Third, C affects both: too few staff brings overtime and low satisfaction." width="640" height="566" loading="lazy" decoding="async"></div><figcaption>One <span class="gl" tabindex="0" data-c="correlation">correlation</span>, three possible stories. The number cannot choose between them. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="ips-part ips-step" id="chain" aria-labelledby="h-chain">
+    <p class="ips-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="ips-step-body"><ol class="ips-chain"><li><span class="ips-cause">Two variables are measured for each person</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">each person becomes a dot on a <span class="gl" tabindex="0" data-c="scatterplot">scatterplot</span></span></li><li><span class="ips-cause">The dots drift up or down together</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the two variables are correlated</span></li><li><span class="ips-cause">A correlation is found</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">one <a class="gl" href="../notes/scientific-method-psych.html" data-c="variable">variable</a> can be used to predict the other</span></li><li><span class="ips-cause">The cause is still open</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">A may affect B, B may affect A, or a <span class="gl" tabindex="0" data-c="third-variable">third variable</span> may affect both</span></li></ol></div>
+  </section>
+  <section class="ips-part ips-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="ips-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="ips-step-body"><ul class="ips-ideas"><li><i>r</i> runs from −1 to +1. The <b>sign</b> gives direction. The <b>distance from 0</b> gives strength.</li><li>−0.60 is stronger than +0.40.</li><li><b>Correlation is not causation</b>: think of the <b><span class="gl" tabindex="0" data-c="directionality-problem">directionality problem</span></b> and a <b>third variable</b>.</li><li>An <b><span class="gl" tabindex="0" data-c="illusory-correlation">illusory correlation</span></b> is a link that we see but the data do not show.</li></ul></div>
+  </section>
+  <section class="ips-part ips-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="ips-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="ips-step-body ips-misconception"><p class="ips-wrong"><b>The wrong idea:</b> A strong correlation proves that one thing causes the other.</p><p class="ips-right"><b>What actually happens:</b> Even a perfect correlation only shows that two things go together. The cause could run either way or lie somewhere else.</p></div>
+  </section>
+  <section class="ips-part ips-step" id="check" aria-labelledby="h-check">
+    <p class="ips-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="ips-step-body"><p class="ips-hint">Anything you miss goes into your review queue.</p><div class="ips-qs" data-set="check"><div class="ips-set"><section class="ips-stim" data-stim="correlational-research-s1" aria-labelledby="stim-correlational-research-s1"><p class="ips-stim-k">Figure</p><h3 id="stim-correlational-research-s1">Four scatterplots</h3><div class="ips-stim-text">Each dot is one of 24 adults. W, X, Y and Z are four different pairs of variables.</div><figure class="ips-figure"><div class="ips-figimg" data-fig="correlation-four-plots"><img src="../figures/correlation-four-plots.svg" alt="Four scatterplots of 24 dots. W: dots fall from upper left to lower right, very close to a line. X: a wide cloud that drifts upward to the right. Y: a cloud with no direction. Z: dots rise to the right with moderate scatter." width="640" height="563" loading="lazy" decoding="async"></div><figcaption><span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-correlational-research-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> Which plot shows the strongest relationship?</p><ol class="ips-opts"><li>Plot W</li><li>Plot X</li><li>Plot Y</li><li>Plot Z</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Strength is about how tightly the dots hug a line, not about whether the line goes up.</p><ul><li><b>Correct:</b> Plot W: Right: its dots lie closest to a straight line. The line slopes down, and that does not make it weaker.</li><li>Plot X: The dots rise, but they are spread widely around any line.</li><li>Plot Y: No line fits these dots. There is no relationship.</li><li>Plot Z: The dots rise together, but they are more scattered than those in W.</li></ul></details></div><div class="ips-q" data-qid="ips-correlational-research-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> Which value fits plot W best?</p><ol class="ips-opts"><li><i>r</i> = +0.95</li><li><i>r</i> = −0.30</li><li><i>r</i> = −0.95</li><li><i>r</i> = −1.95</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Read the sign from the slope and the size from the scatter.</p><ul><li><i>r</i> = +0.95: The sign is wrong: as one variable rises, the other falls.</li><li><i>r</i> = −0.30: The sign is right, but −0.30 would be a loose cloud.</li><li><b>Correct:</b> <i>r</i> = −0.95: Right: downhill, and very close to a line.</li><li><i>r</i> = −1.95: No correlation coefficient can be below −1.</li></ul></details></div><div class="ips-q" data-qid="ips-correlational-research-3"><p class="ips-q-stem"><span class="ips-q-n">3.</span> In plot Y, you learn that a person is high on the horizontal variable. What can you predict about the vertical one?</p><ol class="ips-opts"><li>That it is higher than the average for everyone</li><li>Nothing beyond the average for everyone</li><li>That it is low</li><li>That it is exactly zero</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A correlation is useful because it lets you predict. Without one, the average is your best guess.</p><ul><li>That it is higher than the average for everyone: That would need dots that rise to the right.</li><li><b>Correct:</b> Nothing beyond the average for everyone: Right: with <i>r</i> near 0, one variable gives no hint about the other.</li><li>That it is low: That would need dots that fall to the right.</li><li>That it is exactly zero: <i>r</i> near 0 is about the relationship, not about anyone’s score.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="correlational-research-s2" aria-labelledby="stim-correlational-research-s2"><p class="ips-stim-k">Data</p><h3 id="stim-correlational-research-s2">Links with satisfaction at work</h3><div class="ips-stim-text">A survey of 850 nurses compares four things with satisfaction at work.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Correlations with satisfaction (invented data for practice)"><table class="ips-data"><caption>Correlations with satisfaction (invented data for practice)</caption><thead><tr><th scope="col">Variable</th><th scope="col">Correlation with satisfaction (<i>r</i>)</th></tr></thead><tbody><tr><th scope="row">Support from coworkers</th><td>+0.46</td></tr><tr><th scope="row">Hours of overtime a week</th><td>−0.52</td></tr><tr><th scope="row">Years in the job</th><td>+0.08</td></tr><tr><th scope="row">Length of the trip to work</th><td>−0.21</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-correlational-research-5"><p class="ips-q-stem"><span class="ips-q-n">4.</span> What does −0.21 say about the trip to work?</p><ol class="ips-opts"><li>Long trips lower satisfaction by 21%</li><li>Most nurses are unhappy about the trip to work</li><li>Nurses with long trips tend to be more satisfied</li><li>Nurses with long trips tend to be a little less satisfied</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Put it in words: "People with more of this tend to have a little less of that."</p><ul><li>Long trips lower satisfaction by 21%: <i>r</i> is not a percent, and it does not show a cause.</li><li>Most nurses are unhappy about the trip to work: <i>r</i> describes a relationship, not how many people feel something.</li><li>Nurses with long trips tend to be more satisfied: That would be a positive correlation.</li><li><b>Correct:</b> Nurses with long trips tend to be a little less satisfied: Right: the sign is negative and the size is small.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="correlational-research-s3" aria-labelledby="stim-correlational-research-s3"><p class="ips-stim-k">Data</p><h3 id="stim-correlational-research-s3">Books and bumps</h3><div class="ips-stim-text">A reporter finds that towns where more library books are borrowed also have more car accidents. "Reading makes bad drivers!"</div><div class="table-wrap" tabindex="0" role="region" aria-label="Three towns (invented data for practice)"><table class="ips-data"><caption>Three towns (invented data for practice)</caption><thead><tr><th scope="col">Town</th><th scope="col">People</th><th scope="col">Books borrowed a year</th><th scope="col">Car accidents a year</th></tr></thead><tbody><tr><th scope="row">Ashby</th><td>8,000</td><td>4,000</td><td>16</td></tr><tr><th scope="row">Brill</th><td>40,000</td><td>20,000</td><td>80</td></tr><tr><th scope="row">Corwen</th><td>120,000</td><td>60,000</td><td>240</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-correlational-research-7"><p class="ips-q-stem"><span class="ips-q-n">5.</span> How many accidents are there for every 1,000 people in Corwen?</p><p class="ips-small">Type a number.</p><details class="ips-q-key"><summary>Show the answer</summary><p>240 ÷ 120,000 × 1,000 = 2 accidents per 1,000 people.</p><ul><li>Answer: 2</li></ul></details></div><div class="ips-q" data-qid="ips-correlational-research-8"><p class="ips-q-stem"><span class="ips-q-n">6.</span> How many accidents are there for every 1,000 people in Ashby?</p><p class="ips-small">Type a number.</p><details class="ips-q-key"><summary>Show the answer</summary><p>16 ÷ 8,000 × 1,000 = 2 per 1,000 people, the same as in Corwen.</p><ul><li>Answer: 2</li></ul></details></div><div class="ips-q" data-qid="ips-correlational-research-9"><p class="ips-q-stem"><span class="ips-q-n">7.</span> What explains the correlation between books and accidents?</p><ol class="ips-opts"><li>Reading at night makes people tired when they drive</li><li>The size of the town, a third variable</li><li>Accidents leave people at home with time to read</li><li>Nothing, since the two are not correlated</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Counts from places of different size nearly always rise together. Compare rates.</p><ul><li>Reading at night makes people tired when they drive: It is a story that fits, but the rates per person are the same in every town.</li><li><b>Correct:</b> The size of the town, a third variable: Right: more people means more of both. Per person, nothing changes.</li><li>Accidents leave people at home with time to read: This turns the arrow around, but the equal rates rule it out too.</li><li>Nothing, since the two are not correlated: The totals do rise together, so there is a correlation.</li></ul></details></div></div><div class="ips-q" data-qid="ips-correlational-research-12"><p class="ips-q-stem"><span class="ips-q-n">8.</span> A night nurse is sure that the ward is busier when it storms. Records for three years show equal numbers on stormy and calm nights. What does the nurse’s belief show?</p><ol class="ips-opts"><li>A negative correlation</li><li>A third variable</li><li>An illusory correlation</li><li>The directionality problem</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Our minds link striking events. Counting all the nights breaks the spell.</p><ul><li>A negative correlation: That would mean fewer patients on stormy nights.</li><li>A third variable: No outside cause needs to be found, since there is no relationship to explain.</li><li><b>Correct:</b> An illusory correlation: Right: busy stormy nights are remembered, and the rest are forgotten.</li><li>The directionality problem: That question comes up only when two things do go together.</li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="summary" aria-labelledby="h-summary">
+    <p class="ips-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="ips-step-body">A correlation tells how two variables go together. The coefficient <i>r</i> gives direction by its sign and strength by its distance from 0. It lets us predict. It does not show cause, because the direction may be the other way around and a third variable may be behind both.</div>
+  </section>
+  <section class="ips-part ips-step" id="next" aria-labelledby="h-next">
+    <p class="ips-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="experimental-design.html">Experiments &rarr;</a></p></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="connections" aria-labelledby="h-connections">
+    <p class="ips-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="ips-step-body"><ul class="ips-links ips-nav-ref"><li><a href="../notes/thinking-critically.html">Back: Thinking critically about claims (1.5)</a></li><li><a href="../notes/scientific-method-psych.html">Back: Theories, hypotheses and operational definitions (2.1)</a></li><li><a href="experimental-design.html">Next: Experiments (2.5)</a></li></ul></div>
+  </section>
+    <div class="ips-ls-actions ips-nav-ref"><button type="button" class="ips-ls-back">&larr; Previous</button><button type="button" class="ips-ls-go">Continue &rarr;</button><a class="ips-ls-go" hidden href="experimental-design.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.ips-ls'),p=s&&s.querySelectorAll('.ips-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.ips-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('intropsychology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="ips-foot xshell">
+  <p class="ips-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ips-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="lesson:correlational-research">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="ips-page-data">{"topic":"correlational-research","unit":"research-methods","free":true,"prereq":[{"id":"correlational-research-pre-1","type":"single","unit":"research-methods","topic":"correlational-research","q":"What is a variable?","options":["Something that can differ between people or times","A prediction that a study can test","A group of people who are studied"],"correct":0,"why":{"correct":"A correlation always involves two variables.","options":["","",""]},"reviewHref":"../notes/scientific-method-psych.html","reviewTitle":"Theories, hypotheses and operational definitions"},{"id":"correlational-research-pre-2","type":"single","unit":"research-methods","topic":"correlational-research","q":"A convenience sample of students shows a link between two habits. What should you ask first?","options":["Whether it holds for other people too","Whether the students enjoyed the study","Whether the habits are good ones"],"correct":0,"why":{"correct":"The people in a study limit what it can say, whatever the method.","options":["","",""]},"reviewHref":"../notes/sampling-people.html","reviewTitle":"Samples and populations"}],"check":[{"id":"ips-correlational-research-1","type":"single","unit":"research-methods","topic":"correlational-research","practice":"4","level":"apply","diff":1,"stimulus":"correlational-research-s1","q":"Which plot shows the strongest relationship?","options":["Plot W","Plot X","Plot Y","Plot Z"],"correct":0,"why":{"correct":"Strength is about how tightly the dots hug a line, not about whether the line goes up.","options":["Right: its dots lie closest to a straight line. The line slopes down, and that does not make it weaker.","The dots rise, but they are spread widely around any line.","No line fits these dots. There is no relationship.","The dots rise together, but they are more scattered than those in W."]}},{"id":"ips-correlational-research-2","type":"single","unit":"research-methods","topic":"correlational-research","practice":"4","level":"apply","diff":2,"stimulus":"correlational-research-s1","q":"Which value fits plot W best?","options":["\u003ci>r\u003c/i> = +0.95","\u003ci>r\u003c/i> = −0.30","\u003ci>r\u003c/i> = −0.95","\u003ci>r\u003c/i> = −1.95"],"correct":2,"why":{"correct":"Read the sign from the slope and the size from the scatter.","options":["The sign is wrong: as one variable rises, the other falls.","The sign is right, but −0.30 would be a loose cloud.","Right: downhill, and very close to a line.","No correlation coefficient can be below −1."]}},{"id":"ips-correlational-research-3","type":"single","unit":"research-methods","topic":"correlational-research","practice":"4","level":"apply","diff":1,"stimulus":"correlational-research-s1","q":"In plot Y, you learn that a person is high on the horizontal variable. What can you predict about the vertical one?","options":["That it is higher than the average for everyone","Nothing beyond the average for everyone","That it is low","That it is exactly zero"],"correct":1,"why":{"correct":"A correlation is useful because it lets you predict. Without one, the average is your best guess.","options":["That would need dots that rise to the right.","Right: with \u003ci>r\u003c/i> near 0, one variable gives no hint about the other.","That would need dots that fall to the right.","\u003ci>r\u003c/i> near 0 is about the relationship, not about anyone’s score."]}},{"id":"ips-correlational-research-5","type":"single","unit":"research-methods","topic":"correlational-research","practice":"4","level":"apply","diff":1,"stimulus":"correlational-research-s2","q":"What does −0.21 say about the trip to work?","options":["Long trips lower satisfaction by 21%","Most nurses are unhappy about the trip to work","Nurses with long trips tend to be more satisfied","Nurses with long trips tend to be a little less satisfied"],"correct":3,"why":{"correct":"Put it in words: \"People with more of this tend to have a little less of that.\"","options":["\u003ci>r\u003c/i> is not a percent, and it does not show a cause.","\u003ci>r\u003c/i> describes a relationship, not how many people feel something.","That would be a positive correlation.","Right: the sign is negative and the size is small."]}},{"id":"ips-correlational-research-7","type":"numeric","unit":"research-methods","topic":"correlational-research","practice":"4","level":"apply","diff":1,"stimulus":"correlational-research-s3","q":"How many accidents are there for every 1,000 people in Corwen?","numeric":{"from":{"fn":"ratePer","args":[240,120000,1000]},"prob":false,"tol":0.02,"mistakes":[{"value":240,"why":"That is the total. Divide by the number of people, and then multiply by 1,000."}],"answer":2},"why":{"correct":"240 ÷ 120,000 × 1,000 = 2 accidents per 1,000 people."}},{"id":"ips-correlational-research-8","type":"numeric","unit":"research-methods","topic":"correlational-research","practice":"4","level":"apply","diff":1,"stimulus":"correlational-research-s3","q":"How many accidents are there for every 1,000 people in Ashby?","numeric":{"from":{"fn":"ratePer","args":[16,8000,1000]},"prob":false,"tol":0.02,"mistakes":[{"value":16,"why":"That is the total for the town. Turn it into a rate per 1,000 people."}],"answer":2},"why":{"correct":"16 ÷ 8,000 × 1,000 = 2 per 1,000 people, the same as in Corwen."}},{"id":"ips-correlational-research-9","type":"single","unit":"research-methods","topic":"correlational-research","practice":"6","level":"analyze","diff":2,"stimulus":"correlational-research-s3","q":"What explains the correlation between books and accidents?","options":["Reading at night makes people tired when they drive","The size of the town, a third variable","Accidents leave people at home with time to read","Nothing, since the two are not correlated"],"correct":1,"why":{"correct":"Counts from places of different size nearly always rise together. Compare rates.","options":["It is a story that fits, but the rates per person are the same in every town.","Right: more people means more of both. Per person, nothing changes.","This turns the arrow around, but the equal rates rule it out too.","The totals do rise together, so there is a correlation."]}},{"id":"ips-correlational-research-12","type":"single","unit":"research-methods","topic":"correlational-research","practice":"6","level":"apply","diff":2,"q":"A night nurse is sure that the ward is busier when it storms. Records for three years show equal numbers on stormy and calm nights. What does the nurse’s belief show?","options":["A negative correlation","A third variable","An illusory correlation","The directionality problem"],"correct":2,"why":{"correct":"Our minds link striking events. Counting all the nights breaks the spell.","options":["That would mean fewer patients on stormy nights.","No outside cause needs to be found, since there is no relationship to explain.","Right: busy stormy nights are remembered, and the rest are forgotten.","That question comes up only when two things do go together."]}}],"stimuli":{"correlational-research-s1":{"kind":"visual","title":"Four scatterplots","html":"\u003cdiv class=\"ips-stim-text\">Each dot is one of 24 adults. W, X, Y and Z are four different pairs of variables.\u003c/div>\u003cfigure class=\"ips-figure\">\u003cdiv class=\"ips-figimg\" data-fig=\"correlation-four-plots\">\u003cimg src=\"figures/correlation-four-plots.svg\" alt=\"Four scatterplots of 24 dots. W: dots fall from upper left to lower right, very close to a line. X: a wide cloud that drifts upward to the right. Y: a cloud with no direction. Z: dots rise to the right with moderate scatter.\" width=\"640\" height=\"563\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"ips-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"},"correlational-research-s2":{"kind":"quantitative","title":"Links with satisfaction at work","html":"\u003cdiv class=\"ips-stim-text\">A survey of 850 nurses compares four things with satisfaction at work.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Correlations with satisfaction (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Correlations with satisfaction (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Variable\u003c/th>\u003cth scope=\"col\">Correlation with satisfaction (\u003ci>r\u003c/i>)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Support from coworkers\u003c/th>\u003ctd>+0.46\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Hours of overtime a week\u003c/th>\u003ctd>−0.52\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Years in the job\u003c/th>\u003ctd>+0.08\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Length of the trip to work\u003c/th>\u003ctd>−0.21\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"},"correlational-research-s3":{"kind":"quantitative","title":"Books and bumps","html":"\u003cdiv class=\"ips-stim-text\">A reporter finds that towns where more library books are borrowed also have more car accidents. \"Reading makes bad drivers!\"\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Three towns (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Three towns (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Town\u003c/th>\u003cth scope=\"col\">People\u003c/th>\u003cth scope=\"col\">Books borrowed a year\u003c/th>\u003cth scope=\"col\">Car accidents a year\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Ashby\u003c/th>\u003ctd>8,000\u003c/td>\u003ctd>4,000\u003c/td>\u003ctd>16\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Brill\u003c/th>\u003ctd>40,000\u003c/td>\u003ctd>20,000\u003c/td>\u003ctd>80\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Corwen\u003c/th>\u003ctd>120,000\u003c/td>\u003ctd>60,000\u003c/td>\u003ctd>240\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.IpsSection = 'learn'; window.IpsBase = '../';</script>
+<script src="../assets/ips-curriculum.js" defer></script>
+<script src="../assets/ips-core.js" defer></script>
+<script src="../assets/ips-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ips-expr.js" defer></script>
+<script src="../assets/ips-math.js" defer></script>
+<script src="../assets/ips-calc.js" defer></script>
+<script src="../assets/ips-grade.js" defer></script>
+<script src="../assets/ips-questions.js" defer></script>
+<script src="../assets/ips-lesson.js" defer></script>
+<script src="../assets/ips-toc.js" defer></script>
+</body>
+</html>

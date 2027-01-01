@@ -1,0 +1,673 @@
+{
+ "stimuli": {
+  "trans-fats-s1": {
+   "kind": "quantitative",
+   "title": "One chain, three shapes",
+   "text": "Three pure fatty acids with 18 carbons.",
+   "source": "Standard chemical data, rounded",
+   "table": {
+    "caption": "Melting points",
+    "cols": [
+     "Fatty acid",
+     "Double bonds",
+     "Melting point (°C)"
+    ],
+    "rows": [
+     [
+      "Oleic acid",
+      "1, cis",
+      "13"
+     ],
+     [
+      "Elaidic acid",
+      "1, trans",
+      "45"
+     ],
+     [
+      "Stearic acid",
+      "none",
+      "69"
+     ]
+    ]
+   }
+  },
+  "trans-fats-s2": {
+   "kind": "quantitative",
+   "title": "Three diets, three weeks each",
+   "text": "In 1990, researchers in the Netherlands gave 59 healthy adults three diets in turn. The diets were alike except for 10% of energy, which came from oleic acid, trans fatty acids or saturated fatty acids.",
+   "source": "Mensink and Katan, New England Journal of Medicine, 1990",
+   "table": {
+    "caption": "Change in blood cholesterol",
+    "cols": [
+     "Compared with the oleic acid diet",
+     "LDL cholesterol (mmol/L)",
+     "HDL cholesterol (mmol/L)"
+    ],
+    "rows": [
+     [
+      "Trans diet",
+      "+0.37",
+      "−0.17"
+     ],
+     [
+      "Saturated diet",
+      "+0.47",
+      "0"
+     ]
+    ]
+   }
+  },
+  "trans-fats-s3": {
+   "kind": "quantitative",
+   "title": "A bakery changes its fat",
+   "text": "An invented bakery made its cookies with shortening 1 until 2017. It then tried two others.",
+   "invented": true,
+   "table": {
+    "caption": "Three shortenings (invented data for practice)",
+    "cols": [
+     "Fatty acids (%)",
+     "Shortening 1",
+     "Shortening 2",
+     "Shortening 3"
+    ],
+    "rows": [
+     [
+      "Saturated",
+      "25",
+      "48",
+      "30"
+     ],
+     [
+      "Trans",
+      "30",
+      "0.5",
+      "0.5"
+     ],
+     [
+      "Monounsaturated, cis",
+      "36",
+      "38",
+      "52"
+     ],
+     [
+      "Polyunsaturated, cis",
+      "9",
+      "13.5",
+      "17.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-trans-fats-1",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a trans double bond differ from a cis double bond?",
+   "options": [
+    "It holds more hydrogens",
+    "Its hydrogens sit on opposite sides",
+    "It is found in animal fat and not in oils",
+    "It makes the chain longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Cis\" means on this side and \"trans\" means across.",
+    "options": [
+     "Both kinds hold two, one on each carbon.",
+     "Right: the chain stays nearly straight. In a cis double bond they sit on the same side.",
+     "Some oils treated with hydrogen were rich in it.",
+     "The number of carbons is the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-2",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a room temperature of 21 °C, which of the three are solid?",
+   "stimulus": "trans-fats-s1",
+   "options": [
+    "Oleic acid alone",
+    "Stearic acid alone",
+    "Elaidic acid and stearic acid",
+    "Oleic, elaidic and stearic acid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A solid is one whose melting point lies above the temperature of the room.",
+    "options": [
+     "Oleic acid melts at 13 °C, so it is liquid at 21 °C.",
+     "Elaidic acid also stays solid until 45 °C.",
+     "Right: both melt well above 21 °C.",
+     "Oleic acid has melted by then."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-3",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oleic and elaidic acid have the same atoms and one double bond each. Why do they melt 32 °C apart?",
+   "stimulus": "trans-fats-s1",
+   "options": [
+    "The trans chain is straighter and packs better",
+    "The trans chain has two more hydrogens on it than the cis chain",
+    "The cis chain is shorter by two carbons",
+    "The cis chain gives fewer kcal per gram"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In shape, a trans fatty acid is close to a saturated one.",
+    "options": [
+     "Right: shape makes the difference, not what the molecule is made of.",
+     "Both have 34 hydrogens.",
+     "Both have 18 carbons.",
+     "Energy does not decide the melting point, and it is about the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-4",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baker around 1980 wants a cheap plant fat that is firm at room temperature and keeps for months. Why did partially hydrogenated soybean oil fit?",
+   "stimulus": "trans-fats-s1",
+   "options": [
+    "It stayed as liquid as fresh soybean oil",
+    "It had more cis double bonds than fresh oil, so it kept for longer",
+    "It had no kcal",
+    "It had fewer double bonds and straighter chains"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Health was even seen as a point in its favor, since it replaced animal fat.",
+    "options": [
+     "Then it could not replace butter in a pie crust.",
+     "Hydrogenation removes them.",
+     "It gave 9 kcal per gram, as other fats do.",
+     "Right: fewer double bonds spoil more slowly, and straight chains are firm."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-5",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One mmol/L of cholesterol is 38.7 mg/dL. By how many mg/dL did the trans diet raise LDL cholesterol?",
+   "stimulus": "trans-fats-s2",
+   "why": {
+    "correct": "$0.37 \\times 38.7 = 14.3$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.37,
+      38.7
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        38.7,
+        0.37
+       ]
+      },
+      "why": "Multiply. Each mmol/L counts for 38.7 mg/dL, and there are 0.37 of them."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.47,
+        38.7
+       ]
+      },
+      "why": "That is the saturated diet. Read the first row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-6",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What made trans fat stand out from saturated fat in this trial?",
+   "stimulus": "trans-fats-s2",
+   "options": [
+    "It raised LDL cholesterol more",
+    "It also lowered HDL cholesterol",
+    "It lowered LDL cholesterol",
+    "It had no effect on blood cholesterol"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both changes point to more heart disease, and later cohort studies found just that.",
+    "options": [
+     "The rise was a little smaller, 0.37 against 0.47.",
+     "Right: LDL went up and HDL went down. The saturated diet left HDL where it was.",
+     "LDL went up on both diets.",
+     "Both numbers moved."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-7",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Each person ate all three diets, in different orders. What is the main gain from this plan?",
+   "stimulus": "trans-fats-s2",
+   "options": [
+    "Each person serves as their own comparison",
+    "The trial needs no measurements at the start",
+    "The results show who will have a heart attack",
+    "The food can differ in several ways at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mixing the order also keeps the effect of time apart from the effect of the diet.",
+    "options": [
+     "Right: age, genes and habits are the same in all three periods.",
+     "The blood still has to be measured after each diet.",
+     "Three weeks are too short to see disease. The trial measured blood cholesterol.",
+     "The diets still had to be alike except for one thing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-8",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fourth diet replaces half of the trans fat of the first with oleic acid. What change in LDL cholesterol would you expect, compared with the oleic acid diet?",
+   "stimulus": "trans-fats-s2",
+   "options": [
+    "No change, since oleic acid cancels trans fat",
+    "A rise of 0.74 mmol/L",
+    "A rise of about 0.2 mmol/L",
+    "A fall of about 0.4 mmol/L, as the oils are now mixed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Later trials with several amounts found that the effect does rise about evenly with the dose.",
+    "options": [
+     "Oleic acid is the comparison. The trans fat that is left still acts.",
+     "That would be twice the trans fat and not half of it.",
+     "Right: half the amount gives about half of 0.37, if the effect grows evenly.",
+     "Trans fat raises LDL cholesterol, so a mix with some of it raises it too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-9",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cookie holds 8 g of fat. How many grams of trans fat were in a cookie made with shortening 1?",
+   "stimulus": "trans-fats-s3",
+   "why": {
+    "correct": "$0.30 \\times 8 = 2.4$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.3,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the percent of the fat. Take 30% of 8 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-10",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Saturated and trans fatty acids both raise LDL cholesterol. By how many percentage points does their sum fall when the bakery goes from shortening 1 to shortening 3?",
+   "stimulus": "trans-fats-s3",
+   "why": {
+    "correct": "$25 + 30 = 55$ and $30 + 0.5 = 30.5$. The sum falls by $24.5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        25,
+        30
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        30,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        30,
+        0.5
+       ]
+      },
+      "why": "That is the fall in trans fat. Saturated fat rose by 5 points at the same time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-11",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The baker finds that shortening 2 gives the firmest dough. Which statement is fair?",
+   "stimulus": "trans-fats-s3",
+   "options": [
+    "It is the best of the three for the heart, since it is free of trans fat",
+    "It is as harmful as shortening 1",
+    "It solves the trans problem and brings more saturated fat",
+    "It is firm because it is rich in polyunsaturated fat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When one ingredient goes, look at what came in.",
+    "options": [
+     "Shortening 3 has just as little trans fat and less saturated fat.",
+     "Its sum of saturated and trans is 48.5% and not 55%, and it does not lower HDL.",
+     "Right: 0.5% trans, with 48% saturated in place of 25%.",
+     "Bent chains make a fat softer."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-12",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Stop early or go all the way?",
+   "why": {
+    "correct": "Trans double bonds form along the way, when a bond opens and closes again in the other shape."
+   },
+   "specific": {
+    "frame": "Filling some of the double bonds of an oil gives a ___ hydrogenated oil, which can be rich in ___ fat. Filling them all gives a hard fat that is ___.",
+    "slots": {
+     "a": {
+      "label": "How far",
+      "options": [
+       "partially",
+       "fully"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fully means that nearly all double bonds have been filled."
+      }
+     },
+     "b": {
+      "label": "What forms",
+      "options": [
+       "trans",
+       "omega-3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those double bonds are among the first to go."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "saturated",
+       "polyunsaturated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With no double bonds left, it cannot be unsaturated."
+      }
+     }
+    },
+    "model": "Filling some of the double bonds gives a partially hydrogenated oil, which can be rich in trans fat. Filling them all gives a hard fat that is saturated."
+   }
+  },
+  {
+   "id": "ntr-trans-fats-13",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The World Health Organization advises keeping trans fat below 1% of energy. How many grams is that for 2,250 kcal a day?",
+   "why": {
+    "correct": "$0.01 \\times 2250 = 22.5$ kcal, and $\\frac{22.5}{9} = 2.5$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gramsFor",
+     "args": [
+      1,
+      2250,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 22.5,
+      "why": "That is in kcal. Divide by 9 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "gramsFor",
+       "args": [
+        1,
+        2250,
+        4
+       ]
+      },
+      "why": "Fat gives 9 kcal per gram, not 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-14",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2010 a US label could say \"0 g trans fat\" if a serving had less than 0.5 g. An invented spread had 0.45 g per serving. Write the setup for the grams of trans fat in 2 slices of toast with 1.5 servings each, eaten 7 days a week. Then give the number.",
+   "why": {
+    "correct": "$0.45 \\times 1.5 \\times 2 = 1.35$ g a day, and $1.35 \\times 7 = 9.45$ g a week, from a food labeled 0 g."
+   },
+   "setup": {
+    "answer": "0.45 * 1.5 * 2 * 7",
+    "mistakes": [
+     {
+      "expr": "0 * 1.5 * 2 * 7",
+      "why": "The label rounds down. The spread still holds 0.45 g in each serving."
+     },
+     {
+      "expr": "0.45 * 1.5 * 7",
+      "why": "That is one slice a day. There are two."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.45,
+         1.5
+        ]
+       },
+       14
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-trans-fats-15",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "It is 2010, and trans fat below 0.5 g is printed as 0. Which words in the ingredient list give it away? Select all that apply.",
+   "options": [
+    "Fully hydrogenated cottonseed oil",
+    "Partially hydrogenated soybean oil",
+    "High-oleic sunflower oil",
+    "Palm oil"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In the US such oils have since left the food supply. In some countries they are still in use.",
+    "options": [
+     "Not right: with nearly all double bonds filled, hardly any trans fat is left.",
+     "Right: stopping part way is what leaves trans fat.",
+     "Not right: this comes from plants bred to make more oleic acid, with cis double bonds.",
+     "Not right: it is rich in saturated fat and has not been treated with hydrogen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-16",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A country bans partially hydrogenated oils. Which results would you expect? Select all that apply.",
+   "options": [
+    "Less trans fat in the blood of its people",
+    "No trans fat in any food",
+    "New recipes with other firm fats",
+    "An end to heart disease"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "By the end of 2023, countries with about half of the world's people had strong rules (WHO).",
+    "options": [
+     "Right: this was measured in several countries after such rules.",
+     "Not right: milk and meat from cows and sheep hold a little that forms in the animal.",
+     "Right: palm oil, fully hydrogenated oil mixed with liquid oil, and new oil plants took over.",
+     "Not right: trans fat is one cause among many."
+    ]
+   }
+  },
+  {
+   "id": "ntr-trans-fats-17",
+   "unit": "lipids",
+   "topic": "trans-fats",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An old cookbook says: \"Vegetable shortening is unsaturated, so it is always better than butter.\" Which fact undoes this?",
+   "options": [
+    "Trans fat counts as unsaturated",
+    "Butter is free of saturated fatty acids",
+    "Vegetable shortening is made from animal fat",
+    "Unsaturated fatty acids of any kind raise LDL cholesterol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Shortening of that time could be a quarter trans fat or more.",
+    "options": [
+     "Right: the word covers cis and trans, and the two act in opposite ways on LDL cholesterol.",
+     "More than 60% of its fatty acids are saturated.",
+     "It was made from plant oil.",
+     "Cis ones lower it when they replace saturated fat."
+    ]
+   }
+  }
+ ]
+}

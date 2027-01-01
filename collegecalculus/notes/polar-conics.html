@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conics in polar coordinates — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Conics in polar form with one focus at the pole: read the eccentricity and directrix, sketch the curve, and describe the orbits of planets.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/polar-conics.html">
+<meta property="og:title" content="Conics in polar coordinates — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Conics in polar form with one focus at the pole: read the eccentricity and directrix, sketch the curve, and describe the orbits of planets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/polar-conics.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/polar-conics.html#reading",
+      "name": "Conics in polar coordinates",
+      "url": "https://levlprep.com/collegecalculus/notes/polar-conics.html",
+      "description": "Conics in polar form with one focus at the pole: read the eccentricity and directrix, sketch the curve, and describe the orbits of planets.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "conics in polar coordinates explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Conic sections and plane vectors",
+          "item": "https://levlprep.com/collegecalculus/chapters/conics-vectors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Conics in polar coordinates: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/polar-conics.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="polar-conics" data-unit="conics-vectors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/conics-vectors.html">Conic sections and plane vectors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Conics in polar coordinates: notes</span></nav>
+<p class="issue">Chapter 20 <i></i> Topic 20.3</p>
+<h1 class="deck bk-title" id="r3Title">Conics <span>in polar coordinates</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=polar-conics">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/polar-conics.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="polar-conics">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 20 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/parametric-polar.html"><span class="bk-toc-n">19</span>Parametric and polar curves</a>
+    <a class="bk-toc-chap" href="../chapters/conics-vectors.html"><span class="bk-toc-chap-n">20</span><span><b>Conic sections and plane vectors</b><small>5 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="conics-vectors"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="parabolas"><a href="parabolas.html"><span class="bk-toc-n">20.1</span>Parabolas</a></li><li data-toc-t="ellipses-hyperbolas"><a href="ellipses-hyperbolas.html"><span class="bk-toc-n">20.2</span>Ellipses and hyperbolas</a></li><li class="current" data-toc-t="polar-conics"><a href="#main" aria-current="page"><span class="bk-toc-n">20.3</span>Conics in polar coordinates</a><div class="bk-toc-onpage"><p>On this page</p><a href="#one-ratio-for-all-conics">One ratio for all conics</a><a href="#the-polar-equation">The polar equation</a><a href="#orbits">Orbits</a><a href="#equal-areas">Equal areas</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="plane-vectors"><a href="plane-vectors.html"><span class="bk-toc-n">20.4</span>Vectors in the plane</a></li><li data-toc-t="vector-functions-plane"><a href="vector-functions-plane.html"><span class="bk-toc-n">20.5</span>Vector functions and plane motion</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/three-dimensions.html"><span class="bk-toc-n">21</span>Into three dimensions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You have met a parabola as "the same distance to a point and a line", and ellipse and hyperbola with two <a class="gl" href="../notes/ellipses-hyperbolas.html" data-c="foci-of-an-ellipse">foci</a>. In <a class="gl" href="../notes/polar-coordinates.html" data-c="polar-coordinates">polar coordinates</a> all of them come together in a single equation. It is the equation that astronomers use.</p>
+
+<h2 id="one-ratio-for-all-conics">One ratio for all conics</h2>
+<p>Fix a point (the focus), a line (the <a class="gl" href="../notes/parabolas.html" data-c="focus-and-directrix">directrix</a>) and a positive number <math class="ccl-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math>. Look at all points for which</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mtext>distance to the focus</mtext><mtext>distance to the directrix</mtext></mfrac><mo>=</mo><mi>e</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\frac{\text{distance to the focus}}{\text{distance to the directrix}} = e.</annotation></semantics></math></p>
+<p>For <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e = 1</annotation></semantics></math> that is the definition of the parabola. For <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e \lt 1</annotation></semantics></math> the points stay closer to the focus, and you get an ellipse. For <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e \gt 1</annotation></semantics></math> you get a hyperbola. The number <math class="ccl-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math> is just the <a class="gl" href="../notes/ellipses-hyperbolas.html" data-c="eccentricity">eccentricity</a> <math class="ccl-m"><semantics><mrow><mfrac><mi>c</mi><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{c}{a}</annotation></semantics></math> from the last topic. (A circle has no directrix. It is the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> for <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e \to 0</annotation></semantics></math>.)</p>
+<figure id="fig-family"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-conics-family"><img src="../figures/polar-conics-family.svg" alt="Around the same focus and with the same directrix there are three curves. For e equal to one half it is an ellipse, for e equal to 1 a parabola, and for e equal to 2 a hyperbola with one branch on each side of the directrix." width="640" height="528" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The larger e is, the more the curve opens. For e &gt; 1 a second branch appears on the other side of the directrix. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="the-polar-equation">The polar equation</h2>
+<p>Put the focus at the pole and the directrix at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">x = d</annotation></semantics></math>, to the right. A point <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(r, \theta)</annotation></semantics></math> has the distance <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> to the focus and the distance <math class="ccl-m"><semantics><mrow><mi>d</mi><mo>−</mo><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">d - r\cos\theta</annotation></semantics></math> to the directrix. So <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>e</mi><mo stretchy="false">(</mo><mi>d</mi><mo>−</mo><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = e(d - r\cos\theta)</annotation></semantics></math>. Solve for <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>e</mi><mi>d</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>e</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{ed}{1 + e\cos\theta}</annotation></semantics></math></p>
+<p>If the directrix is somewhere else, only the sign or the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> changes.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Bottom</th><th>Directrix</th></tr></thead>
+<tbody>
+<tr><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mi>e</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">1 + e\cos\theta</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">x = d</annotation></semantics></math> (right)</td></tr>
+<tr><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">1 - e\cos\theta</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">x = -d</annotation></semantics></math> (left)</td></tr>
+<tr><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mi>e</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">1 + e\sin\theta</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y = d</annotation></semantics></math> (above)</td></tr>
+<tr><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">1 - e\sin\theta</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">y = -d</annotation></semantics></math> (below)</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: read an equation.</b> Describe <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>8</mn><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{8}{4 + 2\sin\theta}</annotation></semantics></math>.</p>
+<p><b>1. Make the 1:</b> divide top and bottom by 4: <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>2</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{2}{1 + \frac{1}{2}\sin\theta}</annotation></semantics></math>.</p>
+<p><b>2. Eccentricity:</b> <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">e = \frac{1}{2}</annotation></semantics></math>, an ellipse. From <math class="ccl-m"><semantics><mrow><mi>e</mi><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">ed = 2</annotation></semantics></math> follows <math class="ccl-m"><semantics><mrow><mi>d</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d = 4</annotation></semantics></math>: the directrix is <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">y = 4</annotation></semantics></math>.</p>
+<p><b>3. Ends of the axis:</b> <math class="ccl-m"><semantics><mrow><mi>r</mi><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mn>8</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">r\left(\frac{\pi}{2}\right) = \frac{8}{6} = \frac{4}{3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>r</mi><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mn>2</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mfrac><mn>8</mn><mn>2</mn></mfrac><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\left(\frac{3\pi}{2}\right) = \frac{8}{2} = 4</annotation></semantics></math>. So the vertices are <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>0</mn><mo>,</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(0, \frac{4}{3}\right)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, -4)</annotation></semantics></math>.</p>
+<p><b>4. Size:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>+</mo><mn>4</mn><mo>=</mo><mfrac><mn>16</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">2a = \frac{4}{3} + 4 = \frac{16}{3}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mn>8</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">a = \frac{8}{3}</annotation></semantics></math>. The center is at <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>0</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(0, -\frac{4}{3}\right)</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">c = \frac{4}{3}</annotation></semantics></math>. Check: <math class="ccl-m"><semantics><mrow><mfrac><mi>c</mi><mi>a</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">\frac{c}{a} = \frac{1}{2} = e</annotation></semantics></math>.</p>
+</div>
+<p>To turn a <a class="gl" href="../notes/parabolas.html" data-c="conic-section">conic</a> about its focus, replace <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> by <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">\theta - \alpha</annotation></semantics></math>. In <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> that would be a long calculation.</p>
+
+<h2 id="orbits">Orbits</h2>
+<p>Planets, asteroids and comets that belong to the sun move on ellipses, with the sun at one focus. This was found by Johannes Kepler in the 17th century, and later Isaac Newton explained it with gravity. The point closest to the sun is called the <b><span class="gl" tabindex="0" data-c="perihelion">perihelion</span></b>, the farthest one the <b>aphelion</b>.</p>
+<p>For an orbit you usually know <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math>, and not the directrix. At <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta = 0</annotation></semantics></math> the distance is <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>−</mo><mi>c</mi><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a - c = a(1 - e)</annotation></semantics></math>. Compare with <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>e</mi><mi>d</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>e</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{ed}{1 + e}</annotation></semantics></math>: this gives <math class="ccl-m"><semantics><mrow><mi>e</mi><mi>d</mi><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">ed = a(1 - e)(1 + e)</annotation></semantics></math>. So</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>e</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">r = \frac{a(1 - e^2)}{1 + e\cos\theta}.</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: a comet.</b> A comet comes as close as 0.5 AU to the sun and goes out to 49.5 AU. (One AU is the average distance from the earth to the sun.)</p>
+<p><b>1. Axis:</b> <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>a</mi><mo>=</mo><mn>0.5</mn><mo>+</mo><mn>49.5</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">2a = 0.5 + 49.5 = 50</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">a = 25</annotation></semantics></math> AU.</p>
+<p><b>2. Eccentricity:</b> <math class="ccl-m"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">a(1 - e) = 0.5</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mi>e</mi><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">1 - e = 0.02</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0.98</mn></mrow><annotation encoding="application/x-tex">e = 0.98</annotation></semantics></math>.</p>
+<p><b>3. Equation:</b> <math class="ccl-m"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a(1 - e^2)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0.5</mn><mo>⋅</mo><mn>1.98</mn></mrow><annotation encoding="application/x-tex">= 0.5 \cdot 1.98</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0.99</mn></mrow><annotation encoding="application/x-tex">= 0.99</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>0.99</mn><mrow><mn>1</mn><mo>+</mo><mn>0.98</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{0.99}{1 + 0.98\cos\theta}</annotation></semantics></math>.</p>
+<p><b>4. Shape:</b> <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>a</mi><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">= a\sqrt{1 - e^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>25</mn><mo>⋅</mo><mn>0.199</mn></mrow><annotation encoding="application/x-tex">\approx 25 \cdot 0.199</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>5.0</mn></mrow><annotation encoding="application/x-tex">\approx 5.0</annotation></semantics></math> AU. The orbit is 50 long and only 10 wide.</p>
+</div>
+
+<h2 id="equal-areas">Equal areas</h2>
+<p>Kepler also found how fast a planet moves. The line from the sun to the planet sweeps out equal areas in equal times. With the area formula in polar coordinates this means that</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>r</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dA}{dt} = \frac{1}{2}r^2\,\frac{d\theta}{dt}</annotation></semantics></math></p>
+<p>is constant. If <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> is three times as large, the angle changes nine times more slowly.</p>
+<figure id="fig-orbit"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-conics-orbit"><img src="../figures/polar-conics-orbit.svg" alt="An elliptical orbit with the sun at one focus. Three shaded pieces have the same area. Near the sun the piece is short and wide, far away it is long and thin. The planet needs the same time for each of the three arcs." width="640" height="544" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The planet needs the same time for each of the three arcs. Near the sun it covers the longest one. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>That is why a comet spends nearly all its time far away and rushes past the sun in a few months.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading <math class="ccl-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math> too early.</b> The constant in the bottom must be 1. Divide first.</li>
+<li><b>Taking the pole for the center.</b> A focus is at the pole. The center of an ellipse is somewhere else.</li>
+<li><b>Forgetting <math class="ccl-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math> in the top.</b> The number on top is <math class="ccl-m"><semantics><mrow><mi>e</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">ed</annotation></semantics></math>, not <math class="ccl-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math>.</li>
+<li><b>Two different <math class="ccl-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math>.</b> The eccentricity has nothing to do with <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>≈</mo><mn>2.718</mn></mrow><annotation encoding="application/x-tex">e \approx 2.718</annotation></semantics></math>. Read from the context which one is meant.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-conics">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="ellipses-hyperbolas.html"><span>&larr; Previous topic</span><b>Ellipses and hyperbolas</b></a><a class="tb-chapter-link next" href="plane-vectors.html"><span>Next topic &rarr;</span><b>Vectors in the plane</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/polar-conics.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-conics">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<p>A derivative is a limit, and a limit can fail to exist. When it does, you can usually see the reason in the graph. This page collects the places to be careful with, and the one theorem that connects slopes and continuity.</p>
+
+<h2>What "differentiable" asks for</h2>
+<p>$f$ is <b>differentiable</b> at $a$ when $f'(a)$ exists as a number. The step $h$ can be positive or negative, so there are two <b>one-sided derivatives</b>:</p>
+<p>$$\lim_{h \to 0^-} \frac{f(a + h) - f(a)}{h} \qquad \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}$$</p>
+<p>The first is the slope as you arrive from the left and the second is the slope as you leave to the right. If they are the same number, that is $f'(a)$.</p>
+<p>Zooming in gives a quick picture. Near a point where $f$ is differentiable, the graph looks like a straight line that is not vertical.</p>
+
+<h2>Four places without a slope</h2>
+<figure id="fig-four" data-fig="differentiability-four-places"><figcaption>The first three graphs are unbroken. A pen would not leave the paper.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>At $a$</th><th>What the slopes do</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Corner</th><td>left and right slopes are different, at least one of them a number</td><td>$|x|$ at 0: −1 and 1</td></tr>
+<tr><th><b>Cusp</b></th><td>they go to $\infty$ on one side and $-\infty$ on the other</td><td>$x^{2/3}$ at 0</td></tr>
+<tr><th><b>Vertical tangent</b></th><td>they go to $\infty$ on both sides, or to $-\infty$ on both</td><td>$\sqrt[3]{x}$ at 0</td></tr>
+<tr><th>Discontinuity</th><td>at least one quotient has no finite limit</td><td>any jump</td></tr>
+</tbody>
+</table>
+<p>Some books call a cusp a kind of vertical tangent, since both sides become vertical. In either case there is no derivative.</p>
+<div class="worked">
+<p><b>Worked problem: a corner in an absolute value.</b> Is $f(x) = |2x - 6|$ differentiable at 3?</p>
+<p><b>1. Quotient:</b> $f(3) = 0$, so it is $\frac{|2(3 + h) - 6|}{h} = \frac{|2h|}{h}$.</p>
+<p><b>2. Right side:</b> for $h \gt 0$ this is $\frac{2h}{h} = 2$.</p>
+<p><b>3. Left side:</b> for $h \lt 0$ this is $\frac{-2h}{h} = -2$.</p>
+<p><b>4. Compare:</b> 2 and −2 differ, so $f'(3)$ does not exist. There is a corner at $(3, 0)$.</p>
+</div>
+
+<h2>A slope needs an unbroken graph</h2>
+<p><b>Theorem.</b> If $f$ is differentiable at $a$, then $f$ is continuous at $a$.</p>
+<p>The reason takes one line. For $x \ne a$,</p>
+<p>$$f(x) - f(a) = \frac{f(x) - f(a)}{x - a} \cdot (x - a)$$</p>
+<p>As $x \to a$ the fraction approaches the number $f'(a)$ and the second factor approaches 0. So the product approaches 0, and $f(x)$ approaches $f(a)$.</p>
+<p>Use the theorem in two ways. If you know a derivative exists, you get continuity for free. If you see a break, you can say "not differentiable" without any calculation. What you may not do is run it backward: $|x|$ is continuous at 0 and has no derivative there. There are even functions that are continuous everywhere and have a corner-like wiggle at every single point, so that no derivative exists anywhere. Weierstrass presented one in 1872.</p>
+
+<h2>Smooth joins</h2>
+<p>Roads, rails and the letters on this screen are made of pieces that must join without a kink. In formulas this means two conditions at the join: same height and same slope. Two conditions can fix two unknown constants.</p>
+<div class="worked">
+<p><b>Worked problem: two constants.</b> Find $p$ and $q$ so that $f(x) = \begin{cases} 5x - x^2 & x \le 1 \\ px + q & x \gt 1 \end{cases}$ is differentiable at 1.</p>
+<p><b>1. Slope on the left:</b> the quotient of $5x - x^2$ is $5 - 2x - h$, so the slope is $5 - 2x$. At 1 that is 3.</p>
+<p><b>2. Slope on the right:</b> the line has slope $p$. So $p = 3$.</p>
+<p><b>3. Heights:</b> the left piece gives $5 - 1 = 4$ and the right piece gives $p + q = 3 + q$. So $q = 1$.</p>
+<p><b>4. Check:</b> $3x + 1$ passes through $(1, 4)$ with slope 3. It is the tangent line of the parabola at that point.</p>
+</div>
+
+<h2>On an interval</h2>
+<p>$f$ is differentiable on an open interval $(a, b)$ when it is differentiable at each point inside. At the end of a closed interval there is only one side to come from, so only a one-sided derivative makes sense. Many theorems later in the course ask for "continuous on $[a, b]$ and differentiable on $(a, b)$" for exactly this reason.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"It is continuous, so it has a derivative."</b> The arrow goes from differentiable to continuous, not back.</li>
+<li><b>Matching slopes and forgetting heights.</b> Check that the pieces meet before you compare slopes.</li>
+<li><b>Calling a horizontal tangent "no slope".</b> Its slope is 0, and 0 is a number.</li>
+<li><b>Assuming that each absolute value makes a corner.</b> $|x^2 + 1|$ has none, because the inside is never 0. And $x|x|$ is smooth at 0.</li>
+</ul>

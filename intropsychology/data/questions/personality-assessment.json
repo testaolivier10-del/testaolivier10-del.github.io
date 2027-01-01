@@ -1,0 +1,580 @@
+{
+ "stimuli": {
+  "personality-assessment-s1": {
+   "kind": "quantitative",
+   "title": "One person, four sources",
+   "text": "A company tests new bus drivers. For 90 of them it has four measures of conscientiousness, all taken in the first month. After a year it compares each with the number of on-time starts.",
+   "invented": true,
+   "table": {
+    "caption": "Four ways to measure one trait (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Same result after 4 weeks (correlation)",
+     "Link with on-time starts (correlation)"
+    ],
+    "rows": [
+     [
+      "Questionnaire filled in by the driver",
+      "0.85",
+      "0.22"
+     ],
+     [
+      "Questionnaire filled in by a former coworker",
+      "0.82",
+      "0.31"
+     ],
+     [
+      "Free drawing read by an expert",
+      "0.35",
+      "0.04"
+     ],
+     [
+      "Type test: \"planner\" or \"free spirit\"",
+      "0.55",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "personality-assessment-s2": {
+   "kind": "text",
+   "title": "Reading the blots",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Notes of a trainee.</b> \"I showed inkblots to a man who had lost his job. On the third card he saw 'a broken umbrella'. My first supervisor said that this shows he feels unprotected. My second supervisor, who did not know about the job, said that it shows a talent for technical things.\"</p><p>\"I then showed the cards to twenty people from the choir. Four of them saw an umbrella on the same card. The card, I must admit, looks rather like an umbrella.\"</p>"
+  },
+  "personality-assessment-s3": {
+   "kind": "quantitative",
+   "title": "Do not trust this form?",
+   "text": "A clinic gives a long questionnaire. Some items form a validity scale that catches people who claim to have virtues that hardly anyone has, such as never having been annoyed. A score above 65 is a warning sign.",
+   "invented": true,
+   "table": {
+    "caption": "Standard scores (average 50, standard deviation 10) (invented data for practice)",
+    "cols": [
+     "Person",
+     "Worry",
+     "Trust in others",
+     "Validity scale (looking too good)"
+    ],
+    "rows": [
+     [
+      "Ruth",
+      "71",
+      "44",
+      "50"
+     ],
+     [
+      "Sam",
+      "38",
+      "60",
+      "78"
+     ],
+     [
+      "Tilda",
+      "55",
+      "52",
+      "47"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-personality-assessment-1",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which column shows reliability?",
+   "stimulus": "personality-assessment-s1",
+   "options": [
+    "\"Link with on-time starts\"",
+    "Both of the columns with numbers",
+    "The column with the names of the measures",
+    "\"Same result after 4 weeks\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reliable means consistent. Valid means that it measures what it is meant to measure.",
+    "options": [
+     "That speaks for validity: does the measure predict what it should?",
+     "Each column answers its own question.",
+     "Names are not evidence.",
+     "Right: this is test-retest reliability."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-2",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which measure should the company keep if it wants to predict on-time starts?",
+   "stimulus": "personality-assessment-s1",
+   "options": [
+    "The type test",
+    "The driver’s own questionnaire, since it has the highest reliability",
+    "The free drawing",
+    "The former coworker’s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Someone who has worked with you has seen what you do on a rainy Monday.",
+    "options": [
+     "A correlation of 0.10 is weak.",
+     "High reliability is needed but is not enough. Its link is weaker.",
+     "Its link is close to zero.",
+     "Right: it has the strongest link, 0.31, and is reliable."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-3",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might self-ratings do worse here than ratings by coworkers?",
+   "stimulus": "personality-assessment-s1",
+   "options": [
+    "Coworkers know the drivers’ private worries better than they do",
+    "Applicants have a reason to look good",
+    "Self-ratings are a projective test",
+    "Drivers do not know how to read a questionnaire"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For feelings such as worry, self-reports are often better, since others cannot see them.",
+    "options": [
+     "Private worries are what others see least.",
+     "Right: this is social desirability bias, and it makes scores less honest and less varied.",
+     "They are direct questions with fixed answers.",
+     "Then the scores would not be so stable after 4 weeks."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-4",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The type test puts everyone above the middle of a scale into \"planner\" and everyone below it into \"free spirit\". Why is it less stable than the scale?",
+   "stimulus": "personality-assessment-s1",
+   "options": [
+    "People change their personality a good deal within the four weeks between the two tests",
+    "Types are inherited and scales are learned",
+    "Two boxes are too many for one trait",
+    "Many people are near the middle, and a small shift puts them in the other box"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cutting a scale in two throws information away: 51 and 99 get the same label.",
+    "options": [
+     "The questionnaire shows that the trait itself is stable.",
+     "How a score is cut has nothing to do with genes.",
+     "More boxes would help, not fewer.",
+     "Right: a change from 49 to 52 flips the type."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-5",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the two supervisors show?",
+   "stimulus": "personality-assessment-s2",
+   "options": [
+    "Raters may not agree on what an answer means",
+    "The test is valid but not reliable",
+    "One supervisor has a better education",
+    "The man changed his answer between the two talks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why scoring systems with fixed rules were written for this test.",
+    "options": [
+     "Right: agreement between raters is poor here.",
+     "Without agreement there is little ground for validity.",
+     "Nothing of the kind is said, and it would not settle who is right.",
+     "He gave one answer. It was read in two ways."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-6",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the trainee show the cards to the choir?",
+   "stimulus": "personality-assessment-s2",
+   "options": [
+    "To learn how common the answer is among other people",
+    "To treat the members of the choir",
+    "To prove that singers feel unprotected",
+    "To make the test a little less boring for the man who had lost his job"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Comparison scores from a standard group are part of every good test.",
+    "options": [
+     "Right: an answer that one in five gives says little about a single man.",
+     "They did not ask for help.",
+     "That would repeat the mistake with more people.",
+     "He was not there."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-7",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How might knowing about the lost job have influenced the first supervisor?",
+   "stimulus": "personality-assessment-s2",
+   "options": [
+    "It had no influence, since experts read cards by strict rules",
+    "It suggested a meaning before the answer was read",
+    "It raised the test-retest reliability",
+    "It made the man see an umbrella"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Scoring without knowing the case is the remedy. It is blinding, as in an experiment.",
+    "options": [
+     "The two experts disagree, so strict rules were not at work.",
+     "Right: this is confirmation bias. The answer was made to fit.",
+     "No second test was given.",
+     "The supervisor came later."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-8",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many standard deviations above the average is Ruth’s score for worry?",
+   "stimulus": "personality-assessment-s3",
+   "why": {
+    "correct": "$(71 - 50)/10 = 2.1$. It is a high score."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zscore",
+     "args": [
+      71,
+      50,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the distance in points. Divide it by the standard deviation of 10."
+     },
+     {
+      "value": 7.1,
+      "why": "You divided the score by 10 without subtracting the average of 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-9",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the clinician do with Sam’s results?",
+   "stimulus": "personality-assessment-s3",
+   "options": [
+    "Throw out the questionnaire for the others too",
+    "Conclude that he is a liar in daily life",
+    "Read the low worry with great care and talk with him",
+    "Conclude that he is the calmest of the three"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A validity scale is a warning about the other scores. It is no measure of character.",
+    "options": [
+     "The two others show no warning sign.",
+     "The scale is about this form. Fear of the results may be the reason.",
+     "Right: the score of 78 suggests that he painted a rosy picture.",
+     "His answers may not be honest, so the 38 says little."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-10",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where did the items of the MMPI come from?",
+   "stimulus": "personality-assessment-s3",
+   "options": [
+    "They were kept if they told groups of patients and others apart",
+    "They were taken from the Big Five",
+    "They were written to match Freud’s stages one after another",
+    "They were chosen by the patients"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It has been revised several times. The newer forms use broader and more modern comparison groups.",
+    "options": [
+     "Right: this is an empirical method. What an item seems to mean did not matter.",
+     "The MMPI is from around 1940, long before the five were widely used.",
+     "The authors avoided theory on purpose.",
+     "Patients answered them. They did not pick them."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-11",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the idea behind projective tests?",
+   "options": [
+    "Unclear material brings out what lies outside awareness",
+    "Traits can be read from the way people walk, dress and shake hands",
+    "People are best described by those who know them",
+    "Clear questions bring out honest answers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The idea comes from the psychodynamic tradition.",
+    "options": [
+     "Right: the answer has to come from the person, since the picture settles little.",
+     "This would be observation of behavior.",
+     "That is the idea behind informant reports.",
+     "That is the idea behind questionnaires."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-12",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is a fair summary of research on the Rorschach test?",
+   "options": [
+    "It reveals the unconscious of most people who take it",
+    "It is the most reliable of the personality tests",
+    "Some scores have support and others have little or none",
+    "It has been shown to be worthless, whichever score is used"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Even where a score has support, one asks what it adds to an interview and a questionnaire. Often this is little.",
+    "options": [
+     "No study shows this.",
+     "Questionnaires do better in most respects.",
+     "Right: a review of 65 scores found good support for just under half.",
+     "Scores that pick up disturbed thinking, for example, have support."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-13",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A free online test says, \"You are a <i>Navigator</i>: you value honesty, but you do not tell everyone everything.\" Nine of ten users call it accurate. Why is this weak evidence?",
+   "options": [
+    "Such sentences fit nearly everybody",
+    "Online tests have no items",
+    "Users should be paid for their answers",
+    "Nine of ten users is too few to say anything"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A better test: give people somebody else’s result and see whether they notice.",
+    "options": [
+     "Right: this is the Barnum effect.",
+     "They do. The result page is the trouble.",
+     "Payment would not change what the sentences are worth.",
+     "A larger share would not help, because agreement is the wrong test."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-14",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are true of a standard personality inventory such as those for the Big Five? Select all that apply.",
+   "options": [
+    "Each person answers the same items",
+    "It is impossible to fake",
+    "Two scorers get the same result from the same answers",
+    "It shows why a person became as he or she is"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "These are the strengths and limits of asking people about themselves.",
+    "options": [
+     "Right: this makes scores comparable.",
+     "People can shade their answers, most of all when a job depends on it.",
+     "Right: scoring follows fixed rules.",
+     "It describes. The causes have to be studied in other ways."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-15",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a first date, Leon asks an old friend of the other person, \"How is she when she is angry?\" Which method does this resemble?",
+   "options": [
+    "A validity scale",
+    "An informant report",
+    "A personality inventory",
+    "A projective test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The friend has seen many situations. The friend may also be loyal, and leave things out.",
+    "options": [
+     "No form is filled in, so there is nothing to check.",
+     "Right: a rating by someone who knows the person well.",
+     "She does not answer any items herself.",
+     "No unclear picture is shown."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-assessment-16",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about choosing a tool to assess personality.",
+   "why": {
+    "correct": "Good research combines sources whose errors differ."
+   },
+   "specific": {
+    "frame": "A researcher with 2,000 volunteers will probably use {a}. To learn how someone comes across at work, she adds {b}. She avoids {c}, because it puts people into boxes.",
+    "slots": {
+     "a": {
+      "label": "For 2,000 volunteers",
+      "options": [
+       "a personality inventory",
+       "the Rorschach test",
+       "a case study"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It takes an hour or more with each person and a trained scorer.",
+       "2": "This would describe one person in depth."
+      }
+     },
+     "b": {
+      "label": "How others see the person",
+      "options": [
+       "informant reports",
+       "a validity scale",
+       "a second self-report"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This shows how honestly a form was filled in.",
+       "2": "It would repeat the person’s own view."
+      }
+     },
+     "c": {
+      "label": "Sorting into boxes",
+      "options": [
+       "a personality type test",
+       "a scale from 1 to 5",
+       "a questionnaire with fixed scoring"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This gives degrees and not boxes.",
+       "2": "Fixed scoring is a strength."
+      }
+     }
+    },
+    "model": "She will use a personality inventory, add informant reports, and avoid a personality type test."
+   }
+  },
+  {
+   "id": "ips-personality-assessment-17",
+   "unit": "personality",
+   "topic": "personality-assessment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team wants to know how talkative people are. In place of a questionnaire they collect short sound clips from the day. What does this add?",
+   "options": [
+    "A look at what people think while they are silent",
+    "Actual behavior, without relying on memory or self-image",
+    "A larger sample at a lower price",
+    "Proof of what causes people to talk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Everybody recorded must agree, and so must the people around them. Ethics comes with the method.",
+    "options": [
+     "A microphone does not record thoughts.",
+     "Right: it is a direct sample of what people do.",
+     "It costs far more work per person.",
+     "Recording shows how much, not why."
+    ]
+   }
+  }
+ ]
+}

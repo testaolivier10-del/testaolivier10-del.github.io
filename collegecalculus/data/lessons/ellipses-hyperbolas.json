@@ -1,0 +1,72 @@
+{
+ "topic": "ellipses-hyperbolas",
+ "hook": "Pin the two ends of a string to a board, pull it tight with a pencil and move the pencil around. You get an ellipse. The planets move on such curves, and doctors use them to break kidney stones with sound. If you take the difference of two distances instead of the sum, you get the curve that helps to find a whale.",
+ "prereq": [
+  {
+   "q": "Which curve is $x = 5\\cos t$, $y = 3\\sin t$?",
+   "options": [
+    "An ellipse",
+    "A circle",
+    "A line"
+   ],
+   "correct": 0,
+   "why": "$\\frac{x^2}{25} + \\frac{y^2}{9} = 1$.",
+   "review": "parametric-curves"
+  },
+  {
+   "q": "What do you add to $x^2 - 6x$ to get a square?",
+   "options": [
+    "9",
+    "36",
+    "3"
+   ],
+   "correct": 0,
+   "why": "Half of 6 is 3, and $3^2 = 9$.",
+   "review": "parabolas"
+  }
+ ],
+ "figure": {
+  "figure": "ellipses-hyperbolas-string",
+  "caption": "The string has the length 10. The blue triangle shows why a² = b² + c²."
+ },
+ "chain": [
+  {
+   "cause": "Two foci and a string of the length 2a",
+   "effect": "the pencil draws an ellipse"
+  },
+  {
+   "cause": "Put the pencil at the top",
+   "effect": "a right triangle gives a² = b² + c²"
+  },
+  {
+   "cause": "Replace the sum by the difference",
+   "effect": "you get a hyperbola with c² = a² + b²"
+  },
+  {
+   "cause": "Go far out on a hyperbola",
+   "effect": "the 1 no longer matters, and the curve approaches two lines"
+  }
+ ],
+ "ideas": [
+  "Ellipse: $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ with $a \\ge b$, $c^2 = a^2 - b^2$, foci $(\\pm c, 0)$.",
+  "Hyperbola: $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, $c^2 = a^2 + b^2$, asymptotes $y = \\pm\\frac{b}{a}x$.",
+  "For an ellipse, the larger number belongs to the major axis. For a hyperbola, the plus sign tells you where it opens.",
+  "Eccentricity $e = \\frac{c}{a}$: below 1 for an ellipse, above 1 for a hyperbola.",
+  "The area of an ellipse is $\\pi ab$."
+ ],
+ "misconception": {
+  "wrong": "$c^2 = a^2 + b^2$ holds for both curves, as in the Pythagorean theorem.",
+  "right": "In an ellipse $a$ is the longest side, so $a^2 = b^2 + c^2$. In a hyperbola the foci lie outside of the vertices, so $c$ is the longest."
+ },
+ "check": [
+  "ccl-ellipses-hyperbolas-14",
+  "ccl-ellipses-hyperbolas-5",
+  "ccl-ellipses-hyperbolas-6",
+  "ccl-ellipses-hyperbolas-7",
+  "ccl-ellipses-hyperbolas-8",
+  "ccl-ellipses-hyperbolas-9",
+  "ccl-ellipses-hyperbolas-12",
+  "ccl-ellipses-hyperbolas-16"
+ ],
+ "summary": "An ellipse is the set of points with a constant sum of distances to two foci, a hyperbola the set with a constant difference. Their equations differ in one sign. For the ellipse c² = a² − b², for the hyperbola c² = a² + b². A hyperbola has two asymptotes. The eccentricity c/a describes the shape of both."
+}

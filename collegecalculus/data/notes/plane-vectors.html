@@ -1,0 +1,48 @@
+<p>The temperature is 20 degrees. The bag weighs 3 kilograms. One number says it all. But "the wind blows at 20 km/h" leaves out something important: where does it blow to? For such quantities you need a size <i>and</i> a direction.</p>
+
+<h2>Arrows and components</h2>
+<p>A quantity with a size and a direction is called a <b>vector</b>. Forces, velocities and displacements are vectors. A plain number is called a <b>scalar</b>. You draw a vector as an arrow. In print it is a bold letter, $\mathbf{v}$. By hand people write an arrow above the letter.</p>
+<p>Put a coordinate system behind the arrow. It goes $a$ units to the right and $b$ units up. Then write</p>
+<p>$$\mathbf{v} = \left\langle a, b \right\rangle .$$</p>
+<p>The numbers $a$ and $b$ are the <b>components</b>. They can be negative. It does not matter where the arrow starts: two arrows with the same length and the same direction are the same vector. If you know a starting point $A = (x_1, y_1)$ and an end point $B = (x_2, y_2)$, the vector from $A$ to $B$ is $\left\langle x_2 - x_1, y_2 - y_1 \right\rangle $. End minus start.</p>
+<p>The length of the arrow is the <b>magnitude</b>: $|\mathbf{v}| = \sqrt{a^2 + b^2}$. Some books write it with double bars. If you know the magnitude $L$ and the angle $\theta$ from the positive $x$-axis, then $\mathbf{v} = \left\langle L\cos\theta, L\sin\theta \right\rangle $. That is nothing new. It is the step from polar to rectangular coordinates.</p>
+
+<h2>Adding, and multiplying by a number</h2>
+<p>To add two vectors, do one after the other. Put the start of the second arrow at the tip of the first. The <b>sum</b> goes from the very beginning to the very end. In components, just add:</p>
+<p>$$\left\langle a_1, b_1 \right\rangle  + \left\langle a_2, b_2 \right\rangle  = \left\langle a_1 + a_2, b_1 + b_2 \right\rangle $$</p>
+<figure id="fig-sum" data-fig="plane-vectors-sum"><figcaption>The pale arrows show the other order, first b and then a. The result is the same.</figcaption></figure>
+<p>Multiplying by a scalar $c$ multiplies each component: $c\left\langle a, b \right\rangle  = \left\langle ca, cb \right\rangle $. The arrow gets $|c|$ times as long. If $c$ is negative, it also turns around. Two vectors are parallel if one is a multiple of the other.</p>
+<p>The difference $\mathbf{a} - \mathbf{b}$ is $\mathbf{a} + (-1)\mathbf{b}$. In a picture, it is the arrow from the tip of $\mathbf{b}$ to the tip of $\mathbf{a}$, if both start at the same point.</p>
+<div class="worked">
+<p><b>Worked problem: work with components.</b> Let $\mathbf{a} = \left\langle 1, 4 \right\rangle $ and $\mathbf{b} = \left\langle 3, -2 \right\rangle $. Find $3\mathbf{a} - 2\mathbf{b}$ and its magnitude.</p>
+<p><b>1. Multiply:</b> $3\mathbf{a} = \left\langle 3, 12 \right\rangle $ and $2\mathbf{b} = \left\langle 6, -4 \right\rangle $.</p>
+<p><b>2. Subtract:</b> $\left\langle 3 - 6, 12 + 4 \right\rangle  = \left\langle -3, 16 \right\rangle $.</p>
+<p><b>3. Magnitude:</b> $\sqrt{9 + 256} = \sqrt{265} \approx 16.3$.</p>
+<p>Note that $3|\mathbf{a}| - 2|\mathbf{b}| \approx 12.4 - 7.2 = 5.2$ is something else. You cannot work with the lengths alone.</p>
+</div>
+
+<h2>Unit vectors</h2>
+<p>A <b>unit vector</b> has the magnitude 1. It stands for a pure direction. To get the unit vector in the direction of $\mathbf{v}$, divide by the length: $\mathbf{u} = \frac{\mathbf{v}}{|\mathbf{v}|}$. For $\left\langle 3, 4 \right\rangle $ this is $\left\langle 0.6, 0.8 \right\rangle $.</p>
+<p>This splits a vector into its two parts: $\mathbf{v} = |\mathbf{v}|\,\mathbf{u}$, size times direction. If you need a force of 200 N in the direction of $\left\langle 3, 4 \right\rangle $, take $200\left\langle 0.6, 0.8 \right\rangle  = \left\langle 120, 160 \right\rangle $.</p>
+<p>The two simplest unit vectors have their own names: $\mathbf{i} = \left\langle 1, 0 \right\rangle $ and $\mathbf{j} = \left\langle 0, 1 \right\rangle $. With them you can write $\left\langle 5, -2 \right\rangle $ as $5\mathbf{i} - 2\mathbf{j}$. Books use both ways, and so should you.</p>
+
+<h2>Velocities and forces</h2>
+<p>If something moves in air or water that moves too, the velocities add as vectors.</p>
+<figure id="fig-drone" data-fig="plane-vectors-drone"><figcaption>The wind makes this drone slower and pushes it off its direction.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: against the current.</b> A river flows to the east at 1.5 m/s. You swim at 2 m/s and want to reach the point straight across, to the north. In which direction do you have to swim, and how fast do you get across?</p>
+<p><b>1. Your velocity in the water:</b> $\left\langle -2\sin\alpha, 2\cos\alpha \right\rangle $, with $\alpha$ measured from the north toward the west.</p>
+<p><b>2. Add the river:</b> $\left\langle 1.5 - 2\sin\alpha, 2\cos\alpha \right\rangle $.</p>
+<p><b>3. No drift:</b> the first component has to be 0. $\sin\alpha = 0.75$, so $\alpha \approx 48.6^\circ$.</p>
+<p><b>4. Speed across:</b> $2\cos\alpha = \sqrt{4 - 2.25} \approx 1.32$ m/s. Most of your effort goes against the current.</p>
+</div>
+<p>Forces add in the same way. If an object stays at rest, all forces on it add up to the zero vector. That gives two equations, one for each component, and two unknown forces can be found from them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding lengths.</b> $|\mathbf{a} + \mathbf{b}|$ is usually smaller than $|\mathbf{a}| + |\mathbf{b}|$.</li>
+<li><b>Start minus end.</b> The vector from $A$ to $B$ is $B - A$.</li>
+<li><b>Losing a sign under the root.</b> $(-5)^2$ is 25.</li>
+<li><b>Sine and cosine swapped.</b> The cosine goes with the axis from which the angle is measured.</li>
+<li><b>Mixing up points and vectors.</b> $(3, 4)$ is a place, $\left\langle 3, 4 \right\rangle $ is a step.</li>
+</ul>

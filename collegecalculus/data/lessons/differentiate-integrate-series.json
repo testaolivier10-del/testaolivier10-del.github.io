@@ -1,0 +1,76 @@
+{
+ "topic": "differentiate-integrate-series",
+ "hook": "Your calculator knows ln 1.3 and π. But a chip can only add and multiply. Where do the digits come from? Start with a geometric series, integrate it like a polynomial, and logarithms and π fall out.",
+ "prereq": [
+  {
+   "q": "What is $\\frac{1}{1 + x}$ as a power series?",
+   "options": [
+    "$1 - x + x^2 - x^3 + \\dots$",
+    "$1 + x + x^2 + x^3 + \\dots$",
+    "$1 - x - x^2 - x^3 - \\dots$"
+   ],
+   "correct": 0,
+   "why": "Geometric with the ratio $-x$.",
+   "review": "functions-as-power-series"
+  },
+  {
+   "q": "What is $\\int \\frac{1}{1 + x^2}\\,dx$?",
+   "options": [
+    "$\\arctan x + C$",
+    "$\\ln(1 + x^2) + C$",
+    "$-\\frac{1}{x} + C$"
+   ],
+   "correct": 0,
+   "why": "The derivative of the arctangent, read backward.",
+   "review": "antiderivatives"
+  }
+ ],
+ "figure": {
+  "figure": "differentiate-integrate-series-log",
+  "caption": "Integrating 1 − x + x² − … gives a series for ln(1 + x). It has the same radius, 1."
+ },
+ "chain": [
+  {
+   "cause": "Take a known power series",
+   "effect": "for example 1/(1 + x) = 1 − x + x² − …"
+  },
+  {
+   "cause": "Differentiate or integrate each term",
+   "effect": "a power series for the derivative or the antiderivative"
+  },
+  {
+   "cause": "For an integral, put in the center",
+   "effect": "this gives the constant C"
+  },
+  {
+   "cause": "Keep the radius",
+   "effect": "the same open interval as before"
+  },
+  {
+   "cause": "Look at the endpoints again",
+   "effect": "they may be gained or lost"
+  }
+ ],
+ "ideas": [
+  "$\\left(\\sum c_n(x - a)^n\\right)' = \\sum nc_n(x - a)^{n-1}$",
+  "$\\int \\sum c_n(x - a)^n\\,dx = C + \\sum c_n\\frac{(x - a)^{n+1}}{n + 1}$",
+  "$\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$",
+  "$\\arctan x = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\dots$",
+  "Small $x$: few terms. Near the ends: many."
+ ],
+ "misconception": {
+  "wrong": "You can integrate any infinite sum of functions term by term.",
+  "right": "It is a theorem about power series, inside their interval. For other sums of functions it can fail."
+ },
+ "check": [
+  "ccl-differentiate-integrate-series-11",
+  "ccl-differentiate-integrate-series-1",
+  "ccl-differentiate-integrate-series-2",
+  "ccl-differentiate-integrate-series-5",
+  "ccl-differentiate-integrate-series-8",
+  "ccl-differentiate-integrate-series-12",
+  "ccl-differentiate-integrate-series-14",
+  "ccl-differentiate-integrate-series-17"
+ ],
+ "summary": "Inside its interval a power series can be differentiated and integrated term by term, like a polynomial. The radius stays the same, the endpoints may change. After integrating, find C by putting in the center. From the geometric series you get series for ln(1 + x) and arctan x this way."
+}

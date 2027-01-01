@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "sensing-thresholds-s1": {
+   "kind": "quantitative",
+   "title": "How strong must a buzz be?",
+   "text": "A company builds a wristband that buzzes when a message arrives. Lena wears it in a quiet room. Each buzz strength is given 40 times in mixed order, and she says when she feels it. Strength is in micrometers of movement.",
+   "invented": true,
+   "table": {
+    "caption": "Buzzes that Lena felt (invented data for practice)",
+    "cols": [
+     "Buzz strength",
+     "Times felt, out of 40"
+    ],
+    "rows": [
+     [
+      "2",
+      "3"
+     ],
+     [
+      "4",
+      "10"
+     ],
+     [
+      "6",
+      "20"
+     ],
+     [
+      "8",
+      "33"
+     ],
+     [
+      "10",
+      "39"
+     ]
+    ]
+   }
+  },
+  "sensing-thresholds-s2": {
+   "kind": "quantitative",
+   "title": "The bakery scale",
+   "text": "Ravi, a baker, holds one ball of dough in each hand and says which is heavier. For each starting weight, the table gives the smallest difference that he notices half of the time.",
+   "invented": true,
+   "table": {
+    "caption": "Ravi's difference thresholds (invented data for practice)",
+    "cols": [
+     "Starting weight (g)",
+     "Smallest difference noticed (g)"
+    ],
+    "rows": [
+     [
+      "200",
+      "6"
+     ],
+     [
+      "400",
+      "12"
+     ],
+     [
+      "900",
+      "27"
+     ]
+    ]
+   }
+  },
+  "sensing-thresholds-s3": {
+   "kind": "quantitative",
+   "title": "Is there an owl in the recording?",
+   "text": "Two volunteers listen to 100 short night recordings. Fifty contain a faint owl call, and fifty do not. After each one they answer \"owl\" or \"no owl\".",
+   "invented": true,
+   "table": {
+    "caption": "Answers of the two volunteers (invented data for practice)",
+    "cols": [
+     "Volunteer",
+     "\"Owl\" when there was one (of 50)",
+     "\"Owl\" when there was none (of 50)"
+    ],
+    "rows": [
+     [
+      "Noor",
+      "45",
+      "20"
+     ],
+     [
+      "Pax",
+      "31",
+      "5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-sensing-thresholds-1",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the buzzes of strength 4 did Lena feel?",
+   "stimulus": "sensing-thresholds-s1",
+   "why": {
+    "correct": "$10/40 = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        20
+       ]
+      },
+      "why": "20 is the number felt at strength 6. Divide by the 40 buzzes given."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-2",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Lena's absolute threshold for this buzz? Give the buzz strength.",
+   "stimulus": "sensing-thresholds-s1",
+   "why": {
+    "correct": "The threshold is the strength that is felt half of the time. Half of 40 is 20, and she felt 20 buzzes at strength 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "She felt a few of these, but far fewer than half."
+     },
+     {
+      "value": 10,
+      "why": "At this strength she felt nearly all of them. The threshold is the 50% point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-3",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At strength 4, Lena sometimes feels the buzz and sometimes does not. What does this show about thresholds?",
+   "stimulus": "sensing-thresholds-s1",
+   "options": [
+    "The wristband is broken at this strength",
+    "Her skin has no receptors for weak buzzes",
+    "A threshold is a fixed line, and Lena is not paying attention to the buzzes",
+    "Detection changes gradually, so 50% is an agreed cutoff"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The chance of noticing climbs step by step with strength. \"Threshold\" is a point that we choose on that climb.",
+    "options": [
+     "A faint signal is expected to be caught on some tries and missed on others.",
+     "She did feel ten of them.",
+     "Even attentive people give mixed answers near the threshold.",
+     "Right: there is no sharp line between felt and not felt. Researchers picked the halfway point."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-4",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The company sets the buzz to strength 6, since that is Lena's threshold. What is the most likely complaint from Lena?",
+   "stimulus": "sensing-thresholds-s1",
+   "options": [
+    "She misses many messages",
+    "The buzz hurts after some time",
+    "She feels buzzes that were not sent",
+    "The buzz is far too strong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A useful signal has to be well above threshold, more so when the wearer is walking, talking or tired.",
+    "options": [
+     "Right: at the threshold she misses half of the buzzes even in a quiet room.",
+     "Strength 6 is the faint end of what she can feel.",
+     "That can happen, but setting the buzz at threshold mainly means that real ones go unnoticed.",
+     "A stimulus at threshold is barely noticed."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-5",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the starting weight is the difference threshold for the 200 g ball?",
+   "stimulus": "sensing-thresholds-s2",
+   "why": {
+    "correct": "$6/200 = 0.03$, or 3%. The other two rows give 3% as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the difference in grams. Divide it by the starting weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-6",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pattern holds, how many grams must be added to a 1,500 g ball before Ravi notices half of the time?",
+   "stimulus": "sensing-thresholds-s2",
+   "why": {
+    "correct": "The share stays at 3%: $0.03 \\times 1500 = 45$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.03,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the amount for 900 g. The amount grows with the starting weight."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.06,
+        1500
+       ]
+      },
+      "why": "You used 6% instead of 3%. The 6 in the table is grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-7",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement sums up the table?",
+   "stimulus": "sensing-thresholds-s2",
+   "options": [
+    "The grams stay the same while the share of the starting weight falls",
+    "The share stays the same while the grams grow",
+    "Ravi improves with practice from one row to the next",
+    "Heavy balls are easier for Ravi to tell apart than light ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Your senses judge change as a proportion.",
+    "options": [
+     "The grams rise from 6 to 27.",
+     "Right: 6, 12 and 27 g are each 3% of the starting weight. This is Weber's law.",
+     "The rows differ in weight. The table says nothing about practice.",
+     "He needs a larger difference for them, not a smaller one."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-8",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 100 recordings did Noor judge correctly?",
+   "stimulus": "sensing-thresholds-s3",
+   "why": {
+    "correct": "She caught 45 owls. She was also right to say \"no owl\" for $50 - 20 = 30$ recordings. In total $45 + 30 = 75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      45,
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "These are the owls she caught. Saying \"no owl\" when there is none is correct as well."
+     },
+     {
+      "value": 65,
+      "why": "You added the 20 false alarms. Those are errors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-9",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was Pax's false alarm rate, in percent?",
+   "stimulus": "sensing-thresholds-s3",
+   "why": {
+    "correct": "A false alarm is a yes with no owl: 5 of the 50 empty recordings, or 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      5,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        36
+       ]
+      },
+      "why": "You divided by every \"owl\" answer. Divide by the 50 recordings without an owl."
+     },
+     {
+      "value": 5,
+      "why": "That is the number of false alarms. Turn it into a percent of 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-10",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pax judged 76 recordings correctly, about as many as Noor. How do the two differ?",
+   "stimulus": "sensing-thresholds-s3",
+   "options": [
+    "Pax was guessing at random",
+    "Noor says yes more readily",
+    "Pax hears the calls better, since there were few false alarms",
+    "Noor has much sharper hearing, since she found 14 more owls than Pax did"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at hits and false alarms together. When both are higher, the person is more willing to say yes.",
+    "options": [
+     "Random guessing would give about 50 correct, not 76.",
+     "Right: she gets more hits and more false alarms. Their total accuracy is nearly the same.",
+     "Pax also missed 19 real owls, so the low number may just mean caution.",
+     "She also reported 15 more owls that were not there."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-11",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A park will send a team into the forest for each \"owl\" answer, and trips are costly. How will Noor's answers most likely change once she knows this?",
+   "stimulus": "sensing-thresholds-s3",
+   "options": [
+    "Fewer false alarms and more hits, since she is now trying to be right",
+    "More false alarms and more hits",
+    "Fewer false alarms and fewer hits",
+    "No change, since the recordings are the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Signal detection theory separates the ear from the decision. The cost changes the decision.",
+    "options": [
+     "Caution lowers both kinds of yes. Her ears have not improved.",
+     "That would follow if missing an owl were the costly error.",
+     "Right: when a wrong yes is costly, people ask for stronger evidence. Some faint owls are then missed.",
+     "The sound is the same, but the cost of an error has changed."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-12",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these is transduction?",
+   "options": [
+    "Loud music makes the windows shake",
+    "Signals travel along an axon to the brain",
+    "Receptors in the skin turn pressure into neural signals",
+    "A person decides that the pressure on a shoulder is a friend's hand"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The brain cannot use light, sound or pressure directly. Receptors have to translate it.",
+    "options": [
+     "Energy moves here, but no receptor turns it into a neural signal.",
+     "The change into signals has already happened by then.",
+     "Right: a kind of energy becomes a message that neurons can carry.",
+     "That is interpretation, which belongs to perception."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-13",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You put on a hat and forget about it after a few minutes. When someone lifts it off, you notice at once. Which idea explains this?",
+   "options": [
+    "Sensory adaptation",
+    "An absolute threshold that is out of reach",
+    "Weber's law",
+    "Signal detection theory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The senses report change better than they report what stays the same.",
+    "options": [
+     "Right: steady pressure leads to a falling response, and a change brings the response back.",
+     "You felt the hat easily at first.",
+     "That law says how large a change must be compared with the start.",
+     "That theory is about saying yes or no to faint signals."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-14",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a small stroke, Mia's sister can no longer follow speech, though she hears each tone in a hearing test. Which stage is affected?",
+   "options": [
+    "Sensation, because the sounds no longer reach the inner ear",
+    "Perception",
+    "Sensory adaptation, because speech goes on for a long time",
+    "Transduction, because the receptors have stopped working"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sensation asks \"Is something there?\" Perception asks \"What is it?\"",
+    "options": [
+     "The hearing tests show that sounds are detected.",
+     "Right: sounds are detected, but their meaning is lost.",
+     "Speech changes from moment to moment, so the senses do not adapt to it.",
+     "Tones could not be heard then."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-15",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1957 a man named James Vicary claimed that words flashed too briefly to be seen had raised popcorn sales in a cinema. Which statements about this are accurate? Select all that apply.",
+   "options": [
+    "Later experiments showed that such flashes make people buy things they do not want",
+    "He later admitted that the claim was a publicity trick",
+    "Lab studies find small effects that soon fade",
+    "Words below the threshold do nothing in the brain"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "\"Not noticed\" does not mean \"no effect\", and a small effect in a lab does not mean control over what you buy.",
+    "options": [
+     "No good evidence shows this.",
+     "Right: no careful study stood behind it.",
+     "Right: a flashed word may nudge a quick judgment for a short time.",
+     "Brain activity and quick judgments can be affected slightly."
+    ]
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-16",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A driver on a dark road sees a faint light. Complete the statement.",
+   "why": {
+    "correct": "Translate, detect, interpret."
+   },
+   "specific": {
+    "frame": "Light becomes neural signals in the eye through ___. Seeing the light on half of such nights would put it at the driver's ___. Understanding that it is a cyclist is ___.",
+    "slots": {
+     "a": {
+      "label": "Change",
+      "options": [
+       "transduction",
+       "adaptation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Adaptation is a falling response to something steady."
+      }
+     },
+     "b": {
+      "label": "Limit",
+      "options": [
+       "absolute threshold",
+       "difference threshold"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the smallest change between two stimuli that is noticed."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "perception",
+       "sensation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sensation is detecting the light. Knowing what it is goes further."
+      }
+     }
+    },
+    "model": "Light becomes neural signals through transduction. A light seen half of the time is at the absolute threshold. Understanding that it is a cyclist is perception."
+   }
+  },
+  {
+   "id": "ips-sensing-thresholds-17",
+   "unit": "sensation-perception",
+   "topic": "sensing-thresholds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A phone screen can go from brightness 10 to 12, or from 200 to 202. Which change is easier to see, and why?",
+   "options": [
+    "10 to 12, since the change is a larger share",
+    "Both are equal, since each change is 2 units",
+    "Neither can be seen, since both are below the absolute threshold",
+    "200 to 202, since a bright screen sends more light to the eye"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the change with the starting level.",
+    "options": [
+     "Right: 2 out of 10 is 20%, and 2 out of 200 is 1%.",
+     "Equal amounts are not equally noticeable.",
+     "Both screens are easy to see. The question is about the change.",
+     "More light is there, but the change is a tiny share of it."
+    ]
+   }
+  }
+ ]
+}

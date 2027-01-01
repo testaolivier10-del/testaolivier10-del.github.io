@@ -1,0 +1,72 @@
+{
+ "topic": "polar-area",
+ "hook": "A lighthouse sweeps its beam across the sea. How much water does it light up, if the beam reaches farther in some directions than in others? Rectangles do not fit here. The natural piece is a thin slice, like a slice of pizza, and each slice may have its own length.",
+ "prereq": [
+  {
+   "q": "What part of a full turn is the angle $\\theta$, in radians?",
+   "options": [
+    "$\\frac{\\theta}{2\\pi}$",
+    "$\\frac{\\theta}{360}$",
+    "$\\frac{2\\pi}{\\theta}$"
+   ],
+   "correct": 0,
+   "why": "A full turn has $2\\pi$ radians.",
+   "review": "trig-review"
+  },
+  {
+   "q": "What is $\\int_0^{2\\pi} \\cos^2\\theta\\,d\\theta$?",
+   "options": [
+    "$\\pi$",
+    "$2\\pi$",
+    "0"
+   ],
+   "correct": 0,
+   "why": "$\\cos^2\\theta = \\frac{1}{2} + \\frac{1}{2}\\cos 2\\theta$, and the second part gives 0.",
+   "review": "trig-integrals"
+  }
+ ],
+ "figure": {
+  "figure": "polar-area-sectors",
+  "caption": "Each slice is a sector with its own radius. More and thinner slices follow the curve better."
+ },
+ "chain": [
+  {
+   "cause": "Cut the region into thin sectors",
+   "effect": "each has the area ½ r² dθ"
+  },
+  {
+   "cause": "Add them up",
+   "effect": "the area is an integral over θ"
+  },
+  {
+   "cause": "Cut off the inner part",
+   "effect": "you get ½(R² − r²) for a region between two curves"
+  },
+  {
+   "cause": "Find where the region begins and ends",
+   "effect": "the limits are angles"
+  }
+ ],
+ "ideas": [
+  "$A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} f(\\theta)^2\\,d\\theta$.",
+  "Between two curves: $A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} (R^2 - r^2)\\,d\\theta$. Square first, then subtract.",
+  "You nearly always need $\\cos^2\\theta = \\frac{1}{2}(1 + \\cos 2\\theta)$ or $\\sin^2\\theta = \\frac{1}{2}(1 - \\cos 2\\theta)$.",
+  "For one petal or one loop, the limits are two neighboring zeros of $r$.",
+  "Draw the curves. The pole can be a common point that the equation does not show."
+ ],
+ "misconception": {
+  "wrong": "The area is $\\int r\\,d\\theta$, as with $\\int y\\,dx$.",
+  "right": "For the circle $r = 5$ that gives $10\\pi$, the length of the circle. Slices are not rectangles. With $\\frac{1}{2}r^2$ you get $25\\pi$, as it should be."
+ },
+ "check": [
+  "ccl-polar-area-16",
+  "ccl-polar-area-1",
+  "ccl-polar-area-2",
+  "ccl-polar-area-3",
+  "ccl-polar-area-9",
+  "ccl-polar-area-10",
+  "ccl-polar-area-13",
+  "ccl-polar-area-15"
+ ],
+ "summary": "In polar coordinates an area is a fan of thin sectors, each with the area ½ r² dθ. So A is the integral of ½ f(θ)² dθ. For a region between two curves, subtract the squares, not the distances. Most mistakes come from wrong limits: a loop counted twice, or an intersection that the equation does not show."
+}

@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "zinc-s1": {
+   "kind": "quantitative",
+   "title": "A year of growth in two groups",
+   "text": "Children of 4 in an invented region with little zinc in the food get a daily syrup for a year. Neither the families nor the staff know which syrup is which.",
+   "invented": true,
+   "table": {
+    "caption": "Growth and illness after a year (invented data for practice)",
+    "cols": [
+     "",
+     "Syrup with zinc",
+     "Syrup without zinc"
+    ],
+    "rows": [
+     [
+      "Children",
+      "150",
+      "150"
+     ],
+     [
+      "Average growth in height",
+      "7.1 cm",
+      "6.2 cm"
+     ],
+     [
+      "Children with diarrhea in the last month",
+      "18",
+      "27"
+     ],
+     [
+      "Average serum copper",
+      "unchanged",
+      "unchanged"
+     ]
+    ]
+   }
+  },
+  "zinc-s2": {
+   "kind": "quantitative",
+   "title": "Zinc on the plate",
+   "text": "One serving each.",
+   "source": "NIH Office of Dietary Supplements, zinc fact sheet for health professionals (6 January 2026)",
+   "table": {
+    "caption": "Zinc in seven foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Zinc (mg)"
+    ],
+    "rows": [
+     [
+      "Oysters, raw",
+      "3 oz",
+      "32"
+     ],
+     [
+      "Beef sirloin",
+      "3 oz",
+      "3.8"
+     ],
+     [
+      "Oats, cooked",
+      "1 cup",
+      "2.3"
+     ],
+     [
+      "Pumpkin seeds",
+      "1 oz",
+      "2.2"
+     ],
+     [
+      "Lentils, cooked",
+      "1/2 cup",
+      "1.3"
+     ],
+     [
+      "Greek yogurt",
+      "6 oz",
+      "1.0"
+     ],
+     [
+      "Egg",
+      "1 large",
+      "0.6"
+     ]
+    ]
+   }
+  },
+  "zinc-s3": {
+   "kind": "quantitative",
+   "title": "Zinc against a cold",
+   "text": "A review from 2024 sums up the trials.",
+   "source": "Cochrane review of 2024, as reported by the NIH Office of Dietary Supplements, zinc fact sheet (6 January 2026)",
+   "table": {
+    "caption": "Zinc for the common cold",
+    "cols": [
+     "Question",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Trials and people",
+      "34 trials, 8,526 people"
+     ],
+     [
+      "Fewer colds when taken beforehand?",
+      "Little or no difference"
+     ],
+     [
+      "Shorter colds when taken from the start?",
+      "About 2 days shorter, with low certainty"
+     ],
+     [
+      "Side effects",
+      "More often bad taste and nausea"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-zinc-1",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many millimeters did the zinc group grow more?",
+   "stimulus": "zinc-s1",
+   "why": {
+    "correct": "$7.1 - 6.2 = 0.9$ cm, and that is 9 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7.1,
+        6.2
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.1,
+        6.2
+       ]
+      },
+      "why": "That is the answer in centimeters. The question asks for millimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-2",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for diarrhea, zinc against no zinc?",
+   "stimulus": "zinc-s1",
+   "why": {
+    "correct": "$\\frac{18}{150} = 0.12$ and $\\frac{27}{150} = 0.18$. The ratio is $\\frac{0.12}{0.18} = 0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      18,
+      150,
+      27,
+      150
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        27,
+        150,
+        18,
+        150
+       ]
+      },
+      "why": "You divided the other way around. The zinc group goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-3",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Would the same syrup make children taller in a region where zinc is plentiful?",
+   "stimulus": "zinc-s1",
+   "options": [
+    "Yes, by the same 9 mm",
+    "Yes, and even more, since zinc adds to zinc",
+    "No, they would become shorter",
+    "Probably not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A result belongs to the people who were studied.",
+    "options": [
+     "The effect came from repairing a lack.",
+     "Growth does not go up without end.",
+     "A small dose is unlikely to do that.",
+     "Right: it fills a gap, and there is no gap to fill."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-4",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researchers also measure copper?",
+   "stimulus": "zinc-s1",
+   "options": [
+    "Copper makes children tall",
+    "Copper is another name for zinc in blood",
+    "Much zinc can lower copper",
+    "They wanted to know which syrup tasted better to the children"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An honest trial looks for harm as well as for benefit.",
+    "options": [
+     "It is needed, but it was not what they tested.",
+     "The two are different elements.",
+     "Right: they checked for a side effect.",
+     "A copper level says nothing about taste."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-5",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A woman eats 1 cup of oats, 6 oz of yogurt, 1/2 cup of lentils and 1 oz of pumpkin seeds. How much zinc is that?",
+   "stimulus": "zinc-s2",
+   "why": {
+    "correct": "$2.3 + 1.0 + 1.3 + 2.2 = 6.8$ mg. Her RDA is 8 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2.3,
+        1
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        1.3,
+        2.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2.3,
+          1
+         ]
+        },
+        1.3
+       ]
+      },
+      "why": "You left out the seeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-6",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Her neighbor gets 6.8 mg from beef and eggs. Who probably absorbs more zinc?",
+   "stimulus": "zinc-s2",
+   "options": [
+    "The woman with oats and lentils",
+    "The neighbor",
+    "Both absorb the same, since the amounts on the plate are the same",
+    "Neither, since food zinc stays in the gut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why some experts advise people who eat no animal foods to aim for more zinc.",
+    "options": [
+     "Phytate in oats, lentils and seeds holds part of the zinc.",
+     "Right: meat and eggs bring no phytate.",
+     "The amount eaten is equal, not the share absorbed.",
+     "A share of it is absorbed from both."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-7",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the UL of 40 mg is in one serving of oysters? Write the calculation.",
+   "stimulus": "zinc-s2",
+   "why": {
+    "correct": "$\\frac{32}{40} \\times 100 = 80\\%$. For one day this is no concern."
+   },
+   "setup": {
+    "answer": "32 / 40 * 100",
+    "mistakes": [
+     {
+      "expr": "32 / 11 * 100",
+      "why": "11 mg is the RDA for men. The question asks about the UL."
+     },
+     {
+      "expr": "32 / 8 * 100",
+      "why": "8 mg is the RDA for women. The question asks about the UL."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       32,
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-zinc-8",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the fairest summary for a friend?",
+   "stimulus": "zinc-s3",
+   "options": [
+    "It prevents colds",
+    "It may shorten a cold a little, and nobody can be sure",
+    "It has been shown to do nothing",
+    "It works for certain, since 8,526 people took part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doses, forms and start times differed from trial to trial.",
+    "options": [
+     "Taking it beforehand made little or no difference.",
+     "Right: low certainty means that new trials may change the result.",
+     "A shorter cold was found, with low certainty.",
+     "A large number does not repair trials that differ or have weak methods."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-9",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many people in the zinc groups noticed a metallic taste. Why is that a problem for the trials?",
+   "stimulus": "zinc-s3",
+   "options": [
+    "They could guess what they got",
+    "A bad taste makes a virus stronger",
+    "People with a cold taste nothing",
+    "It proves that zinc reaches the virus in the nose and stops it there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A blind trial depends on a placebo that nobody can tell apart.",
+    "options": [
+     "Right: then hopes can color what they report.",
+     "Taste has no effect on a virus.",
+     "Many taste less, but the bad taste was reported.",
+     "A taste shows zinc on the tongue."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-10",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A store sells a zinc gel to put into the nose. What is known about such products?",
+   "stimulus": "zinc-s3",
+   "options": [
+    "They work better than pills",
+    "They are the safest form, since the zinc does not reach the blood",
+    "They bring more zinc than oysters",
+    "Some users lost their sense of smell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A route that is new for a nutrient needs its own safety test.",
+    "options": [
+     "No good trial has shown this.",
+     "The harm is done in the nose itself.",
+     "Even if they did, the nose is the wrong place.",
+     "Right: the FDA warned about it in 2009."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-11",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which group of signs fits a lack of zinc in a child?",
+   "options": [
+    "Bleeding gums and loose teeth",
+    "Swollen neck and slow thinking",
+    "Slow growth, frequent infections, diarrhea",
+    "Soft bones and bowed legs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Skin sores, loss of hair, slow healing and a weak sense of taste can be added.",
+    "options": [
+     "That is scurvy, a lack of vitamin C.",
+     "That points to iodine.",
+     "Right: tissues that renew fast suffer first.",
+     "That is rickets, a lack of vitamin D."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-12",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the lack show first in the gut, the skin and the defense against germs?",
+   "options": [
+    "They are far from the heart",
+    "They store the most zinc, so they lose the most when it runs short",
+    "Their cells divide fast",
+    "They need no protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same pattern was seen with folate, for a similar reason.",
+    "options": [
+     "Distance is not the reason.",
+     "Most zinc is in muscle and bone.",
+     "Right: zinc enzymes copy genes and build proteins.",
+     "They build a lot of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-13",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A man used a lot of denture cream with zinc for years. Now he has anemia, few white blood cells and an unsteady walk, and his zinc is high. What is he short of?",
+   "options": [
+    "Zinc",
+    "Copper",
+    "Iodine",
+    "Vitamin C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such cases were reported before makers changed their creams.",
+    "options": [
+     "His level is high.",
+     "Right: the zinc made his gut cells trap copper.",
+     "That would show in the thyroid gland.",
+     "The signs would be sore gums and bruises."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-14",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented woman loses 2.2 mg of zinc a day. From her grain-based diet 22% is absorbed. How much zinc must her food hold to replace the loss?",
+   "why": {
+    "correct": "$\\frac{2.2}{0.22} = 10$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.2,
+      0.22
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.2,
+        0.22
+       ]
+      },
+      "why": "That is what she would absorb from 2.2 mg. Divide the loss by the share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-15",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs need zinc? Select all that apply.",
+   "options": [
+    "Copying genes and dividing cells",
+    "Ripening of T cells",
+    "Tasting food",
+    "Carrying oxygen in blood",
+    "Hardening bone together with phosphate"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "About 300 enzymes and many more proteins that switch genes on and off hold zinc.",
+    "options": [
+     "Right: that is why growth depends on it.",
+     "Right: these white blood cells suffer early.",
+     "Right: a weak sense of taste is a known sign.",
+     "Not right: that is iron in hemoglobin.",
+     "Not right: calcium does that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-16",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child in a poor region has had diarrhea for five days. Health workers give a salt and sugar solution. What can zinc add? Select all that apply.",
+   "options": [
+    "The illness is likely to end sooner",
+    "It replaces the salt and sugar solution",
+    "It works as an antibiotic",
+    "It makes breastfeeding unnecessary"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "WHO and UNICEF advise zinc for children with diarrhea in regions where a lack is common.",
+    "options": [
+     "Right: by about half a day in trials, and more in children with a poor diet.",
+     "Not right: water and salt save the life.",
+     "Not right: it helps the gut to heal and the defense to work.",
+     "Not right: feeding goes on."
+    ]
+   }
+  },
+  {
+   "id": "ntr-zinc-17",
+   "unit": "trace-minerals",
+   "topic": "zinc",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes 60 mg of zinc a day for ten weeks \"for immunity\". What is the most likely effect?",
+   "options": [
+    "Less copper, and perhaps a weaker defense",
+    "A defense twice as strong",
+    "More height",
+    "No effect of any kind, because the gut turns away each milligram above the RDA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The UL for adults is 40 mg a day from food and supplements together.",
+    "options": [
+     "Right: amounts above the UL can work against the aim.",
+     "More zinc does not add strength once enough is there.",
+     "Adults do not grow taller.",
+     "A smaller share is absorbed, but not zero."
+    ]
+   }
+  }
+ ]
+}

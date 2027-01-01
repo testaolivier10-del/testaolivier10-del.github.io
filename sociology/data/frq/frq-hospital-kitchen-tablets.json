@@ -1,0 +1,188 @@
+{
+ "id": "frq-hospital-kitchen-tablets",
+ "type": "problem",
+ "points": 10,
+ "title": "Tablets in the hospital kitchen",
+ "units": [
+  "society-structure"
+ ],
+ "topics": [
+  "emotions-society",
+  "status-role",
+  "marx-durkheim-weber-society",
+  "dramaturgy",
+  "social-institutions"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A kitchen, a cart and a clock",
+  "invented": true,
+  "text": "In a large hospital, tray servers bring lunch to patients. Last year the hospital gave them tablets that time each stop: three minutes. A sign on each cart says \"Always with a smile\". Mira, a server, says: \"They want me to hurry and they want me to sit down with lonely people. I smile at the angry ones and I am not smiling inside. We used to have a room behind the kitchen where we laughed about it all. Now it holds the chargers.\" On one ward the hospital tried something else: no timer, and the room was given back.",
+  "table": {
+   "caption": "Answers of tray servers after six months (invented data for practice)",
+   "cols": [
+    "Ward",
+    "Servers asked",
+    "Often show a feeling that they do not have",
+    "Plan to leave the job within a year"
+   ],
+   "rows": [
+    [
+     "Timer and no room",
+     "90",
+     "63",
+     "36"
+    ],
+    [
+     "No timer, room given back",
+     "40",
+     "14",
+     "6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the percent of servers in each kind of ward who often show a feeling that they do not have, and the difference with its correct unit.",
+   "rubric": [
+    {
+     "point": "70% with the timer and 35% without.",
+     "accept": [
+      "0.70 and 0.35"
+     ]
+    },
+    {
+     "point": "The difference is 35 percentage points.",
+     "accept": [
+      "35 points"
+     ]
+    }
+   ],
+   "sample": "With the timer it is $\\frac{63}{90} = 70\\%$. Without it, $\\frac{14}{40} = 35\\%$. The difference is 35 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         63,
+         90
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         14,
+         40
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 49,
+       "why": "That is the difference in people. Turn both counts into percents first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Mira smiles at angry patients without feeling it. Name this kind of acting, and explain why it is emotional labor and not just emotion work.",
+   "rubric": [
+    {
+     "point": "Surface acting: the look changes and the feeling does not.",
+     "accept": [
+      "she fakes the smile and stays annoyed inside"
+     ]
+    },
+    {
+     "point": "It is emotional labor because the smile is required as part of a paid job.",
+     "accept": [
+      "the hospital orders and pays for the feeling shown"
+     ]
+    }
+   ],
+   "sample": "This is surface acting, since she changes the look and not the feeling. It is emotional labor because the smile is part of a paid job: the sign on the cart asks for it. Emotion work in private life is not paid."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Mira must hurry and must also sit down with lonely people. Is this role strain or role conflict? Give the reason. Then change the story so that it becomes the other one.",
+   "rubric": [
+    {
+     "point": "Role strain, because both demands belong to one status, tray server.",
+     "accept": [
+      "one position, two clashing demands"
+     ]
+    },
+    {
+     "point": "A changed story in which two statuses clash, such as a shift that falls on her child's birthday.",
+     "accept": [
+      "any example with demands from two different statuses"
+     ]
+    }
+   ],
+   "sample": "It is role strain: both demands come with the one status of tray server. It would be role conflict if, for example, her shift fell on her daughter's birthday party, since the demands would then come from two statuses, worker and mother."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use Weber's idea of rationalization to explain the tablets, and Goffman's idea of regions to explain why the loss of the room matters.",
+   "rubric": [
+    {
+     "point": "Rationalization: work is timed and judged by efficiency, and custom or feeling has to give way.",
+     "accept": [
+      "calculation takes the place of the servers' own judgment"
+     ]
+    },
+    {
+     "point": "The room was a back stage, where servers could drop the performance and rest from the audience.",
+     "accept": [
+      "without it they are on the front stage all day"
+     ]
+    }
+   ],
+   "sample": "The tablets are an example of rationalization: each stop is measured, and efficiency counts more than what a server thinks a patient needs. The room was the back stage. There the servers could stop smiling, joke and recover. Without it they perform for an audience all day."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The hospital wants to conclude that the timer and the missing room cause servers to leave. Give one reason for doubt and one better way to find out.",
+   "rubric": [
+    {
+     "point": "A real reason for doubt: the wards may differ in patients, staff, pay or managers, or the plan to leave is not the same as leaving, or two things were changed at once.",
+     "accept": [
+      "the ward may have been chosen because it was calmer",
+      "nobody can tell the timer from the room"
+     ]
+    },
+    {
+     "point": "A better design: choose by chance which wards lose the timer and which get the room back, and compare who in fact leaves.",
+     "accept": [
+      "random assignment of wards",
+      "change the timer and the room separately"
+     ]
+    }
+   ],
+   "sample": "The ward without the timer may have had calmer patients or a better manager from the start. Also, two things were changed there, so we cannot tell which one mattered. It would be better to draw wards by chance: some lose the timer, some get the room back, some get both and some neither. After a year the hospital can compare how many servers have left."
+  }
+ ]
+}

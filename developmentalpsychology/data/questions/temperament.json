@@ -1,0 +1,592 @@
+{
+ "stimuli": {
+  "temperament-s1": {
+   "kind": "quantitative",
+   "title": "Four babies in one playroom",
+   "text": "The staff of a playroom keep notes for a month.",
+   "invented": true,
+   "table": {
+    "caption": "A month of notes (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Rhythm of sleep and meals",
+     "New toys and people",
+     "Strength of reactions",
+     "Mood"
+    ],
+    "rows": [
+     [
+      "Aino",
+      "very regular",
+      "goes to them at once",
+      "mild",
+      "mostly cheerful"
+     ],
+     [
+      "Bilal",
+      "changes daily",
+      "pushes them away, slow to adapt",
+      "loud",
+      "often fussy"
+     ],
+     [
+      "Caro",
+      "fairly regular",
+      "watches from a distance, joins after some visits",
+      "mild",
+      "calm, quiet"
+     ],
+     [
+      "Dario",
+      "very regular",
+      "pushes them away at first",
+      "loud",
+      "cheerful"
+     ]
+    ]
+   }
+  },
+  "temperament-s2": {
+   "kind": "quantitative",
+   "title": "Shy at two, shy at seven?",
+   "text": "An invented study in the style of Jerome Kagan's films 50 toddlers with strangers and new toys at age 2. At age 7 they join a group of unknown children and are rated again.",
+   "invented": true,
+   "table": {
+    "caption": "Two groups, five years later (invented data for practice)",
+    "cols": [
+     "At age 2",
+     "Children",
+     "Quiet and wary at 7",
+     "In between at 7",
+     "Talkative at 7"
+    ],
+    "rows": [
+     [
+      "Very wary",
+      "25",
+      "13",
+      "9",
+      "3"
+     ],
+     [
+      "Very bold",
+      "25",
+      "2",
+      "8",
+      "15"
+     ]
+    ]
+   }
+  },
+  "temperament-s3": {
+   "kind": "quantitative",
+   "title": "Who gains from the visits?",
+   "text": "In an invented trial, home visitors help parents to read their babies' signals. Before the trial babies were rated as calm or highly reactive. At age 3 the number of angry outbursts per week is counted.",
+   "invented": true,
+   "table": {
+    "caption": "Average outbursts per week at age 3 (invented data for practice)",
+    "cols": [
+     "Group",
+     "No visits",
+     "Visits"
+    ],
+    "rows": [
+     [
+      "Calm babies",
+      "5",
+      "4"
+     ],
+     [
+      "Highly reactive babies",
+      "12",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-temperament-1",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is temperament?",
+   "options": [
+    "The mood that a baby happens to be in on a given afternoon",
+    "A lasting style of reacting, visible early",
+    "The skills that a baby has learned so far",
+    "A rating of how good a baby is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of <i>how</i> a baby does things, not of what the baby does.",
+    "options": [
+     "A mood passes. Temperament shows over many situations.",
+     "Right: how strongly, how quickly, and how easily calmed.",
+     "Two babies with the same skills can differ in temperament.",
+     "No temperament is better as such."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-2",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which baby fits the slow-to-warm-up pattern of Thomas and Chess?",
+   "stimulus": "temperament-s1",
+   "options": [
+    "Aino",
+    "Bilal, because he pushes new toys away and is slow to adapt to them",
+    "Caro",
+    "Dario"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at all columns. Wary <i>and</i> mild is the mark of this pattern.",
+    "options": [
+     "She goes to new things at once, which is part of the easy pattern.",
+     "His irregular rhythm and loud reactions fit the pattern called difficult.",
+     "Right: mild, wary at first, and joining in with time.",
+     "He mixes traits of several patterns."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-3",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Dario show about the three patterns?",
+   "stimulus": "temperament-s1",
+   "options": [
+    "Many babies do not fit one of them",
+    "He should be observed longer, until one pattern becomes clear",
+    "He has the difficult pattern, because one loud reaction is enough",
+    "He changes his temperament each week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why most researchers today measure several traits on scales and do not sort babies into types.",
+    "options": [
+     "Right: about 35% of the babies in the original study could not be placed.",
+     "More notes will not remove a real mixture.",
+     "A pattern needs several traits together.",
+     "The notes describe a whole month in one row."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-4",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bilal's parents ask whether they did something wrong. Which answer fits the research?",
+   "stimulus": "temperament-s1",
+   "options": [
+    "Yes, irregular babies come from irregular homes and parents",
+    "Yes, but he will change when he is punished for his crying",
+    "No, and nothing they do will make a difference",
+    "No, babies differ early, and patient routines help"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Difficult\" is a word for the match with adults' wishes as much as for the baby.",
+    "options": [
+     "Babies with the same parents often differ strongly.",
+     "Harsh reactions tend to make such behavior worse.",
+     "How parents respond does shape how such a child develops.",
+     "Right: the difference is real, and so is the influence of a good match."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-5",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the very wary toddlers were quiet and wary at 7?",
+   "stimulus": "temperament-s2",
+   "why": {
+    "correct": "$\\frac{13}{25} = 52\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      13,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        15
+       ]
+      },
+      "why": "That is their share among all wary 7-year-olds. Start from the 25 toddlers."
+     },
+     {
+      "value": 13,
+      "why": "That is the number of children. Divide it by 25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-6",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which summary is fair?",
+   "stimulus": "temperament-s2",
+   "options": [
+    "Temperament is fixed by age 2",
+    "There is some stability, and change is common",
+    "Temperament at age 2 tells us nothing about age 7, since so many children changed",
+    "Bold toddlers become wary"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early wariness makes later wariness more likely. It does not decide it.",
+    "options": [
+     "12 of 25 wary toddlers changed group.",
+     "Right: about half stayed the same, and few moved to the other end.",
+     "13 against 2 is a large difference between the groups.",
+     "2 of 25 did."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-7",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Just 3 of 25 wary toddlers were talkative at 7. Which idea does this support?",
+   "stimulus": "temperament-s2",
+   "options": [
+    "Shyness is an illness that needs early treatment",
+    "Parents of wary toddlers did not try to change them",
+    "Each child can become anything by the age of 7, if the parents want it",
+    "Biology sets a range rather than a point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kagan's own long studies led him to a similar view: early temperament limits more than it determines.",
+    "options": [
+     "The table is about ordinary differences.",
+     "The study did not record that.",
+     "The two groups end up quite far apart.",
+     "Right: many moved toward the middle, few from one end to the other."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-8",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lumi is easily overwhelmed by noise. Her family moves from a quiet house to a flat above a drum school, and she cries for hours. In the old house she was a calm baby. Which idea explains this best?",
+   "options": [
+    "Goodness of fit",
+    "Habituation",
+    "Social referencing",
+    "A change of temperament, since her behavior in the two homes is so different"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same child can be \"easy\" in one home and \"difficult\" in another.",
+    "options": [
+     "Right: her temperament stayed the same, and the match with her surroundings changed.",
+     "That would make her react less to the drums over time.",
+     "She is not reading a face to judge a situation.",
+     "Behavior depends on temperament and place together."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-9",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mary Rothbart describes temperament with three broad dimensions. Which child shows high effortful control?",
+   "options": [
+    "A baby who bounces and squeals when music starts",
+    "A baby who screams when his bottle is late and takes long to calm down",
+    "A child who waits for the bell before she opens the box",
+    "A child who sleeps deeply"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reaction comes first in life, and control follows.",
+    "options": [
+     "This is surgency: lively and eager.",
+     "This is negative affectivity.",
+     "Right: she holds back her first impulse.",
+     "Sleep alone is not one of these dimensions."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-10",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings speak for a biological basis of temperament? Select all that apply.",
+   "options": [
+    "Differences can be seen in the first months of life",
+    "Parents with several children give each a different name",
+    "Children in the same family often go to the same school",
+    "Identical twins are more alike in it than fraternal twins"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Moderate heritability leaves much room for experience.",
+    "options": [
+     "Correct: before long experience could have made them.",
+     "Names have no bearing on this.",
+     "A shared place says nothing about biology.",
+     "Correct: most estimates of heritability are moderate, from about 20% to 60%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-11",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement describes differential susceptibility? Select all that apply.",
+   "options": [
+    "Sensitive children do badly in any surroundings",
+    "Each child is affected to the same degree",
+    "Reactive children gain more from good care and suffer more from poor care",
+    "Calm children are harmed most by stress"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The diathesis-stress model speaks of the \"worse\" half. This idea adds the \"better\" half.",
+    "options": [
+     "The idea says that they do especially well in good ones.",
+     "The idea is that children differ in how much they are affected.",
+     "Correct: for better and for worse.",
+     "The idea points to the reactive ones."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-12",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the 1990s Xinyin Chen and colleagues found that wary toddlers were met with warmth and approval by mothers in China, and with worry by mothers in Canada. Around 2000, shy children in big Chinese cities were no longer as well liked as in 1990. What is the best conclusion?",
+   "options": [
+    "Chinese children have become bolder by nature",
+    "The value of a trait depends on place and time",
+    "Mothers in Canada love their children less than mothers in China do",
+    "Temperament is learned from the mother"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fit is a match between a child and a culture in a certain period.",
+    "options": [
+     "Nature does not change within ten years.",
+     "Right: the same behavior is judged by what a society asks for.",
+     "The studies compared views on wariness, not love.",
+     "The studies were about how the trait is met, not where it comes from."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-13",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the first large study.",
+   "why": {
+    "correct": "Their families were mostly middle class and lived in one city, so the percents may differ elsewhere."
+   },
+   "specific": {
+    "frame": "Alexander Thomas and Stella Chess followed children in New York from ___ on. About 40% were called ___, about 10% difficult and about 15% slow-to-warm-up. The rest, about ___, fitted no group.",
+    "slots": {
+     "a": {
+      "label": "Since",
+      "options": [
+       "the 1950s",
+       "1900"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The study began in 1956."
+      }
+     },
+     "b": {
+      "label": "Largest group",
+      "options": [
+       "easy",
+       "wary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Wary and mild babies are in the group with 15%."
+      }
+     },
+     "c": {
+      "label": "Rest",
+      "options": [
+       "35%",
+       "5%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "40, 10 and 15 add up to 65. What is left?"
+      }
+     }
+    },
+    "model": "Alexander Thomas and Stella Chess followed children in New York from the 1950s on. About 40% were called easy, about 10% difficult and about 15% slow-to-warm-up. The rest, about 35%, fitted no group."
+   }
+  },
+  {
+   "id": "dvp-temperament-14",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many fewer outbursts a week do highly reactive children have with visits than without?",
+   "stimulus": "temperament-s3",
+   "why": {
+    "correct": "$12 - 3 = 9$ fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        5,
+        4
+       ]
+      },
+      "why": "That is the difference for calm babies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-15",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea do these numbers support?",
+   "stimulus": "temperament-s3",
+   "options": [
+    "Reactive babies do worse whatever their parents do",
+    "Visits help calm babies most",
+    "Reactive babies are more open to their surroundings",
+    "Temperament plays no part, since both groups got better with visits"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the \"for better and for worse\" pattern of differential susceptibility.",
+    "options": [
+     "With visits they have 3 outbursts, the lowest number of all.",
+     "Their number falls by 1, from 5 to 4.",
+     "Right: they do worst without help and best with it.",
+     "The gain is 9 in one group and 1 in the other."
+    ]
+   }
+  },
+  {
+   "id": "dvp-temperament-16",
+   "unit": "infancy-social",
+   "topic": "temperament",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would the table look like if reactive babies were simply more fragile, and nothing else?",
+   "stimulus": "temperament-s3",
+   "options": [
+    "With visits they would do about as well as calm babies",
+    "Without visits they would do as well as calm babies",
+    "With visits they would do far better than calm babies do in the same trial",
+    "Both groups would show the same numbers in each column"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One difference, 3 against 4, carries the whole argument here. So it should be repeated in other studies.",
+    "options": [
+     "Right: good care would bring them level (about 4) and not beyond.",
+     "Fragile means that they do worse without support.",
+     "This is the pattern of differential susceptibility.",
+     "Then reactivity would not matter."
+    ]
+   }
+  }
+ ]
+}

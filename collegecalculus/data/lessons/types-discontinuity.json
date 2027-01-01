@@ -1,0 +1,71 @@
+{
+ "topic": "types-discontinuity",
+ "hook": "Type $\\frac{x^2 - 9}{x - 3}$ into a graphing app. You see a perfectly good line. Zoom in as far as you like and it still looks whole, yet one point is missing. Now try $\\frac{1}{x - 3}$: the screen tears in two. Same denominator, and a very different break.",
+ "prereq": [
+  {
+   "q": "Which three facts make $f$ continuous at $a$?",
+   "options": [
+    "There is a value, a limit, and they are equal",
+    "There is a value, and it is not 0",
+    "Both one-sided limits exist"
+   ],
+   "correct": 0,
+   "why": "All three are packed into $\\lim_{x \\to a} f(x) = f(a)$.",
+   "review": "continuity-point"
+  },
+  {
+   "q": "What is $\\lim_{x \\to 2^+} \\frac{1}{x - 2}$?",
+   "options": [
+    "$\\infty$",
+    "$0$",
+    "$-\\infty$"
+   ],
+   "correct": 0,
+   "why": "Just right of 2 the bottom is a tiny positive number.",
+   "review": "infinite-limits"
+  }
+ ],
+ "figure": {
+  "figure": "types-discontinuity-four-kinds",
+  "caption": "The limits on the two sides decide the type."
+ },
+ "chain": [
+  {
+   "cause": "Both sides reach the same number",
+   "effect": "removable: one value repairs it"
+  },
+  {
+   "cause": "Each side reaches a number, and they differ",
+   "effect": "jump"
+  },
+  {
+   "cause": "At least one side grows without bound",
+   "effect": "infinite: a vertical asymptote"
+  },
+  {
+   "cause": "The outputs keep swinging",
+   "effect": "oscillating: no limit, although the function stays bounded"
+  }
+ ],
+ "ideas": [
+  "Find the two one-sided limits first. The value at the point never decides the type.",
+  "For a quotient of polynomials, factor. A factor that cancels completely from the bottom gives a hole. One that stays gives an asymptote.",
+  "To repair a hole, use the limit as the value. The result is the continuous extension.",
+  "Absolute values, rounding and piecewise rules are the usual sources of jumps."
+ ],
+ "misconception": {
+  "wrong": "A zero in the denominator means a vertical asymptote.",
+  "right": "It may be a hole. In $\\frac{x^2 - 9}{x - 3}$ the factor cancels, and the outputs near 3 are close to 6."
+ },
+ "check": [
+  "ccl-types-discontinuity-1",
+  "ccl-types-discontinuity-2",
+  "ccl-types-discontinuity-3",
+  "ccl-types-discontinuity-4",
+  "ccl-types-discontinuity-6",
+  "ccl-types-discontinuity-7",
+  "ccl-types-discontinuity-10",
+  "ccl-types-discontinuity-16"
+ ],
+ "summary": "Sort a discontinuity by its one-sided limits. If they are the same number, it is removable. If they are two different numbers, it is a jump. If one is infinite, it is infinite. If the outputs swing without settling, it is oscillating. Only the removable kind can be repaired with one value."
+}

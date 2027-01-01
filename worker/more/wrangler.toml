@@ -1,0 +1,14 @@
+# More static files of the public site, over the 20,000 one Worker may hold (docs/premium-vault.md, "File limit").
+# No address of its own: the site Worker (worker/site) asks it through a service binding for the paths in
+# worker/site/more-files.js. Deployed before the site Worker.
+name = "levlprep-more"
+main = "index.js"
+compatibility_date = "2025-09-01"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "../../.deploy/more"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"

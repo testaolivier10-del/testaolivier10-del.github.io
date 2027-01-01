@@ -1,0 +1,166 @@
+{
+ "id": "frq-numerical-improper-spike-and-tail",
+ "type": "problem",
+ "points": 10,
+ "title": "A density with a spike and a tail",
+ "units": [
+  "numerical-improper"
+ ],
+ "topics": [
+  "improper-discontinuity",
+  "improper-comparison",
+  "probability-density"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": "<p>Let $f(x) = \\frac{1}{\\sqrt{x}\\,(1 + x)}$ for $x \\gt 0$.</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the two reasons why $\\int_0^\\infty f(x)\\,dx$ is improper.",
+   "rubric": [
+    {
+     "point": "$f$ is unbounded near 0.",
+     "accept": [
+      "$x = 0$ is a vertical asymptote"
+     ]
+    },
+    {
+     "point": "The interval has no right end.",
+     "accept": [
+      "the upper limit is infinity"
+     ]
+    }
+   ],
+   "sample": "The interval goes on to the right without end. And near 0 the root in the denominator goes to 0, so the function grows without bound. The integral has to be cut, for example at 1."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show by comparison, without an antiderivative, that both pieces converge. Cut at $x = 1$.",
+   "rubric": [
+    {
+     "point": "On $(0, 1]$: $f(x) \\le \\frac{1}{\\sqrt{x}}$, and $\\int_0^1 \\frac{1}{\\sqrt{x}}\\,dx$ converges.",
+     "accept": [
+      "quotient with $\\frac{1}{\\sqrt{x}}$ goes to 1 as $x \\to 0^+$"
+     ]
+    },
+    {
+     "point": "For $x \\ge 1$: $f(x) \\le \\frac{1}{x^{3/2}}$, and $\\int_1^\\infty \\frac{1}{x^{3/2}}\\,dx$ converges.",
+     "accept": [
+      "quotient with $x^{-3/2}$ goes to 1 as $x \\to \\infty$"
+     ]
+    }
+   ],
+   "sample": "On $(0, 1]$ we have $1 + x \\ge 1$, so $f(x) \\le \\frac{1}{\\sqrt{x}}$. The exponent $\\frac{1}{2}$ is less than 1, so this ceiling has a finite area. For $x \\ge 1$ we have $1 + x \\ge x$, so $f(x) \\le \\frac{1}{x\\sqrt{x}} = x^{-3/2}$. The exponent $\\frac{3}{2}$ is more than 1, so this ceiling has a finite area as well."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the value of $\\int_0^\\infty f(x)\\,dx$. Then find $c$, so that $c \\cdot f(x)$ is a probability density. Give $c$ to three decimals or exactly.",
+   "rubric": [
+    {
+     "point": "Substitution $u = \\sqrt{x}$ gives $\\int_0^\\infty \\frac{2}{1 + u^2}\\,du$.",
+     "accept": [
+      "antiderivative $2\\arctan\\sqrt{x}$"
+     ]
+    },
+    {
+     "point": "The value is $\\pi$, taken as a limit.",
+     "accept": [
+      "$2 \\cdot \\frac{\\pi}{2}$"
+     ]
+    },
+    {
+     "point": "$c = \\frac{1}{\\pi} \\approx 0.318$.",
+     "accept": [
+      "the reciprocal of the value found"
+     ]
+    }
+   ],
+   "sample": "With $u = \\sqrt{x}$ we have $dx = 2u\\,du$ and $f(x)\\,dx = \\frac{2u}{u(1 + u^2)}\\,du = \\frac{2}{1 + u^2}\\,du$. So the integral is $\\lim_{b \\to \\infty} 2\\arctan b = \\pi$. The total area of a density is 1, so $c = \\frac{1}{\\pi} \\approx 0.318$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "1/pi",
+       0
+      ]
+     },
+     "prob": false,
+     "tol": 0.001,
+     "mistakes": [
+      {
+       "value": 3.1416,
+       "why": "That is the area. The constant $c$ is its reciprocal."
+      },
+      {
+       "value": 0.6366,
+       "why": "$dx = 2u\\,du$. The factor 2 is missing in the integral."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Find the median of this density.",
+   "rubric": [
+    {
+     "point": "$\\frac{2}{\\pi}\\arctan\\sqrt{m} = \\frac{1}{2}$, so $m = 1$.",
+     "accept": [
+      "shows that the pieces from 0 to 1 and from 1 to infinity are equal"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1}{\\pi} \\cdot 2\\arctan\\sqrt{m} = \\frac{1}{2}$ means $\\arctan\\sqrt{m} = \\frac{\\pi}{4}$. So $\\sqrt{m} = 1$ and $m = 1$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       1
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 0.785,
+       "why": "$\\frac{\\pi}{4}$ is $\\arctan\\sqrt{m}$. Take the tangent, then square."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Show that this density has no mean.",
+   "rubric": [
+    {
+     "point": "The mean would be $\\frac{1}{\\pi}\\int_0^\\infty \\frac{\\sqrt{x}}{1 + x}\\,dx$.",
+     "accept": [
+      "$x f(x) = \\frac{\\sqrt{x}}{1 + x}$"
+     ]
+    },
+    {
+     "point": "For large $x$ the integrand behaves like $\\frac{1}{\\sqrt{x}}$, so the integral diverges.",
+     "accept": [
+      "for $x \\ge 1$ it is at least $\\frac{1}{2\\sqrt{x}}$"
+     ]
+    }
+   ],
+   "sample": "The mean would be $\\frac{1}{\\pi}\\int_0^\\infty x f(x)\\,dx = \\frac{1}{\\pi}\\int_0^\\infty \\frac{\\sqrt{x}}{1 + x}\\,dx$. For $x \\ge 1$ we have $1 + x \\le 2x$, so the integrand is at least $\\frac{1}{2\\sqrt{x}}$. The integral of that from 1 to infinity diverges. So there is no mean, although half of the values lie below 1."
+  }
+ ]
+}

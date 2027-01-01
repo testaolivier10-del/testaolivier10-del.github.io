@@ -1,0 +1,48 @@
+<p>For the area under $y = f(x)$ you cut the region into thin upright strips. For a polar curve the natural question is different: how large is the region between the pole and the curve, as you turn from one angle to another? Upright strips do not fit. Slices do.</p>
+
+<h2>A slice of pizza</h2>
+<p>A <b>sector</b> is a piece of a disk between two radii. The whole disk has the area $\pi r^2$ and the angle $2\pi$. A sector with the angle $\theta$ gets the share $\frac{\theta}{2\pi}$, so its area is</p>
+<p>$$\frac{\theta}{2\pi} \cdot \pi r^2 = \frac{1}{2}r^2\theta.$$</p>
+<p>The angle has to be in radians.</p>
+<p>Now take the region between the pole and the curve $r = f(\theta)$, from $\theta = \alpha$ to $\theta = \beta$. Cut it into thin slices with the angle $d\theta$. In a thin slice $r$ hardly changes, so the slice is nearly a sector with the area $\frac{1}{2}f(\theta)^2\,d\theta$. The slices add up to a Riemann sum, and in the limit you get</p>
+<p>$$A = \frac{1}{2}\int_{\alpha}^{\beta} f(\theta)^2\,d\theta.$$</p>
+<figure id="fig-sectors" data-fig="polar-area-sectors"><figcaption>The region is filled with thin sectors. Each one has its own radius.</figcaption></figure>
+<p>The formula holds if $f$ is continuous and $\beta - \alpha \le 2\pi$, and if no part of the region is covered twice. Because of the square, negative values of $r$ do no harm.</p>
+<div class="worked">
+<p><b>Worked problem: the area of a cardioid.</b> Find the area inside $r = a(1 + \cos\theta)$.</p>
+<p><b>1. Limits:</b> the curve is run once for $0 \le \theta \le 2\pi$.</p>
+<p><b>2. Square:</b> $r^2 = a^2(1 + 2\cos\theta + \cos^2\theta) = a^2\left(\frac{3}{2} + 2\cos\theta + \frac{1}{2}\cos 2\theta\right)$.</p>
+<p><b>3. Integrate:</b> over a full turn the cosine parts give 0. $A = \frac{1}{2}a^2 \cdot \frac{3}{2} \cdot 2\pi = \frac{3}{2}\pi a^2$.</p>
+<p><b>4. Compare:</b> the cardioid reaches from the pole to $2a$. The disk with the radius $2a$ has $4\pi a^2$. The cardioid fills three eighths of it, which looks right in a drawing.</p>
+</div>
+
+<h2>The limits are the hard part</h2>
+<p>The integrals here are seldom difficult. The question is where to start and where to stop. For one petal or one loop, find two neighboring zeros of $r$. The rose $r = \cos 3\theta$ is 0 at $-\frac{\pi}{6}$ and at $\frac{\pi}{6}$, and in between lies one petal. For a whole curve, find out when it is complete. $r = 2\cos\theta$ is done after $\pi$, not after $2\pi$.</p>
+<p>Symmetry helps too. Take half a petal and double it. Then one limit is often 0.</p>
+
+<h2>Between two curves</h2>
+<p>If a region lies between an inner curve $r = g(\theta)$ and an outer curve $r = f(\theta)$, subtract the inner slices from the outer ones:</p>
+<p>$$A = \frac{1}{2}\int_{\alpha}^{\beta} \left(f(\theta)^2 - g(\theta)^2\right)d\theta$$</p>
+<p>It is the difference of the squares, as with washers, and not the square of the difference.</p>
+<figure id="fig-pond" data-fig="polar-area-pond"><figcaption>In the shaded part the circle is the outer curve. To the right of the crossings the roles are swapped.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: inside a cardioid, outside a circle.</b> Find the area inside $r = 2 + 2\sin\theta$ and outside $r = 3$.</p>
+<p><b>1. Crossings:</b> $2 + 2\sin\theta = 3$ gives $\sin\theta = \frac{1}{2}$, so $\theta = \frac{\pi}{6}$ and $\frac{5\pi}{6}$. Between them the cardioid is outside.</p>
+<p><b>2. Integrand:</b> $(2 + 2\sin\theta)^2 - 9 = 4 + 8\sin\theta + 4\sin^2\theta - 9 = -3 + 8\sin\theta - 2\cos 2\theta$.</p>
+<p><b>3. Use symmetry:</b> integrate from $\frac{\pi}{6}$ to $\frac{\pi}{2}$ and double it. The 2 cancels the $\frac{1}{2}$: $A = \left[-3\theta - 8\cos\theta - \sin 2\theta\right]_{\pi/6}^{\pi/2}$.</p>
+<p><b>4. Insert:</b> $-\frac{3\pi}{2} - \left(-\frac{\pi}{2} - 4\sqrt{3} - \frac{\sqrt{3}}{2}\right) = \frac{9\sqrt{3}}{2} - \pi \approx 4.65$.</p>
+</div>
+
+<h2>Common points that hide</h2>
+<p>In rectangular coordinates, two curves meet where their equations agree. In polar coordinates that is not the whole truth, because a point has many pairs $(r, \theta)$. Two curves can reach the same point with different pairs. Then the equation $f(\theta) = g(\theta)$ does not find it.</p>
+<p>The usual case is the pole. One curve may be there at $\theta = 0$ and the other at $\theta = \frac{\pi}{2}$. Both pass through it, but never at the same angle. So check for each curve whether $r = 0$ occurs. Beyond that, a drawing shows whether you have all common points.</p>
+<p>This also matters for a region that lies <i>inside both</i> curves. Then you often have to split the area: up to the crossing one curve is the limit, after it the other. Draw a ray from the pole, let it turn, and ask at each angle which curve it hits first.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the $\frac{1}{2}$.</b> Test with a circle: you want $\pi a^2$.</li>
+<li><b>Forgetting to square.</b> $\int r\,d\theta$ is not an area.</li>
+<li><b>$(R - r)^2$ instead of $R^2 - r^2$.</b> Think of a washer.</li>
+<li><b>Counting twice.</b> Check when the curve is complete.</li>
+<li><b>Losing the pole.</b> It can be a common point although no equation says so.</li>
+</ul>

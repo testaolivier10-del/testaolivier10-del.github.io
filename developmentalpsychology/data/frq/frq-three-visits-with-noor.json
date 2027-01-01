@@ -1,0 +1,196 @@
+{
+ "id": "frq-three-visits-with-noor",
+ "type": "problem",
+ "points": 9,
+ "title": "Three visits with Noor: temperament, reunions and care",
+ "units": [
+  "infancy-social"
+ ],
+ "topics": [
+  "temperament",
+  "attachment-patterns",
+  "attachment-influences"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three visits",
+  "invented": true,
+  "text": "Noor lives with her father and her aunt. At 4 months she thrashes and cries when a mobile spins near her. At 13 months she is filmed in the Strange Situation with her father. She cries hard when he leaves. When he comes back she reaches up, leans on him, and after a minute she shows him a toy. Noor belongs to a study of 200 families. Half of them, chosen by lot, had six home visits on reading a baby's signals.",
+  "table": {
+   "caption": "Secure attachment at 13 months in the study (invented data for practice)",
+   "cols": [
+    "Babies at 4 months",
+    "No visits: secure",
+    "Visits: secure"
+   ],
+   "rows": [
+    [
+     "Highly reactive",
+     "18 of 50",
+     "34 of 50"
+    ],
+    [
+     "Calm",
+     "30 of 50",
+     "32 of 50"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name Noor's attachment pattern and give the evidence. Then explain why her hard crying does not speak against it.",
+   "rubric": [
+    {
+     "point": "Secure attachment.",
+     "accept": [
+      "securely attached"
+     ]
+    },
+    {
+     "point": "Evidence from the reunion: she seeks contact, is comforted within a minute and turns to a toy again.",
+     "accept": [
+      "she uses her father for comfort and then explores"
+     ]
+    },
+    {
+     "point": "Crying at the parting depends largely on temperament and is common in secure children; the reunion defines the pattern.",
+     "accept": [
+      "she is highly reactive, so she cries more"
+     ]
+    }
+   ],
+   "sample": "Noor is securely attached. When her father returns she seeks contact, calms down within a minute and goes back to the toys. Crying at the parting is common in secure children, and Noor was highly reactive from early on. The patterns are defined by the reunion."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "For highly reactive babies, find the percent who are secure without and with visits, and the difference in percentage points.",
+   "rubric": [
+    {
+     "point": "18/50 = 36% without visits and 34/50 = 68% with visits.",
+     "accept": [
+      "36% and 68%"
+     ]
+    },
+    {
+     "point": "A difference of 32 percentage points.",
+     "accept": [
+      "32 points"
+     ]
+    }
+   ],
+   "sample": "Without visits 18/50 = 36% are secure, with visits 34/50 = 68%. The difference is 32 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         34,
+         50
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         18,
+         50
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         34,
+         18
+        ]
+       },
+       "why": "That is the difference in babies. Turn each number into a percent of 50 first."
+      },
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "pct",
+          "args": [
+           32,
+           50
+          ]
+         },
+         {
+          "fn": "pct",
+          "args": [
+           30,
+           50
+          ]
+         }
+        ]
+       },
+       "why": "That is the difference for calm babies."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Compare this with the calm babies. Which idea about temperament do the results support, and how?",
+   "rubric": [
+    {
+     "point": "For calm babies the visits add 4 points, from 60% to 64%.",
+     "accept": [
+      "little change for calm babies"
+     ]
+    },
+    {
+     "point": "Differential susceptibility: the reactive babies are affected more by the care they get, doing worse without help and at least as well with it.",
+     "accept": [
+      "reactive babies are more open to their surroundings, for better and for worse"
+     ]
+    }
+   ],
+   "sample": "Calm babies go from 60% to 64%, just 4 points. Reactive babies are the least secure group without visits and the most secure group with them. This is what differential susceptibility says: some children are more open to their surroundings, for better and for worse."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A columnist writes, \"If a baby is insecure, the parents are to blame.\" Give two reasons from research why this is wrong.",
+   "rubric": [
+    {
+     "point": "The link between sensitivity and security is modest, so much else plays a part.",
+     "accept": [
+      "correlation about 0.24",
+      "temperament, health, money, support also matter"
+     ]
+    },
+    {
+     "point": "A second sound reason, such as: a pattern describes one relationship on one day and is common in ordinary families; or it is not a disorder; or strain and lack of help affect care.",
+     "accept": [
+      "insecure patterns are found in many healthy children",
+      "the test may mean something else for some children"
+     ]
+    }
+   ],
+   "sample": "First, the correlation between sensitive care and security is modest, so temperament, strain and support matter too. Second, an insecure pattern is common in ordinary families. It describes one relationship in one test and is no sign of bad care by itself."
+  }
+ ]
+}

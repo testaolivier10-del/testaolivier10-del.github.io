@@ -1,0 +1,72 @@
+{
+ "topic": "trig-integrals",
+ "hook": "In 1599 Edward Wright published a table that sailors badly needed. To draw a map on which a steady compass course is a straight line, he had to add up secants, step after tiny step. Nobody knew a formula for that sum. You will have one in a moment.",
+ "prereq": [
+  {
+   "q": "Which identity is right?",
+   "options": [
+    "$\\sin^2 x + \\cos^2 x = 1$",
+    "$\\sin x + \\cos x = 1$",
+    "$\\sin^2 x - \\cos^2 x = 1$"
+   ],
+   "correct": 0,
+   "why": "Divide it by $\\cos^2 x$ and you get $\\tan^2 x + 1 = \\sec^2 x$.",
+   "review": "trig-review"
+  },
+  {
+   "q": "What does $u = \\sin x$ do with $\\int \\sin^4 x\\cos x\\,dx$?",
+   "options": [
+    "It gives $\\int u^4\\,du$",
+    "It gives $\\int u^5\\,du$",
+    "It does not help"
+   ],
+   "correct": 0,
+   "why": "$du = \\cos x\\,dx$ is there as a factor.",
+   "review": "u-substitution"
+  }
+ ],
+ "figure": {
+  "figure": "trig-integrals-map",
+  "caption": "The latitude lines are 15° apart, but on the map the gaps grow. The height of each line is an integral of the secant."
+ },
+ "chain": [
+  {
+   "cause": "Look at the powers",
+   "effect": "is one of them odd?"
+  },
+  {
+   "cause": "Odd: split off one factor",
+   "effect": "the rest is even, and an identity rewrites it"
+  },
+  {
+   "cause": "Both even: reduce the powers",
+   "effect": "squares become cosines of the double angle"
+  },
+  {
+   "cause": "Only one kind of function is left",
+   "effect": "substitute, or use your table"
+  }
+ ],
+ "ideas": [
+  "Odd power of sine or cosine: split off one factor for $du$.",
+  "Even powers only: $\\sin^2 x = \\frac{1}{2}(1 - \\cos 2x)$ and $\\cos^2 x = \\frac{1}{2}(1 + \\cos 2x)$.",
+  "Tangent and secant: split off $\\sec^2 x$ with $u = \\tan x$, or $\\sec x\\tan x$ with $u = \\sec x$.",
+  "$\\int \\sec x\\,dx = \\ln|\\sec x + \\tan x| + C$.",
+  "Different angles: turn the product into a sum."
+ ],
+ "misconception": {
+  "wrong": "$\\int \\sin^2 x\\,dx = \\frac{\\sin^3 x}{3} + C$.",
+  "right": "The derivative of the right side is $\\sin^2 x\\cos x$. The factor $\\cos x$ is not in the integral. Reduce the power first: the answer is $\\frac{x}{2} - \\frac{1}{4}\\sin 2x + C$."
+ },
+ "check": [
+  "ccl-trig-integrals-9",
+  "ccl-trig-integrals-1",
+  "ccl-trig-integrals-2",
+  "ccl-trig-integrals-3",
+  "ccl-trig-integrals-5",
+  "ccl-trig-integrals-6",
+  "ccl-trig-integrals-10",
+  "ccl-trig-integrals-12"
+ ],
+ "summary": "Powers of sine and cosine: if one power is odd, split off one factor and substitute. If both are even, use the power-reducing identities. For tangent and secant, split off sec² x or sec x tan x. The integral of sec x is ln|sec x + tan x| + C, and a product with two different angles becomes a sum."
+}

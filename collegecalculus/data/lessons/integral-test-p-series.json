@@ -1,0 +1,72 @@
+{
+ "topic": "integral-test-p-series",
+ "hook": "Set the numbers 1, 1/4, 1/9, 1/16 next to each other as bars, each of width 1. The sum has become an area. And for areas under curves you have a tool that works all the way to infinity: the improper integral.",
+ "prereq": [
+  {
+   "q": "For which $p$ does $\\int_1^\\infty \\frac{1}{x^p}\\,dx$ converge?",
+   "options": [
+    "$p \\gt 1$",
+    "$p \\ge 1$",
+    "$p \\lt 1$"
+   ],
+   "correct": 0,
+   "why": "At $p = 1$ you get the logarithm, which has no ceiling.",
+   "review": "improper-infinite-interval"
+  },
+  {
+   "q": "The partial sums of a series rise and stay below 9. What follows?",
+   "options": [
+    "The series converges",
+    "The sum is 9",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "Increasing and bounded above: there is a limit.",
+   "review": "monotone-bounded"
+  }
+ ],
+ "figure": {
+  "figure": "integral-test-p-series-bars",
+  "caption": "Bars above a curve with infinite area: infinite sum. Bars below a curve with finite area: finite sum."
+ },
+ "chain": [
+  {
+   "cause": "Find f with f(n) = aₙ",
+   "effect": "a curve through the tops of the bars"
+  },
+  {
+   "cause": "f is positive, continuous and decreasing",
+   "effect": "the bars stay above or below the curve"
+  },
+  {
+   "cause": "Find the improper integral",
+   "effect": "finite or infinite"
+  },
+  {
+   "cause": "The series does the same",
+   "effect": "and the integral also bounds what is missing"
+  }
+ ],
+ "ideas": [
+  "Integral test: $\\sum f(n)$ and $\\int^\\infty f(x)\\,dx$ converge together or diverge together.",
+  "The conditions need to hold only from some place on.",
+  "$\\sum \\frac{1}{n^p}$ converges exactly for $p \\gt 1$.",
+  "The integral is not the sum.",
+  "Remainder after $n$ terms: between $\\int_{n+1}^\\infty f$ and $\\int_n^\\infty f$."
+ ],
+ "misconception": {
+  "wrong": "$\\int_1^\\infty \\frac{1}{x^2}\\,dx = 1$, so $\\sum \\frac{1}{n^2} = 1$.",
+  "right": "The first term alone is 1, so the sum is larger. (It is $\\frac{\\pi^2}{6} \\approx 1.645$.) The test tells you that there is a sum, not what it is."
+ },
+ "check": [
+  "ccl-integral-test-p-series-9",
+  "ccl-integral-test-p-series-1",
+  "ccl-integral-test-p-series-2",
+  "ccl-integral-test-p-series-3",
+  "ccl-integral-test-p-series-4",
+  "ccl-integral-test-p-series-10",
+  "ccl-integral-test-p-series-13",
+  "ccl-integral-test-p-series-15"
+ ],
+ "summary": "If f is positive, continuous and decreasing, the series of the f(n) behaves like the improper integral of f. For powers this gives the p-series rule: convergence exactly for p larger than 1. The same picture bounds the remainder, so you can say how good a partial sum is. Do not mistake the value of the integral for the sum."
+}

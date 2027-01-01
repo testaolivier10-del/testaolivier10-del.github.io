@@ -1,0 +1,203 @@
+{
+ "about": "The app pages of collegecalculus/. scripts/build-collegecalculus.mjs writes each page's shell from this file; the page's behavior is its script in collegecalculus/assets/<script>, mounted into #app. premium names the Premium feature. tools[]: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md). libs names files several tools share (assets/tools/<lib>.js, .css).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Calculus practice problems by chapter, topic or skill: limits, derivatives, integrals, graphs and applied problems, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with limits, derivatives, integrals and graphs.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Calculus chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Calculus problems in several parts, from a related rates setup to an area, a volume or a series, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition calculus flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Calculus tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your calculus mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every calculus lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "epsilon-delta-lab",
+   "kind": "simulator",
+   "name": "Epsilon-Delta Lab",
+   "title": "Epsilon-Delta Lab",
+   "topic": "epsilon-delta",
+   "blurb": "Someone names the error. You answer with a gate that keeps the curve inside.",
+   "lede": "Someone names the error. You answer with a gate that keeps the curve inside.",
+   "desc": "See the epsilon-delta definition of a limit: take an allowed error, open a gate around a, see where the curve breaks the promise, then solve problems.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz"
+   ]
+  },
+  {
+   "slug": "shells-washers-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Shells and Washers Lab",
+   "title": "Shells and Washers Lab",
+   "topic": "choosing-volume-method",
+   "blurb": "Turn one strip and build the same solid from shells or from washers.",
+   "lede": "Turn one strip and build the same solid from shells or from washers.",
+   "desc": "Drag a strip through a region, see it sweep a washer or a shell, unroll the shell, and build the same volume both ways. Then set up and solve volume integrals.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz",
+    "ccl-solid"
+   ]
+  },
+  {
+   "slug": "mixing-tank-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Mixing Tank Lab",
+   "title": "Mixing Tank Lab",
+   "topic": "mixing-cooling",
+   "blurb": "Salt flows in and salt flows out. See why the tank settles where it does.",
+   "lede": "Salt flows in and salt flows out. See why the tank settles where it does.",
+   "desc": "Run a stirred tank of salt water: compare the rate in with the rate out, watch the amount settle, then set up and solve mixing problems.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz"
+   ]
+  },
+  {
+   "slug": "slice-force-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Slice and Add Lab",
+   "title": "Slice and Add Lab",
+   "topic": "work-pumping",
+   "blurb": "Pump out a tank or hold back a lake, one level slice at a time.",
+   "lede": "Pump out a tank or hold back a lake, one level slice at a time.",
+   "desc": "Find the work to pump a tank and the force of water on a gate: drag one level slice, see its width and depth, then set up the integral.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz"
+   ]
+  },
+  {
+   "slug": "surface-slices-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Surface Slices Lab",
+   "title": "Surface Slices Lab",
+   "topic": "quadric-surfaces",
+   "blurb": "Sweep a sheet of light through a surface and read the curve it leaves.",
+   "lede": "Sweep a sheet of light through a surface and read the curve it leaves.",
+   "desc": "Hold x, y or z still and watch a surface become a circle, hyperbola or parabola: bowls, saddles, hyperboloids, cones and tubes, with practice.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz",
+    "ccl-solid"
+   ]
+  },
+  {
+   "slug": "partial-slopes-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Partial Slopes Lab",
+   "title": "Partial Slopes Lab",
+   "topic": "first-partial-derivatives",
+   "blurb": "Walk east or north over a landscape and feel its two slopes.",
+   "lede": "Walk east or north over a landscape and feel its two slopes.",
+   "desc": "See partial derivatives as two slopes at one spot: drag a hiker over a hill, read the contour map, lay a tangent plane, then practice.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz",
+    "ccl-solid"
+   ]
+  },
+  {
+   "slug": "cross-product-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Cross Product Lab",
+   "title": "Cross Product Lab",
+   "topic": "cross-product",
+   "blurb": "Stretch a cloth between two poles and see the cross product stand on it.",
+   "lede": "Stretch a cloth between two poles and see the cross product stand on it.",
+   "desc": "See the cross product in 3D: drag one vector, swap the order, compare its length with the area, and practice the right-hand rule, areas and planes.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz",
+    "ccl-solid"
+   ]
+  }
+ ]
+}

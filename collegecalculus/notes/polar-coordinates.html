@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polar coordinates — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Street maps in many cities are made of squares: so many blocks east, so many blocks north. That is how (x, y) works.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/polar-coordinates.html">
+<meta property="og:title" content="Polar coordinates — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Street maps in many cities are made of squares: so many blocks east, so many blocks north. That is how (x, y) works.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/polar-coordinates.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/polar-coordinates.html#reading",
+      "name": "Polar coordinates",
+      "url": "https://levlprep.com/collegecalculus/notes/polar-coordinates.html",
+      "description": "Street maps in many cities are made of squares: so many blocks east, so many blocks north. That is how (x, y) works.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "polar coordinates explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Parametric and polar curves",
+          "item": "https://levlprep.com/collegecalculus/chapters/parametric-polar.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Polar coordinates: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/polar-coordinates.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="polar-coordinates" data-unit="parametric-polar">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/parametric-polar.html">Parametric and polar curves</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Polar coordinates: notes</span></nav>
+<p class="issue">Chapter 19 <i></i> Topic 19.4</p>
+<h1 class="deck bk-title" id="r3Title">Polar <span>coordinates</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=polar-coordinates">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/polar-coordinates.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="polar-coordinates">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 19 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/power-taylor-series.html"><span class="bk-toc-n">18</span>Power and Taylor series</a>
+    <a class="bk-toc-chap" href="../chapters/parametric-polar.html"><span class="bk-toc-chap-n">19</span><span><b>Parametric and polar curves</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="parametric-polar"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="parametric-curves"><a href="parametric-curves.html"><span class="bk-toc-n">19.1</span>Parametric curves</a></li><li data-toc-t="parametric-calculus"><a href="parametric-calculus.html"><span class="bk-toc-n">19.2</span>Slopes and areas of parametric curves</a></li><li data-toc-t="parametric-length"><a href="parametric-length.html"><span class="bk-toc-n">19.3</span>Length and speed of parametric curves</a></li><li class="current" data-toc-t="polar-coordinates"><a href="#main" aria-current="page"><span class="bk-toc-n">19.4</span>Polar coordinates</a><div class="bk-toc-onpage"><p>On this page</p><a href="#distance-and-direction">Distance and direction</a><a href="#from-one-system-to-the-other">From one system to the other</a><a href="#equations-in-r-and">Equations in r and θ</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="polar-graphs"><a href="polar-graphs.html"><span class="bk-toc-n">19.5</span>Graphing polar curves</a></li><li data-toc-t="polar-tangents"><a href="polar-tangents.html"><span class="bk-toc-n">19.6</span>Tangents to polar curves</a></li><li data-toc-t="polar-area"><a href="polar-area.html"><span class="bk-toc-n">19.7</span>Area in polar coordinates</a></li><li data-toc-t="polar-length"><a href="polar-length.html"><span class="bk-toc-n">19.8</span>Length of polar curves</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Street maps in many cities are made of squares: so many blocks east, so many blocks north. That is how <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x, y)</annotation></semantics></math> works. But for a radar, a lawn sprinkler or the path of a planet, a center is the natural starting point. There it is easier to say how far away something is and in which direction.</p>
+
+<h2 id="distance-and-direction">Distance and direction</h2>
+<p>Fix a point, called the <b>pole</b>, and a ray from it, the <b><span class="gl" tabindex="0" data-c="pole-and-polar-axis">polar axis</span></b>. Usually the pole is the origin, and the polar axis is the positive <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis. A point then gets the <b><span class="gl" tabindex="0" data-c="polar-coordinates">polar coordinates</span></b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(r, \theta)</annotation></semantics></math>: turn from the polar axis through the angle <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> (counterclockwise if <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> is positive), then go the distance <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>. As always in calculus, angles are in radians.</p>
+<figure id="fig-grid"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-coordinates-grid"><img src="../figures/polar-coordinates-grid.svg" alt="A grid of circles and rays. The point 3, pi over 3 lies on the circle with radius 3 at the angle of 60 degrees. The point 4, 5 pi over 6 lies on the circle with radius 4 at 150 degrees. For the point minus 2, pi over 6 you turn to 30 degrees and go 2 backward, so it lies at the lower left." width="640" height="560" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The circles show r, the rays show θ. The orange point has a negative r. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>What does a negative <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> mean? Turn to <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> as before, but walk backward. So <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>,</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(-2, \frac{\pi}{6}\right)</annotation></semantics></math> is the same point as <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>2</mn><mo>,</mo><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mn>6</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(2, \frac{7\pi}{6}\right)</annotation></semantics></math>. This looks odd now. It will be useful when you draw curves, because <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> can then pass through 0 without a break.</p>
+<p>Here is a real difference to <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x, y)</annotation></semantics></math>: a point has <b>many</b> pairs of polar coordinates. You can add <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> to the angle as often as you like. You can also change the sign of <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> and add <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math>. For the pole itself, <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r = 0</annotation></semantics></math>, and any angle will do. When a question wants one answer, it says so, for example "with <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r \gt 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>θ</mi><mo>&lt;</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le \theta \lt 2\pi</annotation></semantics></math>".</p>
+
+<h2 id="from-one-system-to-the-other">From one system to the other</h2>
+<figure id="fig-tri"  class="ccl-figure"><div class="ccl-figimg" data-fig="polar-coordinates-triangle"><img src="../figures/polar-coordinates-triangle.svg" alt="A right triangle in the first quadrant. The long side from the origin to the point is r, the angle at the origin is theta. The horizontal side is x equals r cosine theta, the vertical side is r sine theta." width="640" height="442" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The usual coordinates are the two short sides of a right triangle. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>You can read the formulas from the triangle:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>,</mo><mspace width="2em"></mspace><mi>y</mi><mo>=</mo><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>,</mo><mspace width="2em"></mspace><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>,</mo><mspace width="2em"></mspace><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mfrac><mi>y</mi><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">x = r\cos\theta, \qquad y = r\sin\theta, \qquad r^2 = x^2 + y^2, \qquad \tan\theta = \frac{y}{x}</annotation></semantics></math></p>
+<p>The first two always give the right point, for each <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> and each <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math>, even for negative <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>. The way back needs care. The tangent has the same value for opposite directions, so <math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mfrac><mi>y</mi><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\tan\theta = \frac{y}{x}</annotation></semantics></math> alone leaves two possible angles. The signs of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> decide.</p>
+<div class="worked">
+<p><b>Worked problem: to polar coordinates.</b> Find <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r \gt 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> in <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>π</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[0, 2\pi)</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><msqrt><mn>3</mn></msqrt><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-2\sqrt{3}, 2)</annotation></semantics></math>.</p>
+<p><b>1. Distance:</b> <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><msqrt><mrow><mn>12</mn><mo>+</mo><mn>4</mn></mrow></msqrt><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r = \sqrt{12 + 4} = 4</annotation></semantics></math>.</p>
+<p><b>2. Quadrant:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \lt 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y \gt 0</annotation></semantics></math>, so the point is in the second quadrant.</p>
+<p><b>3. Angle:</b> <math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><msqrt><mn>3</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\tan\theta = -\frac{1}{\sqrt{3}}</annotation></semantics></math>. A calculator gives <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>π</mi><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">-\frac{\pi}{6}</annotation></semantics></math>, which is in the fourth quadrant. Add <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\theta = \frac{5\pi}{6}</annotation></semantics></math>.</p>
+<p><b>4. Check:</b> <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">4\cos\frac{5\pi}{6} = -2\sqrt{3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4\sin\frac{5\pi}{6} = 2</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="equations-in-r-and">Equations in r and θ</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="polar-equation">polar equation</span></b> connects <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math>. The simplest ones fix just one of them. <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r = 3</annotation></semantics></math> is a circle around the pole. <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mfrac><mi>π</mi><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\theta = \frac{\pi}{3}</annotation></semantics></math> is a line through the pole (a line and not a ray, since <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> may be negative). To find out what other equations mean, change them to <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>. Look for the building blocks <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r\cos\theta</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r\sin\theta</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2</annotation></semantics></math>. If they are not there yet, make them.</p>
+<div class="worked">
+<p><b>Worked problem: a hidden circle.</b> What is <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mn>4</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 2\cos\theta - 4\sin\theta</annotation></semantics></math>?</p>
+<p><b>1. Multiply by <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>−</mo><mn>4</mn><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r^2 = 2r\cos\theta - 4r\sin\theta</annotation></semantics></math>.</p>
+<p><b>2. Replace:</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">x^2 + y^2 = 2x - 4y</annotation></semantics></math>.</p>
+<p><b>3. Complete the squares:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>y</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">(x - 1)^2 + (y + 2)^2 = 5</annotation></semantics></math>.</p>
+<p>It is a circle through the origin with the center <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, -2)</annotation></semantics></math> and the radius <math class="ccl-m"><semantics><mrow><msqrt><mn>5</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{5}</annotation></semantics></math>. Multiplying by <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> could add only the pole as a new point. But the pole is already on the curve: <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r = 0</annotation></semantics></math> when <math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\tan\theta = \frac{1}{2}</annotation></semantics></math>.</p>
+</div>
+<p>The other direction is easier. Put <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r\cos\theta</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r\sin\theta</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>, then solve for <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>. The line <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">x + y = 5</annotation></semantics></math> becomes <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mn>5</mn><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo>+</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{5}{\cos\theta + \sin\theta}</annotation></semantics></math>. As you see, polar coordinates do not make everything simpler. Circles around the pole and spirals win. Most lines lose.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Curve</th><th>In <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></th><th>In <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><td>Circle around the pole</td><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2 + y^2 = a^2</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">r = a</annotation></semantics></math></td></tr>
+<tr><td>Circle through the pole, center <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, 0)</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2 + y^2 = 2ax</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>a</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 2a\cos\theta</annotation></semantics></math></td></tr>
+<tr><td>Circle through the pole, center <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, a)</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>a</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">x^2 + y^2 = 2ay</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mi>a</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 2a\sin\theta</annotation></semantics></math></td></tr>
+<tr><td>Vertical line</td><td><math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x = a</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mfrac><mi>a</mi><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">r = \frac{a}{\cos\theta}</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Trusting the <a class="gl" href="../notes/inverse-trig-functions.html" data-c="arctangent">arctangent</a>.</b> It only knows the right half of the plane. If <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \lt 0</annotation></semantics></math>, add <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.</li>
+<li><b>Dividing by <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> without a look.</b> You may lose the pole. Check whether it is still on the curve.</li>
+<li><b>Treating <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>r</mi><mo>,</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-r, \theta)</annotation></semantics></math> as a mirror image.</b> A negative <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> gives the opposite point, not the reflection in an axis.</li>
+<li><b>Reading <math class="ccl-m"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">r = 5\cos\theta</annotation></semantics></math> as a wave.</b> <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> is a distance from the pole, not a height.</li>
+<li><b>Degrees in the calculator.</b> Set it to radians.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-coordinates">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="parametric-length.html"><span>&larr; Previous topic</span><b>Length and speed of parametric curves</b></a><a class="tb-chapter-link next" href="polar-graphs.html"><span>Next topic &rarr;</span><b>Graphing polar curves</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/polar-coordinates.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:polar-coordinates">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

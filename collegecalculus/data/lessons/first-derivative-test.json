@@ -1,0 +1,75 @@
+{
+ "topic": "first-derivative-test",
+ "hook": "You climb in fog and see nothing but the ground right under your boots. It slopes up, then it is level, then it slopes down. You have just crossed a summit, and you know it without a view. A graph can be read in the same way, from its slopes.",
+ "prereq": [
+  {
+   "q": "What is a critical number of $f$?",
+   "options": [
+    "a number in the domain where $f'$ is 0 or does not exist",
+    "a number where $f$ is 0",
+    "the largest output of $f$"
+   ],
+   "correct": 0,
+   "why": "These are the places where the direction can change.",
+   "review": "extreme-values"
+  },
+  {
+   "q": "What is the derivative of $x^2e^x$?",
+   "options": [
+    "$(x^2 + 2x)e^x$",
+    "$2xe^x$",
+    "$x^2e^x + 2$"
+   ],
+   "correct": 0,
+   "why": "The product rule gives two terms with the common factor $e^x$.",
+   "review": "product-rule"
+  }
+ ],
+ "figure": {
+  "figure": "first-derivative-test-signs",
+  "caption": "Match each sign below with the piece of the curve above it. At 0 the sign is the same on both sides, and the curve does not turn."
+ },
+ "chain": [
+  {
+   "cause": "$f'$ is positive on an interval",
+   "effect": "$f$ is increasing there"
+  },
+  {
+   "cause": "$f'$ is negative on an interval",
+   "effect": "$f$ is decreasing there"
+  },
+  {
+   "cause": "$f'$ changes from + to − at a critical number",
+   "effect": "local maximum"
+  },
+  {
+   "cause": "$f'$ changes from − to +",
+   "effect": "local minimum"
+  },
+  {
+   "cause": "$f'$ keeps its sign",
+   "effect": "no local extreme value"
+  }
+ ],
+ "ideas": [
+  "Cut the number line at the critical numbers and at the gaps in the domain.",
+  "One test number in each piece gives the sign for the whole piece.",
+  "Factor $f'$: products of factors are easy to sign, sums are not.",
+  "A graph of $f'$ is read by height: above the axis means that $f$ goes up."
+ ],
+ "misconception": {
+  "wrong": "The graph of $f'$ goes down, so $f$ goes down.",
+  "right": "$f$ goes down where $f'$ is below the axis. A curve can fall and still be above it."
+ },
+ "check": [
+  "ccl-first-derivative-test-9",
+  "ccl-first-derivative-test-10",
+  "ccl-first-derivative-test-1",
+  "ccl-first-derivative-test-2",
+  "ccl-first-derivative-test-3",
+  "ccl-first-derivative-test-5",
+  "ccl-first-derivative-test-6",
+  "ccl-first-derivative-test-12"
+ ],
+ "summary": "The sign of the derivative tells you the direction of the function. Find the critical numbers, put the signs in between, and read off the turns: plus to minus is a local maximum, minus to plus is a local minimum, no change is neither."
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newton's method — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The bisection method finds a root slowly and surely. It uses the sign of the function and throws away the rest.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/newtons-method.html">
+<meta property="og:title" content="Newton's method — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The bisection method finds a root slowly and surely. It uses the sign of the function and throws away the rest.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/newtons-method.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/newtons-method.html#reading",
+      "name": "Newton's method",
+      "url": "https://levlprep.com/collegecalculus/notes/newtons-method.html",
+      "description": "The bisection method finds a root slowly and surely. It uses the sign of the function and throws away the rest.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "newton's method explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Optimization, Newton's method and antiderivatives",
+          "item": "https://levlprep.com/collegecalculus/chapters/optimization-newton.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Newton's method: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/newtons-method.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="newtons-method" data-unit="optimization-newton">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/optimization-newton.html">Optimization, Newton's method and antiderivatives</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Newton's method: notes</span></nav>
+<p class="issue">Chapter 9 <i></i> Topic 9.3</p>
+<h1 class="deck bk-title" id="r3Title">Newton's <span>method</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=newtons-method">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/newtons-method.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="newtons-method">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 9 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/graph-behavior.html"><span class="bk-toc-n">8</span>What derivatives say about a graph</a>
+    <a class="bk-toc-chap" href="../chapters/optimization-newton.html"><span class="bk-toc-chap-n">9</span><span><b>Optimization, Newton's method and antiderivatives</b><small>5 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="optimization-newton"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="optimization-geometry"><a href="optimization-geometry.html"><span class="bk-toc-n">9.1</span>Optimization problems</a></li><li data-toc-t="optimization-business-science"><a href="optimization-business-science.html"><span class="bk-toc-n">9.2</span>Optimization in business and science</a></li><li class="current" data-toc-t="newtons-method"><a href="#main" aria-current="page"><span class="bk-toc-n">9.3</span>Newton's method</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-idea">The idea</a><a href="#equations-without-algebra">Equations without algebra</a><a href="#how-it-can-go-wrong">How it can go wrong</a><a href="#finding-turns">Finding turns</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="antiderivatives"><a href="antiderivatives.html"><span class="bk-toc-n">9.4</span>Antiderivatives</a></li><li data-toc-t="initial-value-motion"><a href="initial-value-motion.html"><span class="bk-toc-n">9.5</span>Initial value problems and motion</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/definite-integral.html"><span class="bk-toc-n">10</span>The definite integral</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The <a class="gl" href="../notes/intermediate-value-theorem.html" data-c="bisection-method">bisection method</a> finds a root slowly and surely. It uses the sign of the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> and throws away the rest. If you also use the slope, you can get there in a few steps.</p>
+
+<h2 id="the-idea">The idea</h2>
+<p>You are looking for a root of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>. Take a rough guess <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math> and go to the point of the graph above it. Near this point the curve is close to its <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a>. The root of the curve is hard to find, but the root of the line is easy. Use it as the next guess and start again.</p>
+<figure id="fig-steps"  class="ccl-figure"><div class="ccl-figimg" data-fig="newtons-method-steps"><img src="../figures/newtons-method-steps.svg" alt="A rising curve crosses the axis at a root near 2.24. From the point of the curve above 5 a tangent line runs down to the axis at 3. From the point above 3 another tangent line runs down to the axis at about 2.33, close to the root." width="640" height="512" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Two steps from 5. The second one already lands close to the root. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The tangent line at <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f(x_0) + f'(x_0)(x - x_0)</annotation></semantics></math>. Set <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math> and solve for <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. The result is the formula of <b><span class="gl" tabindex="0" data-c="newtons-method">Newton's method</span></b>, which many books call the Newton-Raphson method:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}</annotation></semantics></math></p>
+<p>In words: the step is height divided by slope. If the curve is 6 units above the axis and falls with a slope of −3, you have to go 2 units to the right. Each new guess is called an <b><span class="gl" tabindex="0" data-c="newton-iterate">iterate</span></b>, and the first one, <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math>, is the <b><span class="gl" tabindex="0" data-c="starting-guess">starting guess</span></b>.</p>
+
+<div class="worked">
+<p><b>Worked problem: a square root by hand.</b> Find <math class="ccl-m"><semantics><mrow><msqrt><mn>7</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{7}</annotation></semantics></math>.</p>
+<p><b>1. Equation:</b> <math class="ccl-m"><semantics><mrow><msqrt><mn>7</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{7}</annotation></semantics></math> is the positive root of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">f(x) = x^2 - 7</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f'(x) = 2x</annotation></semantics></math>.</p>
+<p><b>2. Start:</b> <math class="ccl-m"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2^2 = 4</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">3^2 = 9</annotation></semantics></math>, so the root is between 2 and 3. Take <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x_0 = 3</annotation></semantics></math>.</p>
+<p><b>3. First step:</b> <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn><mo>−</mo><mfrac><mn>2</mn><mn>6</mn></mfrac><mo>≈</mo><mn>2.666667</mn></mrow><annotation encoding="application/x-tex">x_1 = 3 - \frac{2}{6} \approx 2.666667</annotation></semantics></math>.</p>
+<p><b>4. Second step:</b> <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_2</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2.666667</mn><mo>−</mo><mfrac><mn>0.111111</mn><mn>5.333333</mn></mfrac></mrow><annotation encoding="application/x-tex">= 2.666667 - \frac{0.111111}{5.333333}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>2.645833</mn></mrow><annotation encoding="application/x-tex">\approx 2.645833</annotation></semantics></math>.</p>
+<p><b>5. Third step:</b> <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>≈</mo><mn>2.645751</mn></mrow><annotation encoding="application/x-tex">x_3 \approx 2.645751</annotation></semantics></math>. The value to nine decimals is 2.645751311, so all six decimals are right.</p>
+</div>
+<p>Look at the errors: about 0.35, then 0.02, then 0.00008, then less than 0.00000001. The number of correct decimals roughly doubles in each step. That is typical when the slope at the root is not 0 and the start is good.</p>
+
+<h2 id="equations-without-algebra">Equations without algebra</h2>
+<p>The method shines when no formula exists. Move everything to one side, find a change of sign, and start there.</p>
+<div class="worked">
+<p><b>Worked problem: a <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a> and a line.</b> Solve <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><mn>3</mn><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x = 3 - x</annotation></semantics></math> to four decimals.</p>
+<p><b>1. One side:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>x</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(x) = \ln x + x - 3</annotation></semantics></math>, with <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f'(x) = \frac{1}{x} + 1</annotation></semantics></math>.</p>
+<p><b>2. Start:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>≈</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.307</mn></mrow><annotation encoding="application/x-tex">f(2) \approx -0.307</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>1.099</mn></mrow><annotation encoding="application/x-tex">f(3) \approx 1.099</annotation></semantics></math>. The root is between them, closer to 2. Take <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x_0 = 2</annotation></semantics></math>.</p>
+<p><b>3. First step:</b> <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mo>−</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.306853</mn></mrow><mn>1.5</mn></mfrac></mrow><annotation encoding="application/x-tex">= 2 - \frac{-0.306853}{1.5}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>2.204569</mn></mrow><annotation encoding="application/x-tex">\approx 2.204569</annotation></semantics></math>.</p>
+<p><b>4. Second step:</b> <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>≈</mo><mn>2.207939</mn></mrow><annotation encoding="application/x-tex">x_2 \approx 2.207939</annotation></semantics></math>.</p>
+<p><b>5. Third step:</b> <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>≈</mo><mn>2.207940</mn></mrow><annotation encoding="application/x-tex">x_3 \approx 2.207940</annotation></semantics></math>. The first four decimals no longer change, so <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≈</mo><mn>2.2079</mn></mrow><annotation encoding="application/x-tex">x \approx 2.2079</annotation></semantics></math>.</p>
+<p><b>6. Check:</b> <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2.20794</mn><mo>≈</mo><mn>0.79206</mn></mrow><annotation encoding="application/x-tex">\ln 2.20794 \approx 0.79206</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>−</mo><mn>2.20794</mn><mo>=</mo><mn>0.79206</mn></mrow><annotation encoding="application/x-tex">3 - 2.20794 = 0.79206</annotation></semantics></math>.</p>
+</div>
+<p>Keep all decimals of your calculator between the steps. Many calculators can do this with the answer key: store the start, type the formula once, and press enter again and again.</p>
+
+<h2 id="how-it-can-go-wrong">How it can go wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Trouble</th><th>What you see</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th>Slope 0 at a guess</th><td>division by 0</td><td>move the start a little</td></tr>
+<tr><th>Slope close to 0</th><td>a huge jump</td><td>start on the steep side of the root</td></tr>
+<tr><th>A circle</th><td>the same guesses come back</td><td>start closer to the root</td></tr>
+<tr><th>The wrong root</th><td>a correct root, but not the one you want</td><td>use a sketch and a closer start</td></tr>
+</tbody>
+</table></div>
+<figure id="fig-cycle"  class="ccl-figure"><div class="ccl-figimg" data-fig="newtons-method-cycle"><img src="../figures/newtons-method-cycle.svg" alt="The graph of x cubed minus 5x with its three roots marked. The tangent line at the point above −1 meets the axis at 1, and the tangent line at the point below 1 meets the axis at −1. The four segments form a closed loop." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> From 1 the tangent line leads to −1, and from −1 it leads back to 1. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>None of this is common when you start close to a root with a clear slope. But the method gives no promise by itself. The <a class="gl" href="../notes/intermediate-value-theorem.html" data-c="intermediate-value-theorem">intermediate value theorem</a> can tell you that a root is there, and a sketch tells you which one you are heading for.</p>
+
+<h2 id="finding-turns">Finding turns</h2>
+<p>In <a class="gl" href="../notes/optimization-geometry.html" data-c="optimization-problem">optimization</a> you need a root of a <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a>. If <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(x) = 0</annotation></semantics></math> cannot be solved by algebra, use the method on <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">g'</annotation></semantics></math>. The step is then <math class="ccl-m"><semantics><mrow><mfrac><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{g'(x_n)}{g''(x_n)}</annotation></semantics></math>. Much of the software that fits models to data uses steps of this kind or close relatives of them.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Not writing <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) = 0</annotation></semantics></math> first.</b> For <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><mn>3</mn><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x = 3 - x</annotation></semantics></math> the function is the difference of the two sides.</li>
+<li><b>Wrong sign.</b> The formula has a minus. If <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x_n)</annotation></semantics></math> is negative and the slope positive, the guess has to grow.</li>
+<li><b>Degrees.</b> With trig functions the calculator has to be in radians, or the derivative is wrong.</li>
+<li><b>Rounding in between.</b> Round once, at the end.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:newtons-method">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="optimization-business-science.html"><span>&larr; Previous topic</span><b>Optimization in business and science</b></a><a class="tb-chapter-link next" href="antiderivatives.html"><span>Next topic &rarr;</span><b>Antiderivatives</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/newtons-method.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:newtons-method">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

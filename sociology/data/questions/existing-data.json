@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "existing-data-s1": {
+   "kind": "quantitative",
+   "title": "Who has a job in picture books?",
+   "text": "Two students read 60 picture books from a library, 30 from the 1970s and 30 from the 2010s. By a written rule, they mark each adult character who is shown doing paid work.",
+   "invented": true,
+   "table": {
+    "caption": "Adults in 60 picture books (invented data for practice)",
+    "cols": [
+     "Decade",
+     "Women characters",
+     "Women shown at paid work",
+     "Men characters",
+     "Men shown at paid work"
+    ],
+    "rows": [
+     [
+      "1970s",
+      "50",
+      "8",
+      "80",
+      "44"
+     ],
+     [
+      "2010s",
+      "72",
+      "36",
+      "75",
+      "42"
+     ]
+    ]
+   }
+  },
+  "existing-data-s2": {
+   "kind": "quantitative",
+   "title": "Farmers and library loans",
+   "text": "A county office publishes library loans for two districts. A student gets permission to look at the cards and finds out who the borrowers are.",
+   "invented": true,
+   "table": {
+    "caption": "Library loans in two districts (invented data for practice)",
+    "cols": [
+     "",
+     "Hill district",
+     "River district"
+    ],
+    "rows": [
+     [
+      "Farmers, share of adults",
+      "20%",
+      "60%"
+     ],
+     [
+      "Loans a year, average farmer",
+      "2",
+      "8"
+     ],
+     [
+      "Loans a year, average other adult",
+      "5",
+      "12"
+     ]
+    ]
+   }
+  },
+  "existing-data-s3": {
+   "kind": "text",
+   "title": "What the shopping card knows",
+   "text": "Read this account.",
+   "source": "Invented passage for practice",
+   "passage": "A supermarket chain gives a researcher ten years of data from its loyalty card: every purchase by two million cardholders, with names removed. She finds that sales of candles, board games and yeast all jumped in March 2020 and stayed high for a year. \"Families rediscovered evenings at home,\" writes a columnist. The researcher is more careful. Cardholders are older than the average customer. The chain has no shops in the north of the country. In 2019 it changed the card so that points were given for baking goods."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-existing-data-1",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is an example of using secondary data?",
+   "options": [
+    "Interviewing twelve bakers about their working day",
+    "Studying old census tables to see how households changed",
+    "Handing out a survey at a train station in the morning rush",
+    "Joining a rowing club and taking notes on its members"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Secondary does not mean second best. It means second use.",
+    "options": [
+     "These data are new. The researcher collects them.",
+     "Right: someone else collected the tables, for another purpose.",
+     "The researcher is the first to collect these answers.",
+     "That is fieldwork, which makes new data."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-2",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the books from the 1970s, what percent of women characters were shown at paid work?",
+   "stimulus": "existing-data-s1",
+   "why": {
+    "correct": "$\\frac{8}{50} = 0.16$, or 16%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        52
+       ]
+      },
+      "why": "You divided by all characters at work. The question is about women characters, 50."
+     },
+     {
+      "value": 8,
+      "why": "That is the count of women at work. Divide it by the 50 women characters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-3",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did that share rise by the 2010s?",
+   "stimulus": "existing-data-s1",
+   "why": {
+    "correct": "$\\frac{36}{72} = 50\\%$, and $50 - 16 = 34$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        36,
+        72
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        8,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "You subtracted the counts, 36 and 8. The number of women characters changed too, so use percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-4",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The students first disagreed about a mother who sells jam at a market stall. What should they do?",
+   "stimulus": "existing-data-s1",
+   "options": [
+    "Leave the jam seller out, because she is hard to classify",
+    "Let each student decide, since both have good judgment",
+    "Add a rule on selling from home or a stall, then recheck every book",
+    "Mark her as working, because that helps the main finding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A clear coding scheme lets a third person get the same counts.",
+    "options": [
+     "Dropping hard cases can hide a pattern, and it is not a rule.",
+     "Then the counts would depend on who read which book.",
+     "Right: the rule must treat all such cases alike, in both decades.",
+     "The finding must come out of the rule, not shape it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-5",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can the students conclude?",
+   "stimulus": "existing-data-s1",
+   "options": [
+    "More mothers read to their children in the 2010s",
+    "These library books show more women at work than before",
+    "Children in the 2010s came to believe that women should work",
+    "The books caused more women to take paid jobs between 1970 and 2010"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To learn how readers respond, you have to ask or watch readers.",
+    "options": [
+     "The books say nothing about who reads them.",
+     "Right: that is what they counted, in books on one library's shelves.",
+     "Content analysis shows what is in the books. It does not show what readers think.",
+     "Books may follow changes in society. The counts cannot say which came first."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-6",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Of all the characters shown at paid work in the books from the 2010s, what percent are women? Round to the nearest whole percent.",
+   "stimulus": "existing-data-s1",
+   "why": {
+    "correct": "There are 36 women and 42 men at work, 78 in all: $\\frac{36}{78} = 46\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      78
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the share of women characters who work. Here the whole is all characters at work, 78."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-7",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average number of loans a year for all adults in the Hill district?",
+   "stimulus": "existing-data-s2",
+   "why": {
+    "correct": "$0.2 \\times 2 + 0.8 \\times 5 = 0.4 + 4.0 = 4.4$ loans."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "That is the plain average of 2 and 5. There are four times as many other adults as farmers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-8",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average for all adults in the River district?",
+   "stimulus": "existing-data-s2",
+   "why": {
+    "correct": "$0.6 \\times 8 + 0.4 \\times 12 = 4.8 + 4.8 = 9.6$ loans."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the plain average of 8 and 12. Weight each by its share of adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-9",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper sees only the district averages and writes, \"Farmers are the keenest readers.\" What went wrong?",
+   "stimulus": "existing-data-s2",
+   "options": [
+    "It used figures that were added up in the wrong way",
+    "It drew a conclusion about persons from figures for districts",
+    "It compared two districts when it should have used one",
+    "It forgot that River has more farmers than Hill does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the ecological fallacy. The River district may simply have a better library.",
+    "options": [
+     "The averages, 4.4 and 9.6, are right. The step from district to farmer is not.",
+     "Right: within each district, farmers borrow less than other adults do.",
+     "Comparing districts is fine. The claim was about farmers, though.",
+     "The paper relied on just that fact."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-10",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which fact makes it hard to compare yeast sales before and after 2019?",
+   "stimulus": "existing-data-s3",
+   "options": [
+    "The chain began to give points for baking goods",
+    "Cardholders are older than the average customer",
+    "The chain has no shops in the north of the country",
+    "The names of the cardholders were removed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask how the numbers were made, and whether that changed.",
+    "options": [
+     "Right: the way the data are made changed, so sales could rise for that reason.",
+     "That is true in each year, so it does not explain a jump.",
+     "That limits which people are covered. It did not change in 2019.",
+     "That protects people. It does not change the sums."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-11",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With two million people in the data, why is the researcher still careful?",
+   "stimulus": "existing-data-s3",
+   "options": [
+    "Two million is too many people to analyze with care",
+    "A purchase tells you nothing about how people live",
+    "Two million is a small share of the country, so the margin of error is huge",
+    "Two million cardholders can still differ from everyone else"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Big does not mean complete.",
+    "options": [
+     "Computers handle that easily.",
+     "It tells you something, though not why they bought it.",
+     "Chance error would be tiny. The trouble is who is covered.",
+     "Right: a large convenience sample has the same weakness as a small one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-12",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would best test the columnist's idea about evenings at home?",
+   "stimulus": "existing-data-s3",
+   "options": [
+    "A longer list of products that sold well in 2020",
+    "The same card data from a second supermarket chain",
+    "Time diaries kept by a random sample in 2019 and in 2020",
+    "A count of columns that say families are closer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Match the evidence to the claim.",
+    "options": [
+     "That adds more purchases, not evenings.",
+     "It could confirm the sales. It still would not show what people did.",
+     "Right: they record what people did with their evenings, before and after.",
+     "That measures what is written, not what happened at home."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-13",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one year a survey finds that 70% of people over 65 attend religious services and 30% of people under 30 do. \"So people become more religious as they age.\" What is the flaw?",
+   "options": [
+    "The survey should have asked about age in months",
+    "Older and younger people also grew up in different times",
+    "Seventy and thirty add up to a hundred, so nothing can be compared",
+    "Older people were easier to reach, so the first figure is false"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To see people change, follow the same people.",
+    "options": [
+     "More exact ages would not solve the problem.",
+     "Right: a cross-sectional study cannot separate growing older from being born earlier.",
+     "They are shares of two different groups. Their sum means nothing.",
+     "That might shift it a little. The main trouble lies in the conclusion."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-14",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which design would show whether the same people become more religious with age?",
+   "options": [
+    "A panel study that asks the same people every five years",
+    "A new sample of adults, drawn again each fifth year",
+    "A content analysis of sermons over fifty years",
+    "A single survey with twice as many people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both of the repeated designs are longitudinal. The panel follows persons.",
+    "options": [
+     "Right: each person is compared with their own earlier answers.",
+     "That shows how the population changes. It cannot show how a person does.",
+     "That shows what was preached, not who came to believe.",
+     "It is still one moment in time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-15",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "From August 2011 to September 2013, a system that guessed flu levels from web searches was too high in 100 of 108 weeks. In what percent of weeks was it too high?",
+   "why": {
+    "correct": "$\\frac{100}{108} = 0.926$, or about 93%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      100,
+      108
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number of weeks in which it was not too high."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-16",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which limits come with using existing data? Select all that apply.",
+   "options": [
+    "The categories may not match your question",
+    "Some people or events were never recorded",
+    "The people studied change their behavior because they see the researcher",
+    "The material costs more to use than a new survey of the same size"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "You inherit someone else's decisions along with the data.",
+    "options": [
+     "Right: an office counts what it needs, in its own way.",
+     "Right: records leave out whatever nobody reported.",
+     "Not right: old records cannot react to a new reader. That is one of their advantages.",
+     "Not right: it is usually far cheaper, which is a main reason to use it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-existing-data-17",
+   "unit": "sociology-research",
+   "topic": "existing-data",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A scholar asks why two neighboring countries built very different pension systems. She reads parliament debates, union papers and budgets from 1880 to 1950. What is she doing?",
+   "options": [
+    "A field experiment on pensions",
+    "Historical-comparative research",
+    "Participant observation in two parliaments",
+    "A panel study of pensioners"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With few cases and a long view, the aim is to explain why paths split.",
+    "options": [
+     "Nothing is assigned or changed by the researcher.",
+     "Right: she compares cases over a long period through documents.",
+     "She was not there. The debates took place long before.",
+     "She does not follow the same persons over time."
+    ]
+   }
+  }
+ ]
+}

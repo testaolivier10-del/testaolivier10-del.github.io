@@ -1,0 +1,26 @@
+/* Sweep for the Visual Field Lab (docs/tools-v2-visual-field-lab-brief.md): see ips-sweep-lib.mjs for how to run it. Real drags of the candle and the boot to
+   both ends, every case, eye, cut and switch, keys; while the light is on its way the line gives no verdict; the picture holds nothing of the answer before
+   Check; one wrong and one right answer to every kind of problem. */
+import { sweep } from './ips-sweep-lib.mjs';
+const CTL = '.vf-row button, .vf-cut, .vf-eye', ON = '.vf-cut, .vf-eye, .tk2-knob';
+await sweep('visual-field-lab', async ({ p, tag, ok, open, box, wait, shot, answer, reduced }) => {
+  const st = () => p.evaluate(() => JSON.parse(JSON.stringify(__vf.S.st))), line = () => p.textContent('.vf-why');
+  const land = async at => { if (!reduced && !(await p.evaluate(() => __vf.arrived()))) ok(/on its way/.test(await line()), `${tag} ${at}: a verdict before the light arrives: ${await line()}`); for (let i = 0; i < 40 && !(await p.evaluate(() => __vf.arrived())); i++) await p.waitForTimeout(150); await p.waitForTimeout(60);
+    const o = await p.evaluate(() => ({ want: IpsMath.visualFieldLab.sentence(__vf.S.st).replace(/\[\[\w+\|([^\]]+)\]\]/g, '$1'), is: document.querySelector('.vf-why').textContent.trim() })); ok(o.is.includes(o.want), `${tag} ${at}: the line says "${o.is}", the state is "${o.want}"`); };
+  const carry = async (n, a) => { const k = (await p.$$('.tk2-knob'))[n]; await k.scrollIntoViewIfNeeded(); const r = await k.boundingBox(), z = await p.evaluate(a => { const r = document.querySelector('.vf-cv').getBoundingClientRect(), q = __vf.arc(a); return [r.x + q[0], r.y + q[1]]; }, a), x = r.x + r.width / 2, y = r.y + r.height / 2; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 10; i++) await p.mouse.move(x + (z[0] - x) * i / 10, y + (z[1] - y) * i / 10); await p.mouse.up(); };
+  await open(); await box('start', '.vf-stage', CTL); await box('on the picture', '.vf-scene', ON); await land('start'); await shot('start');
+  for (const a of [-88, 88, 40, 0, -75, -30]) { await carry(0, a); ok(Math.abs((await st()).a - a) <= 3, `${tag}: carried to ${a}, stands at ${(await st()).a}`); await land(`candle ${a}`); }
+  for (let i = 1; i <= 6; i++) { await p.click(`.vf-b:nth-child(${i})`); ok(await p.getAttribute(`.vf-b:nth-child(${i})`, 'aria-pressed') === 'true', `${tag}: case ${i} is not marked`); await land(`case ${i}`); await box(`case ${i}`, '.vf-scene', ON); await shot('case' + i); }
+  await carry(1, 70); ok(Math.abs((await st()).b - 70) <= 3, `${tag}: the boot`); await carry(1, -60); await land('both on the left'); await p.click('.vf-t:nth-child(1)'); ok((await st()).b === null, `${tag}: the boot stays`);
+  await p.click('.vf-b:nth-child(5)'); await carry(0, -40); await p.click('.vf-t:nth-child(2)'); await land('eyes free'); await shot('free'); ok(/no longer shows/.test(await line()), `${tag}: free eyes`); await p.click('.vf-t:nth-child(2)');
+  await p.click('.vf-b:nth-child(1)'); for (const e of await p.$$('.vf-eye')) await e.click(); ok((await st()).cover.L && (await st()).cover.R, `${tag}: covers`); await land('both covered'); await shot('dark'); for (const e of await p.$$('.vf-eye')) await e.click();
+  for (const c of await p.$$('.vf-cut')) { await c.click(); await p.waitForTimeout(80); } ok(Object.values((await st()).cut).filter(Boolean).length === 4, `${tag}: four cuts`); await land('all cut'); for (const c of await p.$$('.vf-cut')) await c.click();
+  await p.focus('.tk2-knob'); await p.keyboard.press('End'); ok((await st()).a === 88, `${tag}: End`); await p.keyboard.press('ArrowLeft'); ok((await st()).a === 86, `${tag}: arrow`); await p.keyboard.press('Home'); ok((await st()).a === -88, `${tag}: Home`); await land('keys');
+  for (const t of ['hemi', 'eyes', 'says', 'cut', 'look', 'set']) for (const seed of [4242, 777, 31]) {
+    await open(`?seed=${seed}&type=${t}`); await box(t, '.vf-scene', ON); const q = await p.evaluate(() => JSON.parse(JSON.stringify(__vf.S.q.p))); if (seed === 4242) await shot(t); const lab = await p.getAttribute('.vf-cv', 'aria-label'); ok(!/hemisphere/.test(lab), `${tag} ${t}: the label tells the answer: ${lab}`);
+    if (t === 'set') { await p.click('.vf-check'); ok((await p.textContent('.vf-msg')).length > 12, `${tag} set: no word`); await p.evaluate(() => document.querySelector('.vf-msg').textContent = ''); await carry(0, q.sol.a); for (const [i, e] of ['L', 'R'].entries()) if ((await st()).cover[e] !== q.sol.cover[e]) await (await p.$$('.vf-eye'))[i].click(); for (const [i, c] of ['nerveL', 'cross', 'pathR', 'bridge'].entries()) if ((await st()).cut[c] !== q.sol.cut[c]) await (await p.$$('.vf-cut'))[i].click(); await p.click('.vf-check'); }
+    else await answer('vf', q, `${t} ${seed}`);
+    await wait(300); ok(/Right/.test(await p.textContent('.vf-msg')), `${tag} ${t} ${seed}: the right answer is not taken`); for (let i = 0; i < 40 && !(await p.evaluate(() => __vf.arrived())); i++) await p.waitForTimeout(150); ok(await p.evaluate(() => __vf.arrived()), `${tag} ${t}: the light does not arrive`); if (seed === 4242) { await wait(1200); await shot(t + '-done'); }
+  }
+  await open('#quiz'); await p.click('text=Explore'); await p.waitForTimeout(300); ok(await p.isVisible('.vf-pre'), `${tag}: the way back`);
+});

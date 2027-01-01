@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "vegetarian-diets-s1": {
+   "kind": "quantitative",
+   "title": "Five people at a potluck",
+   "text": "The table shows what each of them eats at home.",
+   "invented": true,
+   "table": {
+    "caption": "What five people eat (invented data for practice)",
+    "cols": [
+     "Person",
+     "Meat, poultry",
+     "Fish",
+     "Dairy",
+     "Eggs"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "no",
+      "no",
+      "yes",
+      "yes"
+     ],
+     [
+      "Kofi",
+      "no",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "Lena",
+      "no",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Omar",
+      "about twice a month",
+      "sometimes",
+      "yes",
+      "yes"
+     ],
+     [
+      "Priya",
+      "no",
+      "no",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  },
+  "vegetarian-diets-s2": {
+   "kind": "quantitative",
+   "title": "Two days of eating",
+   "text": "Two invented adults of the same size each write down a typical day. Both are men of 40.",
+   "invented": true,
+   "table": {
+    "caption": "Five nutrients in two days (invented data for practice)",
+    "cols": [
+     "Nutrient",
+     "Vegan day",
+     "Mixed day",
+     "RDA or AI"
+    ],
+    "rows": [
+     [
+      "Protein (g)",
+      "71",
+      "98",
+      "60"
+     ],
+     [
+      "Fiber (g)",
+      "46",
+      "19",
+      "38"
+     ],
+     [
+      "Vitamin B12 (mcg)",
+      "0.3",
+      "5.1",
+      "2.4"
+     ],
+     [
+      "Calcium (mg)",
+      "690",
+      "1,020",
+      "1,000"
+     ],
+     [
+      "Iron (mg)",
+      "19",
+      "15",
+      "8"
+     ]
+    ]
+   }
+  },
+  "vegetarian-diets-s3": {
+   "kind": "quantitative",
+   "title": "Vegetarians in a long study",
+   "text": "Researchers follow 25,000 adults for twelve years and count new cases of heart disease. The first number compares the groups as they are. The second takes smoking, body weight and exercise into account.",
+   "invented": true,
+   "table": {
+    "caption": "Heart disease in two groups (invented data for practice)",
+    "cols": [
+     "",
+     "Vegetarians",
+     "Others"
+    ],
+    "rows": [
+     [
+      "People",
+      "5,000",
+      "20,000"
+     ],
+     [
+      "New cases of heart disease",
+      "150",
+      "1,000"
+     ],
+     [
+      "Smokers",
+      "4%",
+      "16%"
+     ],
+     [
+      "Risk ratio after adjusting",
+      "0.78",
+      "1.00"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-vegetarian-diets-1",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which foods does a lacto-ovo-vegetarian eat besides plant foods?",
+   "options": [
+    "Dairy and eggs",
+    "Fish and dairy",
+    "Eggs and poultry",
+    "Nothing from animals, neither milk nor eggs nor fish"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The parts of the word name what stays in.",
+    "options": [
+     "Right: \"lacto\" stands for milk and \"ovo\" for egg.",
+     "Fish would make it a pescatarian pattern.",
+     "Poultry is meat.",
+     "That is the vegan pattern."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-2",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who fits the word \"pescatarian\"?",
+   "stimulus": "vegetarian-diets-s1",
+   "options": [
+    "Kofi",
+    "Lena",
+    "Omar",
+    "Priya, who eats dairy and no eggs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the row and not the name: many people use the words loosely.",
+    "options": [
+     "This is the vegan row.",
+     "Right: fish yes, meat and poultry no.",
+     "A little meat makes the pattern flexitarian.",
+     "Without fish this is a lacto-vegetarian pattern."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-3",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You bring a dish that all five can eat. Which one works?",
+   "stimulus": "vegetarian-diets-s1",
+   "options": [
+    "Omelet with spinach",
+    "Lentil soup with yogurt on top",
+    "Tuna salad with beans",
+    "Chickpea stew with rice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The strictest row decides.",
+    "options": [
+     "Two of the five eat no eggs.",
+     "One of them eats no dairy.",
+     "Three of them eat no fish.",
+     "Right: it holds nothing from animals."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-4",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For whom is a lack of vitamin B12 most likely if they take no supplement and eat no foods with added B12?",
+   "stimulus": "vegetarian-diets-s1",
+   "options": [
+    "Ines",
+    "Lena",
+    "Kofi",
+    "Omar, since meat is eaten twice a month"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The body stores B12 for years, so the lack shows late.",
+    "options": [
+     "Milk and eggs bring some.",
+     "Fish is a rich source.",
+     "Right: plants do not bring a reliable amount.",
+     "Dairy, eggs and some fish add to that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-5",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the RDA for vitamin B12 does the vegan day bring?",
+   "stimulus": "vegetarian-diets-s2",
+   "why": {
+    "correct": "$\\frac{0.3}{2.4} \\times 100 = 12.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.3,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.3,
+        5.1
+       ]
+      },
+      "why": "Compare with the RDA, not with the other day."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2.4,
+        0.3
+       ]
+      },
+      "why": "That is the gap in micrograms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-6",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Iron from plants is absorbed less well. The DRI panel therefore puts the need of vegetarians at 1.8 times the RDA. How many milligrams is that for the person with the vegan day?",
+   "stimulus": "vegetarian-diets-s2",
+   "why": {
+    "correct": "$1.8 \\times 8 = 14.4$ mg. The day brings 19 mg, so it is still above."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.8,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        1.8
+       ]
+      },
+      "why": "The need goes up, so multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.8,
+        19
+       ]
+      },
+      "why": "Raise the need, not the intake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-7",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which fair summary fits both days?",
+   "stimulus": "vegetarian-diets-s2",
+   "options": [
+    "The vegan day lacks protein, and the mixed day is complete",
+    "Each day has a gap: B12 and calcium in one, fiber in the other",
+    "The mixed day is better in each row",
+    "The vegan day is short of iron, since plants have hardly any"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Any pattern can be planned well or badly.",
+    "options": [
+     "71 g is above 60 g, and the mixed day is short of fiber.",
+     "Right: the gaps differ, and each can be closed.",
+     "Look at fiber and iron.",
+     "19 mg is well above even the raised need."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-8",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio before adjusting, vegetarians compared with others?",
+   "stimulus": "vegetarian-diets-s3",
+   "why": {
+    "correct": "$\\frac{150}{5000} = 0.03$ and $\\frac{1000}{20000} = 0.05$. The ratio is $\\frac{0.03}{0.05} = 0.60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      150,
+      5000,
+      1000,
+      20000
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        150,
+        1000
+       ]
+      },
+      "why": "The groups differ in size. Work out the risk in each one first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.05,
+        0.03
+       ]
+      },
+      "why": "The vegetarians go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-9",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the ratio move from 0.60 to 0.78 after adjusting?",
+   "stimulus": "vegetarian-diets-s3",
+   "options": [
+    "Some vegetarians began to eat meat",
+    "The first number was a mistake in arithmetic",
+    "Part of the gap came from other habits",
+    "Adjusting removes people who fell ill from the count of both groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the healthy user effect at work.",
+    "options": [
+     "That may happen, but adjusting for smoking does not correct it.",
+     "It is right as a plain comparison.",
+     "Right: fewer of the vegetarians smoke, for example.",
+     "Adjusting does not drop the cases."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-10",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What may one conclude?",
+   "stimulus": "vegetarian-diets-s3",
+   "options": [
+    "Vegetarian patterns go along with less heart disease here, and other habits may still explain a part",
+    "Meat causes 40% of heart disease",
+    "A vegetarian who smokes is protected",
+    "Diet does not matter, since adjusting made the gap smaller"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trials that measure LDL cholesterol point the same way, and that makes the finding stronger.",
+    "options": [
+     "Right: adjusting deals with what was measured. Other differences can remain.",
+     "The study compares groups. It does not show the share due to meat.",
+     "The average for a group does not cancel the harm of smoking.",
+     "A gap of 22% is left."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-11",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Fill the gap",
+   "why": {
+    "correct": "Fish get these fatty acids from algae too."
+   },
+   "specific": {
+    "frame": "The vitamin that vegans need from a supplement or from foods with added vitamin is ___. Beans, tofu and lentils are good sources of ___. Algae can supply ___, which others get from fish.",
+    "slots": {
+     "a": {
+      "label": "Vitamin",
+      "options": [
+       "vitamin B12",
+       "vitamin C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fruit and vegetables bring plenty of it."
+      }
+     },
+     "b": {
+      "label": "From beans",
+      "options": [
+       "protein",
+       "cholesterol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plants hold practically none."
+      }
+     },
+     "c": {
+      "label": "From algae",
+      "options": [
+       "EPA and DHA",
+       "lactose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the sugar in milk."
+      }
+     }
+    },
+    "model": "The vitamin that vegans need from a supplement or from foods with added vitamin is vitamin B12. Beans, tofu and lentils are good sources of protein. Algae can supply EPA and DHA, which others get from fish."
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-12",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented vegan of 64 kg follows advice to plan for 1.0 g of protein per kg, since plant protein is digested a little less well. Breakfast and lunch bring 38 g. Write the setup for the grams still to come that day. Then give the number.",
+   "why": {
+    "correct": "$64 \\times 1.0 = 64$ g, and $64 - 38 = 26$ g, about what a cup of tofu brings."
+   },
+   "setup": {
+    "answer": "64 * 1.0 - 38",
+    "mistakes": [
+     {
+      "expr": "64 * 0.8 - 38",
+      "why": "That uses the RDA. This plan has 1.0 g per kg."
+     },
+     {
+      "expr": "64 * 1.0 + 38",
+      "why": "What has been eaten is taken off."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       64,
+       38
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-13",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which foods are good sources of protein in a vegan pattern? Select all that apply.",
+   "options": [
+    "Olive oil",
+    "Tofu",
+    "Black beans",
+    "Apples"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Beans, soy, nuts, seeds and whole grains do the work together.",
+    "options": [
+     "Not right: it is pure fat.",
+     "Right: it is made from soybeans and has a complete protein.",
+     "Right: about 15 g in a cup, with plenty of lysine.",
+     "Not right: an apple has less than 1 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-14",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A frozen meal says \"100% plant-based\". What does that tell you for certain? Select all that apply.",
+   "options": [
+    "It is low in salt",
+    "It is low in saturated fat",
+    "It has as much protein as meat",
+    "It is made from plants"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The nutrition label answers the rest.",
+    "options": [
+     "Not right: many such products are salty.",
+     "Not right: coconut oil is a plant oil, and it is common in them.",
+     "Not right: some do and some have very little.",
+     "Right: and that is all."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-15",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented burger made from pea protein has 260 kcal, 19 g of protein and 14 g of fat, 5 g of it saturated. What percent of its energy is saturated fat?",
+   "why": {
+    "correct": "$5 \\times 9 = 45$ kcal, and $\\frac{45}{260} \\times 100 = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      5,
+      9,
+      260
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        14,
+        9,
+        260
+       ]
+      },
+      "why": "That is all the fat. Use the 5 g that are saturated."
+     },
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        5,
+        4,
+        260
+       ]
+      },
+      "why": "Fat gives 9 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-16",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A vegan adult feels well after two years without any source of vitamin B12. What is the best reading?",
+   "options": [
+    "The body has learned to make B12",
+    "Stores in the liver may be running down without a sign",
+    "Plant foods bring enough B12 after all",
+    "B12 is needed in childhood and is of little use to a grown person"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feeling well is not a test of a vitamin that is stored for so long.",
+    "options": [
+     "No plant or animal can. Bacteria make it.",
+     "Right: they can last for years, and a blood test shows the lack earlier than the nerves do.",
+     "They bring no reliable amount.",
+     "Adults need it for blood and nerves."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vegetarian-diets-17",
+   "unit": "protein",
+   "topic": "vegetarian-diets",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A friend switches to a vegan pattern by leaving out meat, fish, eggs and dairy, and eats more pasta and bread in their place. Which addition would help most?",
+   "options": [
+    "More fruit juice",
+    "More olive oil on the pasta",
+    "Beans or tofu, fortified soy milk and a source of B12",
+    "Nothing, since grains hold the essential amino acids that a person needs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Replacing works better than removing.",
+    "options": [
+     "It has vitamin C, but hardly any protein and no B12.",
+     "That adds energy and no protein.",
+     "Right: these cover protein, lysine, calcium and B12.",
+     "They are low in lysine, and protein is not the only point."
+    ]
+   }
+  }
+ ]
+}

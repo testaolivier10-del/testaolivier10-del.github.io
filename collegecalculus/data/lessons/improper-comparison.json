@@ -1,0 +1,71 @@
+{
+ "topic": "improper-comparison",
+ "hook": "You do not have to weigh an elephant to know that it is heavier than a horse. In the same way you can find out whether an endless area is finite without computing it. You hold the function next to one that you know. For many functions this is the only way, since they have no antiderivative you could write down.",
+ "prereq": [
+  {
+   "q": "Which of these converges?",
+   "options": [
+    "$\\int_1^\\infty \\frac{1}{x^{3/2}}\\,dx$",
+    "$\\int_1^\\infty \\frac{1}{x}\\,dx$",
+    "$\\int_1^\\infty \\frac{1}{\\sqrt{x}}\\,dx$"
+   ],
+   "correct": 0,
+   "why": "From 1 to infinity you need an exponent above 1.",
+   "review": "improper-infinite-interval"
+  },
+  {
+   "q": "$0 \\le f(x) \\le g(x)$ on $[2, 5]$. What follows?",
+   "options": [
+    "$\\int_2^5 f(x)\\,dx \\le \\int_2^5 g(x)\\,dx$",
+    "$f'(x) \\le g'(x)$",
+    "$f(2) \\le g(5)$"
+   ],
+   "correct": 0,
+   "why": "The lower graph has the smaller area.",
+   "review": "integral-properties"
+  }
+ ],
+ "figure": {
+  "figure": "improper-comparison-ceiling-floor",
+  "caption": "A ceiling with a finite area proves that an integral converges. A floor with an infinite area proves that it diverges."
+ },
+ "chain": [
+  {
+   "cause": "Look at the function for large x",
+   "effect": "drop the terms that hardly count"
+  },
+  {
+   "cause": "You get a guess: a power or an exponential",
+   "effect": "you know whether its integral converges"
+  },
+  {
+   "cause": "Find an inequality or the limit of the quotient",
+   "effect": "the guess is proved"
+  },
+  {
+   "cause": "The ceiling has a finite area",
+   "effect": "the integral converges, and you have an upper bound"
+  }
+ ],
+ "ideas": [
+  "If $0 \\le f \\le g$: $\\int g$ converges $\\Rightarrow$ $\\int f$ converges. $\\int f$ diverges $\\Rightarrow$ $\\int g$ diverges.",
+  "The other two directions tell you nothing.",
+  "If $\\frac{f(x)}{g(x)}$ tends to a positive number, both integrals behave alike.",
+  "A bound for the tail tells you where a computer may stop."
+ ],
+ "misconception": {
+  "wrong": "My function is smaller than one whose integral diverges, so mine converges.",
+  "right": "Under an infinite area there is room for finite and for infinite ones. $\\frac{1}{2x}$ is smaller than $\\frac{1}{x}$, and both diverge. You need a ceiling with a finite area."
+ },
+ "check": [
+  "ccl-improper-comparison-9",
+  "ccl-improper-comparison-5",
+  "ccl-improper-comparison-6",
+  "ccl-improper-comparison-7",
+  "ccl-improper-comparison-8",
+  "ccl-improper-comparison-10",
+  "ccl-improper-comparison-12",
+  "ccl-improper-comparison-14"
+ ],
+ "summary": "To decide whether an improper integral converges, compare it with a power or an exponential. A ceiling with a finite area means that it converges, a floor with an infinite area that it diverges. If the inequality is awkward, take the limit of the quotient. The same ceilings tell you how small the tail is."
+}

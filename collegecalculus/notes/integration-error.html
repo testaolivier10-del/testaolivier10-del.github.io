@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Error in numerical integration — Calculus Notes | LevlPrep</title>
+<meta name="description" content="You have an estimate of 4.857 for an integral that has no formula. How many of these digits can you trust?">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/integration-error.html">
+<meta property="og:title" content="Error in numerical integration — Calculus Notes | LevlPrep">
+<meta property="og:description" content="You have an estimate of 4.857 for an integral that has no formula. How many of these digits can you trust?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/integration-error.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/integration-error.html#reading",
+      "name": "Error in numerical integration",
+      "url": "https://levlprep.com/collegecalculus/notes/integration-error.html",
+      "description": "You have an estimate of 4.857 for an integral that has no formula. How many of these digits can you trust?",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "error in numerical integration explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Numerical integrals, improper integrals and probability",
+          "item": "https://levlprep.com/collegecalculus/chapters/numerical-improper.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Error in numerical integration: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/integration-error.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="integration-error" data-unit="numerical-improper">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/numerical-improper.html">Numerical integrals, improper integrals and probability</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Error in numerical integration: notes</span></nav>
+<p class="issue">Chapter 14 <i></i> Topic 14.3</p>
+<h1 class="deck bk-title" id="r3Title">Error <span>in numerical integration</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=integration-error">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/integration-error.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="integration-error">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 14 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/integration-techniques.html"><span class="bk-toc-n">13</span>Techniques of integration</a>
+    <a class="bk-toc-chap" href="../chapters/numerical-improper.html"><span class="bk-toc-chap-n">14</span><span><b>Numerical integrals, improper integrals and probability</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="numerical-improper"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="trapezoid-midpoint"><a href="trapezoid-midpoint.html"><span class="bk-toc-n">14.1</span>The midpoint and trapezoidal rules</a></li><li data-toc-t="simpsons-rule"><a href="simpsons-rule.html"><span class="bk-toc-n">14.2</span>Simpson's rule</a></li><li class="current" data-toc-t="integration-error"><a href="#main" aria-current="page"><span class="bk-toc-n">14.3</span>Error in numerical integration</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-makes-the-error-large-or">What makes the error large or small</a><a href="#choosing-k">Choosing K</a><a href="#how-many-strips-do-i-need">How many strips do I need?</a><a href="#what-doubling-does">What doubling does</a><a href="#when-the-bounds-fail">When the bounds fail</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="improper-infinite-interval"><a href="improper-infinite-interval.html"><span class="bk-toc-n">14.4</span>Improper integrals on infinite intervals</a></li><li data-toc-t="improper-discontinuity"><a href="improper-discontinuity.html"><span class="bk-toc-n">14.5</span>Improper integrals with discontinuities</a></li><li data-toc-t="improper-comparison"><a href="improper-comparison.html"><span class="bk-toc-n">14.6</span>Comparing improper integrals</a></li><li data-toc-t="probability-density"><a href="probability-density.html"><span class="bk-toc-n">14.7</span>Probability density functions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/differential-equations.html"><span class="bk-toc-n">15</span>First differential equations</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You have an estimate of 4.857 for an integral that has no formula. How many of these digits can you trust? You cannot compare with the exact value, because you do not have it. But you know the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>, and the function tells you how strongly its graph bends. That is enough for a ceiling.</p>
+
+<h2 id="what-makes-the-error-large-or">What makes the error large or small</h2>
+<p>By the error we mean the estimate minus the exact value. For chords, three things matter:</p>
+<ul>
+<li><b>The bend.</b> For a straight graph the <a class="gl" href="../notes/trapezoid-midpoint.html" data-c="trapezoidal-rule">trapezoidal rule</a> is exact. The more the graph bends, the more the chord misses. The bend is measured by <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math>.</li>
+<li><b>The length of the interval.</b> A longer interval leaves more room for misses.</li>
+<li><b>The number of strips.</b> More strips, smaller misses.</li>
+</ul>
+<p>The exact statement is this. Suppose <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> is <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">|f''(x)| \le K</annotation></semantics></math> there. Then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo stretchy="false">|</mo><msub><mi>T</mi><mi>n</mi></msub><mo>−</mo><mi>I</mi><mo stretchy="false">|</mo><mo>≤</mo><mfrac><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><mrow><mn>12</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mspace width="2em"></mspace><mo stretchy="false">|</mo><msub><mi>M</mi><mi>n</mi></msub><mo>−</mo><mi>I</mi><mo stretchy="false">|</mo><mo>≤</mo><mfrac><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><mrow><mn>24</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">|T_n - I| \le \frac{K(b - a)^3}{12n^2} \qquad |M_n - I| \le \frac{K(b - a)^3}{24n^2}</annotation></semantics></math></p>
+<p>where <math class="ccl-m"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math> is the integral. The first one is the <b><span class="gl" tabindex="0" data-c="trapezoidal-error-bound">trapezoidal error bound</span></b>, the second one the bound for the <a class="gl" href="../notes/trapezoid-midpoint.html" data-c="midpoint-rule">midpoint rule</a>. For <a class="gl" href="../notes/simpsons-rule.html" data-c="simpsons-rule">Simpson's rule</a>, bends do no harm any more. What counts is the fourth <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a>. If <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f^{(4)}</annotation></semantics></math> is continuous and <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">|f^{(4)}(x)| \le K</annotation></semantics></math> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>, then the <b><span class="gl" tabindex="0" data-c="simpson-error-bound">Simpson error bound</span></b> says</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo stretchy="false">|</mo><msub><mi>S</mi><mi>n</mi></msub><mo>−</mo><mi>I</mi><mo stretchy="false">|</mo><mo>≤</mo><mfrac><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mn>5</mn></msup></mrow><mrow><mn>180</mn><msup><mi>n</mi><mn>4</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">|S_n - I| \le \frac{K(b - a)^5}{180n^4}</annotation></semantics></math></p>
+<p>The proofs use <a class="gl" href="../notes/integration-by-parts.html" data-c="integration-by-parts">integration by parts</a> and the <a class="gl" href="../notes/mean-value-theorem.html" data-c="mean-value-theorem">mean value theorem</a>. Most first courses leave them out, and so do we.</p>
+
+<h2 id="choosing-k">Choosing K</h2>
+<p><math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> is a number that the derivative does not pass in size. The largest value on the interval is the best choice. If it is hard to find, take something larger that is easy: the bound gets worse, but it stays true.</p>
+<figure id="fig-k"  class="ccl-figure"><div class="ccl-figimg" data-fig="integration-error-choose-k"><img src="../figures/integration-error-choose-k.svg" alt="A curve falls from 1 at x = 1 to 0.2 at x = 5. A dashed level line at height 1 lies above the graph on the whole interval and is labeled K = 1." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The second derivative of f(x) = x ln x on [1, 5]. It is largest at the left end, so K is its value there. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a ceiling.</b> How good is <math class="ccl-m"><semantics><mrow><msub><mi>T</mi><mn>20</mn></msub></mrow><annotation encoding="application/x-tex">T_{20}</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^3 e^{-x}\sin x\,dx</annotation></semantics></math>?</p>
+<p><b>1. <a class="gl" href="../notes/higher-derivatives.html" data-c="second-derivative">Second derivative</a>:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup><mo stretchy="false">(</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= e^{-x}(\cos x - \sin x)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f''(x) = -2e^{-x}\cos x</annotation></semantics></math>.</p>
+<p><b>2. Size:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^{-x} \le 1</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \ge 0</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">|</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|\cos x| \le 1</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K = 2</annotation></semantics></math> will do.</p>
+<p><b>3. Bound:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>2</mn><mo>⋅</mo><msup><mn>3</mn><mn>3</mn></msup></mrow><mrow><mn>12</mn><mo>⋅</mo><msup><mn>20</mn><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{2 \cdot 3^3}{12 \cdot 20^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>54</mn><mn>4800</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{54}{4800}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>0.011</mn></mrow><annotation encoding="application/x-tex">\approx 0.011</annotation></semantics></math>.</p>
+<p>So the estimate is off by at most 0.011. (The real error is about 0.002. Step 2 was generous.)</p>
+</div>
+
+<h2 id="how-many-strips-do-i-need">How many strips do I need?</h2>
+<p>Often you are given the error you can live with, and you look for <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>. Set the bound smaller than or equal to it and solve.</p>
+<div class="worked">
+<p><b>Worked problem: strips on order.</b> How many strips guarantee an error of at most 0.0001 for <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1 \cos(2x)\,dx</annotation></semantics></math>?</p>
+<p><b>1. Chords:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f''(x) = -4\cos(2x)</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">K = 4</annotation></semantics></math>. <math class="ccl-m"><semantics><mrow><mfrac><mn>4</mn><mrow><mn>12</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mo>≤</mo><mn>0.0001</mn></mrow><annotation encoding="application/x-tex">\frac{4}{12n^2} \le 0.0001</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>≥</mo><mn>3333.3</mn></mrow><annotation encoding="application/x-tex">n^2 \ge 3333.3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>57.7</mn></mrow><annotation encoding="application/x-tex">n \ge 57.7</annotation></semantics></math>. Take 58.</p>
+<p><b>2. Parabolas:</b> <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>16</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f^{(4)}(x) = 16\cos(2x)</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>K</mi><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">K = 16</annotation></semantics></math>. <math class="ccl-m"><semantics><mrow><mfrac><mn>16</mn><mrow><mn>180</mn><msup><mi>n</mi><mn>4</mn></msup></mrow></mfrac><mo>≤</mo><mn>0.0001</mn></mrow><annotation encoding="application/x-tex">\frac{16}{180n^4} \le 0.0001</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mn>4</mn></msup><mo>≥</mo><mn>888.9</mn></mrow><annotation encoding="application/x-tex">n^4 \ge 888.9</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>5.46</mn></mrow><annotation encoding="application/x-tex">n \ge 5.46</annotation></semantics></math>. The next even number is 6.</p>
+</div>
+<p>Always round up. For Simpson's rule, go up to the next even number.</p>
+
+<h2 id="what-doubling-does">What doubling does</h2>
+<p>Look at the bounds as functions of <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>. In the first two there is <math class="ccl-m"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math> below the line. If you double <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>, the bound falls to a quarter. The real errors follow closely:</p>
+<figure id="fig-quarters"  class="ccl-figure"><div class="ccl-figimg" data-fig="integration-error-quarters"><img src="../figures/integration-error-quarters.svg" alt="Four bars for the trapezoidal error with 2, 4, 8 and 16 strips. Their heights are about 1.048, 0.265, 0.066 and 0.017, so each bar is about a quarter as high as the one before." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The trapezoidal error for the integral of e^(x/2) from 0 to 4. Each bar is about a quarter of the one before. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>We say that the trapezoidal and the midpoint rule have order 2. The <b><span class="gl" tabindex="0" data-c="order-of-a-rule">order of a numerical rule</span></b> is the power of the strip width that the error follows. Simpson's rule has order 4: twice the strips, a sixteenth of the error.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Rule</th><th>Order</th><th>2 times the strips</th><th>10 times the strips</th></tr></thead>
+<tbody>
+<tr><th>left or right sum</th><td>1</td><td>half the error</td><td>one more decimal</td></tr>
+<tr><th>midpoint, trapezoidal</th><td>2</td><td>a quarter</td><td>two more decimals</td></tr>
+<tr><th>Simpson's</th><td>4</td><td>a sixteenth</td><td>four more decimals</td></tr>
+</tbody>
+</table></div>
+<p>This gives you a check that needs no derivatives at all. Compute <math class="ccl-m"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">T_n</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msub><mi>T</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{2n}</annotation></semantics></math>. If the error falls to a quarter, then the step from <math class="ccl-m"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">T_n</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><msub><mi>T</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{2n}</annotation></semantics></math> is about three times the error that is left. So the error of <math class="ccl-m"><semantics><mrow><msub><mi>T</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{2n}</annotation></semantics></math> is about a third of that step. Computer programs work this way: they halve the strips until the step is small enough.</p>
+
+<h2 id="when-the-bounds-fail">When the bounds fail</h2>
+<p>For <math class="ccl-m"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x}</annotation></semantics></math> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 1]</annotation></semantics></math> the second derivative grows without <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> near 0, so there is no <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>. The rules still work, but the error shrinks more slowly than the table says. The same happens at a corner of a graph. The cure is to cut the interval at the bad point, or to substitute first.</p>
+<p>And there is an end to getting better. A computer keeps about 16 digits, so each height carries a tiny <b><span class="gl" tabindex="0" data-c="rounding-error">rounding error</span></b>. With billions of strips these errors add up, and the estimate gets worse again. With a good rule you stop long before that.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>.</b> Chords need the second derivative, Simpson's rule the fourth.</li>
+<li><b>Using the value at an end without looking.</b> The largest size can be inside the interval, or where the derivative is negative.</li>
+<li><b>Forgetting the power of <math class="ccl-m"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b - a</annotation></semantics></math>.</b> It is 3 for the first two rules and 5 for Simpson's rule.</li>
+<li><b>Rounding down.</b> With 57.7 strips on order, 57 are not enough.</li>
+<li><b>Reading the bound as the error.</b> It is a ceiling.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integration-error">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="simpsons-rule.html"><span>&larr; Previous topic</span><b>Simpson's rule</b></a><a class="tb-chapter-link next" href="improper-infinite-interval.html"><span>Next topic &rarr;</span><b>Improper integrals on infinite intervals</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/integration-error.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integration-error">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

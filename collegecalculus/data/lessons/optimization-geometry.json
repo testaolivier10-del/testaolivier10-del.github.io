@@ -1,0 +1,71 @@
+{
+ "topic": "optimization-geometry",
+ "hook": "You want a vegetable bed of 24 square meters with a path all around. A long narrow bed needs a lot of path. So does a short wide one. Somewhere in between is the shape that wastes the least ground, and you can find it without trying them all.",
+ "prereq": [
+  {
+   "q": "How do you find the absolute maximum of a continuous function on $[a, b]$?",
+   "options": [
+    "compare the outputs at the critical numbers inside and at the two ends",
+    "find the largest derivative",
+    "take the output at the middle"
+   ],
+   "correct": 0,
+   "why": "This is the closed interval method.",
+   "review": "extreme-values"
+  },
+  {
+   "q": "What is the derivative of $\\frac{48}{x}$?",
+   "options": [
+    "$-\\frac{48}{x^2}$",
+    "$\\frac{48}{x^2}$",
+    "$48\\ln x$"
+   ],
+   "correct": 0,
+   "why": "Write $48x^{-1}$ and use the power rule.",
+   "review": "power-sum-rules"
+  }
+ ],
+ "figure": {
+  "figure": "optimization-geometry-beds",
+  "caption": "Follow the curve from left to right and look at the plan above each dot. At the lowest dot the slope is 0."
+ },
+ "chain": [
+  {
+   "cause": "Draw and name the quantities",
+   "effect": "you see what can vary"
+  },
+  {
+   "cause": "Write down what should be largest or smallest",
+   "effect": "that is the objective"
+  },
+  {
+   "cause": "Use the constraint",
+   "effect": "one variable is left"
+  },
+  {
+   "cause": "Find where the derivative is 0 and compare",
+   "effect": "the best choice, with a reason"
+  }
+ ],
+ "ideas": [
+  "Say in words what is to be made largest or smallest.",
+  "The constraint removes one variable. The objective gets the derivative.",
+  "The story sets the interval: lengths are not negative, and things have to fit.",
+  "Finish with a reason and with an answer to the question that was asked."
+ ],
+ "misconception": {
+  "wrong": "The derivative is 0 there, so this is the answer.",
+  "right": "It may be the worst choice instead of the best, or an end may win. Compare or use signs."
+ },
+ "check": [
+  "ccl-optimization-geometry-9",
+  "ccl-optimization-geometry-1",
+  "ccl-optimization-geometry-2",
+  "ccl-optimization-geometry-3",
+  "ccl-optimization-geometry-5",
+  "ccl-optimization-geometry-6",
+  "ccl-optimization-geometry-7",
+  "ccl-optimization-geometry-15"
+ ],
+ "summary": "An optimization problem has an objective and a constraint. Use the constraint to write the objective with one variable, note the interval, and find where the derivative is 0. Then show that you have the absolute maximum or minimum, and answer in words with units."
+}

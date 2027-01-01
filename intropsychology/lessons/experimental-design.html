@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiments — Introductory Psychology Lesson | LevlPrep</title>
+<meta name="description" content="An experiment changes one variable, the independent variable, and measures another, the dependent variable.">
+<link rel="canonical" href="https://levlprep.com/intropsychology/lessons/experimental-design.html">
+<meta property="og:title" content="Experiments — Introductory Psychology Lesson | LevlPrep">
+<meta property="og:description" content="An experiment changes one variable, the independent variable, and measures another, the dependent variable.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/intropsychology/lessons/experimental-design.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/intropsychology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ips.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/intropsychology/lessons/experimental-design.html#lesson",
+      "name": "Experiments",
+      "url": "https://levlprep.com/intropsychology/lessons/experimental-design.html",
+      "description": "An experiment changes one variable, the independent variable, and measures another, the dependent variable.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "independent variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "dependent variable"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "experimental group"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "control group"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "random assignment"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "within-subjects design"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "quasi-experiment"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/intropsychology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Introductory Psychology",
+          "item": "https://levlprep.com/intropsychology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Research methods",
+          "item": "https://levlprep.com/intropsychology/chapters/research-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Experiments",
+          "item": "https://levlprep.com/intropsychology/lessons/experimental-design.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ips" data-topic="experimental-design" data-unit="research-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="intropsychology">
+<section class="band short r3-lband" aria-label="Introductory Psychology: Learn"><div class="hwrap"><div>
+<nav class="ips-crumb ips-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Introductory Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/research-methods.html">Research methods</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Experiments</span></nav>
+<p class="issue">Introductory Psychology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/intropsychology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="intropsychology">
+<button type="button" class="tb-toc-btn" aria-controls="ips-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail ips-nav-ref" id="ips-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="ips-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 130 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Psychology as a science</span><span class="tb-toc-count" data-toc-ch="psychology-science">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#research-methods"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Research methods</span><span class="tb-toc-count" data-toc-ch="research-methods">0/10</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/scientific-method-psych.html" data-toc-t="scientific-method-psych"><span class="tb-toc-tick"></span>Theories, hypotheses and operational definitions</a><a class="tb-toc-topic" href="../lessons/descriptive-research.html" data-toc-t="descriptive-research"><span class="tb-toc-tick"></span>Case studies, surveys and observation</a><a class="tb-toc-topic" href="../lessons/sampling-people.html" data-toc-t="sampling-people"><span class="tb-toc-tick"></span>Samples and populations</a><a class="tb-toc-topic" href="../lessons/correlational-research.html" data-toc-t="correlational-research"><span class="tb-toc-tick"></span>Correlation</a><a class="tb-toc-topic on" href="../lessons/experimental-design.html" data-toc-t="experimental-design" aria-current="page"><span class="tb-toc-tick"></span>Experiments</a><a class="tb-toc-topic" href="../lessons/confounds-bias.html" data-toc-t="confounds-bias"><span class="tb-toc-tick"></span>Confounds, placebos and bias</a><a class="tb-toc-topic" href="../lessons/describing-data-psych.html" data-toc-t="describing-data-psych"><span class="tb-toc-tick"></span>Describing data</a><a class="tb-toc-topic" href="../lessons/statistical-inference-psych.html" data-toc-t="statistical-inference-psych"><span class="tb-toc-tick"></span>Significance and effect size</a><a class="tb-toc-topic" href="../lessons/replication-open-science.html" data-toc-t="replication-open-science"><span class="tb-toc-tick"></span>Reliability, validity and replication</a><a class="tb-toc-topic" href="../lessons/research-ethics.html" data-toc-t="research-ethics"><span class="tb-toc-tick"></span>Research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#brain-behavior"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Brain and behavior</span><span class="tb-toc-count" data-toc-ch="brain-behavior">0/12</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sensation-perception"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Sensation and perception</span><span class="tb-toc-count" data-toc-ch="sensation-perception">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#consciousness"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Consciousness</span><span class="tb-toc-count" data-toc-ch="consciousness">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#learning"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Learning</span><span class="tb-toc-count" data-toc-ch="learning">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#memory"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Memory</span><span class="tb-toc-count" data-toc-ch="memory">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#thinking-language"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Thinking, language and intelligence</span><span class="tb-toc-count" data-toc-ch="thinking-language">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#development"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Development across life</span><span class="tb-toc-count" data-toc-ch="development">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#motivation-emotion"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Motivation and emotion</span><span class="tb-toc-count" data-toc-ch="motivation-emotion">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#stress-health"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Stress, health and work</span><span class="tb-toc-count" data-toc-ch="stress-health">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#personality"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Personality</span><span class="tb-toc-count" data-toc-ch="personality">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-psychology"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Social psychology</span><span class="tb-toc-count" data-toc-ch="social-psychology">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychological-disorders"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Psychological disorders</span><span class="tb-toc-count" data-toc-ch="psychological-disorders">0/11</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#treatment"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Treatment</span><span class="tb-toc-count" data-toc-ch="treatment">0/8</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="ips-ls cx-ls ips-stepped" data-course="intropsychology" data-next-title="Confounds, placebos and bias" data-next-unit="research-methods" data-next-free="1">
+  <main id="main" class="ips-ls-main ips-lesson ls-main">
+  <header class="ips-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.5</div>
+    <h1>Experiments</h1>
+    <p class="lede">An experiment changes one variable, the independent variable, and measures another, the dependent variable.</p>
+    <p class="ips-tags ips-nav-ref"><span class="ips-tag">Explain a concept</span><span class="ips-tag">Apply a concept to a situation</span><span class="ips-tag">Evaluate a study</span><span class="ips-tag">Interpret data</span><span class="ips-tag">Tell a claim from the evidence</span></p>
+  </header>
+  <aside class="ips-ls-rail ips-nav-ref" aria-label="Lesson parts">
+    <p class="ips-ls-k cx-ls-k">Chapter 2 · Research methods</p>
+    <p class="ips-ls-links"><a href="../chapters/research-methods.html">&larr; Back to the chapter</a><a href="../notes/experimental-design.html">Read the notes</a></p>
+    <div class="ips-ls-prog cx-ls-prog"><div class="ips-ls-track"><div class="ips-ls-fill"></div></div><span class="ips-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="ips-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="ips-ls-card">
+  <section class="ips-part ips-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="ips-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="ips-step-body ips-hook">Names written by hand seem to stick better than names that are typed. But perhaps people who like to write simply have better <a class="gl" href="../notes/memory-models.html" data-c="memory">memories</a>. How could you tell? Take the choice away from them, and let a coin decide.</div>
+  </section>
+  <section class="ips-part ips-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="ips-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Earlier topics"><ul class="ips-links"><li><a href="../notes/scientific-method-psych.html">Theories, hypotheses and operational definitions</a></li><li><a href="../notes/correlational-research.html">Correlation</a></li></ul></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="ips-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="ips-step-body"><div class="ips-qs" data-set="prereq"><div class="ips-q" data-qid="experimental-design-pre-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> Why can a correlation not show a cause?</p><ol class="ips-opts"><li>A third variable may affect both</li><li>The numbers are too small</li><li>It uses two variables</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>And the direction may be the other way around. An experiment is built to solve both problems.</p><ul><li><b>Correct:</b> A third variable may affect both: </li><li>The numbers are too small: </li><li>It uses two variables: </li></ul></details></div><div class="ips-q" data-qid="experimental-design-pre-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> "Confident" is recorded as the number of times a person speaks up in a meeting. What is this?</p><ol class="ips-opts"><li>An operational definition</li><li>A hypothesis</li><li>A random sample</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>The dependent variable in an experiment needs one.</p><ul><li><b>Correct:</b> An operational definition: </li><li>A hypothesis: </li><li>A random sample: </li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="figure" aria-labelledby="h-figure">
+    <p class="ips-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="ips-step-body"><figure class="ips-figure ips-lesson-fig"><div class="ips-figimg" data-fig="experiment-logic"><img src="../figures/experiment-logic.svg" alt="Sixteen people, eight gold and eight blue, are sorted by chance into two groups that each get four gold and four blue. The experimental group gets the treatment, the independent variable. The control group is treated the same but gets no treatment. The results, the dependent variable, are then compared." width="640" height="688" loading="lazy" decoding="async"></div><figcaption>Chance makes the groups alike. The treatment is then the one planned difference. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="ips-part ips-step" id="chain" aria-labelledby="h-chain">
+    <p class="ips-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="ips-step-body"><ol class="ips-chain"><li><span class="ips-cause">Chance sorts people into groups</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the groups are alike, on average, in every other way</span></li><li><span class="ips-cause">Only one group gets the treatment</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the treatment is the one planned difference</span></li><li><span class="ips-cause">The outcome is measured in the same way for all</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">a difference between the groups can be seen</span></li><li><span class="ips-cause">The difference is larger than luck would explain</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the treatment probably caused it</span></li></ol></div>
+  </section>
+  <section class="ips-part ips-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="ips-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="ips-step-body"><ul class="ips-ideas"><li><b><span class="gl" tabindex="0" data-c="independent-variable">Independent variable</span></b>: what the experimenter changes. <b><span class="gl" tabindex="0" data-c="dependent-variable">Dependent variable</span></b>: what is measured.</li><li>The <b><span class="gl" tabindex="0" data-c="control-group">control group</span></b> shows what would have happened anyway.</li><li><b><span class="gl" tabindex="0" data-c="random-assignment">Random assignment</span></b> spreads all other differences evenly, on average.</li><li>A <b><span class="gl" tabindex="0" data-c="quasi-experiment">quasi-experiment</span></b> compares ready-made groups, so other differences may remain.</li></ul></div>
+  </section>
+  <section class="ips-part ips-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="ips-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="ips-step-body ips-misconception"><p class="ips-wrong"><b>The wrong idea:</b> Random assignment and <a class="gl" href="../notes/sampling-people.html" data-c="random-sampling">random sampling</a> are the same.</p><p class="ips-right"><b>What actually happens:</b> Sampling decides who gets into the study. Assignment decides who gets which treatment. The first helps you generalize, and the second helps you find causes.</p></div>
+  </section>
+  <section class="ips-part ips-step" id="check" aria-labelledby="h-check">
+    <p class="ips-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="ips-step-body"><p class="ips-hint">Anything you miss goes into your review queue.</p><div class="ips-qs" data-set="check"><div class="ips-set"><section class="ips-stim" data-stim="experimental-design-s1" aria-labelledby="stim-experimental-design-s1"><p class="ips-stim-k">Data</p><h3 id="stim-experimental-design-s1">Does handwriting help memory for names?</h3><div class="ips-stim-text">Researchers assign 90 adults at random to three groups. All hear the same 20 names at the same speed in the same room. One group writes each name by hand, one types it, and one only listens. A day later, all try to recall the names.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Names recalled a day later (invented data for practice)"><table class="ips-data"><caption>Names recalled a day later (invented data for practice)</caption><thead><tr><th scope="col">Group</th><th scope="col">People</th><th scope="col">Average names recalled</th></tr></thead><tbody><tr><th scope="row">Writes by hand</th><td>30</td><td>9.0</td></tr><tr><th scope="row">Types</th><td>30</td><td>7.5</td></tr><tr><th scope="row">Only listens</th><td>30</td><td>6.0</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-experimental-design-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> Name the parts of this experiment.</p><p class="ips-small">Fill in each blank.</p><details class="ips-q-key"><summary>Show the answer</summary><p>"I change the <b>I</b>ndependent variable, and I record the <b>D</b>ependent one as <b>d</b>ata."</p><ul><li>A complete answer: The independent variable is what people did while they heard the names. The dependent variable is the number of names recalled a day later. The control group is the one that only listens.</li></ul></details></div><div class="ips-q" data-qid="ips-experimental-design-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> By what percent did the handwriting group recall more names than the listening group?</p><p class="ips-small">Type a number, then its unit (%).</p><details class="ips-q-key"><summary>Show the answer</summary><p>(9.0 − 6.0) ÷ 6.0 = 0.50, or 50% more.</p><ul><li>Answer: 50%</li></ul></details></div><div class="ips-q" data-qid="ips-experimental-design-3"><p class="ips-q-stem"><span class="ips-q-n">3.</span> Why were people assigned to the groups at random?</p><ol class="ips-opts"><li>To make the sample represent adults in general</li><li>To make the three groups the same size</li><li>To make the groups alike, on average, at the start</li><li>To keep people from guessing what is being tested</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>If the groups start out alike, a later difference can be traced to the treatment.</p><ul><li>To make the sample represent adults in general: That is the job of random <i>sampling</i>, which is about who gets into the study.</li><li>To make the three groups the same size: Equal groups could be made without chance.</li><li><b>Correct:</b> To make the groups alike, on average, at the start: Right: good and poor memories are spread by chance over all three groups.</li><li>To keep people from guessing what is being tested: People can still guess, however they were assigned.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="experimental-design-s2" aria-labelledby="stim-experimental-design-s2"><p class="ips-stim-k">Data</p><h3 id="stim-experimental-design-s2">Four ways to test a calm voice</h3><div class="ips-stim-text">Four teams ask whether a slow, calm voice on a phone line makes callers less angry.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Four plans (invented data for practice)"><table class="ips-data"><caption>Four plans (invented data for practice)</caption><thead><tr><th scope="col">Team</th><th scope="col">What they did</th></tr></thead><tbody><tr><th scope="row">K</th><td>Assigned 200 callers by coin flip to a calm voice or the usual voice, and then had them rate their anger</td></tr><tr><th scope="row">L</th><td>Compared callers in the Denver office, which uses calm voices, with callers in the Boise office, which does not</td></tr><tr><th scope="row">M</th><td>Asked 200 callers how calm the voice sounded and how angry they felt, and compared the answers</td></tr><tr><th scope="row">N</th><td>Had 60 people hear both voices, half with the calm one first, and rate their anger after each</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-experimental-design-5"><p class="ips-q-stem"><span class="ips-q-n">4.</span> Which team ran a quasi-experiment?</p><ol class="ips-opts"><li>Team K, since it used a coin</li><li>Team L, since its groups existed already</li><li>Team M, since it asked questions</li><li>Team N, since people heard both voices</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>"Quasi" means "almost". There are groups to compare, but chance did not form them.</p><ul><li>Team K, since it used a coin: A coin flip is random assignment, so this is a true experiment.</li><li><b>Correct:</b> Team L, since its groups existed already: Right: where people live decided the group, not chance.</li><li>Team M, since it asked questions: No treatment was given. This is a correlational study.</li><li>Team N, since people heard both voices: Each person was in both conditions, in an order set by the team.</li></ul></details></div><div class="ips-q" data-qid="ips-experimental-design-6"><p class="ips-q-stem"><span class="ips-q-n">5.</span> Denver callers were less angry. What is the main weakness of this comparison?</p><ol class="ips-opts"><li>Two offices are fewer than three groups</li><li>Callers in the two cities heard different voices</li><li>Anger is a feeling, so it should not be rated</li><li>Callers in the two cities may differ in other ways</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Without random assignment, the groups may have been different before the voice said a word.</p><ul><li>Two offices are fewer than three groups: Two groups are enough for a comparison.</li><li>Callers in the two cities heard different voices: That is the treatment itself, not a weakness.</li><li>Anger is a feeling, so it should not be rated: Ratings are a common way to measure feelings.</li><li><b>Correct:</b> Callers in the two cities may differ in other ways: Right: waiting times, weather or kinds of problems may differ too.</li></ul></details></div><div class="ips-q" data-qid="ips-experimental-design-7"><p class="ips-q-stem"><span class="ips-q-n">6.</span> Why did team N play the calm voice first for only half of the people?</p><ol class="ips-opts"><li>So that half of the people served as a control group</li><li>So that the sample was random</li><li>So that being first or second would not favor one voice</li><li>So that people could choose the voice that they preferred</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>This is called counterbalancing. It spreads the effects of order evenly over the conditions.</p><ul><li>So that half of the people served as a control group: Each person hears both voices and is their own comparison.</li><li>So that the sample was random: The order of voices has nothing to do with how people were chosen.</li><li><b>Correct:</b> So that being first or second would not favor one voice: Right: people may be more tired or more annoyed the second time.</li><li>So that people could choose the voice that they preferred: The team set the order. Nobody chose.</li></ul></details></div></div><div class="ips-q" data-qid="ips-experimental-design-12"><p class="ips-q-stem"><span class="ips-q-n">7.</span> What does an experiment have that a correlational study does not?</p><ol class="ips-opts"><li>Two variables that are measured for each person</li><li>Numbers that can be put into a graph</li><li>A large sample chosen at random</li><li>A variable that the researcher sets on purpose</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Changing one thing and holding the rest steady is what makes a cause visible.</p><ul><li>Two variables that are measured for each person: Correlational studies have those too.</li><li>Numbers that can be put into a graph: Both kinds of study give numbers.</li><li>A large sample chosen at random: Some experiments use small convenience samples.</li><li><b>Correct:</b> A variable that the researcher sets on purpose: Right: the researcher changes the possible cause and watches the possible effect.</li></ul></details></div><div class="ips-q" data-qid="ips-experimental-design-14"><p class="ips-q-stem"><span class="ips-q-n">8.</span> Which statements about random assignment and random sampling are right? Select all that apply.</p><ol class="ips-opts"><li>They are two names for the same step</li><li>Random sampling helps you generalize to a population</li><li>Random assignment helps you draw conclusions about cause</li><li>An experiment with volunteers has to do without random assignment</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Sampling gets people into the study. Assignment sorts them inside it.</p><ul><li>They are two names for the same step: They answer different questions: who is in the study, and who gets what.</li><li><b>Correct:</b> Random sampling helps you generalize to a population: Right: it decides who gets into the study.</li><li><b>Correct:</b> Random assignment helps you draw conclusions about cause: Right: it decides which group each person joins.</li><li>An experiment with volunteers has to do without random assignment: It can. Volunteers can be put into groups by chance.</li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="summary" aria-labelledby="h-summary">
+    <p class="ips-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="ips-step-body">An experiment changes one <a class="gl" href="../notes/scientific-method-psych.html" data-c="variable">variable</a>, the independent variable, and measures another, the dependent variable. Random assignment makes the groups alike, on average, and a control group shows what happens without the treatment. If the groups then differ by more than luck would explain, the treatment is the likely cause.</div>
+  </section>
+  <section class="ips-part ips-step" id="next" aria-labelledby="h-next">
+    <p class="ips-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="confounds-bias.html">Confounds, placebos and bias &rarr;</a></p></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="connections" aria-labelledby="h-connections">
+    <p class="ips-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="ips-step-body"><ul class="ips-links ips-nav-ref"><li><a href="../notes/scientific-method-psych.html">Back: Theories, hypotheses and operational definitions (2.1)</a></li><li><a href="../notes/correlational-research.html">Back: Correlation (2.4)</a></li><li><a href="confounds-bias.html">Next: Confounds, placebos and bias (2.6)</a></li></ul></div>
+  </section>
+    <div class="ips-ls-actions ips-nav-ref"><button type="button" class="ips-ls-back">&larr; Previous</button><button type="button" class="ips-ls-go">Continue &rarr;</button><a class="ips-ls-go" hidden href="confounds-bias.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.ips-ls'),p=s&&s.querySelectorAll('.ips-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.ips-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('intropsychology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="ips-foot xshell">
+  <p class="ips-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ips-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="lesson:experimental-design">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="ips-page-data">{"topic":"experimental-design","unit":"research-methods","free":true,"prereq":[{"id":"experimental-design-pre-1","type":"single","unit":"research-methods","topic":"experimental-design","q":"Why can a correlation not show a cause?","options":["A third variable may affect both","The numbers are too small","It uses two variables"],"correct":0,"why":{"correct":"And the direction may be the other way around. An experiment is built to solve both problems.","options":["","",""]},"reviewHref":"../notes/correlational-research.html","reviewTitle":"Correlation"},{"id":"experimental-design-pre-2","type":"single","unit":"research-methods","topic":"experimental-design","q":"\"Confident\" is recorded as the number of times a person speaks up in a meeting. What is this?","options":["An operational definition","A hypothesis","A random sample"],"correct":0,"why":{"correct":"The dependent variable in an experiment needs one.","options":["","",""]},"reviewHref":"../notes/scientific-method-psych.html","reviewTitle":"Theories, hypotheses and operational definitions"}],"check":[{"id":"ips-experimental-design-1","type":"specific","unit":"research-methods","topic":"experimental-design","practice":"2","level":"apply","diff":1,"stimulus":"experimental-design-s1","q":"Name the parts of this experiment.","specific":{"frame":"The independent variable is ___. The dependent variable is ___. The control group is the one that ___.","slots":{"a":{"label":"Independent variable","options":["what people did while they heard the names","the number of names recalled","the speed at which the names were read"],"correct":0,"why":{"1":"That is measured at the end, so it is the possible effect.","2":"The speed was the same for everyone, so it is not a variable here."}},"b":{"label":"Dependent variable","options":["the number of names recalled a day later","the number of people in each group","writing by hand"],"correct":0,"why":{"1":"All groups had 30 people.","2":"That is one version of the independent variable."}},"c":{"label":"Control group","options":["only listens","writes by hand","types"],"correct":0,"why":{"1":"That group gets a treatment that is being tested.","2":"Typing is a second treatment."}}},"model":"The independent variable is what people did while they heard the names. The dependent variable is the number of names recalled a day later. The control group is the one that only listens."},"why":{"correct":"\"I change the \u003cb>I\u003c/b>ndependent variable, and I record the \u003cb>D\u003c/b>ependent one as \u003cb>d\u003c/b>ata.\""}},{"id":"ips-experimental-design-2","type":"numeric","unit":"research-methods","topic":"experimental-design","practice":"4","level":"apply","diff":1,"stimulus":"experimental-design-s1","q":"By what percent did the handwriting group recall more names than the listening group?","numeric":{"from":{"fn":"pctChange","args":[6,9]},"prob":false,"unit":"%","tol":0.5,"mistakes":[{"value":3,"why":"That is the difference in names. Divide it by the 6.0 of the listening group."},{"from":{"fn":"pctChange","args":[7.5,9]},"why":"That compares handwriting with typing.","value":20}],"answer":50},"why":{"correct":"(9.0 − 6.0) ÷ 6.0 = 0.50, or 50% more."}},{"id":"ips-experimental-design-3","type":"single","unit":"research-methods","topic":"experimental-design","practice":"3","level":"analyze","diff":2,"stimulus":"experimental-design-s1","q":"Why were people assigned to the groups at random?","options":["To make the sample represent adults in general","To make the three groups the same size","To make the groups alike, on average, at the start","To keep people from guessing what is being tested"],"correct":2,"why":{"correct":"If the groups start out alike, a later difference can be traced to the treatment.","options":["That is the job of random \u003ci>sampling\u003c/i>, which is about who gets into the study.","Equal groups could be made without chance.","Right: good and poor memories are spread by chance over all three groups.","People can still guess, however they were assigned."]}},{"id":"ips-experimental-design-5","type":"single","unit":"research-methods","topic":"experimental-design","practice":"3","level":"apply","diff":2,"stimulus":"experimental-design-s2","q":"Which team ran a quasi-experiment?","options":["Team K, since it used a coin","Team L, since its groups existed already","Team M, since it asked questions","Team N, since people heard both voices"],"correct":1,"why":{"correct":"\"Quasi\" means \"almost\". There are groups to compare, but chance did not form them.","options":["A coin flip is random assignment, so this is a true experiment.","Right: where people live decided the group, not chance.","No treatment was given. This is a correlational study.","Each person was in both conditions, in an order set by the team."]}},{"id":"ips-experimental-design-6","type":"single","unit":"research-methods","topic":"experimental-design","practice":"3","level":"analyze","diff":2,"stimulus":"experimental-design-s2","q":"Denver callers were less angry. What is the main weakness of this comparison?","options":["Two offices are fewer than three groups","Callers in the two cities heard different voices","Anger is a feeling, so it should not be rated","Callers in the two cities may differ in other ways"],"correct":3,"why":{"correct":"Without random assignment, the groups may have been different before the voice said a word.","options":["Two groups are enough for a comparison.","That is the treatment itself, not a weakness.","Ratings are a common way to measure feelings.","Right: waiting times, weather or kinds of problems may differ too."]}},{"id":"ips-experimental-design-7","type":"single","unit":"research-methods","topic":"experimental-design","practice":"2","level":"apply","diff":2,"stimulus":"experimental-design-s2","q":"Why did team N play the calm voice first for only half of the people?","options":["So that half of the people served as a control group","So that the sample was random","So that being first or second would not favor one voice","So that people could choose the voice that they preferred"],"correct":2,"why":{"correct":"This is called counterbalancing. It spreads the effects of order evenly over the conditions.","options":["Each person hears both voices and is their own comparison.","The order of voices has nothing to do with how people were chosen.","Right: people may be more tired or more annoyed the second time.","The team set the order. Nobody chose."]}},{"id":"ips-experimental-design-12","type":"single","unit":"research-methods","topic":"experimental-design","practice":"1","level":"recall","diff":1,"q":"What does an experiment have that a correlational study does not?","options":["Two variables that are measured for each person","Numbers that can be put into a graph","A large sample chosen at random","A variable that the researcher sets on purpose"],"correct":3,"why":{"correct":"Changing one thing and holding the rest steady is what makes a cause visible.","options":["Correlational studies have those too.","Both kinds of study give numbers.","Some experiments use small convenience samples.","Right: the researcher changes the possible cause and watches the possible effect."]}},{"id":"ips-experimental-design-14","type":"multi","unit":"research-methods","topic":"experimental-design","practice":"1","level":"analyze","diff":2,"q":"Which statements about random assignment and random sampling are right? Select all that apply.","options":["They are two names for the same step","Random sampling helps you generalize to a population","Random assignment helps you draw conclusions about cause","An experiment with volunteers has to do without random assignment"],"correct":[1,2],"why":{"correct":"Sampling gets people into the study. Assignment sorts them inside it.","options":["They answer different questions: who is in the study, and who gets what.","Right: it decides who gets into the study.","Right: it decides which group each person joins.","It can. Volunteers can be put into groups by chance."]}}],"stimuli":{"experimental-design-s1":{"kind":"quantitative","title":"Does handwriting help memory for names?","html":"\u003cdiv class=\"ips-stim-text\">Researchers assign 90 adults at random to three groups. All hear the same 20 names at the same speed in the same room. One group writes each name by hand, one types it, and one only listens. A day later, all try to recall the names.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Names recalled a day later (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Names recalled a day later (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Group\u003c/th>\u003cth scope=\"col\">People\u003c/th>\u003cth scope=\"col\">Average names recalled\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Writes by hand\u003c/th>\u003ctd>30\u003c/td>\u003ctd>9.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Types\u003c/th>\u003ctd>30\u003c/td>\u003ctd>7.5\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Only listens\u003c/th>\u003ctd>30\u003c/td>\u003ctd>6.0\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"},"experimental-design-s2":{"kind":"quantitative","title":"Four ways to test a calm voice","html":"\u003cdiv class=\"ips-stim-text\">Four teams ask whether a slow, calm voice on a phone line makes callers less angry.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Four plans (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Four plans (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Team\u003c/th>\u003cth scope=\"col\">What they did\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">K\u003c/th>\u003ctd>Assigned 200 callers by coin flip to a calm voice or the usual voice, and then had them rate their anger\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">L\u003c/th>\u003ctd>Compared callers in the Denver office, which uses calm voices, with callers in the Boise office, which does not\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">M\u003c/th>\u003ctd>Asked 200 callers how calm the voice sounded and how angry they felt, and compared the answers\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">N\u003c/th>\u003ctd>Had 60 people hear both voices, half with the calm one first, and rate their anger after each\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.IpsSection = 'learn'; window.IpsBase = '../';</script>
+<script src="../assets/ips-curriculum.js" defer></script>
+<script src="../assets/ips-core.js" defer></script>
+<script src="../assets/ips-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ips-expr.js" defer></script>
+<script src="../assets/ips-math.js" defer></script>
+<script src="../assets/ips-calc.js" defer></script>
+<script src="../assets/ips-grade.js" defer></script>
+<script src="../assets/ips-questions.js" defer></script>
+<script src="../assets/ips-lesson.js" defer></script>
+<script src="../assets/ips-toc.js" defer></script>
+</body>
+</html>

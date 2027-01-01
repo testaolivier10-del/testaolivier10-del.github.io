@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "operant-conditioning-s1": {
+   "kind": "quantitative",
+   "title": "A raccoon and a latch",
+   "text": "A wildlife center gives an orphaned raccoon its supper in a box with a sliding latch. A keeper times how long it takes to open the box each evening and counts the useless actions, such as biting the hinge or shaking the lid.",
+   "invented": true,
+   "table": {
+    "caption": "A raccoon and a latch (invented data for practice)",
+    "cols": [
+     "Evening",
+     "Seconds to open",
+     "Useless actions"
+    ],
+    "rows": [
+     [
+      "1",
+      "200",
+      "31"
+     ],
+     [
+      "4",
+      "150",
+      "22"
+     ],
+     [
+      "8",
+      "80",
+      "11"
+     ],
+     [
+      "12",
+      "30",
+      "4"
+     ],
+     [
+      "16",
+      "10",
+      "1"
+     ]
+    ]
+   }
+  },
+  "operant-conditioning-s2": {
+   "kind": "quantitative",
+   "title": "A goat steps on a scale",
+   "text": "A vet wants a goat to stand still on a scale without being pushed. An assistant clicks and gives a bit of carrot for each step in the right direction and moves on when the step comes easily.",
+   "invented": true,
+   "table": {
+    "caption": "A goat steps on a scale (invented data for practice)",
+    "cols": [
+     "Step",
+     "Behavior that earns a carrot",
+     "Carrots used"
+    ],
+    "rows": [
+     [
+      "1",
+      "Looks at the scale",
+      "6"
+     ],
+     [
+      "2",
+      "Walks toward it",
+      "9"
+     ],
+     [
+      "3",
+      "Touches it with one hoof",
+      "14"
+     ],
+     [
+      "4",
+      "Stands on it with four hooves",
+      "18"
+     ],
+     [
+      "5",
+      "Stands still for ten seconds",
+      "13"
+     ]
+    ]
+   }
+  },
+  "operant-conditioning-s3": {
+   "kind": "quantitative",
+   "title": "Three parts of a learned action",
+   "text": "A psychologist describes everyday habits in three parts: what comes before, what the person does, and what follows.",
+   "invented": true,
+   "table": {
+    "caption": "Three parts of a learned action (invented data for practice)",
+    "cols": [
+     "Person",
+     "What comes before",
+     "What the person does",
+     "What follows"
+    ],
+    "rows": [
+     [
+      "Oksana",
+      "The light on the roof of a taxi is on",
+      "Raises an arm",
+      "The taxi stops"
+     ],
+     [
+      "Bram",
+      "A sign on the oven says \"fresh now\"",
+      "Walks into the bakery",
+      "Gets warm bread"
+     ],
+     [
+      "Salma",
+      "Her aunt is in a good mood",
+      "Asks to borrow the car",
+      "Gets the keys"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-operant-conditioning-1",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the time to open the box fall from evening 1 to evening 8?",
+   "stimulus": "operant-conditioning-s1",
+   "why": {
+    "correct": "$(200 - 80)/200 = 0.60$, a fall of 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        200,
+        80
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the number of seconds saved. Divide it by the 200 seconds of the first evening."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        80,
+        200
+       ]
+      },
+      "why": "That is the part that is left. The question asks how much is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-2",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rule explains why biting the hinge became rare and sliding the latch became common?",
+   "stimulus": "operant-conditioning-s1",
+   "options": [
+    "Stimulus generalization",
+    "Higher-order conditioning",
+    "The law of effect",
+    "Habituation to the latch"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Edward Thorndike found the same pattern with cats in puzzle boxes in the 1890s and gave the rule its name.",
+    "options": [
+     "For that, the skill would have to spread to a different box.",
+     "This is about one signal training another. Here an action has a result.",
+     "Right: sliding the latch was followed by supper, and biting the hinge by nothing.",
+     "The raccoon did not lose interest in the latch. It used it faster."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-3",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What in the table speaks against the idea that the raccoon suddenly understood the latch?",
+   "stimulus": "operant-conditioning-s1",
+   "options": [
+    "The raccoon was hungry each evening",
+    "The useless actions were counted by a keeper",
+    "The time on evening 16 was as short as 10 seconds",
+    "The time falls in many small steps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gradual change is the mark of learning by trial and result.",
+    "options": [
+     "Hunger says why it tried, not how it learned.",
+     "Who counts has no bearing on this question.",
+     "A short time at the end would fit both ideas.",
+     "Right: a sudden understanding should show as one steep drop."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-4",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this method called?",
+   "stimulus": "operant-conditioning-s2",
+   "options": [
+    "Extinction",
+    "Classical conditioning",
+    "Spontaneous recovery",
+    "Shaping"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without it, the assistant would have to wait for a goat that climbs on a scale by itself.",
+    "options": [
+     "That would weaken a behavior. The assistant builds one.",
+     "The goat has to do something to get the carrot.",
+     "No faded behavior has come back here.",
+     "Right: each step that comes closer to the goal is reinforced."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-5",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The goat now touches the scale easily. The assistant goes on giving carrots for a touch. What is likely?",
+   "stimulus": "operant-conditioning-s2",
+   "options": [
+    "The goat forgets how to touch the scale",
+    "The goat works out what the vet wants in the end",
+    "The goat goes on touching and gets no further",
+    "The goat climbs onto the scale out of gratitude"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Moving on too slowly gets you stuck. Moving on too fast makes the animal give up. Shaping is the art of the next small step.",
+    "options": [
+     "A behavior that is still reinforced does not fade.",
+     "Nothing in its experience points that way.",
+     "Right: animals do what pays. The next carrot has to ask for more.",
+     "Its behavior follows results, not a debt."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-6",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all the carrots went into step 4?",
+   "stimulus": "operant-conditioning-s2",
+   "why": {
+    "correct": "The total is $6 + 9 + 14 + 18 + 13 = 60$ carrots, and $18/60 = 0.30$, or 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      {
+       "fn": "add",
+       "args": [
+        6,
+        {
+         "fn": "add",
+         "args": [
+          9,
+          {
+           "fn": "add",
+           "args": [
+            14,
+            {
+             "fn": "add",
+             "args": [
+              18,
+              13
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the number of carrots. Divide it by the total of 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-7",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the lit sign on the taxi for Oksana?",
+   "stimulus": "operant-conditioning-s3",
+   "options": [
+    "An unconditioned stimulus",
+    "A discriminative stimulus",
+    "A conditioned response",
+    "A reinforcer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It does not force her to act. It sets the occasion.",
+    "options": [
+     "A lit sign does not make an arm go up by reflex.",
+     "Right: it tells her that raising an arm will pay off now.",
+     "The sign is an event. The response is what Oksana does.",
+     "The reinforcer is the taxi that stops, after she acts."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-8",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Over a year, what would we expect Salma to do when her aunt is in a bad mood?",
+   "stimulus": "operant-conditioning-s3",
+   "options": [
+    "Ask more and more, since the car is still there",
+    "Feel sick when she sees the car",
+    "Ask just as often as when her aunt is cheerful",
+    "Ask less and less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You read other people’s faces for the same reason that Oksana reads the roof light.",
+    "options": [
+     "The car is the same, but the asking no longer pays.",
+     "Nothing unpleasant has been paired with the car.",
+     "Then the mood would have taught her nothing.",
+     "Right: asking has not been reinforced then, so she learns to tell the two moods apart."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-9",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could you test whether the bakery sign really controls what Bram does?",
+   "stimulus": "operant-conditioning-s3",
+   "options": [
+    "Count how many loaves the bakery sells in a year",
+    "Watch him on one day when the sign is up",
+    "Ask the baker whether the bread is good",
+    "Put the sign up on some days and leave it off on others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Choose the days at random, or the sign may go up on days when he would come anyway.",
+    "options": [
+     "That says nothing about one person and one sign.",
+     "One visit could have many reasons. You need days without the sign.",
+     "That concerns the reinforcer, not the signal.",
+     "Right: if he walks in mainly on sign days, the sign makes the difference."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-10",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of operant conditioning rather than classical conditioning? Select all that apply.",
+   "options": [
+    "You feel hungry when you hear the lunch bell",
+    "A child says \"abracadabra\" more often because everyone laughs",
+    "Your eyelid twitches at a flash that used to come before a loud bang",
+    "A driver takes the side road more often since it saved ten minutes"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask what came first. If the person acts and a result follows, it is operant. If two events come together and a response follows, it is classical.",
+    "options": [
+     "A signal brings on a bodily response. You did nothing to cause the bell.",
+     "Right: an action is followed by a result, and the action increases.",
+     "A signal has been paired with an event. No action was reinforced.",
+     "Right: the time saved strengthens the choice."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-11",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes something a reinforcer?",
+   "options": [
+    "It is given on purpose by a teacher or a trainer",
+    "It makes the behavior before it more likely",
+    "It is pleasant in the eyes of the person who gives it",
+    "It costs money or takes some effort to provide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So you cannot know in advance. You have to watch the behavior.",
+    "options": [
+     "Nature reinforces too: a ripe berry needs no trainer.",
+     "Right: the word is defined by what happens to the behavior.",
+     "A gift that changes nothing is not a reinforcer, however kind.",
+     "A smile can do the job."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-12",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A father puts a gold star on the fridge each time his son reads for 20 minutes. After a month the son reads just as little as before. What follows?",
+   "options": [
+    "Reinforcement does not work with children",
+    "The star is not a reinforcer for this boy",
+    "The boy has learned to dislike the fridge",
+    "The star was a reinforcer that the boy ignored"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What works differs from person to person. A later bedtime or a trip to the library may do what a star does not.",
+    "options": [
+     "One weak reward for one child cannot show that.",
+     "Right: the behavior did not increase, and that is the test.",
+     "Nothing in the story points to it.",
+     "If it changes nothing, it is not one, by definition."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-13",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fisher once caught a huge trout after spitting into the river. Since then the fisher spits before each cast. What is this an example of?",
+   "options": [
+    "A conditioned stimulus",
+    "Superstitious behavior",
+    "Shaping by successive approximations",
+    "Extinction of an old habit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Results strengthen what came just before them, whether or not it caused them. Now and then another trout keeps the habit going.",
+    "options": [
+     "Spitting is something the fisher does.",
+     "Right: the trout followed the spitting by chance, and the behavior grew stronger all the same.",
+     "Nobody reinforced small steps toward a goal.",
+     "The habit is alive and well."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-14",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "B. F. Skinner wanted to explain behavior by its results and by the signals around it. What would a cognitive psychologist add?",
+   "options": [
+    "What the learner expects matters too",
+    "Behavior is hard to measure, and thoughts are easy to measure",
+    "Animals learn in the same way as computers are built",
+    "Results have no effect on what animals do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Topic 6.6 takes this up. Skinner’s findings stand, but few psychologists now stop where he did.",
+    "options": [
+     "Right: later studies showed that animals learn things that they do not show at once.",
+     "It is the other way round: behavior is easier to observe.",
+     "That is not what the cognitive view claims.",
+     "The evidence that they do is overwhelming."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-15",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A parrot says \"hello\" about 12 times an hour. For a week its owner answers each hello with a few friendly words, and the parrot now says it 30 times an hour. By what percent has the rate gone up?",
+   "why": {
+    "correct": "$(30 - 12)/12 = 1.5$, a rise of 150%. The answers of the owner work as a reinforcer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      12,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        30
+       ]
+      },
+      "why": "You divided by the new rate. A percent change is measured from the start, 12 an hour."
+     },
+     {
+      "value": 18,
+      "why": "That is the rise in hellos an hour. Divide it by the 12 of the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-16",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did Skinner record how often a pigeon pecks and not whether it seems pleased with the food?",
+   "options": [
+    "A pigeon that is pleased with its food stops pecking at once",
+    "Food has no effect on pigeons unless they are also praised",
+    "Pecks can be counted by anyone, and pleasure cannot be seen",
+    "Pigeons feel no pleasure, as his studies had shown"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the behavioral perspective from Topic 1.3 at work.",
+    "options": [
+     "Reinforced pecking goes on. That is what the word means.",
+     "Food was the reinforcer in most of his studies.",
+     "Right: he wanted to explain behavior with things that observers can agree on.",
+     "His studies did not test this. He left feelings out of the account."
+    ]
+   }
+  },
+  {
+   "id": "ips-operant-conditioning-17",
+   "unit": "learning",
+   "topic": "operant-conditioning",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A speech therapist helps a man who lost much of his speech after a stroke. At first any sound for \"water\" earns the glass. Later \"wa\" is needed, and in the end the whole word.",
+   "why": {
+    "correct": "Each step is close enough to reach, and each one asks for a little more."
+   },
+   "specific": {
+    "frame": "The therapist uses ___. The glass of water works as a ___.",
+    "slots": {
+     "a": {
+      "label": "The method",
+      "options": [
+       "shaping",
+       "extinction",
+       "higher-order conditioning"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Extinction weakens a behavior. Here a word is built up.",
+       "2": "No signal is trained by another signal."
+      }
+     },
+     "b": {
+      "label": "The glass of water",
+      "options": [
+       "reinforcer",
+       "discriminative stimulus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be a signal before the action. The water follows it."
+      }
+     }
+    },
+    "model": "The therapist uses shaping. The glass of water works as a reinforcer."
+   }
+  }
+ ]
+}

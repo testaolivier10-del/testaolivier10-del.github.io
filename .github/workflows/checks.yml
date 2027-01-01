@@ -379,6 +379,51 @@ jobs:
         run: node scripts/build-immunology.mjs --check
       - name: the Immunology content follows its rules
         run: node scripts/check-immunology-content.mjs --check
+      # Calculus, the same three checks (docs/college-courses-4.md): the
+      # ordering rule, the generated pages against collegecalculus/data, and the
+      # authored data against its rules (keys recomputed by CclCalc). Only published chapters fail.
+      - name: the Calculus course uses no concept before it is taught
+        run: node scripts/check-collegecalculus-map.mjs --check
+      - name: the Calculus pages match their data
+        run: node scripts/build-collegecalculus.mjs --check
+      - name: the Calculus content follows its rules
+        run: node scripts/check-collegecalculus-content.mjs --check
+      # Introductory Psychology, the same three checks (docs/college-courses-4.md): the
+      # ordering rule, the generated pages against intropsychology/data, and the
+      # authored data against its rules (keys recomputed by IpsCalc). Only published chapters fail.
+      - name: the Introductory Psychology course uses no concept before it is taught
+        run: node scripts/check-intropsychology-map.mjs --check
+      - name: the Introductory Psychology pages match their data
+        run: node scripts/build-intropsychology.mjs --check
+      - name: the Introductory Psychology content follows its rules
+        run: node scripts/check-intropsychology-content.mjs --check
+      # Sociology, the same three checks (docs/college-courses-4.md): the
+      # ordering rule, the generated pages against sociology/data, and the
+      # authored data against its rules (keys recomputed by SgyCalc). Only published chapters fail.
+      - name: the Sociology course uses no concept before it is taught
+        run: node scripts/check-sociology-map.mjs --check
+      - name: the Sociology pages match their data
+        run: node scripts/build-sociology.mjs --check
+      - name: the Sociology content follows its rules
+        run: node scripts/check-sociology-content.mjs --check
+      # Developmental Psychology, the same three checks (docs/college-courses-4.md): the
+      # ordering rule, the generated pages against developmentalpsychology/data, and the
+      # authored data against its rules (keys recomputed by DvpCalc). Only published chapters fail.
+      - name: the Developmental Psychology course uses no concept before it is taught
+        run: node scripts/check-developmentalpsychology-map.mjs --check
+      - name: the Developmental Psychology pages match their data
+        run: node scripts/build-developmentalpsychology.mjs --check
+      - name: the Developmental Psychology content follows its rules
+        run: node scripts/check-developmentalpsychology-content.mjs --check
+      # Nutrition, the same three checks (docs/college-courses-4.md): the
+      # ordering rule, the generated pages against nutrition/data, and the
+      # authored data against its rules (keys recomputed by NtrCalc). Only published chapters fail.
+      - name: the Nutrition course uses no concept before it is taught
+        run: node scripts/check-nutrition-map.mjs --check
+      - name: the Nutrition pages match their data
+        run: node scripts/build-nutrition.mjs --check
+      - name: the Nutrition content follows its rules
+        run: node scripts/check-nutrition-content.mjs --check
       # The ochem homepage lists the chapters twice (the path of nodes and the
       # JSON-LD syllabus). Both are generated from curriculum.js; a stale copy
       # would show a reader, and a search engine, the wrong course.

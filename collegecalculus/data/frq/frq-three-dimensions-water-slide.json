@@ -1,0 +1,210 @@
+{
+ "id": "frq-three-dimensions-water-slide",
+ "type": "problem",
+ "points": 10,
+ "title": "A slide around a tower",
+ "units": [
+  "three-dimensions"
+ ],
+ "topics": [
+  "dot-product",
+  "space-curves",
+  "curvature"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": "<p>A water slide winds down around a tower. Its path is $\\mathbf{r}(t) = \\left\\langle 6\\cos t, 6\\sin t, 20 - 2.5t \\right\\rangle $ in meters, from $t = 0$ until it reaches the ground $z = 0$. Here $t$ is an angle in radians, not the time. (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "On which surface does the slide lie? At which $t$ does it end, and how many turns does it make?",
+   "rubric": [
+    {
+     "point": "On the cylinder $x^2 + y^2 = 36$.",
+     "accept": [
+      "a round tube with the radius 6"
+     ]
+    },
+    {
+     "point": "$20 - 2.5t = 0$ gives $t = 8$. That is $\\frac{8}{2\\pi} \\approx 1.27$ turns.",
+     "accept": [
+      "1.3 turns"
+     ]
+    }
+   ],
+   "sample": "$x^2 + y^2 = 36\\cos^2 t + 36\\sin^2 t = 36$, so it lies on a cylinder with the radius 6. It reaches the ground at $t = 8$, after $\\frac{8}{2\\pi} \\approx 1.27$ turns.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "4/x",
+       {
+        "fn": "value",
+        "args": [
+         "pi",
+         0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 8,
+       "why": "That is the angle in radians. One turn is $2\\pi$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How long is the slide?",
+   "rubric": [
+    {
+     "point": "$|\\mathbf{r}'(t)| = \\sqrt{36 + 6.25} = 6.5$.",
+     "accept": [
+      "6.5"
+     ]
+    },
+    {
+     "point": "$6.5 \\cdot 8 = 52$ m.",
+     "accept": [
+      "52"
+     ]
+    }
+   ],
+   "sample": "$\\mathbf{r}' = \\left\\langle -6\\sin t, 6\\cos t, -2.5 \\right\\rangle $, and its magnitude is $\\sqrt{36 + 6.25} = 6.5$. The length is $\\int_0^8 6.5\\,dt = 52$ m.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6.5,
+       8
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 48,
+       "why": "You left out the way down."
+      },
+      {
+       "value": 68,
+       "why": "The root of a sum is not the sum of the roots."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Show with a dot product that the slide makes the same angle with the vertical everywhere, and find how steep it is.",
+   "rubric": [
+    {
+     "point": "$\\mathbf{r}'(t) \\cdot \\mathbf{k} = -2.5$ for each $t$.",
+     "accept": [
+      "with $-\\mathbf{k}$: $+2.5$"
+     ]
+    },
+    {
+     "point": "$\\cos\\alpha = \\frac{2.5}{6.5}$ does not depend on $t$, so $\\alpha \\approx 67.4^\\circ$ from the vertical.",
+     "accept": [
+      "0.385"
+     ]
+    },
+    {
+     "point": "It goes down at about $22.6^\\circ$ to the horizontal.",
+     "accept": [
+      "$\\arctan\\frac{2.5}{6}$"
+     ]
+    }
+   ],
+   "sample": "With the direction straight down, $-\\mathbf{k} = \\left\\langle 0, 0, -1 \\right\\rangle $: $\\mathbf{r}'(t) \\cdot (-\\mathbf{k}) = 2.5$ for each $t$. So $\\cos\\alpha = \\frac{2.5}{6.5 \\cdot 1} \\approx 0.385$ is the same everywhere, and $\\alpha \\approx 67.4^\\circ$. To the horizontal the slide has the angle $90^\\circ - 67.4^\\circ = 22.6^\\circ$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "arctan(x/6)*180/pi",
+       2.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 67.4,
+       "why": "That is the angle to the vertical."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Find the curvature. A child slides through at 5 m/s. How large is the acceleration $v^2\\kappa$ toward the inside?",
+   "rubric": [
+    {
+     "point": "$\\mathbf{T}' = \\frac{1}{6.5}\\left\\langle -6\\cos t, -6\\sin t, 0 \\right\\rangle $ with the magnitude $\\frac{6}{6.5}$.",
+     "accept": [
+      "$|\\mathbf{r}' \\times \\mathbf{r}''| = 39$"
+     ]
+    },
+    {
+     "point": "$\\kappa = \\frac{6}{6.5^2} \\approx 0.142$ per meter.",
+     "accept": [
+      "0.14",
+      "$\\frac{24}{169}$"
+     ]
+    },
+    {
+     "point": "$25 \\cdot 0.142 \\approx 3.6$ m/s².",
+     "accept": [
+      "3.55"
+     ]
+    }
+   ],
+   "sample": "$\\mathbf{T} = \\frac{1}{6.5}\\left\\langle -6\\sin t, 6\\cos t, -2.5 \\right\\rangle $, so $|\\mathbf{T}'| = \\frac{6}{6.5}$. Divide by the speed 6.5: $\\kappa = \\frac{6}{42.25} \\approx 0.142$ per meter. At 5 m/s the acceleration is $25 \\cdot 0.142 \\approx 3.6$ m/s².",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       150,
+       42.25
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 4.17,
+       "why": "That is the value for a level circle with the radius 6. The slope makes the bend a little less sharp."
+      },
+      {
+       "value": 0.71,
+       "why": "Square the speed before you multiply."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

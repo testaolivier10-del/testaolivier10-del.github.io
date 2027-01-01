@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 8: What derivatives say about… — Calculus | LevlPrep</title>
+<meta name="description" content="What derivatives say about a graph: collegecalculus lessons, free notes and practice problems, in course order.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/chapters/graph-behavior.html">
+<meta property="og:title" content="Chapter 8: What derivatives say about… — Calculus | LevlPrep">
+<meta property="og:description" content="What derivatives say about a graph: collegecalculus lessons, free notes and practice problems, in course order.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/chapters/graph-behavior.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://levlprep.com/collegecalculus/chapters/graph-behavior.html#unit",
+      "name": "What derivatives say about a graph",
+      "url": "https://levlprep.com/collegecalculus/chapters/graph-behavior.html",
+      "description": "What derivatives say about a graph: collegecalculus lessons, free notes and practice problems, in course order.",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What derivatives say about a graph",
+          "item": "https://levlprep.com/collegecalculus/chapters/graph-behavior.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-unit="graph-behavior">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">What derivatives say about a graph</span></nav>
+<p class="issue">Chapter 8 <i></i></p>
+<h1 class="deck tb-chapter-title" id="r3Title">What derivatives say <span>about a graph</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?unit=graph-behavior">Practice this chapter</a><a class="btn-ghost" href="../chapter-sheets/graph-behavior.html">Chapter sheet</a></div>
+<p class="r3-chips tb-chapter-meta"><span>7 topics</span><span data-unit-meta="graph-behavior">not practiced yet</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-chapter r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Contents</button>
+  <aside class="tb-rail ccl-nav-ref" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="ccl-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 140 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Part 1: limits, derivatives and the integral</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="functions-review.html"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Functions you need</span><span class="tb-toc-count" data-toc-ch="functions-review">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="limits.html"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Limits</span><span class="tb-toc-count" data-toc-ch="limits">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="continuity.html"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Continuity</span><span class="tb-toc-count" data-toc-ch="continuity">0/3</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="derivative-idea.html"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">The derivative</span><span class="tb-toc-count" data-toc-ch="derivative-idea">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="derivative-rules.html"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Derivative rules</span><span class="tb-toc-count" data-toc-ch="derivative-rules">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="more-derivatives.html"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Implicit, inverse and logarithmic derivatives</span><span class="tb-toc-count" data-toc-ch="more-derivatives">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="derivative-applications.html"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Rates and approximation</span><span class="tb-toc-count" data-toc-ch="derivative-applications">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="#main" aria-current="page"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">What derivatives say about a graph</span><span class="tb-toc-count" data-toc-ch="graph-behavior">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/extreme-values.html" data-toc-t="extreme-values"><span class="tb-toc-tick"></span>Extreme values and critical numbers</a><a class="tb-toc-topic" href="../lessons/mean-value-theorem.html" data-toc-t="mean-value-theorem"><span class="tb-toc-tick"></span>Rolle's theorem and the mean value theorem</a><a class="tb-toc-topic" href="../lessons/first-derivative-test.html" data-toc-t="first-derivative-test"><span class="tb-toc-tick"></span>Increasing, decreasing and the first derivative test</a><a class="tb-toc-topic" href="../lessons/concavity-second-test.html" data-toc-t="concavity-second-test"><span class="tb-toc-tick"></span>Concavity and the second derivative test</a><a class="tb-toc-topic" href="../lessons/curve-sketching.html" data-toc-t="curve-sketching"><span class="tb-toc-tick"></span>Curve sketching</a><a class="tb-toc-topic" href="../lessons/lhospital-rule.html" data-toc-t="lhospital-rule"><span class="tb-toc-tick"></span>L'Hôpital's rule</a><a class="tb-toc-topic" href="../lessons/other-indeterminate-forms.html" data-toc-t="other-indeterminate-forms"><span class="tb-toc-tick"></span>Other indeterminate forms</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="optimization-newton.html"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Optimization, Newton's method and antiderivatives</span><span class="tb-toc-count" data-toc-ch="optimization-newton">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="definite-integral.html"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">The definite integral</span><span class="tb-toc-count" data-toc-ch="definite-integral">0/10</span></a></div><p class="bk-toc-group">Part 2: using the integral, series and curves</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="area-volume.html"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Area and volume</span><span class="tb-toc-count" data-toc-ch="area-volume">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="physical-applications.html"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Length, work and mass</span><span class="tb-toc-count" data-toc-ch="physical-applications">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="integration-techniques.html"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Techniques of integration</span><span class="tb-toc-count" data-toc-ch="integration-techniques">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="numerical-improper.html"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Numerical integrals, improper integrals and probability</span><span class="tb-toc-count" data-toc-ch="numerical-improper">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="differential-equations.html"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">First differential equations</span><span class="tb-toc-count" data-toc-ch="differential-equations">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="sequences-series.html"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Sequences and series</span><span class="tb-toc-count" data-toc-ch="sequences-series">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="convergence-tests.html"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Convergence tests</span><span class="tb-toc-count" data-toc-ch="convergence-tests">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="power-taylor-series.html"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Power and Taylor series</span><span class="tb-toc-count" data-toc-ch="power-taylor-series">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="parametric-polar.html"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Parametric and polar curves</span><span class="tb-toc-count" data-toc-ch="parametric-polar">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="conics-vectors.html"><span class="tb-toc-num">20</span><span class="tb-toc-modtitle">Conic sections and plane vectors</span><span class="tb-toc-count" data-toc-ch="conics-vectors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="three-dimensions.html"><span class="tb-toc-num">21</span><span class="tb-toc-modtitle">Into three dimensions</span><span class="tb-toc-count" data-toc-ch="three-dimensions">0/8</span></a></div></nav>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <h2 class="bk-h" id="h-topics">Topics, <span>in course order</span></h2>
+    <ol class="bk-list" aria-labelledby="h-topics"><li class="bk-row" data-topic="extreme-values"><span class="bk-row-n">8.1</span><a class="bk-row-title" href="../lessons/extreme-values.html">Extreme values and critical numbers</a><span class="bk-chip" data-chip-topic="extreme-values">Not practiced</span><span class="bk-row-btns"><a class="bk-btn solid" href="../lessons/extreme-values.html" aria-label="Lesson: Extreme values and critical numbers">Lesson</a><a class="bk-btn ghost" href="../notes/extreme-values.html" aria-label="Notes: Extreme values and critical numbers">Notes</a></span></li><li class="bk-row" data-topic="mean-value-theorem"><span class="bk-row-n">8.2</span><a class="bk-row-title" href="../lessons/mean-value-theorem.html">Rolle's theorem and the mean value theorem</a><span class="bk-chip" data-chip-topic="mean-value-theorem">Not practiced</span><span class="bk-row-btns"><a class="bk-btn solid" href="../lessons/mean-value-theorem.html" aria-label="Lesson: Rolle's theorem and the mean value theorem">Lesson</a><a class="bk-btn ghost" href="../notes/mean-value-theorem.html" aria-label="Notes: Rolle's theorem and the mean value theorem">Notes</a></span></li><li class="bk-row" data-topic="first-derivative-test"><span class="bk-row-n">8.3</span><a class="bk-row-title" href="../lessons/first-derivative-test.html">Increasing, decreasing and the first derivative test</a><span class="bk-chip" data-chip-topic="first-derivative-test">Not practiced</span><span class="bk-row-btns"><a class="bk-btn solid" href="../lessons/first-derivative-test.html" aria-label="Lesson: Increasing, decreasing and the first derivative test">Lesson</a><a class="bk-btn ghost" href="../notes/first-derivative-test.html" aria-label="Notes: Increasing, decreasing and the first derivative test">Notes</a></span></li><li class="bk-row" data-topic="concavity-second-test"><span class="bk-row-n">8.4</span><a class="bk-row-title" href="../lessons/concavity-second-test.html">Concavity and the second derivative test</a><span class="bk-chip" data-chip-topic="concavity-second-test">Not practiced</span><span class="bk-row-btns"><a class="bk-btn solid" href="../lessons/concavity-second-test.html" aria-label="Lesson: Concavity and the second derivative test">Lesson</a><a class="bk-btn ghost" href="../notes/concavity-second-test.html" aria-label="Notes: Concavity and the second derivative test">Notes</a></span></li><li class="bk-row" data-topic="curve-sketching"><span class="bk-row-n">8.5</span><a class="bk-row-title" href="../lessons/curve-sketching.html">Curve sketching</a><span class="bk-chip" data-chip-topic="curve-sketching">Not practiced</span><span class="bk-row-btns"><a class="bk-btn solid" href="../lessons/curve-sketching.html" aria-label="Lesson: Curve sketching">Lesson</a><a class="bk-btn ghost" href="../notes/curve-sketching.html" aria-label="Notes: Curve sketching">Notes</a></span></li><li class="bk-row" data-topic="lhospital-rule"><span class="bk-row-n">8.6</span><a class="bk-row-title" href="../lessons/lhospital-rule.html">L'Hôpital's rule</a><span class="bk-chip" data-chip-topic="lhospital-rule">Not practiced</span><span class="bk-row-btns"><a class="bk-btn solid" href="../lessons/lhospital-rule.html" aria-label="Lesson: L'Hôpital's rule">Lesson</a><a class="bk-btn ghost" href="../notes/lhospital-rule.html" aria-label="Notes: L'Hôpital's rule">Notes</a></span></li><li class="bk-row" data-topic="other-indeterminate-forms"><span class="bk-row-n">8.7</span><a class="bk-row-title" href="../lessons/other-indeterminate-forms.html">Other indeterminate forms</a><span class="bk-chip" data-chip-topic="other-indeterminate-forms">Not practiced</span><span class="bk-row-btns"><a class="bk-btn solid" href="../lessons/other-indeterminate-forms.html" aria-label="Lesson: Other indeterminate forms">Lesson</a><a class="bk-btn ghost" href="../notes/other-indeterminate-forms.html" aria-label="Notes: Other indeterminate forms">Notes</a></span></li></ol>
+    <h2 class="bk-h" id="h-practice">Practice this chapter</h2>
+    <div class="bk-cards">
+      <a class="bk-card" href="../practice.html?unit=graph-behavior"><b>Question set</b><span>Questions from this chapter's 7 topics, with an explanation for every option.</span></a>
+      <a class="bk-card" href="../exams.html?kind=chapter&amp;chapter=graph-behavior"><b>Chapter test</b><span>20 or 25 timed questions over every topic, new ones each time.</span></a>
+    </div>
+    <h2 class="bk-h" id="h-tools">In this chapter</h2>
+    <div class="bk-tools"><section class="bk-toolset"><h3>Written problems <small>2</small></h3><ul><li><a href="../frq/frq-graph-behavior-gas-meter.html">What a gas meter proves</a></li><li><a href="../frq/frq-graph-behavior-log-squared.html">Three solutions, two or one</a></li></ul></section></div>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Chapter navigation"><a class="tb-chapter-link" href="derivative-applications.html"><span>&larr; Chapter 7</span><b>Rates and approximation</b></a><a class="tb-chapter-link next" href="optimization-newton.html"><span>Chapter 9 &rarr;</span><b>Optimization, Newton's method and antiderivatives</b></a></nav>
+  </main>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="unit:graph-behavior">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+</body>
+</html>

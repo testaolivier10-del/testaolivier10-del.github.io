@@ -1,0 +1,71 @@
+{
+ "topic": "choosing-volume-method",
+ "hook": "Three tools hang on the wall: disks, washers and shells. For most solids at least two of them work. But one may take two minutes and the other one twenty. A glance at the region tells you which.",
+ "prereq": [
+  {
+   "q": "An upright strip is turned about the $y$-axis. What does it make?",
+   "options": [
+    "a cylindrical shell",
+    "a disk",
+    "a washer"
+   ],
+   "correct": 0,
+   "why": "The strip is parallel to the axis.",
+   "review": "cylindrical-shells"
+  },
+  {
+   "q": "A ring has the radii $R$ and $r$. What is its area?",
+   "options": [
+    "$\\pi(R^2 - r^2)$",
+    "$\\pi(R - r)^2$",
+    "$2\\pi(R - r)$"
+   ],
+   "correct": 0,
+   "why": "The large circle minus the small one.",
+   "review": "disk-washer"
+  }
+ ],
+ "figure": {
+  "figure": "choosing-volume-method-grid",
+  "caption": "The axis is blue. In the left column it is level, in the right one upright. Find the two pictures where the strip runs beside the axis."
+ },
+ "chain": [
+  {
+   "cause": "Sketch the region",
+   "effect": "you see which strips keep the same two ends"
+  },
+  {
+   "cause": "Fix the direction of the strip",
+   "effect": "dx or dy is decided"
+  },
+  {
+   "cause": "Look at the axis",
+   "effect": "right angle means washers, parallel means shells"
+  },
+  {
+   "cause": "Compute it the other way too",
+   "effect": "two equal numbers are a strong check"
+  }
+ ],
+ "ideas": [
+  "The region chooses the strip: take the direction that needs fewer integrals and no hard solving.",
+  "The axis chooses the method: right angle → disk or washer, parallel → shell.",
+  "A level axis: washers use dx, shells use dy. An upright axis: washers use dy, shells use dx.",
+  "Before you compute, find a simple solid that is a little larger. The answer must be smaller."
+ ],
+ "misconception": {
+  "wrong": "For the x-axis you use disks, and for the y-axis you use shells.",
+  "right": "Each method works for each axis. What counts is how the strip stands to the axis."
+ },
+ "check": [
+  "ccl-choosing-volume-method-14",
+  "ccl-choosing-volume-method-1",
+  "ccl-choosing-volume-method-2",
+  "ccl-choosing-volume-method-3",
+  "ccl-choosing-volume-method-9",
+  "ccl-choosing-volume-method-11",
+  "ccl-choosing-volume-method-12",
+  "ccl-choosing-volume-method-15"
+ ],
+ "summary": "First look at the region and choose strips, upright or flat, so that you need few integrals. Then look at the axis. If the strip stands at right angles to it, turning makes a disk or a washer. If it is parallel to the axis, turning makes a shell. Compare the result with a simple solid, or compute it with the second method."
+}

@@ -1,0 +1,248 @@
+{
+ "id": "frq-protein-millet-and-cowpeas",
+ "type": "problem",
+ "points": 9,
+ "title": "Millet porridge with cowpeas",
+ "units": [
+  "protein"
+ ],
+ "topics": [
+  "amino-acids-nutrition",
+  "protein-quality",
+  "protein-needs"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two staples of a village kitchen",
+  "invented": true,
+  "text": "A school kitchen cooks millet porridge every day and thinks about adding cowpeas, a kind of bean. The table compares both with the reference pattern. Two amino acids are shown, since the others are not short.",
+  "table": {
+   "caption": "Two staples (invented data for practice)",
+   "cols": [
+    "",
+    "Reference pattern",
+    "Millet",
+    "Cowpeas"
+   ],
+   "rows": [
+    [
+     "Lysine (mg per g of protein)",
+     "51",
+     "22",
+     "66"
+    ],
+    [
+     "Methionine and cysteine (mg per g of protein)",
+     "25",
+     "43",
+     "23"
+    ],
+    [
+     "Protein digested (%)",
+     "",
+     "85",
+     "80"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the amino acid score of millet in percent and name its limiting amino acid. Enter the score to check your number.",
+   "rubric": [
+    {
+     "point": "$\\frac{22}{51} \\times 100 = 43\\%$.",
+     "accept": [
+      "43%",
+      "0.43"
+     ]
+    },
+    {
+     "point": "Lysine is limiting, because it has the lowest ratio to the pattern.",
+     "accept": [
+      "lysine"
+     ]
+    }
+   ],
+   "sample": "Lysine: $\\frac{22}{51} \\times 100 = 43\\%$. Methionine and cysteine: $\\frac{43}{25}$ is above 100%. The lowest ratio is that of lysine, so it is limiting and the score is 43%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       22,
+       51
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         22,
+         66
+        ]
+       },
+       "why": "Compare with the reference pattern, not with cowpeas."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Half of the protein of a new recipe comes from each food. Show that its amino acid score is 86%.",
+   "rubric": [
+    {
+     "point": "Lysine: $\\frac{22 + 66}{2} = 44$ mg, and $\\frac{44}{51} = 86\\%$.",
+     "accept": [
+      "44 mg of lysine per g"
+     ]
+    },
+    {
+     "point": "Methionine and cysteine: $\\frac{43 + 23}{2} = 33$ mg, above 25, so lysine still limits.",
+     "accept": [
+      "the other pair is no longer short"
+     ]
+    }
+   ],
+   "sample": "Average the milligrams. Lysine: $\\frac{22 + 66}{2} = 44$ mg, which is $\\frac{44}{51} = 86\\%$ of the pattern. Methionine and cysteine: $\\frac{43 + 23}{2} = 33$ mg, more than the 25 mg needed. The lowest ratio is 86%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       44,
+       51
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "average",
+        "args": [
+         [
+          {
+           "fn": "pct",
+           "args": [
+            22,
+            51
+           ]
+          },
+          {
+           "fn": "pct",
+           "args": [
+            23,
+            25
+           ]
+          }
+         ]
+        ]
+       },
+       "why": "Average the milligrams first, then compare with the pattern."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the two foods are called complementary proteins.",
+   "rubric": [
+    {
+     "point": "Millet is low in lysine, and cowpeas have more than enough of it.",
+     "accept": [
+      "cowpeas supply lysine"
+     ]
+    },
+    {
+     "point": "Cowpeas are a little low in methionine and cysteine, and millet has plenty.",
+     "accept": [
+      "each makes up for the weak point of the other"
+     ]
+    }
+   ],
+   "sample": "Millet is low in lysine, of which cowpeas have more than enough. Cowpeas are a little low in methionine and cysteine, of which millet has plenty. Each makes up for the weak point of the other."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A child of 8 weighs 25 kg, and the RDA for this age is 0.95 g per kg. Find the RDA in grams. Then find how many grams of protein from millet alone would do the work of 10 g of protein of the best quality, using PDCAAS.",
+   "rubric": [
+    {
+     "point": "$0.95 \\times 25 = 23.75$ g a day.",
+     "accept": [
+      "about 24 g"
+     ]
+    },
+    {
+     "point": "PDCAAS of millet: $0.43 \\times 0.85 = 0.37$, so $\\frac{10}{0.37} = 27$ g.",
+     "accept": [
+      "about 27 g",
+      "score times digestibility, then divide"
+     ]
+    }
+   ],
+   "sample": "The RDA is $0.95 \\times 25 = 23.75$ g a day. The PDCAAS of millet is $0.43 \\times 0.85 = 0.37$. So $\\frac{10}{0.37} = 27$ g of millet protein are needed to do the work of 10 g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.95,
+       25
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.8,
+         25
+        ]
+       },
+       "why": "That is the value for adults. Use 0.95 g per kg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "For whom would the change matter more: the children who eat little else, or a teacher who eats meat, milk and many other foods? Give the reason.",
+   "rubric": [
+    {
+     "point": "The children: with few grams and one main source, a missing amino acid is not made up elsewhere, and they are growing.",
+     "accept": [
+      "the children, because quality counts when variety is poor"
+     ]
+    }
+   ],
+   "sample": "It matters more for the children. They are growing and eat little besides the staple, so nothing else brings the missing lysine. The teacher gets enough of all essential amino acids from other foods."
+  }
+ ]
+}

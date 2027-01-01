@@ -1,0 +1,178 @@
+{
+ "about": "The app pages of developmentalpsychology/. scripts/build-developmentalpsychology.mjs writes each page's shell from this file; the page's behavior is its script in developmentalpsychology/assets/<script>, mounted into #app. premium names the Premium feature. tools[] is empty until the course has tools: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Developmental Psychology practice problems by chapter, topic or skill: cases, studies, graphs and data by age, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with cases, studies and data by age.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Developmental Psychology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, timed and new each time.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Developmental Psychology problems in several parts, from comparing two theories to reading a longitudinal study, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition developmental psychology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Developmental Psychology tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your developmental psychology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every developmental psychology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "growth-chart-lab",
+   "kind": "simulator",
+   "name": "Growth Chart Lab",
+   "title": "Growth Chart Lab",
+   "topic": "infant-growth",
+   "blurb": "Drag a baby's dots on a growth chart and see the place in line change.",
+   "lede": "Drag a baby's dots on a growth chart and see the place in line change.",
+   "desc": "See what a growth percentile means: drag an invented baby's weight on the WHO chart, watch the place in line among 100 babies, and read the path.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "positive-screen-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Positive Screen Lab",
+   "title": "Positive Screen Lab",
+   "topic": "genetic-counseling",
+   "blurb": "Send 100,000 pregnancies through one test and count how many positive results are real.",
+   "lede": "Send 100,000 pregnancies through one test and count how many positive results are real.",
+   "desc": "See why a very good prenatal screen can still raise false alarms: change age or condition, count real positive results, and compare CVS and amniocentesis.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "sudden-confusion-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Sudden Confusion Lab",
+   "title": "Sudden Confusion Lab",
+   "topic": "dementia",
+   "blurb": "Drag through two years of one man's life and tell delirium from dementia by how fast it began.",
+   "lede": "Drag through two years of one man's life and tell delirium from dementia by how fast it began.",
+   "desc": "See why sudden confusion is an emergency: follow an invented older man over two years and three days, and tell delirium, dementia and depression apart.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "cohort-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Cohort Lab",
+   "title": "Cohort Lab",
+   "topic": "development-designs",
+   "blurb": "Walk a town through 60 years and see whether a gap between ages is aging or birth year.",
+   "lede": "Walk a town through 60 years and see whether a gap between ages is aging or birth year.",
+   "desc": "See why a cross-sectional snapshot can mistake birth year for aging: drag the years, follow one cohort, and watch who drops out of a longitudinal study.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "first-weeks-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "First Weeks Lab",
+   "title": "First Weeks Lab",
+   "topic": "teratogens",
+   "blurb": "Drag the day and watch the embryo build itself while the calendar still shows nothing.",
+   "lede": "Drag the day and watch the embryo build itself while the calendar still shows nothing.",
+   "desc": "See why timing decides what an exposure can change: drag one invented pregnancy day by day, watch each part take shape, and read the two clocks.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "twin-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Twin Lab",
+   "title": "Twin Lab",
+   "topic": "twin-adoption-studies",
+   "blurb": "Make the homes alike or unequal and watch heritability move while no gene changes.",
+   "lede": "Make the homes alike or unequal and watch heritability move while no gene changes.",
+   "desc": "See what heritability is and is not: change the homes on a street of twins and split the differences into genes, shared home and the rest.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "milestone-window-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Milestone Window Lab",
+   "title": "Milestone Window Lab",
+   "topic": "infant-motor",
+   "blurb": "Fifty healthy babies of the same age, each doing something else. Drag the age and see the window.",
+   "lede": "Fifty healthy babies of the same age, each doing something else. Drag the age and see the window.",
+   "desc": "See why a milestone is a window and not a deadline: one room of fifty healthy babies at any age from 3 to 19 months, with the WHO windows filling below.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

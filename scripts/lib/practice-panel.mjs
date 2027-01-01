@@ -131,6 +131,61 @@ export function panelConfig(key) {
     exam: '50 questions from every chapter, timed at 108 seconds a question',
     frqN: countOf('genetics', 'frq/index.json', d => d),
   };
+  if (key === 'nutrition') return {
+    course: 'nutrition', family: 'ap', glob: 'Ntr', note: 'Chapters 1 and 2 are unlimited.', dir: 'nutrition', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'nutrition_prefs_v1', cards: 'nutrition_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'NtrFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('nutrition', 'frq/index.json', d => d),
+  };
+  if (key === 'developmentalpsychology') return {
+    course: 'developmentalpsychology', family: 'ap', glob: 'Dvp', note: 'Chapters 1 and 2 are unlimited.', dir: 'developmentalpsychology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'developmentalpsychology_prefs_v1', cards: 'developmentalpsychology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'DvpFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('developmentalpsychology', 'frq/index.json', d => d),
+  };
+  if (key === 'sociology') return {
+    course: 'sociology', family: 'ap', glob: 'Sgy', note: 'Chapters 1 and 2 are unlimited.', dir: 'sociology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'sociology_prefs_v1', cards: 'sociology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'SgyFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('sociology', 'frq/index.json', d => d),
+  };
+  if (key === 'intropsychology') return {
+    course: 'intropsychology', family: 'ap', glob: 'Ips', note: 'Chapters 1 and 2 are unlimited.', dir: 'intropsychology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'intropsychology_prefs_v1', cards: 'intropsychology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'IpsFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('intropsychology', 'frq/index.json', d => d),
+  };
+  if (key === 'collegecalculus') return {
+    course: 'collegecalculus', family: 'ap', glob: 'Ccl', note: 'Chapters 1 and 2 are unlimited.', dir: 'collegecalculus', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'collegecalculus_prefs_v1', cards: 'collegecalculus_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'CclFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('collegecalculus', 'frq/index.json', d => d),
+  };
   if (key === 'generalbiology') return {
     course: 'generalbiology', family: 'ap', glob: 'Gbi', note: 'Chapters 1 and 2 are unlimited.', dir: 'generalbiology', ex3: true,
     formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,

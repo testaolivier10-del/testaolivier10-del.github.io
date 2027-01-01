@@ -1,0 +1,30 @@
+/* Test yourself of the Calculus tools (ccl-quiz.js). SHARED. */
+.cq-card,.cq-form,.cq-msg,.cq-act{display:flex;flex-direction:column;gap:12px;}
+.cq-msg:empty,.cq-act:empty,.cq-sol:empty,.cq-card:empty,.cq-below:empty,.cq-read:empty{display:none;}
+.cq-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;} .cq-below[hidden]{display:none;}
+.cq-num{display:flex;flex-direction:column;gap:6px;} .cq-num label{font:800 15px/1.35 var(--font-ui);color:var(--ink);}
+.cq-in{display:flex;align-items:center;gap:8px;}
+.cq-in input{width:190px;max-width:100%;min-width:0;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.cq-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .cq-num.is-no input{border-color:var(--bad);} .cq-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.cq-key{flex:none;width:46px;height:46px;margin:0;padding:0;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 20px var(--font-ui);cursor:pointer;touch-action:manipulation;} .cq-key:hover{border-color:var(--cink);} .cq-key[hidden]{display:none;}
+.cq-read{margin:0;font:700 15px/1.4 var(--font-ui);color:var(--ink);min-height:21px;} .cq-read>span:first-child{color:var(--muted);font-size:13.5px;margin-right:4px;} .cq-read .cq-err{color:var(--bad);}
+.cq-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.cq-op{display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.35 var(--font-ui);cursor:pointer;} .cq-op>span{min-width:0;}
+.cq-op:hover{border-color:var(--cink);} .cq-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .cq-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.cq-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);} :root[data-theme="dark"] .cq-op input{color-scheme:dark;}
+.cq-op.is-no{border-color:var(--bad);} .cq-op.is-ok{border-color:var(--good);} .cq-op.is-off{opacity:.55;cursor:default;}
+.cq-lines{display:flex;flex-direction:column;gap:8px;}
+.cq-line{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;box-sizing:border-box;margin:0;padding:7px 12px 7px 9px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 15.5px/1.4 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;} .cq-line>span{min-width:0;}
+.cq-line:hover:not(:disabled){border-color:var(--cink);} .cq-line:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.cq-n{flex:none;width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:2px dashed var(--muted);display:grid;place-items:center;font:900 14px var(--font-ui);}
+.cq-line[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);} .cq-line[aria-pressed="true"] .cq-n{border:0;background:var(--cink);color:var(--white);}
+.cq-lines.is-no .cq-line[aria-pressed="true"]{border-color:var(--bad);} .cq-lines.is-ok .cq-line[aria-pressed="true"]{border-color:var(--good);} .cq-line:disabled{cursor:default;opacity:1;} .cq-line.is-off{opacity:.5;text-decoration:line-through;}
+.cq-below .tk2-ok-t{margin-top:4px;} .cq-below .cq-msg:has(.tk2-ok-t) ~ .cq-form:not(:has(.cq-lines)){display:none;}
+.cq-check{align-self:flex-start;min-width:130px;} .cq-check[hidden]{display:none;}
+.cq-msg .tk2-ok-t{margin:0;} .cq-note{margin:0;font:700 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.cq-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:600 15px/1.5 var(--font-ui);color:var(--ink);}
+.cq-act .tk2-btn{align-self:stretch;} .cq-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.cq-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.cq-card math,.cq-below math,.ls-task-t math{font-size:1.08em;}
+.cq-nb{white-space:nowrap;}
+@media (max-width:360px){ .cq-sol{font-size:13.5px;padding-left:17px;} }

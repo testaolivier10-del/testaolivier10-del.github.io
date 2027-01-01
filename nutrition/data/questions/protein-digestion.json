@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "protein-digestion-s1": {
+   "kind": "quantitative",
+   "title": "Egg, raw or cooked",
+   "text": "In 1998, Belgian researchers gave five volunteers 25 g of egg protein, once cooked and once raw. The volunteers had an opening at the end of the small intestine after an earlier operation, so what was left undigested could be measured there.",
+   "source": "Evenepoel and others, Journal of Nutrition, 1998, rounded",
+   "table": {
+    "caption": "Protein digested by the end of the small intestine",
+    "cols": [
+     "Meal",
+     "Protein digested (%)"
+    ],
+    "rows": [
+     [
+      "Cooked egg",
+      "91"
+     ],
+     [
+      "Raw egg",
+      "51"
+     ]
+    ]
+   }
+  },
+  "protein-digestion-s2": {
+   "kind": "quantitative",
+   "title": "One day in the gut",
+   "text": "Protein in the gut comes from food and also from the body, which adds enzymes, mucus and worn-out lining cells.",
+   "invented": true,
+   "table": {
+    "caption": "Protein in and out of the gut of an adult (invented data for practice)",
+    "cols": [
+     "Flow of protein",
+     "Grams a day"
+    ],
+    "rows": [
+     [
+      "From food",
+      "84"
+     ],
+     [
+      "From the body into the gut",
+      "66"
+     ],
+     [
+      "Lost in the stool",
+      "11"
+     ]
+    ]
+   }
+  },
+  "protein-digestion-s3": {
+   "kind": "quantitative",
+   "title": "A carrier that does not work",
+   "text": "Some people inherit a fault in the carrier that takes free lysine into the lining cells. Volunteers drink lysine in two forms. The table shows how much is absorbed.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of lysine (invented data for practice)",
+    "cols": [
+     "Group",
+     "Free lysine absorbed (%)",
+     "Lysine in a dipeptide absorbed (%)"
+    ],
+    "rows": [
+     [
+      "Usual carrier",
+      "94",
+      "95"
+     ],
+     [
+      "Faulty carrier",
+      "13",
+      "89"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-digestion-1",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does hydrochloric acid do to the proteins of a meal?",
+   "options": [
+    "It unfolds them",
+    "It cuts them into single amino acids",
+    "It absorbs them into the blood",
+    "It wraps them in mucus so that the enzymes are kept away from them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The acid also turns pepsinogen into pepsin.",
+    "options": [
+     "Right: the chains come loose, and pepsin can reach their bonds.",
+     "Cutting is the work of enzymes, and it is finished in the small intestine.",
+     "The stomach absorbs very little.",
+     "Mucus protects the stomach wall, not the meal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-2",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more grams of protein were digested from the cooked egg?",
+   "stimulus": "protein-digestion-s1",
+   "why": {
+    "correct": "$25 \\times 0.91 = 22.75$ g and $25 \\times 0.51 = 12.75$ g. The difference is $10$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          91,
+          51
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        0.91
+       ]
+      },
+      "why": "That is all the protein digested from the cooked egg. Take off what was digested from the raw one."
+     },
+     {
+      "value": 40,
+      "why": "That is the difference in percentage points. Take 40% of 25 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-3",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reason fits best for the lower value of raw egg?",
+   "stimulus": "protein-digestion-s1",
+   "options": [
+    "Raw egg has fewer essential amino acids",
+    "Raw egg has more fiber",
+    "Folded chains are harder for proteases to reach",
+    "Raw egg passes through the stomach without meeting acid or enzymes there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Heat does part of the work before the first bite.",
+    "options": [
+     "The amino acids are the same. What differs is how many are set free.",
+     "Eggs have none.",
+     "Right: and one protein in raw egg white even blocks trypsin until heat unfolds it.",
+     "It meets both, like other food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-4",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most important limit of this study?",
+   "stimulus": "protein-digestion-s1",
+   "options": [
+    "It used egg protein, and eggs are rarely eaten",
+    "Five people with an operated gut are few and special",
+    "Each person ate both meals, so the meals are hard to compare with each other",
+    "It measured digestion at the end of the small intestine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The direction agrees with what is known about unfolded proteins.",
+    "options": [
+     "Eggs are common. That is not the weak point.",
+     "Right: the size of the difference may not be the same in everyone.",
+     "That is a strength: each person is their own comparison.",
+     "That is the right place, since bacteria change what enters the colon."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-5",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all the protein that enters the gut is absorbed?",
+   "stimulus": "protein-digestion-s2",
+   "why": {
+    "correct": "$84 + 66 = 150$ g enter, and $150 - 11 = 139$ g are absorbed. $\\frac{139}{150} \\times 100 = 93\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            84,
+            66
+           ]
+          },
+          11
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          84,
+          66
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            84,
+            11
+           ]
+          },
+          84
+         ]
+        },
+        100
+       ]
+      },
+      "why": "The body adds 66 g of its own. Count it as well."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11,
+        150
+       ]
+      },
+      "why": "That is the share that is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-6",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone eats no protein for a day. Is there still protein to digest in the gut?",
+   "stimulus": "protein-digestion-s2",
+   "options": [
+    "No, since protein can enter the gut in food and in no other way",
+    "No, the body stops making enzymes on such a day",
+    "Yes, but that protein resists proteases",
+    "Yes, from enzymes, mucus and lining cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The gut is a place of recycling, not just of intake.",
+    "options": [
+     "The table shows a second source.",
+     "It goes on making them.",
+     "It is cut like protein from food.",
+     "Right: this endogenous protein is digested, and most of its amino acids are used again."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-7",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The person switches to food whose protein is harder to digest. The first two rows stay the same, and 24 g are lost in the stool. By how many grams does the amount absorbed fall?",
+   "stimulus": "protein-digestion-s2",
+   "why": {
+    "correct": "Before: $150 - 11 = 139$ g. After: $150 - 24 = 126$ g. That is $13$ g less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        150,
+        24
+       ]
+      },
+      "why": "That is the new amount absorbed. The question asks for the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-8",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column show about dipeptides?",
+   "stimulus": "protein-digestion-s3",
+   "options": [
+    "They have to be cut in the lumen first",
+    "They have their own carrier",
+    "They stay out of the lining cells",
+    "They enter through the lacteals, like fat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This carrier takes dipeptides and tripeptides of nearly any kind.",
+    "options": [
+     "Then the faulty carrier would hold them back too.",
+     "Right: with the lysine carrier out of work, the pair still gets in.",
+     "89% was absorbed.",
+     "They pass through the lining cell and leave by the blood."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-9",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "People with this fault rarely lack lysine, though it is essential. Why?",
+   "stimulus": "protein-digestion-s3",
+   "options": [
+    "Their body makes lysine from glucose",
+    "Lysine enters through the skin",
+    "Much of the lysine in food arrives as part of short chains",
+    "They need no lysine, since the carrier has no other job in the body than this"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two routes make the system safe.",
+    "options": [
+     "No human can make lysine.",
+     "It does not.",
+     "Right: the peptide carrier takes over.",
+     "Their proteins need lysine like everyone else's."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-10",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person with the faulty carrier drinks 1,500 mg of free lysine. How many milligrams are absorbed?",
+   "stimulus": "protein-digestion-s3",
+   "why": {
+    "correct": "$0.13 \\times 1500 = 195$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.13,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.89,
+        1500
+       ]
+      },
+      "why": "That is the column for the dipeptide."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.87,
+        1500
+       ]
+      },
+      "why": "That is what is not absorbed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-11",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where the cutting happens",
+   "why": {
+    "correct": "Three places, one after the other, each with enzymes of its own."
+   },
+   "specific": {
+    "frame": "Pepsin cuts protein in the ___. Trypsin comes from the ___ and works in the small intestine. The last cuts are made by peptidases of the ___.",
+    "slots": {
+     "a": {
+      "label": "Pepsin",
+      "options": [
+       "stomach",
+       "mouth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Saliva has amylase, but no enzyme that matters for protein."
+      }
+     },
+     "b": {
+      "label": "Trypsin",
+      "options": [
+       "pancreas",
+       "gallbladder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The gallbladder stores bile. It makes no enzymes."
+      }
+     },
+     "c": {
+      "label": "Peptidases",
+      "options": [
+       "lining cells",
+       "large intestine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By then nearly all of the protein has been absorbed."
+      }
+     }
+    },
+    "model": "Pepsin cuts protein in the stomach. Trypsin comes from the pancreas and works in the small intestine. The last cuts are made by peptidases of the lining cells."
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-12",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the stomach and pancreas release their proteases in an inactive form?",
+   "options": [
+    "Active ones would digest the cells that make them",
+    "Active ones are too large to leave the cell",
+    "The meal has to arrive cold",
+    "Active proteases would use up the glucose of the pancreas"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When trypsin is switched on too early inside the pancreas, the organ becomes inflamed. That is a medical emergency.",
+    "options": [
+     "Right: these cells are built of protein themselves.",
+     "The inactive form is in fact a little larger, since a piece is still attached.",
+     "Temperature has nothing to do with it.",
+     "They cut proteins, not glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-13",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug lowers stomach acid strongly. Most people who take it still digest protein well. Why?",
+   "options": [
+    "Pepsin works best without acid",
+    "Protein is absorbed whole in this case",
+    "Saliva takes over the cutting of protein in the mouth",
+    "The pancreas and the lining cells can do the job"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Even people who have lost their stomach digest most of their protein.",
+    "options": [
+     "It needs acid and is at its best near pH 2.",
+     "Hardly any protein is absorbed whole in an adult.",
+     "Saliva does not cut protein.",
+     "Right: pepsin does only a small part of the cutting."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-14",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An ad says: \"Drink our collagen, and it goes straight to your skin.\" Which facts speak against it? Select all that apply.",
+   "options": [
+    "Proteases cut collagen like other proteins",
+    "Collagen has no amino acids",
+    "The blood carries amino acids to all organs",
+    "The amino acids of protein are absorbed in the stomach"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Small trials, many paid for by makers, report slight effects on skin. The path in the ad is still wrong.",
+    "options": [
+     "Right: what is absorbed is mostly amino acids and very short chains.",
+     "Not right: it is a protein, though a poor source of some essential ones.",
+     "Right: there is no address on them.",
+     "Not right: that happens in the small intestine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-15",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A disease flattens the villi of the small intestine. Stomach and pancreas are healthy. Which step of protein digestion suffers most?",
+   "options": [
+    "The unfolding of chains",
+    "The first cuts in long chains, which pepsin makes",
+    "The last cuts and the uptake",
+    "The switching on of pepsinogen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask where each step happens, then what is damaged.",
+    "options": [
+     "That takes place in the stomach.",
+     "Pepsin works in the stomach.",
+     "Right: the peptidases and carriers sit on the lining cells, and many of these are gone.",
+     "Acid does that in the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-16",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps happen in the small intestine? Select all that apply.",
+   "options": [
+    "Hydrochloric acid turns pepsinogen into pepsin",
+    "A lining enzyme switches trypsin on",
+    "Bacteria ferment leftover protein",
+    "Teeth break up the fibers of meat"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "One enzyme on the wall of the duodenum starts the whole group.",
+    "options": [
+     "Not right: that is in the stomach.",
+     "Right: trypsin then switches on the other pancreatic proteases.",
+     "Not right: that happens in the colon.",
+     "Not right: that is in the mouth."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-digestion-17",
+   "unit": "protein",
+   "topic": "protein-digestion",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult eats 45 g of protein from eggs (97% digested) and 30 g from beans (78% digested). Write the setup for the grams digested. Then give the number.",
+   "why": {
+    "correct": "$45 \\times 0.97 = 43.65$ and $30 \\times 0.78 = 23.4$. Together $67$ g."
+   },
+   "setup": {
+    "answer": "45 * 0.97 + 30 * 0.78",
+    "mistakes": [
+     {
+      "expr": "(45 + 30) * 0.97",
+      "why": "Each food has its own share. Use 0.78 for the beans."
+     },
+     {
+      "expr": "45 * 0.78 + 30 * 0.97",
+      "why": "The two shares are swapped."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         45,
+         0.97
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         0.78
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.6
+    }
+   }
+  }
+ ]
+}

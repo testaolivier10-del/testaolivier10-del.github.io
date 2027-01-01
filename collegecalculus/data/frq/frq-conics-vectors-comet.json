@@ -1,0 +1,172 @@
+{
+ "id": "frq-conics-vectors-comet",
+ "type": "problem",
+ "points": 9,
+ "title": "A comet and its orbit",
+ "units": [
+  "conics-vectors"
+ ],
+ "topics": [
+  "polar-conics",
+  "ellipses-hyperbolas"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": "<p>A comet moves around the sun on the orbit $r = \\frac{1.9}{1 + 0.9\\cos\\theta}$, with the sun at the pole and $r$ in astronomical units (AU). (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which kind of conic is the orbit? Find the smallest and the largest distance from the sun.",
+   "rubric": [
+    {
+     "point": "$e = 0.9 \\lt 1$, so it is an ellipse.",
+     "accept": [
+      "ellipse, with a reason"
+     ]
+    },
+    {
+     "point": "Smallest: $\\frac{1.9}{1.9} = 1$ AU. Largest: $\\frac{1.9}{0.1} = 19$ AU.",
+     "accept": [
+      "1 and 19"
+     ]
+    }
+   ],
+   "sample": "The constant in the bottom is 1, so $e = 0.9$. That is below 1: an ellipse. At $\\theta = 0$, $r = \\frac{1.9}{1.9} = 1$ AU. At $\\theta = \\pi$, $r = \\frac{1.9}{0.1} = 19$ AU.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.9,
+       0.1
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 1.9,
+       "why": "That is the distance at $\\theta = \\frac{\\pi}{2}$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find $a$, $c$ and $b$ of the ellipse.",
+   "rubric": [
+    {
+     "point": "$2a = 20$, so $a = 10$ AU.",
+     "accept": [
+      "10"
+     ]
+    },
+    {
+     "point": "$c = ea = 9$ AU (or $10 - 1$).",
+     "accept": [
+      "9"
+     ]
+    },
+    {
+     "point": "$b = \\sqrt{100 - 81} = \\sqrt{19} \\approx 4.36$ AU.",
+     "accept": [
+      "4.36"
+     ]
+    }
+   ],
+   "sample": "The major axis is $1 + 19 = 20$ AU long, so $a = 10$. The sun is $c = 10 - 1 = 9$ from the center. $b = \\sqrt{a^2 - c^2} = \\sqrt{19} \\approx 4.36$ AU.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "sqrt(x)",
+       19
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 13.45,
+       "why": "For an ellipse $b^2 = a^2 - c^2$, with a minus sign."
+      },
+      {
+       "value": 1,
+       "why": "$b$ is not $a - c$. Use $b^2 = a^2 - c^2$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Find the area that the orbit encloses.",
+   "rubric": [
+    {
+     "point": "$\\pi ab = 10\\sqrt{19}\\,\\pi \\approx 137$ AU².",
+     "accept": [
+      "137"
+     ]
+    }
+   ],
+   "sample": "$A = \\pi ab = \\pi \\cdot 10 \\cdot \\sqrt{19} \\approx 137$ square AU.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "10*pi*sqrt(x)",
+       19
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 314,
+       "why": "That is the circle with the radius $a$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "One round takes 31.6 years. The line from the sun to the comet sweeps out equal areas in equal times. What area does it sweep out in one year? Use this to estimate by what angle the comet turns around the sun in one day, when it is 1 AU away.",
+   "rubric": [
+    {
+     "point": "$\\frac{137}{31.6} \\approx 4.33$ AU² per year.",
+     "accept": [
+      "4.3"
+     ]
+    },
+    {
+     "point": "$\\frac{1}{2}r^2\\,\\frac{d\\theta}{dt} = 4.33$ with $r = 1$ gives $\\frac{d\\theta}{dt} \\approx 8.7$ radians per year.",
+     "accept": [
+      "8.67"
+     ]
+    },
+    {
+     "point": "Divide by 365: about 0.024 radians, or $1.4^\\circ$, per day.",
+     "accept": [
+      "0.0237"
+     ]
+    }
+   ],
+   "sample": "In one year the line sweeps out $\\frac{137}{31.6} \\approx 4.33$ AU². At the distance $r = 1$, $\\frac{1}{2} \\cdot 1^2 \\cdot \\frac{d\\theta}{dt} \\approx 4.33$, so $\\frac{d\\theta}{dt} \\approx 8.67$ radians per year. In one day that is $\\frac{8.67}{365} \\approx 0.024$ radians, about $1.4^\\circ$."
+  }
+ ]
+}

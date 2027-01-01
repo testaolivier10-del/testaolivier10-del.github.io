@@ -1157,6 +1157,206 @@
         ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
       ],
     },
+    collegecalculus: {
+      name: 'Calculus',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/collegecalculus-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['functions-review', 'limits'],
+      passes: [
+        { id: 'collegecalculus-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'collegecalculus-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    intropsychology: {
+      name: 'Introductory Psychology',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/intropsychology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['psychology-science', 'research-methods'],
+      passes: [
+        { id: 'intropsychology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'intropsychology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    sociology: {
+      name: 'Sociology',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/sociology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['sociological-perspective', 'theories'],
+      passes: [
+        { id: 'sociology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'sociology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    developmentalpsychology: {
+      name: 'Developmental Psychology',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/developmentalpsychology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['studying-development', 'development-theories'],
+      passes: [
+        { id: 'developmentalpsychology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'developmentalpsychology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    nutrition: {
+      name: 'Nutrition',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-4.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/nutrition-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['nutrition-science', 'diet-planning'],
+      passes: [
+        { id: 'nutrition-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'nutrition-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
   };
 
   // Which course a page belongs to, for returnCourse().
@@ -1189,6 +1389,11 @@
     { key: 'humanphysiology', path: '/humanphysiology/' },
     { key: 'ecology', path: '/ecology/' },
     { key: 'immunology', path: '/immunology/' },
+    { key: 'collegecalculus', path: '/collegecalculus/' },
+    { key: 'intropsychology', path: '/intropsychology/' },
+    { key: 'sociology', path: '/sociology/' },
+    { key: 'developmentalpsychology', path: '/developmentalpsychology/' },
+    { key: 'nutrition', path: '/nutrition/' },
   ];
   // courses:end
 

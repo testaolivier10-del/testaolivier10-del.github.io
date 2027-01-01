@@ -1,0 +1,579 @@
+{
+ "stimuli": {
+  "plane-vectors-s1": {
+   "kind": "visual",
+   "title": "A drone in the wind",
+   "text": "In still air a drone flies 10 m/s. Its pilot steers it $30^\\circ$ north of east. The wind blows with the velocity $\\left\\langle -2, -4 \\right\\rangle $ in m/s, where the first number is to the east and the second to the north.",
+   "invented": true,
+   "figure": "plane-vectors-drone"
+  },
+  "plane-vectors-s2": {
+   "kind": "quantitative",
+   "title": "A sign on two ropes",
+   "text": "A sign with a weight of 120 N hangs on two ropes. The left rope makes an angle of $45^\\circ$ with the horizontal, the right one $30^\\circ$. Their pulls are $T_1$ (left) and $T_2$ (right). Nothing moves, so the three forces add up to the zero vector.",
+   "invented": true,
+   "table": {
+    "caption": "A sign on two ropes (invented data for practice)",
+    "cols": [
+     "Force",
+     "To the right",
+     "Up"
+    ],
+    "rows": [
+     [
+      "Left rope",
+      "$-T_1\\cos 45^\\circ$",
+      "$T_1\\sin 45^\\circ$"
+     ],
+     [
+      "Right rope",
+      "$T_2\\cos 30^\\circ$",
+      "$T_2\\sin 30^\\circ$"
+     ],
+     [
+      "Weight",
+      "0",
+      "$-120$ N"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-plane-vectors-1",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the part to the east of the velocity in still air. Give the exact value in m/s.",
+   "stimulus": "plane-vectors-s1",
+   "why": {
+    "correct": "$10\\cos 30^\\circ = 10 \\cdot \\frac{\\sqrt{3}}{2} = 5\\sqrt{3} \\approx 8.66$."
+   },
+   "expr": {
+    "answer": "5sqrt(3)",
+    "mistakes": [
+     {
+      "expr": "5",
+      "why": "That is the part to the north, $10\\sin 30^\\circ$."
+     },
+     {
+      "expr": "10",
+      "why": "That is the whole speed. Multiply by the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-2",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast is the drone over the ground, in m/s? Round to one decimal.",
+   "stimulus": "plane-vectors-s1",
+   "why": {
+    "correct": "Add the wind: $\\left\\langle 8.66 - 2, 5 - 4 \\right\\rangle  = \\left\\langle 6.66, 1 \\right\\rangle $. The magnitude is $\\sqrt{6.66^2 + 1} \\approx 6.7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt((5*sqrt(3)-2)^2+x^2)",
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 14.5,
+      "why": "You added the wind speed to 10. The wind blows partly against the drone."
+     },
+     {
+      "value": 8.66,
+      "why": "That is one component. Use both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-3",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which direction does the drone move over the ground? Give the angle north of east in degrees, rounded to one decimal.",
+   "stimulus": "plane-vectors-s1",
+   "why": {
+    "correct": "$\\tan\\alpha = \\frac{1}{6.66} \\approx 0.150$, so $\\alpha \\approx 8.5^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arctan(1/x)*180/pi",
+      {
+       "fn": "value",
+       "args": [
+        "5*sqrt(3)-2",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 81.5,
+      "why": "You swapped the two components. The part to the north goes on top."
+     },
+     {
+      "value": 30,
+      "why": "That is the direction in which the drone is steered."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-4",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The pilot wants to move exactly to the east over the ground. How many degrees north of east does the drone have to point? Round to one decimal.",
+   "stimulus": "plane-vectors-s1",
+   "why": {
+    "correct": "The parts to the north have to cancel: $10\\sin\\alpha = 4$, so $\\sin\\alpha = 0.4$ and $\\alpha \\approx 23.6^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arcsin(x)*180/pi",
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Then the wind would push the drone to the south."
+     },
+     {
+      "value": 63.4,
+      "why": "That is the angle at which the wind comes in. The drone is much faster than the wind."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-5",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What follows from the column \"To the right\"?",
+   "stimulus": "plane-vectors-s2",
+   "options": [
+    "$T_1\\cos 45^\\circ = T_2\\cos 30^\\circ$",
+    "$T_1 = T_2$",
+    "$T_1\\cos 45^\\circ + T_2\\cos 30^\\circ = 120$",
+    "$T_1\\sin 45^\\circ = T_2\\sin 30^\\circ$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A vector is zero only if each component is zero. So one vector equation gives two number equations.",
+    "options": [
+     "Right: the two sideways pulls have to cancel.",
+     "That would need equal angles.",
+     "The weight has no part to the right.",
+     "These are the parts that point up. Both help to carry the weight."
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-6",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $T_2$ in newtons. Round to a whole number.",
+   "stimulus": "plane-vectors-s2",
+   "why": {
+    "correct": "From the first equation $T_1\\cos 45^\\circ = T_2\\cos 30^\\circ$, and $\\sin 45^\\circ = \\cos 45^\\circ$. So $T_2\\cos 30^\\circ + T_2\\sin 30^\\circ = 120$, and $T_2 = \\frac{120}{1.366} \\approx 88$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "120/(sqrt(3)/2+x)",
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "The ropes do not share the weight equally, and part of each pull goes sideways."
+     },
+     {
+      "value": 240,
+      "why": "You let the right rope carry the whole weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-7",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $T_1$ in newtons. Round to a whole number.",
+   "stimulus": "plane-vectors-s2",
+   "why": {
+    "correct": "$T_1 = \\frac{T_2\\cos 30^\\circ}{\\cos 45^\\circ} = \\frac{87.8 \\cdot 0.866}{0.707} \\approx 108$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "120/(sqrt(3)/2+0.5)*(sqrt(3)/2)/x",
+      {
+       "fn": "value",
+       "args": [
+        "sqrt(2)/2",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "You divided by the wrong cosine."
+     },
+     {
+      "value": 32,
+      "why": "The two pulls need not add up to 120. Only their upward parts do."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-8",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the pulls if both ropes are tied almost horizontally?",
+   "stimulus": "plane-vectors-s2",
+   "options": [
+    "They get very small, since the ropes pull sideways",
+    "They stay as they are, because the weight does not change",
+    "They get very large",
+    "Each becomes 60 N"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why a tight clothesline breaks more easily than a loose one.",
+    "options": [
+     "The sideways parts cancel each other. The upward parts have to stay at 120 N together.",
+     "The weight stays, but the share of each pull that points up gets smaller.",
+     "Right: the upward part $T\\sin\\alpha$ still has to carry the weight, and $\\sin\\alpha$ is nearly 0.",
+     "That happens if both ropes hang straight down."
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-9",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the magnitude of $\\left\\langle -5, 12 \\right\\rangle $.",
+   "why": {
+    "correct": "$\\sqrt{25 + 144} = \\sqrt{169} = 13$."
+   },
+   "expr": {
+    "answer": "13",
+    "mistakes": [
+     {
+      "expr": "sqrt(119)",
+      "why": "The square $(-5)^2$ is $+25$, not $-25$."
+     },
+     {
+      "expr": "7",
+      "why": "Do not add the components. Square, add, take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-10",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the first component of the unit vector in the direction of $\\left\\langle 6, -8 \\right\\rangle $.",
+   "why": {
+    "correct": "The magnitude is 10. $\\frac{1}{10}\\left\\langle 6, -8 \\right\\rangle  = \\left\\langle \\frac{3}{5}, -\\frac{4}{5} \\right\\rangle$."
+   },
+   "expr": {
+    "answer": "3/5",
+    "mistakes": [
+     {
+      "expr": "6",
+      "why": "That vector has the length 10. Divide by it."
+     },
+     {
+      "expr": "-4/5",
+      "why": "That is the second component."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-11",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You walk from $A = (2, -1)$ straight toward $B = (-1, 5)$ and stop after two thirds of the way. What is the $y$-coordinate of this point?",
+   "why": {
+    "correct": "The vector from $A$ to $B$ is $\\left\\langle -3, 6 \\right\\rangle $. $A + \\frac{2}{3}\\left\\langle -3, 6 \\right\\rangle  = (2 - 2, -1 + 4) = (0, 3)$."
+   },
+   "expr": {
+    "answer": "3",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "4",
+      "why": "That is the way up, $\\frac{2}{3} \\cdot 6$. Add it to the start."
+     },
+     {
+      "expr": "1",
+      "why": "That is one third of the way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-12",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Let $\\mathbf{a} = \\left\\langle 4, -1 \\right\\rangle $ and $\\mathbf{b} = \\left\\langle -2, 3 \\right\\rangle $. What is $2\\mathbf{a} - \\mathbf{b}$?",
+   "options": [
+    "$\\left\\langle 6, 1 \\right\\rangle $",
+    "$\\left\\langle 10, 1 \\right\\rangle $",
+    "$\\left\\langle 10, -5 \\right\\rangle $",
+    "$\\left\\langle 12, -8 \\right\\rangle $"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Work with each component on its own.",
+    "options": [
+     "That is $2\\mathbf{a} + \\mathbf{b}$.",
+     "In the second component: $-2 - 3 = -5$.",
+     "Right: $\\left\\langle 8, -2 \\right\\rangle  - \\left\\langle -2, 3 \\right\\rangle  = \\left\\langle 8 + 2, -2 - 3 \\right\\rangle $.",
+     "That is $2(\\mathbf{a} - \\mathbf{b})$. Only $\\mathbf{a}$ gets the factor 2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-13",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which number $k$ is $\\left\\langle k, 6 \\right\\rangle $ parallel to $\\left\\langle -2, 3 \\right\\rangle $?",
+   "why": {
+    "correct": "Parallel means: one is a multiple of the other. $6 = 2 \\cdot 3$, so $k = 2 \\cdot (-2) = -4$."
+   },
+   "expr": {
+    "answer": "-4",
+    "lhs": "k =",
+    "mistakes": [
+     {
+      "expr": "4",
+      "why": "Both components need the same factor, with the sign."
+     },
+     {
+      "expr": "1",
+      "why": "Parallel vectors have the same ratio of components, not the same difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-14",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When is $|\\mathbf{a} + \\mathbf{b}| = |\\mathbf{a}| + |\\mathbf{b}|$, if neither of the two is zero?",
+   "options": [
+    "If both point in the same direction",
+    "For any two vectors in the plane",
+    "If they are perpendicular",
+    "If they have the same length"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In general $|\\mathbf{a} + \\mathbf{b}| \\le |\\mathbf{a}| + |\\mathbf{b}|$. In a triangle, one side is never longer than the other two together.",
+    "options": [
+     "Right: then the two arrows lie on one line, one after the other. Else the direct way is shorter.",
+     "Take two opposite vectors of the same length. Their sum is 0.",
+     "Then $|\\mathbf{a} + \\mathbf{b}| = \\sqrt{|\\mathbf{a}|^2 + |\\mathbf{b}|^2}$, which is smaller.",
+     "The direction decides, not the length."
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-15",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these are vectors? Select all that apply.",
+   "options": [
+    "A wind of 20 km/h from the west",
+    "A temperature of $-5$ degrees",
+    "A push of 50 N to the left",
+    "A distance traveled of 3 km"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask: is the statement complete without a direction?",
+    "options": [
+     "Right: it has a size and a direction.",
+     "The minus sign is not a direction in space.",
+     "Right: a force has a direction.",
+     "Only the size is given. A displacement would have a direction."
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-16",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true about the vector $-3\\mathbf{v}$, if $\\mathbf{v}$ is not the zero vector? Select all that apply.",
+   "options": [
+    "Its magnitude is $-3$ times that of $\\mathbf{v}$",
+    "It points in the opposite direction, and it is three times as long",
+    "It is perpendicular to $\\mathbf{v}$",
+    "It starts at the tip of $\\mathbf{v}$"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A scalar can stretch, shrink and reverse a vector. It cannot turn it to another line.",
+    "options": [
+     "A magnitude is not negative. The factor is $|-3| = 3$.",
+     "Right: the sign turns the arrow, the number stretches it.",
+     "It lies on the same line.",
+     "A vector has no fixed starting point."
+    ]
+   }
+  },
+  {
+   "id": "ccl-plane-vectors-17",
+   "unit": "conics-vectors",
+   "topic": "plane-vectors",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Explain what a vector is.",
+   "why": {
+    "correct": "End minus start gives the way from A to B."
+   },
+   "specific": {
+    "frame": "A vector has a size and ___. Two arrows show the same vector if they have the same length and direction, ___. To find the vector from a point A to a point B, compute ___.",
+    "slots": {
+     "a": {
+      "label": "Second property",
+      "options": [
+       "a direction",
+       "a starting point"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same arrow may be drawn anywhere."
+      }
+     },
+     "b": {
+      "label": "Position",
+      "options": [
+       "wherever they start",
+       "and start at the origin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Moving an arrow without turning it does not change the vector."
+      }
+     },
+     "c": {
+      "label": "From A to B",
+      "options": [
+       "B minus A",
+       "A minus B"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That gives the arrow from B to A."
+      }
+     }
+    },
+    "model": "A vector has a size and a direction. Two arrows show the same vector if they have the same length and direction, wherever they start. To find the vector from a point A to a point B, compute B minus A."
+   }
+  }
+ ]
+}

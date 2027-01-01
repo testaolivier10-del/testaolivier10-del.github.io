@@ -32,6 +32,11 @@
     { key: 'humanphysiology', name: 'Human Physiology', path: '/humanphysiology/', status: 'live' },
     { key: 'ecology', name: 'Ecology', path: '/ecology/', status: 'live' },
     { key: 'immunology', name: 'Immunology', path: '/immunology/', status: 'live' },
+    { key: 'collegecalculus', name: 'Calculus', path: '/collegecalculus/', status: 'live' },
+    { key: 'intropsychology', name: 'Introductory Psychology', path: '/intropsychology/', status: 'live' },
+    { key: 'sociology', name: 'Sociology', path: '/sociology/', status: 'live' },
+    { key: 'developmentalpsychology', name: 'Developmental Psychology', path: '/developmentalpsychology/', status: 'live' },
+    { key: 'nutrition', name: 'Nutrition', path: '/nutrition/', status: 'live' },
   ];
   // courses:end
   function json(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }

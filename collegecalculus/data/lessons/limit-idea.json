@@ -1,0 +1,71 @@
+{
+ "topic": "limit-idea",
+ "hook": "Ask a weather app for the temperature at 3:00 and suppose that one reading is lost. You still know it. At 2:59 it was 17.9 degrees and at 3:01 it was 18.1. The neighbors tell you. A limit does just that for a function.",
+ "prereq": [
+  {
+   "q": "For which $x$ is $\\frac{x^2 - 4}{x - 2}$ equal to $x + 2$ ?",
+   "options": [
+    "Each $x$ except 2",
+    "Each $x$",
+    "Just $x = 2$"
+   ],
+   "correct": 0,
+   "why": "The factor cancels when $x - 2$ is not 0.",
+   "review": "function-basics"
+  },
+  {
+   "q": "The average velocities 6.15, 6.015 and 6.0015 settle on which number?",
+   "options": [
+    "6",
+    "6.0015",
+    "0"
+   ],
+   "correct": 0,
+   "why": "The part after the 6 shrinks toward 0.",
+   "review": "tangent-velocity-problems"
+  }
+ ],
+ "figure": {
+  "figure": "limit-idea-window",
+  "caption": "Make the orange strip of inputs thinner, and the green strip of outputs gets thinner too. It closes in on 4, although no point of the graph is there."
+ },
+ "chain": [
+  {
+   "cause": "$x$ comes close to $a$ from both sides",
+   "effect": "you watch the outputs $f(x)$"
+  },
+  {
+   "cause": "The outputs settle on one number $L$",
+   "effect": "the limit is $L$, whatever happens at $a$ itself"
+  },
+  {
+   "cause": "The two sides settle on different numbers",
+   "effect": "the limit does not exist"
+  },
+  {
+   "cause": "The outputs keep swinging",
+   "effect": "the limit does not exist either"
+  }
+ ],
+ "ideas": [
+  "$\\lim_{x \\to a} f(x) = L$: outputs as close to $L$ as you like for $x$ close enough to $a$, $x \\ne a$.",
+  "The value $f(a)$ plays no part. It may be $L$, another number, or missing.",
+  "On a graph, look where the curve heads, not where the dot is.",
+  "A table suggests a limit. Use inputs on both sides and of different kinds."
+ ],
+ "misconception": {
+  "wrong": "To find $\\lim_{x \\to a} f(x)$ you compute $f(a)$.",
+  "right": "The limit is about the outputs near $a$. Sometimes $f(a)$ happens to equal it, but in the cases calculus needs most, $f(a)$ is $\\frac{0}{0}$."
+ },
+ "check": [
+  "ccl-limit-idea-1",
+  "ccl-limit-idea-2",
+  "ccl-limit-idea-3",
+  "ccl-limit-idea-4",
+  "ccl-limit-idea-5",
+  "ccl-limit-idea-12",
+  "ccl-limit-idea-13",
+  "ccl-limit-idea-16"
+ ],
+ "summary": "A limit is the number that the outputs settle on as x comes close to a, with x = a itself left out. You can read it from a graph by looking where the curve heads, or suggest it from a table. It does not exist when the two sides disagree or when the outputs swing without settling. The value at a does not matter."
+}

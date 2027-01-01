@@ -1,0 +1,72 @@
+{
+ "topic": "sequences",
+ "hook": "Each day you answer 40% of the messages in your inbox, and then 60 new ones arrive. Will the pile grow forever, vanish, or settle? Write down the number after each day and you have a list without an end. This page is about where such lists go.",
+ "prereq": [
+  {
+   "q": "What is $\\lim_{x \\to \\infty} \\frac{3x - 1}{x + 4}$?",
+   "options": [
+    "3",
+    "$-\\frac{1}{4}$",
+    "infinity"
+   ],
+   "correct": 0,
+   "why": "Compare the terms with the highest power.",
+   "review": "limits-at-infinity"
+  },
+  {
+   "q": "What is $\\lim_{x \\to \\infty} \\left(1 + \\frac{1}{x}\\right)^x$?",
+   "options": [
+    "$e$",
+    "1",
+    "infinity"
+   ],
+   "correct": 0,
+   "why": "Take the logarithm, find its limit 1, and go back.",
+   "review": "other-indeterminate-forms"
+  }
+ ],
+ "figure": {
+  "figure": "sequences-inbox",
+  "caption": "Two starts, one rule. After about ten days you can no longer tell them apart."
+ },
+ "chain": [
+  {
+   "cause": "Write a rule for the terms",
+   "effect": "a formula in n, or a step from one term to the next"
+  },
+  {
+   "cause": "Ask where the terms go for large n",
+   "effect": "a limit at infinity, on whole numbers"
+  },
+  {
+   "cause": "One number that they settle at",
+   "effect": "the sequence converges"
+  },
+  {
+   "cause": "They grow without bound or keep jumping",
+   "effect": "the sequence diverges"
+  }
+ ],
+ "ideas": [
+  "If $a_n = f(n)$ and $f(x) \\to L$, then $a_n \\to L$. So all your tools for limits at infinity work here.",
+  "To use L'Hôpital's rule, replace $n$ by $x$ first.",
+  "$r^n \\to 0$ for $-1 \\lt r \\lt 1$. For $r = -1$ or $r$ outside there is no limit.",
+  "For a rule like $a_{n+1} = f(a_n)$: if there is a limit, it solves $L = f(L)$.",
+  "Terms between two lists with the same limit go there too."
+ ],
+ "misconception": {
+  "wrong": "The equation $L = f(L)$ has a solution, so the sequence converges to it.",
+  "right": "The equation tells you the only candidates. Whether the terms go there is a second question. With $a_{n+1} = 3a_n - 4$ and $a_1 = 3$ they run away from the candidate 2."
+ },
+ "check": [
+  "ccl-sequences-13",
+  "ccl-sequences-1",
+  "ccl-sequences-2",
+  "ccl-sequences-4",
+  "ccl-sequences-12",
+  "ccl-sequences-14",
+  "ccl-sequences-16",
+  "ccl-sequences-18"
+ ],
+ "summary": "A sequence is an endless list of numbers in a fixed order. It converges to L if, for each band around L, all terms from some place on lie inside. Limits at infinity, the squeeze theorem and L'Hôpital's rule for the matching function find most limits. For a recursive rule, solve L = f(L), and then ask whether there is a limit at all."
+}

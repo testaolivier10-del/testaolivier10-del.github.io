@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "hypnosis-meditation-s1": {
+   "kind": "quantitative",
+   "title": "Hypnosis and pain",
+   "text": "A review published in 2019 put together 85 controlled experiments with 3,632 people. In each, pain was caused in a safe way, for example with cold water. People were grouped by how strongly they respond to suggestion.",
+   "source": "Thompson and colleagues, 2019, Neuroscience and Biobehavioral Reviews",
+   "table": {
+    "caption": "Pain relief under hypnosis",
+    "cols": [
+     "Hypnotizability",
+     "Drop in pain with a direct suggestion of less pain"
+    ],
+    "rows": [
+     [
+      "High",
+      "42%"
+     ],
+     [
+      "Medium",
+      "29%"
+     ],
+     [
+      "Low",
+      "Little change"
+     ]
+    ]
+   }
+  },
+  "hypnosis-meditation-s2": {
+   "kind": "quantitative",
+   "title": "Real or playing along?",
+   "text": "A hypnotist tells 60 people that they cannot see a chair in the room. Thirty were really hypnotized. The other 30 were secretly asked to pretend. The hypnotist does not know who is who.",
+   "invented": true,
+   "table": {
+    "caption": "What they said and did (invented data for practice)",
+    "cols": [
+     "Group",
+     "Said \"I see no chair\"",
+     "Walked around the chair",
+     "Walked into the chair"
+    ],
+    "rows": [
+     [
+      "Hypnotized",
+      "22 of 30",
+      "28",
+      "2"
+     ],
+     [
+      "Pretending",
+      "27 of 30",
+      "9",
+      "21"
+     ]
+    ]
+   }
+  },
+  "hypnosis-meditation-s3": {
+   "kind": "quantitative",
+   "title": "Hypnosis in the witness room",
+   "text": "Volunteers watch a film of a robbery. A week later half of them are questioned in the usual way and half under hypnosis. Each is asked for as many details as possible.",
+   "invented": true,
+   "table": {
+    "caption": "Averages per person (invented data for practice)",
+    "cols": [
+     "Questioned",
+     "Correct details",
+     "Wrong details",
+     "Sure of the answers (0 to 10)"
+    ],
+    "rows": [
+     [
+      "In the usual way",
+      "24",
+      "6",
+      "5.5"
+     ],
+     [
+      "Under hypnosis",
+      "27",
+      "18",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  "hypnosis-meditation-s4": {
+   "kind": "quantitative",
+   "title": "Does meditation help?",
+   "text": "A review published in 2014 put together 47 trials with 3,515 people. An effect size of 0.2 is usually called small and 0.5 medium. The comparison groups had the same amount of attention, for example a class about health.",
+   "source": "Goyal and colleagues, 2014, JAMA Internal Medicine",
+   "table": {
+    "caption": "Mindfulness programs compared with attention control groups",
+    "cols": [
+     "Outcome",
+     "Effect size",
+     "Strength of the evidence"
+    ],
+    "rows": [
+     [
+      "Anxiety",
+      "0.38",
+      "Moderate"
+     ],
+     [
+      "Depression",
+      "0.30",
+      "Moderate"
+     ],
+     [
+      "Pain",
+      "0.33",
+      "Moderate"
+     ],
+     [
+      "Attention, sleep, weight",
+      "No clear effect",
+      "Low or not enough"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-hypnosis-meditation-1",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is hypnosis?",
+   "options": [
+    "A trick that works on weak people",
+    "A light sleep in which a person hears and obeys the hypnotist",
+    "A state in which hidden memories become available",
+    "Focused attention with greater openness to suggestion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The name comes from the Greek word for sleep. It was a mistake, and it stuck.",
+    "options": [
+     "How well it works has nothing to do with a weak will.",
+     "The EEG shows a waking brain, and people do not simply obey.",
+     "Memories do not become more accurate under hypnosis.",
+     "Right: the person is awake and listening."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-2",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A highly hypnotizable person rates the pain from cold water at 60 out of 100. If the average result holds, what is the rating with hypnosis?",
+   "stimulus": "hypnosis-meditation-s1",
+   "why": {
+    "correct": "A drop of 42% leaves 58%: $0.58 \\times 60 = 34.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.42
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        0.42
+       ]
+      },
+      "why": "That is the size of the drop. Subtract it from 60."
+     },
+     {
+      "value": 18,
+      "why": "You took away 42 points. The drop is 42 percent of 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-3",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic promises, \"Hypnosis removes pain for everyone.\" What do the data say instead?",
+   "stimulus": "hypnosis-meditation-s1",
+   "options": [
+    "It works for nobody, since the pain does not vanish",
+    "It lowers pain for many people, more for some than for others",
+    "It works best in people with low hypnotizability",
+    "It works as long as the person is not told what to expect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is used beside other care, for example during burns treatment or dental work.",
+    "options": [
+     "A drop of 29% to 42% is worth having.",
+     "Right: even in the best group more than half of the pain remained, and one group had little relief.",
+     "They had little change.",
+     "A direct suggestion of less pain helped."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-4",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All these experiments used healthy volunteers and short pain. What should you ask before you apply the result to people with years of back pain?",
+   "stimulus": "hypnosis-meditation-s1",
+   "options": [
+    "Did people in the studies have a level of hypnotizability?",
+    "Were there any control conditions?",
+    "Does it also hold for lasting pain in patients?",
+    "Is cold water painful?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Other trials do look at patients. The results are promising but rest on fewer people.",
+    "options": [
+     "They were grouped by it.",
+     "The text says that the experiments were controlled.",
+     "Right: this is a question of external validity. The authors point to it themselves.",
+     "It is, and people rated it."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-5",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the pretenders walked into the chair?",
+   "stimulus": "hypnosis-meditation-s2",
+   "why": {
+    "correct": "$21/30 = 0.70$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      21,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the number of people. Divide it by 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-6",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Most of the hypnotized people said that they saw no chair, yet they walked around it. How would the divided consciousness theory explain this?",
+   "stimulus": "hypnosis-meditation-s2",
+   "options": [
+    "Their eyes had stopped working",
+    "They were asleep and walked by chance",
+    "They had seen through the hypnotist and wanted to spoil the whole test",
+    "Part of the mind saw the chair without reporting it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met something similar in blindsight, but there the cause is damage to the brain.",
+    "options": [
+     "Then they would hardly have avoided the chair.",
+     "They were awake, and 28 of 30 avoided it.",
+     "Nothing in the table points to this.",
+     "Right: part of the mind steers the feet, and the part that speaks does not know."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-7",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the group of pretenders so useful?",
+   "stimulus": "hypnosis-meditation-s2",
+   "options": [
+    "It gives the hypnotist more practice",
+    "It shows how many people are highly hypnotizable",
+    "It shows that hypnosis is acting",
+    "It shows what people do when they just act the part"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A difference like this one rules out the simplest form of faking. It does not prove a special state.",
+    "options": [
+     "That is not its purpose.",
+     "The pretenders were not hypnotized, so they cannot tell us.",
+     "The two groups differed in how they walked.",
+     "Right: if both groups behaved alike, simple acting could explain it all. Here they did not."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-8",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the details given under hypnosis were wrong?",
+   "stimulus": "hypnosis-meditation-s3",
+   "why": {
+    "correct": "They gave $27 + 18 = 45$ details, and $18/45 = 0.40$, or 40%. Without hypnosis it was $6/30 = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      {
+       "fn": "add",
+       "args": [
+        27,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        27
+       ]
+      },
+      "why": "You divided by the correct details. Divide by all details, right and wrong."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-9",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes hypnosis risky for questioning witnesses?",
+   "stimulus": "hypnosis-meditation-s3",
+   "options": [
+    "Witnesses refuse to answer",
+    "Witnesses give fewer correct details",
+    "Witnesses become less sure of what they saw",
+    "More errors come with more confidence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For this reason many courts limit or exclude testimony that was obtained under hypnosis.",
+    "options": [
+     "They gave more details, not fewer.",
+     "They gave three more.",
+     "They became more sure: 8.0 against 5.5.",
+     "Right: a jury tends to believe a witness who sounds sure."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-10",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stage hypnotist \"takes a man back to age five\". He draws like a child and speaks in a high voice. What do studies suggest is going on?",
+   "stimulus": "hypnosis-meditation-s3",
+   "options": [
+    "He is lying on purpose to earn money",
+    "He acts as an adult imagines a five-year-old",
+    "He finds memories that nobody can reach when awake",
+    "His brain returns to the state it was in at age five"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "On stage, volunteers are also picked for how well they respond, and the crowd expects a show.",
+    "options": [
+     "He may be sincere. Imagining strongly is not the same as lying.",
+     "Right: when researchers compared such drawings and memories with real ones from childhood, they did not match.",
+     "What people recall in this way is no more accurate.",
+     "No sign of that has been found."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-11",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence sums up the table best?",
+   "stimulus": "hypnosis-meditation-s4",
+   "options": [
+    "Mindfulness programs cure anxiety, depression and pain",
+    "Mindfulness programs improve sleep more than mood",
+    "Mindfulness programs have no effect beyond attention from a teacher",
+    "Mindfulness programs ease anxiety, depression and pain a little to moderately"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The review also found no sign that meditation beats other active treatments such as exercise or therapy.",
+    "options": [
+     "An effect size of about 0.3 means that the groups overlap a great deal.",
+     "No clear effect on sleep was found.",
+     "The control groups had that attention too, and a difference remained.",
+     "Right: effects between 0.2 and 0.5, backed by moderate evidence."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-12",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On an anxiety scale the standard deviation is 12 points. How many points does an effect size of 0.38 stand for?",
+   "stimulus": "hypnosis-meditation-s4",
+   "why": {
+    "correct": "Effect size counts in standard deviations: $0.38 \\times 12 = 4.56$, about 4.6 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.38,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        0.38
+       ]
+      },
+      "why": "You divided. The effect is 0.38 of one standard deviation, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-13",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a class about health a better comparison than no class at all?",
+   "stimulus": "hypnosis-meditation-s4",
+   "options": [
+    "It teaches people to meditate without knowing it",
+    "It keeps people from guessing which treatment they had",
+    "It gives people the same time, company and hope",
+    "It makes the trial shorter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trials with no class at all make nearly any program look good.",
+    "options": [
+     "Then the groups would not differ.",
+     "People know which class they are in. That stays a weak point.",
+     "Right: any gain beyond that is more likely due to the meditation itself.",
+     "Both programs run for the same time."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-14",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two theories of hypnosis: complete the comparison.",
+   "why": {
+    "correct": "Both may be partly right, and researchers still disagree."
+   },
+   "specific": {
+    "frame": "A hypnotized man holds his hand in ice water and reports no pain. The ___ says that part of his mind feels it and does not report it. The ___ says that he does what he thinks a good subject would do and turns his attention away.",
+    "slots": {
+     "a": {
+      "label": "Split awareness",
+      "options": [
+       "divided consciousness theory",
+       "social influence theory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That theory needs no split in the mind."
+      }
+     },
+     "b": {
+      "label": "Role and expectation",
+      "options": [
+       "social influence theory",
+       "divided consciousness theory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That theory is about streams of awareness, not about roles."
+      }
+     }
+    },
+    "model": "The divided consciousness theory says that part of his mind feels the pain without reporting it. The social influence theory says that he plays the part of a good subject and turns his attention away."
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-15",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which exercise is mindfulness meditation?",
+   "options": [
+    "Watching the breath and coming back when the mind wanders",
+    "Pushing thoughts away until the mind is empty and stays empty",
+    "Falling asleep to soft music",
+    "Imagining success at tomorrow's job interview"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People have practiced meditation for thousands of years, in Buddhism, Hinduism and other traditions. Today many do it without a religious aim.",
+    "options": [
+     "Right: the coming back is the training. A wandering mind is not a failure.",
+     "Thoughts keep coming. The point is to notice them without following each one.",
+     "Mindfulness is a form of being awake.",
+     "That may be useful, but it is about the future."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-16",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a session a therapist says, \"When you hear a phone ring this week, your shoulders will loosen.\" What is this?",
+   "options": [
+    "A command that the patient will be unable to resist when a phone rings",
+    "A hidden observer",
+    "A form of mindfulness",
+    "A posthypnotic suggestion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such suggestions help some people for a while, more so if they respond strongly to hypnosis.",
+    "options": [
+     "It is a suggestion. It can fail, and the patient can ignore it.",
+     "That is the part of the mind that is said to know what the person does not report.",
+     "In mindfulness nobody suggests what you should feel.",
+     "Right: it is given during hypnosis and is meant to work afterwards."
+    ]
+   }
+  },
+  {
+   "id": "ips-hypnosis-meditation-17",
+   "unit": "consciousness",
+   "topic": "hypnosis-meditation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which claims about hypnosis or meditation go beyond the evidence? Select all that apply.",
+   "options": [
+    "\"A few people feel worse during meditation\"",
+    "\"Under hypnosis anyone can be made to commit a crime\"",
+    "\"Meditation can replace medicine for any illness\"",
+    "\"Some people respond to hypnosis much more than others\""
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Words such as \"anyone\" and \"any illness\" are a good reason to slow down.",
+    "options": [
+     "This is known too. Some report more anxiety, and a teacher should take it seriously.",
+     "Right: hypnotized people keep their own will. They can refuse, just like people who are awake.",
+     "Right: it eases some symptoms a little. It does not replace treatment.",
+     "This is well supported, and the trait changes little over many years."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,607 @@
+{
+ "stimuli": {
+  "study-strategies-s1": {
+   "kind": "quantitative",
+   "title": "Read it again or write it down?",
+   "text": "In 2006 Henry Roediger and Jeffrey Karpicke had students learn a short text in four periods. One group read it in all four. One read it three times and then wrote down all that they could recall. One read it once and wrote it down three times. Nobody got feedback. Before the final test, the students rated how well they expected to remember it (7 = very well).",
+   "source": "Roediger and Karpicke, 2006, Experiment 2",
+   "table": {
+    "caption": "Ideas from the text recalled",
+    "cols": [
+     "Group",
+     "Recalled after 5 minutes",
+     "Recalled after a week",
+     "Expectation"
+    ],
+    "rows": [
+     [
+      "Read 4 times",
+      "83%",
+      "40%",
+      "4.8"
+     ],
+     [
+      "Read 3, wrote 1",
+      "78%",
+      "56%",
+      "4.2"
+     ],
+     [
+      "Read 1, wrote 3",
+      "71%",
+      "61%",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "study-strategies-s2": {
+   "kind": "quantitative",
+   "title": "Six hours for the muscles",
+   "text": "Two groups of 40 students in a course for physical therapists learn the muscles of the leg. All study for six hours. Group A does it on one day. Group B does one hour on each of six days, spread over two weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Average score (invented data for practice)",
+    "cols": [
+     "Group",
+     "Test one day after the last study",
+     "Test 30 days after the last study"
+    ],
+    "rows": [
+     [
+      "A: six hours at once",
+      "84%",
+      "38%"
+     ],
+     [
+      "B: six times one hour",
+      "82%",
+      "66%"
+     ]
+    ]
+   }
+  },
+  "study-strategies-s3": {
+   "kind": "quantitative",
+   "title": "Mixed or sorted?",
+   "text": "In a study published in 2020, Doug Rohrer and colleagues gave seventh graders in Florida math worksheets. In some classes, problems of the same kind stood together. In others the same problems were mixed, so that each was of a different kind from the one before. A test followed about six weeks later.",
+   "source": "What Works Clearinghouse, review of Rohrer and colleagues, 2020",
+   "table": {
+    "caption": "Scores of 787 students, rounded",
+    "cols": [
+     "Practice",
+     "Average test score"
+    ],
+    "rows": [
+     [
+      "Sorted by kind",
+      "38"
+     ],
+     [
+      "Mixed",
+      "62"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-study-strategies-1",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of what they had recalled after 5 minutes had the \"read 4 times\" group lost after a week?",
+   "stimulus": "study-strategies-s1",
+   "why": {
+    "correct": "$(83 - 40)/83 = 0.52$: more than half was gone. In the group that wrote three times, it was $(71 - 61)/71 = 14\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        83,
+        40
+       ]
+      },
+      83
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 43,
+      "why": "That is the loss in percentage points. The question asks for it as a share of the 83%."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        83
+       ]
+      },
+      "why": "That is the share that was kept."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-2",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When would reading four times be the better plan?",
+   "stimulus": "study-strategies-s1",
+   "options": [
+    "For a test a week later, if the text is short",
+    "For a test a few minutes later",
+    "For students who do not like to write",
+    "For any test, since the students felt well prepared"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why rereading has such a good name: it works, for a very short time.",
+    "options": [
+     "The text was short, and after a week this group had 40%.",
+     "Right: after 5 minutes it leads with 83%. After a week it comes last.",
+     "Liking was not measured, and retrieval works aloud as well.",
+     "They felt best and did worst after a week."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-3",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column show?",
+   "stimulus": "study-strategies-s1",
+   "options": [
+    "The best prepared group felt least sure",
+    "Expecting a good result leads to a good result",
+    "Writing from memory makes people sad",
+    "People can tell quite well how much they will remember"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Judging your own knowledge is metacognition. Ease is a poor guide for it.",
+    "options": [
+     "Right: rereading feels smooth, and writing from memory feels hard. The feeling points the wrong way.",
+     "The highest expectation went with the lowest result.",
+     "Mood was not measured.",
+     "The order of the expectations is the reverse of the results after a week."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-4",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the result after 30 days an example of?",
+   "stimulus": "study-strategies-s2",
+   "options": [
+    "The spacing effect",
+    "Interleaving",
+    "The recency effect",
+    "The method of loci"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is one of the oldest findings in the field. Ebbinghaus had already noticed it.",
+    "options": [
+     "Right: the same six hours last longer when they are spread out.",
+     "For that, different subjects would have to be mixed in one session.",
+     "That is about the last items of a list.",
+     "No route and no pictures were used."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-5",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "After 30 days, by how many percentage points is group B ahead?",
+   "stimulus": "study-strategies-s2",
+   "why": {
+    "correct": "$66 - 38 = 28$ percentage points, for the same number of hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      66,
+      38
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        84,
+        82
+       ]
+      },
+      "why": "This is the gap after one day, and it goes the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-6",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student from group A says, \"I got 84% the next day, so cramming works.\" What is the best answer?",
+   "stimulus": "study-strategies-s2",
+   "options": [
+    "It works better than spacing, since 84 is more than 82",
+    "It works, because an exam is the reason why people study",
+    "It works for the next day; most of it is gone a month later",
+    "It does not work, since 84% is a poor result"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The next course begins where this one ends. That is when the crammed part is missing.",
+    "options": [
+     "Two points on one day do not outweigh 28 points after a month.",
+     "A final exam, the next course and the job come later.",
+     "Right: whether a method works depends on when you need the knowledge.",
+     "It was as good as the other group’s."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-7",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the name for the mixed kind of practice?",
+   "stimulus": "study-strategies-s3",
+   "options": [
+    "Elaborative rehearsal",
+    "Chunking",
+    "Massed practice",
+    "Interleaving"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The problems were the same in both groups. Just the order differed.",
+    "options": [
+     "That means linking new things with what you know.",
+     "That means grouping items into larger units.",
+     "That is the sorted kind: many of the same in a row.",
+     "Right: different kinds of problems take turns."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-8",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should the order of the problems matter so much?",
+   "stimulus": "study-strategies-s3",
+   "options": [
+    "Mixed problems are easier than sorted ones",
+    "Sorted problems contain mistakes that confuse people",
+    "Students who mix spend much more time at home",
+    "Mixing makes you choose the method each time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Knowing how to do something and knowing when to do it are two skills. Tests ask for both.",
+    "options": [
+     "The problems were the same, and mixed practice feels harder.",
+     "Nothing suggests this.",
+     "Both groups did the same worksheets.",
+     "Right: when ten problems in a row need the same method, you do not have to think about which one to use. In a test you do."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-9",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whole classes were assigned to mixed or sorted practice at random. What does this rule out?",
+   "stimulus": "study-strategies-s3",
+   "options": [
+    "That some students did not finish their worksheets",
+    "That the scores differ because of the worksheets",
+    "That the effect holds just for math",
+    "That better students chose the mixed worksheets"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many studies of learning last an hour in a laboratory. This one took place in real classrooms, which makes it more useful.",
+    "options": [
+     "This may well have happened in both groups.",
+     "This is what the design supports.",
+     "This remains possible. One needs studies in other subjects.",
+     "Right: nobody could choose, so the groups were alike at the start apart from chance."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-10",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Paloma reads her notes for the third time. Each line looks familiar and she thinks, \"I know this.\" On the exam she cannot explain a single idea. What misled her?",
+   "options": [
+    "The illusion of fluency",
+    "Proactive interference from older notes",
+    "Retrograde amnesia",
+    "The spacing effect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cure is a test of yourself. Close the notes and explain the idea to an empty chair.",
+    "options": [
+     "Right: easy reading felt like knowing. Recognition is not recall.",
+     "Nothing suggests that other material got in the way.",
+     "She had no injury. Her judgment was off.",
+     "Spacing would have helped her. She did not use it."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-11",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "To remember five things to buy, Lars pictures milk running down his front steps, eggs on the doormat and a cheese on the coat hook. What is he using?",
+   "options": [
+    "Interleaving",
+    "The method of loci",
+    "A retrieval failure",
+    "Maintenance rehearsal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Memory champions use it for the order of whole decks of cards. It is good for lists in order and gives no understanding.",
+    "options": [
+     "He is not mixing kinds of problems.",
+     "Right: a familiar route, with one item at each place.",
+     "He is planning so as to avoid one.",
+     "He is not repeating the words."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-12",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about study advice fit the evidence? Select all that apply.",
+   "options": [
+    "Music with lyrics helps most people to memorize texts",
+    "Lessons should match each person’s learning style",
+    "Highlighting alone does little",
+    "Practice questions help even before you feel ready"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "A review of 2013 by John Dunlosky and others rated practice testing and spaced practice as the most useful of ten methods.",
+    "options": [
+     "Words in the ear compete with words on the page.",
+     "You saw in Topic 1.5 that matching has not been shown to help.",
+     "Right: it marks what to study. It is not yet studying.",
+     "Right: trying first and checking afterward helps, as long as you see the right answer."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-13",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two friends use the same flashcards. Petra looks at the front, waits, says the answer aloud and then turns the card. Quentin turns each card at once and reads both sides. Whose method is better, and why?",
+   "options": [
+    "Petra’s, since she has to find the answer herself",
+    "Quentin’s, since he makes no mistakes along the way",
+    "Quentin’s, since he sees twice as many cards in an hour",
+    "Neither, since flashcards work by habituation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The tool does not decide. What you do with it does.",
+    "options": [
+     "Right: the search is what strengthens the memory. Turning the card then shows if it was right.",
+     "He finds no mistakes, because he does not test himself.",
+     "More cards, but each of them is just read.",
+     "Habituation is a shrinking response to a repeated event."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-14",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding from earlier in this chapter explains best why a gap of a day helps more than a gap of a minute?",
+   "options": [
+    "After a day the hippocampus is no longer needed",
+    "After a minute the forgetting curve has reached its lowest point",
+    "After a day the material has turned into procedural memory",
+    "After a minute the answer is still in short-term memory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So five repeats in a row are nearly one repeat. Put something else in between.",
+    "options": [
+     "It takes far longer for a memory to become independent, if it does.",
+     "It goes on falling for days.",
+     "Facts stay explicit. Skills need practice.",
+     "Right: then you are only reading it off. After a day you have to retrieve it from long-term memory."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-15",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"My very educated mother just served us noodles\" gives the order of the planets. What does such a sentence do for you, and what not?",
+   "options": [
+    "It replaces retrieval, since the names no longer need to be recalled",
+    "It places the planets along a route that you know",
+    "It gives cues for the order, but no understanding of the planets",
+    "It gives a deep understanding of the planets, but not their order"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use mnemonics for what has no logic of its own. Use questions and examples for the rest.",
+    "options": [
+     "You still have to get from \"m\" to \"Mercury\".",
+     "That would be the method of loci.",
+     "Right: first letters lead you to the names. Why Mercury has no air is another matter.",
+     "The order is just what it does give."
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-16",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a test, Tarek marks each of 40 terms as \"I know it\" or \"I do not know it\". He marks 32 as known. On the test he gets 20 of these 32 right. What percent of the terms that he thought he knew did he really know?",
+   "why": {
+    "correct": "$20/32 = 0.625$, or 62.5%. More than a third of his \"known\" terms were not known."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        40
+       ]
+      },
+      "why": "You divided by all 40 terms. The question is about the 32 that he marked as known."
+     },
+     {
+      "value": 80,
+      "why": "This is the share of terms that he marked as known: 32 of 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-study-strategies-17",
+   "unit": "memory",
+   "topic": "study-strategies",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Plan the last two weeks before an exam on four chapters.",
+   "why": {
+    "correct": "Since she comes back to each chapter day after day, she gets the spacing effect as a bonus."
+   },
+   "specific": {
+    "frame": "Monday to Thursday, Nina answers questions on a mixture of all four chapters each day. Mixing the chapters is ___. Answering from memory is ___.",
+    "slots": {
+     "a": {
+      "label": "Mixing",
+      "options": [
+       "interleaving",
+       "massed practice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be one chapter for a whole day."
+      }
+     },
+     "b": {
+      "label": "Answering from memory",
+      "options": [
+       "retrieval practice",
+       "maintenance rehearsal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is repeating in the same form, with no question to answer."
+      }
+     }
+    },
+    "model": "Mixing the chapters is interleaving. Answering from memory is retrieval practice."
+   }
+  }
+ ]
+}

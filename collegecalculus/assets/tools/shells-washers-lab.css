@@ -1,0 +1,31 @@
+/* Shells and Washers Lab (collegecalculus/assets/tools/shells-washers-lab.js). OWNED BY THIS TOOL ONLY.
+   Gold: the strip. Red: the (outer) radius. Blue: the inner radius. Purple: the height of a shell. */
+.sw-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .sw-stage{flex:1;}
+.sw-stage [hidden]{display:none !important;}
+.sw-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#C4D5DC;font-family:var(--font-ui);}
+:root[data-theme="dark"] .sw-scene{background:#121D24;}
+.sw-size{transition:none !important;position:absolute;left:0;top:0;pointer-events:none;}
+.sw-cv{position:absolute;left:0;top:0;display:block;touch-action:pan-y pinch-zoom;}
+.sw-turn{position:absolute;border-radius:16px;cursor:grab;touch-action:pan-y pinch-zoom;} .sw-turn:active{cursor:grabbing;} .sw-turn:focus-visible{outline:3px solid #0B1B33;outline-offset:-4px;box-shadow:inset 0 0 0 2px #fff;}
+.sw-bar,.sw-bot{position:absolute;left:14px;right:14px;display:flex;gap:8px;z-index:3;pointer-events:none;} .sw-bar{top:10px;} .sw-bot{bottom:14px;justify-content:flex-end;} .sw-bar>*,.sw-bot>*{pointer-events:auto;}
+.sw-sel,.sw-ib,.sw-b,.sw-seg{box-sizing:border-box;height:44px;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);box-shadow:0 3px 8px rgba(11,27,51,.2);}
+.sw-sel{padding:0 12px 0 15px;cursor:pointer;color-scheme:light;max-width:100%;}
+.sw-ib{display:inline-flex;align-items:center;justify-content:center;width:44px;flex:none;margin:0;padding:0;cursor:pointer;touch-action:manipulation;} .sw-ib svg{width:21px;height:21px;}
+.sw-seg{display:flex;padding:3px;gap:2px;} .sw-s{display:inline-flex;align-items:center;gap:6px;height:34px;margin:0;padding:0 13px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;white-space:nowrap;} .sw-s svg{width:17px;height:17px;color:#D79A0A;} .sw-s[aria-pressed="true"]{background:#22323F;color:#fff;} .sw-s[aria-pressed="true"] svg{color:#FFC93C;}
+.sw-b{margin:0;padding:0 18px;cursor:pointer;touch-action:manipulation;white-space:nowrap;} .sw-build{background:#54475C;border-color:#2F2436;color:#fff;} .sw-build:hover{background:#41354A;}
+.sw-ib:hover:not(:disabled),.sw-open:hover,.sw-s[aria-pressed="false"]:hover{background:#E6EEF3;} .sw-ib:disabled{color:#66757F;cursor:default;}
+.sw-sel:focus-visible,.sw-ib:focus-visible,.sw-b:focus-visible,.sw-s:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.sw-scene .sw-knob{--white:#fff;--card:#fff;--cink:#9A6500;}
+:root[data-theme="dark"] .sw-scene .tk2-dot{background:#fff;}
+.sw-why{flex:none;min-height:80px;} .sw-why .is-r{--cz-ink:#B3203A;} .sw-why .is-i{--cz-ink:#1F66B0;} .sw-why .is-h{--cz-ink:#6D3BA6;} .sw-why .is-v{--cz-ink:#176B38;}
+:root[data-theme="dark"] .sw-why .is-r{--cz-ink:#FF9FAD;} :root[data-theme="dark"] .sw-why .is-i{--cz-ink:#93C4F5;} :root[data-theme="dark"] .sw-why .is-h{--cz-ink:#CDB0F2;} :root[data-theme="dark"] .sw-why .is-v{--cz-ink:#7FE0A4;}
+.sw-why .tk2-say{white-space:nowrap;}
+.sw-form{font:700 17px/1.5 var(--font-ui);color:var(--ink);padding-top:2px;} .sw-form math{font-size:1.1em;} .sw-form b{margin-right:6px;} .sw-form span{font-size:14.5px;color:var(--muted);}
+.sw-ref p{margin:0 0 10px;} .sw-ref h3{margin:16px 0 8px;} .sw-tb{overflow-x:auto;} .sw-tb table{border-collapse:collapse;font-size:14.5px;} .sw-tb th,.sw-tb td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;}
+/* With motion off the site gives everything a very short transition, so the kit measures these one frame late. */
+.sw-scene .tk2-cue,.sw-scene .tk2-tag,.sw-scene .tk2-knob{transition:none !important;}
+@media (min-width:1000px){ .ls-root .sw-scene{min-height:400px;} }
+@media (max-width:1180px) and (min-width:641px){ .sw-s{padding:0 10px;} .sw-s span{font-size:14px;} .sw-sel{font-size:14px;padding:0 4px 0 11px;} }
+@media (max-width:640px){ .sw-scene{border-radius:14px;min-height:0;} .sw-bar{left:7px;right:7px;gap:6px;flex-wrap:wrap;} .sw-sel{width:100%;font-size:14px;padding:0 2px 0 11px;} .sw-from{flex:1 1 40%;min-width:0;} .sw-seg{flex:1;} .sw-s{flex:1;justify-content:center;padding:0 6px;font-size:14px;} .sw-bot{left:7px;right:7px;bottom:8px;gap:6px;} .sw-b{flex:1 1 auto;padding:0 8px;font-size:13.5px;} .sw-form{font-size:15px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root .sw-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

@@ -1,0 +1,50 @@
+<p>Parametric equations give $x$ and $y$ as functions of $t$. Vectors put the two numbers into one object. Combine both ideas, and you have the language in which physicists describe motion.</p>
+
+<h2>Vector functions</h2>
+<p>A <b>vector function</b> gives a vector for each value of $t$:</p>
+<p>$$\mathbf{r}(t) = \left\langle x(t), y(t) \right\rangle  = x(t)\,\mathbf{i} + y(t)\,\mathbf{j}$$</p>
+<p>Draw $\mathbf{r}(t)$ as an arrow from the origin. Then its tip is at the point $(x(t), y(t))$, and when $t$ runs, the tip draws a curve. In motion problems $\mathbf{r}(t)$ is called the <b>position vector</b>. The curve is the same as the one from the parametric equations. What is new is that you can now calculate with arrows.</p>
+
+<h2>The derivative is an arrow along the path</h2>
+<p>Take the positions at $t$ and at $t + h$. The difference $\mathbf{r}(t + h) - \mathbf{r}(t)$ is the arrow from the first point to the second. Divide it by $h$, and let $h$ go to 0. In the limit the arrow lies along the tangent. This limit is the derivative $\mathbf{r}'(t)$.</p>
+<figure id="fig-derivative" data-fig="vector-functions-plane-derivative"><figcaption>The gray arrow becomes shorter and shorter. Divided by h, it approaches the orange velocity.</figcaption></figure>
+<p>Limits work in each component, and so do derivatives:</p>
+<p>$$\mathbf{r}'(t) = \left\langle x'(t), y'(t) \right\rangle $$</p>
+<p>If $t$ is the time, $\mathbf{v}(t) = \mathbf{r}'(t)$ is the <b>velocity vector</b>. Its direction is the direction of motion. Its magnitude $|\mathbf{v}|$ is the speed, the same root that you used for the length of a curve. The <b>acceleration vector</b> is $\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t)$.</p>
+<div class="worked">
+<p><b>Worked problem: velocity, speed and tangent.</b> A point moves with $\mathbf{r}(t) = \left\langle t^2 + 1, 4t - t^2 \right\rangle $. Study it at $t = 1$.</p>
+<p><b>1. Position:</b> $\mathbf{r}(1) = \left\langle 2, 3 \right\rangle $.</p>
+<p><b>2. Velocity:</b> $\mathbf{v}(t) = \left\langle 2t, 4 - 2t \right\rangle $, so $\mathbf{v}(1) = \left\langle 2, 2 \right\rangle $. The point moves to the upper right.</p>
+<p><b>3. Speed:</b> $\sqrt{4 + 4} = 2\sqrt{2} \approx 2.8$.</p>
+<p><b>4. Acceleration:</b> $\mathbf{a} = \left\langle 2, -2 \right\rangle $ at all times.</p>
+<p><b>5. Tangent line:</b> start at the point and follow the velocity: $\left\langle 2, 3 \right\rangle  + s\left\langle 2, 2 \right\rangle $, where $s$ is any number.</p>
+</div>
+
+<h2>Constant speed, but accelerated</h2>
+<p>For motion on a circle, $\mathbf{r} = \left\langle R\cos\omega t, R\sin\omega t \right\rangle $, the speed is $R\omega$, a constant. But the velocity keeps turning, so the acceleration is not zero. Differentiate twice: $\mathbf{a} = -\omega^2\mathbf{r}$. It points to the center, and its magnitude is $\omega^2 R$, which is the speed squared divided by $R$. This is what you feel in a car in a curve, although the speedometer does not move.</p>
+<p>In general, the acceleration does two jobs. One part of it lies along the path and changes the speed. The other part points to the inside of the bend and changes the direction.</p>
+
+<h2>Integrals, and the way back</h2>
+<p>Integrals also work component by component. If you know the acceleration, the starting velocity and the starting position, you can find the whole motion. Each integration gives a constant vector, one constant for each component.</p>
+<p>The most important case is a throw. If you leave out the resistance of the air, the only acceleration is that of gravity, $\mathbf{a} = \left\langle 0, -g \right\rangle $ with $g \approx 9.8$ m/s² or 32 ft/s². Start at $(0, h)$ with the speed $v$ and the angle $\theta$ above the horizontal. Integrate twice:</p>
+<p>$$\mathbf{v}(t) = \left\langle v\cos\theta, v\sin\theta - gt \right\rangle $$</p>
+<p>$$\mathbf{r}(t) = \left\langle (v\cos\theta)t,\ h + (v\sin\theta)t - \tfrac{1}{2}gt^2 \right\rangle$$</p>
+<figure id="fig-throw" data-fig="vector-functions-plane-throw"><figcaption>Sideways the motion is steady. Up and down it is free fall.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a stone from a cliff.</b> From a cliff 20 m above the sea a stone is thrown with 15 m/s at $30^\circ$ above the horizontal. Where does it hit the water?</p>
+<p><b>1. Components:</b> $15\cos 30^\circ \approx 12.99$ and $15\sin 30^\circ = 7.5$.</p>
+<p><b>2. Height:</b> $y = 20 + 7.5t - 4.9t^2 = 0$.</p>
+<p><b>3. Time:</b> $t = \frac{7.5 + \sqrt{56.25 + 392}}{9.8} \approx \frac{28.67}{9.8} \approx 2.93$ s. The other solution is negative.</p>
+<p><b>4. Distance:</b> $x \approx 12.99 \cdot 2.93 \approx 38.0$ m.</p>
+<p><b>5. Speed at the water:</b> $\mathbf{v} \approx \left\langle 12.99, -21.17 \right\rangle $, so about 24.8 m/s.</p>
+</div>
+<p>The plan is always the same. Use the vertical component to find the time. Use the time to find the horizontal distance.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Speed or velocity?</b> The velocity is a vector, the speed is a number.</li>
+<li><b>One constant for both components.</b> Each needs its own.</li>
+<li><b>Using the whole speed sideways.</b> Split it with cosine and sine first.</li>
+<li><b>Speed 0 at the top.</b> Only the vertical part is 0 there.</li>
+<li><b>Differentiating the magnitude.</b> The derivative of $|\mathbf{r}|$ is not $|\mathbf{r}'|$.</li>
+</ul>

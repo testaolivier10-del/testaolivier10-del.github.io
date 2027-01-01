@@ -1,0 +1,49 @@
+/* Twin Lab (intropsychology/assets/tools/twin-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: orange genes, green homes, blue all else, violet likeness and gaps. */
+.tw-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .tw-stage{flex:1;}
+.tw-stage [hidden]{display:none !important;}
+.tw-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#BFE0EE;font-family:var(--font-ui);}
+.tw-svg{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.tw-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* the row above the picture */
+.tw-row{display:flex;flex-wrap:wrap;gap:8px;flex:none;}
+.tw-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 17px;margin:0;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;touch-action:manipulation;} .tw-b:hover{border-color:var(--cink);} .tw-b:focus-visible,.tw-sb:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .tw-b .tk2-i{width:18px;height:18px;}
+.tw-seg{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--line);} .tw-sb{min-height:40px;min-width:44px;padding:0 16px;margin:0;border:0;border-radius:999px;background:transparent;color:var(--ink);font:900 15px/1.05 var(--font-ui);cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s;} .tw-sb[aria-checked="true"]{background:var(--white);color:var(--cink);box-shadow:0 1px 4px rgba(10,20,40,.25);}
+/* Test yourself */
+.tw-num{display:flex;flex-direction:column;gap:5px;} .tw-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.tw-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.tw-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.tw-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .tw-num.is-no input{border-color:var(--bad);} .tw-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.tw-q,.tw-form,.tw-msg,.tw-act{display:flex;flex-direction:column;gap:12px;}
+.tw-msg:empty,.tw-act:empty,.tw-sol:empty,.tw-q:empty,.tw-below:empty{display:none;}
+.tw-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.tw-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.tw-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.tw-op:hover{border-color:var(--cink);} .tw-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .tw-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.tw-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .tw-op input{color-scheme:dark;}
+.tw-op.is-no{border-color:var(--bad);} .tw-op.is-ok{border-color:var(--good);} .tw-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.tw-below .tk2-ok-t{margin-top:4px;} .tw-below .tw-msg:has(.tk2-ok-t) ~ .tw-form .tw-ops{display:none;}
+.tw-check{align-self:flex-start;min-width:130px;} .tw-check[hidden]{display:none;}
+.tw-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .tw-msg .tk2-ok-t{margin:0;}
+.tw-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.tw-act .tk2-btn{align-self:stretch;} .tw-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.tw-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.tw-ref p{margin:0 0 10px;} .tw-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .tw-scene{min-height:480px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+
+.tw-b[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .tw-again{margin-left:auto;}
+.tw-why{flex:none;min-height:46px;} .tw-why .is-a{--cz-ink:#C2410C;} .tw-why .is-c{--cz-ink:#2C7A3F;} .tw-why .is-x{--cz-ink:#5B2A86;}
+:root[data-theme="dark"] .tw-why .is-a{--cz-ink:#FFB48A;} :root[data-theme="dark"] .tw-why .is-c{--cz-ink:#9FDDAE;} :root[data-theme="dark"] .tw-why .is-x{--cz-ink:#DCC3F2;}
+@media (max-width:1279px) and (min-width:641px){ .tw-b{padding:0 12px;font-size:14px;} .tw-row{gap:6px;} }
+@media (max-width:640px){ .tw-scene{border-radius:14px;min-height:0;} .tw-row{gap:6px;} .tw-b{flex:1 1 40%;padding:0 6px;font-size:13px;min-height:40px;} .tw-again{margin:0;} }
+@media (min-width:1000px) and (max-height:820px){ .ls-root .tw-scene{min-height:400px;} .tw-why{min-height:23px;} }
+/* two lines are kept for the sentence on a small laptop, so the picture never changes its size in the middle of a drag */
+@media (min-width:1000px) and (max-width:1279px){ .ls-root .tw-why{min-height:57px;} }
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and four answers hid the Check button in it. */
+@media (max-width:999px){ .tk2-qs .ls-dock{max-height:none;} }
+/* with reduced motion the site gives every change a 0.01 ms transition; the first cue measures itself and the knob at once and landed half outside the picture */
+@media (prefers-reduced-motion:reduce){ .tw-scene .tk2-cue,.tw-scene .tk2-drag *{transition:none !important;} }

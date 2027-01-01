@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "absolute-conditional-s1": {
+   "kind": "visual",
+   "title": "One set of terms, two orders",
+   "text": "The green series is the alternating harmonic series with the sum $\\ln 2$. The orange one has the same terms in another order: two positive ones, then one negative one. Its sum is $\\frac{3}{2}\\ln 2$.",
+   "invented": true,
+   "figure": "absolute-conditional-two-orders"
+  },
+  "absolute-conditional-s2": {
+   "kind": "quantitative",
+   "title": "Five series to sort",
+   "text": "All series start at $n = 1$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Five series to sort",
+    "cols": [
+     "Name",
+     "Term"
+    ],
+    "rows": [
+     [
+      "A",
+      "$\\frac{(-1)^n}{n\\sqrt{n}}$"
+     ],
+     [
+      "B",
+      "$\\frac{(-1)^n}{\\ln(n + 1)}$"
+     ],
+     [
+      "C",
+      "$\\frac{\\cos n}{3^n}$"
+     ],
+     [
+      "D",
+      "$(-1)^n\\frac{2n + 3}{n + 1}$"
+     ],
+     [
+      "E",
+      "$\\frac{(-1)^n}{\\sqrt{n} + \\sqrt{n + 1}}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-absolute-conditional-1",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the sum of the first six terms of the orange series. Give three decimals.",
+   "stimulus": "absolute-conditional-s1",
+   "why": {
+    "correct": "$1 + \\frac{1}{3} - \\frac{1}{2} + \\frac{1}{5} + \\frac{1}{7} - \\frac{1}{4} \\approx 0.926$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            3
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          0.2,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            7
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      0.75
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.617,
+      "why": "That is the sum of the first six terms in the usual order."
+     },
+     {
+      "value": 1.676,
+      "why": "You left out the negative terms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-2",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far apart are the two sums? Give three decimals.",
+   "stimulus": "absolute-conditional-s1",
+   "why": {
+    "correct": "$\\frac{3}{2}\\ln 2 - \\ln 2 = \\frac{1}{2}\\ln 2 \\approx 0.347$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 1.04,
+      "why": "That is the orange sum. Subtract the green one."
+     },
+     {
+      "value": 0.693,
+      "why": "That is the green sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-3",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the order change the sum here?",
+   "stimulus": "absolute-conditional-s1",
+   "options": [
+    "The orange series leaves out some of the negative terms",
+    "Adding numbers in another order gives another result, for short sums as well",
+    "The alternating harmonic series does not converge",
+    "The series of the sizes, $\\sum \\frac{1}{n}$, diverges"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such a series is called conditionally convergent.",
+    "options": [
+     "Each negative term appears, only later.",
+     "For finitely many numbers the order does not matter.",
+     "It converges to $\\ln 2$.",
+     "Right: it converges only because of its minus signs. If they come later, there is more on the plus side at each stage."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-4",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Take the sizes $\\frac{1}{n^2}$ instead of $\\frac{1}{n}$, with the same signs and the same two orders. What happens?",
+   "stimulus": "absolute-conditional-s1",
+   "options": [
+    "Both orders have the same sum",
+    "The sums differ again, but by less",
+    "The orange series diverges",
+    "Both sums become 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask whether the sizes have a finite sum.",
+    "options": [
+     "Right: $\\sum \\frac{1}{n^2}$ converges, so the series converges absolutely, and the order does not matter.",
+     "For an absolutely convergent series they are exactly equal.",
+     "Its sizes have a finite sum, so it converges.",
+     "The green sum is $1 - \\frac{1}{4} + \\frac{1}{9} - \\dots \\approx 0.82$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-5",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which series converge absolutely? Select all that apply.",
+   "stimulus": "absolute-conditional-s2",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Take away the signs and test what is left.",
+    "options": [
+     "Right: the sizes form a p-series with $p = \\frac{3}{2}$.",
+     "The sizes $\\frac{1}{\\ln(n + 1)}$ are larger than $\\frac{1}{n + 1}$, and that series diverges.",
+     "Right: the sizes are at most $\\frac{1}{3^n}$.",
+     "The terms do not even go to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-6",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does series B behave?",
+   "stimulus": "absolute-conditional-s2",
+   "options": [
+    "It converges absolutely",
+    "It converges conditionally",
+    "It diverges, since the logarithm grows too slowly",
+    "It converges, and nothing more is known"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two questions: with the signs, and without.",
+    "options": [
+     "Without the signs it diverges.",
+     "Right: the sizes fall to 0, so it converges by the alternating series test, but the series of the sizes diverges.",
+     "It is slow, but the sizes still go to 0.",
+     "You can test the sizes by comparison."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-7",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take the sizes of series E and multiply top and bottom by the conjugate. Then find the sum of the first $N$ sizes.",
+   "stimulus": "absolute-conditional-s2",
+   "why": {
+    "correct": "$\\frac{1}{\\sqrt{n} + \\sqrt{n + 1}} = \\sqrt{n + 1} - \\sqrt{n}$. This telescopes: the sum is $\\sqrt{N + 1} - 1$."
+   },
+   "expr": {
+    "answer": "sqrt(N+1)-1",
+    "lhs": "=",
+    "vars": [
+     "N"
+    ],
+    "domain": [
+     1,
+     12
+    ],
+    "mistakes": [
+     {
+      "expr": "sqrt(N+1)",
+      "why": "The piece $-\\sqrt{1}$ at the start has no partner."
+     },
+     {
+      "expr": "sqrt(N+1)-sqrt(N)",
+      "why": "That is the last size only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-8",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "So what is true of series E?",
+   "stimulus": "absolute-conditional-s2",
+   "options": [
+    "It diverges",
+    "It converges absolutely",
+    "It converges conditionally",
+    "It telescopes, so it converges to $-1$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sizes: divergent. With signs: convergent.",
+    "options": [
+     "With the signs it converges: the sizes fall to 0.",
+     "The sizes add up to $\\sqrt{N + 1} - 1$, and this has no ceiling.",
+     "Right: the sum of the sizes grows without bound, and the alternating series test gives convergence.",
+     "The version without signs telescopes. With the signs nothing cancels in this way."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-9",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that $\\sum a_n$ converges absolutely?",
+   "options": [
+    "$\\sum |a_n|$ converges",
+    "$\\left|\\sum a_n\\right|$ is finite",
+    "$\\sum a_n$ converges, and $\\sum |a_n|$ diverges",
+    "$|a_n| \\to 0$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take the sizes first, then add.",
+    "options": [
+     "Right: even without any help from minus signs the sum is finite.",
+     "That is just convergence. The bars have to stand around each term.",
+     "That is conditional convergence.",
+     "This holds for each convergent series."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-10",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Classify $\\sum_{n=1}^\\infty (-1)^n\\frac{n}{n^2 + 1}$.",
+   "why": {
+    "correct": "Always test the sizes first. If they converge, you are done."
+   },
+   "specific": {
+    "frame": "Without the signs, the terms behave like ___, so the series of the sizes ___. With the signs, the sizes fall to 0, so the series ___ by the alternating series test. The series converges ___.",
+    "slots": {
+     "a": {
+      "label": "Sizes",
+      "options": [
+       "1/n",
+       "1/n²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "n divided by n² leaves 1/n."
+      }
+     },
+     "b": {
+      "label": "Without signs",
+      "options": [
+       "diverges",
+       "converges"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The quotient with 1/n goes to 1, and the harmonic series diverges."
+      }
+     },
+     "c": {
+      "label": "With signs",
+      "options": [
+       "converges",
+       "diverges"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both conditions of the test hold."
+      }
+     },
+     "d": {
+      "label": "Kind",
+      "options": [
+       "conditionally",
+       "absolutely"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For that the series of the sizes has to converge."
+      }
+     }
+    },
+    "model": "Without the signs, the terms behave like 1/n, so the series of the sizes diverges. With the signs, the sizes fall to 0, so the series converges by the alternating series test. The series converges conditionally."
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-11",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that $\\sum |a_n|$ converges. Which step proves that $\\sum a_n$ converges?",
+   "options": [
+    "$a_n \\le |a_n|$, so compare directly",
+    "$0 \\le a_n + |a_n| \\le 2|a_n|$, so $\\sum (a_n + |a_n|)$ converges. Subtract $\\sum |a_n|$",
+    "$|a_n| \\to 0$, so $a_n \\to 0$, so the series converges",
+    "The signs have to alternate, so use the alternating series test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add something that makes the terms not negative.",
+    "options": [
+     "Direct comparison needs terms that are not negative.",
+     "Right: the new terms are 0 or $2|a_n|$, so the comparison test may be used.",
+     "Terms that go to 0 are not enough.",
+     "The signs may follow any pattern."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-12",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You know that $\\sum |a_n|$ diverges. What follows for $\\sum a_n$? Select all that apply.",
+   "options": [
+    "It diverges",
+    "It converges conditionally",
+    "It may converge or diverge",
+    "Its terms do not go to 0"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The theorem works in one direction.",
+    "options": [
+     "The alternating harmonic series is a counterexample.",
+     "It could diverge as well, for example if all $a_n = 1$.",
+     "Right: you have to test it with its signs.",
+     "For $a_n = \\frac{1}{n}$ they do."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-13",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $p$ does $\\sum \\frac{(-1)^n}{n^{2p}}$ converge conditionally?",
+   "options": [
+    "$p \\gt \\frac{1}{2}$",
+    "$0 \\lt p \\le 1$",
+    "$p \\le \\frac{1}{2}$",
+    "$0 \\lt p \\le \\frac{1}{2}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sizes diverge for $2p \\le 1$. With signs you need $2p \\gt 0$.",
+    "options": [
+     "Then $2p \\gt 1$, and it converges absolutely.",
+     "For $p = 0.8$ the exponent is 1.6, and it converges absolutely.",
+     "For $p \\le 0$ the terms do not go to 0.",
+     "Right: the exponent $2p$ lies above 0 and is at most 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-14",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "$S = \\sum_{n=1}^\\infty \\frac{\\sin n}{4^n}$ converges absolutely. Which upper bound for $|S|$ do you get from $|\\sin n| \\le 1$? You may type a fraction.",
+   "why": {
+    "correct": "$|S| \\le \\sum |a_n| \\le \\sum_{n=1}^\\infty \\frac{1}{4^n} = \\frac{1/4}{3/4} = \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.25,
+      0.75
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1.3333,
+      "why": "The series starts at $n = 1$, so the first term is $\\frac{1}{4}$."
+     },
+     {
+      "value": 0.25,
+      "why": "That bounds the first term only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-15",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the sum of the sizes, $\\sum_{n=0}^\\infty \\left|3\\left(-\\frac{2}{5}\\right)^n\\right|$.",
+   "why": {
+    "correct": "The sizes are $3\\left(\\frac{2}{5}\\right)^n$, so the sum is $\\frac{3}{3/5} = 5$. With the signs it would be $\\frac{3}{7/5} = \\frac{15}{7}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2.142857,
+      "why": "That is the sum with the signs. Without them the ratio is $+\\frac{2}{5}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-16",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student writes: \"$\\sum \\frac{(-1)^n}{n^4 + 1}$ passes the alternating series test, so it converges conditionally.\" What do you say?",
+   "options": [
+    "It converges, but absolutely",
+    "Right, since each alternating series converges conditionally",
+    "It does not pass the test",
+    "It diverges, since the sizes do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Conditionally\" needs a second proof: that the sizes diverge.",
+    "options": [
+     "Right: the sizes lie below $\\frac{1}{n^4}$. The test for alternating series does not tell you which kind of convergence you have.",
+     "Many of them converge absolutely.",
+     "The sizes fall and go to 0, so it does.",
+     "The sizes have a finite sum."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-17",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A series converges conditionally. What is true of its positive terms alone?",
+   "options": [
+    "They have a finite sum",
+    "They add up to twice the sum of the series",
+    "They add up to infinity",
+    "They do not go to 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If one of the two parts were finite, the other would be too.",
+    "options": [
+     "Then the negative terms would have one too, and the series would converge absolutely.",
+     "There is no such rule.",
+     "Right: and the negative ones to minus infinity. The series lives on a balance between the two.",
+     "All terms of a convergent series go to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-18",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are true? Select all that apply.",
+   "options": [
+    "A series that converges absolutely converges",
+    "An alternating series that converges does so conditionally",
+    "If $\\sum a_n$ converges, then $\\sum a_n^2$ converges",
+    "A convergent series without negative terms converges absolutely"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Test each one with a geometric series and with $\\frac{(-1)^n}{\\sqrt{n}}$.",
+    "options": [
+     "Right: that is the theorem.",
+     "$\\sum \\frac{(-1)^n}{2^n}$ converges absolutely.",
+     "For $a_n = \\frac{(-1)^n}{\\sqrt{n}}$ the squares give the harmonic series.",
+     "Right: then $|a_n| = a_n$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-absolute-conditional-19",
+   "unit": "convergence-tests",
+   "topic": "absolute-conditional",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want to bring the terms of the alternating harmonic series into an order with the sum 1.5. Start: $1 + \\frac{1}{3} + \\frac{1}{5} = 1.533$ is above 1.5, so subtract $\\frac{1}{2}$ and get 1.033. How many of the next positive terms $\\frac{1}{7}, \\frac{1}{9}, \\dots$ do you need to get above 1.5 again?",
+   "why": {
+    "correct": "$1.033 + 0.143 + 0.111 + 0.091 + 0.077 = 1.455$ is not enough. With $\\frac{1}{15}$ you reach 1.522. That makes 5 terms. Then subtract $\\frac{1}{4}$, and so on. Since the overshoot goes to 0, the new series has the sum 1.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "After four terms you are at 1.455."
+     },
+     {
+      "value": 3,
+      "why": "After three terms you are at 1.378."
+     }
+    ]
+   }
+  }
+ ]
+}

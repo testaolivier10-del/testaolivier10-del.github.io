@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "diabetes-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Four people at a screening",
+   "text": "Diagnosis lines of the American Diabetes Association (2026). Prediabetes: fasting glucose 100 to 125 mg/dL, or A1C 5.7 to 6.4%. Diabetes: fasting glucose 126 or more, or A1C 6.5% or more, usually confirmed by a second result.",
+   "invented": true,
+   "table": {
+    "caption": "Results of four adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "Fasting glucose (mg/dL)",
+     "A1C (%)"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "91",
+      "5.3"
+     ],
+     [
+      "Omar",
+      "112",
+      "6.0"
+     ],
+     [
+      "Lena",
+      "139",
+      "7.1"
+     ],
+     [
+      "Paul",
+      "97",
+      "7.0"
+     ]
+    ]
+   }
+  },
+  "diabetes-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Can type 2 diabetes be delayed?",
+   "text": "In a US trial, 3,234 adults with high glucose but no diabetes were assigned at random to one of three groups. The lifestyle program aimed at a weight loss of 7% and 150 minutes of activity a week. They were followed for 2.8 years on average.",
+   "source": "Diabetes Prevention Program Research Group, New England Journal of Medicine, 2002",
+   "table": {
+    "caption": "Results of the trial",
+    "cols": [
+     "Group",
+     "New cases of diabetes per 100 people a year"
+    ],
+    "rows": [
+     [
+      "Placebo",
+      "11.0"
+     ],
+     [
+      "Metformin (a drug)",
+      "7.8"
+     ],
+     [
+      "Lifestyle program",
+      "4.8"
+     ]
+    ]
+   }
+  },
+  "diabetes-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Two new patients",
+   "text": "A doctor sees two people with high blood glucose.",
+   "invented": true,
+   "table": {
+    "caption": "Two patients (invented data for practice)",
+    "cols": [
+     "",
+     "Nora, 19",
+     "Glen, 58"
+    ],
+    "rows": [
+     [
+      "Fasting glucose (mg/dL)",
+      "318",
+      "171"
+     ],
+     [
+      "Own insulin in the blood",
+      "almost none",
+      "above average"
+     ],
+     [
+      "Antibodies against beta cells",
+      "present",
+      "absent"
+     ],
+     [
+      "How it began",
+      "weeks: thirst, weight loss, vomiting",
+      "found in a routine test"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-diabetes-nutrition-1",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What causes type 1 diabetes?",
+   "options": [
+    "Eating too much sugar in childhood",
+    "Cells that stop responding to insulin",
+    "An immune attack on the beta cells",
+    "A liver that is unable to store glycogen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It can begin at any age, often in childhood or youth. Nobody brings it on by what they eat.",
+    "options": [
+     "Sugar does not cause it.",
+     "That describes type 2 diabetes.",
+     "Right: little or no insulin is left.",
+     "The liver works. The signal to store is missing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-2",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has results in the range of prediabetes?",
+   "stimulus": "diabetes-nutrition-s1",
+   "options": [
+    "Ines",
+    "Omar",
+    "Lena",
+    "Paul"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Prediabetes is a warning. Many people with it do not go on to diabetes.",
+    "options": [
+     "Both of her numbers are below the lines.",
+     "Right: 112 lies in 100 to 125, and 6.0 in 5.7 to 6.4.",
+     "Both results are in the range of diabetes.",
+     "His two results do not agree, and the A1C is above 6.5."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-3",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two results of Lena mean?",
+   "stimulus": "diabetes-nutrition-s1",
+   "options": [
+    "She has prediabetes, since she has no symptoms",
+    "She has type 1 diabetes",
+    "She needs a year of tests before anyone can say",
+    "She meets the criteria for diabetes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High glucose shows that there is diabetes. Other tests and the history show which type.",
+    "options": [
+     "Symptoms are not part of the lines, and both numbers are above them.",
+     "These two tests do not tell the types apart.",
+     "Two tests above the line on one day are enough.",
+     "Right: two different tests are both above the line."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-4",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Paul has a normal fasting glucose and a high A1C. What is the best next step?",
+   "stimulus": "diabetes-nutrition-s1",
+   "options": [
+    "Repeat the tests and look for a reason",
+    "Start insulin on the same day",
+    "Ignore the A1C, since the glucose is fine",
+    "Take the average of the two results"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Anemia, kidney failure and some inherited forms of hemoglobin can shift A1C up or down.",
+    "options": [
+     "Right: two results that disagree call for a check. Some conditions of the blood make A1C misleading.",
+     "The diagnosis is not settled.",
+     "A1C covers about three months, and fasting glucose one moment.",
+     "They are different measures with different units."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-5",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the lifestyle program lower the rate, compared with placebo? Work it out from the table.",
+   "stimulus": "diabetes-nutrition-s2",
+   "why": {
+    "correct": "$\\frac{11.0 - 4.8}{11.0} \\times 100 = 56\\%$. The published figure is 58%, from a method that uses the time of each case."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11,
+        4.8
+       ]
+      },
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 2.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.8,
+        11
+       ]
+      },
+      "why": "That is the rate that remained."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11,
+        4.8
+       ]
+      },
+      "why": "That is the difference in cases. Divide it by 11.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-6",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for the drug tell you?",
+   "stimulus": "diabetes-nutrition-s2",
+   "options": [
+    "It worked better than the program",
+    "It had no effect",
+    "It helped, but less",
+    "It cured people who had diabetes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both helped. The program helped more in this trial.",
+    "options": [
+     "7.8 is more than 4.8.",
+     "7.8 is less than 11.0.",
+     "Right: it lies between the other two.",
+     "Nobody had diabetes at the start."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-7",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does this trial show cause, when a cohort might not?",
+   "stimulus": "diabetes-nutrition-s2",
+   "options": [
+    "It had more than 3,000 people",
+    "Chance decided who got the program",
+    "It took place in the United States",
+    "It lasted for almost three years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Randomization takes care of differences between people, known or unknown.",
+    "options": [
+     "Cohorts can be much larger.",
+     "Right: so the groups were alike at the start.",
+     "The place does not matter for this.",
+     "Many cohorts last for decades."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-8",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glen makes more insulin than average and still has high glucose. Why?",
+   "stimulus": "diabetes-nutrition-s3",
+   "options": [
+    "His cells respond weakly to it",
+    "His insulin has been destroyed by antibodies",
+    "His liver has stopped releasing glucose",
+    "His meter is broken"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For years the pancreas can make up for the resistance. Diabetes begins when it falls behind.",
+    "options": [
+     "Right: this is insulin resistance.",
+     "He has none, and his insulin is high.",
+     "In type 2 diabetes the liver releases too much.",
+     "Two pieces of the table fit together without that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-9",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nora is vomiting, and her breath smells of fruit. Why is this an emergency?",
+   "stimulus": "diabetes-nutrition-s3",
+   "options": [
+    "She has eaten too much fruit",
+    "She has a stomach virus that will pass",
+    "Her blood glucose has fallen too low",
+    "Acids from fat are building up in her blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It needs hospital treatment with insulin and fluid. It is often the first sign of type 1 diabetes.",
+    "options": [
+     "The smell comes from acids made of fat.",
+     "High glucose with these signs needs care at once.",
+     "It is 318 mg/dL.",
+     "Right: without insulin, fat is broken down at a high rate. This is diabetic ketoacidosis."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-10",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What treatment does Nora need for life?",
+   "stimulus": "diabetes-nutrition-s3",
+   "options": [
+    "A diet without any sugar",
+    "Insulin",
+    "Pills that make the pancreas release more",
+    "Large doses of chromium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before 1922 there was no insulin to give, and children with type 1 diabetes died within months or a few years.",
+    "options": [
+     "No diet can replace insulin in type 1 diabetes.",
+     "Right: her body makes almost none.",
+     "Her beta cells are nearly gone, so there is little to release.",
+     "No supplement can replace insulin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-11",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person who counts carbohydrate eats 1 cup of rice (45 g), 1/2 cup of beans (20 g, with 7 g of it fiber), and a small apple (20 g). The teaching nurse asks for total carbohydrate. How many grams is that?",
+   "why": {
+    "correct": "$45 + 20 + 20 = 85$ g. Some clinics subtract fiber, and then it is 78 g. Ask which way is meant."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      45,
+      20,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        45,
+        20,
+        20,
+        7
+       ]
+      },
+      "why": "The fiber is already inside the 20 g of the beans."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          45,
+          20,
+          20
+         ]
+        },
+        7
+       ]
+      },
+      "why": "That leaves out fiber. This nurse asks for the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-12",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2023 about 40.1 million people in the US had diabetes, and 11.0 million of them did not know it (CDC). What percent did not know?",
+   "why": {
+    "correct": "$\\frac{11.0}{40.1} \\times 100 = 27\\%$, more than one in four."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      11,
+      40.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11,
+        {
+         "fn": "sub",
+         "args": [
+          40.1,
+          11
+         ]
+        }
+       ]
+      },
+      "why": "Divide by everyone with diabetes, including those who do not know."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-13",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A formula used in clinics is: average glucose in mg/dL = 28.7 × A1C − 46.7. What average belongs to an A1C of 6.5%?",
+   "why": {
+    "correct": "$28.7 \\times 6.5 - 46.7 = 186.55 - 46.7 = 140$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        28.7,
+        6.5
+       ]
+      },
+      46.7
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.7,
+        6.5
+       ]
+      },
+      "why": "Subtract 46.7 as the last step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-14",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A brisk walk lowers blood glucose even in a person with strong insulin resistance. Why?",
+   "options": [
+    "Working muscle moves carriers without insulin",
+    "Walking makes the pancreas grow new beta cells",
+    "Sweat carries glucose out of the body in large amounts",
+    "The liver stops making glucose while a person walks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After exercise, muscle also responds better to insulin for a day or so.",
+    "options": [
+     "Right: contraction itself brings carriers to the surface.",
+     "A walk has no such effect.",
+     "Sweat holds almost none.",
+     "It makes more, and the muscles use more still."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-15",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell the types apart.",
+   "why": {
+    "correct": "One lacks the key. In the other, the lock is stiff."
+   },
+   "specific": {
+    "frame": "In type 1 diabetes the main problem is ___. In type 2 diabetes it begins with ___. The more common one is ___.",
+    "slots": {
+     "a": {
+      "label": "Type 1",
+      "options": [
+       "a lack of insulin",
+       "a lack of glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is too much glucose in the blood, not too little."
+      }
+     },
+     "b": {
+      "label": "Type 2",
+      "options": [
+       "insulin resistance",
+       "an immune attack"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The immune attack on beta cells belongs to type 1."
+      }
+     },
+     "c": {
+      "label": "Common",
+      "options": [
+       "type 2",
+       "type 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Type 1 makes up roughly one case in twenty."
+      }
+     }
+    },
+    "model": "In type 1 diabetes the main problem is a lack of insulin. In type 2 diabetes it begins with insulin resistance. The more common one is type 2."
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-16",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which organs are harmed by many years of high blood glucose? Select all that apply.",
+   "options": [
+    "The eyes",
+    "The kidneys",
+    "The hair",
+    "The salivary glands, which stop making amylase"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Nerves, heart and blood vessels suffer too. Good control of glucose and blood pressure lowers the risk.",
+    "options": [
+     "Right: small vessels at the back of the eye are damaged.",
+     "Right: their filters are made of tiny vessels.",
+     "Not right: it is not a typical target.",
+     "Not right: this is not a known effect."
+    ]
+   }
+  },
+  {
+   "id": "ntr-diabetes-nutrition-17",
+   "unit": "carbohydrates",
+   "topic": "diabetes-nutrition",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do US experts say about food for people with diabetes? Select all that apply.",
+   "options": [
+    "One set share of carbohydrate suits everybody",
+    "Fruit has to be left out",
+    "Special diabetic foods are needed",
+    "Several eating patterns can work"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A registered dietitian can fit a plan to the person, the culture and the medicines.",
+    "options": [
+     "Not right: no single share has been shown to be best.",
+     "Not right: whole fruit fits in most plans.",
+     "Not right: ordinary food works.",
+     "Right: vegetables, whole foods and less added sugar and refined grain are what they share."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+<p>What is the most, what is the least, and when does it happen? A large part of applied calculus comes down to these questions. This page finds the answer on an interval with two ends. You need one derivative and a short list.</p>
+
+<h2>Two kinds of high and low</h2>
+<p>The <b>absolute maximum</b> of $f$ on an interval is the largest output there. The <b>absolute minimum</b> is the smallest. Some books say global instead of absolute.</p>
+<p>A <b>local maximum</b> is more modest. It is an output that no input close by can beat. Think of a hill: it is the highest place around, though a mountain may stand in the next county. A <b>local minimum</b> is the bottom of a valley. Many books say relative instead of local. Extreme value means either a maximum or a minimum.</p>
+<figure id="fig-map" data-fig="extreme-values-map"><figcaption>The local maximum at the first critical number is not the largest output. The right end is higher.</figcaption></figure>
+<p>We compare a local extreme value with inputs on both sides, so an end of the interval does not count as local here. Some books do count ends. The absolute ones are the same for everybody.</p>
+
+<h2>When you can be sure they exist</h2>
+<p>The <b>extreme value theorem</b> says:</p>
+<p><b>Conditions:</b> $f$ is continuous, and the interval $[a, b]$ is closed, so it includes both ends.</p>
+<p><b>Conclusion:</b> $f$ has an absolute maximum and an absolute minimum on $[a, b]$.</p>
+<figure id="fig-none" data-fig="extreme-values-no-maximum"><figcaption>Take away one condition and the largest output can be missing.</figcaption></figure>
+<p>In the first picture the outputs get as close to 2.85 as you like and never reach it. Whatever output you name, there is a larger one. If a condition fails, the theorem makes no promise. There may still be a maximum, as for $4 - x^2$ on the open interval $(-1, 1)$.</p>
+
+<h2>Where to look</h2>
+<p>Stand on the top of a smooth hill. The ground under your feet is level. If it sloped, one direction would lead higher. That is the idea of <b>Fermat's theorem</b>: if $f$ has a local maximum or minimum at $c$ and $f'(c)$ exists, then $f'(c) = 0$.</p>
+<p>In symbols, for a maximum: when $h$ is small and positive, $\frac{f(c + h) - f(c)}{h}$ has a top that is 0 or negative. So the right-hand limit is at most 0. When $h$ is negative the quotient is 0 or positive, so the left-hand limit is at least 0. The derivative is both limits at once, and so it is 0.</p>
+<p>A sharp peak has no slope, so the theorem says nothing about it. We need both kinds of place. A <b>critical number</b> of $f$ is a number $c$ in the domain of $f$ where $f'(c) = 0$ or $f'(c)$ does not exist.</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Critical number</th><th>What happens there</th></tr></thead>
+<tbody>
+<tr><th>$(x - 1)^2$</th><td>1, slope 0</td><td>a minimum</td></tr>
+<tr><th>$|x + 2|$</th><td>−2, no slope</td><td>a minimum at a corner</td></tr>
+<tr><th>$x^3$</th><td>0, slope 0</td><td>nothing: the graph keeps rising</td></tr>
+<tr><th>$\frac{1}{x}$</th><td>none</td><td>0 is not in the domain</td></tr>
+</tbody>
+</table>
+<p>The third row is a warning. Each local extreme value is at a critical number, but a critical number need not give one.</p>
+
+<h2>The closed interval method</h2>
+<p>An absolute extreme value is at an end or inside. If it is inside, it is also local, so it is at a critical number. That leaves a short list:</p>
+<ol>
+<li>Check that $f$ is continuous on $[a, b]$.</li>
+<li>Find the critical numbers inside $(a, b)$. Drop the ones outside.</li>
+<li>Work out $f$ at these numbers and at $a$ and $b$.</li>
+<li>The largest output is the absolute maximum, and the smallest is the absolute minimum.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: a polynomial.</b> Find the absolute extreme values of $f(x) = x^4 - 8x^2 + 5$ on $[-1, 3]$.</p>
+<p><b>1. Condition:</b> a polynomial is continuous, and the interval is closed.</p>
+<p><b>2. Derivative:</b> $f'(x) = 4x^3 - 16x = 4x(x - 2)(x + 2)$, which is 0 at −2, 0 and 2. Drop −2, since it is outside.</p>
+<p><b>3. Outputs:</b> $f(-1) = -2$, $f(0) = 5$, $f(2) = -11$, $f(3) = 14$.</p>
+<p><b>4. Answer:</b> the absolute maximum is 14, at $x = 3$. The absolute minimum is −11, at $x = 2$.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: a place without a slope.</b> Do the same for $g(x) = x^{1/3}(8 - x)$ on $[-1, 8]$.</p>
+<p><b>1. Derivative:</b> write $g(x) = 8x^{1/3} - x^{4/3}$. Then $g'(x) = \frac{8}{3}x^{-2/3} - \frac{4}{3}x^{1/3} = \frac{4(2 - x)}{3x^{2/3}}$.</p>
+<p><b>2. Critical numbers:</b> the top is 0 at $x = 2$. The bottom is 0 at $x = 0$, and $g(0)$ exists, so 0 counts as well.</p>
+<p><b>3. Outputs:</b> $g(-1) = -9$, $g(0) = 0$, $g(2) = 6\sqrt[3]{2} \approx 7.56$, $g(8) = 0$.</p>
+<p><b>4. Answer:</b> the absolute maximum is $6\sqrt[3]{2}$, at 2. The absolute minimum is −9, at −1.</p>
+</div>
+<p>Combining the two terms into one fraction, as in the first step, shows both kinds of critical number at a glance.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the ends.</b> In both problems above, one of the answers was at an end.</li>
+<li><b>Keeping a critical number outside the interval.</b> It is not a candidate.</li>
+<li><b>Comparing slopes.</b> Put the candidates into $f$, not into $f'$.</li>
+<li><b>Answering with the input.</b> "The maximum value" is the output. "Where" asks for the input.</li>
+<li><b>Dividing by a factor that can be 0.</b> From $4x^3 = 16x$, dividing by $x$ loses the solution 0. Factor instead.</li>
+</ul>

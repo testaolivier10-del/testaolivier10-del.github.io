@@ -1,0 +1,71 @@
+{
+ "topic": "quotient-rule",
+ "hook": "A town gets 2% more people this year and 2% more doctors. Is it easier or harder to find a doctor? Neither: the number of people per doctor has not moved. When the two percents differ, the quotient changes, and there is a rule that tells you which way and how fast.",
+ "prereq": [
+  {
+   "q": "What is $(fg)'$ ?",
+   "options": [
+    "$f'g + fg'$",
+    "$f'g'$",
+    "$f'g - fg'$"
+   ],
+   "correct": 0,
+   "why": "Each factor takes one turn at being differentiated.",
+   "review": "product-rule"
+  },
+  {
+   "q": "Where is $\\frac{x + 1}{x^2 - 9}$ undefined?",
+   "options": [
+    "At $x = 3$ and $x = -3$",
+    "At $x = -1$",
+    "At $x = 9$"
+   ],
+   "correct": 0,
+   "why": "A fraction is undefined where its bottom is 0.",
+   "review": "function-families"
+  }
+ ],
+ "figure": {
+  "figure": "quotient-rule-average-cost",
+  "caption": "Average cost is a quotient. Its line gets flatter as long as the next item is cheaper than the average."
+ },
+ "chain": [
+  {
+   "cause": "Write $q = \\frac{f}{g}$ as $f = q \\cdot g$",
+   "effect": "a quotient becomes a product"
+  },
+  {
+   "cause": "Use the product rule",
+   "effect": "you get $f' = q'g + qg'$"
+  },
+  {
+   "cause": "Solve for $q'$",
+   "effect": "you get $\\frac{f'g - fg'}{g^2}$"
+  },
+  {
+   "cause": "Look at the sign of the top",
+   "effect": "you know if the quotient rises or falls"
+  }
+ ],
+ "ideas": [
+  "$\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$, where $g$ is not 0.",
+  "Top is 1: $\\left(\\frac{1}{g}\\right)' = -\\frac{g'}{g^2}$.",
+  "The bottom is a square, so the sign of the derivative comes from its top.",
+  "One term in the bottom? Divide first. It is quicker."
+ ],
+ "misconception": {
+  "wrong": "$\\left(\\frac{f}{g}\\right)' = \\frac{f'}{g'}$",
+  "right": "Test it on $\\frac{x^3}{x} = x^2$. The quotient of the derivatives is $3x^2$, but the derivative is $2x$."
+ },
+ "check": [
+  "ccl-quotient-rule-9",
+  "ccl-quotient-rule-1",
+  "ccl-quotient-rule-2",
+  "ccl-quotient-rule-3",
+  "ccl-quotient-rule-5",
+  "ccl-quotient-rule-6",
+  "ccl-quotient-rule-10",
+  "ccl-quotient-rule-12"
+ ],
+ "summary": "For a quotient, take the derivative of the top times the bottom, minus the top times the derivative of the bottom, over the bottom squared. Keep that order, keep the brackets, and leave the bottom as a square. Before you start, look for a simpler form."
+}

@@ -154,6 +154,11 @@
     { key: 'humanphysiology', short: 'Physiology', dir: 'humanphysiology' },
     { key: 'ecology', short: 'Ecology', dir: 'ecology' },
     { key: 'immunology', short: 'Immunology', dir: 'immunology' },
+    { key: 'collegecalculus', short: 'Calculus', dir: 'collegecalculus' },
+    { key: 'intropsychology', short: 'Intro Psych', dir: 'intropsychology' },
+    { key: 'sociology', short: 'Sociology', dir: 'sociology' },
+    { key: 'developmentalpsychology', short: 'Dev Psych', dir: 'developmentalpsychology' },
+    { key: 'nutrition', short: 'Nutrition', dir: 'nutrition' },
   ];
   // courses:end
   var COURSE_SHORT = {};
@@ -1093,7 +1098,7 @@
   /* Teacher classes (docs/teacher-classes.md): on a course page (AP®, NREMT, ochem, A&P), for someone
      signed in, fetch the student's side of classes. It does nothing for a
      student in no class of this course beyond one cached read. */
-  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|genetics|generalbiology|immunology|biostatistics|humanphysiology|ecology|evolution|collegephysics|generalchemistry|cellbiology|microbiology|biochemistry|nremt|ochem|anatomy-physiology)\//;
+  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|genetics|nutrition|developmentalpsychology|sociology|intropsychology|collegecalculus|generalbiology|immunology|biostatistics|humanphysiology|ecology|evolution|collegephysics|generalchemistry|cellbiology|microbiology|biochemistry|nremt|ochem|anatomy-physiology)\//;
   function classBoot(){
     if(!CLASS_DIRS.test(location.pathname)) return;
     var signedIn = false;

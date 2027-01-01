@@ -64,6 +64,11 @@
     { key: 'humanphysiology', dir: 'humanphysiology' },
     { key: 'ecology', dir: 'ecology' },
     { key: 'immunology', dir: 'immunology' },
+    { key: 'collegecalculus', dir: 'collegecalculus' },
+    { key: 'intropsychology', dir: 'intropsychology' },
+    { key: 'sociology', dir: 'sociology' },
+    { key: 'developmentalpsychology', dir: 'developmentalpsychology' },
+    { key: 'nutrition', dir: 'nutrition' },
   ];
   // courses:end
 

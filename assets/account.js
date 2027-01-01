@@ -1107,6 +1107,11 @@
     { storagePrefix: 'humanphysiology_' },
     { storagePrefix: 'ecology_' },
     { storagePrefix: 'immunology_' },
+    { storagePrefix: 'collegecalculus_' },
+    { storagePrefix: 'intropsychology_' },
+    { storagePrefix: 'sociology_' },
+    { storagePrefix: 'developmentalpsychology_' },
+    { storagePrefix: 'nutrition_' },
   ];
   // courses:end
   var CLEAR_PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }), ['levlprep_']);
@@ -2050,6 +2055,11 @@
     { key: 'humanphysiology', path: '/humanphysiology/' },
     { key: 'ecology', path: '/ecology/' },
     { key: 'immunology', path: '/immunology/' },
+    { key: 'collegecalculus', path: '/collegecalculus/' },
+    { key: 'intropsychology', path: '/intropsychology/' },
+    { key: 'sociology', path: '/sociology/' },
+    { key: 'developmentalpsychology', path: '/developmentalpsychology/' },
+    { key: 'nutrition', path: '/nutrition/' },
   ];
   // courses:end
   function inviteJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }

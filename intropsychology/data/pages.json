@@ -1,0 +1,178 @@
+{
+ "about": "The app pages of intropsychology/. scripts/build-intropsychology.mjs writes each page's shell from this file; the page's behavior is its script in intropsychology/assets/<script>, mounted into #app. premium names the Premium feature. tools[] is empty until the course has tools: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Introductory Psychology practice problems by chapter, topic or skill: studies, data, graphs and everyday situations, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with studies, data and everyday situations.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Introductory Psychology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Introductory Psychology problems in several parts, from judging a study to applying a theory to a case, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition introductory psychology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Introductory Psychology tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your introductory psychology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every introductory psychology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "third-variable-lab",
+   "kind": "simulator",
+   "name": "Third Variable Lab",
+   "title": "Third Variable Lab",
+   "topic": "correlational-research",
+   "blurb": "Two things go together. Hold a third one still, and see whether the link survives.",
+   "lede": "Two things go together. Hold a third one still, and see whether the link survives.",
+   "desc": "See why correlation is not causation: hold town size still and watch a link vanish, let a coin decide and see what follows, then judge study claims.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "two-draws-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Two Draws Lab",
+   "title": "Two Draws Lab",
+   "topic": "experimental-design",
+   "blurb": "Two doors, two draws: who comes in, and who gets the course. See what each one does.",
+   "lede": "Two doors, two draws: who comes in, and who gets the course. See what each one does.",
+   "desc": "Random sampling or random assignment? Put a hat at one door or both, watch the people walk in, and see which draw shows a cause and which speaks for all.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "visual-field-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Visual Field Lab",
+   "title": "Visual Field Lab",
+   "topic": "split-brain",
+   "blurb": "Carry a candle across someone's view and follow its light to one half of the brain.",
+   "lede": "Carry a candle across someone's view and follow its light to one half of the brain.",
+   "desc": "Which hemisphere gets it, left or right? Move a candle across the view, cover an eye, cut the crossing or the corpus callosum, and see what is seen and said.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "change-blindness-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Change Blindness Lab",
+   "title": "Change Blindness Lab",
+   "topic": "attention-perception",
+   "blurb": "One thing in a street keeps changing. Choose what hides it, and see how long you miss it.",
+   "lede": "One thing in a street keeps changing. Choose what hides it, and see how long you miss it.",
+   "desc": "Feel change blindness: hide a change behind a blink, a wagon, a film cut or a slow fade, then learn when we miss changes and how that differs from inattention.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "regression-mean-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Regression to the Mean Lab",
+   "title": "Regression to the Mean Lab",
+   "topic": "confounds-bias",
+   "blurb": "Sell useless socks to people on their worst day, and see why they feel better a week later.",
+   "lede": "Sell useless socks to people on their worst day, and see why they feel better a week later.",
+   "desc": "Why do people picked at their worst get better by themselves? Drag a rope across a hill of scores, let a week pass, see the luck, and add a fair comparison.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "false-memory-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "False Memory Lab",
+   "title": "False Memory Lab",
+   "topic": "memory-errors",
+   "blurb": "Read 15 words once, then find out why many people remember one that was never there.",
+   "lede": "Read 15 words once, then find out why many people remember one that was never there.",
+   "desc": "How memory fills gaps: read a list, pick the words you saw, then follow the threads to the word nobody showed. Change the list and the warning, and practice.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "twin-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Twin Lab",
+   "title": "Twin Lab",
+   "topic": "genes-behavior",
+   "blurb": "Twins in balloons over the hills: change the homes and watch the share of genes move.",
+   "lede": "Twins in balloons over the hills: change the homes and watch the share of genes move.",
+   "desc": "What does heritability mean? Compare identical and fraternal twins, make homes alike or different, and see why the number cannot explain a gap between groups.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

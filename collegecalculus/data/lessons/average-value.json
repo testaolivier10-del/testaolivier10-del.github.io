@@ -1,0 +1,71 @@
+{
+ "topic": "average-value",
+ "hook": "The average of three numbers is easy: add them and divide by 3. But what is the average temperature of a day? There is a temperature at each moment, and there are infinitely many moments. You cannot add infinitely many numbers. You can integrate.",
+ "prereq": [
+  {
+   "q": "$2 \\le f(x) \\le 7$ on $[0, 4]$. Which bounds hold for $\\int_0^4 f(x)\\,dx$?",
+   "options": [
+    "8 and 28",
+    "2 and 7",
+    "0 and 28"
+   ],
+   "correct": 0,
+   "why": "Multiply the smallest and the largest height by the width 4.",
+   "review": "integral-properties"
+  },
+  {
+   "q": "A continuous function has the outputs 2 and 7. Which outputs does it have to take in between?",
+   "options": [
+    "each number between 2 and 7",
+    "just 4.5",
+    "none for certain"
+   ],
+   "correct": 0,
+   "why": "That is the intermediate value theorem.",
+   "review": "intermediate-value-theorem"
+  }
+ ],
+ "figure": {
+  "figure": "average-value-tank",
+  "caption": "The left tank shows a wave. If the water comes to rest, the crests fill the troughs. The amount of water has not changed, and its level is the average height."
+ },
+ "chain": [
+  {
+   "cause": "Take many evenly spaced samples",
+   "effect": "their average is a sum divided by $n$"
+  },
+  {
+   "cause": "Write $\\frac{1}{n}$ as $\\frac{\\Delta x}{b - a}$",
+   "effect": "the average becomes a Riemann sum divided by $b - a$"
+  },
+  {
+   "cause": "More and more samples",
+   "effect": "the sum becomes an integral"
+  },
+  {
+   "cause": "Integral divided by length",
+   "effect": "is the average value"
+  }
+ ],
+ "ideas": [
+  "Average value = integral divided by the length of the interval.",
+  "Picture: a rectangle over the interval with the same area.",
+  "A continuous function takes its average value somewhere in the interval.",
+  "To combine averages, go back to the integrals first."
+ ],
+ "misconception": {
+  "wrong": "The average value is $\\frac{f(a) + f(b)}{2}$.",
+  "right": "That is right for a line. In general all heights count, not just the two at the ends."
+ },
+ "check": [
+  "ccl-average-value-9",
+  "ccl-average-value-1",
+  "ccl-average-value-2",
+  "ccl-average-value-3",
+  "ccl-average-value-5",
+  "ccl-average-value-10",
+  "ccl-average-value-13",
+  "ccl-average-value-14"
+ ],
+ "summary": "The average value of f on [a, b] is the integral of f divided by b − a. It is the height of a rectangle with the same area. If f is continuous, the mean value theorem for integrals says that f takes this value at some point of the interval."
+}

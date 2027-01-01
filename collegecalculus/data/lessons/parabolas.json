@@ -1,0 +1,72 @@
+{
+ "topic": "parabolas",
+ "hook": "A satellite dish, a flashlight and a solar cooker have the same shape. In the dish, weak signals from a huge distance come together in one point. In the flashlight, light from one point leaves as a straight beam. Behind both is one curve and one point.",
+ "prereq": [
+  {
+   "q": "What is the distance between $(1, 1)$ and $(7, 9)$?",
+   "options": [
+    "10",
+    "14",
+    "100"
+   ],
+   "correct": 0,
+   "why": "$\\sqrt{6^2 + 8^2} = 10$.",
+   "review": "trig-review"
+  },
+  {
+   "q": "Find $y'$ for $y^2 = 8x$.",
+   "options": [
+    "$\\frac{4}{y}$",
+    "$\\frac{8}{y}$",
+    "$4y$"
+   ],
+   "correct": 0,
+   "why": "$2yy' = 8$.",
+   "review": "implicit-differentiation"
+  }
+ ],
+ "figure": {
+  "figure": "parabolas-focus",
+  "caption": "Each orange pair has the same length: to the focus and to the directrix."
+ },
+ "chain": [
+  {
+   "cause": "Take all points as far from a point as from a line",
+   "effect": "you get a parabola"
+  },
+  {
+   "cause": "Put the vertex at the origin",
+   "effect": "the equation is x² = 4py"
+  },
+  {
+   "cause": "Read off 4p",
+   "effect": "you know the focus and the directrix"
+  },
+  {
+   "cause": "Let light come in parallel to the axis",
+   "effect": "it all meets in the focus"
+  }
+ ],
+ "ideas": [
+  "A parabola: same distance to the focus and to the directrix.",
+  "$x^2 = 4py$ opens up or down, $y^2 = 4px$ to the right or left. The sign of $p$ decides.",
+  "Moved vertex $(h, k)$: $(x - h)^2 = 4p(y - k)$. Complete the square to get there.",
+  "From the vertex, go $p$ to the focus and $p$ the other way to the directrix.",
+  "Rays parallel to the axis are reflected to the focus."
+ ],
+ "misconception": {
+  "wrong": "In $x^2 = 12y$ the focus is at $(0, 12)$.",
+  "right": "The number in front of $y$ is $4p$, not $p$. So $p = 3$, and the focus is $(0, 3)$."
+ },
+ "check": [
+  "ccl-parabolas-14",
+  "ccl-parabolas-1",
+  "ccl-parabolas-2",
+  "ccl-parabolas-3",
+  "ccl-parabolas-9",
+  "ccl-parabolas-10",
+  "ccl-parabolas-12",
+  "ccl-parabolas-15"
+ ],
+ "summary": "A parabola is the set of points that are equally far from the focus and from the directrix. With the vertex at the origin its equation is x² = 4py or y² = 4px. The number 4p is the key: it gives the focus, the directrix and the width. Mirrors and antennas use the fact that parallel rays meet in the focus."
+}

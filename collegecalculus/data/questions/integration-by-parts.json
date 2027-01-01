@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "integration-by-parts-s1": {
+   "kind": "visual",
+   "title": "One curve, two areas",
+   "text": "$f$ is increasing and has a continuous derivative. The graph runs from $(1, 2)$ to $(5, 6)$. The region under it has the area $\\int_1^5 f(x)\\,dx = 17$.",
+   "invented": true,
+   "figure": "integration-by-parts-areas"
+  },
+  "integration-by-parts-s2": {
+   "kind": "visual",
+   "title": "Ants at a crumb",
+   "text": "A scout has found a crumb. $t$ minutes later, ants arrive at the rate $r(t) = 12te^{-t/2}$ ants per minute.",
+   "invented": true,
+   "figure": "integration-by-parts-ants"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-integration-by-parts-1",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_1^5 xf'(x)\\,dx$.",
+   "stimulus": "integration-by-parts-s1",
+   "why": {
+    "correct": "Take $u = x$ and $dv = f'(x)\\,dx$. So $du = dx$ and $v = f(x)$. Then $\\Big[xf(x)\\Big]_1^5 - \\int_1^5 f(x)\\,dx = 30 - 2 - 17 = 11$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1,
+          2
+         ]
+        }
+       ]
+      },
+      17
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "The product has to be evaluated at both limits. Subtract $1 \\cdot f(1) = 2$ as well."
+     },
+     {
+      "value": 28,
+      "why": "That is the boundary term alone. Subtract $\\int_1^5 f(x)\\,dx$."
+     },
+     {
+      "value": 45,
+      "why": "The second integral is subtracted, not added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-2",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where in the picture can you see this number?",
+   "stimulus": "integration-by-parts-s1",
+   "options": [
+    "As the region under the curve",
+    "As the small rectangle at the origin",
+    "As the region with the question mark",
+    "As the whole large rectangle, whose corners are the origin and (5, 6)"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The three regions together fill the rectangle: $30 = 2 + 17 + 11$.",
+    "options": [
+     "That one is $\\int_1^5 f(x)\\,dx = 17$.",
+     "Its area is $1 \\cdot 2$. It is taken away as part of the boundary term.",
+     "Right: with $y = f(x)$ and $dy = f'(x)\\,dx$, $\\int x\\,dy$ adds up horizontal strips of length $x$.",
+     "Its area is 30. The other pieces are still inside it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-3",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Find $\\int_1^5 (x - 1)f'(x)\\,dx$.",
+   "stimulus": "integration-by-parts-s1",
+   "why": {
+    "correct": "With $u = x - 1$ the boundary term is $4 \\cdot 6 - 0 \\cdot 2 = 24$, so the integral is $24 - 17 = 7$. Another way: subtract $\\int_1^5 f'(x)\\,dx = 6 - 2 = 4$ from 11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        6
+       ]
+      },
+      17
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "$\\int_1^5 f'(x)\\,dx$ is $f(5) - f(1) = 4$, not 1."
+     },
+     {
+      "value": 24,
+      "why": "That is the boundary term. Subtract the area 17."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-4",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $g$ be the inverse of $f$. Find the average value of $g$ on $[2, 6]$.",
+   "stimulus": "integration-by-parts-s1",
+   "why": {
+    "correct": "$\\int_2^6 g(y)\\,dy$ is the region to the left of the curve, so it is 11. Divide by the length of the interval: $\\frac{11}{4} = 2.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the integral. The average divides it by $6 - 2$."
+     },
+     {
+      "value": 4.25,
+      "why": "That is $\\frac{17}{4}$, the average value of $f$ on $[1, 5]$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-5",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int 12te^{-t/2}\\,dt$. Include $+ C$.",
+   "stimulus": "integration-by-parts-s2",
+   "why": {
+    "correct": "Take $u = 12t$ and $dv = e^{-t/2}\\,dt$. Then $du = 12\\,dt$ and $v = -2e^{-t/2}$. So the integral is $-24te^{-t/2} + 24\\int e^{-t/2}\\,dt = -24te^{-t/2} - 48e^{-t/2} + C$."
+   },
+   "expr": {
+    "answer": "-24t*e^(-t/2)-48e^(-t/2)",
+    "lhs": "\\int 12te^{-t/2}\\,dt =",
+    "vars": [
+     "t"
+    ],
+    "mode": "constant",
+    "domain": [
+     0,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "-24t*e^(-t/2)+48e^(-t/2)",
+      "why": "The antiderivative of $e^{-t/2}$ is $-2e^{-t/2}$. The last term is negative."
+     },
+     {
+      "expr": "-24t*e^(-t/2)",
+      "why": "The integral of $v\\,du$ is missing."
+     },
+     {
+      "expr": "6t^2*(-2e^(-t/2))",
+      "why": "You integrated both factors. A product has no such rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-6",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many ants arrive in the first 4 minutes? Round to one decimal.",
+   "stimulus": "integration-by-parts-s2",
+   "why": {
+    "correct": "$\\Big[-(24t + 48)e^{-t/2}\\Big]_0^4 = 48 - 144e^{-2} \\approx 28.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "12x*e^(-x/2)",
+      0,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": -19.5,
+      "why": "At $t = 0$ the bracket is $-48$, not 0. Subtract it."
+     },
+     {
+      "value": 6.5,
+      "why": "That is $12 \\cdot 4 \\cdot e^{-2}$, the rate at 4 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-7",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which time does the rate have its maximum? Give the minutes.",
+   "stimulus": "integration-by-parts-s2",
+   "why": {
+    "correct": "$r'(t) = 12e^{-t/2} - 6te^{-t/2} = 6e^{-t/2}(2 - t)$. It changes from positive to negative at $t = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is where the graph has its inflection point."
+     },
+     {
+      "value": 8.83,
+      "why": "That is the largest rate. The question asks for the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-8",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend gets 41 ants for the first 4 minutes. Which quick check shows that this is too many?",
+   "stimulus": "integration-by-parts-s2",
+   "options": [
+    "The rate at 4 minutes is about 6.5, and 41 is larger than that",
+    "The rate stays below 9, so fewer than 36 ants arrive",
+    "The number of ants has to be even",
+    "The antiderivative is negative at 4 minutes, so the result has to be negative as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the area with a rectangle that contains it.",
+    "options": [
+     "A rate and a number of ants cannot be compared directly.",
+     "Right: the integral is at most the largest rate times 4 minutes.",
+     "Nothing in the model says so.",
+     "You subtract the value at 0, which is more negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-9",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which derivative rule stands behind integration by parts?",
+   "options": [
+    "The product rule",
+    "The chain rule",
+    "The quotient rule",
+    "The power rule"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The formula contains $uv$, and that is a strong hint.",
+    "options": [
+     "Right: integrate $(uv)' = u'v + uv'$ and solve for one of the two integrals.",
+     "That one leads to substitution.",
+     "It is not needed here.",
+     "It gives the reverse power rule for single powers."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-10",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int x^4\\ln x\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Take $u = \\ln x$ and $dv = x^4\\,dx$, so $du = \\frac{1}{x}\\,dx$ and $v = \\frac{x^5}{5}$. Then $\\frac{x^5}{5}\\ln x - \\frac{1}{5}\\int x^4\\,dx = \\frac{x^5}{5}\\ln x - \\frac{x^5}{25} + C$."
+   },
+   "expr": {
+    "answer": "x^5*ln(x)/5-x^5/25",
+    "lhs": "\\int x^4\\ln x\\,dx =",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "x^5*ln(x)/5-x^5/5",
+      "why": "Integrate $x^4$ once more at the end. That gives another factor $\\frac{1}{5}$."
+     },
+     {
+      "expr": "x^5*ln(x)/5-x^6/30",
+      "why": "$v\\,du$ is $\\frac{x^5}{5} \\cdot \\frac{1}{x} = \\frac{x^4}{5}$. Simplify before you integrate."
+     },
+     {
+      "expr": "4x^3*ln(x)+x^3",
+      "why": "That is the derivative of $x^4\\ln x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-11",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\arcsin x\\,dx$ for $-1 \\lt x \\lt 1$. Include $+ C$.",
+   "why": {
+    "correct": "Take $u = \\arcsin x$ and $dv = dx$. Then $du = \\frac{1}{\\sqrt{1 - x^2}}\\,dx$ and $v = x$. What is left is $-\\int \\frac{x}{\\sqrt{1 - x^2}}\\,dx = \\sqrt{1 - x^2} + C$, by substitution."
+   },
+   "expr": {
+    "answer": "x*arcsin(x)+sqrt(1-x^2)",
+    "lhs": "\\int \\arcsin x\\,dx =",
+    "mode": "constant",
+    "domain": [
+     -0.9,
+     0.9
+    ],
+    "mistakes": [
+     {
+      "expr": "x*arcsin(x)-sqrt(1-x^2)",
+      "why": "Check the last integral: the derivative of $\\sqrt{1 - x^2}$ is $\\frac{-x}{\\sqrt{1 - x^2}}$."
+     },
+     {
+      "expr": "1/sqrt(1-x^2)",
+      "why": "That is the derivative of the arcsine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-12",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int x\\sec^2 x\\,dx$ for $-\\frac{\\pi}{2} \\lt x \\lt \\frac{\\pi}{2}$. Include $+ C$.",
+   "why": {
+    "correct": "Take $u = x$ and $dv = \\sec^2 x\\,dx$, so $v = \\tan x$. Then $x\\tan x - \\int \\tan x\\,dx = x\\tan x + \\ln(\\cos x) + C$."
+   },
+   "expr": {
+    "answer": "x*tan(x)+ln(cos(x))",
+    "lhs": "\\int x\\sec^2 x\\,dx =",
+    "mode": "constant",
+    "domain": [
+     -1.3,
+     1.3
+    ],
+    "mistakes": [
+     {
+      "expr": "x*tan(x)-ln(cos(x))",
+      "why": "$\\int \\tan x\\,dx = -\\ln|\\cos x| + C$, and it is subtracted."
+     },
+     {
+      "expr": "x^2*tan(x)/2",
+      "why": "Both factors were integrated. Use the formula $uv - \\int v\\,du$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-13",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int (x + 3)\\sin 2x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Take $u = x + 3$ and $dv = \\sin 2x\\,dx$, so $v = -\\frac{1}{2}\\cos 2x$. Then $-\\frac{1}{2}(x + 3)\\cos 2x + \\frac{1}{2}\\int \\cos 2x\\,dx$, and the last integral is $\\frac{1}{2}\\sin 2x$."
+   },
+   "expr": {
+    "answer": "-(x+3)cos(2x)/2+sin(2x)/4",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "-(x+3)cos(2x)/2+sin(2x)/2",
+      "why": "$\\int \\cos 2x\\,dx = \\frac{1}{2}\\sin 2x + C$. One factor $\\frac{1}{2}$ is missing."
+     },
+     {
+      "expr": "-(x+3)cos(2x)+sin(2x)",
+      "why": "The antiderivative of $\\sin 2x$ is $-\\frac{1}{2}\\cos 2x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-14",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_1^4 \\frac{\\ln x}{\\sqrt{x}}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "Take $u = \\ln x$ and $dv = x^{-1/2}\\,dx$, so $v = 2\\sqrt{x}$. Then $\\Big[2\\sqrt{x}\\ln x\\Big]_1^4 - \\int_1^4 \\frac{2}{\\sqrt{x}}\\,dx = 4\\ln 4 - \\Big[4\\sqrt{x}\\Big]_1^4 = 8\\ln 2 - 4 \\approx 1.55$."
+   },
+   "expr": {
+    "answer": "8ln(2)-4",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "8ln(2)-8",
+      "why": "The last bracket is $4 \\cdot 2 - 4 \\cdot 1 = 4$."
+     },
+     {
+      "expr": "8ln(2)",
+      "why": "That is the boundary term. The second integral is still to be subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-15",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int x^3e^{x^2}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Substitute first: $w = x^2$, $x\\,dx = \\frac{1}{2}dw$. This gives $\\frac{1}{2}\\int we^w\\,dw$. Now parts: $\\frac{1}{2}(we^w - e^w) + C = \\frac{1}{2}(x^2 - 1)e^{x^2} + C$."
+   },
+   "expr": {
+    "answer": "(x^2-1)e^(x^2)/2",
+    "lhs": "\\int x^3e^{x^2}\\,dx =",
+    "mode": "constant",
+    "domain": [
+     -1.5,
+     1.5
+    ],
+    "mistakes": [
+     {
+      "expr": "x^4*e^(x^2)/4",
+      "why": "You integrated only the power. The exponential contains $x$ too."
+     },
+     {
+      "expr": "(x^2-1)e^(x^2)",
+      "why": "$x\\,dx$ is $\\frac{1}{2}dw$. The factor $\\frac{1}{2}$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-16",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which integrals is a plain substitution enough, so that you do not need parts? Select all that apply.",
+   "options": [
+    "$\\int xe^{-x^2}\\,dx$",
+    "$\\int xe^{-x}\\,dx$",
+    "$\\int \\frac{(\\ln x)^3}{x}\\,dx$",
+    "$\\int x\\ln x\\,dx$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "First look for an inner function whose derivative is a factor.",
+    "options": [
+     "Right: with $w = -x^2$ the factor $x\\,dx$ becomes part of $dw$.",
+     "The derivative of $-x$ is a constant. The factor $x$ stays, so parts are needed.",
+     "Right: with $w = \\ln x$ it is $\\int w^3\\,dw$.",
+     "With $w = \\ln x$ you would need a factor $\\frac{1}{x}$. Here the factor is $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-17",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For $\\int xe^{5x}\\,dx$ a student takes $u = e^{5x}$ and $dv = x\\,dx$. What happens?",
+   "options": [
+    "The formula gives a wrong result",
+    "It works, and $\\int v\\,du$ is $\\int e^{5x}\\,dx$",
+    "It fails, since $x\\,dx$ has no antiderivative",
+    "True, but no help: the power of $x$ goes up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the new integral with the old one.",
+    "options": [
+     "The formula is right for each split.",
+     "That is what the other split leads to, up to a factor.",
+     "It has one: $\\frac{x^2}{2}$.",
+     "Right: $\\int v\\,du = \\frac{5}{2}\\int x^2e^{5x}\\,dx$ is harder than the start."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-18",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $\\int \\ln(x + 7)\\,dx$ somebody takes $dv = dx$ and $v = x + 7$, not $v = x$. Is that allowed?",
+   "options": [
+    "Yes, and the work gets shorter",
+    "No, $v$ has to be the antiderivative with constant 0",
+    "Yes, but the answer then belongs to a different integrand",
+    "No, because $x + 7$ is part of $u$ already"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You need $v' = 1$. All functions $x + k$ satisfy that.",
+    "options": [
+     "Right: $\\int v\\,du = \\int 1\\,dx = x$, so the answer is $(x + 7)\\ln(x + 7) - x + C$.",
+     "The constant cancels between $uv$ and $\\int v\\,du$.",
+     "Differentiate $(x + 7)\\ln(x + 7) - x$. You get $\\ln(x + 7)$.",
+     "A formula may appear in both places."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-by-parts-19",
+   "unit": "integration-techniques",
+   "topic": "integration-by-parts",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for the integral of x cos 3x.",
+   "why": {
+    "correct": "Check: the derivative is (1/3) sin 3x + x cos 3x − (1/3) sin 3x, and the first and last terms cancel."
+   },
+   "specific": {
+    "frame": "Take u = ___, because its derivative is simpler. Then dv = cos 3x dx and v = ___. The formula gives x · (1/3) sin 3x ___ the integral of (1/3) sin 3x dx. The result is (x/3) sin 3x + ___ + C.",
+    "slots": {
+     "a": {
+      "label": "u",
+      "options": [
+       "x",
+       "cos 3x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its derivatives stay sines and cosines. Differentiating x leaves 1."
+      }
+     },
+     "b": {
+      "label": "v",
+      "options": [
+       "(1/3) sin 3x",
+       "3 sin 3x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Differentiate this: it gives 9 cos 3x, which is too much."
+      }
+     },
+     "c": {
+      "label": "Sign",
+      "options": [
+       "minus",
+       "plus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The formula is uv minus the integral of v du."
+      }
+     },
+     "d": {
+      "label": "Last term",
+      "options": [
+       "(1/9) cos 3x",
+       "(1/3) cos 3x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The integral of sin 3x brings another factor 1/3."
+      }
+     }
+    },
+    "model": "Take u = x, because its derivative is simpler. Then dv = cos 3x dx and v = (1/3) sin 3x. The formula gives x · (1/3) sin 3x minus the integral of (1/3) sin 3x dx. The result is (x/3) sin 3x + (1/9) cos 3x + C."
+   }
+  }
+ ]
+}

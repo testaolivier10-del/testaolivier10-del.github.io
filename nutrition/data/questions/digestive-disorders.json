@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "digestive-disorders-s1": {
+   "kind": "quantitative",
+   "title": "How common are they?",
+   "text": "Estimates for the United States.",
+   "source": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK) and CDC, page dates in the table",
+   "table": {
+    "caption": "Four conditions in the United States",
+    "cols": [
+     "Condition",
+     "Estimate",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Lasting reflux (GERD)",
+      "About 20% of people",
+      "NIDDK, 2020"
+     ],
+     [
+      "Irritable bowel syndrome",
+      "About 12% of people",
+      "NIDDK, 2017"
+     ],
+     [
+      "Celiac disease",
+      "About 2 million people",
+      "NIDDK, 2020"
+     ],
+     [
+      "Inflammatory bowel disease",
+      "2.4 to 3.1 million people",
+      "CDC, 2024"
+     ]
+    ]
+   }
+  },
+  "digestive-disorders-s2": {
+   "kind": "quantitative",
+   "title": "Three adults, three patterns",
+   "text": "Each invented adult has had symptoms for months and has seen a doctor.",
+   "invented": true,
+   "table": {
+    "caption": "Findings for three adults (invented data for practice)",
+    "cols": [
+     "Adult",
+     "Main symptoms",
+     "What tests show"
+    ],
+    "rows": [
+     [
+      "Rosa, 34",
+      "Tiredness, bloating, loose stools",
+      "Low iron, flattened villi, blood test positive for celiac disease"
+     ],
+     [
+      "Ken, 27",
+      "Bloody diarrhea, fever, weight loss",
+      "Inflamed, sore lining along the colon and rectum"
+     ],
+     [
+      "Amara, 22",
+      "Belly pain before exams, bowel habits that vary",
+      "No damage, normal blood tests"
+     ]
+    ]
+   }
+  },
+  "digestive-disorders-s3": {
+   "kind": "quantitative",
+   "title": "Ulcers before and after treatment",
+   "text": "Two groups of patients had duodenal ulcers and were infected with <i>H. pylori</i>. Their ulcers were healed with one of two treatments, and they were followed for a year.",
+   "invented": true,
+   "table": {
+    "caption": "Return of ulcers (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Patients",
+     "Ulcer came back within a year"
+    ],
+    "rows": [
+     [
+      "Acid blocker",
+      "80",
+      "52"
+     ],
+     [
+      "Acid blocker and antibiotics",
+      "80",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-digestive-disorders-1",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets off the damage in celiac disease?",
+   "options": [
+    "Sugar in milk",
+    "Too much stomach acid",
+    "Gluten from wheat, barley or rye",
+    "Fiber from beans and lentils"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The trigger is a group of proteins, and the damage is done by the person's own immune system.",
+    "options": [
+     "Trouble with milk sugar is a different condition.",
+     "Acid plays a part in reflux and ulcers.",
+     "Right: the immune system reacts to it and the villi are damaged.",
+     "Fiber can cause gas, but not this damage."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-2",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The United States has about 340 million people. What percent of them have celiac disease by this estimate?",
+   "stimulus": "digestive-disorders-s1",
+   "why": {
+    "correct": "$\\frac{2}{340} \\times 100 = 0.6\\%$, or about 1 person in 170."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2,
+      340
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        340
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        340,
+        2
+       ]
+      },
+      "why": "That is one person in how many. The question asks for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-3",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a town of 25,000 people that matches the national estimate, about how many have irritable bowel syndrome?",
+   "stimulus": "digestive-disorders-s1",
+   "why": {
+    "correct": "$0.12 \\times 25{,}000 = 3{,}000$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25000,
+      0.12
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25000,
+        0.2
+       ]
+      },
+      "why": "20% is the estimate for lasting reflux."
+     },
+     {
+      "value": 300000,
+      "why": "12% is 0.12, not 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-4",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "NIDDK says that many people with celiac disease do not know they have it. What does that mean for the figure in the table?",
+   "stimulus": "digestive-disorders-s1",
+   "options": [
+    "The figure counts a large number of healthy people by mistake",
+    "Counting known diagnoses alone would give a lower number",
+    "The disease has become less common since 2020",
+    "The figure counts people who avoid gluten by choice"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always ask how a number was found: by diagnoses, by testing, or by asking people.",
+    "options": [
+     "Missed cases would not add healthy people.",
+     "Right: so estimates rest on testing samples of people.",
+     "Missed diagnoses do not show a change over time.",
+     "Avoiding gluten is not the same as having the disease."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-5",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which condition fits Amara best?",
+   "stimulus": "digestive-disorders-s2",
+   "options": [
+    "Irritable bowel syndrome",
+    "Ulcerative colitis",
+    "Celiac disease",
+    "Diverticulitis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Real symptoms without visible damage are typical of this condition. It involves the way gut and brain signal to each other.",
+    "options": [
+     "Right: pain with changing bowel habits and no visible damage.",
+     "That would show an inflamed colon.",
+     "Her villi and blood tests would not be normal.",
+     "This is inflammation of pouches in the colon, usually later in life."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-6",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Rosa have low iron although her meals contain enough of it?",
+   "stimulus": "digestive-disorders-s2",
+   "options": [
+    "Her stomach makes too much acid",
+    "Gluten contains a substance that destroys iron",
+    "Her colon takes back too much water",
+    "The damaged villi in her duodenum absorb less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Low iron without another cause is a common first clue to celiac disease in adults.",
+    "options": [
+     "Acid helps iron absorption, and the test did not show excess acid.",
+     "The damage is to the lining, not to the iron.",
+     "Water in the colon has little to do with iron.",
+     "Right: iron is taken in there, and the surface is much smaller."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-7",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ken's disease affects only the colon. Which problem is he most likely to have?",
+   "stimulus": "digestive-disorders-s2",
+   "options": [
+    "Too little of the sugars and amino acids from food",
+    "Poor digestion of starch by saliva",
+    "Loss of water, blood and iron in loose stools",
+    "Too little bile from the liver"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Place the disease on the map of the gut first. Then ask what that part does.",
+    "options": [
+     "Those are taken in by the small intestine.",
+     "The mouth is not affected.",
+     "Right: the colon takes back water, and an inflamed lining bleeds.",
+     "The liver is not affected."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-8",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the main treatment for Rosa?",
+   "stimulus": "digestive-disorders-s2",
+   "options": [
+    "Antibiotics for two weeks",
+    "A strict diet without gluten, for life",
+    "An operation that removes the damaged part",
+    "Medicine that blocks stomach acid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remove the trigger and the damage can heal. That takes months to years in adults.",
+    "options": [
+     "No germ causes celiac disease.",
+     "Right: without the trigger, the villi can recover.",
+     "The lining heals without surgery in most people.",
+     "Acid is not the cause of the damage."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-9",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of ulcers came back after the acid blocker alone?",
+   "stimulus": "digestive-disorders-s3",
+   "why": {
+    "correct": "$\\frac{52}{80} \\times 100 = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      52,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        28,
+        80
+       ]
+      },
+      "why": "That is the share that stayed healed."
+     },
+     {
+      "value": 52,
+      "why": "That is the number of patients. Divide by 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-10",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did adding antibiotics make such a difference?",
+   "stimulus": "digestive-disorders-s3",
+   "options": [
+    "They removed the cause of the ulcers",
+    "They neutralized the acid better than the blocker did",
+    "They stopped the patients from eating spicy food",
+    "They made the stomach empty more slowly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lowering acid lets a sore heal. Removing the germ keeps it from coming back.",
+    "options": [
+     "Right: with the bacteria gone, the lining can protect itself again.",
+     "Antibiotics do not act on acid.",
+     "Spicy food does not cause ulcers.",
+     "That is not what these medicines do here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-11",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For every 100 patients, how many fewer had a return of the ulcer when antibiotics were added?",
+   "stimulus": "digestive-disorders-s3",
+   "why": {
+    "correct": "$65 - 7.5 = 57.5$ fewer for every 100 patients."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        52,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        6,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the difference among 80 patients. Turn it into a number for 100."
+     },
+     {
+      "value": 65,
+      "why": "That is the rate for the acid blocker. Subtract the rate of the other group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-12",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the United States a food labeled gluten-free must have less than 20 mg of gluten per kg. How many mg at most does a 45 g slice of such bread hold?",
+   "why": {
+    "correct": "45 g is 0.045 kg. $20 \\times 0.045 = 0.9$ mg. A slice of wheat bread has a few thousand mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      0.045
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        45
+       ]
+      },
+      "why": "The limit is per kilogram. Turn 45 g into 0.045 kg first."
+     },
+     {
+      "value": 20,
+      "why": "That is the limit for a whole kilogram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-13",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An adult with ulcerative colitis loses 6 mL of blood a day in the stool. Each mL of blood holds 0.5 mg of iron. The adult absorbs 1.8 mg of iron a day from food. By how many mg a day do losses through bleeding exceed the iron absorbed?",
+   "why": {
+    "correct": "Lost: $6 \\times 0.5 = 3.0$ mg. $3.0 - 1.8 = 1.2$ mg a day more goes out than comes in. Even slow bleeding can empty the iron stores."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        0.5
+       ]
+      },
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.0,
+      "why": "That is the iron lost. Subtract what is absorbed."
+     },
+     {
+      "value": 4.8,
+      "why": "That adds the two. One goes out and the other comes in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-14",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell two similar names apart.",
+   "why": {
+    "correct": "IBS and IBD differ by one letter and by a great deal in the gut."
+   },
+   "specific": {
+    "frame": "Irritable bowel syndrome shows ___ in the gut wall. Inflammatory bowel disease shows ___. Diverticulosis means ___ in the wall of the colon.",
+    "slots": {
+     "a": {
+      "label": "In the syndrome",
+      "options": [
+       "no visible damage",
+       "flattened villi"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is celiac disease."
+      }
+     },
+     "b": {
+      "label": "In the disease",
+      "options": [
+       "inflammation and sores",
+       "no visible damage"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits the syndrome, not the disease."
+      }
+     },
+     "c": {
+      "label": "In the colon",
+      "options": [
+       "small pouches",
+       "a sore from acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be a peptic ulcer, in the stomach or duodenum."
+      }
+     }
+    },
+    "model": "Irritable bowel syndrome shows no visible damage in the gut wall. Inflammatory bowel disease shows inflammation and sores. Diverticulosis means small pouches in the wall of the colon."
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-15",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man with bloating wants to know if he has celiac disease. He plans to stop eating gluten first and get tested in three months. What is the problem?",
+   "options": [
+    "Three months without gluten is dangerous for adults",
+    "The test works in children but not in adults",
+    "Celiac disease has no blood test",
+    "The tests can turn normal without gluten"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tests come first, while the person still eats gluten. This is a question for a doctor.",
+    "options": [
+     "People can live well without gluten.",
+     "It works in adults too.",
+     "It has one, usually followed by a look at the lining.",
+     "Right: they look for the reaction to gluten, which fades without it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-16",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are common causes of peptic ulcers? Select all that apply.",
+   "options": [
+    "Infection with <i>H. pylori</i>",
+    "Spicy food",
+    "Frequent use of pain medicines such as ibuprofen",
+    "A single stressful day"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "For most of the 20th century ulcers were blamed on stress and food. Barry Marshall and Robin Warren showed the role of the bacterium and shared a Nobel Prize in 2005.",
+    "options": [
+     "Right: this bacterium weakens the protective lining.",
+     "Not right: it can sting a sore but does not cause one.",
+     "Right: they lower the lining's own protection.",
+     "Not right: ordinary stress has not been shown to be a cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-digestive-disorders-17",
+   "unit": "digestion-absorption",
+   "topic": "digestive-disorders",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which statements about pouches in the colon are right? Select all that apply.",
+   "options": [
+    "Most people who have them get very ill",
+    "They become more common with age",
+    "Nuts and popcorn have been shown to cause them to inflame",
+    "They form in the stomach from too much acid"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The pouches are common. The illness is not.",
+    "options": [
+     "Not right: fewer than 5% develop inflammation (NIDDK, 2021).",
+     "Right: more than 30% of US adults have them at 50 to 59, and more than 70% after 80.",
+     "Not right: studies have not found this.",
+     "Not right: they bulge out of the wall of the colon."
+    ]
+   }
+  }
+ ]
+}

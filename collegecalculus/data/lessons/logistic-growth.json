@@ -1,0 +1,71 @@
+{
+ "topic": "logistic-growth",
+ "hook": "Beavers come into an empty valley. In the first years they have everything: trees, water, space. Their number grows by a fixed percent, like money in a bank. But soon the good places are taken. The growth gets weaker, and in the end births and deaths balance. How do you put a ceiling into an equation?",
+ "prereq": [
+  {
+   "q": "What are the equilibrium solutions of $y' = y(6 - y)$?",
+   "options": [
+    "0 and 6",
+    "6",
+    "0 and −6"
+   ],
+   "correct": 0,
+   "why": "Set each factor equal to 0.",
+   "review": "slope-fields"
+  },
+  {
+   "q": "Split $\\frac{4}{y(4 - y)}$ into simple fractions.",
+   "options": [
+    "$\\frac{1}{y} + \\frac{1}{4 - y}$",
+    "$\\frac{4}{y} + \\frac{4}{4 - y}$",
+    "$\\frac{1}{y} - \\frac{1}{4 - y}$"
+   ],
+   "correct": 0,
+   "why": "Put them on one denominator: $\\frac{4 - y + y}{y(4 - y)}$.",
+   "review": "partial-fractions-linear"
+  }
+ ],
+ "figure": {
+  "figure": "logistic-growth-beavers",
+  "caption": "Few beavers grow slowly, since there are few parents. Many beavers grow slowly, since there is little space. In the middle it goes fastest."
+ },
+ "chain": [
+  {
+   "cause": "The population is small",
+   "effect": "the growth is nearly exponential"
+  },
+  {
+   "cause": "Space gets short",
+   "effect": "the growth per animal falls"
+  },
+  {
+   "cause": "Half of the capacity is reached",
+   "effect": "the growth rate is at its largest"
+  },
+  {
+   "cause": "The size comes close to K",
+   "effect": "growth fades out, and the curve levels off"
+  }
+ ],
+ "ideas": [
+  "Logistic equation: $P' = rP\\left(1 - \\frac{P}{K}\\right)$. Some books write $kP(K - P)$ with $k = \\frac{r}{K}$.",
+  "Solution: $P = \\frac{K}{1 + Ae^{-rt}}$ with $A = \\frac{K - P_0}{P_0}$.",
+  "Fastest growth at $P = \\frac{K}{2}$, with the rate $\\frac{rK}{4}$.",
+  "$K$ is stable, 0 is unstable."
+ ],
+ "misconception": {
+  "wrong": "A logistic population grows fastest at the start, when there is plenty of space.",
+  "right": "Growth per animal is largest then. But there are few animals, so the total growth is small. The total is largest at half of the capacity."
+ },
+ "check": [
+  "ccl-logistic-growth-9",
+  "ccl-logistic-growth-1",
+  "ccl-logistic-growth-2",
+  "ccl-logistic-growth-3",
+  "ccl-logistic-growth-4",
+  "ccl-logistic-growth-10",
+  "ccl-logistic-growth-11",
+  "ccl-logistic-growth-15"
+ ],
+ "summary": "The logistic equation adds a brake to exponential growth: a factor that fades from 1 to 0 as the population comes close to the carrying capacity K. Its solutions are S-shaped curves that approach K. The growth is fastest at half of K. Partial fractions give the formula, and with a harvest the equation shows how much you can take each year."
+}
