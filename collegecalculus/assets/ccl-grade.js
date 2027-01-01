@@ -59,7 +59,8 @@
     if(fr){
       var top = parseFloat(fr[2].replace(/,/g, '')), bot = parseFloat(fr[3].replace(/,/g, ''));
       // "3/4 * 1/2" is a setup, not an answer.
-      if(!bot || /[0-9*+=\/^]/.test(fr[4])) return null;
+      // The 2 in "32/5 m/s^2" belongs to the unit.
+      if(!bot || /[0-9*+=^]|^\//.test(fr[4].replace(/([A-Za-z°])(?:\^|\*\*)?-?[0-9]+/g, '$1')) || /\/\s*[0-9]/.test(fr[4])) return null;
       return { value: (fr[1] === '-' ? -1 : 1) * top / bot, unit: fr[4].trim().replace(/^of\s+(?:the\s+)?/i, ''), scale: null, digits: fr[2], frac: true };
     }
     var m = NUM_RE.exec(s);
@@ -185,10 +186,13 @@
     return sig >= 2 && Math.abs(v - A) <= 0.5 * Math.pow(10, -dec) * Math.abs(shown ? v / shown : 1) + 1e-12;
   }
 
+  var EXACT = /π|√|(?:pi|sqrt|cbrt|ln|log|exp|sinh?|cosh?|tanh?)(?![a-z])|(?:^|[^a-z])e(?:\^|$)/i;
   function numeric(N, typed){
     N = N || {};
     var raw = typed && typeof typed === 'object' ? typed.value : typed;
     var p = readNumber(raw), prob = isProb(N);
+    // 54π or 2√3 is not the number 54 or 2: ask for the decimal, never mark it wrong.
+    if(EXACT.test(String(raw || ''))) return { valid: false, correct: false, score: 0, notes: ['This box takes a plain number. Work out the decimal and type that, such as 9.42 for 3π.'] };
     if(!p) return { valid: false, correct: false, score: 0, notes: [/[*×+^]|\d\s*\/\s*\d.*\//.test(String(raw || '')) ? 'Work it out first, then type one number, such as 3/8 or 0.375.' : prob ? 'Type a fraction, a decimal or a percent, such as 3/8, 0.375 or 37.5%.' : 'Type a number, such as 128 or 3.84.'] };
     var unitTyped = typed && typeof typed === 'object' && typed.unit != null && String(typed.unit).trim() ? String(typed.unit).trim() : p.unit;
     var A = +N.answer, tol = tolerance(N), notes = [], mistake = null;
@@ -215,7 +219,8 @@
     }
     if(!parts.value){
       (N.mistakes || []).some(function(mk){
-        if(near(p.value, +mk.value, Math.max(tol, tolerance({ answer: mk.value, places: N.places, tol: mk.tol, rel: mk.rel }))) && (!mk.unit || !unitTyped || unitIs(unitTyped, [mk.unit]))){ mistake = mk; return true; }
+        // 0.944 for 0.9436 is rounding, not the mistake 0.94.
+        if(Math.abs(p.value - mk.value) <= Math.abs(p.value - A) && near(p.value, +mk.value, Math.max(tol, tolerance({ answer: mk.value, places: N.places, tol: mk.tol, rel: mk.rel }))) && (!mk.unit || !unitTyped || unitIs(unitTyped, [mk.unit]))){ mistake = mk; return true; }
         return false;
       });
       var v = p.value;

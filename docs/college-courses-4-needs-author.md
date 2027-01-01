@@ -137,7 +137,7 @@ Doubts for a person, one line each.
 - Nutrition 15.5: FDA proposed new nutrient levels for infant formula in October 2026, and two powdered brands were recalled for infant botulism (2025, 2026). Check both on the day of launch.
 - Nutrition 16.2: USDA proposed new school meal rules in December 2026 (comments until January 4, 2027). Check on the day of launch.
 - Nutrition 16.6 (food and medicines): a pharmacist should read it once. Facts still from memory in chapters 15 and 16 are listed in the two accuracy reports.
-- Calculus, typed answers: `√x e^x` without brackets is read as √(x·e^x), so a right answer typed that way is marked wrong (the preview shows it; 5.3 item 12 has a note). Should `√` stop after one number or letter? One change in `ccl-cas.js` for all chapters.
+- Settled 2027-01-01: Calculus, typed answers: `√x e^x` without brackets is no longer marked wrong: the box asks for brackets around what is under the root (`√2`, `√x` alone and `√(2x)` work). Tried through `CclCas.grade`.
 - Nutrition 12.2 (calcium): the page gives the 2018 advice of the US Preventive Services Task Force on calcium and vitamin D pills. Check whether a final new version (draft on falls and fractures) has replaced it.
-- Calculus, typed answers: `cos √x` and `ln √x` without brackets are sent back with "A function needs something to act on", though 10.8 prints sin √x that way; and 3.14159 passes as the exact value π. Two small changes in `ccl-cas.js`.
-- Calculus, typed answers: `∛` is on many phone keyboards and is refused with a message, while `√` works. Should `ccl-cas.js` read it as `cbrt`?
+- Settled 2027-01-01: Calculus, typed answers: `cos √x` and `ln √x` are read right, and 3.14159 for π gets "Type the exact value". Tried through `CclCas.grade`.
+- Settled 2027-01-01: Calculus, typed answers: `∛x` is read as `cbrt(x)`. Tried through `CclCas.grade`.

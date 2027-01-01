@@ -64,9 +64,14 @@
         var run = /^[A-Za-z]+/.exec(s.slice(i))[0], j = 0;
         while(j < run.length){
           var rest = run.slice(j), hit = null, low = rest.charAt(0).toLowerCase() + rest.slice(1);
-          for(var k = 0; k < names.length && !hit; k++) if(rest.indexOf(names[k].name) === 0) hit = names[k];
           // A phone capitalizes the first letter (X^2, Sin(x)); a small c is the constant C.
-          for(k = 0; k < names.length && !hit; k++) if(low.indexOf(names[k].name) === 0 || rest.charAt(0) === 'c' && names[k].name === 'C') hit = names[k];
+          // The longest name wins (Cos is cos, not C times os); at one length, the letter as typed.
+          for(var k = 0; k < names.length; k++){
+            if(hit && names[k].name.length < hit.name.length) break;
+            if(rest.indexOf(names[k].name) === 0){ hit = names[k]; break; }
+            if(!hit && low.indexOf(names[k].name) === 0) hit = names[k];
+          }
+          for(k = 0; k < names.length && !hit; k++) if(rest.charAt(0) === 'c' && names[k].name === 'C') hit = names[k];
           if(!hit) throw new ExprError('"' + rest.charAt(0) + '" is not a variable or function here.' + (names.vars.length ? ' Use ' + names.vars.join(', ') + '.' : ''), i + j);
           out.push({ t: hit.kind, v: hit.name, at: i + j }); j += hit.name.length;
         }
@@ -428,6 +433,8 @@
     if(!res.valid) return { valid: false, correct: false, score: 0, error: res.error };
     // h² is stored as h^(2): those brackets are ours, not the student's.
     var plain = normalize(typed).replace(/\s/g, '').replace(/\^\((-?\d+)\)/g, '^$1');
+    // (2a + h): brackets around the whole answer are no unfinished work.
+    if(/^\([^()]*\)$/.test(plain)) plain = plain.slice(1, -1);
     var left = (E.forbid || []).filter(function(f){ return plain.indexOf(f) > -1; })[0];
     if(left && res.equal) return { valid: false, correct: false, score: 0, error: 'That still has ' + (left === '(' ? 'brackets' : '"' + left + '"') + ' in it. Simplify it further.' };
     var notes = [], mistake = null, correct = !!res.equal;
@@ -437,6 +444,14 @@
     if(!correct && !notes.length && /log(?!\s*_)/i.test(String(typed))){
       var asLn = compare(String(typed).replace(/log(?!\s*_)/gi, 'ln'), E.answer, opts);
       if(asLn.valid && asLn.equal && (!needC || asLn.hasC)){ correct = true; notes.push('Your log was read as the natural logarithm, ln, as many books write it.'); }
+    }
+    // e^2x for e^(2x), x^1/3 for x^(1/3): right with the brackets, so ask for them.
+    if(!correct && !notes.length){
+      var bracketed = normalize(typed).replace(/\^\s*(-?\d*\.?\d*(?:\/\d+|[a-zA-Z](?![a-zA-Z(])))/g, '^($1)');
+      if(bracketed !== normalize(typed)){
+        var asPow = compare(bracketed, E.answer, opts);
+        if(asPow.valid && asPow.equal) return { valid: false, correct: false, score: 0, error: 'Put brackets around the whole power, such as e^(2x) or x^(1/3). Without them only the first number is in the power.' };
+      }
     }
     var kt = parse(String(E.answer), { vars: vars }), fixed = vars.every(function(v){ return !uses(kt, v); });
     // A long decimal (3.14159 for pi) is still rounded.
