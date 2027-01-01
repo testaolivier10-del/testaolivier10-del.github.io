@@ -3,10 +3,10 @@
   "attitudes-dissonance-s1": {
    "kind": "quantitative",
    "title": "The dull hour",
-   "text": "In 1959 Leon Festinger and Merrill Carlsmith had students do a very boring task for an hour. Some were then paid to tell the next person that it had been fun. Later everyone rated how enjoyable the task had really been. The numbers here are invented and follow the pattern that they reported.",
-   "invented": true,
+   "text": "In 1959 Leon Festinger and Merrill Carlsmith had students do a very boring task for an hour. Some were then paid to tell the next person that it had been fun. Later everyone rated how enjoyable the task had really been. These are the averages that they reported, with 20 students in each group.",
+   "source": "Festinger and Carlsmith, Journal of Abnormal and Social Psychology, 1959, table 1",
    "table": {
-    "caption": "How enjoyable was the task? (invented data for practice)",
+    "caption": "How enjoyable was the task?",
     "cols": [
      "Group",
      "Average rating (−5 to +5)"
@@ -14,15 +14,15 @@
     "rows": [
      [
       "Did not have to tell the story",
-      "−0.6"
+      "−0.45"
      ],
      [
       "Paid 1 dollar for the story",
-      "+1.2"
+      "+1.35"
      ],
      [
       "Paid 20 dollars for the story",
-      "−0.1"
+      "−0.05"
      ]
     ]
    }
@@ -74,26 +74,26 @@
    "q": "By how many points did the 1 dollar group rate the task higher than the 20 dollar group?",
    "stimulus": "attitudes-dissonance-s1",
    "why": {
-    "correct": "$1.2 - (-0.1) = 1.3$ points."
+    "correct": "$1.35 - (-0.05) = 1.40$ points."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      1.2,
-      -0.1
+      1.35,
+      -0.05
      ]
     },
     "prob": false,
     "tol": 0.02,
     "mistakes": [
      {
-      "value": 1.1,
-      "why": "You subtracted 0.1 as if it were positive. The 20 dollar group is below zero, so the gap is larger."
+      "value": 1.3,
+      "why": "You subtracted 0.05 as if it were positive. The 20 dollar group is below zero, so the gap is larger."
      },
      {
       "value": 1.8,
-      "why": "That is the gap to the group that told no story, $1.2 - (-0.6)$."
+      "why": "That is the gap to the group that told no story, $1.35 - (-0.45)$."
      }
     ]
    }
