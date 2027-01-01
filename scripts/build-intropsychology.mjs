@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['ips-toc.js', 'ips-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College introductory psychology from how psychologists test a claim to how therapy works: free notes, step by step lessons, and practice problems built on studies and everyday situations.';
+    const desc = 'College introductory psychology from how psychologists test a claim to how therapy works: free notes, lessons, and practice built on real studies.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),

@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['dvp-toc.js', 'dvp-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College developmental psychology from the first cell to the end of life: free notes, step by step lessons, and practice problems with cases, studies and data by age.';
+    const desc = 'College developmental psychology from the first cell to the end of life: free notes, step by step lessons, and practice with cases and studies.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),

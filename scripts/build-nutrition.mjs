@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['ntr-toc.js', 'ntr-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College nutrition from reading a label to following a nutrient through the body: free notes, step by step lessons, and practice problems with labels, calculations and studies.';
+    const desc = 'College nutrition from reading a label to following a nutrient through the body: free notes, step by step lessons, and practice with labels and studies.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),

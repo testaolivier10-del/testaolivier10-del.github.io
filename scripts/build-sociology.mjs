@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['sgy-toc.js', 'sgy-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College sociology from the sociological imagination to social movements: free notes, step by step lessons, and practice problems with studies, tables and real situations.';
+    const desc = 'College sociology from the sociological imagination to social movements: free notes, step by step lessons, and practice with real studies.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),
