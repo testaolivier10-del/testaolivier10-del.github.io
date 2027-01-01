@@ -29,7 +29,7 @@
 - Numbers cut to words: 9.1 growth hormone, brain energy, fibers; 9.2 Kellogg, coordination disorder; 9.3 new foods, bed-wetting, window guards; 10.5 Montessori; 11.1 Gunderson; 11.2 Kidd, Mischel's 35; 11.7 peer entry; 12.3 Flavell; 12.7 heritability of ADHD.
 
 ## Still open
-- Study results and dates in the "from general knowledge" lists of the accuracy reports that are not named above were judged right and not opened (for example Thomas and Chess, Kagan, Chen, Wimmer and Perner, Hyde, Lansford, Chi, Kohlberg, Snarey, Coie, Icenogle, Eccles). No key rests on them.
+- Study results and dates in the "from general knowledge" lists of the accuracy reports that are not named above were judged right and not opened (for example Thomas and Chess, Kagan, Chen, Wimmer and Perner, Hyde, Lansford, Chi, Kohlberg, Snarey, Coie, Icenogle, Eccles). No data table in the questions rests on them, but a few right answers do name such a finding (8.2: heritability of temperament 20% to 60%; 10.6: of autism about 80%).
 - The CDC page on vaccines and autism (10.6) was not opened by me; the second reader read it on December 30. Look at it on the day of launch.
 - Lookalikes: one search (10, the preschool lottery problem), titles only, no match. The authors searched the other written problems by title. Data sets were not searched.
 
