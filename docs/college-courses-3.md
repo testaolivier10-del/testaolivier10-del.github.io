@@ -74,6 +74,7 @@ rests on had a second one. Reports: `docs/college-courses-3-reviews/<key>-*-sour
 - Not done: most practice data sets were never searched for lookalikes; about half of the problem searches were judged by title; NCBI pages mostly
   refused; many smaller facts rest on Wikipedia or an abstract. Each report lists its own.
 - For a person: `docs/college-courses-3-needs-author.md`.
+- 2027-01-01: the points in that file are settled or softened, health first; what stays open there is comparing problems with textbooks behind a login.
 
 **Tools (2026-12-31):** 34 built, each reviewed by someone who did not build it, all PASS: General Biology 7, Biostatistics 6, Human Physiology 7,
 Ecology 7, Immunology 7. Plans, evidence and what was dropped: `docs/college-courses-3-tools/<key>.md`; brief for more: `docs/college-courses-3-tools.md`.
