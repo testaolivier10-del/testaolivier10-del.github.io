@@ -88,3 +88,14 @@ Nobody used a real phone, a screen reader or a student.
 2. Launch, on his word only: merge main first (`git fetch --unshallow origin main`), then what `scripts/trial-college-3.sh` does on the branch
    itself, `BROWSER=1 scripts/ci-local.sh`, the database migration, Polar products, `premium.js`, live flags
    ("Launch record" in `docs/college-science-courses.md`). All five are on the sitemap hold list. These five merge before `claude/college-courses-4`.
+
+## Launch record (2027-01-01)
+
+- Olivier, 2027-01-01 10:17 CT: "Yea do everything and make it alll live when it's ready". PR #319, merged that day.
+- Migration `2026-12j-college-three.sql` applied to the live database as `2026_12j_college_three`.
+- The flagged science points were settled the same day (`docs/college-courses-3-needs-author.md`). Ten drawings had labels moved.
+- Everything in these courses is open to everyone until their Polar products exist (`onSale: false` in `assets/premium.js`);
+  then: 20 products ($29 semester, $49 year, as the other college courses), ids in `LIVE_PRODUCTS`, `onSale` lines out.
+- Out of the sitemap (`scripts/sitemap-hold.json`) and the ChatGPT app. Owner passes given to Olivier's account.
+- Not done: no clinician, dietitian or pediatrician has read the health pages; lookalike searches for written problems
+  went by title; no test on a real phone, with a screen reader or with a student.

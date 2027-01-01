@@ -44,3 +44,15 @@ About ten authors at a time (two cores). The lead alone changes the topic lists,
 3. Trial build and browser pass: done 2026-12-30 (`scripts/trial-college-4.sh`); run again after any change. Share images: at launch (`scripts/build-og-images.mjs`).
 4. Tools: done 2026-12-30. Open: no real phone, screen reader or student has tried them; `tool-studio.css` still hides Check in a scroll box under 1000 px in tools that do not override it (live courses too).
 5. Olivier looks. Launch on his word only.
+
+## Launch record (2027-01-01)
+
+- Same go-ahead as the five before. PR #320, merged after #319.
+- Migration `2027-01a-college-four.sql` applied to the live database as `2027_01a_college_four`.
+- These courses took the site past Cloudflare's 20,000 file limit, so a second static Worker (`levlprep-more`) holds the
+  free-response and sheet pages: `docs/premium-vault.md`, "File limit".
+- Everything in these courses is open to everyone until their Polar products exist (`onSale: false` in `assets/premium.js`);
+  then: 20 products ($29 semester, $49 year, as the other college courses), ids in `LIVE_PRODUCTS`, `onSale` lines out.
+- Out of the sitemap (`scripts/sitemap-hold.json`) and the ChatGPT app. Owner passes given to Olivier's account.
+- Not done: no clinician, dietitian or pediatrician has read the health pages; lookalike searches for written problems
+  went by title; no test on a real phone, with a screen reader or with a student.
