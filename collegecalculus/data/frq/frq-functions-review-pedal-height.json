@@ -2,7 +2,7 @@
  "id": "frq-functions-review-pedal-height",
  "type": "problem",
  "points": 9,
- "title": "The height of a pedal",
+ "title": "A sculpture that breathes",
  "units": [
   "functions-review"
  ],
@@ -18,27 +18,27 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "A bicycle on a stand",
+  "title": "Air in, air out",
   "invented": true,
-  "text": "A bicycle stands on a repair stand while someone turns the pedals at a steady speed. At $t = 0$ seconds the left pedal is at its lowest point. Let $h(t)$ be its height above the floor in centimeters.",
+  "text": "A fan blows air into a cloth sculpture in a museum hall and lets it out again, over and over. Its width $w(t)$, in meters after $t$ seconds, follows a cosine wave. At $t = 0$ the sculpture is at its widest.",
   "table": {
-   "caption": "The bicycle (invented data for practice)",
+   "caption": "The sculpture (invented data for practice)",
    "cols": [
     "Quantity",
     "Value"
    ],
    "rows": [
     [
-     "Height of the axle that carries the cranks",
-     "28 cm"
+     "Greatest width",
+     "3.0 m"
     ],
     [
-     "Length of a crank",
-     "17 cm"
+     "Smallest width",
+     "1.4 m"
     ],
     [
-     "Speed",
-     "50 turns per minute"
+     "Time for one breath, from widest to widest",
+     "16 s"
     ]
    ]
   }
@@ -47,63 +47,48 @@
   {
    "label": "a",
    "points": 2,
-   "prompt": "Give the amplitude and the period of $h$, with units.",
+   "prompt": "Find the middle value and the amplitude of $w$, and write a formula for $w(t)$. Use radians.",
    "rubric": [
     {
-     "point": "The amplitude is 17 cm.",
+     "point": "The middle value is 2.2 m and the amplitude is 0.8 m.",
      "accept": [
-      "17 centimeters"
+      "half the sum and half the difference of 3.0 and 1.4"
      ]
     },
     {
-     "point": "The period is 1.2 s.",
+     "point": "$w(t) = 2.2 + 0.8\\cos\\frac{\\pi t}{8}$.",
      "accept": [
-      "60 seconds divided by 50 turns"
-     ]
-    }
-   ],
-   "sample": "The pedal moves 17 cm above and below the axle, so the amplitude is 17 cm. Fifty turns take 60 s, so one turn takes 1.2 s. That is the period."
-  },
-  {
-   "label": "b",
-   "points": 2,
-   "prompt": "Write a formula for $h(t)$. Use radians.",
-   "rubric": [
-    {
-     "point": "Uses the middle value 28 and the number $\\frac{2\\pi}{1.2} = \\frac{5\\pi}{3}$ inside.",
-     "accept": [
-      "any wave with middle 28 and period 1.2"
-     ]
-    },
-    {
-     "point": "The wave starts at its lowest point, 11 cm.",
-     "accept": [
-      "$28 - 17\\cos\\frac{5\\pi t}{3}$",
       "an equal form with a shifted sine"
      ]
     }
    ],
-   "sample": "The middle is 28 and $B = \\frac{2\\pi}{1.2} = \\frac{5\\pi}{3}$. The pedal starts at the lowest point, so $h(t) = 28 - 17\\cos\\frac{5\\pi t}{3}$. Check: $h(0) = 11$ and $h(0.6) = 45$."
+   "sample": "The middle value is $\\frac{3.0 + 1.4}{2} = 2.2$ m and the amplitude is $\\frac{3.0 - 1.4}{2} = 0.8$ m. The period is 16 s, so $B = \\frac{2\\pi}{16} = \\frac{\\pi}{8}$. The wave starts at its highest value, so $w(t) = 2.2 + 0.8\\cos\\frac{\\pi t}{8}$. Check: $w(0) = 3.0$ and $w(8) = 1.4$."
   },
   {
-   "label": "c",
-   "points": 2,
-   "prompt": "When is the pedal first 34 cm above the floor? Give the time to three decimals.",
+   "label": "b",
+   "points": 3,
+   "prompt": "Visitors may walk past the sculpture only while it is narrower than 2 m. For how many seconds of each breath is the way open? Give the time to two decimals.",
    "rubric": [
     {
-     "point": "Reaches $\\cos\\frac{5\\pi t}{3} = -\\frac{6}{17}$.",
+     "point": "Reaches $\\cos\\frac{\\pi t}{8} = -\\frac{1}{4}$.",
      "accept": [
       "an equal equation"
      ]
     },
     {
-     "point": "$t = \\frac{3}{5\\pi}\\arccos\\left(-\\frac{6}{17}\\right) \\approx 0.369$ s.",
+     "point": "Finds both times in one breath: $t \\approx 4.64$ and $t \\approx 11.36$.",
      "accept": [
-      "0.37 s with the exact form shown"
+      "the first time, and the symmetry about $t = 8$"
+     ]
+    },
+    {
+     "point": "The way is open for about 6.71 s.",
+     "accept": [
+      "$\\frac{16}{\\pi}\\arccos\\frac{1}{4}$"
      ]
     }
    ],
-   "sample": "$28 - 17\\cos\\frac{5\\pi t}{3} = 34$ gives $\\cos\\frac{5\\pi t}{3} = -\\frac{6}{17}$. So $\\frac{5\\pi t}{3} = \\arccos\\left(-\\frac{6}{17}\\right) \\approx 1.9315$ and $t \\approx 0.369$ s.",
+   "sample": "$2.2 + 0.8\\cos\\frac{\\pi t}{8} = 2$ gives $\\cos\\frac{\\pi t}{8} = -\\frac{1}{4}$. The first time is $t = \\frac{8}{\\pi}\\arccos\\left(-\\frac{1}{4}\\right) \\approx 4.64$ s. The wave is symmetric about $t = 8$, so the second time is $16 - 4.64 = 11.36$ s. In between the sculpture is narrower than 2 m. That is about 6.71 s.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -113,7 +98,7 @@
        {
         "fn": "div",
         "args": [
-         0.6,
+         16,
          3.141592653589793
         ]
        },
@@ -121,13 +106,7 @@
         "fn": "value",
         "args": [
          "arccos(x)",
-         {
-          "fn": "div",
-          "args": [
-           -6,
-           17
-          ]
-         }
+         0.25
         ]
        }
       ]
@@ -135,8 +114,12 @@
      "prob": false,
      "unit": "s",
      "askUnit": false,
-     "tol": 0.002,
+     "tol": 0.02,
      "mistakes": [
+      {
+       "value": 4.64,
+       "why": "That is the time at which the way opens. It closes again at the same width on the other side of $t = 8$."
+      },
       {
        "from": {
         "fn": "mul",
@@ -144,7 +127,7 @@
          {
           "fn": "div",
           "args": [
-           0.6,
+           16,
            3.141592653589793
           ]
          },
@@ -152,48 +135,56 @@
           "fn": "value",
           "args": [
            "arccos(x)",
-           {
-            "fn": "div",
-            "args": [
-             6,
-             17
-            ]
-           }
+           -0.25
           ]
          }
         ]
        },
-       "why": "You lost the minus sign. The height is above the axle, so the cosine has to be negative."
+       "why": "That is how long the sculpture is wider than 2 m. Take the rest of the 16 seconds."
       }
      ]
     }
    }
   },
   {
-   "label": "d",
-   "points": 3,
-   "prompt": "Explain why $h$ has no inverse on the domain $t \\ge 0$. Then give a restricted domain that starts at 0 and is as long as possible, and find the inverse there.",
+   "label": "c",
+   "points": 2,
+   "prompt": "Restrict $w$ to $0 \\le t \\le 8$ and find the inverse $T$, which gives the time for a width $x$. State the domain and the range of $T$.",
    "rubric": [
     {
-     "point": "Says that $h$ is not one-to-one: the pedal passes the same height again and again.",
+     "point": "$T(x) = \\frac{8}{\\pi}\\arccos\\frac{x - 2.2}{0.8}$.",
      "accept": [
-      "fails the horizontal line test"
+      "an equal formula"
      ]
     },
     {
-     "point": "Restricts the domain to $0 \\le t \\le 0.6$.",
+     "point": "Domain $1.4 \\le x \\le 3.0$, range $0 \\le T \\le 8$.",
      "accept": [
-      "the way from the lowest to the highest point"
-     ]
-    },
-    {
-     "point": "$h^{-1}(y) = \\frac{3}{5\\pi}\\arccos\\frac{28 - y}{17}$.",
-     "accept": [
-      "an equal formula solved for $t$"
+      "the range and the domain of the restricted $w$, swapped"
      ]
     }
    ],
-   "sample": "The pedal reaches each height between 11 cm and 45 cm many times, so $h$ is not one-to-one. From $t = 0$ to $t = 0.6$ it climbs from the lowest to the highest point and takes each height once. There $\\cos\\frac{5\\pi t}{3} = \\frac{28 - y}{17}$, so $h^{-1}(y) = \\frac{3}{5\\pi}\\arccos\\frac{28 - y}{17}$ for $11 \\le y \\le 45$."
+   "sample": "From $t = 0$ to $t = 8$ the width only falls, so it takes each value once. Solve $x = 2.2 + 0.8\\cos\\frac{\\pi t}{8}$ for $t$: $T(x) = \\frac{8}{\\pi}\\arccos\\frac{x - 2.2}{0.8}$. Its domain is $1.4 \\le x \\le 3.0$ and its range is $0 \\le T \\le 8$."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find $T(w(12))$. Why is the result not 12? Write a formula with $T$ that gives the right time for a width $x$ while the sculpture fills again, for $8 \\le t \\le 16$.",
+   "rubric": [
+    {
+     "point": "$T(w(12)) = T(2.2) = 4$, since 12 lies outside of the restricted domain and $T$ gives only times from 0 to 8.",
+     "accept": [
+      "the same width occurs at 4 s and at 12 s"
+     ]
+    },
+    {
+     "point": "$t = 16 - T(x)$.",
+     "accept": [
+      "$16 - \\frac{8}{\\pi}\\arccos\\frac{x - 2.2}{0.8}$"
+     ]
+    }
+   ],
+   "sample": "$w(12) = 2.2 + 0.8\\cos\\frac{3\\pi}{2} = 2.2$, and $T(2.2) = \\frac{8}{\\pi} \\cdot \\frac{\\pi}{2} = 4$. The sculpture is 2.2 m wide at 4 s and again at 12 s. $T$ undoes $w$ only on $0 \\le t \\le 8$, so it gives 4. By the symmetry about $t = 8$, the time while it fills is $t = 16 - T(x)$. Check: $16 - 4 = 12$."
   }
  ]
 }
