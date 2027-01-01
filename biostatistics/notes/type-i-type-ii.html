@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Type I and Type II errors — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Biologists suspect that a skin fungus is spreading among frogs. In a healthy pond, about 20% of frogs carry it.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/type-i-type-ii.html">
+<meta property="og:title" content="Type I and Type II errors — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Biologists suspect that a skin fungus is spreading among frogs. In a healthy pond, about 20% of frogs carry it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/type-i-type-ii.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/type-i-type-ii.html#reading",
+      "name": "Type I and Type II errors",
+      "url": "https://levlprep.com/biostatistics/notes/type-i-type-ii.html",
+      "description": "Biologists suspect that a skin fungus is spreading among frogs. In a healthy pond, about 20% of frogs carry it.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "type i and type ii errors explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hypothesis testing",
+          "item": "https://levlprep.com/biostatistics/chapters/hypothesis-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Type I and Type II errors: notes",
+          "item": "https://levlprep.com/biostatistics/notes/type-i-type-ii.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="type-i-type-ii" data-unit="hypothesis-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/hypothesis-tests.html">Hypothesis testing</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Type I and Type II errors: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.5</p>
+<h1 class="deck bk-title" id="r3Title">Type I <span>and Type II errors</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=type-i-type-ii">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/type-i-type-ii.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="type-i-type-ii">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/estimation.html"><span class="bk-toc-n">7</span>Estimating with uncertainty</a>
+    <a class="bk-toc-chap" href="../chapters/hypothesis-tests.html"><span class="bk-toc-chap-n">8</span><span><b>Hypothesis testing</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="hypothesis-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="null-alternative"><a href="null-alternative.html"><span class="bk-toc-n">8.1</span>Null and alternative hypotheses, one-sided and two-sided</a></li><li data-toc-t="p-value-meaning"><a href="p-value-meaning.html"><span class="bk-toc-n">8.2</span>What a p-value is</a></li><li data-toc-t="significance-critical-values"><a href="significance-critical-values.html"><span class="bk-toc-n">8.3</span>Significance levels and critical values</a></li><li data-toc-t="one-proportion-tests"><a href="one-proportion-tests.html"><span class="bk-toc-n">8.4</span>The binomial test and the z-test for a proportion</a></li><li class="current" data-toc-t="type-i-type-ii"><a href="#main" aria-current="page"><span class="bk-toc-n">8.5</span>Type I and Type II errors</a><div class="bk-toc-onpage"><p>On this page</p><a href="#false-alarms-and-misses">False alarms and misses</a><a href="#how-often-does-each-happen">How often does each happen?</a><a href="#you-cannot-shrink-both-for-free">You cannot shrink both for free</a><a href="#what-does-not-say">What α does not say</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="statistical-power"><a href="statistical-power.html"><span class="bk-toc-n">8.6</span>Statistical power</a></li><li data-toc-t="tests-match-intervals"><a href="tests-match-intervals.html"><span class="bk-toc-n">8.7</span>How tests and confidence intervals agree</a></li><li data-toc-t="p-value-misreadings"><a href="p-value-misreadings.html"><span class="bk-toc-n">8.8</span>What a p-value does not tell you</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Biologists suspect that a skin fungus is spreading among frogs. In a healthy pond, about 20% of frogs carry it. If a pond has more than that, they will treat the water, which is costly and harms insects. For each pond they catch 15 frogs and run a test (invented example).</p>
+<p>They can do everything right and still decide wrongly, because 15 frogs are a <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>. There are two ways to be wrong.</p>
+
+<h2 id="false-alarms-and-misses">False alarms and misses</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Null hypothesis is true (20% carry it)</th><th>Null hypothesis is false (more carry it)</th></tr></thead>
+<tbody>
+<tr><th>Test rejects</th><td><b><span class="gl" tabindex="0" data-c="type-i-error">Type I error</span></b>: a false alarm</td><td>Correct: the problem is found</td></tr>
+<tr><th>Test does not reject</th><td>Correct: no alarm</td><td><b><span class="gl" tabindex="0" data-c="type-ii-error">Type II error</span></b>: a miss</td></tr>
+</tbody>
+</table></div>
+<p>A <b>Type I error</b> rejects a true <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a>. A <b>Type II error</b> <a class="gl" href="../notes/significance-critical-values.html" data-c="reject-null">fails to reject</a> a false one. If you know false positives and false negatives from <a class="gl" href="../notes/sensitivity-specificity.html" data-c="sensitivity">Sensitivity</a> and <a class="gl" href="../notes/sensitivity-specificity.html" data-c="specificity">specificity</a>, this is the same idea, with a study in place of a lab test.</p>
+<div class="worked">
+<p><b>Worked problem: errors in context.</b> Describe both errors for the frog ponds, and what each would lead to.</p>
+<p><b>1. Start with the truth.</b> For a Type I error the null hypothesis is true: 20% of this pond's frogs carry the fungus.</p>
+<p><b>2. Then the decision.</b> The test rejects anyway.</p>
+<p><b>3. Then the consequence.</b> A healthy pond is treated. Money is wasted, and insects die for nothing.</p>
+<p><b>4. Now Type II.</b> More than 20% carry the fungus, but the test does not reject. The pond is left alone, and the fungus keeps spreading.</p>
+<p>"The biologists made an error" is not enough. Name the truth, the decision and the result.</p>
+</div>
+
+<h2 id="how-often-does-each-happen">How often does each happen?</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="type-i-error-rate">Type I error rate</span></b> is the chance of rejecting when the null hypothesis is true. That is what α sets. With α = 0.05, about 5% of tests of true null hypotheses end in a false alarm.</p>
+<p>The <b><span class="gl" tabindex="0" data-c="type-ii-error-rate">Type II error rate</span></b> is written β (beta). It is the chance of a miss when the null hypothesis is false <i>by a stated amount</i>. A pond with 25% carriers is hard to tell from one with 20%. A pond with 60% is easy. So there is no single β for a test.</p>
+<figure id="fig-dots"  class="bst-figure"><div class="bst-figimg" data-fig="type-i-type-ii-dots"><img src="../figures/type-i-type-ii-dots.svg" alt="Two grids of 100 dots, one dot for each study. In the left grid no effect is there, and 5 dots are red: false alarms, Type I errors. In the right grid an effect is there, and 20 dots are blue: misses, Type II errors." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Expected results for 100 studies of each kind. The left rate is set by α, and the right one is an example. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: both error rates for the ponds.</b> The rule is: catch 15 frogs, and treat the pond if 7 or more carry the fungus. Find the Type I error rate, and find β for a pond in which 50% carry it.</p>
+<p><b>1. Type I.</b> Take 20% as true. From the <a class="gl" href="../notes/binomial-probabilities.html" data-c="binomial-distribution">binomial distribution</a> with <math class="bst-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">n = 15</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">p = 0.2</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≥</mo><mn>7</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.018</mn></mrow><annotation encoding="application/x-tex">P(X \ge 7) = 0.018</annotation></semantics></math>.</p>
+<p><b>2. Type II.</b> Take 50% as true. A miss means 6 or fewer carriers: <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≤</mo><mn>6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.304</mn></mrow><annotation encoding="application/x-tex">P(X \le 6) = 0.304</annotation></semantics></math> for <math class="bst-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">n = 15</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p = 0.5</annotation></semantics></math>.</p>
+<p><b>3. Read it.</b> About 2% of healthy ponds would be treated for nothing. About 30% of ponds with half their frogs infected would be missed.</p>
+<p><b>4. Could we use 6 or more?</b> Then <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≥</mo><mn>6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.061</mn></mrow><annotation encoding="application/x-tex">P(X \ge 6) = 0.061</annotation></semantics></math> in a healthy pond, just above 0.05. Counts move in steps, so an exact test often has a Type I error rate somewhat below α.</p>
+</div>
+
+<h2 id="you-cannot-shrink-both-for-free">You cannot shrink both for free</h2>
+<p>Picture two curves: one for samples when there is no effect, one for samples when there is a true effect. The cutoff stands between them.</p>
+<figure id="fig-curves"  class="bst-figure"><div class="bst-figimg" data-fig="type-i-type-ii-curves"><img src="../figures/type-i-type-ii-curves.svg" alt="Two normal curves side by side. The left one shows results when there is no effect, the right one when there is a true effect. A dashed cutoff stands between their centers. The part of the left curve beyond the cutoff is red, alpha. The part of the right curve before the cutoff is blue, beta." width="640" height="454" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Slide the cutoff to the right: the red area shrinks and the blue area grows. Slide it to the left, and the opposite happens. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>For the same data, a smaller α means a larger β. The way out is more information. Larger samples and more precise measurements make both curves narrower, so they overlap less. Then β falls while α stays where you put it.</p>
+<p>How should you choose? Ask which mistake costs more.</p>
+<ul>
+<li>A test for a harmful contaminant in baby food: a miss is worse. Accept more false alarms.</li>
+<li>A claim that would replace a drug that works well: a false alarm is worse. Use a small α.</li>
+</ul>
+<p>Neither type is worse by its nature. It depends on what people do with the answer.</p>
+
+<h2 id="what-does-not-say">What α does not say</h2>
+<p>α = 0.05 does <i>not</i> mean that 5% of significant results are false. It is a rate among true null hypotheses. How many significant results are false also depends on how many of the tested ideas were true to begin with. A later topic, What a <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> does not tell you, works that out.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two.</b> Type I needs a rejection. Type II needs a failure to reject.</li>
+<li><b>Starting from the decision.</b> Start from the truth.</li>
+<li><b>Giving β without an effect.</b> Say "β for a true proportion of 0.5".</li>
+<li><b>Calling an error a blunder.</b> Both kinds happen to careful people.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:type-i-type-ii">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="one-proportion-tests.html"><span>&larr; Previous topic</span><b>The binomial test and the z-test for a proportion</b></a><a class="tb-chapter-link next" href="statistical-power.html"><span>Next topic &rarr;</span><b>Statistical power</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/type-i-type-ii.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:type-i-type-ii">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

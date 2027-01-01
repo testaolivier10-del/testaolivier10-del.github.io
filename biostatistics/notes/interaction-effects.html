@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaction and… plots — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Honey bee hives are kept warm or cold for a month, with or without mites. Lots decide, and each combination gets 9 hives.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/interaction-effects.html">
+<meta property="og:title" content="Interaction and… plots — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Honey bee hives are kept warm or cold for a month, with or without mites. Lots decide, and each combination gets 9 hives.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/interaction-effects.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/interaction-effects.html#reading",
+      "name": "Interaction and interaction plots",
+      "url": "https://levlprep.com/biostatistics/notes/interaction-effects.html",
+      "description": "Honey bee hives are kept warm or cold for a month, with or without mites. Lots decide, and each combination gets 9 hives.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "interaction and interaction plots explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blocks and two factors",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-several-factors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Interaction and interaction plots: notes",
+          "item": "https://levlprep.com/biostatistics/notes/interaction-effects.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="interaction-effects" data-unit="anova-several-factors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-several-factors.html">Blocks and two factors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Interaction and interaction plots: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.3</p>
+<h1 class="deck bk-title" id="r3Title">Interaction <span>and interaction plots</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=interaction-effects">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/interaction-effects.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="interaction-effects">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+    <a class="bk-toc-chap" href="../chapters/anova-several-factors.html"><span class="bk-toc-chap-n">13</span><span><b>Blocks and two factors</b><small>5 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="anova-several-factors"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="randomized-block-anova"><a href="randomized-block-anova.html"><span class="bk-toc-n">13.1</span>Randomized block ANOVA</a></li><li data-toc-t="two-way-anova"><a href="two-way-anova.html"><span class="bk-toc-n">13.2</span>Two-way ANOVA</a></li><li class="current" data-toc-t="interaction-effects"><a href="#main" aria-current="page"><span class="bk-toc-n">13.3</span>Interaction and interaction plots</a><div class="bk-toc-onpage"><p>On this page</p><a href="#see-it-the-interaction-plot">See it: the interaction plot</a><a href="#measure-it-a-difference-of-differences">Measure it: a difference of differences</a><a href="#when-a-main-effect-hides-everything">When a main effect hides everything</a><a href="#it-depends-on-the-scale">It depends on the scale</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="repeated-measures"><a href="repeated-measures.html"><span class="bk-toc-n">13.4</span>Repeated measures and the Friedman test</a></li><li data-toc-t="nested-random-effects"><a href="nested-random-effects.html"><span class="bk-toc-n">13.5</span>Random effects and nested designs</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/correlation.html"><span class="bk-toc-n">14</span>Correlation</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Honey bee hives are kept warm or cold for a month, with or without mites. Lots decide, and each combination gets 9 hives. The response for a hive is the percentage of its bees that die (invented data; the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> is 9 in every cell).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Warm</th><th>Cold</th><th>Effect of cold</th></tr></thead>
+<tbody>
+<tr><th>No mites</th><td>30</td><td>42</td><td>+12</td></tr>
+<tr><th>Mites</th><td>34</td><td>70</td><td>+36</td></tr>
+</tbody>
+</table></div>
+<p>How bad is cold for bees? There is no single answer. It costs 12 points without mites and 36 with them. The effect of one factor depends on the level of the other. That is an <b><a class="gl" href="../notes/two-way-anova.html" data-c="interaction-anova">interaction</a></b>, which you met as a line in the table of the <a class="gl" href="../notes/two-way-anova.html" data-c="two-way-anova">two-way ANOVA</a>. Now we look at what it means.</p>
+
+<h2 id="see-it-the-interaction-plot">See it: the interaction plot</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="interaction-plot">interaction plot</span></b> shows the <a class="gl" href="../notes/two-way-anova.html" data-c="cell-mean">cell means</a>. Put one factor on the horizontal axis and draw one line for each level of the other.</p>
+<figure id="fig-three"  class="bst-figure"><div class="bst-figimg" data-fig="interaction-three-plots"><img src="../figures/interaction-three-plots.svg" alt="Three small interaction plots with two lines each. Left: parallel lines, so factor a has the same effect at both levels of b, and there is no interaction. Middle: the lines move apart, so factor a matters more at level b2. Right: the lines cross, so which level of a has the higher mean depends on b." width="640" height="420" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Look at the gap between the lines. If it stays the same, there is no interaction. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<ul>
+<li><b>Parallel lines:</b> no interaction. The two factors have <b><span class="gl" tabindex="0" data-c="additive-effects">additive effects</span></b>. The change from both together is the sum of the two separate changes.</li>
+<li><b>Lines that move apart or together:</b> an interaction in size. The effect points the same way everywhere, but it is stronger at one level.</li>
+<li><b>Lines that cross:</b> a <b><span class="gl" tabindex="0" data-c="crossing-interaction">crossing interaction</span></b>. What is better at one level is worse at the other.</li>
+</ul>
+<p>In real data the lines are never exactly parallel, since <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> means carry chance. The F-test for the interaction asks whether the tilt is more than chance would give.</p>
+
+<h2 id="measure-it-a-difference-of-differences">Measure it: a difference of differences</h2>
+<p>The effect of one factor at one level of the other is a <b><span class="gl" tabindex="0" data-c="simple-effect">simple effect</span></b>. In a two-by-two design the interaction is the difference between two simple effects.</p>
+<div class="worked">
+<p><b>Worked problem: cold and mites.</b> How large is the interaction, and is it more than chance?</p>
+<p><b>1. Simple effects of cold.</b> Without mites <math class="bst-m"><semantics><mrow><mn>42</mn><mo>−</mo><mn>30</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">42 - 30 = 12</annotation></semantics></math>. With mites <math class="bst-m"><semantics><mrow><mn>70</mn><mo>−</mo><mn>34</mn><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">70 - 34 = 36</annotation></semantics></math>.</p>
+<p><b>2. <span class="gl" tabindex="0" data-c="difference-of-differences">Difference of differences</span>.</b> <math class="bst-m"><semantics><mrow><mn>36</mn><mo>−</mo><mn>12</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">36 - 12 = 24</annotation></semantics></math> points. (Start with mites and you get the same: <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>70</mn><mo>−</mo><mn>42</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>34</mn><mo>−</mo><mn>30</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(70 - 42) - (34 - 30)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">= 24</annotation></semantics></math>.)</p>
+<p><b>3. Additive prediction.</b> Cold adds 12 and mites add 4, so both should give <math class="bst-m"><semantics><mrow><mn>30</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>46</mn></mrow><annotation encoding="application/x-tex">30 + 12 + 4 = 46</annotation></semantics></math>. Observed: 70, which is 24 more.</p>
+<p><b>4. <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">Standard error</a>.</b> Four means are involved, each with <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a> <math class="bst-m"><semantics><mrow><mfrac><mn>81</mn><mn>9</mn></mfrac><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">\frac{81}{9} = 9</annotation></semantics></math>. So <math class="bst-m"><semantics><mrow><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mn>4</mn><mo>×</mo><mn>9</mn></mrow></msqrt><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">SE = \sqrt{4 \times 9} = 6</annotation></semantics></math>.</p>
+<p><b>5. Test.</b> <math class="bst-m"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mn>24</mn><mn>6</mn></mfrac><mo>=</mo><mn>4.0</mn></mrow><annotation encoding="application/x-tex">t = \frac{24}{6} = 4.0</annotation></semantics></math> with 32 df, p = 0.0004. The two-way <a class="gl" href="../notes/anova-idea.html" data-c="analysis-of-variance">ANOVA</a> gives the same answer as F = 16.0, which is <math class="bst-m"><semantics><mrow><msup><mn>4.0</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4.0^2</annotation></semantics></math>.</p>
+<p><b>6. Interval.</b> <math class="bst-m"><semantics><mrow><mn>24</mn><mo>±</mo><mn>2.04</mn><mo>×</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">24 \pm 2.04 \times 6</annotation></semantics></math> gives 12 to 36 points.</p>
+<p><b>7. Conclude.</b> Cold raises deaths far more in hives with mites. Together the two do more harm than the sum of their separate effects.</p>
+</div>
+<figure id="fig-bees"  class="bst-figure"><div class="bst-figimg" data-fig="interaction-bees"><img src="../figures/interaction-bees.svg" alt="An interaction plot of bee deaths in percent. Without mites, deaths rise from 30 in warm hives to 42 in cold hives. With mites they rise from 34 to 70. If the effects were additive, cold hives with mites would have 46. The observed value is 24 higher." width="640" height="414" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The dashed line shows what additive effects would look like. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>When two factors together do more than the sum, people speak of <b><span class="gl" tabindex="0" data-c="synergy">synergy</span></b>. When they do less, of antagonism. These words are common in work on drugs and poisons.</p>
+
+<h2 id="when-a-main-effect-hides-everything">When a main effect hides everything</h2>
+<div class="worked">
+<p><b>Worked problem: home and away.</b> Seeds of one grass come from the coast and from the hills. Plants from both places are grown at both sites, 8 per cell, with a standard deviation of 8 g. Mean seed mass: coast plants give 60 g at the coast and 48 g in the hills. Hill plants give 50 g at the coast and 62 g in the hills. Read the results.</p>
+<p><b>1. <a class="gl" href="../notes/two-way-anova.html" data-c="main-effect">Main effect</a> of site.</b> Coast <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>60</mn><mo>+</mo><mn>50</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">\frac{60 + 50}{2} = 55</annotation></semantics></math>. Hills <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>48</mn><mo>+</mo><mn>62</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">\frac{48 + 62}{2} = 55</annotation></semantics></math>. The difference is 0.</p>
+<p><b>2. Main effect of origin.</b> Coast plants 54, hill plants 56. F = 0.5, p = 0.49.</p>
+<p><b>3. Interaction.</b> <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>62</mn><mo>−</mo><mn>50</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>48</mn><mo>−</mo><mn>60</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(62 - 50) - (48 - 60)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">= 12</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">+ 12</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">= 24</annotation></semantics></math> g. F = 18, p = 0.0002.</p>
+<p><b>4. Simple effects.</b> At each site, the local plants beat the others: by 10 g at the coast and by 14 g in the hills. The standard error of such a gap is <math class="bst-m"><semantics><mrow><msqrt><mrow><mn>64</mn><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow></msqrt><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\sqrt{64 \left(\frac{1}{8} + \frac{1}{8}\right)} = 4</annotation></semantics></math> g, so <i>t</i> is 2.5 and 3.5.</p>
+<p><b>5. Conclude.</b> "Site has no effect" would be badly wrong. Each kind of plant does best at home.</p>
+</div>
+<p>So the order of work is this. Look at the plot. Test the interaction. If it is clear, describe the simple effects, with a correction if you test several. If there is no sign of it, report the main effects.</p>
+
+<h2 id="it-depends-on-the-scale">It depends on the scale</h2>
+<p>Suppose that a treatment doubles a count everywhere: from 10 to 20 in one place and from 30 to 60 in another. In differences, +10 and +30, there is an interaction. In ratios, 2 and 2, there is none. After a <a class="gl" href="../notes/data-transformations.html" data-c="log-transformation">log transformation</a> the lines would be parallel. Neither view is wrong. Say which scale you use, and choose the one that fits the question. A crossing interaction is different: no change of scale can uncross the lines.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>You see</th><th>You report</th></tr></thead>
+<tbody>
+<tr><th>Lines about parallel, large p</th><td>main effects, and "no clear sign of an interaction"</td></tr>
+<tr><th>Same direction, different size, small p</th><td>simple effects. The main effect is still a fair average.</td></tr>
+<tr><th>Lines cross, small p</th><td>simple effects. The main effect may mean nothing.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Thinking that the two factors have to be linked.</b> An interaction is about the response. The factors can be completely separate.</li>
+<li><b>Comparing p-values between groups.</b> "Significant in women, not significant in men" is no evidence of an interaction. Test the difference of differences.</li>
+<li><b>Reading "no main effect" as "no effect".</b> Check the cells first.</li>
+<li><b>Forgetting the size of the study.</b> The standard error of an interaction is twice that of a main effect in a two-by-two design, so it takes many more units to see one.</li>
+<li><b>Seeing an interaction in any tilt.</b> Two lines from real data are hardly ever parallel.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:interaction-effects">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="two-way-anova.html"><span>&larr; Previous topic</span><b>Two-way ANOVA</b></a><a class="tb-chapter-link next" href="repeated-measures.html"><span>Next topic &rarr;</span><b>Repeated measures and the Friedman test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/interaction-effects.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:interaction-effects">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The normal distribution… — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="A density curve describes a measurement. The area under it between two values is a probability, and the whole area is 1. A uniform distribution is flat.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/normal-curve.html">
+<meta property="og:title" content="The normal distribution… — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="A density curve describes a measurement. The area under it between two values is a probability, and the whole area is 1. A uniform distribution is flat.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/normal-curve.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/normal-curve.html#lesson",
+      "name": "The normal distribution and density curves",
+      "url": "https://levlprep.com/biostatistics/lessons/normal-curve.html",
+      "description": "A density curve describes a measurement. The area under it between two values is a probability, and the whole area is 1. A uniform distribution is flat.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "density curve"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "uniform distribution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "normal distribution"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability distributions",
+          "item": "https://levlprep.com/biostatistics/chapters/distributions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The normal distribution and density curves",
+          "item": "https://levlprep.com/biostatistics/lessons/normal-curve.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="normal-curve" data-unit="distributions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/distributions.html">Probability distributions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The normal distribution and density curves</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/random-variable-mean-variance.html" data-toc-t="random-variable-mean-variance"><span class="tb-toc-tick"></span>Random variables and expected value</a><a class="tb-toc-topic" href="../lessons/binomial-probabilities.html" data-toc-t="binomial-probabilities"><span class="tb-toc-tick"></span>The binomial distribution</a><a class="tb-toc-topic" href="../lessons/poisson-counts.html" data-toc-t="poisson-counts"><span class="tb-toc-tick"></span>The Poisson distribution</a><a class="tb-toc-topic" href="../lessons/geometric-hypergeometric.html" data-toc-t="geometric-hypergeometric"><span class="tb-toc-tick"></span>Geometric and hypergeometric distributions</a><a class="tb-toc-topic on" href="../lessons/normal-curve.html" data-toc-t="normal-curve" aria-current="page"><span class="tb-toc-tick"></span>The normal distribution and density curves</a><a class="tb-toc-topic" href="../lessons/z-scores-normal-areas.html" data-toc-t="z-scores-normal-areas"><span class="tb-toc-tick"></span>Z-scores and areas under the normal curve</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Z-scores and areas under the normal curve" data-next-unit="distributions">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 6 · Topic 6.5</div>
+    <h1>The normal distribution and density curves</h1>
+    <p class="lede">A density curve describes a measurement.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Explain a concept</span><span class="bst-tag">Calculate</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 6 · Probability distributions</p>
+    <p class="bst-ls-links"><a href="../chapters/distributions.html">&larr; Back to the chapter</a><a href="../notes/normal-curve.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">Your ruler says 30 mm. A better one says 29.8, and a better one still 29.83. If any number is possible, no list of bars can hold them all. For measurements we trade the bars for a curve.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/random-variable-mean-variance.html">Random variables and expected value</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="normal-curve-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What do the bars of a probability distribution add up to?</p><ol class="bst-opts"><li>1</li><li>The mean</li><li>The number of values</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The area under a curve will do the same.</p><ul><li><b>Correct:</b> 1: </li><li>The mean: </li><li>The number of values: </li></ul></details></div><div class="bst-q" data-qid="normal-curve-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> In a bell-shaped histogram, how much of the data lies within 2 standard deviations of the mean?</p><ol class="bst-opts"><li>About 95%</li><li>About 68%</li><li>About 50%</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>We use this rule again here.</p><ul><li><b>Correct:</b> About 95%: </li><li>About 68%: </li><li>About 50%: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="density-curve-from-histogram"><img src="../figures/density-curve-from-histogram.svg" alt="Three panels of body lengths from 50 to 70 mm. The first is a rough histogram of 60 lizards, the second a fine histogram of 3,000, and the third a smooth bell-shaped curve with the area from 62 to 65 shaded, which is 0.20." width="640" height="438" loading="lazy" decoding="async"></div><figcaption>More data and thinner bars lead to a smooth curve. The shaded area is a <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a>. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">A variable can take any value in a range</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">a single exact value has a probability of 0</span></li><li><span class="bst-cause">You ask about a range of values</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the probability is an area under the <span class="gl" tabindex="0" data-c="density-curve">density curve</span></span></li><li><span class="bst-cause">Many small, independent effects add up</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the curve is often close to normal</span></li><li><span class="bst-cause">You know the mean and the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a></span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the whole <span class="gl" tabindex="0" data-c="normal-distribution">normal curve</span> is fixed</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>Total area under a density curve: 1.</li><li>Uniform from <i>a</i> to <i>b</i>: height 1/(<i>b</i> − <i>a</i>), mean (<i>a</i> + <i>b</i>)/2.</li><li>Normal: <a class="gl" href="../notes/histograms-shape.html" data-c="symmetric-distribution">symmetric</a>, one peak, fixed by μ and σ.</li><li>Within 1, 2 and 3 σ of the mean: 68%, 95% and 99.7%.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> The height of the curve at 60 mm is the probability of 60 mm.</p><p class="bst-right"><b>What actually happens:</b> Height is density. A probability needs a width: it is the area over a range.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-normal-curve-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> On a density curve, what stands for a probability?</p><ol class="bst-opts"><li>The height of the curve at a value</li><li>The area under the curve between two values</li><li>The width of the curve at its base</li><li>The slope of the curve at a value</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>For counts, you add up bars. For measurements, you take an area.</p><ul><li>The height of the curve at a value: Height is density: chance per unit. It can even be larger than 1.</li><li><b>Correct:</b> The area under the curve between two values: Right: and the whole area is 1.</li><li>The width of the curve at its base: The width shows the range of values.</li><li>The slope of the curve at a value: The slope just says whether the curve goes up or down there.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="normal-curve-s1" aria-labelledby="stim-normal-curve-s1"><p class="bst-stim-k">Data</p><h3 id="stim-normal-curve-s1">A monkey and a fig tree</h3><div class="bst-stim-text">A ranger waits under a fig tree. A monkey will come at some moment in the next 40 minutes, and each moment is equally likely. Let <i>X</i> be the waiting time in minutes.</div><div class="table-wrap" tabindex="0" role="region" aria-label="A uniform distribution (invented data for practice)"><table class="bst-data"><caption>A uniform distribution (invented data for practice)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Earliest time</th><td>0 minutes</td></tr><tr><th scope="row">Latest time</th><td>40 minutes</td></tr><tr><th scope="row">Shape of the density curve</th><td>flat</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-normal-curve-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> How high is the density curve?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The whole area has to be 1, so the height is <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>40</mn></mfrac><mo>=</mo><mn>0.025</mn></mrow><annotation encoding="application/x-tex">\frac{1}{40} = 0.025</annotation></semantics></math> per minute.</p><ul><li>Answer: 0.025</li></ul></details></div><div class="bst-q" data-qid="bst-normal-curve-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What is the probability of waiting between 12 and 22 minutes?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>A rectangle 10 wide and 0.025 high: <math class="bst-m"><semantics><mrow><mn>10</mn><mo>×</mo><mn>0.025</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">10 \times 0.025 = 0.25</annotation></semantics></math>.</p><ul><li>Answer: 1/4 (0.25)</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="normal-curve-s3" aria-labelledby="stim-normal-curve-s3"><p class="bst-stim-k">Data</p><h3 id="stim-normal-curve-s3">Birth weights of seal pups</h3><div class="bst-stim-text">The birth weight of seal pups on an island is close to a normal distribution with a mean of 10.0 kg and a standard deviation of 1.2 kg. Use the 68-95-99.7 rule.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Birth weights (invented data for practice)"><table class="bst-data"><caption>Birth weights (invented data for practice)</caption><thead><tr><th scope="col">Distance from the mean</th><th scope="col">Range (kg)</th></tr></thead><tbody><tr><th scope="row">1 standard deviation</th><td>8.8 to 11.2</td></tr><tr><th scope="row">2 standard deviations</th><td>7.6 to 12.4</td></tr><tr><th scope="row">3 standard deviations</th><td>6.4 to 13.6</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-normal-curve-10"><p class="bst-q-stem"><span class="bst-q-n">4.</span> About what proportion of pups weigh more than 12.4 kg?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>95% lie between 7.6 and 12.4. The other 5% split into two equal tails: 2.5% above 12.4 kg.</p><ul><li>Answer: 0.025</li></ul></details></div><div class="bst-q" data-qid="bst-normal-curve-11"><p class="bst-q-stem"><span class="bst-q-n">5.</span> About what proportion of pups weigh between 7.6 and 11.2 kg?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>From 7.6 to 10.0 is half of 95%: 47.5%. From 10.0 to 11.2 is half of 68%: 34%. Together 81.5%.</p><ul><li>Answer: 0.815</li></ul></details></div><div class="bst-q" data-qid="bst-normal-curve-13"><p class="bst-q-stem"><span class="bst-q-n">6.</span> On a second island the mean is also 10.0 kg, but the standard deviation is 0.6 kg. How does its curve look on the same axes?</p><ol class="bst-opts"><li>Shifted to the left and just as wide</li><li>Lower and wider</li><li>The same height, but narrower</li><li>Twice as tall and half as wide</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Mean: where the curve sits. Standard deviation: how wide it is.</p><ul><li>Shifted to the left and just as wide: The mean fixes the position, and it is the same.</li><li>Lower and wider: A smaller standard deviation makes the curve narrower.</li><li>The same height, but narrower: Then its area would be less than 1.</li><li><b>Correct:</b> Twice as tall and half as wide: Right: the area has to stay 1.</li></ul></details></div></div><div class="bst-q" data-qid="bst-normal-curve-14"><p class="bst-q-stem"><span class="bst-q-n">7.</span> A model says that the wing length of a butterfly is normally distributed. What is the chance that a wing is <i>exactly</i> 30 mm long, with endless zeros after the point?</p><ol class="bst-opts"><li>0</li><li>The height of the curve at 30 mm</li><li>0.5, if the mean is 30 mm</li><li>It depends on the standard deviation</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>That is why "less than 30" and "at most 30" have the same probability here. For counts, they do not. A wing measured as "30 mm" really means somewhere from 29.5 to 30.5.</p><ul><li><b>Correct:</b> 0: Right: a single value has no width, so there is no area above it.</li><li>The height of the curve at 30 mm: Height is not a probability.</li><li>0.5, if the mean is 30 mm: That is the chance of being below 30 mm.</li><li>It depends on the standard deviation: For a single exact value, the answer is the same for each standard deviation.</li></ul></details></div><div class="bst-q" data-qid="bst-normal-curve-16"><p class="bst-q-stem"><span class="bst-q-n">8.</span> Why are many body measurements close to normal?</p><ol class="bst-opts"><li>Because nature favors the average animal over the others</li><li>Because they add up many small, mostly independent effects</li><li>Because large samples turn any variable into a normal one</li><li>Because the people who measure round to the nearest unit</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>When effects multiply in place of adding, as in growth, the result is skewed to the right.</p><ul><li>Because nature favors the average animal over the others: Selection can do that, but it does not make a bell shape by itself.</li><li><b>Correct:</b> Because they add up many small, mostly independent effects: Right: the pluses and minuses mostly cancel, and extreme sums need nearly all of them on one side.</li><li>Because large samples turn any variable into a normal one: A large sample shows the true shape better. It does not change it.</li><li>Because the people who measure round to the nearest unit: Rounding does not create the shape.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">A density curve describes a measurement. The area under it between two values is a probability, and the whole area is 1. A <span class="gl" tabindex="0" data-c="uniform-distribution">uniform distribution</span> is flat. A normal distribution is a symmetric bell, fixed by its mean and standard deviation, and it often fits when many small effects add up. Many real variables are not normal, so look first.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="z-scores-normal-areas.html">Z-scores and areas under the normal curve &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/random-variable-mean-variance.html">Back: Random variables and expected value (6.1)</a></li><li><a href="z-scores-normal-areas.html">Next: Z-scores and areas under the normal curve (6.6)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="z-scores-normal-areas.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:normal-curve">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"normal-curve","unit":"distributions","free":false,"prereq":[{"id":"normal-curve-pre-1","type":"single","unit":"distributions","topic":"normal-curve","q":"What do the bars of a probability distribution add up to?","options":["1","The mean","The number of values"],"correct":0,"why":{"correct":"The area under a curve will do the same.","options":["","",""]},"reviewHref":"../notes/random-variable-mean-variance.html","reviewTitle":"Random variables and expected value"},{"id":"normal-curve-pre-2","type":"single","unit":"distributions","topic":"normal-curve","q":"In a bell-shaped histogram, how much of the data lies within 2 standard deviations of the mean?","options":["About 95%","About 68%","About 50%"],"correct":0,"why":{"correct":"We use this rule again here.","options":["","",""]},"reviewHref":"../notes/standard-deviation-variance.html","reviewTitle":"Standard deviation, variance and coefficient of variation"}],"check":[{"id":"bst-normal-curve-1","type":"single","unit":"distributions","topic":"normal-curve","practice":"1","level":"recall","diff":1,"q":"On a density curve, what stands for a probability?","options":["The height of the curve at a value","The area under the curve between two values","The width of the curve at its base","The slope of the curve at a value"],"correct":1,"why":{"correct":"For counts, you add up bars. For measurements, you take an area.","options":["Height is density: chance per unit. It can even be larger than 1.","Right: and the whole area is 1.","The width shows the range of values.","The slope just says whether the curve goes up or down there."]}},{"id":"bst-normal-curve-2","type":"numeric","unit":"distributions","topic":"normal-curve","practice":"2","level":"apply","diff":1,"stimulus":"normal-curve-s1","q":"How high is the density curve?","numeric":{"from":{"fn":"div","args":[1,40]},"prob":false,"tol":0.0005,"mistakes":[{"value":1,"why":"The area is 1, not the height. The width is 40."}],"answer":0.025},"why":{"correct":"The whole area has to be 1, so the height is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>40\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.025\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{1}{40} = 0.025\u003c/annotation>\u003c/semantics>\u003c/math> per minute."}},{"id":"bst-normal-curve-3","type":"numeric","unit":"distributions","topic":"normal-curve","practice":"2","level":"apply","diff":1,"stimulus":"normal-curve-s1","q":"What is the probability of waiting between 12 and 22 minutes?","numeric":{"from":{"fn":"mul","args":[10,{"fn":"div","args":[1,40]}]},"prob":true,"tol":0.003,"mistakes":[{"from":{"fn":"div","args":[22,40]},"why":"That is the chance of waiting at most 22 minutes. Take away the first 12.","value":0.55}],"answer":0.25},"why":{"correct":"A rectangle 10 wide and 0.025 high: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>10\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.025\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.25\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">10 \\times 0.025 = 0.25\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-normal-curve-10","type":"numeric","unit":"distributions","topic":"normal-curve","practice":"2","level":"apply","diff":2,"stimulus":"normal-curve-s3","q":"About what proportion of pups weigh more than 12.4 kg?","numeric":{"from":{"fn":"div","args":[{"fn":"sub","args":[1,0.95]},2]},"prob":true,"tol":0.004,"mistakes":[{"value":0.05,"why":"That is both tails together. Take the upper one."},{"value":0.16,"why":"That is the part above 11.2 kg, one standard deviation up."}],"answer":0.025},"why":{"correct":"95% lie between 7.6 and 12.4. The other 5% split into two equal tails: 2.5% above 12.4 kg."}},{"id":"bst-normal-curve-11","type":"numeric","unit":"distributions","topic":"normal-curve","practice":"2","level":"analyze","diff":2,"stimulus":"normal-curve-s3","q":"About what proportion of pups weigh between 7.6 and 11.2 kg?","numeric":{"from":{"fn":"add","args":[0.475,0.34]},"prob":true,"tol":0.006,"mistakes":[{"value":0.95,"why":"That runs up to 12.4 kg."},{"from":{"fn":"add","args":[0.95,0.68]},"why":"Take half of each, since each side of the mean is just one half.","value":1.63}],"answer":0.815},"why":{"correct":"From 7.6 to 10.0 is half of 95%: 47.5%. From 10.0 to 11.2 is half of 68%: 34%. Together 81.5%."}},{"id":"bst-normal-curve-13","type":"single","unit":"distributions","topic":"normal-curve","practice":"6","level":"analyze","diff":3,"stimulus":"normal-curve-s3","q":"On a second island the mean is also 10.0 kg, but the standard deviation is 0.6 kg. How does its curve look on the same axes?","options":["Shifted to the left and just as wide","Lower and wider","The same height, but narrower","Twice as tall and half as wide"],"correct":3,"why":{"correct":"Mean: where the curve sits. Standard deviation: how wide it is.","options":["The mean fixes the position, and it is the same.","A smaller standard deviation makes the curve narrower.","Then its area would be less than 1.","Right: the area has to stay 1."]}},{"id":"bst-normal-curve-14","type":"single","unit":"distributions","topic":"normal-curve","practice":"1","level":"apply","diff":2,"q":"A model says that the wing length of a butterfly is normally distributed. What is the chance that a wing is \u003ci>exactly\u003c/i> 30 mm long, with endless zeros after the point?","options":["0","The height of the curve at 30 mm","0.5, if the mean is 30 mm","It depends on the standard deviation"],"correct":0,"why":{"correct":"That is why \"less than 30\" and \"at most 30\" have the same probability here. For counts, they do not. A wing measured as \"30 mm\" really means somewhere from 29.5 to 30.5.","options":["Right: a single value has no width, so there is no area above it.","Height is not a probability.","That is the chance of being below 30 mm.","For a single exact value, the answer is the same for each standard deviation."]}},{"id":"bst-normal-curve-16","type":"single","unit":"distributions","topic":"normal-curve","practice":"1","level":"analyze","diff":2,"q":"Why are many body measurements close to normal?","options":["Because nature favors the average animal over the others","Because they add up many small, mostly independent effects","Because large samples turn any variable into a normal one","Because the people who measure round to the nearest unit"],"correct":1,"why":{"correct":"When effects multiply in place of adding, as in growth, the result is skewed to the right.","options":["Selection can do that, but it does not make a bell shape by itself.","Right: the pluses and minuses mostly cancel, and extreme sums need nearly all of them on one side.","A large sample shows the true shape better. It does not change it.","Rounding does not create the shape."]}}],"stimuli":{"normal-curve-s1":{"kind":"quantitative","title":"A monkey and a fig tree","html":"\u003cdiv class=\"bst-stim-text\">A ranger waits under a fig tree. A monkey will come at some moment in the next 40 minutes, and each moment is equally likely. Let \u003ci>X\u003c/i> be the waiting time in minutes.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"A uniform distribution (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>A uniform distribution (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Quantity\u003c/th>\u003cth scope=\"col\">Value\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Earliest time\u003c/th>\u003ctd>0 minutes\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Latest time\u003c/th>\u003ctd>40 minutes\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Shape of the density curve\u003c/th>\u003ctd>flat\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"normal-curve-s3":{"kind":"quantitative","title":"Birth weights of seal pups","html":"\u003cdiv class=\"bst-stim-text\">The birth weight of seal pups on an island is close to a normal distribution with a mean of 10.0 kg and a standard deviation of 1.2 kg. Use the 68-95-99.7 rule.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Birth weights (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Birth weights (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Distance from the mean\u003c/th>\u003cth scope=\"col\">Range (kg)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1 standard deviation\u003c/th>\u003ctd>8.8 to 11.2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2 standard deviations\u003c/th>\u003ctd>7.6 to 12.4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3 standard deviations\u003c/th>\u003ctd>6.4 to 13.6\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

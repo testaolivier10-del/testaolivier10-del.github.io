@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 12 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of analysis of variance: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/anova-one-way.html">
+<meta property="og:title" content="Chapter 12 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of analysis of variance: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/anova-one-way.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/anova-one-way.html#sheet",
+      "name": "Analysis of variance summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/anova-one-way.html",
+      "description": "A one-page printable summary of analysis of variance: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Analysis of variance",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-one-way.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/anova-one-way.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="anova-one-way">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-one-way.html">Analysis of variance</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 12</p>
+    <h1>Analysis of variance: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/anova-one-way.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-anova-idea"><h2 id="s-anova-idea"><span>12.1</span> Why ANOVA compares variances</h2>
+      <p>ANOVA asks one question about several means: are they all equal in the population? It compares the spread of the group means with the scatter inside the groups. If the ratio F is near 1, chance is enough to explain the gaps. If F is large, at least one mean probably differs. ANOVA does not tell you which one.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math>: all population means are equal. <math class="bst-m"><semantics><mrow><msub><mi>H</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">H_A</annotation></semantics></math>: at least one differs from another.</li><li><math class="bst-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mtext>variance estimated from the group means</mtext><mtext>variance estimated inside the groups</mtext></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\text{variance estimated from the group means}}{\text{variance estimated inside the groups}}</annotation></semantics></math></li><li>With equal groups of size <i>n</i>, the top is <i>n</i> times the variance of the group means, and the bottom is the average of the group variances.</li><li>One ANOVA replaces many t-tests, each with its own risk of a false alarm.</li></ul>
+      <p class="bst-sheet-chain">you can see how large ordinary chance scatter is <span aria-hidden="true">&rarr;</span> the means differ a little even if no treatment works <span aria-hidden="true">&rarr;</span> the means spread out more than the scatter predicts <span aria-hidden="true">&rarr;</span> F is near 1 with no effect and tends to be larger with one</p>
+      <dl class="bst-sheet-terms"><div><dt>analysis of variance</dt><dd>A test that compares the means of several groups at once. It asks whether the group means are more spread out than the scatter inside the groups can explain. &quot;One-way&quot; means that one factor defines the groups.</dd></div><div><dt>grand mean</dt><dd>The mean of all the values in all the groups together.</dd></div><div><dt>variation within groups</dt><dd>How much the values in a group scatter around the mean of that group. It shows the size of ordinary, unexplained differences.</dd></div><div><dt>variation between groups</dt><dd>How much the group means scatter around the grand mean.</dd></div><div><dt>F ratio (in ANOVA)</dt><dd>The variance estimated from the group means, divided by the variance estimated from the scatter inside the groups. It is near 1 when all population means are equal.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-anova-table-f"><h2 id="s-anova-table-f"><span>12.2</span> The one-way ANOVA table and F-test</h2>
+      <p>The ANOVA table splits the total variation into a part between groups and a part within groups. Each sum of squares, divided by its degrees of freedom, gives a mean square. Their ratio is F. A large F lies far out in the right tail of the F distribution, and the area beyond it is the p-value.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>b</mi><mi>e</mi><mi>t</mi><mi>w</mi><mi>e</mi><mi>e</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">SS_{between}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mo largeop="true" movablelimits="false">∑</mo><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \sum n_i(\bar{x}_i - \bar{x})^2</annotation></semantics></math>, with <math class="bst-m"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k - 1</annotation></semantics></math> degrees of freedom for <i>k</i> groups.</li><li><math class="bst-m"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">SS_{within}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">= \sum (n_i - 1)s_i^2</annotation></semantics></math>, with <math class="bst-m"><semantics><mrow><mi>N</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">N - k</annotation></semantics></math> degrees of freedom for <i>N</i> values.</li><li><math class="bst-m"><semantics><mrow><mi>M</mi><mi>S</mi><mo>=</mo><mfrac><mrow><mi>S</mi><mi>S</mi></mrow><mrow><mi>d</mi><mi>f</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">MS = \frac{SS}{df}</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>b</mi><mi>e</mi><mi>t</mi><mi>w</mi><mi>e</mi><mi>e</mi><mi>n</mi></mrow></msub></mrow><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{MS_{between}}{MS_{within}}</annotation></semantics></math>.</li><li>Sums of squares add up and degrees of freedom add up. Mean squares do not.</li></ul>
+      <p class="bst-sheet-chain">that distance splits into a between part and a within part <span aria-hidden="true">&rarr;</span> the total sum of squares splits into SS between and SS within <span aria-hidden="true">&rarr;</span> you get two mean squares, two estimates of variance <span aria-hidden="true">&rarr;</span> you get F, and the area to its right is the p-value</p>
+      <dl class="bst-sheet-terms"><div><dt>ANOVA table</dt><dd>The standard layout for an ANOVA: one row for each source of variation, with its sum of squares, degrees of freedom and mean square, then F and the p-value.</dd></div><div><dt>sum of squares between groups</dt><dd>For every value, take the distance from its group mean to the grand mean, square it, and add them all up. Written SSB, SSG or SST for &quot;treatments&quot; in some books.</dd></div><div><dt>sum of squares within groups</dt><dd>For every value, take the distance to its own group mean, square it, and add them all up. Often called the error sum of squares, SSW or SSE.</dd></div><div><dt>total sum of squares</dt><dd>The squared distances of all the values from the grand mean, added up. It equals the sum of squares between plus the sum of squares within.</dd></div><div><dt>mean square</dt><dd>A sum of squares divided by its degrees of freedom. It is an estimate of a variance.</dd></div><div><dt>F-test in ANOVA</dt><dd>The test of equal population means with F = mean square between ÷ mean square within. The p-value is the area to the right of F.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-anova-assumptions"><h2 id="s-anova-assumptions"><span>12.3</span> ANOVA assumptions and how much is explained</h2>
+      <p>Before you trust an ANOVA, ask whether the units are independent, whether each group is roughly normal and whether the spreads are alike. Equal group sizes protect you, and Welch's ANOVA handles unequal spreads. After the test, eta squared tells you how much of the variation the groups account for.</p>
+      <ul><li>Assumptions: independent units, roughly normal values inside each group, similar spreads.</li><li>Rule of thumb: largest <i>s</i> less than twice the smallest. Some classes use a variance ratio of 3.</li><li>Unequal spreads: Welch's ANOVA or a transformation. No test repairs units that are not independent.</li><li><math class="bst-m"><semantics><mrow><msup><mi>η</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\eta^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>b</mi><mi>e</mi><mi>t</mi><mi>w</mi><mi>e</mi><mi>e</mi><mi>n</mi></mrow></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{SS_{between}}{SS_{total}}</annotation></semantics></math>: the share of the variation that lies between groups.</li></ul>
+      <p class="bst-sheet-chain">it assumes that the spreads are about equal <span aria-hidden="true">&rarr;</span> the pooled variance is too small for it, and false alarms multiply <span aria-hidden="true">&rarr;</span> the false alarm rate stays close to α <span aria-hidden="true">&rarr;</span> eta squared says what share of the variation the groups account for</p>
+      <dl class="bst-sheet-terms"><div><dt>balanced design</dt><dd>A design with the same number of units in every group. Balanced designs make ANOVA less sensitive to unequal spreads.</dd></div><div><dt>Welch's ANOVA</dt><dd>A version of one-way ANOVA that does not pool the group variances. It is the choice when the spreads differ, above all with unequal group sizes.</dd></div><div><dt>eta squared</dt><dd>The share of the total variation in the sample that lies between the groups: SS between ÷ SS total. It runs from 0 to 1.</dd></div><div><dt>omega squared</dt><dd>Eta squared with a correction for chance. It is a better estimate of the share explained in the population, and it is a little smaller than eta squared.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-multiple-testing"><h2 id="s-multiple-testing"><span>12.4</span> Multiple testing: Bonferroni, Holm and false discovery rate</h2>
+      <p>Many tests mean many chances for a false alarm. Bonferroni and Holm hold the chance of even one false alarm at α. The Benjamini-Hochberg procedure holds the expected share of false alarms among your findings, which suits long lists. Count all the tests you ran, choose the method in advance and report everything.</p>
+      <ul><li>Bonferroni: compare each p-value with <math class="bst-m"><semantics><mrow><mfrac><mi>α</mi><mi>m</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\alpha}{m}</annotation></semantics></math> for <i>m</i> tests.</li><li>Holm: smallest p against <math class="bst-m"><semantics><mrow><mfrac><mi>α</mi><mi>m</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{\alpha}{m}</annotation></semantics></math>, next against <math class="bst-m"><semantics><mrow><mfrac><mi>α</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\alpha}{m - 1}</annotation></semantics></math>, and so on. Stop at the first failure.</li><li>Benjamini-Hochberg: find the largest rank <i>i</i> with <math class="bst-m"><semantics><mrow><mi>p</mi><mo>≤</mo><mfrac><mi>i</mi><mi>m</mi></mfrac><mi>q</mi></mrow><annotation encoding="application/x-tex">p \le \frac{i}{m} q</annotation></semantics></math>. That one and all smaller p-values count.</li><li>Family-wise error rate: chance of <i>any</i> false alarm. False discovery rate: expected <i>share</i> of false alarms on your list.</li></ul>
+      <p class="bst-sheet-chain">each one brings its own chance of a false alarm <span aria-hidden="true">&rarr;</span> some small p-values appear even if nothing is going on <span aria-hidden="true">&rarr;</span> the risk for the whole family stays at α, but real effects are easier to miss <span aria-hidden="true">&rarr;</span> you keep more power and accept a few false leads</p>
+      <dl class="bst-sheet-terms"><div><dt>multiple testing</dt><dd>The more hypotheses you test, the more likely it is that some small p-values come from chance alone.</dd></div><div><dt>family-wise error rate</dt><dd>The probability of at least one Type I error in a whole set (a &quot;family&quot;) of tests.</dd></div><div><dt>Bonferroni correction</dt><dd>A simple way to control the family-wise error rate: compare each p-value with α divided by the number of tests, m.</dd></div><div><dt>Holm method</dt><dd>A stepwise version of Bonferroni. Order the p-values, compare the smallest with α/m, the next with α/(m − 1), and so on, and stop at the first failure. It never rejects less than Bonferroni.</dd></div><div><dt>false discovery rate</dt><dd>The expected share of false alarms among the results that you call significant.</dd></div><div><dt>Benjamini-Hochberg procedure</dt><dd>A way to control the false discovery rate. Find the largest rank i whose p-value is at or below i × q/m, and call that result and all smaller p-values significant.</dd></div><div><dt>adjusted p-value</dt><dd>A p-value that already includes the correction for the number of tests, so that you can compare it with α directly.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-post-hoc-planned"><h2 id="s-post-hoc-planned"><span>12.5</span> Post hoc tests, Tukey and planned comparisons</h2>
+      <p>A significant ANOVA is followed by comparisons. Post hoc tests such as the Tukey method look at all pairs and use a stricter cutoff. Dunnett's test compares treatments with one control. Planned contrasts test a few questions that were fixed before the data came in, and so they keep more power.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>H</mi><mi>S</mi><mi>D</mi><mo>=</mo><mi>q</mi><msqrt><mfrac><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><mi>n</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">HSD = q \sqrt{\frac{MS_{within}}{n}}</annotation></semantics></math>. A gap larger than this is significant.</li><li>Groups that share a letter do not differ significantly.</li><li>All pairs: Tukey. Several treatments against one control: Dunnett. A few questions fixed in advance: planned contrasts.</li><li>Unequal group sizes: Tukey-Kramer. Unequal spreads: Games-Howell.</li></ul>
+      <p class="bst-sheet-chain">at least one mean differs, but you do not know which <span aria-hidden="true">&rarr;</span> there are many comparisons, so the cutoff has to be stricter <span aria-hidden="true">&rarr;</span> the chance of even one false alarm stays at α <span aria-hidden="true">&rarr;</span> you can test just those, with more power</p>
+      <dl class="bst-sheet-terms"><div><dt>post hoc test</dt><dd>A test between groups that is chosen after the ANOVA, usually of all pairs. Its cutoff is stricter, to allow for the many comparisons.</dd></div><div><dt>Tukey HSD</dt><dd>The usual method for comparing all pairs of means. Two means differ significantly if they are farther apart than the honestly significant difference, HSD = q√(MS within ÷ n).</dd></div><div><dt>studentized range</dt><dd>The distribution of the gap between the largest and the smallest of several sample means, counted in standard errors, when all population means are equal. It supplies q for the Tukey method.</dd></div><div><dt>compact letter display</dt><dd>Letters printed next to group means. Two groups that share a letter do not differ significantly.</dd></div><div><dt>Dunnett's test</dt><dd>A method that compares several treatments with one control group, and with nothing else.</dd></div><div><dt>planned comparison</dt><dd>A comparison of means that was chosen before the data were collected, because the research question asks for it.</dd></div><div><dt>contrast (of means)</dt><dd>A weighted sum of group means whose weights add up to zero, such as control minus the average of two treatments.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-kruskal-wallis"><h2 id="s-kruskal-wallis"><span>12.6</span> The Kruskal-Wallis test</h2>
+      <p>The Kruskal-Wallis test is the rank version of one-way ANOVA. Rank all the values together and compare the mean ranks of the groups. Use it for ordinal data and for small samples with strong skew or outliers. It needs independent units, and it tells you that values tend to be higher somewhere, not where or by how much.</p>
+      <ul><li>Rank all <i>N</i> values together. Ties share the average rank.</li><li><math class="bst-m"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>12</mn><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac><mo largeop="true" movablelimits="false">∑</mo><mfrac><msubsup><mi>R</mi><mi>i</mi><mn>2</mn></msubsup><msub><mi>n</mi><mi>i</mi></msub></mfrac><mo>−</mo><mn>3</mn><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \frac{12}{N(N + 1)} \sum \frac{R_i^2}{n_i} - 3(N + 1)</annotation></semantics></math>, compared with chi-square, df = groups − 1.</li><li>A significant result says that values tend to be higher in some groups. It is a test of medians only if the shapes are alike.</li><li>For two groups use Mann-Whitney. For pairs after a significant H use Dunn's test with a correction.</li></ul>
+      <p class="bst-sheet-chain">means and variances are distorted, and F can miss a clear pattern <span aria-hidden="true">&rarr;</span> an extreme value counts as &quot;largest&quot; and nothing more <span aria-hidden="true">&rarr;</span> their mean ranks move away from the middle rank <span aria-hidden="true">&rarr;</span> H is large and the p-value is small</p>
+      <dl class="bst-sheet-terms"><div><dt>Kruskal-Wallis test</dt><dd>A test for three or more independent groups that works with ranks in place of the values. It suits ordinal data and small, skewed samples.</dd></div><div><dt>H statistic</dt><dd>The test statistic of the Kruskal-Wallis test. It is close to 0 when all groups have similar mean ranks, and it grows as the mean ranks move apart. Compare it with chi-square, with (groups − 1) degrees of freedom.</dd></div><div><dt>mean rank (of a group)</dt><dd>The average of the ranks that belong to one group, when all values of all groups have been ranked together.</dd></div><div><dt>Dunn's test</dt><dd>A post hoc test for pairs of groups after a Kruskal-Wallis test. It compares mean ranks and needs a correction for the number of pairs.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:anova-one-way">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

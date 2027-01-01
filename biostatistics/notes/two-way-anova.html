@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two-way ANOVA — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A biologist raises water fleas at two temperatures, cool and warm, with little or plenty of food. Each of the four combinations gets 3 animals, by lot.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/two-way-anova.html">
+<meta property="og:title" content="Two-way ANOVA — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A biologist raises water fleas at two temperatures, cool and warm, with little or plenty of food. Each of the four combinations gets 3 animals, by lot.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/two-way-anova.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/two-way-anova.html#reading",
+      "name": "Two-way ANOVA",
+      "url": "https://levlprep.com/biostatistics/notes/two-way-anova.html",
+      "description": "A biologist raises water fleas at two temperatures, cool and warm, with little or plenty of food. Each of the four combinations gets 3 animals, by lot.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "two-way anova explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blocks and two factors",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-several-factors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Two-way ANOVA: notes",
+          "item": "https://levlprep.com/biostatistics/notes/two-way-anova.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="two-way-anova" data-unit="anova-several-factors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-several-factors.html">Blocks and two factors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Two-way ANOVA: notes</span></nav>
+<p class="issue">Chapter 13 <i></i> Topic 13.2</p>
+<h1 class="deck bk-title" id="r3Title">Two-way <span>ANOVA</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=two-way-anova">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/two-way-anova.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="two-way-anova">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 13 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+    <a class="bk-toc-chap" href="../chapters/anova-several-factors.html"><span class="bk-toc-chap-n">13</span><span><b>Blocks and two factors</b><small>5 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="anova-several-factors"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="randomized-block-anova"><a href="randomized-block-anova.html"><span class="bk-toc-n">13.1</span>Randomized block ANOVA</a></li><li class="current" data-toc-t="two-way-anova"><a href="#main" aria-current="page"><span class="bk-toc-n">13.2</span>Two-way ANOVA</a><div class="bk-toc-onpage"><p>On this page</p><a href="#three-questions-one-study">Three questions, one study</a><a href="#four-parts-of-the-variation">Four parts of the variation</a><a href="#why-not-two-separate-studies">Why not two separate studies?</a><a href="#read-the-interaction-first">Read the interaction first</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="interaction-effects"><a href="interaction-effects.html"><span class="bk-toc-n">13.3</span>Interaction and interaction plots</a></li><li data-toc-t="repeated-measures"><a href="repeated-measures.html"><span class="bk-toc-n">13.4</span>Repeated measures and the Friedman test</a></li><li data-toc-t="nested-random-effects"><a href="nested-random-effects.html"><span class="bk-toc-n">13.5</span>Random effects and nested designs</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/correlation.html"><span class="bk-toc-n">14</span>Correlation</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A biologist raises water fleas at two temperatures, cool and warm, with little or plenty of food. Each of the four combinations gets 3 animals, by lot. She counts the young of each (invented data):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Little food</th><th>Plenty of food</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><th>Cool</th><td>4, 5, 6 (mean 5)</td><td>8, 9, 10 (mean 9)</td><td>7</td></tr>
+<tr><th>Warm</th><td>7, 8, 9 (mean 8)</td><td>12, 13, 14 (mean 13)</td><td>10.5</td></tr>
+<tr><th>Mean</th><td>6.5</td><td>11</td><td>8.75</td></tr>
+</tbody>
+</table></div>
+<p>This is a <a class="gl" href="../notes/blocking-factorial-designs.html" data-c="factorial-design">factorial design</a>, which you met in the chapter on study design. Its analysis is the <b><span class="gl" tabindex="0" data-c="two-way-anova">two-way ANOVA</span></b>. "Two-way" counts the factors, not the levels.</p>
+
+<h2 id="three-questions-one-study">Three questions, one study</h2>
+<ol>
+<li><b>Does temperature matter, on average over the foods?</b> This is the <b><span class="gl" tabindex="0" data-c="main-effect">main effect</span></b> of temperature. Compare the row means, 7 and 10.5.</li>
+<li><b>Does food matter, on average over the temperatures?</b> This is the main effect of food. Compare the column means, 6.5 and 11.</li>
+<li><b>Does the effect of food depend on the temperature?</b> If so, the two factors show an <b><span class="gl" tabindex="0" data-c="interaction-anova">interaction</span></b>. Plenty of food adds 4 young when it is cool and 5 when it is warm. Is that gap of 1 more than chance?</li>
+</ol>
+<p>The mean of one combination is a <b><span class="gl" tabindex="0" data-c="cell-mean">cell mean</span></b>. The averages along the edges of the table are <b><span class="gl" tabindex="0" data-c="marginal-mean">marginal means</span></b>.</p>
+<figure id="fig-grid"  class="bst-figure"><div class="bst-figimg" data-fig="two-way-anova-grid"><img src="../figures/two-way-anova-grid.svg" alt="A grid of mean root length. Without hormone: sand 20, loam 26, peat 29, row mean 25. With hormone: sand 24, loam 32, peat 37, row mean 31. Column means are 22, 29 and 33, and the grand mean is 28. The margins show the main effects." width="640" height="447" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> A second example, used below: cuttings of ivy with or without a rooting hormone in three soils. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="four-parts-of-the-variation">Four parts of the variation</h2>
+<p>Factor A has <i>a</i> levels, factor B has <i>b</i> levels, and each cell has <i>n</i> units.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Source</th><th>Sum of squares</th><th>df</th></tr></thead>
+<tbody>
+<tr><th>Factor A</th><td><math class="bst-m"><semantics><mrow><mi>b</mi><mi>n</mi><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mtext>A mean</mtext><mo>−</mo><mtext>grand mean</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">bn \sum (\text{A mean} - \text{grand mean})^2</annotation></semantics></math></td><td><math class="bst-m"><semantics><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a - 1</annotation></semantics></math></td></tr>
+<tr><th>Factor B</th><td><math class="bst-m"><semantics><mrow><mi>a</mi><mi>n</mi><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mtext>B mean</mtext><mo>−</mo><mtext>grand mean</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">an \sum (\text{B mean} - \text{grand mean})^2</annotation></semantics></math></td><td><math class="bst-m"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b - 1</annotation></semantics></math></td></tr>
+<tr><th>A × B</th><td>what the cell means show beyond A and B</td><td><math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a - 1)(b - 1)</annotation></semantics></math></td></tr>
+<tr><th>Within cells</th><td>distances of the values from their cell mean</td><td><math class="bst-m"><semantics><mrow><mi>a</mi><mi>b</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">ab(n - 1)</annotation></semantics></math></td></tr>
+<tr><th>Total</th><td>distances from the <a class="gl" href="../notes/anova-idea.html" data-c="grand-mean">grand mean</a></td><td><math class="bst-m"><semantics><mrow><mi>a</mi><mi>b</mi><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">abn - 1</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>The number in front is always the number of values behind each mean. Every line has its own <a class="gl" href="../notes/anova-table-f.html" data-c="mean-square">mean square</a>, and each is divided by the mean square within cells. So there are three F-tests.</p>
+
+<div class="worked">
+<p><b>Worked problem: water fleas.</b> Fill in the <a class="gl" href="../notes/anova-table-f.html" data-c="anova-table">ANOVA table</a> and draw a conclusion.</p>
+<p><b>1. Temperature.</b> Each row mean stands for 6 animals: <math class="bst-m"><semantics><mrow><mn>6</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>7</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>10.5</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">6[(7 - 8.75)^2 + (10.5 - 8.75)^2]</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>36.75</mn></mrow><annotation encoding="application/x-tex">= 36.75</annotation></semantics></math>, 1 df.</p>
+<p><b>2. Food.</b> <math class="bst-m"><semantics><mrow><mn>6</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>6.5</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>11</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">6[(6.5 - 8.75)^2 + (11 - 8.75)^2]</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>60.75</mn></mrow><annotation encoding="application/x-tex">= 60.75</annotation></semantics></math>, 1 df.</p>
+<p><b>3. Within cells.</b> In each cell the squared distances are 1, 0 and 1. Four cells give 8, with <math class="bst-m"><semantics><mrow><mn>4</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4 \times 2 = 8</annotation></semantics></math> df. The mean square is 1.</p>
+<p><b>4. Interaction.</b> All four cells together: <math class="bst-m"><semantics><mrow><mn>3</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>9</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo></mrow><annotation encoding="application/x-tex">3[(5 - 8.75)^2 + (9 - 8.75)^2 +</annotation></semantics></math> <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(8 - 8.75)^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mo stretchy="false">(</mo><mn>13</mn><mo>−</mo><mn>8.75</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>=</mo><mn>98.25</mn></mrow><annotation encoding="application/x-tex">+ (13 - 8.75)^2] = 98.25</annotation></semantics></math>. Take away the two main effects: <math class="bst-m"><semantics><mrow><mn>98.25</mn><mo>−</mo><mn>36.75</mn><mo>−</mo><mn>60.75</mn></mrow><annotation encoding="application/x-tex">98.25 - 36.75 - 60.75</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">= 0.75</annotation></semantics></math>, 1 df.</p>
+<p><b>5. F ratios.</b> Interaction 0.75 (p = 0.41), temperature 36.75 (p = 0.0003), food 60.75 (p = 0.00005), each with 1 and 8 df.</p>
+<p><b>6. Conclude.</b> There is no clear sign that the effect of food depends on the temperature. On average, warmth adds 3.5 young and plenty of food adds 4.5.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: ivy, from cell means.</b> The grid above has 6 cuttings per cell, and the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> is 4 mm in every cell. Test the three effects.</p>
+<p><b>1. Hormone.</b> <math class="bst-m"><semantics><mrow><mn>18</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>25</mn><mo>−</mo><mn>28</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>31</mn><mo>−</mo><mn>28</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">18[(25 - 28)^2 + (31 - 28)^2]</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>324</mn></mrow><annotation encoding="application/x-tex">= 324</annotation></semantics></math>, 1 df, mean square 324.</p>
+<p><b>2. Soil.</b> <math class="bst-m"><semantics><mrow><mn>12</mn><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mn>22</mn><mo>−</mo><mn>28</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>29</mn><mo>−</mo><mn>28</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>33</mn><mo>−</mo><mn>28</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">12[(22 - 28)^2 + (29 - 28)^2 + (33 - 28)^2]</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>744</mn></mrow><annotation encoding="application/x-tex">= 744</annotation></semantics></math>, 2 df, mean square 372.</p>
+<p><b>3. Interaction.</b> The six cells together give <math class="bst-m"><semantics><mrow><mn>6</mn><mo stretchy="false">(</mo><mn>64</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>81</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">6(64 + 4 + 1 + 16 + 16 + 81)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1092</mn></mrow><annotation encoding="application/x-tex">= 1092</annotation></semantics></math>. Then <math class="bst-m"><semantics><mrow><mn>1092</mn><mo>−</mo><mn>324</mn><mo>−</mo><mn>744</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">1092 - 324 - 744 = 24</annotation></semantics></math>, 2 df, mean square 12.</p>
+<p><b>4. Within cells.</b> The mean square is the common <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a>, <math class="bst-m"><semantics><mrow><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">4^2 = 16</annotation></semantics></math>, with <math class="bst-m"><semantics><mrow><mn>6</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">6 \times 5 = 30</annotation></semantics></math> df.</p>
+<p><b>5. F ratios.</b> Interaction <math class="bst-m"><semantics><mrow><mfrac><mn>12</mn><mn>16</mn></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\frac{12}{16} = 0.75</annotation></semantics></math> (p = 0.48). Hormone <math class="bst-m"><semantics><mrow><mfrac><mn>324</mn><mn>16</mn></mfrac><mo>=</mo><mn>20.3</mn></mrow><annotation encoding="application/x-tex">\frac{324}{16} = 20.3</annotation></semantics></math> (p = 0.0001). Soil <math class="bst-m"><semantics><mrow><mfrac><mn>372</mn><mn>16</mn></mfrac><mo>=</mo><mn>23.3</mn></mrow><annotation encoding="application/x-tex">\frac{372}{16} = 23.3</annotation></semantics></math> (p &lt; 0.0001).</p>
+<p><b>6. Conclude.</b> The hormone adds about 6 mm of root on average. Root length also differs among the soils. The data give no clear sign that the hormone works better in one soil than in another.</p>
+</div>
+
+<h2 id="why-not-two-separate-studies">Why not two separate studies?</h2>
+<ul>
+<li><b>Each unit works twice.</b> All 36 cuttings tell you about the hormone, and all 36 about the soil.</li>
+<li><b>Less noise.</b> The effect of the second factor is taken out of the scatter, as with blocks. In a block design the second factor is a nuisance. Here it is a question of its own.</li>
+<li><b>You can see an interaction.</b> A study of the hormone in one soil would never show whether other soils give another answer.</li>
+</ul>
+
+<h2 id="read-the-interaction-first">Read the interaction first</h2>
+<p>A main effect is an average. If the hormone helped in peat and did harm in sand, the average could be zero, and "no main effect" would hide two real effects. So look at the interaction before the main effects. The next topic is about what to do when it is there.</p>
+<p>The conditions are those of <a class="gl" href="../notes/anova-idea.html" data-c="analysis-of-variance">one-way ANOVA</a>, applied to the cells: independent units, similar spreads and roughly normal values. For pairs of levels, use the <a class="gl" href="../notes/post-hoc-planned.html" data-c="tukey-hsd">Tukey method</a> on the marginal means, or on the cell means if there is an interaction.</p>
+<p>Try to keep the cells equal in size. With unequal cells the parts no longer add up neatly, and programs offer several types of <a class="gl" href="../notes/standard-deviation-variance.html" data-c="sum-of-squares">sums of squares</a> (I, II and III) that can give different answers. Say which one you used.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Counting levels in place of factors.</b> Three soils are one factor.</li>
+<li><b>Using the cell size as the multiplier for main effects.</b> Count all the values behind the marginal mean.</li>
+<li><b>One unit per cell.</b> Then there is no scatter within cells, and the interaction cannot be tested.</li>
+<li><b>Saying "no interaction" when p is large.</b> Say "no clear sign of one". Small studies often miss interactions.</li>
+<li><b>Calling an effect of age, sex or species a cause.</b> Nobody assigned those.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:two-way-anova">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="randomized-block-anova.html"><span>&larr; Previous topic</span><b>Randomized block ANOVA</b></a><a class="tb-chapter-link next" href="interaction-effects.html"><span>Next topic &rarr;</span><b>Interaction and interaction plots</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/two-way-anova.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:two-way-anova">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

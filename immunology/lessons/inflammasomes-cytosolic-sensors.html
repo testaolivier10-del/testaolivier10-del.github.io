@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inflammasomes, RIG-I and cGAS-STING — Immunology | LevlPrep</title>
+<meta name="description" content="NLRP3 and its relatives build inflammasomes, which activate caspase-1, release IL-1β and can end in pyroptosis.">
+<link rel="canonical" href="https://levlprep.com/immunology/lessons/inflammasomes-cytosolic-sensors.html">
+<meta property="og:title" content="Inflammasomes, RIG-I and cGAS-STING — Immunology | LevlPrep">
+<meta property="og:description" content="NLRP3 and its relatives build inflammasomes, which activate caspase-1, release IL-1β and can end in pyroptosis.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/immunology/lessons/inflammasomes-cytosolic-sensors.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/immunology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/imm.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/immunology/lessons/inflammasomes-cytosolic-sensors.html#lesson",
+      "name": "Inflammasomes, RIG-I and cGAS-STING",
+      "url": "https://levlprep.com/immunology/lessons/inflammasomes-cytosolic-sensors.html",
+      "description": "NLRP3 and its relatives build inflammasomes, which activate caspase-1, release IL-1β and can end in pyroptosis.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "NOD-like receptor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "inflammasome"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "caspase-1"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "IL-1β"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "gasdermin D"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "pyroptosis"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "RIG-I"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "cGAS-STING"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/immunology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Immunology",
+          "item": "https://levlprep.com/immunology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Innate immunity: barriers, sensors and phagocytes",
+          "item": "https://levlprep.com/immunology/chapters/innate-immune-recognition.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Inflammasomes, RIG-I and cGAS-STING",
+          "item": "https://levlprep.com/immunology/lessons/inflammasomes-cytosolic-sensors.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="imm" data-topic="inflammasomes-cytosolic-sensors" data-unit="innate-immune-recognition">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="immunology">
+<section class="band short r3-lband" aria-label="Immunology: Learn"><div class="hwrap"><div>
+<nav class="imm-crumb imm-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Immunology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/innate-immune-recognition.html">Innate immunity: barriers, sensors and phagocytes</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Inflammasomes, RIG-I and cGAS-STING</span></nav>
+<p class="issue">Immunology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/immunology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="immunology">
+<button type="button" class="tb-toc-btn" aria-controls="imm-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail imm-nav-ref" id="imm-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="imm-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 117 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#immune-overview"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">The immune system at a glance</span><span class="tb-toc-count" data-toc-ch="immune-overview">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#innate-immune-recognition"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Innate immunity: barriers, sensors and phagocytes</span><span class="tb-toc-count" data-toc-ch="innate-immune-recognition">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/barriers-antimicrobial-peptides.html" data-toc-t="barriers-antimicrobial-peptides"><span class="tb-toc-tick"></span>Physical barriers and antimicrobial peptides</a><a class="tb-toc-topic" href="../lessons/pattern-recognition-receptors.html" data-toc-t="pattern-recognition-receptors"><span class="tb-toc-tick"></span>PAMPs, DAMPs and pattern recognition receptors</a><a class="tb-toc-topic" href="../lessons/toll-like-receptors.html" data-toc-t="toll-like-receptors"><span class="tb-toc-tick"></span>Toll-like receptors</a><a class="tb-toc-topic on" href="../lessons/inflammasomes-cytosolic-sensors.html" data-toc-t="inflammasomes-cytosolic-sensors" aria-current="page"><span class="tb-toc-tick"></span>Inflammasomes, RIG-I and cGAS-STING</a><a class="tb-toc-topic" href="../lessons/phagocytosis-killing.html" data-toc-t="phagocytosis-killing"><span class="tb-toc-tick"></span>Phagocytosis and how phagocytes kill</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cytokines-inflammation"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Cytokines and inflammation</span><span class="tb-toc-count" data-toc-ch="cytokines-inflammation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#antibodies-complement"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Antibodies and complement</span><span class="tb-toc-count" data-toc-ch="antibodies-complement">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#antibody-methods"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Laboratory methods that use antibodies</span><span class="tb-toc-count" data-toc-ch="antibody-methods">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#receptor-gene-rearrangement"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Antigen receptor gene rearrangement</span><span class="tb-toc-count" data-toc-ch="receptor-gene-rearrangement">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mhc-antigen-presentation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">MHC and antigen presentation</span><span class="tb-toc-count" data-toc-ch="mhc-antigen-presentation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lymphocyte-development"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">B cell and T cell development</span><span class="tb-toc-count" data-toc-ch="lymphocyte-development">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#t-cell-activation"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">T cell activation</span><span class="tb-toc-count" data-toc-ch="t-cell-activation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#effector-t-nk-cells"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">T cell effector functions and killer cells</span><span class="tb-toc-count" data-toc-ch="effector-t-nk-cells">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#b-cell-responses"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">B cell activation and antibody responses</span><span class="tb-toc-count" data-toc-ch="b-cell-responses">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#immune-memory-tolerance"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Memory, tolerance and regulation</span><span class="tb-toc-count" data-toc-ch="immune-memory-tolerance">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mucosal-immunity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Mucosal immunity</span><span class="tb-toc-count" data-toc-ch="mucosal-immunity">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infection-evolution"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Immunity to infection and the evolution of immunity</span><span class="tb-toc-count" data-toc-ch="infection-evolution">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#vaccination"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Vaccines</span><span class="tb-toc-count" data-toc-ch="vaccination">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#allergy-hypersensitivity"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Allergy and hypersensitivity</span><span class="tb-toc-count" data-toc-ch="allergy-hypersensitivity">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#autoimmune-disease"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Autoimmunity</span><span class="tb-toc-count" data-toc-ch="autoimmune-disease">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#immunodeficiency-hiv"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Immunodeficiency and HIV</span><span class="tb-toc-count" data-toc-ch="immunodeficiency-hiv">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#transplant-immunology"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Transplantation</span><span class="tb-toc-count" data-toc-ch="transplant-immunology">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#tumor-immunotherapy"><span class="tb-toc-num">20</span><span class="tb-toc-modtitle">Tumor immunology and immunotherapy</span><span class="tb-toc-count" data-toc-ch="tumor-immunotherapy">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="imm-ls cx-ls imm-stepped" data-course="immunology" data-next-title="Phagocytosis and how phagocytes kill" data-next-unit="innate-immune-recognition" data-next-free="1">
+  <main id="main" class="imm-ls-main imm-lesson ls-main">
+  <header class="imm-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.4</div>
+    <h1>Inflammasomes, RIG-I and cGAS-STING</h1>
+    <p class="lede">Sensors in the cytoplasm detect what surface receptors miss.</p>
+    <p class="imm-tags imm-nav-ref"><span class="imm-tag">Trace an immune response</span><span class="imm-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="imm-ls-rail imm-nav-ref" aria-label="Lesson parts">
+    <p class="imm-ls-k cx-ls-k">Chapter 2 · Innate immunity: barriers, sensors and phagocytes</p>
+    <p class="imm-ls-links"><a href="../chapters/innate-immune-recognition.html">&larr; Back to the chapter</a><a href="../notes/inflammasomes-cytosolic-sensors.html">Read the notes</a></p>
+    <div class="imm-ls-prog cx-ls-prog"><div class="imm-ls-track"><div class="imm-ls-fill"></div></div><span class="imm-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="imm-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="imm-ls-card">
+  <section class="imm-part imm-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="imm-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="imm-step-body imm-hook">A bacterium escapes from its vesicle and swims in the cytoplasm of a <a class="gl" href="../notes/myeloid-cells.html" data-c="macrophage">macrophage</a>. No surface receptor can see it now. The cell has one move left: burst, and take the hiding place away.</div>
+  </section>
+  <section class="imm-part imm-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="imm-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="imm-step-body"><nav class="imm-nav-ref" aria-label="Earlier topics"><ul class="imm-links"><li><a href="../notes/pattern-recognition-receptors.html">PAMPs, DAMPs and pattern recognition receptors</a></li><li><a href="../notes/toll-like-receptors.html">Toll-like receptors</a></li></ul></nav></div>
+  </section>
+  <section class="imm-part imm-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="imm-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="imm-step-body"><div class="imm-qs" data-set="prereq"><div class="imm-q" data-qid="inflammasomes-cytosolic-sensors-pre-1"><p class="imm-q-stem"><span class="imm-q-n">1.</span> Which transcription factor do most Toll-like receptors release?</p><ol class="imm-opts"><li>NF-κB</li><li>MyD88</li><li>TRIF</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>MyD88 and TRIF are adaptors.</p><ul><li><b>Correct:</b> NF-κB: </li><li>MyD88: </li><li>TRIF: </li></ul></details></div><div class="imm-q" data-qid="inflammasomes-cytosolic-sensors-pre-2"><p class="imm-q-stem"><span class="imm-q-n">2.</span> What does IRF3 switch on?</p><ol class="imm-opts"><li>Type I interferon</li><li>Lysozyme</li><li>Histamine</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>IRF3 leads to the cytokines that warn about viruses.</p><ul><li><b>Correct:</b> Type I interferon: </li><li>Lysozyme: </li><li>Histamine: </li></ul></details></div></div></div>
+  </section>
+  <section class="imm-part imm-step" id="figure" aria-labelledby="h-figure">
+    <p class="imm-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="imm-step-body"><figure class="imm-figure imm-lesson-fig"><div class="imm-figimg" data-fig="inflammasome-two-signals"><img src="../figures/inflammasome-two-signals.svg" alt="Signal 1: LPS and TLR4 lead through NF-κB to the IL-1β precursor and more NLRP3. Signal 2: ATP, toxins or crystals make potassium leave the cell, and NLRP3, a linker protein and caspase-1 assemble into a wheel. Caspase-1 cuts the precursor into IL-1β and frees part of gasdermin D, which forms pores. IL-1β leaves through the pores, and the cell swells and bursts." width="640" height="675" loading="lazy" decoding="async"></div><figcaption>Signal 1 makes the parts. Signal 2 puts them together. <span class="imm-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="imm-part imm-step" id="chain" aria-labelledby="h-chain">
+    <p class="imm-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="imm-step-body"><ol class="imm-chain"><li><span class="imm-cause">A <a class="gl" href="../notes/toll-like-receptors.html" data-c="toll-like-receptor">Toll-like receptor</a> detects a microbe</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">the cell makes <span class="gl" tabindex="0" data-c="interleukin-1-beta">IL-1β</span> precursor and waits</span></li><li><span class="imm-cause">A second signal shows damage or entry</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">an <span class="gl" tabindex="0" data-c="inflammasome">inflammasome</span> forms and activates <span class="gl" tabindex="0" data-c="caspase-1">caspase-1</span></span></li><li><span class="imm-cause">Caspase-1 cuts the precursor and <span class="gl" tabindex="0" data-c="gasdermin-d">gasdermin D</span></span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">IL-1β leaves through pores, and the cell may burst</span></li><li><span class="imm-cause"><span class="gl" tabindex="0" data-c="rig-i">RIG-I</span> finds viral RNA, or <span class="gl" tabindex="0" data-c="cgas-sting">cGAS</span> finds DNA</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect"><a class="gl" href="../notes/toll-like-receptors.html" data-c="irf3">IRF3</a> switches on <a class="gl" href="../notes/toll-like-receptors.html" data-c="type-i-interferon">type I interferon</a></span></li></ol></div>
+  </section>
+  <section class="imm-part imm-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="imm-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="imm-step-body"><ul class="imm-ideas"><li>NOD1 and NOD2: wall pieces, <a class="gl" href="../notes/toll-like-receptors.html" data-c="nf-kb">NF-κB</a>. NLRP3 and relatives: inflammasomes.</li><li>Inflammasome to caspase-1 to IL-1β and pores.</li><li>RNA: RIG-I or MDA5, then MAVS. DNA: cGAS, cGAMP, then STING. Both end at IRF3.</li><li>Two signals keep a powerful <a class="gl" href="../notes/toll-like-receptors.html" data-c="cytokine">cytokine</a> from being released by mistake.</li></ul></div>
+  </section>
+  <section class="imm-part imm-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="imm-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="imm-step-body imm-misconception"><p class="imm-wrong"><b>The wrong idea:</b> <span class="gl" tabindex="0" data-c="pyroptosis">Pyroptosis</span> is an accident: the cell is killed by the microbe.</p><p class="imm-right"><b>What actually happens:</b> The cell carries out its own death program. It removes the microbe’s shelter and sounds an alarm.</p></div>
+  </section>
+  <section class="imm-part imm-step" id="check" aria-labelledby="h-check">
+    <p class="imm-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="imm-step-body"><p class="imm-hint">Anything you miss goes into your review queue.</p><div class="imm-qs" data-set="check"><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-1"><p class="imm-q-stem"><span class="imm-q-n">1.</span> What does an inflammasome activate?</p><ol class="imm-opts"><li>Caspase-1</li><li>MyD88</li><li>Lysozyme</li><li>TLR4</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Caspase-1 then cuts two things: the IL-1β precursor and gasdermin D.</p><ul><li><b>Correct:</b> Caspase-1: Right: it brings copies of the enzyme together, and they switch one another on.</li><li>MyD88: That adaptor works with Toll-like receptors.</li><li>Lysozyme: Lysozyme needs no activation by an inflammasome.</li><li>TLR4: TLR4 is a membrane receptor that acts earlier.</li></ul></details></div><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-2"><p class="imm-q-stem"><span class="imm-q-n">2.</span> What does cGAS detect?</p><ol class="imm-opts"><li>Lipopolysaccharide on the cell surface</li><li>Double-stranded DNA in the cytoplasm</li><li>Short RNA with three phosphates</li><li>Sugars of the yeast wall</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>The name helps: cGAS makes cGAMP, a small ring-shaped messenger.</p><ul><li>Lipopolysaccharide on the cell surface: TLR4 does that.</li><li><b>Correct:</b> Double-stranded DNA in the cytoplasm: Right: DNA should be in the nucleus and mitochondria, so DNA here is a warning.</li><li>Short RNA with three phosphates: RIG-I does that.</li><li>Sugars of the yeast wall: Dectin-1 does that.</li></ul></details></div><div class="imm-set"><section class="imm-stim" data-stim="inflammasomes-cytosolic-sensors-s1" aria-labelledby="stim-inflammasomes-cytosolic-sensors-s1"><p class="imm-stim-k">Data</p><h3 id="stim-inflammasomes-cytosolic-sensors-s1">Two signals</h3><div class="imm-stim-text">Invented data. Macrophages get LPS for 4 hours, ATP outside the cell for 30 minutes, or both. Released IL-1β, its precursor inside the cells, and dead cells are measured.</div><div class="table-wrap" tabindex="0" role="region" aria-label="IL-1β needs two steps (invented data for practice)"><table class="imm-data"><caption>IL-1β needs two steps (invented data for practice)</caption><thead><tr><th scope="col">Cells and treatment</th><th scope="col">IL-1β released (pg/mL)</th><th scope="col">Precursor inside (units)</th><th scope="col">Dead cells</th></tr></thead><tbody><tr><th scope="row">Ordinary, nothing</th><td>0</td><td>0</td><td>3%</td></tr><tr><th scope="row">Ordinary, LPS alone</th><td>5</td><td>900</td><td>4%</td></tr><tr><th scope="row">Ordinary, ATP alone</th><td>2</td><td>0</td><td>5%</td></tr><tr><th scope="row">Ordinary, LPS then ATP</th><td>1,200</td><td>150</td><td>62%</td></tr><tr><th scope="row">No NLRP3, LPS then ATP</th><td>8</td><td>910</td><td>6%</td></tr><tr><th scope="row">No gasdermin D, LPS then ATP</th><td>110</td><td>170</td><td>8%</td></tr></tbody></table></div><p class="imm-small imm-stim-src">Data made up for practice.</p></section><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-3"><p class="imm-q-stem"><span class="imm-q-n">3.</span> What does LPS alone do?</p><ol class="imm-opts"><li>It kills the macrophages</li><li>It activates the inflammasome fully</li><li>It makes cells build the precursor</li><li>It cuts the precursor into IL-1β</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>This is called priming, or signal 1.</p><ul><li>It kills the macrophages: Only 4% are dead, close to the 3% without treatment.</li><li>It activates the inflammasome fully: Then IL-1β would be released.</li><li><b>Correct:</b> It makes cells build the precursor: Right: LPS acts through TLR4 and NF-κB, which switches on the gene.</li><li>It cuts the precursor into IL-1β: The precursor stays whole inside the cells: 900 units, with almost no release.</li></ul></details></div><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-4"><p class="imm-q-stem"><span class="imm-q-n">4.</span> What does the row without NLRP3 show?</p><ol class="imm-opts"><li>NLRP3 is needed to make the precursor</li><li>NLRP3 forms the pores in the membrane</li><li>Cells without NLRP3 fail to detect LPS</li><li>NLRP3 is needed for the second step</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>NLRP3 senses trouble caused by ATP: potassium leaving the cell.</p><ul><li>NLRP3 is needed to make the precursor: The precursor is there: 910 units.</li><li>NLRP3 forms the pores in the membrane: Gasdermin D does that.</li><li>Cells without NLRP3 fail to detect LPS: They made the precursor after LPS, so they detected it.</li><li><b>Correct:</b> NLRP3 is needed for the second step: Right: the precursor is neither cut nor released.</li></ul></details></div><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-5"><p class="imm-q-stem"><span class="imm-q-n">5.</span> In cells without gasdermin D the precursor falls, but little IL-1β is released. What is the best explanation?</p><ol class="imm-opts"><li>Caspase-1 is missing in these cells</li><li>IL-1β is cut but has no good way out</li><li>The cells died before IL-1β could be made</li><li>LPS did not reach the cells</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Cutting and release are separate steps, and caspase-1 starts both.</p><ul><li>Caspase-1 is missing in these cells: Then the precursor would stay high, as without NLRP3.</li><li><b>Correct:</b> IL-1β is cut but has no good way out: Right: caspase-1 works, and the pores that let IL-1β leave do not form.</li><li>The cells died before IL-1β could be made: 8% are dead, far fewer than the 62% in ordinary cells.</li><li>LPS did not reach the cells: The rest of the precursor shows that priming took place.</li></ul></details></div></div><div class="imm-set"><section class="imm-stim" data-stim="inflammasomes-cytosolic-sensors-s2" aria-labelledby="stim-inflammasomes-cytosolic-sensors-s2"><p class="imm-stim-k">Data</p><h3 id="stim-inflammasomes-cytosolic-sensors-s2">RNA virus or DNA virus?</h3><div class="imm-stim-text">Invented data. Lining cells that lack one protein are infected with a virus whose genome is RNA or a virus whose genome is DNA. Type I interferon is given as a percent of ordinary cells.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Type I interferon (invented data for practice)"><table class="imm-data"><caption>Type I interferon (invented data for practice)</caption><thead><tr><th scope="col">Missing protein</th><th scope="col">RNA virus</th><th scope="col">DNA virus</th></tr></thead><tbody><tr><th scope="row">RIG-I</th><td>9%</td><td>96%</td></tr><tr><th scope="row">MAVS</th><td>3%</td><td>98%</td></tr><tr><th scope="row">cGAS</th><td>97%</td><td>8%</td></tr><tr><th scope="row">STING</th><td>99%</td><td>4%</td></tr><tr><th scope="row">IRF3</th><td>6%</td><td>7%</td></tr></tbody></table></div><p class="imm-small imm-stim-src">Data made up for practice.</p></section><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-7"><p class="imm-q-stem"><span class="imm-q-n">6.</span> Which proteins belong to the pathway for the RNA virus?</p><ol class="imm-opts"><li>RIG-I, MAVS, IRF3</li><li>RIG-I, cGAS and STING</li><li>MAVS and STING</li><li>IRF3 alone</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Read down one column and mark each protein whose loss matters.</p><ul><li><b>Correct:</b> RIG-I, MAVS, IRF3: Right: loss of any of the three removes the response to this virus.</li><li>RIG-I, cGAS and STING: Loss of cGAS or STING leaves the response at 97 to 99%.</li><li>MAVS and STING: STING is not needed for the RNA virus.</li><li>IRF3 alone: RIG-I and MAVS are needed as well.</li></ul></details></div><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-8"><p class="imm-q-stem"><span class="imm-q-n">7.</span> Where do the two pathways meet?</p><ol class="imm-opts"><li>At RIG-I</li><li>At MAVS</li><li>At STING</li><li>At or before IRF3</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Different sensors, one shared output: type I interferon.</p><ul><li>At RIG-I: The DNA virus is sensed without it.</li><li>At MAVS: MAVS serves the RNA pathway.</li><li>At STING: STING serves the DNA pathway.</li><li><b>Correct:</b> At or before IRF3: Right: loss of IRF3 removes the response to both.</li></ul></details></div></div><div class="imm-q" data-qid="imm-inflammasomes-cytosolic-sensors-14"><p class="imm-q-stem"><span class="imm-q-n">8.</span> Put the steps to pyroptosis in order.</p><ol class="imm-opts"><li>LPS switches on the gene for the IL-1β precursor</li><li>Potassium leaves the cell after a second signal</li><li>NLRP3 and its partners form an inflammasome</li><li>Caspase-1 cuts gasdermin D and the precursor</li><li>Pores open, IL-1β leaves and the cell swells and bursts</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Priming, trigger, assembly, cutting, release.</p><ul><li>Correct order: 1. LPS switches on the gene for the IL-1β precursor 2. Potassium leaves the cell after a second signal 3. NLRP3 and its partners form an inflammasome 4. Caspase-1 cuts gasdermin D and the precursor 5. Pores open, IL-1β leaves and the cell swells and bursts</li></ul></details></div></div></div>
+  </section>
+  <section class="imm-part imm-step" id="summary" aria-labelledby="h-summary">
+    <p class="imm-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="imm-step-body">Sensors in the cytoplasm detect what surface receptors miss. NLRP3 and its relatives build inflammasomes, which activate caspase-1, release IL-1β and can end in pyroptosis. RIG-I and MDA5 detect viral RNA through MAVS. cGAS detects DNA and signals through cGAMP and STING. The RNA and DNA routes both lead to type I interferon.</div>
+  </section>
+  <section class="imm-part imm-step" id="next" aria-labelledby="h-next">
+    <p class="imm-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="imm-step-body"><nav class="imm-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="phagocytosis-killing.html">Phagocytosis and how phagocytes kill &rarr;</a></p></nav></div>
+  </section>
+  <section class="imm-part imm-step" id="connections" aria-labelledby="h-connections">
+    <p class="imm-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="imm-step-body"><ul class="imm-links imm-nav-ref"><li><a href="../notes/pattern-recognition-receptors.html">Back: PAMPs, DAMPs and pattern recognition receptors (2.2)</a></li><li><a href="../notes/toll-like-receptors.html">Back: Toll-like receptors (2.3)</a></li><li><a href="phagocytosis-killing.html">Next: Phagocytosis and how phagocytes kill (2.5)</a></li></ul></div>
+  </section>
+    <div class="imm-ls-actions imm-nav-ref"><button type="button" class="imm-ls-back">&larr; Previous</button><button type="button" class="imm-ls-go">Continue &rarr;</button><a class="imm-ls-go" hidden href="phagocytosis-killing.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.imm-ls'),p=s&&s.querySelectorAll('.imm-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.imm-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('immunology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="imm-foot xshell">
+  <p class="imm-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="imm-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="immunology" data-report-question="lesson:inflammasomes-cytosolic-sensors">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="imm-page-data">{"topic":"inflammasomes-cytosolic-sensors","unit":"innate-immune-recognition","free":true,"prereq":[{"id":"inflammasomes-cytosolic-sensors-pre-1","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","q":"Which transcription factor do most Toll-like receptors release?","options":["NF-κB","MyD88","TRIF"],"correct":0,"why":{"correct":"MyD88 and TRIF are adaptors.","options":["","",""]},"reviewHref":"../notes/toll-like-receptors.html","reviewTitle":"Toll-like receptors"},{"id":"inflammasomes-cytosolic-sensors-pre-2","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","q":"What does IRF3 switch on?","options":["Type I interferon","Lysozyme","Histamine"],"correct":0,"why":{"correct":"IRF3 leads to the cytokines that warn about viruses.","options":["","",""]},"reviewHref":"../notes/toll-like-receptors.html","reviewTitle":"Toll-like receptors"}],"check":[{"id":"imm-inflammasomes-cytosolic-sensors-1","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"1","level":"recall","diff":1,"q":"What does an inflammasome activate?","options":["Caspase-1","MyD88","Lysozyme","TLR4"],"correct":0,"why":{"correct":"Caspase-1 then cuts two things: the IL-1β precursor and gasdermin D.","options":["Right: it brings copies of the enzyme together, and they switch one another on.","That adaptor works with Toll-like receptors.","Lysozyme needs no activation by an inflammasome.","TLR4 is a membrane receptor that acts earlier."]}},{"id":"imm-inflammasomes-cytosolic-sensors-2","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"1","level":"recall","diff":1,"q":"What does cGAS detect?","options":["Lipopolysaccharide on the cell surface","Double-stranded DNA in the cytoplasm","Short RNA with three phosphates","Sugars of the yeast wall"],"correct":1,"why":{"correct":"The name helps: cGAS makes cGAMP, a small ring-shaped messenger.","options":["TLR4 does that.","Right: DNA should be in the nucleus and mitochondria, so DNA here is a warning.","RIG-I does that.","Dectin-1 does that."]}},{"id":"imm-inflammasomes-cytosolic-sensors-3","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"5","level":"analyze","diff":2,"stimulus":"inflammasomes-cytosolic-sensors-s1","q":"What does LPS alone do?","options":["It kills the macrophages","It activates the inflammasome fully","It makes cells build the precursor","It cuts the precursor into IL-1β"],"correct":2,"why":{"correct":"This is called priming, or signal 1.","options":["Only 4% are dead, close to the 3% without treatment.","Then IL-1β would be released.","Right: LPS acts through TLR4 and NF-κB, which switches on the gene.","The precursor stays whole inside the cells: 900 units, with almost no release."]}},{"id":"imm-inflammasomes-cytosolic-sensors-4","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"5","level":"analyze","diff":2,"stimulus":"inflammasomes-cytosolic-sensors-s1","q":"What does the row without NLRP3 show?","options":["NLRP3 is needed to make the precursor","NLRP3 forms the pores in the membrane","Cells without NLRP3 fail to detect LPS","NLRP3 is needed for the second step"],"correct":3,"why":{"correct":"NLRP3 senses trouble caused by ATP: potassium leaving the cell.","options":["The precursor is there: 910 units.","Gasdermin D does that.","They made the precursor after LPS, so they detected it.","Right: the precursor is neither cut nor released."]}},{"id":"imm-inflammasomes-cytosolic-sensors-5","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"5","level":"analyze","diff":3,"stimulus":"inflammasomes-cytosolic-sensors-s1","q":"In cells without gasdermin D the precursor falls, but little IL-1β is released. What is the best explanation?","options":["Caspase-1 is missing in these cells","IL-1β is cut but has no good way out","The cells died before IL-1β could be made","LPS did not reach the cells"],"correct":1,"why":{"correct":"Cutting and release are separate steps, and caspase-1 starts both.","options":["Then the precursor would stay high, as without NLRP3.","Right: caspase-1 works, and the pores that let IL-1β leave do not form.","8% are dead, far fewer than the 62% in ordinary cells.","The rest of the precursor shows that priming took place."]}},{"id":"imm-inflammasomes-cytosolic-sensors-7","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"5","level":"analyze","diff":2,"stimulus":"inflammasomes-cytosolic-sensors-s2","q":"Which proteins belong to the pathway for the RNA virus?","options":["RIG-I, MAVS, IRF3","RIG-I, cGAS and STING","MAVS and STING","IRF3 alone"],"correct":0,"why":{"correct":"Read down one column and mark each protein whose loss matters.","options":["Right: loss of any of the three removes the response to this virus.","Loss of cGAS or STING leaves the response at 97 to 99%.","STING is not needed for the RNA virus.","RIG-I and MAVS are needed as well."]}},{"id":"imm-inflammasomes-cytosolic-sensors-8","type":"single","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"5","level":"analyze","diff":2,"stimulus":"inflammasomes-cytosolic-sensors-s2","q":"Where do the two pathways meet?","options":["At RIG-I","At MAVS","At STING","At or before IRF3"],"correct":3,"why":{"correct":"Different sensors, one shared output: type I interferon.","options":["The DNA virus is sensed without it.","MAVS serves the RNA pathway.","STING serves the DNA pathway.","Right: loss of IRF3 removes the response to both."]}},{"id":"imm-inflammasomes-cytosolic-sensors-14","type":"order","unit":"innate-immune-recognition","topic":"inflammasomes-cytosolic-sensors","practice":"3","level":"apply","diff":2,"q":"Put the steps to pyroptosis in order.","options":["LPS switches on the gene for the IL-1β precursor","Potassium leaves the cell after a second signal","NLRP3 and its partners form an inflammasome","Caspase-1 cuts gasdermin D and the precursor","Pores open, IL-1β leaves and the cell swells and bursts"],"why":{"correct":"Priming, trigger, assembly, cutting, release."}}],"stimuli":{"inflammasomes-cytosolic-sensors-s1":{"kind":"quantitative","title":"Two signals","html":"\u003cdiv class=\"imm-stim-text\">Invented data. Macrophages get LPS for 4 hours, ATP outside the cell for 30 minutes, or both. Released IL-1β, its precursor inside the cells, and dead cells are measured.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"IL-1β needs two steps (invented data for practice)\">\u003ctable class=\"imm-data\">\u003ccaption>IL-1β needs two steps (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Cells and treatment\u003c/th>\u003cth scope=\"col\">IL-1β released (pg/mL)\u003c/th>\u003cth scope=\"col\">Precursor inside (units)\u003c/th>\u003cth scope=\"col\">Dead cells\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Ordinary, nothing\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>3%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Ordinary, LPS alone\u003c/th>\u003ctd>5\u003c/td>\u003ctd>900\u003c/td>\u003ctd>4%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Ordinary, ATP alone\u003c/th>\u003ctd>2\u003c/td>\u003ctd>0\u003c/td>\u003ctd>5%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Ordinary, LPS then ATP\u003c/th>\u003ctd>1,200\u003c/td>\u003ctd>150\u003c/td>\u003ctd>62%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">No NLRP3, LPS then ATP\u003c/th>\u003ctd>8\u003c/td>\u003ctd>910\u003c/td>\u003ctd>6%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">No gasdermin D, LPS then ATP\u003c/th>\u003ctd>110\u003c/td>\u003ctd>170\u003c/td>\u003ctd>8%\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"imm-small imm-stim-src\">Data made up for practice.\u003c/p>"},"inflammasomes-cytosolic-sensors-s2":{"kind":"quantitative","title":"RNA virus or DNA virus?","html":"\u003cdiv class=\"imm-stim-text\">Invented data. Lining cells that lack one protein are infected with a virus whose genome is RNA or a virus whose genome is DNA. Type I interferon is given as a percent of ordinary cells.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Type I interferon (invented data for practice)\">\u003ctable class=\"imm-data\">\u003ccaption>Type I interferon (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Missing protein\u003c/th>\u003cth scope=\"col\">RNA virus\u003c/th>\u003cth scope=\"col\">DNA virus\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">RIG-I\u003c/th>\u003ctd>9%\u003c/td>\u003ctd>96%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">MAVS\u003c/th>\u003ctd>3%\u003c/td>\u003ctd>98%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">cGAS\u003c/th>\u003ctd>97%\u003c/td>\u003ctd>8%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">STING\u003c/th>\u003ctd>99%\u003c/td>\u003ctd>4%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">IRF3\u003c/th>\u003ctd>6%\u003c/td>\u003ctd>7%\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"imm-small imm-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.ImmSection = 'learn'; window.ImmBase = '../';</script>
+<script src="../assets/imm-curriculum.js" defer></script>
+<script src="../assets/imm-core.js" defer></script>
+<script src="../assets/imm-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/imm-expr.js" defer></script>
+<script src="../assets/imm-math.js" defer></script>
+<script src="../assets/imm-calc.js" defer></script>
+<script src="../assets/imm-grade.js" defer></script>
+<script src="../assets/imm-questions.js" defer></script>
+<script src="../assets/imm-lesson.js" defer></script>
+<script src="../assets/imm-toc.js" defer></script>
+</body>
+</html>

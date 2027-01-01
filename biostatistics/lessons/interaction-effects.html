@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interaction and interaction plots — Biostatistics | LevlPrep</title>
+<meta name="description" content="Two factors interact when the effect of one depends on the other. In an interaction plot the lines are then not parallel.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/interaction-effects.html">
+<meta property="og:title" content="Interaction and interaction plots — Biostatistics | LevlPrep">
+<meta property="og:description" content="Two factors interact when the effect of one depends on the other. In an interaction plot the lines are then not parallel.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/interaction-effects.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/interaction-effects.html#lesson",
+      "name": "Interaction and interaction plots",
+      "url": "https://levlprep.com/biostatistics/lessons/interaction-effects.html",
+      "description": "Two factors interact when the effect of one depends on the other. In an interaction plot the lines are then not parallel.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "interaction plot"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "simple effect"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "difference of differences"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "additive effects"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "crossing interaction"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "synergy"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blocks and two factors",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-several-factors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Interaction and interaction plots",
+          "item": "https://levlprep.com/biostatistics/lessons/interaction-effects.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="interaction-effects" data-unit="anova-several-factors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-several-factors.html">Blocks and two factors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Interaction and interaction plots</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/randomized-block-anova.html" data-toc-t="randomized-block-anova"><span class="tb-toc-tick"></span>Randomized block ANOVA</a><a class="tb-toc-topic" href="../lessons/two-way-anova.html" data-toc-t="two-way-anova"><span class="tb-toc-tick"></span>Two-way ANOVA</a><a class="tb-toc-topic on" href="../lessons/interaction-effects.html" data-toc-t="interaction-effects" aria-current="page"><span class="tb-toc-tick"></span>Interaction and interaction plots</a><a class="tb-toc-topic" href="../lessons/repeated-measures.html" data-toc-t="repeated-measures"><span class="tb-toc-tick"></span>Repeated measures and the Friedman test</a><a class="tb-toc-topic" href="../lessons/nested-random-effects.html" data-toc-t="nested-random-effects"><span class="tb-toc-tick"></span>Random effects and nested designs</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Repeated measures and the Friedman test" data-next-unit="anova-several-factors">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 13 · Topic 13.3</div>
+    <h1>Interaction and interaction plots</h1>
+    <p class="lede">Two factors interact when the effect of one depends on the other.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Interpret data and output</span><span class="bst-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 13 · Blocks and two factors</p>
+    <p class="bst-ls-links"><a href="../chapters/anova-several-factors.html">&larr; Back to the chapter</a><a href="../notes/interaction-effects.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A cold spell kills some bees. Mites kill a few more. A beekeeper who knows both numbers adds them up, and is shocked by the winter: with cold and mites together, far more bees die than the sum. The two dangers do not simply add.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/two-way-anova.html">Two-way ANOVA</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="interaction-effects-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What is a main effect?</p><ol class="bst-opts"><li>The effect of one factor, averaged over the levels of the other</li><li>The largest effect in the study</li><li>The effect of both factors together</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>You read it from the marginal means.</p><ul><li><b>Correct:</b> The effect of one factor, averaged over the levels of the other: </li><li>The largest effect in the study: </li><li>The effect of both factors together: </li></ul></details></div><div class="bst-q" data-qid="interaction-effects-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> In a two-way ANOVA with two levels of each factor, how many cells are there?</p><ol class="bst-opts"><li>4</li><li>2</li><li>3</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Each level of one factor meets each level of the other.</p><ul><li><b>Correct:</b> 4: </li><li>2: </li><li>3: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="interaction-bees"><img src="../figures/interaction-bees.svg" alt="An interaction plot of bee deaths in percent. Without mites, deaths rise from 30 in warm hives to 42 in cold hives. With mites they rise from 34 to 70. If the effects were additive, cold hives with mites would have 46. The observed value is 24 higher." width="640" height="414" loading="lazy" decoding="async"></div><figcaption>Without an <a class="gl" href="../notes/two-way-anova.html" data-c="interaction-anova">interaction</a>, the red line would end at the open circle. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">Cold raises deaths by 12 points without mites and by 36 with mites</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">"the effect of cold" is not one number</span></li><li><span class="bst-cause">In a plot, the two lines have different slopes</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">lines that are far from parallel suggest an interaction</span></li><li><span class="bst-cause">The difference between the two effects is 24 points</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">that is the size of the interaction, and the F-test asks if chance could explain it</span></li><li><span class="bst-cause">The interaction is clear</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">report the effect of cold separately, with and without mites</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>Interaction = the effect of one factor depends on the level of the other.</li><li>Two by two: interaction = (effect of A with B) − (effect of A without B).</li><li>Clear interaction: report <b><span class="gl" tabindex="0" data-c="simple-effect">simple effects</span></b>. <a class="gl" href="../notes/two-way-anova.html" data-c="main-effect">Main effects</a> are averages that may mislead.</li><li>It can depend on the scale: equal ratios are not equal differences.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> An interaction means that the two factors are related to each other.</p><p class="bst-right"><b>What actually happens:</b> The factors may be completely unrelated, as when lots assign both. An interaction is about how they <b>act on the response</b> together.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-set"><section class="bst-stim" data-stim="interaction-effects-s1" aria-labelledby="stim-interaction-effects-s1"><p class="bst-stim-k">Data</p><h3 id="stim-interaction-effects-s1">Two extracts against pond algae</h3><div class="bst-stim-text">A lab adds plant extract A, extract B, both or neither to jars of algae, with eight jars for each combination, by lot. The response is growth, with the mean of the untreated jars set to 100.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Mean growth of the algae (invented data for practice)"><table class="bst-data"><caption>Mean growth of the algae (invented data for practice)</caption><thead><tr><th scope="col"></th><th scope="col">No extract B</th><th scope="col">Extract B</th></tr></thead><tbody><tr><th scope="row">No extract A</th><td>100</td><td>70</td></tr><tr><th scope="row">Extract A</th><td>80</td><td>20</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-interaction-effects-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What is the simple effect of extract A (with A minus without A) when there is no extract B?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mn>80</mn><mo>−</mo><mn>100</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">80 - 100 = -20</annotation></semantics></math>: growth falls by 20.</p><ul><li>Answer: -20</li></ul></details></div><div class="bst-q" data-qid="bst-interaction-effects-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> If the effects of A and B were additive, what mean growth would you expect with both extracts?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>A alone takes away 20 and B alone takes away 30. Together: <math class="bst-m"><semantics><mrow><mn>100</mn><mo>−</mo><mn>20</mn><mo>−</mo><mn>30</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">100 - 20 - 30 = 50</annotation></semantics></math>.</p><ul><li>Answer: 50</li></ul></details></div><div class="bst-q" data-qid="bst-interaction-effects-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> How large is the interaction, measured as the difference of differences (effect of A with B minus effect of A without B)?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>With B: <math class="bst-m"><semantics><mrow><mn>20</mn><mo>−</mo><mn>70</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">20 - 70 = -50</annotation></semantics></math>. Without B: <math class="bst-m"><semantics><mrow><mn>80</mn><mo>−</mo><mn>100</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">80 - 100 = -20</annotation></semantics></math>. The difference is <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>50</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>20</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">-50 - (-20) = -30</annotation></semantics></math>. This is also the gap between observed and expected: <math class="bst-m"><semantics><mrow><mn>20</mn><mo>−</mo><mn>50</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">20 - 50 = -30</annotation></semantics></math>.</p><ul><li>Answer: -30</li></ul></details></div><div class="bst-q" data-qid="bst-interaction-effects-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> The F-test for the interaction gives p &lt; 0.001. How would you describe the result?</p><ol class="bst-opts"><li>Antagonism: together the extracts do less than expected</li><li>Synergy: together the extracts do more than expected</li><li>No interaction: each extract lowers growth when alone</li><li>Two main effects, which is the full story of this study</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Compare the joint effect with the sum of the separate effects.</p><ul><li>Antagonism: together the extracts do less than expected: They cut growth to 20, and adding the effects predicts 50.</li><li><b>Correct:</b> Synergy: together the extracts do more than expected: Right: growth is 30 points below the additive prediction.</li><li>No interaction: each extract lowers growth when alone: Working alone says nothing about working together.</li><li>Two main effects, which is the full story of this study: The interaction is large and clear, so the averages leave out the main point.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="interaction-effects-s2" aria-labelledby="stim-interaction-effects-s2"><p class="bst-stim-k">Data</p><h3 id="stim-interaction-effects-s2">Song learning in finches</h3><div class="bst-stim-text">Young and old finches (8 birds per cell) hear a new song in the morning, at noon or in the evening. Lots decide the time. The response is how many parts of the song a bird copies, with a mean square within cells of 25. The ANOVA gives: age F = 0.05 (p = 0.82), time F = 43.9 (p &lt; 0.001), age × time F = 11.9 (p &lt; 0.001).</div><div class="table-wrap" tabindex="0" role="region" aria-label="Mean number of copied parts (invented data for practice)"><table class="bst-data"><caption>Mean number of copied parts (invented data for practice)</caption><thead><tr><th scope="col">Age</th><th scope="col">Morning</th><th scope="col">Noon</th><th scope="col">Evening</th><th scope="col">Mean</th></tr></thead><tbody><tr><th scope="row">Young</th><td>18</td><td>22</td><td>40</td><td>26.7</td></tr><tr><th scope="row">Old</th><td>20</td><td>30</td><td>31</td><td>27.0</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-interaction-effects-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> What is the simple effect of age in the evening (old minus young)?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mn>31</mn><mo>−</mo><mn>40</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">31 - 40 = -9</annotation></semantics></math>. In the evening, old birds copy 9 parts fewer.</p><ul><li>Answer: -9</li></ul></details></div><div class="bst-q" data-qid="bst-interaction-effects-7"><p class="bst-q-stem"><span class="bst-q-n">6.</span> A student writes: "Age has no effect on song learning (p = 0.82)." What is the best reply?</p><ol class="bst-opts"><li>Correct, since the p-value for age is far above 0.05</li><li>Correct, since old and young birds have nearly the same mean</li><li>Misleading: old birds lead at noon and trail in the evening</li><li>Misleading, since a p-value above 0.05 proves that age matters</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>With a clear interaction, a main effect near 0 can hide real effects.</p><ul><li>Correct, since the p-value for age is far above 0.05: The average effect is near 0, but the effects at single times are not.</li><li>Correct, since old and young birds have nearly the same mean: The means over all times hide opposite effects.</li><li><b>Correct:</b> Misleading: old birds lead at noon and trail in the evening: Right: +8 at noon and −9 in the evening cancel in the average.</li><li>Misleading, since a p-value above 0.05 proves that age matters: A large p-value proves nothing of the kind. The interaction is the evidence.</li></ul></details></div></div><div class="bst-q" data-qid="bst-interaction-effects-14"><p class="bst-q-stem"><span class="bst-q-n">7.</span> Two factors do not interact in the population means. Three of the four cell means are 15 (neither factor), 22 (factor A alone) and 31 (factor B alone). What is the fourth?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>A adds 7 and B adds 16: <math class="bst-m"><semantics><mrow><mn>15</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">15 + 7 + 16 = 38</annotation></semantics></math>.</p><ul><li>Answer: 38</li></ul></details></div><div class="bst-q" data-qid="bst-interaction-effects-15"><p class="bst-q-stem"><span class="bst-q-n">8.</span> In an interaction plot, what do parallel lines tell you?</p><ol class="bst-opts"><li>One factor has the same effect at each level of the other</li><li>The factor drawn as separate lines has no effect</li><li>The factor on the horizontal axis has no effect</li><li>The two factors are linked with each other</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Parallel means no interaction. It says nothing about the main effects.</p><ul><li><b>Correct:</b> One factor has the same effect at each level of the other: Right: the gap between the lines stays the same.</li><li>The factor drawn as separate lines has no effect: Parallel lines may still be far apart.</li><li>The factor on the horizontal axis has no effect: Parallel lines may still climb steeply.</li><li>The two factors are linked with each other: The plot shows effects on the response, not a link between the factors.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Two factors interact when the effect of one depends on the other. In an <span class="gl" tabindex="0" data-c="interaction-plot">interaction plot</span> the lines are then not parallel. Measure the interaction with a <span class="gl" tabindex="0" data-c="difference-of-differences">difference of differences</span>, test it with the <a class="gl" href="../notes/two-way-anova.html" data-c="two-way-anova">two-way ANOVA</a>, and if it is clear, describe the simple effects in place of the averages.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="repeated-measures.html">Repeated measures and the Friedman test &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/two-way-anova.html">Back: Two-way ANOVA (13.2)</a></li><li><a href="repeated-measures.html">Next: Repeated measures and the Friedman test (13.4)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="repeated-measures.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:interaction-effects">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"interaction-effects","unit":"anova-several-factors","free":false,"prereq":[{"id":"interaction-effects-pre-1","type":"single","unit":"anova-several-factors","topic":"interaction-effects","q":"What is a main effect?","options":["The effect of one factor, averaged over the levels of the other","The largest effect in the study","The effect of both factors together"],"correct":0,"why":{"correct":"You read it from the marginal means.","options":["","",""]},"reviewHref":"../notes/two-way-anova.html","reviewTitle":"Two-way ANOVA"},{"id":"interaction-effects-pre-2","type":"single","unit":"anova-several-factors","topic":"interaction-effects","q":"In a two-way ANOVA with two levels of each factor, how many cells are there?","options":["4","2","3"],"correct":0,"why":{"correct":"Each level of one factor meets each level of the other.","options":["","",""]},"reviewHref":"../notes/two-way-anova.html","reviewTitle":"Two-way ANOVA"}],"check":[{"id":"bst-interaction-effects-1","type":"numeric","unit":"anova-several-factors","topic":"interaction-effects","practice":"2","level":"apply","diff":1,"stimulus":"interaction-effects-s1","q":"What is the simple effect of extract A (with A minus without A) when there is no extract B?","numeric":{"from":{"fn":"sub","args":[80,100]},"prob":false,"tol":0.05,"mistakes":[{"value":20,"why":"Growth goes down, so the effect is negative: treated minus untreated."},{"from":{"fn":"sub","args":[20,70]},"why":"That is the simple effect of A when B is present.","value":-50}],"answer":-20},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>80\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>100\u003c/mn>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>20\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">80 - 100 = -20\u003c/annotation>\u003c/semantics>\u003c/math>: growth falls by 20."}},{"id":"bst-interaction-effects-2","type":"numeric","unit":"anova-several-factors","topic":"interaction-effects","practice":"6","level":"apply","diff":2,"stimulus":"interaction-effects-s1","q":"If the effects of A and B were additive, what mean growth would you expect with both extracts?","numeric":{"from":{"fn":"sub","args":[100,{"fn":"add","args":[20,30]}]},"prob":false,"tol":0.05,"mistakes":[{"value":20,"why":"That is the observed mean. The question asks what adding the two effects predicts."},{"value":56,"why":"That multiplies the shares, 0.80 × 0.70. Additive means that the changes are added."}],"answer":50},"why":{"correct":"A alone takes away 20 and B alone takes away 30. Together: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>100\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>20\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>30\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>50\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">100 - 20 - 30 = 50\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-interaction-effects-3","type":"numeric","unit":"anova-several-factors","topic":"interaction-effects","practice":"2","level":"apply","diff":2,"stimulus":"interaction-effects-s1","q":"How large is the interaction, measured as the difference of differences (effect of A with B minus effect of A without B)?","numeric":{"from":{"fn":"sub","args":[{"fn":"sub","args":[20,70]},{"fn":"sub","args":[80,100]}]},"prob":false,"tol":0.05,"mistakes":[{"value":-70,"why":"Subtract the two effects. Do not add them."},{"value":30,"why":"Take the effect with B minus the effect without B: −50 − (−20)."}],"answer":-30},"why":{"correct":"With B: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>20\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>70\u003c/mn>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>50\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">20 - 70 = -50\u003c/annotation>\u003c/semantics>\u003c/math>. Without B: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>80\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>100\u003c/mn>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>20\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">80 - 100 = -20\u003c/annotation>\u003c/semantics>\u003c/math>. The difference is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>50\u003c/mn>\u003cmo>−\u003c/mo>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>20\u003c/mn>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">-50 - (-20) = -30\u003c/annotation>\u003c/semantics>\u003c/math>. This is also the gap between observed and expected: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>20\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>50\u003c/mn>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">20 - 50 = -30\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-interaction-effects-4","type":"single","unit":"anova-several-factors","topic":"interaction-effects","practice":"5","level":"apply","diff":2,"stimulus":"interaction-effects-s1","q":"The F-test for the interaction gives p &lt; 0.001. How would you describe the result?","options":["Antagonism: together the extracts do less than expected","Synergy: together the extracts do more than expected","No interaction: each extract lowers growth when alone","Two main effects, which is the full story of this study"],"correct":1,"why":{"correct":"Compare the joint effect with the sum of the separate effects.","options":["They cut growth to 20, and adding the effects predicts 50.","Right: growth is 30 points below the additive prediction.","Working alone says nothing about working together.","The interaction is large and clear, so the averages leave out the main point."]}},{"id":"bst-interaction-effects-6","type":"numeric","unit":"anova-several-factors","topic":"interaction-effects","practice":"5","level":"apply","diff":1,"stimulus":"interaction-effects-s2","q":"What is the simple effect of age in the evening (old minus young)?","numeric":{"from":{"fn":"sub","args":[31,40]},"prob":false,"tol":0.05,"mistakes":[{"value":9,"why":"Take old minus young, so the sign is negative."},{"from":{"fn":"sub","args":[27,26.667]},"why":"That is the main effect, the average over the three times.","value":0.333}],"answer":-9},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>31\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>40\u003c/mn>\u003cmo>=\u003c/mo>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>9\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">31 - 40 = -9\u003c/annotation>\u003c/semantics>\u003c/math>. In the evening, old birds copy 9 parts fewer."}},{"id":"bst-interaction-effects-7","type":"single","unit":"anova-several-factors","topic":"interaction-effects","practice":"5","level":"analyze","diff":2,"stimulus":"interaction-effects-s2","q":"A student writes: \"Age has no effect on song learning (p = 0.82).\" What is the best reply?","options":["Correct, since the p-value for age is far above 0.05","Correct, since old and young birds have nearly the same mean","Misleading: old birds lead at noon and trail in the evening","Misleading, since a p-value above 0.05 proves that age matters"],"correct":2,"why":{"correct":"With a clear interaction, a main effect near 0 can hide real effects.","options":["The average effect is near 0, but the effects at single times are not.","The means over all times hide opposite effects.","Right: +8 at noon and −9 in the evening cancel in the average.","A large p-value proves nothing of the kind. The interaction is the evidence."]}},{"id":"bst-interaction-effects-14","type":"numeric","unit":"anova-several-factors","topic":"interaction-effects","practice":"6","level":"apply","diff":2,"q":"Two factors do not interact in the population means. Three of the four cell means are 15 (neither factor), 22 (factor A alone) and 31 (factor B alone). What is the fourth?","numeric":{"from":{"fn":"add","args":[15,{"fn":"add","args":[7,16]}]},"prob":false,"tol":0.05,"mistakes":[{"value":53,"why":"That adds 22 and 31 and counts the starting value of 15 twice."},{"from":{"fn":"mean","args":[[22,31]]},"why":"Do not average. Both changes are added to 15.","value":26.5}],"answer":38},"why":{"correct":"A adds 7 and B adds 16: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>15\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>7\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>16\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>38\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">15 + 7 + 16 = 38\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-interaction-effects-15","type":"single","unit":"anova-several-factors","topic":"interaction-effects","practice":"1","level":"recall","diff":1,"q":"In an interaction plot, what do parallel lines tell you?","options":["One factor has the same effect at each level of the other","The factor drawn as separate lines has no effect","The factor on the horizontal axis has no effect","The two factors are linked with each other"],"correct":0,"why":{"correct":"Parallel means no interaction. It says nothing about the main effects.","options":["Right: the gap between the lines stays the same.","Parallel lines may still be far apart.","Parallel lines may still climb steeply.","The plot shows effects on the response, not a link between the factors."]}}],"stimuli":{"interaction-effects-s1":{"kind":"quantitative","title":"Two extracts against pond algae","html":"\u003cdiv class=\"bst-stim-text\">A lab adds plant extract A, extract B, both or neither to jars of algae, with eight jars for each combination, by lot. The response is growth, with the mean of the untreated jars set to 100.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Mean growth of the algae (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Mean growth of the algae (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">\u003c/th>\u003cth scope=\"col\">No extract B\u003c/th>\u003cth scope=\"col\">Extract B\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">No extract A\u003c/th>\u003ctd>100\u003c/td>\u003ctd>70\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Extract A\u003c/th>\u003ctd>80\u003c/td>\u003ctd>20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"interaction-effects-s2":{"kind":"quantitative","title":"Song learning in finches","html":"\u003cdiv class=\"bst-stim-text\">Young and old finches (8 birds per cell) hear a new song in the morning, at noon or in the evening. Lots decide the time. The response is how many parts of the song a bird copies, with a mean square within cells of 25. The ANOVA gives: age F = 0.05 (p = 0.82), time F = 43.9 (p &lt; 0.001), age × time F = 11.9 (p &lt; 0.001).\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Mean number of copied parts (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Mean number of copied parts (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Age\u003c/th>\u003cth scope=\"col\">Morning\u003c/th>\u003cth scope=\"col\">Noon\u003c/th>\u003cth scope=\"col\">Evening\u003c/th>\u003cth scope=\"col\">Mean\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Young\u003c/th>\u003ctd>18\u003c/td>\u003ctd>22\u003c/td>\u003ctd>40\u003c/td>\u003ctd>26.7\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Old\u003c/th>\u003ctd>20\u003c/td>\u003ctd>30\u003c/td>\u003ctd>31\u003c/td>\u003ctd>27.0\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

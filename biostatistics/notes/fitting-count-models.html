@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing genetic ratios and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A gardener crosses two pink primroses. One gene with two forms should give red, pink and white flowers in the ratio 1 : 2 : 1.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/fitting-count-models.html">
+<meta property="og:title" content="Testing genetic ratios and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A gardener crosses two pink primroses. One gene with two forms should give red, pink and white flowers in the ratio 1 : 2 : 1.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/fitting-count-models.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/fitting-count-models.html#reading",
+      "name": "Testing genetic ratios and Poisson counts",
+      "url": "https://levlprep.com/biostatistics/notes/fitting-count-models.html",
+      "description": "A gardener crosses two pink primroses. One gene with two forms should give red, pink and white flowers in the ratio 1 : 2 : 1.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "testing genetic ratios and poisson counts explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counts and categories",
+          "item": "https://levlprep.com/biostatistics/chapters/categorical-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Testing genetic ratios and Poisson counts: notes",
+          "item": "https://levlprep.com/biostatistics/notes/fitting-count-models.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="fitting-count-models" data-unit="categorical-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/categorical-tests.html">Counts and categories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Testing genetic ratios and Poisson counts: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.2</p>
+<h1 class="deck bk-title" id="r3Title">Testing genetic ratios <span>and Poisson counts</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=fitting-count-models">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/fitting-count-models.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="fitting-count-models">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-n">10</span>Assumptions, ranks and resampling</a>
+    <a class="bk-toc-chap" href="../chapters/categorical-tests.html"><span class="bk-toc-chap-n">11</span><span><b>Counts and categories</b><small>8 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="categorical-tests"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="chi-square-goodness-of-fit"><a href="chi-square-goodness-of-fit.html"><span class="bk-toc-n">11.1</span>Chi-square goodness of fit</a></li><li class="current" data-toc-t="fitting-count-models"><a href="#main" aria-current="page"><span class="bk-toc-n">11.2</span>Testing genetic ratios and Poisson counts</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-ratio-from-genetics">A ratio from genetics</a><a href="#hardy-weinberg-a-theory-with-a">Hardy-Weinberg: a theory with a blank to fill in</a><a href="#do-counts-fit-a-poisson-distribution">Do counts fit a Poisson distribution?</a><a href="#combining-small-classes">Combining small classes</a><a href="#three-models-side-by-side">Three models side by side</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="two-proportions"><a href="two-proportions.html"><span class="bk-toc-n">11.3</span>Comparing two proportions</a></li><li data-toc-t="contingency-chi-square"><a href="contingency-chi-square.html"><span class="bk-toc-n">11.4</span>Chi-square test for contingency tables</a></li><li data-toc-t="fisher-small-counts"><a href="fisher-small-counts.html"><span class="bk-toc-n">11.5</span>Fisher's exact test and small counts</a></li><li data-toc-t="intervals-risk-odds"><a href="intervals-risk-odds.html"><span class="bk-toc-n">11.6</span>Confidence intervals for risk ratios and odds ratios</a></li><li data-toc-t="mcnemar-paired-counts"><a href="mcnemar-paired-counts.html"><span class="bk-toc-n">11.7</span>McNemar's test for paired categories</a></li><li data-toc-t="simpson-mantel-haenszel"><a href="simpson-mantel-haenszel.html"><span class="bk-toc-n">11.8</span>Simpson's paradox and the Mantel-Haenszel test</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/anova-one-way.html"><span class="bk-toc-n">12</span>Analysis of variance</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A gardener crosses two pink primroses. One gene with two forms should give red, pink and white flowers in the ratio 1 : 2 : 1. Of 160 seedlings, 52 are red, 71 are pink and 37 are white (invented data). There are more reds than whites. Is the theory wrong?</p>
+<p>This is the test from the last topic. What is new is where the expected proportions come from: a <i>theory</i> about how the data arise. This topic covers three such theories.</p>
+
+<h2 id="a-ratio-from-genetics">A ratio from genetics</h2>
+<div class="worked">
+<p><b>Worked problem: primroses.</b> Test the 1 : 2 : 1 ratio at α = 0.05.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: the proportions are 0.25, 0.50 and 0.25. <i>H</i><sub>A</sub>: at least one differs.</p>
+<p><b>2. Expected counts.</b> The ratio has <math class="bst-m"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1 + 2 + 1 = 4</annotation></semantics></math> parts. <math class="bst-m"><semantics><mrow><mfrac><mn>160</mn><mn>4</mn></mfrac><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">\frac{160}{4} = 40</annotation></semantics></math> per part, so 40, 80 and 40.</p>
+<p><b>3. Statistic.</b> <math class="bst-m"><semantics><mrow><mfrac><msup><mn>12</mn><mn>2</mn></msup><mn>40</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{12^2}{40}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>80</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(-9)^2}{80}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>40</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(-3)^2}{40}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>3.60</mn></mrow><annotation encoding="application/x-tex">= 3.60</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mn>1.01</mn></mrow><annotation encoding="application/x-tex">+ 1.01</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">+ 0.23</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>4.84</mn></mrow><annotation encoding="application/x-tex">= 4.84</annotation></semantics></math>.</p>
+<p><b>4. Decision.</b> df = 3 − 1 = 2, the <a class="gl" href="../notes/significance-critical-values.html" data-c="critical-value">critical value</a> is 5.991, and p = 0.089. <a class="gl" href="../notes/significance-critical-values.html" data-c="reject-null">Fail to reject</a>.</p>
+<p><b>5. Conclusion.</b> The counts are compatible with a 1 : 2 : 1 ratio. That does not prove the theory. A ratio such as 5 : 7 : 4 would fit these seedlings even better.</p>
+</div>
+<p>A ratio such as 9 : 3 : 3 : 1, for two genes inherited independently, works in the same way with 16 parts and 3 <a class="gl" href="../notes/standard-deviation-variance.html" data-c="degrees-of-freedom">degrees of freedom</a>.</p>
+
+<h2 id="hardy-weinberg-a-theory-with-a">Hardy-Weinberg: a theory with a blank to fill in</h2>
+<p>Suppose one gene has two forms, A and B, with proportions <i>p</i> and <i>q</i> = 1 − <i>p</i> in a <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a>. If individuals mate at random and nothing else disturbs the gene, the three types AA, AB and BB should have the proportions <math class="bst-m"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mn>2</mn><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">2pq</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q^2</annotation></semantics></math>. These are the <b><span class="gl" tabindex="0" data-c="hardy-weinberg-proportions">Hardy-Weinberg proportions</span></b>. The theory does not say what <i>p</i> is, so you <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> it from the <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>.</p>
+<p>This has a price. The estimate pulls the expected counts toward your data, so the gaps come out a little smaller than they should. To make up for it, you lose one more degree of freedom for each estimated value:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>df</mtext><mo>=</mo><mtext>classes</mtext><mo>−</mo><mn>1</mn><mo>−</mo><mtext>values estimated from the data</mtext></mrow><annotation encoding="application/x-tex">\text{df} = \text{classes} - 1 - \text{values estimated from the data}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: lizards.</b> Of 200 lizards, 90 are AA, 72 are AB and 38 are BB. Do they fit Hardy-Weinberg proportions?</p>
+<p><b>1. Estimate p.</b> 200 lizards carry 400 copies. <math class="bst-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>90</mn><mo>+</mo><mn>72</mn></mrow><mn>400</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2 \times 90 + 72}{400}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.63</mn></mrow><annotation encoding="application/x-tex">= 0.63</annotation></semantics></math>, so <math class="bst-m"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0.37</mn></mrow><annotation encoding="application/x-tex">q = 0.37</annotation></semantics></math>.</p>
+<p><b>2. Expected counts.</b> <math class="bst-m"><semantics><mrow><mn>200</mn><mo>×</mo><msup><mn>0.63</mn><mn>2</mn></msup><mo>=</mo><mn>79.4</mn></mrow><annotation encoding="application/x-tex">200 \times 0.63^2 = 79.4</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mn>200</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>0.63</mn><mo>×</mo><mn>0.37</mn><mo>=</mo><mn>93.2</mn></mrow><annotation encoding="application/x-tex">200 \times 2 \times 0.63 \times 0.37 = 93.2</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mn>200</mn><mo>×</mo><msup><mn>0.37</mn><mn>2</mn></msup><mo>=</mo><mn>27.4</mn></mrow><annotation encoding="application/x-tex">200 \times 0.37^2 = 27.4</annotation></semantics></math>.</p>
+<p><b>3. Statistic.</b> <math class="bst-m"><semantics><mrow><mn>1.42</mn><mo>+</mo><mn>4.84</mn><mo>+</mo><mn>4.12</mn></mrow><annotation encoding="application/x-tex">1.42 + 4.84 + 4.12</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>10.4</mn></mrow><annotation encoding="application/x-tex">= 10.4</annotation></semantics></math>.</p>
+<p><b>4. Decision.</b> df = 3 − 1 − 1 = 1, the critical value is 3.841, and p = 0.001. Reject.</p>
+<p><b>5. Conclusion.</b> These lizards do not fit. There are fewer AB lizards than random mating predicts. Perhaps two separate groups were caught together, or relatives mate with each other. The test does not say which.</p>
+</div>
+
+<h2 id="do-counts-fit-a-poisson-distribution">Do counts fit a Poisson distribution?</h2>
+<p>Galls are small growths that insects cause on leaves. If insects land at random, galls per leaf follow a <a class="gl" href="../notes/poisson-counts.html" data-c="poisson-distribution">Poisson distribution</a>. If one gall attracts more, they do not. The <a class="gl" href="../notes/poisson-counts.html" data-c="variance-to-mean-ratio">variance-to-mean ratio</a> (from The Poisson distribution) gives a first look. A <a class="gl" href="../notes/chi-square-goodness-of-fit.html" data-c="goodness-of-fit-test">goodness-of-fit test</a> compares the whole distribution.</p>
+<div class="worked">
+<p><b>Worked problem: galls on 100 leaves.</b> 41 leaves have none, 27 have one, 16 have two, 9 have three, 4 have four, 2 have five and 1 has six.</p>
+<p><b>1. Estimate the mean.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>27</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>16</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>9</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>6</mn></mrow><mn>100</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{27 + 2 \times 16 + 3 \times 9 + 4 \times 4 + 5 \times 2 + 6}{100}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1.18</mn></mrow><annotation encoding="application/x-tex">= 1.18</annotation></semantics></math> galls per leaf.</p>
+<p><b>2. <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">Probabilities</a>.</b> <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.18</mn></mrow></msup><mo>=</mo><mn>0.307</mn></mrow><annotation encoding="application/x-tex">P(0) = e^{-1.18} = 0.307</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(1)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1.18</mn><mo>×</mo><mn>0.307</mn></mrow><annotation encoding="application/x-tex">= 1.18 \times 0.307</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.363</mn></mrow><annotation encoding="application/x-tex">= 0.363</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(2)</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msup><mn>1.18</mn><mn>2</mn></msup><mo>×</mo><mn>0.307</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1.18^2 \times 0.307}{2}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.214</mn></mrow><annotation encoding="application/x-tex">= 0.214</annotation></semantics></math>. The rest is <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>3</mn><mtext> or more</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.116</mn></mrow><annotation encoding="application/x-tex">P(3 \text{ or more}) = 0.116</annotation></semantics></math>.</p>
+<p><b>3. Expected leaves.</b> Multiply by 100: 30.7, 36.3, 21.4 and 11.6. Here 3, 4, 5 and 6 galls are already joined in one class, since their own expected counts would be small.</p>
+<p><b>4. Statistic.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>41</mn><mo>−</mo><mn>30.7</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>30.7</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{(41 - 30.7)^2}{30.7}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>27</mn><mo>−</mo><mn>36.3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>36.3</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(27 - 36.3)^2}{36.3}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>16</mn><mo>−</mo><mn>21.4</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>21.4</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(16 - 21.4)^2}{21.4}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>16</mn><mo>−</mo><mn>11.6</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>11.6</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(16 - 11.6)^2}{11.6}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>8.8</mn></mrow><annotation encoding="application/x-tex">= 8.8</annotation></semantics></math>.</p>
+<p><b>5. Decision.</b> Four classes, one estimate: df = 4 − 1 − 1 = 2. The critical value is 5.991, and p = 0.012. Reject.</p>
+<p><b>6. Conclusion.</b> The galls are not scattered at random. There are too many leaves with none and too many with several, so they are clumped.</p>
+</div>
+<figure id="fig-galls"  class="bst-figure"><div class="bst-figimg" data-fig="count-models-galls"><img src="../figures/count-models-galls.svg" alt="Pairs of bars for 100 oak leaves. No galls: 41 observed and 30.7 expected. One gall: 27 and 36.3. Two galls: 16 and 21.4. Three or more: 16 and 11.6. There are too many leaves at both ends and too few in the middle." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The direction of the gaps tells the story: more than expected at both ends, fewer in the middle. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="combining-small-classes">Combining small classes</h2>
+<p>The right end of a Poisson <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a> has classes with tiny expected counts. Join them with their neighbors until each expected count is at least 5 (some classes accept a few that are smaller). Make the last class open, "3 or more", so that the probabilities add up to 1. Then count the classes <i>after</i> joining. Where you cut changes the answer a little, so choose by the expected counts, not by which cut gives the smaller <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a>.</p>
+
+<h2 id="three-models-side-by-side">Three models side by side</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Model</th><th>Proportions from</th><th>Estimated</th><th>df</th></tr></thead>
+<tbody>
+<tr><th>Ratio such as 1 : 2 : 1</th><td>theory of the cross</td><td>nothing</td><td>classes − 1</td></tr>
+<tr><th>Hardy-Weinberg, three types</th><td>p², 2pq, q²</td><td><i>p</i></td><td>1</td></tr>
+<tr><th>Poisson</th><td><math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>μ</mi><mi>k</mi></msup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>μ</mi></mrow></msup></mrow><mrow><mi>k</mi><mo>!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(k) = \frac{\mu^k e^{-\mu}}{k!}</annotation></semantics></math></td><td>the mean</td><td>classes − 2</td></tr>
+</tbody>
+</table></div>
+<p>If the mean or <i>p</i> is known from an earlier study, nothing is estimated and no extra degree of freedom is lost.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the extra degree of freedom.</b> Ask: did these data help to set the expected counts?</li>
+<li><b>Dividing the total by the number of classes.</b> For 1 : 2 : 1 divide by the 4 parts, not by the 3 classes.</li>
+<li><b>Taking the share of AA individuals for <i>p</i>.</b> Count copies of the gene, two per individual.</li>
+<li><b>Leaving out the tail.</b> The expected counts have to add up to the total.</li>
+<li><b>Naming one cause for a misfit.</b> The model rests on several assumptions, and any of them may have failed.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:fitting-count-models">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="chi-square-goodness-of-fit.html"><span>&larr; Previous topic</span><b>Chi-square goodness of fit</b></a><a class="tb-chapter-link next" href="two-proportions.html"><span>Next topic &rarr;</span><b>Comparing two proportions</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/fitting-count-models.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:fitting-count-models">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

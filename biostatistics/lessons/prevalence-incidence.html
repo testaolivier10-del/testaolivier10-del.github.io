@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prevalence and incidence — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="Prevalence is the share of a population that has a condition at one time.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/prevalence-incidence.html">
+<meta property="og:title" content="Prevalence and incidence — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="Prevalence is the share of a population that has a condition at one time.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/prevalence-incidence.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/prevalence-incidence.html#lesson",
+      "name": "Prevalence and incidence",
+      "url": "https://levlprep.com/biostatistics/lessons/prevalence-incidence.html",
+      "description": "Prevalence is the share of a population that has a condition at one time.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "prevalence"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "period prevalence"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "incidence"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "population at risk"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "incidence proportion"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "person-time"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "incidence rate"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "attack rate"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Prevalence and incidence",
+          "item": "https://levlprep.com/biostatistics/lessons/prevalence-incidence.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="prevalence-incidence" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Prevalence and incidence</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/prevalence-incidence.html" data-toc-t="prevalence-incidence" aria-current="page"><span class="tb-toc-tick"></span>Prevalence and incidence</a><a class="tb-toc-topic" href="../lessons/vital-statistics-adjusted-rates.html" data-toc-t="vital-statistics-adjusted-rates"><span class="tb-toc-tick"></span>Vital statistics and adjusted rates</a><a class="tb-toc-topic" href="../lessons/risk-ratio-difference.html" data-toc-t="risk-ratio-difference"><span class="tb-toc-tick"></span>Risk ratio, risk difference and number needed to treat</a><a class="tb-toc-topic" href="../lessons/odds-odds-ratio.html" data-toc-t="odds-odds-ratio"><span class="tb-toc-tick"></span>Odds and the odds ratio</a><a class="tb-toc-topic" href="../lessons/sensitivity-specificity.html" data-toc-t="sensitivity-specificity"><span class="tb-toc-tick"></span>Sensitivity and specificity</a><a class="tb-toc-topic" href="../lessons/predictive-values.html" data-toc-t="predictive-values"><span class="tb-toc-tick"></span>Predictive values and prevalence</a><a class="tb-toc-topic" href="../lessons/roc-likelihood-ratios.html" data-toc-t="roc-likelihood-ratios"><span class="tb-toc-tick"></span>ROC curves and likelihood ratios for tests</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Vital statistics and adjusted rates" data-next-unit="rates-risk-screening">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 5 · Topic 5.1</div>
+    <h1>Prevalence and incidence</h1>
+    <p class="lede">Prevalence is the share of a population that has a condition at one time.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Calculate</span><span class="bst-tag">Interpret data and output</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 5 · Rates, risk and screening tests</p>
+    <p class="bst-ls-links"><a href="../chapters/rates-risk-screening.html">&larr; Back to the chapter</a><a href="../notes/prevalence-incidence.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">Two towns each report 300 people with a lung disease. In one town, 200 of them fell ill this year. In the other, almost all have been ill for decades. The same count, and two very different problems.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/populations-parameters.html">Populations, samples, parameters and statistics</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="prevalence-incidence-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What is a proportion?</p><ol class="bst-opts"><li>A part divided by its whole</li><li>One group divided by another group</li><li>The number of cases in a group</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The people in the top number are also counted in the bottom number.</p><ul><li><b>Correct:</b> A part divided by its whole: </li><li>One group divided by another group: </li><li>The number of cases in a group: </li></ul></details></div><div class="bst-q" data-qid="prevalence-incidence-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What does a cohort study do?</p><ol class="bst-opts"><li>It follows people over time and counts new outcomes</li><li>It starts with ill people and looks back</li><li>It surveys people once</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Because it follows people, it can count new cases.</p><ul><li><b>Correct:</b> It follows people over time and counts new outcomes: </li><li>It starts with ill people and looks back: </li><li>It surveys people once: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="prevalence-incidence-timeline"><img src="../figures/prevalence-incidence-timeline.svg" alt="A timeline for ten rowers over 12 months. Bars show spells of back pain. Rowers 2 and 6 already had pain at month 0. New spells begin in rowers 3, 5, 7 and 9. A dashed line at month 6 crosses the bars of rowers 5, 6 and 9, so 3 of 10 have pain at that moment." width="640" height="534" loading="lazy" decoding="async"></div><figcaption>The dashed line is a snapshot. Orange bars are new cases, and gray bars were there at the start. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">People at risk become ill</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">new cases appear, and that is <span class="gl" tabindex="0" data-c="incidence">incidence</span></span></li><li><span class="bst-cause">New cases join the people who are already ill</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect"><span class="gl" tabindex="0" data-c="prevalence">prevalence</span> goes up</span></li><li><span class="bst-cause">People recover or die</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">they leave the pool, and prevalence goes down</span></li><li><span class="bst-cause">A disease lasts for years</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">even a low incidence builds a high prevalence</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>Prevalence = all current cases / everyone, at one time.</li><li><span class="gl" tabindex="0" data-c="incidence-proportion">Incidence proportion</span> = new cases / people at risk at the start.</li><li><span class="gl" tabindex="0" data-c="incidence-rate">Incidence rate</span> = new cases / <span class="gl" tabindex="0" data-c="person-time">person-time</span> at risk.</li><li>In a steady state, for an uncommon condition: prevalence ≈ incidence rate × average duration.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> More people live with this disease than ten years ago, so more people must be catching it.</p><p class="bst-right"><b>What actually happens:</b> Prevalence also rises when people live longer with a disease. Look at incidence to learn whether more people are getting it.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-prevalence-incidence-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does prevalence count?</p><ol class="bst-opts"><li>The new cases that appear in a group during a stated year</li><li>The people who could still get the condition</li><li>Everyone who has the condition at a given time</li><li>The deaths that the condition caused last year</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Prevalence is a photograph. Incidence is a film of new cases arriving.</p><ul><li>The new cases that appear in a group during a stated year: That is incidence.</li><li>The people who could still get the condition: That is the population at risk.</li><li><b>Correct:</b> Everyone who has the condition at a given time: Right: it is a snapshot of old and new cases. It does not matter when each one began.</li><li>The deaths that the condition caused last year: That is counted by a mortality rate, which comes in the next topic.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="prevalence-incidence-s1" aria-labelledby="stim-prevalence-incidence-s1"><p class="bst-stim-k">Data</p><h3 id="stim-prevalence-incidence-s1">A skin fungus in marked toads</h3><div class="bst-stim-text">In May, biologists mark and test 400 toads in one wetland. In September they find and test the same 400 toads again.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Two rounds of testing (invented data for practice)"><table class="bst-data"><caption>Two rounds of testing (invented data for practice)</caption><thead><tr><th scope="col">Finding</th><th scope="col">Toads</th></tr></thead><tbody><tr><th scope="row">Infected in May</th><td>60</td></tr><tr><th scope="row">Not infected in May</th><td>340</td></tr><tr><th scope="row">Not infected in May, infected in September</th><td>85</td></tr><tr><th scope="row">Infected in May, clear in September</th><td>37</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-prevalence-incidence-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What was the prevalence of the fungus in May? Give a proportion or a percent.</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mfrac><mn>60</mn><mn>400</mn></mfrac><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">\frac{60}{400} = 0.15</annotation></semantics></math>, or 15% of the toads.</p><ul><li>Answer: 0.15</li></ul></details></div><div class="bst-q" data-qid="bst-prevalence-incidence-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What was the incidence proportion from May to September?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Only the 340 clear toads could become new cases: <math class="bst-m"><semantics><mrow><mfrac><mn>85</mn><mn>340</mn></mfrac><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\frac{85}{340} = 0.25</annotation></semantics></math>.</p><ul><li>Answer: 1/4 (0.25)</li></ul></details></div><div class="bst-q" data-qid="bst-prevalence-incidence-5"><p class="bst-q-stem"><span class="bst-q-n">4.</span> Suppose that no new toads had been infected over the summer, and the same 37 had cleared. What would have happened?</p><ol class="bst-opts"><li>Prevalence would have stayed at 15%, with no new cases</li><li>Prevalence would have fallen, with an incidence of zero</li><li>Incidence would have fallen below zero</li><li>Both would have stayed the same as in the real data</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>New cases fill the pool. Recovery and death drain it. Prevalence is how full the pool is.</p><ul><li>Prevalence would have stayed at 15%, with no new cases: The 37 toads that cleared would have lowered it.</li><li><b>Correct:</b> Prevalence would have fallen, with an incidence of zero: Right: 23 of 400 is about 6%, and there are no new cases to count.</li><li>Incidence would have fallen below zero: Recoveries are not negative new cases. Incidence cannot go below zero.</li><li>Both would have stayed the same as in the real data: Without the 85 new cases, both are smaller.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="prevalence-incidence-s2" aria-labelledby="stim-prevalence-incidence-s2"><p class="bst-stim-k">Data</p><h3 id="stim-prevalence-incidence-s2">Hearing loss at four workplaces</h3><div class="bst-stim-text">A health agency follows workers who had normal hearing at the start. It counts new cases of hearing loss.</div><div class="table-wrap" tabindex="0" role="region" aria-label="New cases of hearing loss (invented data for practice)"><table class="bst-data"><caption>New cases of hearing loss (invented data for practice)</caption><thead><tr><th scope="col">Workplace</th><th scope="col">New cases</th><th scope="col">Person-years at risk</th></tr></thead><tbody><tr><th scope="row">Sawmills</th><td>18</td><td>1,200</td></tr><tr><th scope="row">Orchards</th><td>6</td><td>1,500</td></tr><tr><th scope="row">Bottling plants</th><td>24</td><td>3,000</td></tr><tr><th scope="row">Offices</th><td>5</td><td>2,500</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-prevalence-incidence-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> What is the incidence rate in sawmills, in cases per 1,000 person-years?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mfrac><mn>18</mn><mn>1200</mn></mfrac><mo>×</mo><mn>1000</mn><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">\frac{18}{1200} \times 1000 = 15</annotation></semantics></math> cases per 1,000 person-years.</p><ul><li>Answer: 15</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="prevalence-incidence-s4" aria-labelledby="stim-prevalence-incidence-s4"><p class="bst-stim-k">Data</p><h3 id="stim-prevalence-incidence-s4">Four conditions in one region</h3><div class="bst-stim-text">In this region the numbers have been steady for years, and each condition is uncommon.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Incidence rate and duration (invented data for practice)"><table class="bst-data"><caption>Incidence rate and duration (invented data for practice)</caption><thead><tr><th scope="col">Condition</th><th scope="col">New cases per 1,000 person-years</th><th scope="col">Average duration</th></tr></thead><tbody><tr><th scope="row">Stomach virus</th><td>20</td><td>0.05 years</td></tr><tr><th scope="row">Joint disease</th><td>2</td><td>20 years</td></tr><tr><th scope="row">Skin rash</th><td>5</td><td>2 years</td></tr><tr><th scope="row">Back strain</th><td>10</td><td>0.5 years</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-prevalence-incidence-14"><p class="bst-q-stem"><span class="bst-q-n">6.</span> Which condition has the highest prevalence?</p><ol class="bst-opts"><li>The stomach virus</li><li>The joint disease</li><li>The skin rash</li><li>The back strain</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>High incidence with a short duration can mean low prevalence, and the other way round.</p><ul><li>The stomach virus: It has the most new cases, but each lasts about 18 days. That gives about 1 per 1,000.</li><li><b>Correct:</b> The joint disease: Right: 2 × 20 = 40 per 1,000. Few new cases, but each one stays for decades.</li><li>The skin rash: That gives 5 × 2 = 10 per 1,000.</li><li>The back strain: That gives 10 × 0.5 = 5 per 1,000.</li></ul></details></div><div class="bst-q" data-qid="bst-prevalence-incidence-15"><p class="bst-q-stem"><span class="bst-q-n">7.</span> A new treatment lets people with the joint disease live years longer, but it cures nobody. What happens in the long run?</p><ol class="bst-opts"><li>Incidence and prevalence both fall</li><li>Incidence rises, and prevalence stays the same</li><li>Prevalence rises, and incidence stays the same</li><li>Prevalence falls, and incidence stays the same</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A rising prevalence can be good news. Always ask whether more people get ill, or whether ill people live longer.</p><ul><li>Incidence and prevalence both fall: The treatment prevents no new cases, and nobody leaves by being cured.</li><li>Incidence rises, and prevalence stays the same: People who already have the disease are not new cases.</li><li><b>Correct:</b> Prevalence rises, and incidence stays the same: Right: people stay in the pool of cases for longer.</li><li>Prevalence falls, and incidence stays the same: That is what a cure would do. Longer life with the disease does the opposite.</li></ul></details></div></div><div class="bst-q" data-qid="bst-prevalence-incidence-18"><p class="bst-q-stem"><span class="bst-q-n">8.</span> On January 1, 50 of 1,000 people in a village have asthma. During the year, 19 others develop it. Complete the statement.</p><p class="bst-small">Fill in each blank.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The two measures have different numbers on top and on the bottom.</p><ul><li>A complete answer: The prevalence on January 1 was 5%. The population at risk was 950 people, so the incidence proportion for the year was 2%.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Prevalence is the share of a <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> that has a condition at one time. Incidence counts new cases: as a proportion of the people at risk at the start, or as a rate per person-time when people are watched for different lengths of time. Prevalence depends on how many cases arrive and on how long each one lasts.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="vital-statistics-adjusted-rates.html">Vital statistics and adjusted rates &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/populations-parameters.html">Back: Populations, samples, parameters and statistics (1.1)</a></li><li><a href="vital-statistics-adjusted-rates.html">Next: Vital statistics and adjusted rates (5.2)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="vital-statistics-adjusted-rates.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:prevalence-incidence">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"prevalence-incidence","unit":"rates-risk-screening","free":false,"prereq":[{"id":"prevalence-incidence-pre-1","type":"single","unit":"rates-risk-screening","topic":"prevalence-incidence","q":"What is a proportion?","options":["A part divided by its whole","One group divided by another group","The number of cases in a group"],"correct":0,"why":{"correct":"The people in the top number are also counted in the bottom number.","options":["","",""]},"reviewHref":"../notes/populations-parameters.html","reviewTitle":"Populations, samples, parameters and statistics"},{"id":"prevalence-incidence-pre-2","type":"single","unit":"rates-risk-screening","topic":"prevalence-incidence","q":"What does a cohort study do?","options":["It follows people over time and counts new outcomes","It starts with ill people and looks back","It surveys people once"],"correct":0,"why":{"correct":"Because it follows people, it can count new cases.","options":["","",""]},"reviewHref":"../notes/cohort-case-control.html","reviewTitle":"Cohort, case-control and cross-sectional studies"}],"check":[{"id":"bst-prevalence-incidence-1","type":"single","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"1","level":"recall","diff":1,"q":"What does prevalence count?","options":["The new cases that appear in a group during a stated year","The people who could still get the condition","Everyone who has the condition at a given time","The deaths that the condition caused last year"],"correct":2,"why":{"correct":"Prevalence is a photograph. Incidence is a film of new cases arriving.","options":["That is incidence.","That is the population at risk.","Right: it is a snapshot of old and new cases. It does not matter when each one began.","That is counted by a mortality rate, which comes in the next topic."]}},{"id":"bst-prevalence-incidence-2","type":"numeric","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"2","level":"apply","diff":1,"stimulus":"prevalence-incidence-s1","q":"What was the prevalence of the fungus in May? Give a proportion or a percent.","numeric":{"from":{"fn":"div","args":[60,400]},"prob":true,"tol":0.002,"mistakes":[{"from":{"fn":"div","args":[60,340]},"why":"You compared infected with uninfected toads. Divide by all 400.","value":0.176470588235}],"answer":0.15},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>60\u003c/mn>\u003cmn>400\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.15\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{60}{400} = 0.15\u003c/annotation>\u003c/semantics>\u003c/math>, or 15% of the toads."}},{"id":"bst-prevalence-incidence-3","type":"numeric","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"2","level":"apply","diff":2,"stimulus":"prevalence-incidence-s1","q":"What was the incidence proportion from May to September?","numeric":{"from":{"fn":"div","args":[85,340]},"prob":true,"tol":0.002,"mistakes":[{"from":{"fn":"div","args":[85,400]},"why":"Leave out the 60 toads that were already infected in May. They were not at risk of becoming new cases.","value":0.2125},{"from":{"fn":"div","args":[145,400]},"why":"That adds the old cases. Incidence counts new cases.","value":0.3625}],"answer":0.25},"why":{"correct":"Only the 340 clear toads could become new cases: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>85\u003c/mn>\u003cmn>340\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.25\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{85}{340} = 0.25\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-prevalence-incidence-5","type":"single","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"6","level":"analyze","diff":2,"stimulus":"prevalence-incidence-s1","q":"Suppose that no new toads had been infected over the summer, and the same 37 had cleared. What would have happened?","options":["Prevalence would have stayed at 15%, with no new cases","Prevalence would have fallen, with an incidence of zero","Incidence would have fallen below zero","Both would have stayed the same as in the real data"],"correct":1,"why":{"correct":"New cases fill the pool. Recovery and death drain it. Prevalence is how full the pool is.","options":["The 37 toads that cleared would have lowered it.","Right: 23 of 400 is about 6%, and there are no new cases to count.","Recoveries are not negative new cases. Incidence cannot go below zero.","Without the 85 new cases, both are smaller."]}},{"id":"bst-prevalence-incidence-6","type":"numeric","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"2","level":"apply","diff":1,"stimulus":"prevalence-incidence-s2","q":"What is the incidence rate in sawmills, in cases per 1,000 person-years?","numeric":{"from":{"fn":"rate","args":[18,1200,1000]},"prob":false,"tol":0.1,"mistakes":[{"from":{"fn":"div","args":[{"fn":"mul","args":[18,100]},1200]},"why":"That is per 100 person-years. Multiply by 1,000.","value":1.5}],"answer":15},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>18\u003c/mn>\u003cmn>1200\u003c/mn>\u003c/mfrac>\u003cmo>×\u003c/mo>\u003cmn>1000\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>15\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{18}{1200} \\times 1000 = 15\u003c/annotation>\u003c/semantics>\u003c/math> cases per 1,000 person-years."}},{"id":"bst-prevalence-incidence-14","type":"single","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"5","level":"analyze","diff":2,"stimulus":"prevalence-incidence-s4","q":"Which condition has the highest prevalence?","options":["The stomach virus","The joint disease","The skin rash","The back strain"],"correct":1,"why":{"correct":"High incidence with a short duration can mean low prevalence, and the other way round.","options":["It has the most new cases, but each lasts about 18 days. That gives about 1 per 1,000.","Right: 2 × 20 = 40 per 1,000. Few new cases, but each one stays for decades.","That gives 5 × 2 = 10 per 1,000.","That gives 10 × 0.5 = 5 per 1,000."]}},{"id":"bst-prevalence-incidence-15","type":"single","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"6","level":"analyze","diff":3,"stimulus":"prevalence-incidence-s4","q":"A new treatment lets people with the joint disease live years longer, but it cures nobody. What happens in the long run?","options":["Incidence and prevalence both fall","Incidence rises, and prevalence stays the same","Prevalence rises, and incidence stays the same","Prevalence falls, and incidence stays the same"],"correct":2,"why":{"correct":"A rising prevalence can be good news. Always ask whether more people get ill, or whether ill people live longer.","options":["The treatment prevents no new cases, and nobody leaves by being cured.","People who already have the disease are not new cases.","Right: people stay in the pool of cases for longer.","That is what a cure would do. Longer life with the disease does the opposite."]}},{"id":"bst-prevalence-incidence-18","type":"specific","unit":"rates-risk-screening","topic":"prevalence-incidence","practice":"1","level":"apply","diff":1,"q":"On January 1, 50 of 1,000 people in a village have asthma. During the year, 19 others develop it. Complete the statement.","specific":{"frame":"The prevalence on January 1 was ___. The population at risk was ___ people, so the incidence proportion for the year was ___.","slots":{"a":{"label":"Prevalence","options":["5%","1.9%","6.9%"],"correct":0,"why":{"1":"That uses the new cases. Prevalence on January 1 uses the 50 existing ones.","2":"That adds the new cases of the year. The question is about January 1."}},"b":{"label":"At risk","options":["950","1,000"],"correct":0,"why":{"1":"The 50 people who have asthma already cannot become new cases."}},"c":{"label":"Incidence","options":["2%","1.9%"],"correct":0,"why":{"1":"That is 19 out of 1,000. Divide by the 950 people at risk."}}},"model":"The prevalence on January 1 was 5%. The population at risk was 950 people, so the incidence proportion for the year was 2%."},"why":{"correct":"The two measures have different numbers on top and on the bottom."}}],"stimuli":{"prevalence-incidence-s1":{"kind":"quantitative","title":"A skin fungus in marked toads","html":"\u003cdiv class=\"bst-stim-text\">In May, biologists mark and test 400 toads in one wetland. In September they find and test the same 400 toads again.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Two rounds of testing (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Two rounds of testing (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Finding\u003c/th>\u003cth scope=\"col\">Toads\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Infected in May\u003c/th>\u003ctd>60\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Not infected in May\u003c/th>\u003ctd>340\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Not infected in May, infected in September\u003c/th>\u003ctd>85\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Infected in May, clear in September\u003c/th>\u003ctd>37\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"prevalence-incidence-s2":{"kind":"quantitative","title":"Hearing loss at four workplaces","html":"\u003cdiv class=\"bst-stim-text\">A health agency follows workers who had normal hearing at the start. It counts new cases of hearing loss.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"New cases of hearing loss (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>New cases of hearing loss (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Workplace\u003c/th>\u003cth scope=\"col\">New cases\u003c/th>\u003cth scope=\"col\">Person-years at risk\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Sawmills\u003c/th>\u003ctd>18\u003c/td>\u003ctd>1,200\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Orchards\u003c/th>\u003ctd>6\u003c/td>\u003ctd>1,500\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Bottling plants\u003c/th>\u003ctd>24\u003c/td>\u003ctd>3,000\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Offices\u003c/th>\u003ctd>5\u003c/td>\u003ctd>2,500\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"prevalence-incidence-s4":{"kind":"quantitative","title":"Four conditions in one region","html":"\u003cdiv class=\"bst-stim-text\">In this region the numbers have been steady for years, and each condition is uncommon.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Incidence rate and duration (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Incidence rate and duration (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Condition\u003c/th>\u003cth scope=\"col\">New cases per 1,000 person-years\u003c/th>\u003cth scope=\"col\">Average duration\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Stomach virus\u003c/th>\u003ctd>20\u003c/td>\u003ctd>0.05 years\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Joint disease\u003c/th>\u003ctd>2\u003c/td>\u003ctd>20 years\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Skin rash\u003c/th>\u003ctd>5\u003c/td>\u003ctd>2 years\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Back strain\u003c/th>\u003ctd>10\u003c/td>\u003ctd>0.5 years\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

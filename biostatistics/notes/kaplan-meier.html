@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaplan-Meier survival… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A life table would cut this into years or months. With ten patients we can do better and use the exact times.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/kaplan-meier.html">
+<meta property="og:title" content="Kaplan-Meier survival… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A life table would cut this into years or months. With ten patients we can do better and use the exact times.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/kaplan-meier.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/kaplan-meier.html#reading",
+      "name": "Kaplan-Meier survival curves",
+      "url": "https://levlprep.com/biostatistics/notes/kaplan-meier.html",
+      "description": "A life table would cut this into years or months. With ten patients we can do better and use the exact times.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "kaplan-meier survival curves explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Survival analysis",
+          "item": "https://levlprep.com/biostatistics/chapters/survival-analysis.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Kaplan-Meier survival curves: notes",
+          "item": "https://levlprep.com/biostatistics/notes/kaplan-meier.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="kaplan-meier" data-unit="survival-analysis">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/survival-analysis.html">Survival analysis</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Kaplan-Meier survival curves: notes</span></nav>
+<p class="issue">Chapter 17 <i></i> Topic 17.2</p>
+<h1 class="deck bk-title" id="r3Title">Kaplan-Meier survival <span>curves</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=kaplan-meier">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/kaplan-meier.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="kaplan-meier">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 17 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/many-variables.html"><span class="bk-toc-n">16</span>Models with several variables</a>
+    <a class="bk-toc-chap" href="../chapters/survival-analysis.html"><span class="bk-toc-chap-n">17</span><span><b>Survival analysis</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="survival-analysis"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="censoring-life-tables"><a href="censoring-life-tables.html"><span class="bk-toc-n">17.1</span>Censored data and life tables</a></li><li class="current" data-toc-t="kaplan-meier"><a href="#main" aria-current="page"><span class="bk-toc-n">17.2</span>Kaplan-Meier survival curves</a><div class="bk-toc-onpage"><p>On this page</p><a href="#one-step-for-each-event-time">One step for each event time</a><a href="#reading-the-curve">Reading the curve</a><a href="#how-sure-is-it">How sure is it?</a><a href="#what-the-method-assumes">What the method assumes</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="log-rank"><a href="log-rank.html"><span class="bk-toc-n">17.3</span>The log-rank test</a></li><li data-toc-t="hazard-ratio-cox"><a href="hazard-ratio-cox.html"><span class="bk-toc-n">17.4</span>Hazard ratios and Cox regression</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/evidence-practice.html"><span class="bk-toc-n">18</span>Using statistics well</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Go back to the ten patients with a kidney stone. Their times, in months until a new stone, are 3, 4+, 6, 6, 9+, 10, 13, 15+, 18+ and 18+, where + means <a class="gl" href="../notes/censoring-life-tables.html" data-c="censored-observation">censored</a>. A <a class="gl" href="../notes/censoring-life-tables.html" data-c="life-table">life table</a> would cut this into years or months. With ten patients we can do better and use the exact times. This is the method of Edward Kaplan and Paul Meier, published in 1958.</p>
+
+<h2 id="one-step-for-each-event-time">One step for each event time</h2>
+<p>The <a class="gl" href="../notes/censoring-life-tables.html" data-c="number-at-risk">number at risk</a> at a given time is the number of units that are still watched and still free of the event just before it. At each event time, ask: what share of those at risk gets past this moment? Then multiply the shares:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mover accent="true"><mi>S</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>product of </mtext><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><msub><mi>d</mi><mi>i</mi></msub><msub><mi>n</mi><mi>i</mi></msub></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mtext> over all event times up to </mtext><mi>t</mi></mrow><annotation encoding="application/x-tex">\hat{S}(t) = \text{product of } \left(1 - \frac{d_i}{n_i}\right) \text{ over all event times up to } t</annotation></semantics></math></p>
+<p>Here <math class="bst-m"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_i</annotation></semantics></math> is the number of events at a time and <math class="bst-m"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_i</annotation></semantics></math> the number at risk.</p>
+<div class="worked">
+<p><b>Worked problem: ten patients.</b></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Month</th><th>At risk</th><th>New stones</th><th>Share that gets past</th><th>Estimate</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>10</td><td>1</td><td>9/10</td><td>0.900</td></tr>
+<tr><td>6</td><td>8</td><td>2</td><td>6/8</td><td>0.675</td></tr>
+<tr><td>10</td><td>5</td><td>1</td><td>4/5</td><td>0.540</td></tr>
+<tr><td>13</td><td>4</td><td>1</td><td>3/4</td><td>0.405</td></tr>
+</tbody>
+</table></div>
+<p><b>1. Month 3.</b> All 10 are at risk, and 9 get past.</p>
+<p><b>2. Month 6.</b> One had a stone and one was censored at month 4, so 8 are left. Two have a stone: <math class="bst-m"><semantics><mrow><mn>0.900</mn><mo>×</mo><mfrac><mn>6</mn><mn>8</mn></mfrac><mo>=</mo><mn>0.675</mn></mrow><annotation encoding="application/x-tex">0.900 \times \frac{6}{8} = 0.675</annotation></semantics></math>.</p>
+<p><b>3. Month 10.</b> The patient of month 9 is gone: 5 at risk. <math class="bst-m"><semantics><mrow><mn>0.675</mn><mo>×</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><mo>=</mo><mn>0.540</mn></mrow><annotation encoding="application/x-tex">0.675 \times \frac{4}{5} = 0.540</annotation></semantics></math>.</p>
+<p><b>4. Month 13.</b> <math class="bst-m"><semantics><mrow><mn>0.540</mn><mo>×</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.405</mn></mrow><annotation encoding="application/x-tex">0.540 \times \frac{3}{4} = 0.405</annotation></semantics></math>.</p>
+<p><b>5. In words.</b> About 40% of patients, by this <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a>, are free of a new stone after 13 months, and also after 18, the end of the study.</p>
+</div>
+<p>There are no rows for months 4, 9, 15 and 18. A censored time makes no step. It lowers the number at risk for the next one. If an event and a censored time fall on the same day, the usual rule puts the event first.</p>
+
+<h2 id="reading-the-curve">Reading the curve</h2>
+<p>The graph of the estimate is a <b><span class="gl" tabindex="0" data-c="survival-curve">survival curve</span></b>: a staircase, level between events.</p>
+<figure id="fig-km"  class="bst-figure"><div class="bst-figimg" data-fig="kaplan-kidney-stones"><img src="../figures/kaplan-kidney-stones.svg" alt="A staircase that starts at 1 and steps down to 0.90 at 3 months, 0.675 at 6 months, 0.54 at 10 months and 0.405 at 13 months. Small ticks mark censored times at 4, 9, 15 and 18 months. Dashed lines show the median, 13 months." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Steps are events. Ticks are patients who left, or were still free of a stone at the end. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>You want</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><th>The share free of the event at 12 months</th><td>go up from 12 to the curve, then left: 0.54</td></tr>
+<tr><th>The share with the event by 12 months</th><td>1 minus that: 0.46</td></tr>
+<tr><th>The <b>median survival time</b></th><td>find the first time at which the curve is at or below 0.5: 13 months</td></tr>
+<tr><th>How far to trust it</th><td>look at the numbers at risk below the graph</td></tr>
+</tbody>
+</table></div>
+<p>If the curve stays above 0.5, the <a class="gl" href="../notes/mean-median-mode.html" data-c="median">median</a> is "not reached". If it runs level at exactly 0.5, some programs print the middle of that stretch. The mean survival time is rarely given, because the longest times are often censored. Some papers give the mean time up to a fixed date instead, called the restricted mean.</p>
+
+<h2 id="how-sure-is-it">How sure is it?</h2>
+<p>Programs find the <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a> by <b><span class="gl" tabindex="0" data-c="greenwood-formula">Greenwood's formula</span></b>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>S</mi><mi>E</mi><mo>=</mo><mover accent="true"><mi>S</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>×</mo><msqrt><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><msub><mi>d</mi><mi>i</mi></msub><mrow><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>−</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">SE = \hat{S}(t) \times \sqrt{\sum \frac{d_i}{n_i (n_i - d_i)}}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: an interval at 12 months.</b> The estimate is 0.540, from the steps at months 3, 6 and 10.</p>
+<p><b>1. Terms.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>10</mn><mo>×</mo><mn>9</mn></mrow></mfrac><mo>=</mo><mn>0.0111</mn></mrow><annotation encoding="application/x-tex">\frac{1}{10 \times 9} = 0.0111</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mfrac><mn>2</mn><mrow><mn>8</mn><mo>×</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mn>0.0417</mn></mrow><annotation encoding="application/x-tex">\frac{2}{8 \times 6} = 0.0417</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>5</mn><mo>×</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0.0500</mn></mrow><annotation encoding="application/x-tex">\frac{1}{5 \times 4} = 0.0500</annotation></semantics></math>.</p>
+<p><b>2. Standard error.</b> <math class="bst-m"><semantics><mrow><mn>0.540</mn><mo>×</mo><msqrt><mn>0.1028</mn></msqrt><mo>=</mo><mn>0.173</mn></mrow><annotation encoding="application/x-tex">0.540 \times \sqrt{0.1028} = 0.173</annotation></semantics></math>.</p>
+<p><b>3. Interval.</b> <math class="bst-m"><semantics><mrow><mn>0.540</mn><mo>±</mo><mn>1.96</mn><mo>×</mo><mn>0.173</mn></mrow><annotation encoding="application/x-tex">0.540 \pm 1.96 \times 0.173</annotation></semantics></math>, or 0.20 to 0.88.</p>
+<p><b>4. Read it.</b> Ten patients say very little. Anything from one in five to nearly nine in ten fits the data.</p>
+</div>
+<p>In small samples or near 0 and 1, this simple interval can pass 0 or 1. Many programs therefore work on a <a class="gl" href="../notes/misleading-graphs.html" data-c="log-scale">log scale</a> and print slightly different limits.</p>
+<p>The right end of a curve needs the most care. Few units are left there, so one event makes a deep step, and a long level stretch can mean that just two patients are still watched.</p>
+
+<h2 id="what-the-method-assumes">What the method assumes</h2>
+<ul>
+<li>Units that are censored have the same outlook as those that stay.</li>
+<li>Units that join early and late have the same outlook.</li>
+<li>The time of each event is known fairly exactly. If patients are checked once a year, use a life table or a method for intervals.</li>
+</ul>
+<p>To compare two curves, do not pick the day on which they look most different. The next topic has a test for whole curves.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the starting number each time.</b> Use those at risk just before the event.</li>
+<li><b>Making a step at a censored time.</b></li>
+<li><b>Forgetting to multiply.</b> The share at one step is not the estimate.</li>
+<li><b>Taking the median of the observed times.</b> Read it from the curve.</li>
+<li><b>Reading a level end as a cure.</b> No events were seen there. The study may have run out of patients.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:kaplan-meier">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="censoring-life-tables.html"><span>&larr; Previous topic</span><b>Censored data and life tables</b></a><a class="tb-chapter-link next" href="log-rank.html"><span>Next topic &rarr;</span><b>The log-rank test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/kaplan-meier.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:kaplan-meier">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

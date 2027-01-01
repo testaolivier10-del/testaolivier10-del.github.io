@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 15 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of linear regression: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/linear-regression.html">
+<meta property="og:title" content="Chapter 15 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of linear regression: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/linear-regression.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/linear-regression.html#sheet",
+      "name": "Linear regression summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/linear-regression.html",
+      "description": "A one-page printable summary of linear regression: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Linear regression",
+          "item": "https://levlprep.com/biostatistics/chapters/linear-regression.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/linear-regression.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="linear-regression">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/linear-regression.html">Linear regression</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 15</p>
+    <h1>Linear regression: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/linear-regression.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-least-squares-line"><h2 id="s-least-squares-line"><span>15.1</span> The least squares line</h2>
+      <p>The least-squares line makes the sum of squared vertical gaps as small as possible. Its slope is the change in the predicted response for one more unit of x . Its intercept is the prediction at x = 0, which often has no real meaning. A residual is observed minus predicted.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat{y} = a + bx</annotation></semantics></math> with <math class="bst-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo stretchy="true">&#x00AF;</mo></mover><mo stretchy="false">)</mo></mrow><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mi>r</mi><mfrac><msub><mi>s</mi><mi>y</mi></msub><msub><mi>s</mi><mi>x</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">= r\frac{s_y}{s_x}</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>a</mi><mo>=</mo><mover accent="true"><mi>y</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>−</mo><mi>b</mi><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover></mrow><annotation encoding="application/x-tex">a = \bar{y} - b\bar{x}</annotation></semantics></math>.</li><li>Slope: change in the predicted <i>y</i> per unit of <i>x</i>, with units.</li><li>Residual = observed − predicted. Above the line is positive.</li><li>The line passes through the point of the two means.</li></ul>
+      <p class="bst-sheet-chain">each point has a residual: observed minus predicted <span aria-hidden="true">&rarr;</span> square them and add them up <span aria-hidden="true">&rarr;</span> this gives one slope and one intercept <span aria-hidden="true">&rarr;</span> you get the predicted mean response</p>
+      <dl class="bst-sheet-terms"><div><dt>least-squares line</dt><dd>Of all straight lines through a scatter plot, the one whose squared vertical gaps have the smallest sum. Also called the regression line.</dd></div><div><dt>simple linear regression</dt><dd>A method that describes how the mean of a numerical response changes with one explanatory variable, using a straight line.</dd></div><div><dt>slope of a regression line</dt><dd>The change in the predicted response for each increase of one unit in the explanatory variable.</dd></div><div><dt>intercept of a regression line</dt><dd>The predicted response when the explanatory variable is 0. It has a real meaning only if 0 is a sensible value inside or near the data.</dd></div><div><dt>predicted value</dt><dd>The height of the regression line at a given value of the explanatory variable, written <math class="bst-m"><semantics><mrow><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math>.</dd></div><div><dt>residual</dt><dd>The observed value minus the predicted value. Positive residuals belong to points above the line.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-regression-slope-inference"><h2 id="s-regression-slope-inference"><span>15.2</span> Testing the slope</h2>
+      <p>The sample slope estimates the slope of the population line. Its standard error is small when the points lie close to the line and the values of x are spread out. A t test asks if the population line could be flat, and an interval shows how steep it may be.</p>
+      <ul><li>Null hypothesis: β = 0, a flat population line. <math class="bst-m"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mn>0</mn></mrow><mrow><mi>S</mi><msub><mi>E</mi><mi>b</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">t = \frac{b - 0}{SE_b}</annotation></semantics></math>, df = <i>n</i> − 2.</li><li>Interval: <math class="bst-m"><semantics><mrow><mi>b</mi><mo>±</mo><msup><mi>t</mi><mo>∗</mo></msup><mi>S</mi><msub><mi>E</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">b \pm t^* SE_b</annotation></semantics></math>. Report it with units.</li><li>Conditions: Linear, Independent, Normal residuals, Equal spread (LINE).</li><li>In a regression ANOVA table with one <i>x</i>, F = <i>t</i>².</li></ul>
+      <p class="bst-sheet-chain">the slope has a sampling distribution and a standard error <span aria-hidden="true">&rarr;</span> SE_b = s/(√(∑ (x − x-bar)²)) <span aria-hidden="true">&rarr;</span> t with n − 2 degrees of freedom <span aria-hidden="true">&rarr;</span> an interval of plausible slopes</p>
+      <dl class="bst-sheet-terms"><div><dt>population regression line</dt><dd>The line that gives the mean response for each value of &lt;i&gt;x&lt;/i&gt; in the whole population, written <math class="bst-m"><semantics><mrow><msub><mi>μ</mi><mi>y</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\mu_y = \alpha + \beta x</annotation></semantics></math>. The least-squares line estimates it.</dd></div><div><dt>residual standard deviation</dt><dd>The typical vertical distance of the points from the line: <math class="bst-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{\frac{\sum (y - \hat{y})^2}{n - 2}}</annotation></semantics></math>. Software may call it residual standard error or standard error of the estimate.</dd></div><div><dt>standard error of the slope</dt><dd>The typical distance between a sample slope and the population slope: the residual standard deviation divided by <math class="bst-m"><semantics><mrow><msqrt><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\sum (x - \bar{x})^2}</annotation></semantics></math>.</dd></div><div><dt>t-test for the slope</dt><dd>A test of whether the population slope could be 0. The statistic is the slope divided by its standard error, with &lt;i&gt;n&lt;/i&gt; − 2 degrees of freedom.</dd></div><div><dt>conditions for regression inference</dt><dd>What inference for a line needs: a linear form, independent units, roughly normal residuals and an equal spread of residuals along the line.</dd></div><div><dt>ANOVA table for regression</dt><dd>A table that splits the total variation in &lt;i&gt;y&lt;/i&gt; into a part that goes along with the line and a residual part. Its F tests whether the line helps at all.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-residuals-r-squared"><h2 id="s-residuals-r-squared"><span>15.3</span> Residuals, R squared and influential points</h2>
+      <p>The residual plot shows whether a line fits: a flat band is good, a bend or a funnel is not. R ² is the share of the variation in y that goes along with the line. A point far out in x has leverage. If the line changes without it, the point is influential, and readers should know.</p>
+      <ul><li>Residual plot: you want a flat band with no pattern.</li><li><math class="bst-m"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>r</mi><mi>e</mi><mi>s</mi><mi>i</mi><mi>d</mi><mi>u</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">= 1 - \frac{SS_{residual}}{SS_{total}}</annotation></semantics></math>. With one <i>x</i> it is <math class="bst-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2</annotation></semantics></math>.</li><li><i>R</i>² tells the share of variation that goes along with the line. It does not prove a form or a cause.</li><li>Leverage: extreme <i>x</i>. Influence: the line changes when the point is left out.</li></ul>
+      <p class="bst-sheet-chain">the residual plot shows what the line missed <span aria-hidden="true">&rarr;</span> the form or the equal spread fails <span aria-hidden="true">&rarr;</span> compare the scatter around the line with the scatter around the mean: R ² <span aria-hidden="true">&rarr;</span> leave it out once and see whether the line moves</p>
+      <dl class="bst-sheet-terms"><div><dt>residual plot</dt><dd>A plot of the residuals against &lt;i&gt;x&lt;/i&gt; or against the predicted values. If the line fits, it shows a flat band without any pattern.</dd></div><div><dt>constant spread of residuals</dt><dd>The residuals scatter equally widely along the whole line. The technical word is homoscedasticity. Its opposite, often seen as a funnel, is heteroscedasticity.</dd></div><div><dt>R squared</dt><dd>The share of the variation in &lt;i&gt;y&lt;/i&gt; that goes along with the line: 1 − SS residual ÷ SS total. With one explanatory variable it is the square of &lt;i&gt;r&lt;/i&gt;.</dd></div><div><dt>leverage</dt><dd>The pull that a point can have on the line because its &lt;i&gt;x&lt;/i&gt; value is far from the mean of &lt;i&gt;x&lt;/i&gt;.</dd></div><div><dt>influential point</dt><dd>A point that changes the line a great deal when it is left out. Cook’s distance is a number that measures this for each point.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-regression-prediction"><h2 id="s-regression-prediction"><span>15.4</span> Prediction intervals and extrapolation</h2>
+      <p>A confidence interval at a given x is about the mean response. A prediction interval is about one new unit and is always wider. Both are narrowest near the mean of x . Beyond the range of the data a line may fail without warning.</p>
+      <ul><li>Mean response: <math class="bst-m"><semantics><mrow><mover accent="true"><mi>y</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">±</mo><msup><mi>t</mi><mo>∗</mo></msup><mi>s</mi><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">\pm t^* s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{\sum (x - \bar{x})^2}}</annotation></semantics></math>.</li><li>One new unit: the same with <math class="bst-m"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">1 + \frac{1}{n} + \dots</annotation></semantics></math> under the root.</li><li>Both are narrowest at the mean of <i>x</i>.</li><li>Predict inside the range of the data.</li></ul>
+      <p class="bst-sheet-chain">the mean response at x has a standard error, smallest at the mean of x <span aria-hidden="true">&rarr;</span> add its variance: the 1 under the root <span aria-hidden="true">&rarr;</span> the prediction interval stays wide <span aria-hidden="true">&rarr;</span> no formula warns you about extrapolation</p>
+      <dl class="bst-sheet-terms"><div><dt>confidence interval for a mean response</dt><dd>A range of plausible values for the &lt;i&gt;mean&lt;/i&gt; of &lt;i&gt;y&lt;/i&gt; among all units with one given &lt;i&gt;x&lt;/i&gt;.</dd></div><div><dt>prediction interval</dt><dd>A range that is likely to hold the &lt;i&gt;y&lt;/i&gt; value of &lt;i&gt;one new unit&lt;/i&gt; with a given &lt;i&gt;x&lt;/i&gt;. It is wider than the interval for the mean, because single units scatter around the line.</dd></div><div><dt>extrapolation</dt><dd>A prediction for a value of &lt;i&gt;x&lt;/i&gt; outside the range of the data. The pattern may change there, and the data cannot show it.</dd></div><div><dt>interpolation</dt><dd>A prediction for a value of &lt;i&gt;x&lt;/i&gt; inside the range of the data.</dd></div><div><dt>inverse prediction</dt><dd>Using a fitted line backward: you measure &lt;i&gt;y&lt;/i&gt; and work out &lt;i&gt;x&lt;/i&gt;. Labs do this with a calibration curve, also called a standard curve.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-curved-relationships"><h2 id="s-curved-relationships"><span>15.5</span> Curved relationships and nonlinear regression</h2>
+      <p>When residuals show a bend, change the form. Logs turn constant factors and power laws into lines. A quadratic term handles one hump. Nonlinear regression fits a curve that levels off or comes from theory. Check the new residuals, and do not predict outside the data.</p>
+      <ul><li>Log of <i>y</i>: for constant factors. Slope <i>b</i> means a factor of <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">e^b</annotation></semantics></math> for each unit of <i>x</i>.</li><li>Log of both: for power laws, <math class="bst-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><msup><mi>x</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">y = cx^b</annotation></semantics></math>. The slope is the power.</li><li>Quadratic: one hump or one dip, top at <math class="bst-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>b</mi></mrow><mrow><mn>2</mn><mi>c</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{-b}{2c}</annotation></semantics></math>.</li><li>Nonlinear regression: a curve with parameters that mean something, fitted step by step.</li></ul>
+      <p class="bst-sheet-chain">the line is the wrong form <span aria-hidden="true">&rarr;</span> take logs and fit a line <span aria-hidden="true">&rarr;</span> fit that curve directly with nonlinear regression <span aria-hidden="true">&rarr;</span> stop: more bends would just follow the noise</p>
+      <dl class="bst-sheet-terms"><div><dt>exponential model</dt><dd>A curve in which &lt;i&gt;y&lt;/i&gt; changes by the same &lt;i&gt;factor&lt;/i&gt; for each unit of &lt;i&gt;x&lt;/i&gt;. A plot of log &lt;i&gt;y&lt;/i&gt; against &lt;i&gt;x&lt;/i&gt; is then a straight line.</dd></div><div><dt>power law</dt><dd>A curve of the form <math class="bst-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi><msup><mi>x</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">y = cx^b</annotation></semantics></math>. A plot of log &lt;i&gt;y&lt;/i&gt; against log &lt;i&gt;x&lt;/i&gt; is then a straight line with slope &lt;i&gt;b&lt;/i&gt;. For body measurements it is called allometry.</dd></div><div><dt>quadratic regression</dt><dd>A fit with an &lt;i&gt;x&lt;/i&gt;² term, which gives a curve with one bend. With higher powers it is called polynomial regression.</dd></div><div><dt>nonlinear regression</dt><dd>Fitting a chosen curve directly by least squares. The computer starts from a guess and improves it step by step.</dd></div><div><dt>saturation curve</dt><dd>A curve that climbs fast at first and then levels off toward a maximum, the asymptote.</dd></div><div><dt>smoother (a flexible curve)</dt><dd>A flexible curve that follows the local average of the points. It shows the shape without a formula.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:linear-regression">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

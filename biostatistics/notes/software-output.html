@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading software output — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A biologist wants to know if newly hatched sea turtles crawl faster on warm sand.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/software-output.html">
+<meta property="og:title" content="Reading software output — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A biologist wants to know if newly hatched sea turtles crawl faster on warm sand.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/software-output.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/software-output.html#reading",
+      "name": "Reading software output",
+      "url": "https://levlprep.com/biostatistics/notes/software-output.html",
+      "description": "A biologist wants to know if newly hatched sea turtles crawl faster on warm sand.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "reading software output explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Using statistics well",
+          "item": "https://levlprep.com/biostatistics/chapters/evidence-practice.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Reading software output: notes",
+          "item": "https://levlprep.com/biostatistics/notes/software-output.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="software-output" data-unit="evidence-practice">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/evidence-practice.html">Using statistics well</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Reading software output: notes</span></nav>
+<p class="issue">Chapter 18 <i></i> Topic 18.2</p>
+<h1 class="deck bk-title" id="r3Title">Reading software <span>output</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=software-output">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/software-output.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="software-output">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 18 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/survival-analysis.html"><span class="bk-toc-n">17</span>Survival analysis</a>
+    <a class="bk-toc-chap" href="../chapters/evidence-practice.html"><span class="bk-toc-chap-n">18</span><span><b>Using statistics well</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="evidence-practice"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="choosing-a-test"><a href="choosing-a-test.html"><span class="bk-toc-n">18.1</span>Choosing the right statistical test</a></li><li class="current" data-toc-t="software-output"><a href="#main" aria-current="page"><span class="bk-toc-n">18.2</span>Reading software output</a><div class="bk-toc-onpage"><p>On this page</p><a href="#five-numbers-to-find">Five numbers to find</a><a href="#different-names-same-thing">Different names, same thing</a><a href="#two-rows-for-one-t-test">Two rows for one t-test</a><a href="#did-the-program-understand-your-data">Did the program understand your data?</a><a href="#what-the-output-does-not-tell">What the output does not tell you</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="p-hacking-reproducibility"><a href="p-hacking-reproducibility.html"><span class="bk-toc-n">18.3</span>P-hacking and reproducible research</a></li><li data-toc-t="bayesian-inference"><a href="bayesian-inference.html"><span class="bk-toc-n">18.4</span>Bayesian statistics</a></li><li data-toc-t="equivalence-interim"><a href="equivalence-interim.html"><span class="bk-toc-n">18.5</span>Noninferiority, equivalence and stopping a trial early</a></li><li data-toc-t="meta-analysis"><a href="meta-analysis.html"><span class="bk-toc-n">18.6</span>Meta-analysis and forest plots</a></li><li data-toc-t="reading-research-papers"><a href="reading-research-papers.html"><span class="bk-toc-n">18.7</span>Reading and reporting results in a paper</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A biologist wants to know if newly hatched sea turtles crawl faster on warm sand. The distance crawled in 10 seconds (cm), the temperature of the sand (°C) and the body mass (g) of 48 young turtles go into a regression, and out comes a wall of numbers. Every program prints a different wall. The bricks are the same.</p>
+
+<h2 id="five-numbers-to-find">Five numbers to find</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Regression output, &quot;48 rows read, 46 used&quot; (invented data)"><table class="compare">
+<caption>Regression output, "48 rows read, 46 used" (invented data)</caption>
+<thead><tr><th>Term</th><th>Estimate</th><th>Std. Error</th><th>t value</th><th>Pr(>|t|)</th></tr></thead>
+<tbody>
+<tr><th>(Intercept)</th><td>22.0</td><td>9.10</td><td>2.42</td><td>0.020</td></tr>
+<tr><th>temperature</th><td>2.40</td><td>0.75</td><td>3.20</td><td>0.003</td></tr>
+<tr><th>mass</th><td>0.55</td><td>0.42</td><td>1.31</td><td>0.197</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: read the row for temperature.</b></p>
+<p><b>1. How many units?</b> 46 of 48 turtles were used. Two had a missing value. The df is <math class="bst-m"><semantics><mrow><mn>46</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>43</mn></mrow><annotation encoding="application/x-tex">46 - 3 = 43</annotation></semantics></math>, since the model has three coefficients.</p>
+<p><b>2. <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">Estimate</a>.</b> 2.40 cm more for each °C, among turtles of the same mass.</p>
+<p><b>3. <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">Standard error</a>.</b> 0.75. Check: <math class="bst-m"><semantics><mrow><mfrac><mn>2.40</mn><mn>0.75</mn></mfrac><mo>=</mo><mn>3.20</mn></mrow><annotation encoding="application/x-tex">\frac{2.40}{0.75} = 3.20</annotation></semantics></math>, the printed <i>t</i>.</p>
+<p><b>4. Interval.</b> With a multiplier of 2.02 for 43 df: <math class="bst-m"><semantics><mrow><mn>2.40</mn><mo>±</mo><mn>2.02</mn><mo>×</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">2.40 \pm 2.02 \times 0.75</annotation></semantics></math>, or 0.9 to 3.9 cm.</p>
+<p><b>5. <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a>.</b> 0.003, two-sided, for the <a class="gl" href="../notes/null-alternative.html" data-c="null-hypothesis">null hypothesis</a> that the slope is 0.</p>
+<p><b>6. Sentence.</b> "At the same body mass, turtles crawled 2.4 cm farther in 10 seconds for each extra °C (95% CI 0.9 to 3.9, p = 0.003)."</p>
+</div>
+<figure id="fig-row"  class="bst-figure"><div class="bst-figimg" data-fig="software-one-row-picture"><img src="../figures/software-one-row-picture.svg" alt="A small output table for the crawling distance of young turtles. The row for temperature reads estimate 2.40, standard error 0.75, t 3.20, p 0.003. Labels say: how much, how sure, how far, how odd. Below, the estimate is drawn at 2.40 with its 95 percent interval from 0.89 to 3.91, and 3.2 steps of one standard error lead from 0 to it." width="640" height="490" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The row for temperature, as numbers and as a picture. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="different-names-same-thing">Different names, same thing</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>What it is</th><th>What programs call it</th></tr></thead>
+<tbody>
+<tr><th>p-value</th><td>Sig., <span class="gl" tabindex="0" data-c="p-value-column">Sig. (2-tailed)</span>, Pr(>|t|), P>|t|, Prob > F, p</td></tr>
+<tr><th>Slope or other coefficient</th><td>Estimate, Coef., B</td></tr>
+<tr><th>Odds ratio</th><td>Exp(B), <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">Odds Ratio</a></td></tr>
+<tr><th>Intercept</th><td>Constant, _cons, (<a class="gl" href="../notes/least-squares-line.html" data-c="regression-intercept">Intercept</a>)</td></tr>
+<tr><th>Variation within groups</th><td><a class="gl" href="../notes/least-squares-line.html" data-c="residual">Residual</a>, Error, Within</td></tr>
+<tr><th>Variation between groups</th><td>Model, Between, Treatment, or the name of the factor</td></tr>
+</tbody>
+</table></div>
+<p>Tiny numbers come in <b><span class="gl" tabindex="0" data-c="e-notation">E-notation</span></b>. The part after the e says how many places the decimal point moves: 3.2e-05 is 0.000032, and 1.8e+03 is 1,800. A p-value printed as .000 was rounded. Write p &lt; 0.001. Stars beside a p-value just mark cutoffs such as 0.05 and 0.01, and they add nothing to the number.</p>
+
+<h2 id="two-rows-for-one-t-test">Two rows for one t-test</h2>
+<p>Some programs print the pooled and the <a class="gl" href="../notes/welch-t.html" data-c="welch-t-test">Welch test</a> together.</p>
+<div class="worked">
+<p><b>Worked problem: which row?</b> 40 small burns are covered with honey (20) or with gauze (20), by lot. Days to heal: honey 11.2 (<a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">SD</a> 3.1), gauze 13.9 (SD 4.8). The output, honey minus gauze (invented data):</p>
+<p>"Equal variances assumed": t = −2.11, df = 38, Sig. (2-tailed) = 0.041.<br>"Equal variances not assumed": t = −2.11, df = 32.5, Sig. (2-tailed) = 0.042.</p>
+<p><b>1. Name the rows.</b> The first is the pooled test, with <math class="bst-m"><semantics><mrow><mn>20</mn><mo>+</mo><mn>20</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">20 + 20 - 2 = 38</annotation></semantics></math> df. The second is Welch.</p>
+<p><b>2. Pick one by a rule that you set before.</b> We use Welch. If your class uses the pooled test when the spreads look alike, that is fine too. Here the two agree.</p>
+<p><b>3. Read the sign.</b> Honey minus gauze is negative, so burns under honey healed sooner: <math class="bst-m"><semantics><mrow><mn>11.2</mn><mo>−</mo><mn>13.9</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2.7</mn></mrow><annotation encoding="application/x-tex">11.2 - 13.9 = -2.7</annotation></semantics></math> days.</p>
+<p><b>4. Conclude.</b> At α = 0.05 we reject equal means. "Burns healed 2.7 days sooner under honey (Welch t = −2.11, df = 32.5, p = 0.042)." The p-value is close to 0.05, so the evidence is modest.</p>
+</div>
+<p>The p-value is two-sided unless you ask for something else. For a <a class="gl" href="../notes/null-alternative.html" data-c="one-sided-test">one-sided test</a> that was planned in advance, halve it if the difference goes in the predicted direction. If it goes the other way, the one-sided p-value is <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mi>p</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">1 - \frac{p}{2}</annotation></semantics></math>.</p>
+
+<h2 id="did-the-program-understand-your-data">Did the program understand your data?</h2>
+<p>Most errors happen before the test. Four checks catch nearly all of them.</p>
+<ul>
+<li><b>Rows used.</b> Programs usually keep the rows with no missing value and drop the rest. This is a <b><span class="gl" tabindex="0" data-c="complete-case-analysis">complete-case analysis</span></b>. If many are gone, or the missing ones are special, the result may be biased.</li>
+<li><b>Smallest and largest value.</b> A pulse of 720 is a typing error. An age of 999 is a code for "unknown".</li>
+<li><b>Categories.</b> Regions typed as 1, 2, 3 and 4 are <b><span class="gl" tabindex="0" data-c="numeric-code">numeric codes</span></b>. The size has no meaning. Tell the program that they are categories. The clue is the df: four groups need 3, and a df of 1 means that a straight line was fitted.</li>
+<li><b>Coding and order.</b> Which group is 1, and which one was subtracted? The sign depends on it.</li>
+</ul>
+
+<h2 id="what-the-output-does-not-tell">What the output does not tell you</h2>
+<p>It does not say if the <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> was random, if the values are independent, or if the effect is large enough to matter. It does not know that you ran eleven other models first. These questions stay with you.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading the row of the intercept.</b> Its p-value tests if the intercept is 0. That is rarely the question.</li>
+<li><b>Mixing up <i>t</i> and the estimate.</b> The estimate has a unit. <i>t</i> has none.</li>
+<li><b>Overlooking the "e".</b> 6.1e-04 is far below 0.05.</li>
+<li><b>Copying eight decimals.</b> Two or three figures are enough.</li>
+<li><b>Pasting the table into a report.</b> Write the sentence.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:software-output">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="choosing-a-test.html"><span>&larr; Previous topic</span><b>Choosing the right statistical test</b></a><a class="tb-chapter-link next" href="p-hacking-reproducibility.html"><span>Next topic &rarr;</span><b>P-hacking and reproducible research</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/software-output.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:software-output">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

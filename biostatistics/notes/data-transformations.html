@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transforming data — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A hospital fits six steel and six brass door handles, assigned to doors at random.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/data-transformations.html">
+<meta property="og:title" content="Transforming data — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A hospital fits six steel and six brass door handles, assigned to doors at random.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/data-transformations.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/data-transformations.html#reading",
+      "name": "Transforming data",
+      "url": "https://levlprep.com/biostatistics/notes/data-transformations.html",
+      "description": "A hospital fits six steel and six brass door handles, assigned to doors at random.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "transforming data explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Assumptions, ranks and resampling",
+          "item": "https://levlprep.com/biostatistics/chapters/assumptions-nonparametric.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Transforming data: notes",
+          "item": "https://levlprep.com/biostatistics/notes/data-transformations.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="data-transformations" data-unit="assumptions-nonparametric">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/assumptions-nonparametric.html">Assumptions, ranks and resampling</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Transforming data: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.2</p>
+<h1 class="deck bk-title" id="r3Title">Transforming <span>data</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=data-transformations">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/data-transformations.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="data-transformations">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/comparing-means.html"><span class="bk-toc-n">9</span>Comparing means</a>
+    <a class="bk-toc-chap" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-chap-n">10</span><span><b>Assumptions, ranks and resampling</b><small>6 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="assumptions-nonparametric"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="checking-assumptions"><a href="checking-assumptions.html"><span class="bk-toc-n">10.1</span>Checking assumptions: normality, spread and independence</a></li><li class="current" data-toc-t="data-transformations"><a href="#main" aria-current="page"><span class="bk-toc-n">10.2</span>Transforming data</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-better-ruler">A better ruler</a><a href="#turning-the-result-back">Turning the result back</a><a href="#which-transformation">Which transformation?</a><a href="#what-a-transformation-cannot-do">What a transformation cannot do</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="sign-signed-rank"><a href="sign-signed-rank.html"><span class="bk-toc-n">10.3</span>The sign test and Wilcoxon signed-rank test</a></li><li data-toc-t="mann-whitney"><a href="mann-whitney.html"><span class="bk-toc-n">10.4</span>The Mann-Whitney U test (Wilcoxon rank-sum)</a></li><li data-toc-t="permutation-tests"><a href="permutation-tests.html"><span class="bk-toc-n">10.5</span>Permutation tests</a></li><li data-toc-t="bootstrap-intervals"><a href="bootstrap-intervals.html"><span class="bk-toc-n">10.6</span>The bootstrap</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/categorical-tests.html"><span class="bk-toc-n">11</span>Counts and categories</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A hospital fits six steel and six brass door handles, assigned to doors at random. After a week it counts the bacteria on each (invented data):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Handle</th><th colspan="6">Bacteria</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><th>Steel</th><td>100</td><td>251</td><td>398</td><td>1,000</td><td>2,512</td><td>10,000</td><td>2,377</td></tr>
+<tr><th>Brass</th><td>8</td><td>25</td><td>40</td><td>100</td><td>200</td><td>398</td><td>129</td></tr>
+</tbody>
+</table></div>
+<p>One steel handle outweighs the other five together. The data are strongly <a class="gl" href="../notes/histograms-shape.html" data-c="skewed-distribution">skewed</a>, and the spreads differ by a factor of 25. A t-test on these numbers gives p = 0.21 (Welch), although each steel handle beats the brass handle below it by far. What now?</p>
+
+<h2 id="a-better-ruler">A better ruler</h2>
+<p>Bacteria grow by doubling. For them, going from 100 to 1,000 is the same kind of step as going from 1,000 to 10,000. An ordinary scale hides that. A logarithm shows it: the logs (base 10) of 100, 1,000 and 10,000 are 2, 3 and 4.</p>
+<p>A <b><span class="gl" tabindex="0" data-c="data-transformation">data transformation</span></b> applies one formula to every value before the analysis. Here it is the <b><span class="gl" tabindex="0" data-c="log-transformation">log transformation</span></b>.</p>
+<figure id="fig-handles"  class="bst-figure"><div class="bst-figimg" data-fig="transform-door-handles"><img src="../figures/transform-door-handles.svg" alt="Top: counts on an ordinary scale. Nearly all of the dots crowd near 0, and one steel handle sits at 10,000. Bottom: the same counts as logarithms. The dots spread evenly, steel around a mean of 2.9 and brass around 1.8, with about the same spread." width="640" height="502" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> On the log scale the skew is gone, and the two spreads are alike. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: steel and brass.</b> Compare the two metals on the <a class="gl" href="../notes/misleading-graphs.html" data-c="log-scale">log scale</a> and report the result in plain numbers.</p>
+<p><b>1. Take logs.</b> Steel: 2.0, 2.4, 2.6, 3.0, 3.4, 4.0. Brass: 0.9, 1.4, 1.6, 2.0, 2.3, 2.6.</p>
+<p><b>2. Summaries.</b> Steel: mean 2.90, <i>s</i> = 0.72. Brass: mean 1.80, <i>s</i> = 0.62.</p>
+<p><b>3. Test the logs.</b> The <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a> is <math class="bst-m"><semantics><mrow><msqrt><mrow><mfrac><msup><mn>0.72</mn><mn>2</mn></msup><mn>6</mn></mfrac><mo>+</mo><mfrac><msup><mn>0.62</mn><mn>2</mn></msup><mn>6</mn></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{0.72^2}{6} + \frac{0.62^2}{6}}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.39</mn></mrow><annotation encoding="application/x-tex">= 0.39</annotation></semantics></math>, so <math class="bst-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>2.90</mn><mo>−</mo><mn>1.80</mn></mrow><mn>0.39</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2.90 - 1.80}{0.39}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2.82</mn></mrow><annotation encoding="application/x-tex">= 2.82</annotation></semantics></math> with about 10 <a class="gl" href="../notes/standard-deviation-variance.html" data-c="degrees-of-freedom">degrees of freedom</a>. p = 0.018.</p>
+<p><b>4. Interval on the log scale.</b> <math class="bst-m"><semantics><mrow><mn>1.10</mn><mo>±</mo><mn>0.87</mn></mrow><annotation encoding="application/x-tex">1.10 \pm 0.87</annotation></semantics></math>, or 0.23 to 1.97.</p>
+<p><b>5. Turn back.</b> <math class="bst-m"><semantics><mrow><msup><mn>10</mn><mn>1.10</mn></msup><mo>=</mo><mn>12.6</mn></mrow><annotation encoding="application/x-tex">10^{1.10} = 12.6</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><msup><mn>10</mn><mn>0.23</mn></msup><mo>=</mo><mn>1.7</mn></mrow><annotation encoding="application/x-tex">10^{0.23} = 1.7</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msup><mn>10</mn><mn>1.97</mn></msup><mo>=</mo><mn>93</mn></mrow><annotation encoding="application/x-tex">10^{1.97} = 93</annotation></semantics></math>.</p>
+<p><b>6. Conclusion.</b> A typical steel handle carries about 13 times as many bacteria as a typical brass one (95% interval 1.7 to 93 times). The direction is clear, but the size is very uncertain.</p>
+</div>
+
+<h2 id="turning-the-result-back">Turning the result back</h2>
+<p>Step 5 is the <b><span class="gl" tabindex="0" data-c="back-transformation">back-transformation</span></b>. Two rules make sense of it:</p>
+<ul>
+<li>The mean of the logs turns back into the <b><a class="gl" href="../notes/mean-median-mode.html" data-c="geometric-mean">geometric mean</a></b>. For steel, <math class="bst-m"><semantics><mrow><msup><mn>10</mn><mn>2.90</mn></msup><mo>=</mo><mn>794</mn></mrow><annotation encoding="application/x-tex">10^{2.90} = 794</annotation></semantics></math> bacteria, not 2,377.</li>
+<li>A <i>difference</i> between logs turns back into a <i>ratio</i>, because <math class="bst-m"><semantics><mrow><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>a</mi><mo>−</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi><mo>=</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>a</mi><mi>b</mi></mfrac></mrow><annotation encoding="application/x-tex">\log a - \log b = \log \frac{a}{b}</annotation></semantics></math>. "No difference" is 0 on the log scale and 1 as a ratio.</li>
+</ul>
+<p>Base 10 and the natural logarithm (ln, base e) lead to the same <i>t</i>, the same <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> and the same ratios. Just undo the one that you used: <math class="bst-m"><semantics><mrow><msup><mn>10</mn><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">10^x</annotation></semantics></math> or <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: an interval for one group.</b> The ln of a blood fat in 25 people has a mean of 4.60 and a <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> of 0.50 (the raw values are in mg/dL). Find a 95% interval in mg/dL.</p>
+<p><b>1. Standard error.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>0.50</mn><msqrt><mn>25</mn></msqrt></mfrac><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">\frac{0.50}{\sqrt{25}} = 0.10</annotation></semantics></math>.</p>
+<p><b>2. Interval for the mean of the logs.</b> <math class="bst-m"><semantics><mrow><mn>4.60</mn><mo>±</mo><mn>2.064</mn><mo>×</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">4.60 \pm 2.064 \times 0.10</annotation></semantics></math> gives 4.394 to 4.806.</p>
+<p><b>3. Turn back the ends.</b> <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mn>4.394</mn></msup><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">e^{4.394} = 81</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mn>4.806</mn></msup><mo>=</mo><mn>122</mn></mrow><annotation encoding="application/x-tex">e^{4.806} = 122</annotation></semantics></math>. The middle is <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mn>4.60</mn></msup><mo>=</mo><mn>99</mn></mrow><annotation encoding="application/x-tex">e^{4.60} = 99</annotation></semantics></math>.</p>
+<p><b>4. Read it.</b> The geometric mean lies between 81 and 122 mg/dL. The interval is not <a class="gl" href="../notes/histograms-shape.html" data-c="symmetric-distribution">symmetric</a> around 99, and it should not be.</p>
+</div>
+<p>Turn back the two <i>ends</i>. Never turn back a standard deviation or a margin and then add it to the center.</p>
+
+<h2 id="which-transformation">Which transformation?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Data</th><th>Sign to look for</th><th>Try</th></tr></thead>
+<tbody>
+<tr><th>Concentrations, sizes, times, incomes</th><td>Right skew; the standard deviation grows in step with the mean</td><td>log x</td></tr>
+<tr><th>Counts per plot or per minute</th><td>The <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a> is about as large as the mean</td><td>√x, or log(x + 1) if the skew is stronger</td></tr>
+<tr><th>Proportions near 0 or 1</th><td>The spread shrinks near the limits</td><td>arcsine of √p (older books), or a method made for proportions</td></tr>
+<tr><th>Rates and speeds</th><td>Very strong right skew</td><td>1/x, which reverses the order</td></tr>
+<tr><th>Left skew</th><td>A long tail of small values</td><td>x²</td></tr>
+</tbody>
+</table></div>
+<p>Log 0 does not exist. If the data hold zeros, many people add 1 to every value first. The result can depend on that choice, so say what you did. The <b><span class="gl" tabindex="0" data-c="arcsine-transformation">arcsine transformation</span></b> is common in older biology papers. Many statisticians now prefer methods built for proportions and for counts, which come later in this course.</p>
+
+<h2 id="what-a-transformation-cannot-do">What a transformation cannot do</h2>
+<p>It does not make dependent values independent. It does not repair two separate humps or a typing error. And it changes the question a little: after logs you compare geometric means, not ordinary ones. If you need the total, such as the cost of care for a whole hospital, the ordinary mean is the right target, and a log is the wrong tool.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Transforming one group.</b> Every value in every group gets the same formula.</li>
+<li><b>Reporting logs.</b> "The mean was 2.9" tells the reader nothing. Write 794 bacteria.</li>
+<li><b>Calling the result a difference.</b> After logs it is a ratio: "13 times as many".</li>
+<li><b>Choosing by p-value.</b> Choose from the kind of data and the plots, before the test.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:data-transformations">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="checking-assumptions.html"><span>&larr; Previous topic</span><b>Checking assumptions: normality, spread and independence</b></a><a class="tb-chapter-link next" href="sign-signed-rank.html"><span>Next topic &rarr;</span><b>The sign test and Wilcoxon signed-rank test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/data-transformations.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:data-transformations">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

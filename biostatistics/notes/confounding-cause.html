@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confounding and cause — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A bird club hangs 120 nest boxes and fits 50 of them with cameras. In the boxes with a camera, 68% of the broods succeed. In the others it is 50%.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/confounding-cause.html">
+<meta property="og:title" content="Confounding and cause — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A bird club hangs 120 nest boxes and fits 50 of them with cameras. In the boxes with a camera, 68% of the broods succeed. In the others it is 50%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/confounding-cause.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/confounding-cause.html#reading",
+      "name": "Confounding and cause",
+      "url": "https://levlprep.com/biostatistics/notes/confounding-cause.html",
+      "description": "A bird club hangs 120 nest boxes and fits 50 of them with cameras. In the boxes with a camera, 68% of the broods succeed. In the others it is 50%.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "confounding and cause explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Designing studies",
+          "item": "https://levlprep.com/biostatistics/chapters/study-design.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Confounding and cause: notes",
+          "item": "https://levlprep.com/biostatistics/notes/confounding-cause.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="confounding-cause" data-unit="study-design">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/study-design.html">Designing studies</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Confounding and cause: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.2</p>
+<h1 class="deck bk-title" id="r3Title">Confounding <span>and cause</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=confounding-cause">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/confounding-cause.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="confounding-cause">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/graphs-summaries.html"><span class="bk-toc-n">2</span>Graphs and summaries</a>
+    <a class="bk-toc-chap" href="../chapters/study-design.html"><span class="bk-toc-chap-n">3</span><span><b>Designing studies</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="study-design"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="observational-experimental"><a href="observational-experimental.html"><span class="bk-toc-n">3.1</span>Observational studies and experiments</a></li><li class="current" data-toc-t="confounding-cause"><a href="#main" aria-current="page"><span class="bk-toc-n">3.2</span>Confounding and cause</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-third-variable-in-the-comparison">A third variable in the comparison</a><a href="#compare-like-with-like">Compare like with like</a><a href="#four-reasons-for-an-association">Four reasons for an association</a><a href="#when-the-experiment-disagreed">When the experiment disagreed</a><a href="#can-observation-ever-show-a-cause">Can observation ever show a cause?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="controls-blinding"><a href="controls-blinding.html"><span class="bk-toc-n">3.3</span>Controls, placebos and blinding</a></li><li data-toc-t="randomization-replication"><a href="randomization-replication.html"><span class="bk-toc-n">3.4</span>Random assignment, replication and pseudoreplication</a></li><li data-toc-t="blocking-factorial-designs"><a href="blocking-factorial-designs.html"><span class="bk-toc-n">3.5</span>Blocking, matching and factorial designs</a></li><li data-toc-t="cohort-case-control"><a href="cohort-case-control.html"><span class="bk-toc-n">3.6</span>Cohort, case-control and cross-sectional studies</a></li><li data-toc-t="clinical-trials-ethics"><a href="clinical-trials-ethics.html"><span class="bk-toc-n">3.7</span>Clinical trials and research ethics</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/probability-rules.html"><span class="bk-toc-n">4</span>Probability</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A bird club hangs 120 nest boxes and fits 50 of them with cameras. In the boxes with a camera, 68% of the broods succeed. In the others it is 50%. Before the club buys more cameras, someone asks where they hang. Most are at the edge of the wood, near the power line. And at the edge, all boxes do better.</p>
+
+<h2 id="a-third-variable-in-the-comparison">A third variable in the comparison</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="confounding-variable">confounding variable</span></b>, or confounder, has two links. It is linked to the <a class="gl" href="../notes/variable-types.html" data-c="explanatory-variable">explanatory variable</a>, and it affects the response. So its effect gets mixed up with the effect you want to study. "Confound" comes from a word for pouring together.</p>
+<figure id="fig-triangle"  class="bst-figure"><div class="bst-figimg" data-fig="confounder-triangle-nest-boxes"><img src="../figures/confounder-triangle-nest-boxes.svg" alt="A triangle of three pictures. At the top, the edge of the wood. One arrow runs from it to a camera, labeled most cameras are here. A second arrow runs to a chick, labeled fewer enemies hunt here. Between the camera and the chick there is just a dashed line, labeled looks linked, no effect." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Check both solid arrows. With just one of them, place could not mislead anyone. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Both links are needed. Suppose the cameras had been spread evenly over the edge and the deep wood. Place would still affect success, but it would affect both groups alike. Or suppose place made no difference to chicks. Then it would not matter where the cameras hang.</p>
+<p>Some books say "lurking variable" for a confounder that nobody measured. Others use the two words for the same thing.</p>
+
+<h2 id="compare-like-with-like">Compare like with like</h2>
+<div class="worked">
+<p><b>Worked problem: take the confounder out.</b> At the edge, 30 of 40 boxes with a camera and 15 of 20 without one succeed. Deep in the wood it is 4 of 10 and 20 of 50. Does a camera help?</p>
+<p><b>1. All together:</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>30</mn><mo>+</mo><mn>4</mn></mrow><mrow><mn>40</mn><mo>+</mo><mn>10</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{30 + 4}{40 + 10}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">= 0.68</annotation></semantics></math> with a camera and <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>15</mn><mo>+</mo><mn>20</mn></mrow><mrow><mn>20</mn><mo>+</mo><mn>50</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{15 + 20}{20 + 50}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">= 0.50</annotation></semantics></math> without.</p>
+<p><b>2. At the edge:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>30</mn><mn>40</mn></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\frac{30}{40} = 0.75</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mn>15</mn><mn>20</mn></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\frac{15}{20} = 0.75</annotation></semantics></math>.</p>
+<p><b>3. Deep in the wood:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>4</mn><mn>10</mn></mfrac><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">\frac{4}{10} = 0.40</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mn>20</mn><mn>50</mn></mfrac><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">\frac{20}{50} = 0.40</annotation></semantics></math>.</p>
+<p><b>4. Conclusion:</b> within each place the camera makes no difference. The gap in step 1 comes from the mix: 40 of 50 camera boxes hang at the good place, but 20 of 70 of the others.</p>
+</div>
+<figure id="fig-bars"  class="bst-figure"><div class="bst-figimg" data-fig="nest-boxes-within-place"><img src="../figures/nest-boxes-within-place.svg" alt="Bar graph of the proportion of successful boxes. All together: 0.68 with a camera and 0.50 without. At the edge: 0.75 and 0.75. Deep in the wood: 0.40 and 0.40. The difference exists just in the combined comparison." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The difference on the left does not exist on the right. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>This works for a confounder that you thought of and wrote down. It does nothing about the ones that you did not. That is the lasting weakness of <a class="gl" href="../notes/observational-experimental.html" data-c="observational-study">observational studies</a>, and the reason to let lots decide whenever you can.</p>
+
+<h2 id="four-reasons-for-an-association">Four reasons for an association</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Explanation</th><th>Example</th><th>How to check</th></tr></thead>
+<tbody>
+<tr><th>Cause</th><td>smoking and lung cancer</td><td>experiments, or many observational studies that agree</td></tr>
+<tr><th>Reverse causation</th><td>more hand gel in months with more infections</td><td>ask what came first</td></tr>
+<tr><th>Confounding</th><td>shoe size and reading skill in children (age)</td><td>compare people of the same age</td></tr>
+<tr><th>Chance</th><td>a link in 12 patients that is gone in the next 200</td><td>repeat the study; later chapters measure this</td></tr>
+</tbody>
+</table></div>
+<p>In <b><span class="gl" tabindex="0" data-c="reverse-causation">reverse causation</span></b> the arrow points the other way. People with a sick stomach drink less coffee, so coffee drinkers look healthier. Watch for it when both things are measured at the same moment.</p>
+<p>One kind of variable looks like a confounder and is not. Shift work shortens sleep, and short sleep may raise blood pressure. Sleep is a <i>step on the path</i> from shift work to blood pressure, called a mediator. Comparing people with equal sleep would hide part of the effect.</p>
+
+<h2 id="when-the-experiment-disagreed">When the experiment disagreed</h2>
+<div class="worked">
+<p><b>Worked problem: hormones and the heart.</b> In observational studies of the 1990s, women who took hormones after menopause had 30 to 50% less heart disease. In an experiment published in 2002, lots decided who got estrogen plus progestin. Of 8,506 women with the hormones 164 had heart disease, and of 8,102 without them 122 did. (Source: Women's Health Initiative, JAMA 2002.) What happened?</p>
+<p><b>1. Percents:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>164</mn><mn>8506</mn></mfrac><mo>=</mo><mn>1.93</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">\frac{164}{8506} = 1.93\%</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mn>122</mn><mn>8102</mn></mfrac><mo>=</mo><mn>1.51</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">\frac{122}{8102} = 1.51\%</annotation></semantics></math>. The hormone group had more heart disease, not less.</p>
+<p><b>2. What differed between the studies?</b> In the first kind, women and their doctors chose. In the second, lots did.</p>
+<p><b>3. A likely confounder:</b> women who took hormones tended to be healthier, wealthier and more careful from the start. Those things protect the heart.</p>
+<p><b>4. Limits:</b> the experiment tested one combination in women from 50 to 79. Many researchers think that the age at which women start also matters.</p>
+</div>
+
+<h2 id="can-observation-ever-show-a-cause">Can observation ever show a cause?</h2>
+<p>Yes, with enough of it. No experiment ever made people smoke, and nobody doubts that smoking causes lung cancer. In 1965 Austin Bradford Hill listed what to look at. The <b><span class="gl" tabindex="0" data-c="hill-considerations">Bradford Hill considerations</span></b> include:</p>
+<ul>
+<li><b>Strength:</b> a huge difference is hard to blame on a confounder.</li>
+<li><b>Consistency:</b> different teams, places and methods find the same.</li>
+<li><b>Timing:</b> the cause comes before the effect. This one is required.</li>
+<li><b><span class="gl" tabindex="0" data-c="dose-response-pattern">Dose-response pattern</span>:</b> more of the one goes with more of the other, step by step.</li>
+<li><b>Plausibility and experiment:</b> there is a way for it to work, and tests in animals or a <a class="gl" href="../notes/observational-experimental.html" data-c="natural-experiment">natural experiment</a> agree.</li>
+</ul>
+<p>These are questions to ask, not boxes to tick. Hill himself said that none of them proves a cause.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Naming a confounder with one link.</b> Say how it is linked to the groups <i>and</i> how it affects the response.</li>
+<li><b>Averaging the averages.</b> Groups of different sizes need their counts added, not their proportions.</li>
+<li><b>"They corrected for age, so it is a cause."</b> Age was one confounder. There may be more.</li>
+<li><b>Reading "<a class="gl" href="../notes/two-variable-graphs.html" data-c="association">association</a> is not causation" as "there is no cause".</b> An association is a reason to look closer.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:confounding-cause">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="observational-experimental.html"><span>&larr; Previous topic</span><b>Observational studies and experiments</b></a><a class="tb-chapter-link next" href="controls-blinding.html"><span>Next topic &rarr;</span><b>Controls, placebos and blinding</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/confounding-cause.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:confounding-cause">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

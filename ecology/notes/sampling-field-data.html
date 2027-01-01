@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadrats, transects and random… — Ecology Notes | LevlPrep</title>
+<meta name="description" content="You are asked how many cushion plants grow on a mountain pass the size of six tennis courts. Counting them all would take days, and the wind is cold.">
+<link rel="canonical" href="https://levlprep.com/ecology/notes/sampling-field-data.html">
+<meta property="og:title" content="Quadrats, transects and random… — Ecology Notes | LevlPrep">
+<meta property="og:description" content="You are asked how many cushion plants grow on a mountain pass the size of six tennis courts. Counting them all would take days, and the wind is cold.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/notes/sampling-field-data.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/notes/sampling-field-data.html#reading",
+      "name": "Quadrats, transects and random sampling",
+      "url": "https://levlprep.com/ecology/notes/sampling-field-data.html",
+      "description": "You are asked how many cushion plants grow on a mountain pass the size of six tennis courts. Counting them all would take days, and the wind is cold.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "quadrats transects and random sampling explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ecology and how ecologists work",
+          "item": "https://levlprep.com/ecology/chapters/ecology-science.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Quadrats, transects and random sampling: notes",
+          "item": "https://levlprep.com/ecology/notes/sampling-field-data.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="sampling-field-data" data-unit="ecology-science">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="ecology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/ecology-science.html">Ecology and how ecologists work</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Quadrats, transects and random sampling: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.3</p>
+<h1 class="deck bk-title" id="r3Title">Quadrats, transects <span>and random sampling</span></h1>
+<p class="hand eco-nav-ref">everything is connected</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=sampling-field-data">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/ecology/notes/sampling-field-data.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta eco-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="sampling-field-data">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="ecology">
+  <button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail eco-nav-ref bk-rail" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/ecology-science.html"><span class="bk-toc-chap-n">1</span><span><b>Ecology and how ecologists work</b><small>5 topics</small></span></a>
+    <div class="eco-toc-prog" data-toc-prog="ecology-science"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="what-ecology-is"><a href="what-ecology-is.html"><span class="bk-toc-n">1.1</span>What ecology is</a></li><li data-toc-t="experiments-ecology"><a href="experiments-ecology.html"><span class="bk-toc-n">1.2</span>Experiments and natural experiments</a></li><li class="current" data-toc-t="sampling-field-data"><a href="#main" aria-current="page"><span class="bk-toc-n">1.3</span>Quadrats, transects and random sampling</a><div class="bk-toc-onpage"><p>On this page</p><a href="#quadrats-a-known-area">Quadrats: a known area</a><a href="#where-to-put-them">Where to put them</a><a href="#transects-follow-the-change">Transects: follow the change</a><a href="#animals-hide">Animals hide</a><a href="#how-many-samples">How many samples?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="ecology-statistics"><a href="ecology-statistics.html"><span class="bk-toc-n">1.4</span>Data, variation and statistical tests</a></li><li data-toc-t="ecological-models"><a href="ecological-models.html"><span class="bk-toc-n">1.5</span>Models and systems thinking</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/climate-soils.html"><span class="bk-toc-n">2</span>Climate and soils</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="eco-prose bk-prose">
+<p>You are asked how many cushion plants grow on a mountain pass the size of six tennis courts. Counting them all would take days, and the wind is cold. So you count a few small squares and scale up. That is <b>sampling</b>, and most numbers in <a class="gl" href="../notes/what-ecology-is.html" data-c="ecology">ecology</a> come from it.</p>
+
+<h2 id="quadrats-a-known-area">Quadrats: a known area</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="quadrat">quadrat</span></b> is a frame or marked plot of known area. You put it down, count what is inside, and repeat. The known area is what makes the count useful: it turns "24 plants" into "12 plants per square meter".</p>
+<p>For a plant that grows in mats, counting individuals makes no sense. Then you estimate <b><span class="gl" tabindex="0" data-c="percent-cover">percent cover</span></b>, the share of the ground under the species. One way is to read a tape and add up the lengths that lie under it.</p>
+<div class="worked">
+<p><b>Worked problem: from frames to a hillside.</b> Ten quadrats of 0.5 m by 0.5 m hold 35 seedlings in all. The clearing has an area of 600 m². How many seedlings are there?</p>
+<p><b>1. Area of one frame:</b> <math class="eco-m"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">0.5 \times 0.5 = 0.25</annotation></semantics></math> m².</p>
+<p><b>2. Area sampled:</b> <math class="eco-m"><semantics><mrow><mn>10</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">10 \times 0.25 = 2.5</annotation></semantics></math> m².</p>
+<p><b>3. Seedlings per square meter:</b> <math class="eco-m"><semantics><mrow><mfrac><mn>35</mn><mn>2.5</mn></mfrac><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">\frac{35}{2.5} = 14</annotation></semantics></math>.</p>
+<p><b>4. Scale up:</b> <math class="eco-m"><semantics><mrow><mn>14</mn><mo>×</mo><mn>600</mn><mo>=</mo><mn>8</mn><mo>,</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">14 \times 600 = 8{,}400</annotation></semantics></math> seedlings.</p>
+<p><b>Check:</b> you looked at 2.5 of 600 m², about 0.4% of the clearing. The answer is an estimate. Ten other frames would give a somewhat different one.</p>
+</div>
+<p>Plants on the edge of the frame need a rule set in advance. A common one is to count those that touch the top or left side and skip those that touch the bottom or right.</p>
+
+<h2 id="where-to-put-them">Where to put them</h2>
+<p>If you place frames where the plants look nice, your estimate will be too high. This is <b><span class="gl" tabindex="0" data-c="sampling-bias">sampling bias</span></b>: an error that pushes the result one way.</p>
+<figure id="fig-designs"  class="eco-figure"><div class="eco-figimg" data-fig="sampling-designs"><img src="../figures/sampling-designs.svg" alt="The same meadow three times, with plants in patches. Random: six quadrats at spots picked by chance. Systematic: six quadrats at regular distances. Stratified: the meadow is split into a wet and a dry zone with three quadrats at random in each." width="640" height="374" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The same patchy meadow sampled three ways. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<ul>
+<li><b><span class="gl" tabindex="0" data-c="random-sampling">Random sampling</span>.</b> Lay a grid over the map and draw random numbers for the coordinates. Every spot has the same chance. By bad luck, a small but important zone may get no frames.</li>
+<li><b><span class="gl" tabindex="0" data-c="systematic-sampling">Systematic sampling</span>.</b> Take a sample every 10 m from a random start. It is fast and covers the site evenly. It fails if the site has its own regular pattern, such as crop rows 10 m apart.</li>
+<li><b><span class="gl" tabindex="0" data-c="stratified-sampling">Stratified sampling</span>.</b> Divide the site into zones that differ, then sample at random inside each. Every zone is covered.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: weigh the zones.</b> A valley has 30 hectares of wet meadow with 8 orchids per hectare and 90 hectares of dry pasture with 2 per hectare. What is the total, and what is the average per hectare?</p>
+<p><b>1. Each zone by itself:</b> <math class="eco-m"><semantics><mrow><mn>30</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">30 \times 8 = 240</annotation></semantics></math> and <math class="eco-m"><semantics><mrow><mn>90</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">90 \times 2 = 180</annotation></semantics></math>.</p>
+<p><b>2. Add:</b> 420 orchids.</p>
+<p><b>3. Divide by the whole area:</b> <math class="eco-m"><semantics><mrow><mfrac><mn>420</mn><mn>120</mn></mfrac><mo>=</mo><mn>3.5</mn></mrow><annotation encoding="application/x-tex">\frac{420}{120} = 3.5</annotation></semantics></math> per hectare.</p>
+<p><b>The tempting mistake:</b> <math class="eco-m"><semantics><mrow><mfrac><mrow><mn>8</mn><mo>+</mo><mn>2</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\frac{8 + 2}{2} = 5</annotation></semantics></math> per hectare. That treats the small wet meadow as if it were as large as the pasture.</p>
+</div>
+
+<h2 id="transects-follow-the-change">Transects: follow the change</h2>
+<p>Sometimes the change across a site is the question. Then you lay a <b><span class="gl" tabindex="0" data-c="transect">transect</span></b>, a line along the gradient: from high shore to low shore, from forest into field, from valley to ridge. You can record what touches the line, or place quadrats along it.</p>
+<figure id="fig-transect"  class="eco-figure"><div class="eco-figimg" data-fig="shore-transect"><img src="../figures/shore-transect.svg" alt="A tape runs down a sloping shore from high to low. Five quadrats along it hold, from top to bottom: bare rock, barnacles, mussels, wrack and kelp." width="640" height="374" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Quadrats along a tape show how the species change from high to low on the shore. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>One line shows one path. Several parallel lines show whether the pattern holds along the shore.</p>
+
+<h2 id="animals-hide">Animals hide</h2>
+<p>A plant waits to be counted. A bird is silent, a frog dives, a hare sits still. The chance that an animal that is present gets noticed is its <b><span class="gl" tabindex="0" data-c="detection-probability">detection probability</span></b>. If you notice 60% of the hares and see 12, about <math class="eco-m"><semantics><mrow><mfrac><mn>12</mn><mn>0.60</mn></mfrac><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\frac{12}{0.60} = 20</annotation></semantics></math> were there.</p>
+<p>Often that chance is unknown. Then you keep the effort the same, so that counts can at least be compared. The North American Breeding Bird Survey has done this since 1966: fixed roads, 50 stops, 3 minutes at each, every June. Its numbers show trends well. They are not a full count, and birds far from roads are under-recorded.</p>
+<p>Traps, nets, cameras, sound recorders and traces of DNA in water all extend what we can detect. Each one favors some species over others. A pitfall trap catches running beetles and misses those that sit in the treetops.</p>
+
+<h2 id="how-many-samples">How many samples?</h2>
+<p>More samples make an estimate steadier. The gain shrinks as you go on. Plot the running average as you add frames. When it stops jumping about, you have enough for that species. Patchy species need more frames than evenly spread ones. A rare species may need larger frames, so that most are not empty.</p>
+<p>Keep two words apart. <b>Precise</b> means that repeated estimates agree. <b>Accurate</b> means close to the truth. More samples improve precision. They do nothing about bias: a thousand frames beside the path still describe the path.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the side of the frame.</b> Use its area.</li>
+<li><b>Dropping the empty frames.</b> A zero tells you that the species is missing there.</li>
+<li><b>Throwing the frame "at random".</b> You pick the direction. Use random numbers.</li>
+<li><b>Averaging zones of different size.</b> Weight each by its area.</li>
+<li><b>Reading a count as the true number.</b> Ask how many were missed.</li>
+</ul>
+
+    </article>
+    <p class="eco-report-page eco-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:sampling-field-data">Report a problem</button></p>
+    <nav class="tb-chapter-nav eco-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="experiments-ecology.html"><span>&larr; Previous topic</span><b>Experiments and natural experiments</b></a><a class="tb-chapter-link next" href="ecology-statistics.html"><span>Next topic &rarr;</span><b>Data, variation and statistical tests</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/sampling-field-data.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:sampling-field-data">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

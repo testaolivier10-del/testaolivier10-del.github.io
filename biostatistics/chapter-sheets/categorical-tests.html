@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 11 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of counts and categories: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/categorical-tests.html">
+<meta property="og:title" content="Chapter 11 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of counts and categories: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/categorical-tests.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/categorical-tests.html#sheet",
+      "name": "Counts and categories summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/categorical-tests.html",
+      "description": "A one-page printable summary of counts and categories: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counts and categories",
+          "item": "https://levlprep.com/biostatistics/chapters/categorical-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/categorical-tests.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="categorical-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/categorical-tests.html">Counts and categories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 11</p>
+    <h1>Counts and categories: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/categorical-tests.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-chi-square-goodness-of-fit"><h2 id="s-chi-square-goodness-of-fit"><span>11.1</span> Chi-square goodness of fit</h2>
+      <p>A goodness-of-fit test compares the counts of one categorical variable with proportions that were stated beforehand. Chi-square adds up (O − E)²/E. Its p-value is the area to the right under a chi-square curve with categories − 1 degrees of freedom. If you reject, look at the contributions.</p>
+      <ul><li>Expected count = total × stated proportion. It need not be whole.</li><li><math class="bst-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo largeop="true" movablelimits="false">∑</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>O</mi><mo>−</mo><mi>E</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>E</mi></mfrac></mrow><annotation encoding="application/x-tex">\chi^2 = \sum \frac{(O - E)^2}{E}</annotation></semantics></math>, with counts, never percents.</li><li>df = categories − 1, if no value was estimated from the data.</li><li>Look at the contributions to see where the misfit is.</li></ul>
+      <p class="bst-sheet-chain">multiply by the total to get expected counts <span aria-hidden="true">&rarr;</span> square each gap and divide by the expected count <span aria-hidden="true">&rarr;</span> one number says how far the whole set is from the null hypothesis <span aria-hidden="true">&rarr;</span> chance alone is a poor explanation</p>
+      <dl class="bst-sheet-terms"><div><dt>goodness-of-fit test</dt><dd>A test of whether the counts in the categories of one variable fit a set of proportions that was stated before the data.</dd></div><div><dt>Pearson chi-square</dt><dd>The usual chi-square statistic for counts. It measures how far a set of counts is from the counts that a null hypothesis predicts: the sum of (observed − expected)² ÷ expected.</dd></div><div><dt>contribution to chi-square</dt><dd>The part of a chi-square statistic that comes from one category: (observed − expected)² ÷ expected for that category.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-fitting-count-models"><h2 id="s-fitting-count-models"><span>11.2</span> Testing genetic ratios and Poisson counts</h2>
+      <p>The goodness-of-fit test can check a whole model. Work out the proportions that the model predicts, turn them into counts, and compare. Each value that you estimate from the same data costs a degree of freedom. If the model fails, the pattern of gaps gives hints about the reason.</p>
+      <ul><li>Genetic ratio from theory: df = classes − 1.</li><li>Hardy-Weinberg: estimate p by counting gene copies. For three genotypes df = 1.</li><li>Poisson: expected = number of units × P(k), and df = classes − 2 if the mean comes from the data.</li><li>Combine classes first, then count them.</li></ul>
+      <p class="bst-sheet-chain">multiply them by the total to get expected counts <span aria-hidden="true">&rarr;</span> estimate it from the data and give up one more degree of freedom <span aria-hidden="true">&rarr;</span> combine neighboring classes <span aria-hidden="true">&rarr;</span> look at the gaps to see which assumption may have failed</p>
+      <dl class="bst-sheet-terms"><div><dt>test of a genetic ratio</dt><dd>A goodness-of-fit test in which the expected counts come from a ratio that a theory of inheritance predicts, such as 1 : 2 : 1.</dd></div><div><dt>Hardy-Weinberg proportions</dt><dd>The genotype proportions p², 2pq and q² expected in a population that mates at random, with no selection, migration, mutation or chance drift.</dd></div><div><dt>degree of freedom lost to an estimate</dt><dd>In a goodness-of-fit test, each value that you estimate from the same data to get expected counts costs one more degree of freedom.</dd></div><div><dt>test of fit to a Poisson distribution</dt><dd>A goodness-of-fit test of whether counts per unit follow a Poisson distribution. The mean is usually estimated from the data, so df = classes − 2.</dd></div><div><dt>combined classes</dt><dd>Neighboring categories joined into one, so that each expected count is large enough for chi-square.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-two-proportions"><h2 id="s-two-proportions"><span>11.3</span> Comparing two proportions</h2>
+      <p>To compare two independent proportions, test the difference with a z statistic that uses the pooled proportion. Estimate its size with an interval that does not pool. The normal curve needs enough successes and failures in each group.</p>
+      <ul><li>Test: <math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>2</mn></msub></mrow><msqrt><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">)</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1 - \hat{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}</annotation></semantics></math> with the pooled <math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover></mrow><annotation encoding="application/x-tex">\hat{p}</annotation></semantics></math>.</li><li>Interval: <math class="bst-m"><semantics><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\hat{p}_1 - \hat{p}_2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">±</mo><mn>1.96</mn><msqrt><mrow><mfrac><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>1</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mrow><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>2</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">\pm 1.96 \sqrt{\frac{\hat{p}_1(1 - \hat{p}_1)}{n_1} + \frac{\hat{p}_2(1 - \hat{p}_2)}{n_2}}</annotation></semantics></math> for 95%.</li><li>Check for enough successes and failures in both groups.</li><li>Report the difference in percentage points, with its interval.</li></ul>
+      <p class="bst-sheet-chain">the difference carries both, so variances add <span aria-hidden="true">&rarr;</span> pool all successes over all units to estimate it <span aria-hidden="true">&rarr;</span> count how many standard errors the gap is wide <span aria-hidden="true">&rarr;</span> drop the null hypothesis and use each proportion on its own</p>
+      <dl class="bst-sheet-terms"><div><dt>two-proportion z-test</dt><dd>A test of whether two population proportions are equal, based on two independent samples that are large enough for the normal curve.</dd></div><div><dt>pooled proportion</dt><dd>All successes in both samples divided by all units in both samples. It is the best guess of the shared proportion if the null hypothesis is true.</dd></div><div><dt>confidence interval for a difference between proportions</dt><dd>A range of plausible values for the difference between two population proportions. Its standard error uses each sample proportion on its own.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-contingency-chi-square"><h2 id="s-contingency-chi-square"><span>11.4</span> Chi-square test for contingency tables</h2>
+      <p>A chi-square test of a contingency table compares each cell with the count expected if rows and columns were not linked. It says whether there is an association, not where, how strong or why. So describe the pattern with percents and contributions, and let the design decide about causes.</p>
+      <ul><li>Expected count = <math class="bst-m"><semantics><mrow><mfrac><mrow><mtext>row total</mtext><mo>×</mo><mtext>column total</mtext></mrow><mtext>grand total</mtext></mfrac></mrow><annotation encoding="application/x-tex">\frac{\text{row total} \times \text{column total}}{\text{grand total}}</annotation></semantics></math></li><li>df = (rows − 1)(columns − 1), without the totals.</li><li>Independence: one sample, two variables. Homogeneity: several groups, one outcome. Same arithmetic.</li><li>Strength: percents, risk ratios or Cramér's V. Not p.</li></ul>
+      <p class="bst-sheet-chain">each row has the same proportions as the total row <span aria-hidden="true">&rarr;</span> that is the expected count of a cell <span aria-hidden="true">&rarr;</span> add up (O − E)²/E over all cells <span aria-hidden="true">&rarr;</span> the variables are associated</p>
+      <dl class="bst-sheet-terms"><div><dt>chi-square test of independence</dt><dd>A chi-square test for one sample in which each unit is sorted by two categorical variables. It asks whether knowing one of them helps to predict the other.</dd></div><div><dt>chi-square test of homogeneity</dt><dd>The same chi-square arithmetic used for several separate samples or treatment groups: do they share the same proportions?</dd></div><div><dt>Cramér's V</dt><dd>A measure of the strength of an association in a contingency table, from 0 (none) to 1 (perfect). For a two-by-two table it is also called phi.</dd></div><div><dt>Yates's correction</dt><dd>A change to chi-square for two-by-two tables: each gap between observed and expected is made 0.5 smaller before it is squared. It makes the p-value larger.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-fisher-small-counts"><h2 id="s-fisher-small-counts"><span>11.5</span> Fisher's exact test and small counts</h2>
+      <p>Fisher's exact test compares two groups on a yes or no outcome when counts are small. It keeps the totals of the table, finds the probability of each possible table, and adds up those that are as unlikely as yours or more so. No curve is needed.</p>
+      <ul><li>Use it for a two-by-two table with small expected counts.</li><li>Fixed: row and column totals. Open: one cell.</li><li>Software adds up all tables that are no more likely than the observed one.</li><li>Check expected counts, not observed ones and not the total.</li></ul>
+      <p class="bst-sheet-chain">chance decides how many of them are in the treated group <span aria-hidden="true">&rarr;</span> each possible table has a known probability <span aria-hidden="true">&rarr;</span> that sum is the exact p-value</p>
+      <dl class="bst-sheet-terms"><div><dt>Fisher's exact test</dt><dd>A test for a two-by-two table that adds up exact probabilities of all tables with the same row and column totals. It works for any sample size.</dd></div><div><dt>margins of a table</dt><dd>The row and column totals of a table, held as they are while you ask which inner counts are possible. Fisher's exact test works this way.</dd></div><div><dt>rule for small expected counts</dt><dd>A common guide for chi-square: at most 20% of the expected counts below 5, and none below 1. In a two-by-two table this means all four at least 5.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-intervals-risk-odds"><h2 id="s-intervals-risk-odds"><span>11.6</span> Confidence intervals for risk ratios and odds ratios</h2>
+      <p>A risk ratio or an odds ratio needs an interval. Take the log, go 1.96 standard errors both ways, and turn the limits back. The interval looks lopsided, and that is right. If it leaves out 1, the result is significant at the 0.05 level. The smallest cell of the table decides how wide it is.</p>
+      <ul><li>Risk ratio: <math class="bst-m"><semantics><mrow><mi>S</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">SE</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>c</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{\frac{1}{a} - \frac{1}{n_1} + \frac{1}{c} - \frac{1}{n_2}}</annotation></semantics></math>, where <i>a</i> and <i>c</i> are the cases.</li><li>Odds ratio: <math class="bst-m"><semantics><mrow><mi>S</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">SE</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>b</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>c</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>d</mi></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}}</annotation></semantics></math> over the four cells.</li><li>Limits: <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mtext>ratio</mtext><mo stretchy="false">)</mo><mo>±</mo><mn>1.96</mn><mo>×</mo><mi>S</mi><mi>E</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{\ln(\text{ratio}) \pm 1.96 \times SE}</annotation></semantics></math>.</li><li>Compare the interval with 1, not with 0.</li></ul>
+      <p class="bst-sheet-chain">sample ratios have a long right tail <span aria-hidden="true">&rarr;</span> the distribution becomes nearly normal <span aria-hidden="true">&rarr;</span> you have an interval on the log scale <span aria-hidden="true">&rarr;</span> you have the interval for the ratio itself</p>
+      <dl class="bst-sheet-terms"><div><dt>standard error of a log ratio</dt><dd>The standard error of the natural logarithm of a risk ratio or an odds ratio. The interval is built with it on the log scale and then turned back.</dd></div><div><dt>confidence interval for a risk ratio</dt><dd>A range of plausible values for the true risk ratio. If it leaves out 1, the two risks differ significantly.</dd></div><div><dt>confidence interval for an odds ratio</dt><dd>A range of plausible values for the true odds ratio. It is usually longer above the estimate than below, because it is built on the log scale.</dd></div><div><dt>half-count correction</dt><dd>Adding 0.5 to each of the four cells of a two-by-two table when one of them is 0, so that an odds ratio and its interval can be worked out.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-mcnemar-paired-counts"><h2 id="s-mcnemar-paired-counts"><span>11.7</span> McNemar's test for paired categories</h2>
+      <p>McNemar's test is for paired yes or no data: two tests on one sample, two treatments on one person, before and after, or matched cases and controls. Put pairs into the table. Compare the two discordant cells. If one kind of disagreement is much more common, the two conditions differ.</p>
+      <ul><li>Count pairs, not single answers.</li><li><math class="bst-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\chi^2 = \frac{(b - c)^2}{b + c}</annotation></semantics></math> with 1 degree of freedom, where <i>b</i> and <i>c</i> are the discordant pairs.</li><li>Few discordant pairs (under about 25): use the exact version, a binomial test with p = 0.5.</li><li>Matched-pairs odds ratio: <math class="bst-m"><semantics><mrow><mfrac><mi>b</mi><mi>c</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{b}{c}</annotation></semantics></math>.</li></ul>
+      <p class="bst-sheet-chain">the two answers belong together <span aria-hidden="true">&rarr;</span> they do not say which tape is worse <span aria-hidden="true">&rarr;</span> each discordant person is like a coin toss <span aria-hidden="true">&rarr;</span> one tape causes more reactions</p>
+      <dl class="bst-sheet-terms"><div><dt>McNemar's test</dt><dd>A test for paired yes or no data. It looks only at the pairs whose two answers differ and asks whether both kinds of difference are equally common.</dd></div><div><dt>discordant pairs</dt><dd>Pairs in which the two members, or the two answers of one person, differ: yes and no, or no and yes.</dd></div><div><dt>concordant pairs</dt><dd>Pairs in which both members, or both answers, are the same: yes and yes, or no and no.</dd></div><div><dt>matched-pairs odds ratio</dt><dd>The odds ratio for matched pairs: the number of discordant pairs of one kind divided by the number of the other kind.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-simpson-mantel-haenszel"><h2 id="s-simpson-mantel-haenszel"><span>11.8</span> Simpson's paradox and the Mantel-Haenszel test</h2>
+      <p>When a third variable is linked to the exposure and to the outcome, the lumped table can mislead, even about the direction. Compare within strata. If the strata agree, the Mantel-Haenszel odds ratio sums them up and the Mantel-Haenszel test judges them together. This adjusts for the variables you stratify by, and for no others.</p>
+      <ul><li>Simpson's paradox needs a third variable that is spread unevenly over the groups.</li><li><math class="bst-m"><semantics><mrow><mi>O</mi><msub><mi>R</mi><mrow><mi>M</mi><mi>H</mi></mrow></msub></mrow><annotation encoding="application/x-tex">OR_{MH}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>a</mi><mi>d</mi><mo>/</mo><mi>n</mi></mrow><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>b</mi><mi>c</mi><mo>/</mo><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\sum ad/n}{\sum bc/n}</annotation></semantics></math>: one term for each stratum on top and below.</li><li>The Mantel-Haenszel test asks whether the shared odds ratio is 1.</li><li>If the strata point in different directions, report them separately.</li></ul>
+      <p class="bst-sheet-chain">fenced saplings face harder conditions <span aria-hidden="true">&rarr;</span> the place hides or turns around the effect of the fence <span aria-hidden="true">&rarr;</span> the place is held constant <span aria-hidden="true">&rarr;</span> combine them into one Mantel-Haenszel odds ratio</p>
+      <dl class="bst-sheet-terms"><div><dt>Simpson's paradox</dt><dd>An association that shows up in each of several groups but disappears or turns around when the groups are lumped together.</dd></div><div><dt>stratified analysis</dt><dd>Looking at an association separately within groups (strata) of a third variable, such as age, and then combining the results.</dd></div><div><dt>crude odds ratio</dt><dd>The odds ratio from one table in which all strata are lumped together, with no adjustment for a third variable.</dd></div><div><dt>Mantel-Haenszel odds ratio</dt><dd>One odds ratio made from several strata. It is a weighted mean of the odds ratios within the strata, so the third variable is held constant.</dd></div><div><dt>Mantel-Haenszel test</dt><dd>A test of whether two yes or no variables are associated within strata, using the evidence of all strata together.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:categorical-tests">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

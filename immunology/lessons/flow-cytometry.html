@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flow cytometry and cell sorting — Immunology | LevlPrep</title>
+<meta name="description" content="In flow cytometry cells carrying labeled antibodies pass a laser one at a time.">
+<link rel="canonical" href="https://levlprep.com/immunology/lessons/flow-cytometry.html">
+<meta property="og:title" content="Flow cytometry and cell sorting — Immunology | LevlPrep">
+<meta property="og:description" content="In flow cytometry cells carrying labeled antibodies pass a laser one at a time.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/immunology/lessons/flow-cytometry.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/immunology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/imm.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/immunology/lessons/flow-cytometry.html#lesson",
+      "name": "Flow cytometry and cell sorting",
+      "url": "https://levlprep.com/immunology/lessons/flow-cytometry.html",
+      "description": "In flow cytometry cells carrying labeled antibodies pass a laser one at a time.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".imm-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "flow cytometry"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "forward scatter"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "side scatter"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "gating"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "isotype control"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "fluorescence compensation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "cell sorting"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/immunology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Immunology",
+          "item": "https://levlprep.com/immunology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Laboratory methods that use antibodies",
+          "item": "https://levlprep.com/immunology/chapters/antibody-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Flow cytometry and cell sorting",
+          "item": "https://levlprep.com/immunology/lessons/flow-cytometry.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="imm" data-topic="flow-cytometry" data-unit="antibody-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="immunology">
+<section class="band short r3-lband" aria-label="Immunology: Learn"><div class="hwrap"><div>
+<nav class="imm-crumb imm-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Immunology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/antibody-methods.html">Laboratory methods that use antibodies</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Flow cytometry and cell sorting</span></nav>
+<p class="issue">Immunology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/immunology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="immunology">
+<button type="button" class="tb-toc-btn" aria-controls="imm-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail imm-nav-ref" id="imm-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="imm-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 117 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#immune-overview"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">The immune system at a glance</span><span class="tb-toc-count" data-toc-ch="immune-overview">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#innate-immune-recognition"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Innate immunity: barriers, sensors and phagocytes</span><span class="tb-toc-count" data-toc-ch="innate-immune-recognition">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cytokines-inflammation"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Cytokines and inflammation</span><span class="tb-toc-count" data-toc-ch="cytokines-inflammation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#antibodies-complement"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Antibodies and complement</span><span class="tb-toc-count" data-toc-ch="antibodies-complement">0/8</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#antibody-methods"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Laboratory methods that use antibodies</span><span class="tb-toc-count" data-toc-ch="antibody-methods">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/monoclonal-polyclonal-antibodies.html" data-toc-t="monoclonal-polyclonal-antibodies"><span class="tb-toc-tick"></span>Monoclonal and polyclonal antibodies</a><a class="tb-toc-topic" href="../lessons/agglutination-precipitation.html" data-toc-t="agglutination-precipitation"><span class="tb-toc-tick"></span>Agglutination, precipitation and titers</a><a class="tb-toc-topic" href="../lessons/elisa-assay.html" data-toc-t="elisa-assay"><span class="tb-toc-tick"></span>ELISA</a><a class="tb-toc-topic" href="../lessons/western-blot-immunofluorescence.html" data-toc-t="western-blot-immunofluorescence"><span class="tb-toc-tick"></span>Western blots, immunofluorescence and immunohistochemistry</a><a class="tb-toc-topic on" href="../lessons/flow-cytometry.html" data-toc-t="flow-cytometry" aria-current="page"><span class="tb-toc-tick"></span>Flow cytometry and cell sorting</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#receptor-gene-rearrangement"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Antigen receptor gene rearrangement</span><span class="tb-toc-count" data-toc-ch="receptor-gene-rearrangement">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mhc-antigen-presentation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">MHC and antigen presentation</span><span class="tb-toc-count" data-toc-ch="mhc-antigen-presentation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lymphocyte-development"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">B cell and T cell development</span><span class="tb-toc-count" data-toc-ch="lymphocyte-development">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#t-cell-activation"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">T cell activation</span><span class="tb-toc-count" data-toc-ch="t-cell-activation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#effector-t-nk-cells"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">T cell effector functions and killer cells</span><span class="tb-toc-count" data-toc-ch="effector-t-nk-cells">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#b-cell-responses"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">B cell activation and antibody responses</span><span class="tb-toc-count" data-toc-ch="b-cell-responses">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#immune-memory-tolerance"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Memory, tolerance and regulation</span><span class="tb-toc-count" data-toc-ch="immune-memory-tolerance">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mucosal-immunity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Mucosal immunity</span><span class="tb-toc-count" data-toc-ch="mucosal-immunity">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infection-evolution"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Immunity to infection and the evolution of immunity</span><span class="tb-toc-count" data-toc-ch="infection-evolution">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#vaccination"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Vaccines</span><span class="tb-toc-count" data-toc-ch="vaccination">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#allergy-hypersensitivity"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Allergy and hypersensitivity</span><span class="tb-toc-count" data-toc-ch="allergy-hypersensitivity">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#autoimmune-disease"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Autoimmunity</span><span class="tb-toc-count" data-toc-ch="autoimmune-disease">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#immunodeficiency-hiv"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Immunodeficiency and HIV</span><span class="tb-toc-count" data-toc-ch="immunodeficiency-hiv">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#transplant-immunology"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Transplantation</span><span class="tb-toc-count" data-toc-ch="transplant-immunology">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#tumor-immunotherapy"><span class="tb-toc-num">20</span><span class="tb-toc-modtitle">Tumor immunology and immunotherapy</span><span class="tb-toc-count" data-toc-ch="tumor-immunotherapy">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="imm-ls cx-ls imm-stepped" data-course="immunology" data-next-title="V, D and J gene segments" data-next-unit="receptor-gene-rearrangement">
+  <main id="main" class="imm-ls-main imm-lesson ls-main">
+  <header class="imm-ls-hero">
+    <div class="eyebrow">Chapter 5 · Topic 5.5</div>
+    <h1>Flow cytometry and cell sorting</h1>
+    <p class="lede">In flow cytometry cells carrying labeled antibodies pass a laser one at a time.</p>
+    <p class="imm-tags imm-nav-ref"><span class="imm-tag">Connect structure to function</span><span class="imm-tag">Interpret an experiment</span></p>
+  </header>
+  <aside class="imm-ls-rail imm-nav-ref" aria-label="Lesson parts">
+    <p class="imm-ls-k cx-ls-k">Chapter 5 · Laboratory methods that use antibodies</p>
+    <p class="imm-ls-links"><a href="../chapters/antibody-methods.html">&larr; Back to the chapter</a><a href="../notes/flow-cytometry.html">Read the notes</a></p>
+    <div class="imm-ls-prog cx-ls-prog"><div class="imm-ls-track"><div class="imm-ls-fill"></div></div><span class="imm-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="imm-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="imm-ls-card">
+  <section class="imm-part imm-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="imm-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="imm-step-body imm-hook">A drop of blood holds a quarter of a million white blood cells. In half a minute a machine can look at a hundred thousand of them, one by one, and tell you how many are helper T cells.</div>
+  </section>
+  <section class="imm-part imm-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="imm-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="imm-step-body"><div class="imm-qs" data-set="prereq"><div class="imm-q" data-qid="flow-cytometry-pre-1"><p class="imm-q-stem"><span class="imm-q-n">1.</span> What does CD stand for in names such as CD4?</p><ol class="imm-opts"><li>Cluster of differentiation</li><li>Cell division</li><li>Cytokine domain</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>It is a numbering system for molecules on cells, and many serve as labels.</p><ul><li><b>Correct:</b> Cluster of differentiation: </li><li>Cell division: </li><li>Cytokine domain: </li></ul></details></div><div class="imm-q" data-qid="flow-cytometry-pre-2"><p class="imm-q-stem"><span class="imm-q-n">2.</span> What does a fluorophore on an antibody do?</p><ol class="imm-opts"><li>It gives off light of one color where the antibody is</li><li>It makes the antibody bind more tightly</li><li>It breaks open the cell</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>It shows where the antibody has bound.</p><ul><li><b>Correct:</b> It gives off light of one color where the antibody is: </li><li>It makes the antibody bind more tightly: </li><li>It breaks open the cell: </li></ul></details></div></div></div>
+  </section>
+  <section class="imm-part imm-step" id="figure" aria-labelledby="h-figure">
+    <p class="imm-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="imm-step-body"><figure class="imm-figure imm-lesson-fig"><div class="imm-figimg" data-fig="flow-cytometry-plots"><img src="../figures/flow-cytometry-plots.svg" alt="Left, white blood cells plotted by forward and side scatter form three groups: neutrophils high in side scatter, monocytes in the middle, lymphocytes low in both and inside a gate. Right, the gated lymphocytes by CD3 and CD19: 71 percent CD3 alone, 13 percent CD19 alone, 15 percent neither, 1 percent both." width="640" height="394" loading="lazy" decoding="async"></div><figcaption>Each dot is one cell. The right plot shows just the cells inside the gate. <span class="imm-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="imm-part imm-step" id="chain" aria-labelledby="h-chain">
+    <p class="imm-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="imm-step-body"><ol class="imm-chain"><li><span class="imm-cause">Cells are stained with antibodies in different colors</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">each cell type carries its own mix of labels</span></li><li><span class="imm-cause">The cells pass a laser in single file</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">each one scatters light, and its labels shine</span></li><li><span class="imm-cause">Detectors turn the light into numbers</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">each cell becomes a dot on a plot</span></li><li><span class="imm-cause">A gate is drawn around a group</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">the next plot shows this group alone</span></li><li><span class="imm-cause">In a sorter each drop gets a charge</span><span class="imm-arrow" aria-hidden="true">→</span><span class="imm-effect">the chosen cells are pulled into a tube, alive</span></li></ol></div>
+  </section>
+  <section class="imm-part imm-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="imm-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="imm-step-body"><ul class="imm-ideas"><li><span class="gl" tabindex="0" data-c="forward-scatter">Forward scatter</span>: size. <span class="gl" tabindex="0" data-c="side-scatter">Side scatter</span>: granules. Colors: markers.</li><li>Gates multiply: 30% of 70% of 60%.</li><li>A percentage has a parent. For cells per µL you need a count as well.</li><li>Percent positive: how many cells. Brightness: how much per cell.</li><li>Controls: <span class="gl" tabindex="0" data-c="isotype-control">isotype control</span> for sticking, single labels for spill between colors.</li></ul></div>
+  </section>
+  <section class="imm-part imm-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="imm-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="imm-step-body imm-misconception"><p class="imm-wrong"><b>The wrong idea:</b> If 60% of a patient's T cells are CD4 positive, the patient has enough CD4 T cells.</p><p class="imm-right"><b>What actually happens:</b> A share says nothing about the number. With few T cells, 60% can still be far too few.</p></div>
+  </section>
+  <section class="imm-part imm-step" id="check" aria-labelledby="h-check">
+    <p class="imm-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="imm-step-body"><p class="imm-hint">Anything you miss goes into your review queue.</p><div class="imm-qs" data-set="check"><div class="imm-q" data-qid="imm-flow-cytometry-1"><p class="imm-q-stem"><span class="imm-q-n">1.</span> What does a flow cytometer measure?</p><ol class="imm-opts"><li>Light from single cells, one after another</li><li>The size of the proteins inside the cells</li><li>The average light of a whole tube of cells</li><li>The place of a protein within a cell</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>The strength of the method is numbers: thousands of cells per second, each with its own values.</p><ul><li><b>Correct:</b> Light from single cells, one after another: Right: scattered light and the light of the labels, for each cell.</li><li>The size of the proteins inside the cells: A western blot does that.</li><li>The average light of a whole tube of cells: That would hide a group of rare cells. Cells are measured one at a time here.</li><li>The place of a protein within a cell: A microscope does that. The cytometer gives one brightness per cell.</li></ul></details></div><div class="imm-set"><section class="imm-stim" data-stim="flow-cytometry-s1" aria-labelledby="stim-flow-cytometry-s1"><p class="imm-stim-k">Data</p><h3 id="stim-flow-cytometry-s1">Step by step to one cell type</h3><div class="imm-stim-text">A drop of blood is stained and its red blood cells are removed. The cytometer records 50,000 cells. Each gate is drawn on the cells of the row above it, except for the last row, which starts from the CD3 positive cells too. The blood holds 2,000 lymphocytes per µL.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Gates on one blood sample (invented data for practice)"><table class="imm-data"><caption>Gates on one blood sample (invented data for practice)</caption><thead><tr><th scope="col">Gate</th><th scope="col">Share of its parent gate (%)</th></tr></thead><tbody><tr><th scope="row">lymphocytes (of all recorded cells)</th><td>30</td></tr><tr><th scope="row">CD3 positive (of lymphocytes)</th><td>70</td></tr><tr><th scope="row">CD4 positive (of CD3 positive)</th><td>60</td></tr><tr><th scope="row">CD8 positive (of CD3 positive)</th><td>35</td></tr></tbody></table></div><p class="imm-small imm-stim-src">Data made up for practice.</p></section><div class="imm-q" data-qid="imm-flow-cytometry-2"><p class="imm-q-stem"><span class="imm-q-n">2.</span> What percentage of all recorded cells are CD4 T cells?</p><p class="imm-small">Type a number, then its unit (%).</p><details class="imm-q-key"><summary>Show the answer</summary><p><math class="imm-m"><semantics><mrow><mn>0.30</mn><mo>×</mo><mn>0.70</mn><mo>×</mo><mn>0.60</mn><mo>=</mo><mn>0.126</mn></mrow><annotation encoding="application/x-tex">0.30 \times 0.70 \times 0.60 = 0.126</annotation></semantics></math>, or 12.6%.</p><ul><li>Answer: 12.6%</li></ul></details></div><div class="imm-q" data-qid="imm-flow-cytometry-4"><p class="imm-q-stem"><span class="imm-q-n">3.</span> How many CD4 T cells are there per µL of blood?</p><p class="imm-small">Type a number.</p><details class="imm-q-key"><summary>Show the answer</summary><p>Start from the lymphocytes: <math class="imm-m"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>0.70</mn><mo>×</mo><mn>0.60</mn><mo>=</mo><mn>840</mn></mrow><annotation encoding="application/x-tex">2{,}000 \times 0.70 \times 0.60 = 840</annotation></semantics></math> per µL.</p><ul><li>Answer: 840</li></ul></details></div><div class="imm-q" data-qid="imm-flow-cytometry-5"><p class="imm-q-stem"><span class="imm-q-n">4.</span> In another patient CD4 cells are 60% of the T cells as well, but there are 300 lymphocytes per µL. What does this show?</p><ol class="imm-opts"><li>The two patients have the same number of CD4 cells</li><li>A normal percentage can hide a low number</li><li>The CD4 cells of the patient carry less CD4</li><li>The cytometer has missed most of the CD4 cells</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>A percentage always has a parent. Ask "percent of what?"</p><ul><li>The two patients have the same number of CD4 cells: They have the same share, of very different totals.</li><li><b>Correct:</b> A normal percentage can hide a low number: Right: with the same CD3 share this gives 126 per µL, far below the usual 500 to 1,500.</li><li>The CD4 cells of the patient carry less CD4: The table counts cells, not CD4 per cell.</li><li>The cytometer has missed most of the CD4 cells: It records shares correctly. The total is low.</li></ul></details></div></div><div class="imm-set"><section class="imm-stim" data-stim="flow-cytometry-s2" aria-labelledby="stim-flow-cytometry-s2"><p class="imm-stim-k">Figure</p><h3 id="stim-flow-cytometry-s2">Four corners</h3><div class="imm-stim-text">Lymphocytes from healthy blood are stained for CD3 and for CD19. The plot shows one dot per cell. The lines divide it into four corners, and the numbers give the percentage of lymphocytes in each.</div><figure class="imm-figure"><div class="imm-figimg" data-fig="flow-cytometry-plots"><img src="../figures/flow-cytometry-plots.svg" alt="Left, white blood cells plotted by forward and side scatter form three groups: neutrophils high in side scatter, monocytes in the middle, lymphocytes low in both and inside a gate. Right, the gated lymphocytes by CD3 and CD19: 71 percent CD3 alone, 13 percent CD19 alone, 15 percent neither, 1 percent both." width="640" height="394" loading="lazy" decoding="async"></div><figcaption><span class="imm-credit">LevlPrep original diagram.</span></figcaption></figure><p class="imm-small imm-stim-src">Data made up for practice.</p></section><div class="imm-q" data-qid="imm-flow-cytometry-6"><p class="imm-q-stem"><span class="imm-q-n">5.</span> Which cells are in the corner with CD19 but no CD3?</p><ol class="imm-opts"><li>B cells</li><li>T cells</li><li>Neutrophils</li><li>Natural killer cells</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Read each corner as a pair of answers: this marker yes or no, that marker yes or no.</p><ul><li><b>Correct:</b> B cells: Right: CD19 is a marker of B cells, and T cells carry CD3.</li><li>T cells: They carry CD3 and no CD19.</li><li>Neutrophils: They were left out by the first gate.</li><li>Natural killer cells: They carry neither of the two.</li></ul></details></div><div class="imm-q" data-qid="imm-flow-cytometry-8"><p class="imm-q-stem"><span class="imm-q-n">6.</span> A few dots carry both CD3 and CD19. What are they most likely?</p><ol class="imm-opts"><li>Macrophages that carry both markers</li><li>Two cells that passed the laser together</li><li>Cells that are turning from T cells into B cells</li><li>Dead cells that have lost their markers</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Two peaks from one "cell" often mean two cells. The width of the light pulse gives them away.</p><ul><li>Macrophages that carry both markers: They carry neither, and the first gate left them out.</li><li><b>Correct:</b> Two cells that passed the laser together: Right: a T cell stuck to a B cell gives both signals. Such pairs are usually gated out.</li><li>Cells that are turning from T cells into B cells: Mature lymphocytes do not change from one into the other.</li><li>Dead cells that have lost their markers: Dead cells may glow because they soak up label. They would not show a clean pair of markers.</li></ul></details></div></div><div class="imm-set"><section class="imm-stim" data-stim="flow-cytometry-s3" aria-labelledby="stim-flow-cytometry-s3"><p class="imm-stim-k">Data</p><h3 id="stim-flow-cytometry-s3">Which cells are positive?</h3><div class="imm-stim-text">T cells are rested or activated for a day and stained for the marker CD69. A cell counts as positive above the brightness that 99% of the isotype control cells stay under.</div><div class="table-wrap" tabindex="0" role="region" aria-label="CD69 on T cells (invented data for practice)"><table class="imm-data"><caption>CD69 on T cells (invented data for practice)</caption><thead><tr><th scope="col">Sample</th><th scope="col">Median brightness</th><th scope="col">Cells above the limit (%)</th></tr></thead><tbody><tr><th scope="row">resting, isotype control</th><td>12</td><td>1</td></tr><tr><th scope="row">resting, anti-CD69</th><td>15</td><td>3</td></tr><tr><th scope="row">activated, isotype control</th><td>20</td><td>1</td></tr><tr><th scope="row">activated, anti-CD69</th><td>420</td><td>68</td></tr></tbody></table></div><p class="imm-small imm-stim-src">Data made up for practice.</p></section><div class="imm-q" data-qid="imm-flow-cytometry-9"><p class="imm-q-stem"><span class="imm-q-n">7.</span> What is the isotype control for?</p><ol class="imm-opts"><li>To see how many cells carry CD69</li><li>To see which class of antibody the T cells make</li><li>To see if the laser reaches the cells</li><li>To see how much antibody sticks without its epitope</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Cells take up a little label through Fc receptors and by chance.</p><ul><li>To see how many cells carry CD69: The test antibody does that.</li><li>To see which class of antibody the T cells make: T cells make no antibodies.</li><li>To see if the laser reaches the cells: Any bright sample shows that.</li><li><b>Correct:</b> To see how much antibody sticks without its epitope: Right: same class and same label, but nothing on the cells for it to find.</li></ul></details></div></div><div class="imm-q" data-qid="imm-flow-cytometry-17"><p class="imm-q-stem"><span class="imm-q-n">8.</span> A cell shows high side scatter and medium forward scatter in healthy blood. Which statements fit? Select all that apply.</p><ol class="imm-opts"><li>It contains many granules</li><li>It carries CD3</li><li>It is probably a small lymphocyte</li><li>It is probably a neutrophil</li></ol><details class="imm-q-key"><summary>Show the answer</summary><p>Three groups of white blood cells can be told apart before any antibody is added.</p><ul><li><b>Correct:</b> It contains many granules: Granules throw light to the side.</li><li>It carries CD3: Scatter does not show markers. An antibody would be needed.</li><li>It is probably a small lymphocyte: Lymphocytes are low in both.</li><li><b>Correct:</b> It is probably a neutrophil: Neutrophils are the most common cells in this region of the plot.</li></ul></details></div></div></div>
+  </section>
+  <section class="imm-part imm-step" id="summary" aria-labelledby="h-summary">
+    <p class="imm-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="imm-step-body">In <span class="gl" tabindex="0" data-c="flow-cytometry-term">flow cytometry</span> cells carrying labeled antibodies pass a laser one at a time. Forward scatter gives size, side scatter gives granules, and colors give markers. Plots and gates lead from all cells to one kind, and the shares are multiplied along the way. A <span class="gl" tabindex="0" data-c="cell-sorting">cell sorter</span> goes on to separate the living cells. Good controls and the right parent population decide whether the numbers mean anything.</div>
+  </section>
+  <section class="imm-part imm-step" id="next" aria-labelledby="h-next">
+    <p class="imm-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="imm-step-body"><nav class="imm-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="vdj-gene-segments.html">V, D and J gene segments &rarr;</a></p></nav></div>
+  </section>
+  <section class="imm-part imm-step" id="connections" aria-labelledby="h-connections">
+    <p class="imm-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="imm-step-body"><ul class="imm-links imm-nav-ref"><li><a href="vdj-gene-segments.html">Next: V, D and J gene segments (6.1)</a></li></ul></div>
+  </section>
+    <div class="imm-ls-actions imm-nav-ref"><button type="button" class="imm-ls-back">&larr; Previous</button><button type="button" class="imm-ls-go">Continue &rarr;</button><a class="imm-ls-go" hidden href="vdj-gene-segments.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.imm-ls'),p=s&&s.querySelectorAll('.imm-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.imm-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('immunology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="imm-foot xshell">
+  <p class="imm-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="imm-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="immunology" data-report-question="lesson:flow-cytometry">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="imm-page-data">{"topic":"flow-cytometry","unit":"antibody-methods","free":false,"prereq":[{"id":"flow-cytometry-pre-1","type":"single","unit":"antibody-methods","topic":"flow-cytometry","q":"What does CD stand for in names such as CD4?","options":["Cluster of differentiation","Cell division","Cytokine domain"],"correct":0,"why":{"correct":"It is a numbering system for molecules on cells, and many serve as labels.","options":["","",""]},"reviewHref":"../notes/lymphocyte-types.html","reviewTitle":"B cells, T cells and natural killer cells"},{"id":"flow-cytometry-pre-2","type":"single","unit":"antibody-methods","topic":"flow-cytometry","q":"What does a fluorophore on an antibody do?","options":["It gives off light of one color where the antibody is","It makes the antibody bind more tightly","It breaks open the cell"],"correct":0,"why":{"correct":"It shows where the antibody has bound.","options":["","",""]},"reviewHref":"../notes/western-blot-immunofluorescence.html","reviewTitle":"Western blots, immunofluorescence and immunohistochemistry"}],"check":[{"id":"imm-flow-cytometry-1","type":"single","unit":"antibody-methods","topic":"flow-cytometry","practice":"1","level":"recall","diff":1,"q":"What does a flow cytometer measure?","options":["Light from single cells, one after another","The size of the proteins inside the cells","The average light of a whole tube of cells","The place of a protein within a cell"],"correct":0,"why":{"correct":"The strength of the method is numbers: thousands of cells per second, each with its own values.","options":["Right: scattered light and the light of the labels, for each cell.","A western blot does that.","That would hide a group of rare cells. Cells are measured one at a time here.","A microscope does that. The cytometer gives one brightness per cell."]}},{"id":"imm-flow-cytometry-2","type":"numeric","unit":"antibody-methods","topic":"flow-cytometry","practice":"4","level":"apply","diff":1,"stimulus":"flow-cytometry-s1","q":"What percentage of all recorded cells are CD4 T cells?","numeric":{"from":{"fn":"ofParent","args":[30,70,60]},"prob":false,"unit":"%","askUnit":false,"tol":0.1,"mistakes":[{"value":60,"why":"That is their share of the CD3 positive cells. Multiply through the gates above."},{"from":{"fn":"ofParent","args":[70,60]},"why":"That is their share of the lymphocytes. The first gate is missing.","value":42}],"answer":12.6},"why":{"correct":"\u003cmath class=\"imm-m\">\u003csemantics>\u003cmrow>\u003cmn>0.30\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.70\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.60\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.126\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.30 \\times 0.70 \\times 0.60 = 0.126\u003c/annotation>\u003c/semantics>\u003c/math>, or 12.6%."}},{"id":"imm-flow-cytometry-4","type":"numeric","unit":"antibody-methods","topic":"flow-cytometry","practice":"4","level":"apply","diff":2,"stimulus":"flow-cytometry-s1","q":"How many CD4 T cells are there per µL of blood?","numeric":{"from":{"fn":"mul","args":[2000,{"fn":"mul","args":[0.7,0.6]}]},"prob":false,"tol":3,"mistakes":[{"from":{"fn":"mul","args":[2000,{"fn":"mul","args":[0.3,{"fn":"mul","args":[0.7,0.6]}]}]},"why":"The 2,000 are lymphocytes already, so the 30% must be left out.","value":252}],"answer":840},"why":{"correct":"Start from the lymphocytes: \u003cmath class=\"imm-m\">\u003csemantics>\u003cmrow>\u003cmn>2\u003c/mn>\u003cmo>,\u003c/mo>\u003cmn>000\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.70\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.60\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>840\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">2{,}000 \\times 0.70 \\times 0.60 = 840\u003c/annotation>\u003c/semantics>\u003c/math> per µL."}},{"id":"imm-flow-cytometry-5","type":"single","unit":"antibody-methods","topic":"flow-cytometry","practice":"5","level":"analyze","diff":3,"stimulus":"flow-cytometry-s1","q":"In another patient CD4 cells are 60% of the T cells as well, but there are 300 lymphocytes per µL. What does this show?","options":["The two patients have the same number of CD4 cells","A normal percentage can hide a low number","The CD4 cells of the patient carry less CD4","The cytometer has missed most of the CD4 cells"],"correct":1,"why":{"correct":"A percentage always has a parent. Ask \"percent of what?\"","options":["They have the same share, of very different totals.","Right: with the same CD3 share this gives 126 per µL, far below the usual 500 to 1,500.","The table counts cells, not CD4 per cell.","It records shares correctly. The total is low."]}},{"id":"imm-flow-cytometry-6","type":"single","unit":"antibody-methods","topic":"flow-cytometry","practice":"5","level":"apply","diff":1,"stimulus":"flow-cytometry-s2","q":"Which cells are in the corner with CD19 but no CD3?","options":["B cells","T cells","Neutrophils","Natural killer cells"],"correct":0,"why":{"correct":"Read each corner as a pair of answers: this marker yes or no, that marker yes or no.","options":["Right: CD19 is a marker of B cells, and T cells carry CD3.","They carry CD3 and no CD19.","They were left out by the first gate.","They carry neither of the two."]}},{"id":"imm-flow-cytometry-8","type":"single","unit":"antibody-methods","topic":"flow-cytometry","practice":"5","level":"analyze","diff":3,"stimulus":"flow-cytometry-s2","q":"A few dots carry both CD3 and CD19. What are they most likely?","options":["Macrophages that carry both markers","Two cells that passed the laser together","Cells that are turning from T cells into B cells","Dead cells that have lost their markers"],"correct":1,"why":{"correct":"Two peaks from one \"cell\" often mean two cells. The width of the light pulse gives them away.","options":["They carry neither, and the first gate left them out.","Right: a T cell stuck to a B cell gives both signals. Such pairs are usually gated out.","Mature lymphocytes do not change from one into the other.","Dead cells may glow because they soak up label. They would not show a clean pair of markers."]}},{"id":"imm-flow-cytometry-9","type":"single","unit":"antibody-methods","topic":"flow-cytometry","practice":"5","level":"apply","diff":2,"stimulus":"flow-cytometry-s3","q":"What is the isotype control for?","options":["To see how many cells carry CD69","To see which class of antibody the T cells make","To see if the laser reaches the cells","To see how much antibody sticks without its epitope"],"correct":3,"why":{"correct":"Cells take up a little label through Fc receptors and by chance.","options":["The test antibody does that.","T cells make no antibodies.","Any bright sample shows that.","Right: same class and same label, but nothing on the cells for it to find."]}},{"id":"imm-flow-cytometry-17","type":"multi","unit":"antibody-methods","topic":"flow-cytometry","practice":"2","level":"apply","diff":2,"q":"A cell shows high side scatter and medium forward scatter in healthy blood. Which statements fit? Select all that apply.","options":["It contains many granules","It carries CD3","It is probably a small lymphocyte","It is probably a neutrophil"],"correct":[0,3],"why":{"correct":"Three groups of white blood cells can be told apart before any antibody is added.","options":["Granules throw light to the side.","Scatter does not show markers. An antibody would be needed.","Lymphocytes are low in both.","Neutrophils are the most common cells in this region of the plot."]}}],"stimuli":{"flow-cytometry-s1":{"kind":"quantitative","title":"Step by step to one cell type","html":"\u003cdiv class=\"imm-stim-text\">A drop of blood is stained and its red blood cells are removed. The cytometer records 50,000 cells. Each gate is drawn on the cells of the row above it, except for the last row, which starts from the CD3 positive cells too. The blood holds 2,000 lymphocytes per µL.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Gates on one blood sample (invented data for practice)\">\u003ctable class=\"imm-data\">\u003ccaption>Gates on one blood sample (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Gate\u003c/th>\u003cth scope=\"col\">Share of its parent gate (%)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">lymphocytes (of all recorded cells)\u003c/th>\u003ctd>30\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">CD3 positive (of lymphocytes)\u003c/th>\u003ctd>70\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">CD4 positive (of CD3 positive)\u003c/th>\u003ctd>60\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">CD8 positive (of CD3 positive)\u003c/th>\u003ctd>35\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"imm-small imm-stim-src\">Data made up for practice.\u003c/p>"},"flow-cytometry-s2":{"kind":"visual","title":"Four corners","html":"\u003cdiv class=\"imm-stim-text\">Lymphocytes from healthy blood are stained for CD3 and for CD19. The plot shows one dot per cell. The lines divide it into four corners, and the numbers give the percentage of lymphocytes in each.\u003c/div>\u003cfigure class=\"imm-figure\">\u003cdiv class=\"imm-figimg\" data-fig=\"flow-cytometry-plots\">\u003cimg src=\"figures/flow-cytometry-plots.svg\" alt=\"Left, white blood cells plotted by forward and side scatter form three groups: neutrophils high in side scatter, monocytes in the middle, lymphocytes low in both and inside a gate. Right, the gated lymphocytes by CD3 and CD19: 71 percent CD3 alone, 13 percent CD19 alone, 15 percent neither, 1 percent both.\" width=\"640\" height=\"394\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"imm-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"imm-small imm-stim-src\">Data made up for practice.\u003c/p>"},"flow-cytometry-s3":{"kind":"quantitative","title":"Which cells are positive?","html":"\u003cdiv class=\"imm-stim-text\">T cells are rested or activated for a day and stained for the marker CD69. A cell counts as positive above the brightness that 99% of the isotype control cells stay under.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"CD69 on T cells (invented data for practice)\">\u003ctable class=\"imm-data\">\u003ccaption>CD69 on T cells (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sample\u003c/th>\u003cth scope=\"col\">Median brightness\u003c/th>\u003cth scope=\"col\">Cells above the limit (%)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">resting, isotype control\u003c/th>\u003ctd>12\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">resting, anti-CD69\u003c/th>\u003ctd>15\u003c/td>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">activated, isotype control\u003c/th>\u003ctd>20\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">activated, anti-CD69\u003c/th>\u003ctd>420\u003c/td>\u003ctd>68\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"imm-small imm-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.ImmSection = 'learn'; window.ImmBase = '../';</script>
+<script src="../assets/imm-curriculum.js" defer></script>
+<script src="../assets/imm-core.js" defer></script>
+<script src="../assets/imm-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/imm-expr.js" defer></script>
+<script src="../assets/imm-math.js" defer></script>
+<script src="../assets/imm-calc.js" defer></script>
+<script src="../assets/imm-grade.js" defer></script>
+<script src="../assets/imm-questions.js" defer></script>
+<script src="../assets/imm-lesson.js" defer></script>
+<script src="../assets/imm-toc.js" defer></script>
+</body>
+</html>

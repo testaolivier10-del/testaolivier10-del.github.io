@@ -205,31 +205,31 @@
       // A college course on the Genetics engine (docs/ecology-spec.md). Hidden, and unpaid until its launch.
       key: 'ecology', short: 'Ecology', name: 'Ecology', productName: 'Ecology',
       path: '/ecology/', dir: 'ecology', storagePrefix: 'ecology_', rankLabel: 'Ecology rank',
-      searchLabel: 'Ecology', aliases: ['general-ecology', 'eco'], paid: false, status: 'hidden', order: 26,
+      searchLabel: 'Ecology', aliases: ['general-ecology', 'eco'], paid: true, status: 'live', order: 26,
     },
     {
       // A college course on the Genetics engine (docs/humanphysiology-spec.md). Hidden, and unpaid until its launch.
       key: 'humanphysiology', short: 'Physiology', name: 'Human Physiology', productName: 'Human Physiology',
       path: '/humanphysiology/', dir: 'humanphysiology', storagePrefix: 'humanphysiology_', rankLabel: 'Human Physiology rank',
-      searchLabel: 'Human Physiology', aliases: ['physiology', 'human-phys', 'hph'], paid: false, status: 'hidden', order: 25,
+      searchLabel: 'Human Physiology', aliases: ['physiology', 'human-phys', 'hph'], paid: true, status: 'live', order: 25,
     },
     {
       // A college course on the Genetics engine (docs/biostatistics-spec.md). Hidden, and unpaid until its launch.
       key: 'biostatistics', short: 'Biostats', name: 'Biostatistics', productName: 'Biostatistics',
       path: '/biostatistics/', dir: 'biostatistics', storagePrefix: 'biostatistics_', rankLabel: 'Biostatistics rank',
-      searchLabel: 'Biostatistics', aliases: ['biostats', 'bst'], paid: false, status: 'hidden', order: 24,
+      searchLabel: 'Biostatistics', aliases: ['biostats', 'bst'], paid: true, status: 'live', order: 24,
     },
     {
       // A college course on the Genetics engine (docs/immunology-spec.md). Hidden, and unpaid until its launch.
       key: 'immunology', short: 'Immunology', name: 'Immunology', productName: 'Immunology',
       path: '/immunology/', dir: 'immunology', storagePrefix: 'immunology_', rankLabel: 'Immunology rank',
-      searchLabel: 'Immunology', aliases: ['immuno', 'immunobiology', 'imm'], paid: false, status: 'hidden', order: 27,
+      searchLabel: 'Immunology', aliases: ['immuno', 'immunobiology', 'imm'], paid: true, status: 'live', order: 27,
     },
     {
       // A college course on the Genetics engine (docs/generalbiology-spec.md). Hidden, and unpaid until its launch.
       key: 'generalbiology', short: 'Gen Bio', name: 'General Biology', productName: 'General Biology',
       path: '/generalbiology/', dir: 'generalbiology', storagePrefix: 'generalbiology_', rankLabel: 'General Biology rank',
-      searchLabel: 'General Biology', aliases: ['genbio', 'gen-bio', 'gbi'], paid: false, status: 'hidden', order: 23,
+      searchLabel: 'General Biology', aliases: ['genbio', 'gen-bio', 'gbi'], paid: true, status: 'live', order: 23,
     },
   ];
 

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measuring agreement: kappa… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Two nurses look at photos of the same 100 wounds after surgery. Each one says &quot;infected&quot; or &quot;not infected&quot; (invented data). They agree on 75 photos.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/measuring-agreement.html">
+<meta property="og:title" content="Measuring agreement: kappa… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Two nurses look at photos of the same 100 wounds after surgery. Each one says &quot;infected&quot; or &quot;not infected&quot; (invented data). They agree on 75 photos.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/measuring-agreement.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/measuring-agreement.html#reading",
+      "name": "Measuring agreement: kappa and Bland-Altman",
+      "url": "https://levlprep.com/biostatistics/notes/measuring-agreement.html",
+      "description": "Two nurses look at photos of the same 100 wounds after surgery. Each one says \"infected\" or \"not infected\" (invented data). They agree on 75 photos.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "measuring agreement kappa and bland-altman explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Correlation",
+          "item": "https://levlprep.com/biostatistics/chapters/correlation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Measuring agreement: kappa and Bland-Altman: notes",
+          "item": "https://levlprep.com/biostatistics/notes/measuring-agreement.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="measuring-agreement" data-unit="correlation">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/correlation.html">Correlation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Measuring agreement: kappa and Bland-Altman: notes</span></nav>
+<p class="issue">Chapter 14 <i></i> Topic 14.5</p>
+<h1 class="deck bk-title" id="r3Title">Measuring agreement: kappa <span>and Bland-Altman</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=measuring-agreement">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/measuring-agreement.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="measuring-agreement">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 14 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/anova-several-factors.html"><span class="bk-toc-n">13</span>Blocks and two factors</a>
+    <a class="bk-toc-chap" href="../chapters/correlation.html"><span class="bk-toc-chap-n">14</span><span><b>Correlation</b><small>5 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="correlation"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="correlation-coefficient-r"><a href="correlation-coefficient-r.html"><span class="bk-toc-n">14.1</span>The correlation coefficient</a></li><li data-toc-t="testing-correlation"><a href="testing-correlation.html"><span class="bk-toc-n">14.2</span>Testing a correlation</a></li><li data-toc-t="spearman-rank"><a href="spearman-rank.html"><span class="bk-toc-n">14.3</span>Spearman rank correlation</a></li><li data-toc-t="correlation-traps"><a href="correlation-traps.html"><span class="bk-toc-n">14.4</span>Correlation traps and regression toward the mean</a></li><li class="current" data-toc-t="measuring-agreement"><a href="#main" aria-current="page"><span class="bk-toc-n">14.5</span>Measuring agreement: kappa and Bland-Altman</a><div class="bk-toc-onpage"><p>On this page</p><a href="#categories-agreement-beyond-chance">Categories: agreement beyond chance</a><a href="#numbers-look-at-the-differences">Numbers: look at the differences</a><a href="#which-tool">Which tool?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/linear-regression.html"><span class="bk-toc-n">15</span>Linear regression</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Two nurses look at photos of the same 100 wounds after surgery. Each one says "infected" or "not infected" (invented data). They agree on 75 photos. Is that good? And if a new phone app measures how far a knee bends, how do you show that it can replace the usual tool? Both are questions about <i>agreement</i>, and <a class="gl" href="../notes/correlation-coefficient-r.html" data-c="correlation-coefficient">correlation</a> is the wrong answer to both.</p>
+
+<h2 id="categories-agreement-beyond-chance">Categories: agreement beyond chance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Nurse 2: infected</th><th>Nurse 2: not</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Nurse 1: infected</th><td>30</td><td>10</td><td>40</td></tr>
+<tr><th>Nurse 1: not</th><td>15</td><td>45</td><td>60</td></tr>
+<tr><th>Total</th><td>45</td><td>55</td><td>100</td></tr>
+</tbody>
+</table></div>
+<p>The <b><span class="gl" tabindex="0" data-c="percent-agreement">percent agreement</span></b>, <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">p_o</annotation></semantics></math>, is <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>30</mn><mo>+</mo><mn>45</mn></mrow><mn>100</mn></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\frac{30 + 45}{100} = 0.75</annotation></semantics></math>. But two nurses who tossed coins would agree now and then too. The <b><span class="gl" tabindex="0" data-c="chance-agreement">chance agreement</span></b>, <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">p_e</annotation></semantics></math>, is what you would get if each nurse kept their own rate of "infected" but answered without looking. Use the <a class="gl" href="../notes/independence-multiplication-rule.html" data-c="multiplication-rule">multiplication rule</a>, as for expected counts in a <a class="gl" href="../notes/two-variable-graphs.html" data-c="contingency-table">contingency table</a>.</p>
+<p><b><span class="gl" tabindex="0" data-c="cohens-kappa">Cohen's kappa</span></b> takes the chance part away and asks how much of the remaining room was used:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>κ</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\kappa = \frac{p_o - p_e}{1 - p_e}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: two nurses.</b> Find kappa.</p>
+<p><b>1. Observed.</b> <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">p_o = 0.75</annotation></semantics></math>.</p>
+<p><b>2. Both "infected" by chance.</b> <math class="bst-m"><semantics><mrow><mn>0.40</mn><mo>×</mo><mn>0.45</mn><mo>=</mo><mn>0.18</mn></mrow><annotation encoding="application/x-tex">0.40 \times 0.45 = 0.18</annotation></semantics></math>.</p>
+<p><b>3. Both "not" by chance.</b> <math class="bst-m"><semantics><mrow><mn>0.60</mn><mo>×</mo><mn>0.55</mn><mo>=</mo><mn>0.33</mn></mrow><annotation encoding="application/x-tex">0.60 \times 0.55 = 0.33</annotation></semantics></math>.</p>
+<p><b>4. Chance agreement.</b> <math class="bst-m"><semantics><mrow><msub><mi>p</mi><mi>e</mi></msub><mo>=</mo><mn>0.18</mn><mo>+</mo><mn>0.33</mn><mo>=</mo><mn>0.51</mn></mrow><annotation encoding="application/x-tex">p_e = 0.18 + 0.33 = 0.51</annotation></semantics></math>.</p>
+<p><b>5. Kappa.</b> <math class="bst-m"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.75</mn><mo>−</mo><mn>0.51</mn></mrow><mrow><mn>1</mn><mo>−</mo><mn>0.51</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.75 - 0.51}{1 - 0.51}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>0.24</mn><mn>0.49</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.24}{0.49}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.49</mn></mrow><annotation encoding="application/x-tex">= 0.49</annotation></semantics></math>.</p>
+<p><b>6. Say it.</b> The nurses close about half of the gap between chance and full agreement. For a decision about antibiotics, that is not much. They need clearer rules for what counts as infected.</p>
+</div>
+<figure id="fig-kappa"  class="bst-figure"><div class="bst-figimg" data-fig="agreement-kappa-bar"><img src="../figures/agreement-kappa-bar.svg" alt="A bar of all 100 wounds. The nurses agree on 0.75. Chance alone would give 0.51. The part beyond chance is 0.24, and they disagree on 0.25. Kappa is 0.24 divided by the room above chance, 0.49, which gives 0.49." width="640" height="294" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Chance alone gives more than half of the agreement. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Kappa is 1 for perfect agreement, 0 for no more than chance, and below 0 for less than chance. Many papers use the labels of Landis and Koch (1977): 0.21 to 0.40 fair, 0.41 to 0.60 moderate, 0.61 to 0.80 substantial, above 0.80 almost perfect. The cutoffs are a habit, not a law, and other authors ask for more in health care.</p>
+<p>Two warnings. First, if a finding is very rare or very common, chance agreement is high, and kappa can be low even though the raters agree on nearly everything. Give the table with it. Second, for ordered grades such as mild, moderate and severe, plain kappa treats a near miss like a big one. <b>Weighted kappa</b> gives part of the credit for near misses.</p>
+
+<h2 id="numbers-look-at-the-differences">Numbers: look at the differences</h2>
+<p>A physical therapist measures eight knees with a goniometer (a large protractor) and with app A. App B is another one, which reads 20 degrees too high every time.</p>
+<figure id="fig-apps"  class="bst-figure"><div class="bst-figimg" data-fig="agreement-two-apps"><img src="../figures/agreement-two-apps.svg" alt="Eight knee angles. App A lies close to the dashed line of equal values, with r of 0.998. App B reads 20 degrees too high for every knee, so all its points lie above the line, yet r is exactly 1." width="640" height="435" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Both apps have a correlation near 1. Only one of them agrees with the goniometer. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Correlation asks if the points lie on <i>some</i> line. Agreement asks if they lie on the line of equal values. A wide range of knees also pushes <i>r</i> up, whatever the errors are. And a small <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> for <i>r</i> just shows that two methods that measure the same thing are related, which no one doubted.</p>
+<p>So work with the <a class="gl" href="../notes/paired-t.html" data-c="paired-difference">paired differences</a>, as in the <a class="gl" href="../notes/paired-t.html" data-c="paired-t-test">paired t-test</a>. A <b><span class="gl" tabindex="0" data-c="bland-altman-plot">Bland-Altman plot</span></b> shows each difference against the mean of the two values. Then add three lines: the mean difference and the two <b><span class="gl" tabindex="0" data-c="limits-of-agreement">limits of agreement</span></b>.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mover accent="true"><mi>d</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>±</mo><mn>1.96</mn><mspace width="0.1667em"></mspace><msub><mi>s</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">\bar{d} \pm 1.96\, s_d</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: can app A replace the goniometer?</b> App minus goniometer, in degrees: 2, −1, 4, 3, 0, 5, 1, 2. The therapist can live with errors up to 5 degrees.</p>
+<p><b>1. Mean difference.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>16</mn><mn>8</mn></mfrac><mo>=</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">\frac{16}{8} = 2.0</annotation></semantics></math>. The app reads 2 degrees too high on average.</p>
+<p><b>2. Spread.</b> The squared deviations from 2 add up to 28, so <math class="bst-m"><semantics><mrow><msub><mi>s</mi><mi>d</mi></msub><mo>=</mo><msqrt><mfrac><mn>28</mn><mn>7</mn></mfrac></msqrt><mo>=</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">s_d = \sqrt{\frac{28}{7}} = 2.0</annotation></semantics></math>.</p>
+<p><b>3. Limits.</b> <math class="bst-m"><semantics><mrow><mn>2.0</mn><mo>±</mo><mn>1.96</mn><mo>×</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">2.0 \pm 1.96 \times 2.0</annotation></semantics></math> gives −1.9 and 5.9 degrees.</p>
+<p><b>4. Judge.</b> In most knees the app will be between 1.9 degrees too low and 5.9 degrees too high. The upper limit passes 5, so not yet. Taking 2 degrees off every reading would give limits of −3.9 and 3.9.</p>
+<p><b>5. Caution.</b> Eight knees fix these limits only roughly. Real comparisons need far more.</p>
+</div>
+<figure id="fig-ba"  class="bst-figure"><div class="bst-figimg" data-fig="agreement-bland-altman"><img src="../figures/agreement-bland-altman.svg" alt="The difference between app and goniometer is plotted against their mean. The mean difference is 2.0 degrees. The limits of agreement are −1.9 and 5.9 degrees, and all eight points lie between them." width="640" height="384" loading="lazy" decoding="async"></div><figcaption><b>Figure 3.</b> Shaded: between the limits of agreement. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>What to look for in the plot:</p>
+<ul>
+<li><b>Mean difference away from 0:</b> one method reads higher. You can correct for it.</li>
+<li><b>Wide limits:</b> single readings scatter. No correction helps.</li>
+<li><b>A funnel or a slope:</b> the disagreement depends on the size of the value. One pair of limits does not fit, and logarithms may help.</li>
+</ul>
+
+<h2 id="which-tool">Which tool?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Question</th><th>Tool</th></tr></thead>
+<tbody>
+<tr><td>Do two raters give the same category?</td><td>kappa</td></tr>
+<tr><td>Do two methods give the same number?</td><td>Bland-Altman plot, limits of agreement</td></tr>
+<tr><td>Does a test find the truth?</td><td><a class="gl" href="../notes/sensitivity-specificity.html" data-c="sensitivity">sensitivity</a> and <a class="gl" href="../notes/sensitivity-specificity.html" data-c="specificity">specificity</a>, against a <a class="gl" href="../notes/sensitivity-specificity.html" data-c="reference-standard">reference standard</a></td></tr>
+<tr><td>Do two different variables go together?</td><td>a correlation</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using <i>r</i> for agreement.</b></li>
+<li><b>Mixing up limits of agreement and a <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a>.</b> The limits hold single differences and use the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">SD</a>. The interval is about the mean difference and uses the <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a>.</li>
+<li><b>Saying that agreement means correct.</b> Two raters can share the same mistake.</li>
+<li><b>Letting p decide.</b> How much error is acceptable is a question for the people who use the method, and best answered before the study.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:measuring-agreement">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="correlation-traps.html"><span>&larr; Previous topic</span><b>Correlation traps and regression toward the mean</b></a><a class="tb-chapter-link next" href="least-squares-line.html"><span>Next topic &rarr;</span><b>The least squares line</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/measuring-agreement.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:measuring-agreement">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

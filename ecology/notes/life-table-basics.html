@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life tables — Ecology Notes | LevlPrep</title>
+<meta name="description" content="Adolph Murie walked the mountains of what is now Denali National Park in Alaska and collected the skulls of wild Dall sheep.">
+<link rel="canonical" href="https://levlprep.com/ecology/notes/life-table-basics.html">
+<meta property="og:title" content="Life tables — Ecology Notes | LevlPrep">
+<meta property="og:description" content="Adolph Murie walked the mountains of what is now Denali National Park in Alaska and collected the skulls of wild Dall sheep.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/notes/life-table-basics.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/notes/life-table-basics.html#reading",
+      "name": "Life tables",
+      "url": "https://levlprep.com/ecology/notes/life-table-basics.html",
+      "description": "Adolph Murie walked the mountains of what is now Denali National Park in Alaska and collected the skulls of wild Dall sheep.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "life tables explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Life tables and life histories",
+          "item": "https://levlprep.com/ecology/chapters/life-tables-histories.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Life tables: notes",
+          "item": "https://levlprep.com/ecology/notes/life-table-basics.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="life-table-basics" data-unit="life-tables-histories">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="ecology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/life-tables-histories.html">Life tables and life histories</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Life tables: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.1</p>
+<h1 class="deck bk-title" id="r3Title">Life <span>tables</span></h1>
+<p class="hand eco-nav-ref">everything is connected</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=life-table-basics">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/ecology/notes/life-table-basics.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta eco-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="life-table-basics">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="ecology">
+  <button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail eco-nav-ref bk-rail" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/population-growth.html"><span class="bk-toc-n">7</span>Population growth</a>
+    <a class="bk-toc-chap" href="../chapters/life-tables-histories.html"><span class="bk-toc-chap-n">8</span><span><b>Life tables and life histories</b><small>8 topics</small></span></a>
+    <div class="eco-toc-prog" data-toc-prog="life-tables-histories"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="life-table-basics"><a href="#main" aria-current="page"><span class="bk-toc-n">8.1</span>Life tables</a><div class="bk-toc-onpage"><p>On this page</p><a href="#follow-a-group-from-birth">Follow a group from birth</a><a href="#how-long-does-one-live">How long does one live?</a><a href="#three-ways-to-get-the-data">Three ways to get the data</a><a href="#why-age-matters">Why age matters</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="survivorship-types"><a href="survivorship-types.html"><span class="bk-toc-n">8.2</span>Survivorship curves</a></li><li data-toc-t="net-reproductive-rate"><a href="net-reproductive-rate.html"><span class="bk-toc-n">8.3</span>Net reproductive rate and generation time</a></li><li data-toc-t="population-age-structure"><a href="population-age-structure.html"><span class="bk-toc-n">8.4</span>Age structure</a></li><li data-toc-t="leslie-matrix"><a href="leslie-matrix.html"><span class="bk-toc-n">8.5</span>Leslie matrices</a></li><li data-toc-t="life-history-trade-offs"><a href="life-history-trade-offs.html"><span class="bk-toc-n">8.6</span>Life history trade-offs and offspring number</a></li><li data-toc-t="semelparity-iteroparity"><a href="semelparity-iteroparity.html"><span class="bk-toc-n">8.7</span>When to breed, once or many times</a></li><li data-toc-t="r-k-strategies"><a href="r-k-strategies.html"><span class="bk-toc-n">8.8</span>r and K selection and plant strategies</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/populations-space-risk.html"><span class="bk-toc-n">9</span>Populations in space, at risk and in use</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="eco-prose bk-prose">
+<p>Adolph Murie walked the mountains of what is now Denali National Park in Alaska and collected the skulls of wild Dall sheep. A sheep's horns have growth rings, so each skull told him an age at death. Later Edward Deevey (1947) turned Murie's list into a table that became famous. It showed that many lambs died, that sheep in their prime rarely did, and that risk climbed again in old age.</p>
+
+<h2 id="follow-a-group-from-birth">Follow a group from birth</h2>
+<p>So far we have treated all members of a population as alike. They are not. A hatchling and an adult do not run the same risks. A <b><span class="gl" tabindex="0" data-c="life-table">life table</span></b> puts age into the picture.</p>
+<p>The clearest way is to take a <b><span class="gl" tabindex="0" data-c="cohort">cohort</span></b>, a group born at about the same time, and count how many are left at each age.</p>
+<figure id="fig-rows"  class="eco-figure"><div class="eco-figimg" data-fig="life-table-basics-cohort-rows"><img src="../figures/life-table-basics-cohort-rows.svg" alt="Rows of small lizards for each age. Twenty at age 0, 8 at age 1, 6 at age 2, 3 at age 3 and none at age 4. Beside each row stand survivorship, from 1.00 to 0.40, 0.30, 0.15 and 0, and the chance of dying before the next row: 0.60, 0.25, 0.50 and 1.00." width="640" height="544" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Twenty lizards hatch together (invented). The columns on the right come from the counts. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Column</th><th>What it says</th><th>How to get it</th></tr></thead>
+<tbody>
+<tr><th><i>x</i></th><td>Age at the start of the class</td><td>You choose the steps: days, years</td></tr>
+<tr><th><i>n<sub>x</sub></i></th><td>Number alive at age <i>x</i></td><td>Count</td></tr>
+<tr><th><i>l<sub>x</sub></i></th><td><span class="gl" tabindex="0" data-c="survivorship">Survivorship</span>: share of newborns alive at age <i>x</i></td><td><i>n<sub>x</sub></i>/<i>n</i><sub>0</sub></td></tr>
+<tr><th><i>d<sub>x</sub></i></th><td>Number that die in the class</td><td><i>n<sub>x</sub></i> − <i>n</i><sub><i>x</i>+1</sub></td></tr>
+<tr><th><i>q<sub>x</sub></i></th><td><span class="gl" tabindex="0" data-c="age-specific-mortality">Age-specific mortality rate</span>: the risk of dying in the class</td><td><i>d<sub>x</sub></i>/<i>n<sub>x</sub></i></td></tr>
+<tr><th><i>p<sub>x</sub></i></th><td>Chance of living to the next class</td><td>1 − <i>q<sub>x</sub></i></td></tr>
+<tr><th><i>e<sub>x</sub></i></th><td><span class="gl" tabindex="0" data-c="life-expectancy">Life expectancy</span> at age <i>x</i></td><td>See below</td></tr>
+</tbody>
+</table></div>
+<p>The two you will use most are <b>survivorship</b>, which looks back to birth, and the <b>age-specific mortality rate</b>, which looks one step ahead. Some books scale <i>l<sub>x</sub></i> to 1,000 newborns, and some write <i>d<sub>x</sub></i> as a share of newborns. Check which one your table uses.</p>
+<div class="worked">
+<p><b>Worked problem: fill in a table.</b> A biologist marks 500 newly hatched turtles. After 1, 2 and 3 years, 50, 40 and 34 are alive. Find <i>l</i>, <i>d</i> and <i>q</i> for ages 0 to 2.</p>
+<p><b>1. Survivorship:</b> 500/500 = 1.00, 50/500 = 0.10, 40/500 = 0.080. At age 3 it is 0.068.</p>
+<p><b>2. Deaths:</b> 500 − 50 = 450, 50 − 40 = 10, 40 − 34 = 6.</p>
+<p><b>3. Risk:</b> 450/500 = 0.90, 10/50 = 0.20, 6/40 = 0.15.</p>
+<p><b>4. Read it:</b> the first year is the deadly one. A turtle that gets through it has an 80% chance of living through the next.</p>
+</div>
+
+<h2 id="how-long-does-one-live">How long does one live?</h2>
+<p><b>Life expectancy</b> is the mean time still ahead. Animals die at any moment within a class, so take the mean number alive during it: <i>L<sub>x</sub></i> = (<i>n<sub>x</sub></i> + <i>n</i><sub><i>x</i>+1</sub>)/2. Add all <i>L</i> from age <i>x</i> on and divide by <i>n<sub>x</sub></i>. Many tables call that sum <i>T<sub>x</sub></i>.</p>
+<div class="worked">
+<p><b>Worked problem: the twenty lizards.</b> The counts are 20, 8, 6, 3 and 0. Find the life expectancy at birth and at age 1.</p>
+<p><b>1. <i>L</i> values:</b> 14, 7, 4.5 and 1.5.</p>
+<p><b>2. At birth:</b> (14 + 7 + 4.5 + 1.5)/20 = 27/20 = 1.35 years.</p>
+<p><b>3. At age 1:</b> (7 + 4.5 + 1.5)/8 = 13/8 = 1.6 more years.</p>
+<p><b>4. Read it:</b> a lizard of age 1 has more time ahead than a hatchling, because it has already passed the most dangerous year.</p>
+</div>
+
+<h2 id="three-ways-to-get-the-data">Three ways to get the data</h2>
+<ul>
+<li><b>Follow a cohort.</b> This gives a <b><span class="gl" tabindex="0" data-c="cohort-life-table">cohort life table</span></b>. It works well for annual plants, insects and animals that stay in place. For an elephant or an oak it takes longer than a career.</li>
+<li><b>Count the living at one time.</b> Record how many are of each age now. This gives a <b><span class="gl" tabindex="0" data-c="static-life-table">static life table</span></b>.</li>
+<li><b>Collect ages at death.</b> Skulls, shells and gravestones can tell them. This is a static table too.</li>
+</ul>
+<p>The last two need an assumption: births and survival at each age have been steady for a long time. If more were born in recent years, there are many young now, and the drop from young to old looks like death when it is partly growth in numbers. The sample must also be fair. Bones of the young rot fast and are eaten, so they are often missing. Later workers raised both points about the Dall sheep.</p>
+
+<h2 id="why-age-matters">Why age matters</h2>
+<p>A life table shows <i>when</i> a population loses its members. If nine of ten turtles die as hatchlings, you may think that saving nests is the best help. That turns out to depend on what happens to the older ones. The next topics add births to the table and answer such questions.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong number.</b> <i>l</i> uses the number at birth. <i>q</i> uses the number alive at that age.</li>
+<li><b>Reading many deaths as high risk.</b> Many may die because many were there.</li>
+<li><b>Taking life expectancy as the usual age at death.</b> It is a mean, and often few die near it.</li>
+<li><b>Using a static table for a population that is growing or shrinking fast.</b></li>
+</ul>
+
+    </article>
+    <p class="eco-report-page eco-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:life-table-basics">Report a problem</button></p>
+    <nav class="tb-chapter-nav eco-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="population-cycles.html"><span>&larr; Previous topic</span><b>Time lags, cycles and chaos</b></a><a class="tb-chapter-link next" href="survivorship-types.html"><span>Next topic &rarr;</span><b>Survivorship curves</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/life-table-basics.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:life-table-basics">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resource competition and R* — Ecology Notes | LevlPrep</title>
+<meta name="description" content="The competition model of Lotka and Volterra needs a coefficient α for each pair, and you only learn it by letting the two compete.">
+<link rel="canonical" href="https://levlprep.com/ecology/notes/resource-ratio-model.html">
+<meta property="og:title" content="Resource competition and R* — Ecology Notes | LevlPrep">
+<meta property="og:description" content="The competition model of Lotka and Volterra needs a coefficient α for each pair, and you only learn it by letting the two compete.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/ecology/notes/resource-ratio-model.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/ecology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/eco.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/ecology/notes/resource-ratio-model.html#reading",
+      "name": "Resource competition and R*",
+      "url": "https://levlprep.com/ecology/notes/resource-ratio-model.html",
+      "description": "The competition model of Lotka and Volterra needs a coefficient α for each pair, and you only learn it by letting the two compete.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "resource competition and r star explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/ecology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ecology",
+          "item": "https://levlprep.com/ecology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Competition between species",
+          "item": "https://levlprep.com/ecology/chapters/competition-species.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Resource competition and R*: notes",
+          "item": "https://levlprep.com/ecology/notes/resource-ratio-model.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="eco" data-topic="resource-ratio-model" data-unit="competition-species">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="ecology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="eco-crumb eco-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Ecology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/competition-species.html">Competition between species</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Resource competition and R*: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.6</p>
+<h1 class="deck bk-title" id="r3Title">Resource competition <span>and R*</span></h1>
+<p class="hand eco-nav-ref">everything is connected</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=resource-ratio-model">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/ecology/notes/resource-ratio-model.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta eco-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="resource-ratio-model">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/ecology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="ecology">
+  <button type="button" class="tb-toc-btn" aria-controls="eco-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail eco-nav-ref bk-rail" id="eco-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/populations-space-risk.html"><span class="bk-toc-n">9</span>Populations in space, at risk and in use</a>
+    <a class="bk-toc-chap" href="../chapters/competition-species.html"><span class="bk-toc-chap-n">10</span><span><b>Competition between species</b><small>6 topics</small></span></a>
+    <div class="eco-toc-prog" data-toc-prog="competition-species"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="types-of-competition"><a href="types-of-competition.html"><span class="bk-toc-n">10.1</span>Exploitation and interference competition</a></li><li data-toc-t="lotka-volterra-competition"><a href="lotka-volterra-competition.html"><span class="bk-toc-n">10.2</span>The Lotka-Volterra competition model</a></li><li data-toc-t="competition-isoclines"><a href="competition-isoclines.html"><span class="bk-toc-n">10.3</span>Competition isoclines and outcomes</a></li><li data-toc-t="competitive-exclusion"><a href="competitive-exclusion.html"><span class="bk-toc-n">10.4</span>Competitive exclusion and the realized niche</a></li><li data-toc-t="resource-partitioning"><a href="resource-partitioning.html"><span class="bk-toc-n">10.5</span>Resource partitioning and character displacement</a></li><li class="current" data-toc-t="resource-ratio-model"><a href="#main" aria-current="page"><span class="bk-toc-n">10.6</span>Resource competition and R*</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-lowest-level-wins">The lowest level wins</a><a href="#does-it-work-in-soil">Does it work in soil?</a><a href="#two-resources-two-winners">Two resources, two winners</a><a href="#the-paradox-of-the-plankton">The paradox of the plankton</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/predation-herbivory.html"><span class="bk-toc-n">11</span>Predation and herbivory</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="eco-prose bk-prose">
+<p>The competition model of Lotka and Volterra needs a coefficient α for each pair, and you only learn it by letting the two compete. Could you predict the winner from each species alone? In the 1970s and 1980s David Tilman showed a way. Look at what they compete for.</p>
+
+<h2 id="the-lowest-level-wins">The lowest level wins</h2>
+<p>Grow one alga in a tank through which water flows slowly. The water brings phosphate and washes some algae out. At first there is plenty of phosphate and the algae increase. As they use it up, growth slows. In the end growth just makes up for the loss, and the phosphate level stays where it is. This level is <b><i>R</i>*</b> (say "<span class="gl" tabindex="0" data-c="r-star">R star</span>"), the lowest level on which the species can hold steady.</p>
+<figure id="fig-rstar"  class="eco-figure"><div class="eco-figimg" data-fig="resource-ratio-model-rstar"><img src="../figures/resource-ratio-model-rstar.svg" alt="A graph of growth per day against phosphate. Alga Y rises steeply and levels off early. Alga X rises more slowly but passes Y at high phosphate. The loss rate is a flat line at 0.2 per day. Y crosses it at 0.33 and X at 0.8 micromoles per liter. These crossings are the R star values. Y has the lower one." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Two algae (invented). X grows faster in rich water. Y can live on less. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Now add a second species with a lower <i>R</i>*. It goes on growing and draws the phosphate below the level that the first one needs. So the rule for one <a class="gl" href="../notes/types-of-competition.html" data-c="limiting-resource">limiting resource</a> is: the species with the lowest <i>R</i>* wins. This is the exclusion principle with a reason attached.</p>
+<p>If growth follows <math class="eco-m"><semantics><mrow><mi>μ</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mi>R</mi></mrow><mrow><mi>k</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mu = \frac{\mu_{max}R}{k + R}</annotation></semantics></math> and the loss rate is <i>m</i>, setting the two equal gives</p>
+<p><math class="eco-m" display="block"><semantics><mrow><msup><mi>R</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mrow><mi>k</mi><mi>m</mi></mrow><mrow><msub><mi>μ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><mi>m</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">R^* = \frac{km}{\mu_{max} - m}</annotation></semantics></math></p>
+<p>Here μ<sub>max</sub> is the highest growth rate, and <i>k</i> is the resource level at which growth is half of that.</p>
+<div class="worked">
+<p><b>Worked problem: grazing changes the winner.</b> Alga 1 has μ<sub>max</sub> = 1.0 per day and <i>k</i> = 3.0 µmol/L. Alga 2 has 0.60 per day and 1.0 µmol/L. Compare them at a loss of 0.10 per day, and at 0.50 per day when grazers are many.</p>
+<p><b>1. Low loss, alga 1:</b> 3.0 × 0.10/0.90 = 0.33 µmol/L.</p>
+<p><b>2. Low loss, alga 2:</b> 1.0 × 0.10/0.50 = 0.20 µmol/L. Alga 2 wins.</p>
+<p><b>3. High loss, alga 1:</b> 3.0 × 0.50/0.50 = 3.0 µmol/L.</p>
+<p><b>4. High loss, alga 2:</b> 1.0 × 0.50/0.10 = 5.0 µmol/L. Now alga 1 wins.</p>
+<p><b>5. The lesson:</b> <i>R</i>* is not fixed. Frugal species win when losses are low, fast ones when losses are high.</p>
+</div>
+
+<h2 id="does-it-work-in-soil">Does it work in soil?</h2>
+<p>At Cedar Creek in Minnesota, David Wedin and Tilman grew four grasses alone and in pairs for five years on poor and richer soils. Little bluestem draws soil nitrate down very far. On the poor soils it displaced or greatly reduced two other grasses, no matter which was there first. For all four pairs tested along the soil gradient, the grass that left less nitrate when alone was the one that won (1993). But where a lot of nitrogen was added, the forecast failed. Plants grew dense, litter piled up, and light became scarce. A different resource means a different contest.</p>
+
+<h2 id="two-resources-two-winners">Two resources, two winners</h2>
+<p>Plants need nitrogen, phosphorus and more. Each is an <b><span class="gl" tabindex="0" data-c="essential-resource">essential resource</span></b>: none can replace another. Growth is set by the one that is most scarce compared with the need. So for each species there is an L-shaped line on a graph of two resources. On the line it holds steady, outside it grows.</p>
+<figure id="fig-two"  class="eco-figure"><div class="eco-figimg" data-fig="resource-ratio-model-two-nutrients"><img src="../figures/resource-ratio-model-two-nutrients.svg" alt="A graph with phosphate on the horizontal and silicate on the vertical axis. Each diatom has an L shaped line of zero growth. The line of A has its corner at phosphate 0.2 and silicate 6, that of B at phosphate 0.6 and silicate 2. They cross at 0.6 and 6. From there two dashed lines with slopes of 40 and 10 divide the graph. Above them A wins, between them both stay, below them B wins." width="640" height="538" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Two diatoms (invented). A has the orange line, B the blue one. A point on the graph is the supply of a lake. <span class="eco-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>If the L of one species lies inside the other for both resources, it wins everywhere. If the lines cross, each species is better at one resource. Then two more things count: the <b><span class="gl" tabindex="0" data-c="supply-point">supply point</span></b>, which shows how much of each resource the place would hold if nobody used it, and the proportion in which each species uses them up, drawn as a <b><span class="gl" tabindex="0" data-c="consumption-vector">consumption vector</span></b>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Silicate supplied per phosphate</th><th>What runs short</th><th>Outcome in the figure</th></tr></thead>
+<tbody>
+<tr><td>Above 40</td><td>Phosphate, for both</td><td>A wins: lower <i>R</i>* for phosphate</td></tr>
+<tr><td>Between 10 and 40</td><td>Silicate for A, phosphate for B</td><td>Both stay</td></tr>
+<tr><td>Below 10</td><td>Silicate, for both</td><td>B wins: lower <i>R</i>* for silicate</td></tr>
+</tbody>
+</table></div>
+<p>In the middle, each species uses relatively more of the resource that limits itself. It hurts itself more than its rival, which is the old rule for <a class="gl" href="../notes/competition-isoclines.html" data-c="stable-coexistence">stable coexistence</a>. If each used more of what limits the <i>other</i>, the start would decide.</p>
+<p>In 76 long experiments with the diatoms <i>Asterionella</i> and <i>Cyclotella</i>, Tilman (1977) found these three outcomes: one won when phosphate limited both, the other when silicate did, and both stayed when each was limited by a different one.</p>
+<div class="worked">
+<p><b>Worked problem: read a lake.</b> A lake holds 1.6 units of phosphate and 26 of silicate before any algae grow. Both diatoms of the figure arrive. What happens?</p>
+<p><b>1. Go to the crossing point:</b> 0.6 phosphate and 6 silicate.</p>
+<p><b>2. Supply beyond it:</b> 1.0 phosphate and 20 silicate. The ratio is 20.</p>
+<p><b>3. Compare with 10 and 40:</b> it lies between them, so both stay.</p>
+<p><b>4. Add phosphate from a farm, up to 4.6:</b> now 4.0 against 20, a ratio of 5. Silicate limits both, and B takes over.</p>
+</div>
+<p>The <b><span class="gl" tabindex="0" data-c="resource-ratio-hypothesis">resource ratio hypothesis</span></b> takes this further: as the ratio of supplies changes along a gradient, one set of species gives way to the next. It fits many algae well. In land plants the support is mixed.</p>
+
+<h2 id="the-paradox-of-the-plankton">The paradox of the plankton</h2>
+<p>In 1961 G. Evelyn Hutchinson asked how dozens of kinds of algae can share a lake when only a few nutrients run short. By the theory there should be no more species than limiting resources. This is the <b><span class="gl" tabindex="0" data-c="paradox-of-the-plankton">paradox of the plankton</span></b>. The answers all come down to a broken assumption. Water, light and temperature change before anyone has won. The lake is patchy. Grazers and diseases hold back the most common kinds. And some models with three or more resources never settle down at all.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Betting on the fastest grower.</b> At the end the resource is scarce.</li>
+<li><b>Taking a high <i>R</i>* for strength.</b> It means that the species needs more.</li>
+<li><b>Comparing <i>R</i>* for a resource that is not limiting.</b> First find what runs short.</li>
+<li><b>Using this <i>R</i>* for something else.</b> It has nothing to do with <i>r</i>, or with the <i>R</i><sub>0</sub> of life tables.</li>
+</ul>
+
+    </article>
+    <p class="eco-report-page eco-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:resource-ratio-model">Report a problem</button></p>
+    <nav class="tb-chapter-nav eco-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="resource-partitioning.html"><span>&larr; Previous topic</span><b>Resource partitioning and character displacement</b></a><a class="tb-chapter-link next" href="predator-prey-populations.html"><span>Next topic &rarr;</span><b>How predators and prey affect each other</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/resource-ratio-model.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="eco-foot xshell">
+  <p class="eco-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="eco-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="ecology" data-report-question="notes:resource-ratio-model">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.EcoSection = 'learn'; window.EcoBase = '../';</script>
+<script src="../assets/eco-curriculum.js" defer></script>
+<script src="../assets/eco-core.js" defer></script>
+<script src="../assets/eco-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/eco-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

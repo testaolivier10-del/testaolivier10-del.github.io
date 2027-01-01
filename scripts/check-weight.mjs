@@ -1703,6 +1703,66 @@ function weigh(pageRel) {
     if (sheet) BUDGETS.push([`evolution/chapter-sheets/${sheet}`, 14]);
   }
 }
+/* The same for General Biology (generalbiology/assets/notes-index.json, build-generalbiology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'generalbiology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`generalbiology/lessons/${id}.html`, 22], [`generalbiology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'generalbiology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`generalbiology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Biostatistics (biostatistics/assets/notes-index.json, build-biostatistics.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'biostatistics', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`biostatistics/lessons/${id}.html`, 22], [`biostatistics/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'biostatistics', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`biostatistics/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Human Physiology (humanphysiology/assets/notes-index.json, build-humanphysiology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'humanphysiology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`humanphysiology/lessons/${id}.html`, 22], [`humanphysiology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'humanphysiology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`humanphysiology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Ecology (ecology/assets/notes-index.json, build-ecology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'ecology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`ecology/lessons/${id}.html`, 22], [`ecology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'ecology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`ecology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Immunology (immunology/assets/notes-index.json, build-immunology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'immunology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`immunology/lessons/${id}.html`, 22], [`immunology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'immunology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`immunology/chapter-sheets/${sheet}`, 14]);
+  }
+}
 /* The same for AP® Calculus AB (calculus/assets/notes-index.json, build-apcalc.mjs).
    Math is MathML on the page, so a calculus page is heavier than its text. */
 {
@@ -1925,6 +1985,41 @@ if (existsSync(EVO_BANK_DIR)) {
   }
 }
 DATA_BUDGETS.push(['evolution/assets/glossary.json', 150], ['evolution/assets/notes-index.json', 4], ['evolution/assets/summaries.json', 40]);
+const GBI_BANK_DIR = join(ROOT, 'generalbiology', 'assets', 'bank');
+if (existsSync(GBI_BANK_DIR)) {
+  for (const f of readdirSync(GBI_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`generalbiology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['generalbiology/assets/glossary.json', 150], ['generalbiology/assets/notes-index.json', 4], ['generalbiology/assets/summaries.json', 40]);
+const BST_BANK_DIR = join(ROOT, 'biostatistics', 'assets', 'bank');
+if (existsSync(BST_BANK_DIR)) {
+  for (const f of readdirSync(BST_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`biostatistics/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['biostatistics/assets/glossary.json', 150], ['biostatistics/assets/notes-index.json', 4], ['biostatistics/assets/summaries.json', 40]);
+const HPH_BANK_DIR = join(ROOT, 'humanphysiology', 'assets', 'bank');
+if (existsSync(HPH_BANK_DIR)) {
+  for (const f of readdirSync(HPH_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`humanphysiology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['humanphysiology/assets/glossary.json', 150], ['humanphysiology/assets/notes-index.json', 4], ['humanphysiology/assets/summaries.json', 40]);
+const ECO_BANK_DIR = join(ROOT, 'ecology', 'assets', 'bank');
+if (existsSync(ECO_BANK_DIR)) {
+  for (const f of readdirSync(ECO_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`ecology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['ecology/assets/glossary.json', 150], ['ecology/assets/notes-index.json', 4], ['ecology/assets/summaries.json', 40]);
+const IMM_BANK_DIR = join(ROOT, 'immunology', 'assets', 'bank');
+if (existsSync(IMM_BANK_DIR)) {
+  for (const f of readdirSync(IMM_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`immunology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['immunology/assets/glossary.json', 150], ['immunology/assets/notes-index.json', 4], ['immunology/assets/summaries.json', 40]);
 
 const dataRows = [];
 for (const [rel, budgetKb] of DATA_BUDGETS) {

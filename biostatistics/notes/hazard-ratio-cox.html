@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazard ratios and Cox… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="In a trial, 240 people with a lung disease get a new or an old inhaler by lot, 120 each. The event is the first flare-up (invented data).">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/hazard-ratio-cox.html">
+<meta property="og:title" content="Hazard ratios and Cox… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="In a trial, 240 people with a lung disease get a new or an old inhaler by lot, 120 each. The event is the first flare-up (invented data).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/hazard-ratio-cox.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/hazard-ratio-cox.html#reading",
+      "name": "Hazard ratios and Cox regression",
+      "url": "https://levlprep.com/biostatistics/notes/hazard-ratio-cox.html",
+      "description": "In a trial, 240 people with a lung disease get a new or an old inhaler by lot, 120 each. The event is the first flare-up (invented data).",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "hazard ratios and cox regression explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Survival analysis",
+          "item": "https://levlprep.com/biostatistics/chapters/survival-analysis.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Hazard ratios and Cox regression: notes",
+          "item": "https://levlprep.com/biostatistics/notes/hazard-ratio-cox.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="hazard-ratio-cox" data-unit="survival-analysis">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/survival-analysis.html">Survival analysis</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Hazard ratios and Cox regression: notes</span></nav>
+<p class="issue">Chapter 17 <i></i> Topic 17.4</p>
+<h1 class="deck bk-title" id="r3Title">Hazard ratios <span>and Cox regression</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=hazard-ratio-cox">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/hazard-ratio-cox.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="hazard-ratio-cox">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 17 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/many-variables.html"><span class="bk-toc-n">16</span>Models with several variables</a>
+    <a class="bk-toc-chap" href="../chapters/survival-analysis.html"><span class="bk-toc-chap-n">17</span><span><b>Survival analysis</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="survival-analysis"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="censoring-life-tables"><a href="censoring-life-tables.html"><span class="bk-toc-n">17.1</span>Censored data and life tables</a></li><li data-toc-t="kaplan-meier"><a href="kaplan-meier.html"><span class="bk-toc-n">17.2</span>Kaplan-Meier survival curves</a></li><li data-toc-t="log-rank"><a href="log-rank.html"><span class="bk-toc-n">17.3</span>The log-rank test</a></li><li class="current" data-toc-t="hazard-ratio-cox"><a href="#main" aria-current="page"><span class="bk-toc-n">17.4</span>Hazard ratios and Cox regression</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-hazard-a-rate-at-a">The hazard: a rate at a moment</a><a href="#cox-regression">Cox regression</a><a href="#what-a-hazard-ratio-is-not">What a hazard ratio is not</a><a href="#the-assumption-proportional-hazards">The assumption: proportional hazards</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/evidence-practice.html"><span class="bk-toc-n">18</span>Using statistics well</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>In a trial, 240 people with a lung disease get a new or an old inhaler by lot, 120 each. The event is the first flare-up (invented data). The <a class="gl" href="../notes/kaplan-meier.html" data-c="kaplan-meier-estimate">Kaplan-Meier</a> estimates after 12 months are 69% free of a flare-up with the new inhaler and 53% with the old one. The <a class="gl" href="../notes/log-rank.html" data-c="log-rank-test">log-rank test</a> gives p = 0.003. So the curves differ. By how much? We want one number for the whole curve.</p>
+
+<h2 id="the-hazard-a-rate-at-a">The hazard: a rate at a moment</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="hazard-rate">hazard</span></b> is the rate at which the event happens at a given time, among those who have not had it yet. It is an <a class="gl" href="../notes/prevalence-incidence.html" data-c="incidence-rate">incidence rate</a> that may change from month to month. After an operation the hazard of death is high at first and then falls. For a light bulb it rises with age.</p>
+<p>If the hazard were constant, you could <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> it as events divided by <a class="gl" href="../notes/prevalence-incidence.html" data-c="person-time">person-time</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Inhaler</th><th>Flare-ups</th><th>Patient-months at risk</th><th>Rate per month</th></tr></thead>
+<tbody>
+<tr><th>New</th><td>60</td><td>1,972</td><td>0.030</td></tr>
+<tr><th>Old</th><td>81</td><td>1,621</td><td>0.050</td></tr>
+</tbody>
+</table></div>
+<p>The <b><span class="gl" tabindex="0" data-c="hazard-ratio">hazard ratio</span></b> divides one by the other: <math class="bst-m"><semantics><mrow><mfrac><mn>0.0304</mn><mn>0.0500</mn></mfrac><mo>=</mo><mn>0.61</mn></mrow><annotation encoding="application/x-tex">\frac{0.0304}{0.0500} = 0.61</annotation></semantics></math>. At any moment, patients with the new inhaler who are still well have a flare-up at about 0.6 times the rate.</p>
+
+<h2 id="cox-regression">Cox regression</h2>
+<p>Real hazards go up and down, and we may not know how. In 1972 David Cox found a way around this. Write the hazard of a unit as</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>h</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>×</mo><msup><mi>e</mi><mrow><msub><mi>b</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo></mrow></msup></mrow><annotation encoding="application/x-tex">h(t) = h_0(t) \times e^{b_1 x_1 + b_2 x_2 + \dots}</annotation></semantics></math></p>
+<p>The first part, the <b><span class="gl" tabindex="0" data-c="baseline-hazard">baseline hazard</span></b> <math class="bst-m"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_0(t)</annotation></semantics></math>, can have any shape and is left open. The second part holds the explanatory variables, as in <a class="gl" href="../notes/logistic-regression-idea.html" data-c="logistic-regression">logistic regression</a>. When you compare two units at the same time, <math class="bst-m"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_0(t)</annotation></semantics></math> cancels, and the ratio <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mi>b</mi></msup></mrow><annotation encoding="application/x-tex">e^b</annotation></semantics></math> is left. There is no <a class="gl" href="../notes/least-squares-line.html" data-c="regression-intercept">intercept</a> in the output, because the baseline takes its place.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Term</th><th>Coefficient</th><th>Standard error</th><th>z</th><th>p</th></tr></thead>
+<tbody>
+<tr><th>New inhaler</th><td>−0.512</td><td>0.171</td><td>−3.00</td><td>0.003</td></tr>
+<tr><th>Age (years)</th><td>0.029</td><td>0.0097</td><td>3.00</td><td>0.003</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: the inhaler.</b> Find the hazard ratio with its 95% <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a>, and say what it means.</p>
+<p><b>1. Estimate.</b> <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.512</mn></mrow></msup><mo>=</mo><mn>0.60</mn></mrow><annotation encoding="application/x-tex">e^{-0.512} = 0.60</annotation></semantics></math>.</p>
+<p><b>2. Interval.</b> <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.512</mn><mo>±</mo><mn>1.96</mn><mo>×</mo><mn>0.171</mn></mrow><annotation encoding="application/x-tex">-0.512 \pm 1.96 \times 0.171</annotation></semantics></math> gives −0.847 and −0.177. Raise e to both: 0.43 and 0.84.</p>
+<p><b>3. In words.</b> For equal age, the rate of a first flare-up was 40% lower with the new inhaler (hazard ratio 0.60, 95% confidence interval 0.43 to 0.84).</p>
+<p><b>4. Cause?</b> Lots decided who got which inhaler, so the inhaler is a fair explanation.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: ten years of age.</b> What is the hazard ratio for a patient who is ten years older?</p>
+<p><b>1. Multiply first.</b> <math class="bst-m"><semantics><mrow><mn>10</mn><mo>×</mo><mn>0.029</mn><mo>=</mo><mn>0.29</mn></mrow><annotation encoding="application/x-tex">10 \times 0.029 = 0.29</annotation></semantics></math>.</p>
+<p><b>2. Raise e.</b> <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mn>0.29</mn></msup><mo>=</mo><mn>1.34</mn></mrow><annotation encoding="application/x-tex">e^{0.29} = 1.34</annotation></semantics></math>.</p>
+<p><b>3. In words.</b> With the same inhaler, a patient ten years older has a 34% higher rate of flare-ups. Age was not assigned, so other things may go with it.</p>
+</div>
+
+<h2 id="what-a-hazard-ratio-is-not">What a hazard ratio is not</h2>
+<figure id="fig-hr"  class="bst-figure"><div class="bst-figimg" data-fig="cox-hazard-ratio-curves"><img src="../figures/cox-hazard-ratio-curves.svg" alt="Smooth survival curves for constant hazards of 0.05 and 0.03 per month. The curve with the lower hazard lies above the other one at each time. Dashed lines mark the medians, 13.9 months for the old inhaler and 23.1 months for the new one." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Constant hazards of 0.05 and 0.03 per month. The ratio is 0.60 all the time, while the gap between the curves changes. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>In the figure</th><th>Compare with 0.60</th></tr></thead>
+<tbody>
+<tr><th>Ratio of the risks by 12 months</th><td>0.30/0.45 = 0.67</td><td>closer to 1</td></tr>
+<tr><th>Ratio of the risks by 36 months</th><td>0.66/0.83 = 0.79</td><td>closer still: in the end nearly everyone has a flare-up</td></tr>
+<tr><th>Ratio of the medians</th><td>23.1/13.9 = 1.67</td><td>1/0.60, but just because these hazards are constant</td></tr>
+</tbody>
+</table></div>
+<p>So "40% fewer patients" is wrong, and "40% more time" is wrong too. For patients, add the plain numbers: 69% against 53% after a year.</p>
+<p>Look also at what the event is. If it is healing or going home, a hazard ratio above 1 is good news.</p>
+
+<h2 id="the-assumption-proportional-hazards">The assumption: proportional hazards</h2>
+<p>One number is enough if the ratio stays about the same over time. This is the assumption of <b><span class="gl" tabindex="0" data-c="proportional-hazards">proportional hazards</span></b>. The hazards themselves may rise and fall.</p>
+<figure id="fig-ph"  class="bst-figure"><div class="bst-figimg" data-fig="cox-proportional-hazards"><img src="../figures/cox-proportional-hazards.svg" alt="Left: the hazard of the new treatment is half the hazard of the old one at each time, though both fall. Right: the hazard of the new treatment starts above the old one and then falls below it, so the ratio changes." width="640" height="397" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Left: both hazards fall, and one is always half the other. Right: the treatment is riskier at first and safer later. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Look at the <a class="gl" href="../notes/kaplan-meier.html" data-c="survival-curve">survival curves</a> first. If they cross clearly, the hazards are not proportional. Programs offer a test and a plot of so-called Schoenfeld <a class="gl" href="../notes/least-squares-line.html" data-c="residual">residuals</a> against time, which should show no trend. If the assumption fails, give hazard ratios for separate periods, or compare survival at fixed times.</p>
+<p><span class="gl" tabindex="0" data-c="cox-regression">Cox regression</span> also assumes that <a class="gl" href="../notes/censoring-life-tables.html" data-c="censored-observation">censoring</a> is not linked to the outlook, that units are independent, and that a <a class="gl" href="../notes/variable-types.html" data-c="numerical-variable">numerical variable</a> acts by a straight line in the exponent. The rough guide of 10 events for each coefficient applies here too. Events count, not patients.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading a hazard ratio as a <a class="gl" href="../notes/risk-ratio-difference.html" data-c="risk-ratio">risk ratio</a>.</b> They are close if the event is rare.</li>
+<li><b>Reading a hazard ratio of 0.5 as "lives twice as long".</b></li>
+<li><b>Looking for 0 in the interval.</b> For a ratio, look for 1.</li>
+<li><b>Forgetting which group is on the bottom.</b> Old against new would be <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>0.60</mn></mfrac><mo>=</mo><mn>1.67</mn></mrow><annotation encoding="application/x-tex">\frac{1}{0.60} = 1.67</annotation></semantics></math>.</li>
+<li><b>Using a variable that is measured later,</b> such as "finished the treatment", as if it were known at the start. Patients have to survive long enough to finish.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:hazard-ratio-cox">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="log-rank.html"><span>&larr; Previous topic</span><b>The log-rank test</b></a><a class="tb-chapter-link next" href="choosing-a-test.html"><span>Next topic &rarr;</span><b>Choosing the right statistical test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/hazard-ratio-cox.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:hazard-ratio-cox">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

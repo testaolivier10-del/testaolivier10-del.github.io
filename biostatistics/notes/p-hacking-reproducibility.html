@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P-hacking and reproducible… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A student measures the sleep of 60 people who drink cherry juice or water. The hours of sleep do not differ. But the time to fall asleep? No.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/p-hacking-reproducibility.html">
+<meta property="og:title" content="P-hacking and reproducible… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A student measures the sleep of 60 people who drink cherry juice or water. The hours of sleep do not differ. But the time to fall asleep? No.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/p-hacking-reproducibility.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/p-hacking-reproducibility.html#reading",
+      "name": "P-hacking and reproducible research",
+      "url": "https://levlprep.com/biostatistics/notes/p-hacking-reproducibility.html",
+      "description": "A student measures the sleep of 60 people who drink cherry juice or water. The hours of sleep do not differ. But the time to fall asleep? No.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "p-hacking and reproducible research explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Using statistics well",
+          "item": "https://levlprep.com/biostatistics/chapters/evidence-practice.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "P-hacking and reproducible research: notes",
+          "item": "https://levlprep.com/biostatistics/notes/p-hacking-reproducibility.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="p-hacking-reproducibility" data-unit="evidence-practice">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/evidence-practice.html">Using statistics well</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">P-hacking and reproducible research: notes</span></nav>
+<p class="issue">Chapter 18 <i></i> Topic 18.3</p>
+<h1 class="deck bk-title" id="r3Title">P-hacking <span>and reproducible research</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=p-hacking-reproducibility">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/p-hacking-reproducibility.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="p-hacking-reproducibility">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 18 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/survival-analysis.html"><span class="bk-toc-n">17</span>Survival analysis</a>
+    <a class="bk-toc-chap" href="../chapters/evidence-practice.html"><span class="bk-toc-chap-n">18</span><span><b>Using statistics well</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="evidence-practice"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="choosing-a-test"><a href="choosing-a-test.html"><span class="bk-toc-n">18.1</span>Choosing the right statistical test</a></li><li data-toc-t="software-output"><a href="software-output.html"><span class="bk-toc-n">18.2</span>Reading software output</a></li><li class="current" data-toc-t="p-hacking-reproducibility"><a href="#main" aria-current="page"><span class="bk-toc-n">18.3</span>P-hacking and reproducible research</a><div class="bk-toc-onpage"><p>On this page</p><a href="#too-many-paths">Too many paths</a><a href="#the-drawer">The drawer</a><a href="#two-kinds-of-check">Two kinds of check</a><a href="#what-helps">What helps</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="bayesian-inference"><a href="bayesian-inference.html"><span class="bk-toc-n">18.4</span>Bayesian statistics</a></li><li data-toc-t="equivalence-interim"><a href="equivalence-interim.html"><span class="bk-toc-n">18.5</span>Noninferiority, equivalence and stopping a trial early</a></li><li data-toc-t="meta-analysis"><a href="meta-analysis.html"><span class="bk-toc-n">18.6</span>Meta-analysis and forest plots</a></li><li data-toc-t="reading-research-papers"><a href="reading-research-papers.html"><span class="bk-toc-n">18.7</span>Reading and reporting results in a paper</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A student measures the sleep of 60 people who drink cherry juice or water. The hours of sleep do not differ. But the time to fall asleep? No. The number of times awake? No. In people over 30? No. In women over 30? p = 0.04! The poster says: "Cherry juice helps women over 30 sleep." What is wrong here, if each number is correct?</p>
+
+<h2 id="too-many-paths">Too many paths</h2>
+<p>A <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> answers this question: how often would <i>this analysis</i> give a result so extreme, if there were no effect? It assumes one analysis, chosen in advance. If you would have reported any of ten results, the right question is how often <i>at least one of ten</i> would come out. From <a class="gl" href="../notes/multiple-testing.html" data-c="multiple-testing-problem">Multiple testing</a> you know that this is far more often than 5%.</p>
+<p><b><span class="gl" tabindex="0" data-c="p-hacking">p-hacking</span></b> means trying different analyses until one is significant, and then reporting that one as if it had been the plan. It has many forms:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>What people do</th><th>Why it misleads</th></tr></thead>
+<tbody>
+<tr><th>Measure many outcomes, report one</th><td>Each outcome is a new chance for a false alarm. Leaving the others out is <b><span class="gl" tabindex="0" data-c="selective-reporting">selective reporting</span></b>.</td></tr>
+<tr><th>Look at p, add units, look again</th><td>This is <b><span class="gl" tabindex="0" data-c="optional-stopping">optional stopping</span></b>. With four looks, about 12% false alarms, not 5%.</td></tr>
+<tr><th>Remove "outliers" after seeing p</th><td>The ones removed tend to be those that hurt.</td></tr>
+<tr><th>Split into subgroups</th><td>Some group will look special by chance.</td></tr>
+<tr><th>Change the hypothesis to fit</th><td><b><span class="gl" tabindex="0" data-c="harking">HARKing</span></b>: hypothesizing after the results are known.</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: count the paths.</b> The student had 4 sleep outcomes, 2 ways to treat people who slept badly in the first night (keep them or not), and 3 groups (all, over 30, women over 30). Suppose that cherry juice does nothing. How many false alarms should we expect if all analyses are run?</p>
+<p><b>1. Number of analyses.</b> <math class="bst-m"><semantics><mrow><mn>4</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">4 \times 2 \times 3 = 24</annotation></semantics></math>.</p>
+<p><b>2. Expected false alarms.</b> <math class="bst-m"><semantics><mrow><mn>24</mn><mo>×</mo><mn>0.05</mn><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">24 \times 0.05 = 1.2</annotation></semantics></math>.</p>
+<p><b>3. Read it.</b> Finding one p-value below 0.05 is just what "no effect" predicts. The 24 results are linked, so the chance of at least one is hard to work out, but the expected number is 1.2 all the same.</p>
+</div>
+<p>Most of this is not fraud. Each choice looks sensible when you make it. The trouble is that you make it after you have seen where it leads.</p>
+
+<h2 id="the-drawer">The drawer</h2>
+<p>Selection goes on after the study is finished. Significant results are written up and accepted more often. The others stay in a drawer. This is <b><span class="gl" tabindex="0" data-c="publication-bias">publication bias</span></b>, and it does something odd to the size of effects.</p>
+<div class="worked">
+<p><b>Worked problem: the filter.</b> Ear drops shorten an earache by 2.0 days in truth. Many small clinics test them, and each study has a <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a> of 1.5 days. What do the significant studies report?</p>
+<p><b>1. Cutoff.</b> A two-sided z-test at α = 0.05 needs an <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> of at least <math class="bst-m"><semantics><mrow><mn>1.96</mn><mo>×</mo><mn>1.5</mn><mo>=</mo><mn>2.94</mn></mrow><annotation encoding="application/x-tex">1.96 \times 1.5 = 2.94</annotation></semantics></math> days.</p>
+<p><b>2. Compare.</b> The true effect is 2.0. A clinic that happens to find exactly the truth has a result that is not significant.</p>
+<p><b>3. Read it.</b> Each significant study in favor of the drops claims 2.94 days or more, at least 47% too much. If just these are published, no amount of careful reading will reveal the 2.0.</p>
+</div>
+<figure id="fig-filter"  class="bst-figure"><div class="bst-figimg" data-fig="phacking-significance-filter"><img src="../figures/phacking-significance-filter.svg" alt="Sixty small studies of a true effect of 1.2 standard errors, each drawn as a dot at its estimate. Most fall below the cutoff of 1.96 and are drawn hollow. The filled dots to the right of the cutoff are significant. If just these are published, their mean is 2.5, about twice the true effect." width="640" height="490" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Each dot is one study. The studies were honest. The filter was not. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>That is why a first, small, exciting study is so often followed by smaller effects. In 2015 a large team published repeats of 100 studies from three psychology journals. 97% of the original studies had been significant. Of the repeats, 36% were. (Source: Open Science Collaboration, Science, 2015.) Not each of the others was a false alarm: a repeat can miss a real effect too.</p>
+
+<h2 id="two-kinds-of-check">Two kinds of check</h2>
+<ul>
+<li><b>Same data, same steps.</b> Can someone else get your numbers? This is what <b><span class="gl" tabindex="0" data-c="reproducible-research">reproducible research</span></b> asks for. It needs the raw data, a list of what the columns mean, and a script with each step.</li>
+<li><b>New data.</b> Does the finding hold when someone does the study again? That is a <b><span class="gl" tabindex="0" data-c="replication-study">replication study</span></b>.</li>
+</ul>
+<p>Some fields swap the two words, so check which one an author means. An analysis can be reproducible and still wrong: the same mistake gives the same number twice.</p>
+
+<h2 id="what-helps">What helps</h2>
+<ul>
+<li><b><span class="gl" tabindex="0" data-c="preregistration">Preregistration</span>.</b> Put the hypothesis, the <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> size, the main outcome and the <a class="gl" href="../notes/choosing-a-test.html" data-c="statistical-analysis-plan">analysis plan</a> in a public record with a date, before you collect data. For <a class="gl" href="../notes/clinical-trials-ethics.html" data-c="randomized-controlled-trial">clinical trials</a>, many medical journals have asked for this since 2005.</li>
+<li><b>Label the rest as exploratory.</b> You may still look around. Say that you did, and treat what you find as an idea for the next study.</li>
+<li><b>Report it all.</b> Name all outcomes, all exclusions and all groups, with estimates and intervals.</li>
+<li><b>Keep the raw data untouched.</b> Make changes in a script, not by hand in the table. Then each step can be seen and undone.</li>
+<li><b>Share data and code</b>, as far as the privacy of the people in the study allows.</li>
+<li><b>Plan enough units.</b> Studies with high power miss less and overstate less.</li>
+</ul>
+<p>As a reader, ask four questions. How many outcomes were measured? Was there a plan with a date? Is the p-value just under 0.05 in a small study? Has anyone repeated it?</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Calling exploring bad.</b> Looking around is how ideas start. Testing an idea on the data that gave it to you is the mistake.</li>
+<li><b>Thinking that a preregistered study must be right.</b> It can still have a poor design.</li>
+<li><b>Reading "failed to <a class="gl" href="../notes/randomization-replication.html" data-c="replication">replicate</a>" as "proved false".</b> Compare the two estimates and their intervals.</li>
+<li><b>Fixing it with a smaller α alone.</b> With enough paths, 0.01 can be reached too.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:p-hacking-reproducibility">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="software-output.html"><span>&larr; Previous topic</span><b>Reading software output</b></a><a class="tb-chapter-link next" href="bayesian-inference.html"><span>Next topic &rarr;</span><b>Bayesian statistics</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/p-hacking-reproducibility.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:p-hacking-reproducibility">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

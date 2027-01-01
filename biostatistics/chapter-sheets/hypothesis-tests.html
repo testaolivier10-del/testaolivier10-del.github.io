@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 8 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of hypothesis testing: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/hypothesis-tests.html">
+<meta property="og:title" content="Chapter 8 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of hypothesis testing: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/hypothesis-tests.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/hypothesis-tests.html#sheet",
+      "name": "Hypothesis testing summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/hypothesis-tests.html",
+      "description": "A one-page printable summary of hypothesis testing: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hypothesis testing",
+          "item": "https://levlprep.com/biostatistics/chapters/hypothesis-tests.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/hypothesis-tests.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="hypothesis-tests">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/hypothesis-tests.html">Hypothesis testing</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 8</p>
+    <h1>Hypothesis testing: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/hypothesis-tests.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-null-alternative"><h2 id="s-null-alternative"><span>8.1</span> Null and alternative hypotheses, one-sided and two-sided</h2>
+      <p>A hypothesis test compares data with one exact claim. The null hypothesis gives a parameter an exact value, usually no effect, and the alternative says that the claim is wrong, on one side or on either. Both are about populations and both are written before the data come in.</p>
+      <ul><li>The null hypothesis <i>H</i><sub>0</sub> is exact: a parameter <b>equals</b> the null value.</li><li>The alternative <i>H</i><sub>A</sub> says that it is different, larger or smaller. You will also see <i>H</i><sub>a</sub> and <i>H</i><sub>1</sub>.</li><li>No effect is 0 for a difference and 1 for a ratio.</li><li>Use a two-sided test unless the question itself has one direction.</li></ul>
+      <p class="bst-sheet-chain">it can be turned into a claim about a parameter <span aria-hidden="true">&rarr;</span> you can work out what samples should look like if it is true <span aria-hidden="true">&rarr;</span> the alternative is one-sided or two-sided <span aria-hidden="true">&rarr;</span> the data cannot choose the question</p>
+      <dl class="bst-sheet-terms"><div><dt>hypothesis test</dt><dd>A method that asks how well sample data fit one exact claim about a population.</dd></div><div><dt>null hypothesis</dt><dd>The exact claim that a test puts on trial, usually no effect, no difference or no change. Written &lt;i&gt;H&lt;/i&gt;&lt;sub&gt;0&lt;/sub&gt;.</dd></div><div><dt>alternative hypothesis</dt><dd>The claim that the null hypothesis is wrong, in one direction or in either. Written &lt;i&gt;H&lt;/i&gt;&lt;sub&gt;A&lt;/sub&gt;, &lt;i&gt;H&lt;/i&gt;&lt;sub&gt;a&lt;/sub&gt; or &lt;i&gt;H&lt;/i&gt;&lt;sub&gt;1&lt;/sub&gt;.</dd></div><div><dt>null value</dt><dd>The number that the null hypothesis gives to the parameter, such as 0 for a difference or 1 for a ratio.</dd></div><div><dt>two-sided test</dt><dd>A test whose alternative allows the parameter to be above or below the null value.</dd></div><div><dt>one-sided test</dt><dd>A test whose alternative names one direction, chosen before the data are seen.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-p-value-meaning"><h2 id="s-p-value-meaning"><span>8.2</span> What a p-value is</h2>
+      <p>A p-value is the probability, worked out as if the null hypothesis were true, of a result at least as extreme as yours. Find it by adding up the matching part of the null distribution, on one side or on both. Small values are evidence against the null hypothesis. Large values mean that the data fit it, not that it is true.</p>
+      <ul><li>The p-value is a chance for <b>data</b>, worked out as if the null hypothesis were true.</li><li>"At least as extreme" means one tail or two. The alternative decides.</li><li>Small p-value: the data do not fit the null hypothesis well. Large p-value: they fit it, and may fit other values too.</li><li>A result farther from the null value, or more data behind the same result, makes the p-value smaller.</li></ul>
+      <p class="bst-sheet-chain">you know how the statistic would vary by chance <span aria-hidden="true">&rarr;</span> you see how far out it lies <span aria-hidden="true">&rarr;</span> the total chance is the p-value <span aria-hidden="true">&rarr;</span> the data are hard to square with the null hypothesis</p>
+      <dl class="bst-sheet-terms"><div><dt>p-value</dt><dd>The probability, worked out as if the null hypothesis were true, of a result at least as extreme as the one observed.</dd></div><div><dt>null distribution</dt><dd>The sampling distribution that a statistic would have if the null hypothesis were true.</dd></div><div><dt>at least as extreme</dt><dd>As far from what the null hypothesis predicts as the observed result, or farther, on the side or sides that the alternative names.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-significance-critical-values"><h2 id="s-significance-critical-values"><span>8.3</span> Significance levels and critical values</h2>
+      <p>A significance level is a cutoff for the p-value, chosen before the data. At or below it, you reject the null hypothesis and call the result statistically significant. Above it, you fail to reject. Comparing the test statistic with a critical value gives the same decision.</p>
+      <ul><li>Test statistic for a mean with known σ: <math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow><mrow><mi>σ</mi><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}</annotation></semantics></math>.</li><li>Critical values of <i>z</i> at the 0.05 level: 1.96 for two sides, 1.645 for one.</li><li>The two routes agree: p-value against α, or test statistic against critical value.</li><li>Say "fail to reject", not "accept". Report the exact p-value.</li></ul>
+      <p class="bst-sheet-chain">it is clear in advance what counts as unusual enough <span aria-hidden="true">&rarr;</span> you know how many standard errors they lie from the null value <span aria-hidden="true">&rarr;</span> the p-value is below α <span aria-hidden="true">&rarr;</span> you reject the null hypothesis</p>
+      <dl class="bst-sheet-terms"><div><dt>significance level</dt><dd>The cutoff for the p-value, chosen before the data are seen. Written α (alpha), often 0.05.</dd></div><div><dt>reject the null hypothesis</dt><dd>The decision when the p-value is at or below the significance level: the data are too hard to square with the null hypothesis. Otherwise you fail to reject it.</dd></div><div><dt>statistically significant</dt><dd>Having a p-value at or below the chosen significance level. It does not mean large or important.</dd></div><div><dt>test statistic</dt><dd>One number that says how far the data lie from what the null hypothesis predicts, often in standard errors.</dd></div><div><dt>z-test for a mean</dt><dd>A test of a population mean that is used when the population standard deviation is known.</dd></div><div><dt>critical value</dt><dd>The value of a test statistic at which the decision changes, such as 1.96 for a two-sided z-test at the 0.05 level.</dd></div><div><dt>rejection region</dt><dd>All the values of a test statistic, or of a sample mean, that lead you to reject the null hypothesis.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-one-proportion-tests"><h2 id="s-one-proportion-tests"><span>8.4</span> The binomial test and the z-test for a proportion</h2>
+      <p>To test one proportion, compare the sample with a null value. The binomial test adds up exact probabilities and works for any sample size. The z-test counts standard errors, uses the null value in the standard error, and needs enough expected successes and failures. Neither can show what caused a difference.</p>
+      <ul><li>Binomial test: exact, any sample size.</li><li>z-test: <math class="bst-m"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><msqrt><mrow><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>/</mo><mi>n</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\hat{p} - p_0}{\sqrt{p_0(1 - p_0)/n}}</annotation></semantics></math>, with the null value in the square root.</li><li>Use the z-test when <math class="bst-m"><semantics><mrow><mi>n</mi><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">np_0</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>n</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n(1 - p_0)</annotation></semantics></math> are both at least 10. Some classes use 5.</li><li>Both need independent trials.</li></ul>
+      <p class="bst-sheet-chain">the count follows a known binomial distribution <span aria-hidden="true">&rarr;</span> you have the exact p-value of the binomial test <span aria-hidden="true">&rarr;</span> the binomial distribution looks normal, and a z-test gives nearly the same answer <span aria-hidden="true">&rarr;</span> the curve fits badly, so stay with the exact test</p>
+      <dl class="bst-sheet-terms"><div><dt>binomial test</dt><dd>An exact test of one proportion. Its p-value adds up binomial probabilities worked out with the null value, so it works for any sample size.</dd></div><div><dt>z-test for a proportion</dt><dd>An approximate test of one proportion that uses the normal curve. It needs a sample large enough for its expected counts.</dd></div><div><dt>null standard error</dt><dd>The standard error of a sample proportion worked out with the null value: √(p₀(1 − p₀)/n).</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-type-i-type-ii"><h2 id="s-type-i-type-ii"><span>8.5</span> Type I and Type II errors</h2>
+      <p>A test can go wrong in two ways. A Type I error rejects a true null hypothesis, and a Type II error misses a real effect. You set the first rate by choosing α. The second, β, depends on α, the size of the effect, the scatter and the amount of data. Which mistake costs more depends on the study.</p>
+      <ul><li>Type I: reject a true null hypothesis. Its rate is α, which you choose.</li><li>Type II: fail to reject a false null hypothesis. Its rate is β, which depends on the true effect and on the data.</li><li>For the same data, lowering α raises β. More data lowers β and leaves α alone.</li><li>After a decision, one kind of error is possible, not both.</li></ul>
+      <p class="bst-sheet-chain">now and then a sample points the wrong way <span aria-hidden="true">&rarr;</span> the test rejects: a Type I error <span aria-hidden="true">&rarr;</span> the test does not reject: a Type II error <span aria-hidden="true">&rarr;</span> false alarms become rarer and misses more common</p>
+      <dl class="bst-sheet-terms"><div><dt>Type I error</dt><dd>Rejecting a null hypothesis that is true: a false alarm.</dd></div><div><dt>Type II error</dt><dd>Failing to reject a null hypothesis that is false: a miss.</dd></div><div><dt>Type I error rate</dt><dd>The chance of a Type I error when the null hypothesis is true. For a test at level α it is α, or a little less for some exact tests.</dd></div><div><dt>Type II error rate</dt><dd>The chance of a Type II error when the null hypothesis is false by a stated amount. Written β (beta).</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-statistical-power"><h2 id="s-statistical-power"><span>8.6</span> Statistical power</h2>
+      <p>Statistical power is the chance that a study finds an effect of a stated size, if it is there. Find the cutoff under the null hypothesis, then the area beyond it under the true value. Power grows with the effect, the sample size and the precision, and with a larger α. A study with low power says little when it finds nothing.</p>
+      <ul><li>Power is the chance of rejecting when a stated effect is real.</li><li>Two steps: find the cutoff with the <b>null</b> value, then find the area beyond it with the <b>true</b> value.</li><li>Power rises with a larger effect, more data, less scatter and a larger α.</li><li>Many plans aim for 0.80 or 0.90.</li></ul>
+      <p class="bst-sheet-chain">the standard error shrinks <span aria-hidden="true">&rarr;</span> they overlap less <span aria-hidden="true">&rarr;</span> β falls <span aria-hidden="true">&rarr;</span> a real effect is found more often</p>
+      <dl class="bst-sheet-terms"><div><dt>statistical power</dt><dd>The chance that a test rejects the null hypothesis when there is a true effect of a stated size. It equals 1 − β.</dd></div><div><dt>underpowered study</dt><dd>A study with too little data to have a good chance of finding the effect it is looking for.</dd></div><div><dt>power curve</dt><dd>A graph of statistical power against the size of the true effect or against the sample size.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-tests-match-intervals"><h2 id="s-tests-match-intervals"><span>8.7</span> How tests and confidence intervals agree</h2>
+      <p>A two-sided test at level α and a confidence interval at level 1 − α carry the same decision. The interval holds every null value that the test would not reject. So you can read a test off an interval, and you also see how large the effect could be. Check 0 for differences and 1 for ratios.</p>
+      <ul><li>Outside the 95% interval: p is below 0.05. Inside: p is above 0.05.</li><li>The null value is 0 for a difference and 1 for a ratio.</li><li>The levels add up to 1: 95% goes with α = 0.05, and 99% with 0.01.</li><li>To compare two groups, use the interval for the difference, not the overlap of two intervals.</li></ul>
+      <p class="bst-sheet-chain">you learn whether it fits the data <span aria-hidden="true">&rarr;</span> they split into those that fit and those that do not <span aria-hidden="true">&rarr;</span> you have the 95% confidence interval <span aria-hidden="true">&rarr;</span> the test rejects it</p>
+      <dl class="bst-sheet-terms"><div><dt>duality of tests and intervals</dt><dd>The rule that a two-sided test at level α rejects a null value exactly when the matching confidence interval leaves it out.</dd></div><div><dt>inverting a test</dt><dd>Building a confidence interval by collecting all the null values that a test would not reject.</dd></div><div><dt>one-sided confidence bound</dt><dd>A confidence interval with one finite end, such as &quot;at least 38.8&quot;. It matches a one-sided test.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-p-value-misreadings"><h2 id="s-p-value-misreadings"><span>8.8</span> What a p-value does not tell you</h2>
+      <p>A p-value does not give the chance that the null hypothesis is true, the size of an effect, its importance, or the chance that a repeat succeeds. A large p-value does not show that there is no effect. Read it together with the estimate, the confidence interval, the design and what was known before.</p>
+      <ul><li>A p-value is about data if the null hypothesis is true. It is not about the null hypothesis if you have the data.</li><li>Small p does not mean a large effect. Large p does not mean no effect.</li><li>The share of false results among significant ones also depends on power and on how many ideas are true.</li><li>Significant in one group and not in another does not show that the groups differ.</li></ul>
+      <p class="bst-sheet-chain">even a 5% false alarm rate gives many false alarms <span aria-hidden="true">&rarr;</span> the true finds are fewer than you expect <span aria-hidden="true">&rarr;</span> far more than 5% of that pile can be false <span aria-hidden="true">&rarr;</span> most of the false alarms drop out</p>
+      <dl class="bst-sheet-terms"><div><dt>transposed conditional</dt><dd>The mistake of swapping a condition and an outcome, such as reading &quot;the chance of these data if the null hypothesis is true&quot; as &quot;the chance that the null hypothesis is true&quot;.</dd></div><div><dt>false positive risk</dt><dd>Among the results that reach significance, the share for which the null hypothesis is true. It depends on α, on power and on how many of the tested ideas are true.</dd></div><div><dt>absence of evidence</dt><dd>Finding no clear sign of an effect. By itself it does not show that there is no effect.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:hypothesis-tests">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of estimating with uncertainty: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/estimation.html">
+<meta property="og:title" content="Chapter 7 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of estimating with uncertainty: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/estimation.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/estimation.html#sheet",
+      "name": "Estimating with uncertainty summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/estimation.html",
+      "description": "A one-page printable summary of estimating with uncertainty: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Estimating with uncertainty",
+          "item": "https://levlprep.com/biostatistics/chapters/estimation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/estimation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="estimation">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/estimation.html">Estimating with uncertainty</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 7</p>
+    <h1>Estimating with uncertainty: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/estimation.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-sampling-distribution-idea"><h2 id="s-sampling-distribution-idea"><span>7.1</span> Sampling distributions</h2>
+      <p>A statistic changes from sample to sample. Its values over all possible samples of one size form the sampling distribution. For random samples, that distribution centers on the parameter, for the mean and for a proportion. It gets narrower as the sample grows. This is why one sample can tell you something about a population, and how much.</p>
+      <ul><li>A sampling distribution is a distribution of a <b>statistic</b>. One dot is one sample.</li><li>For random samples, the sample mean and the sample proportion are unbiased estimators.</li><li>Larger samples do not move the center. They shrink the spread.</li><li>You draw one sample, so you see one dot. Theory tells you about the rest.</li></ul>
+      <p class="bst-sheet-chain">each sample has its own mean <span aria-hidden="true">&rarr;</span> the means form a distribution of their own <span aria-hidden="true">&rarr;</span> this distribution centers on the true mean <span aria-hidden="true">&rarr;</span> extremes cancel better, and the distribution gets narrower</p>
+      <dl class="bst-sheet-terms"><div><dt>sampling variability</dt><dd>The way a statistic changes from one random sample to the next, because each sample holds different individuals.</dd></div><div><dt>sampling distribution</dt><dd>The distribution of a statistic over all the samples of one size that could be drawn from a population.</dd></div><div><dt>estimator</dt><dd>A rule for turning a sample into an estimate, such as &quot;add the values and divide by n&quot;.</dd></div><div><dt>unbiased estimator</dt><dd>An estimator whose sampling distribution has the parameter as its mean. It misses high and low, but it does not lean to one side.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-standard-error-bars"><h2 id="s-standard-error-bars"><span>7.2</span> Standard error and error bars</h2>
+      <p>The standard error is the standard deviation of a sampling distribution: the typical miss of an estimate. For a mean it is the standard deviation divided by the square root of the sample size. For a proportion it is the square root of p(1 − p)/n. It shrinks slowly as the sample grows. Error bars can show the standard deviation, the standard error or an interval, so the caption has to name them.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">SE = \frac{s}{\sqrt{n}}</annotation></semantics></math> for a mean, and <math class="bst-m"><semantics><mrow><msqrt><mfrac><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}</annotation></semantics></math> for a proportion.</li><li>To halve the standard error, take 4 times the data.</li><li>Standard deviation bars show the individuals. Standard error bars show how well the mean is known.</li><li>Read the caption and the sample size before you compare error bars.</li></ul>
+      <p class="bst-sheet-chain">a sample mean can miss the true mean <span aria-hidden="true">&rarr;</span> their highs and lows partly cancel <span aria-hidden="true">&rarr;</span> the standard error is σ/√ n <span aria-hidden="true">&rarr;</span> you can find the standard error from one sample</p>
+      <dl class="bst-sheet-terms"><div><dt>standard error</dt><dd>The standard deviation of the sampling distribution of a statistic: the typical distance between an estimate and the parameter. For a mean it is σ/√n, estimated by s/√n.</dd></div><div><dt>standard error of a proportion</dt><dd>The typical distance between a sample proportion and the population proportion, √(p(1 − p)/n).</dd></div><div><dt>error bar</dt><dd>A line drawn through a mean or other estimate on a graph. It can show a standard deviation, a standard error or an interval, so the caption has to say which.</dd></div><div><dt>finite population correction</dt><dd>A factor, √((N − n)/(N − 1)), that shrinks the standard error when the sample is a large part of a small population.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-central-limit"><h2 id="s-central-limit"><span>7.3</span> The central limit theorem</h2>
+      <p>The central limit theorem says that means of large random samples are close to normal, whatever the shape of the population. The center is μ and the spread is the standard error. That lets you find probabilities for a mean with a z-score. The same idea lets a normal curve stand in for a binomial distribution when both expected counts are large enough.</p>
+      <ul><li>For a large random sample, the sample mean is close to normal, with mean μ and standard deviation σ/√<i>n</i>.</li><li>If the population is normal, this holds for any sample size.</li><li>"At least 30" is a rough guide. Strong skew needs more.</li><li>A count of successes is close to normal when <i>np</i> and <i>n</i>(1 − <i>p</i>) are both at least 10 (some classes use 5).</li></ul>
+      <p class="bst-sheet-chain">single values often land far out in the long tail <span aria-hidden="true">&rarr;</span> one far value is diluted by the rest <span aria-hidden="true">&rarr;</span> the means pile up in a bell shape <span aria-hidden="true">&rarr;</span> you can use z -scores for means, even with skewed data</p>
+      <dl class="bst-sheet-terms"><div><dt>central limit theorem</dt><dd>The rule that the mean of a large random sample has a sampling distribution close to normal, whatever the shape of the population.</dd></div><div><dt>normal approximation to the binomial</dt><dd>Using a normal curve with mean np and standard deviation √(np(1 − p)) to find binomial probabilities. It works when np and n(1 − p) are both large enough.</dd></div><div><dt>continuity correction</dt><dd>Moving a cutoff by half a unit when a normal curve stands in for whole-number counts.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-confidence-interval-meaning"><h2 id="s-confidence-interval-meaning"><span>7.4</span> What a confidence interval means</h2>
+      <p>A confidence interval gives a range of plausible values for a parameter. Take the point estimate and go a multiplier times the standard error to each side. The confidence level says how often such intervals capture the parameter in the long run. More confidence makes the interval wider, and more data makes it narrower. It describes the parameter, not individuals, and it cannot repair a biased sample.</p>
+      <ul><li>Point estimate ± multiplier × standard error.</li><li>The confidence level is the success rate of the method, over many random samples.</li><li>Say it like this: "We are 95% confident that the mean of [population] is between [low] and [high], with units."</li><li>The interval covers sampling error. It does not cover bias.</li></ul>
+      <p class="bst-sheet-chain">μ lies within 1.96 standard errors of 95% of the sample means <span aria-hidden="true">&rarr;</span> you have an interval that captures μ in 95% of samples <span aria-hidden="true">&rarr;</span> the multiplier grows and the interval gets wider <span aria-hidden="true">&rarr;</span> the standard error shrinks and the interval gets narrower</p>
+      <dl class="bst-sheet-terms"><div><dt>point estimate</dt><dd>A single number used as the best guess for a parameter, such as a sample mean.</dd></div><div><dt>confidence interval</dt><dd>A range of plausible values for a parameter, built from a sample by a method that captures the parameter in a stated share of all samples.</dd></div><div><dt>confidence level</dt><dd>The share of all random samples for which the method gives an interval that contains the parameter, such as 95%.</dd></div><div><dt>margin of error</dt><dd>The distance from the point estimate to each end of a confidence interval: a multiplier times the standard error.</dd></div><div><dt>z-interval for a mean</dt><dd>A confidence interval for a mean when σ is known: the sample mean plus and minus z* times σ/√n.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-t-distribution-interval"><h2 id="s-t-distribution-interval"><span>7.5</span> The t distribution and an interval for a mean</h2>
+      <p>When σ is unknown, put s in its place and use the t distribution with n − 1 degrees of freedom. Its heavier tails give a larger multiplier, which makes the interval honest for small samples. The interval works well for roughly normal data at any size and for skewed data when the sample is large. It does not rescue data with extreme outliers or values that are not independent.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>±</mo><msup><mi>t</mi><mo>∗</mo></msup><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\bar{x} \pm t^* \frac{s}{\sqrt{n}}</annotation></semantics></math> with <math class="bst-m"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math> degrees of freedom.</li><li>Small samples have a larger <i>t</i>*. For large samples it comes close to 1.96.</li><li>Check three things: random, independent, and nearly normal data or a large sample.</li><li>For before and after data, take the differences first and treat them as one sample.</li></ul>
+      <p class="bst-sheet-chain">you put s in its place <span aria-hidden="true">&rarr;</span> some samples look more precise than they are <span aria-hidden="true">&rarr;</span> the t curve has heavier tails than the normal curve <span aria-hidden="true">&rarr;</span> t * is larger than 1.96, most of all in small samples</p>
+      <dl class="bst-sheet-terms"><div><dt>t distribution</dt><dd>A bell-shaped distribution with heavier tails than the normal one. It describes how many estimated standard errors a sample mean lies from the true mean, when s stands in for σ. Its shape depends on the degrees of freedom.</dd></div><div><dt>t multiplier</dt><dd>The number of standard errors to go to each side in a t-interval, written t*. It depends on the confidence level and on the degrees of freedom.</dd></div><div><dt>t-interval for a mean</dt><dd>A confidence interval for a mean when σ is unknown: the sample mean plus and minus t* times s/√n.</dd></div><div><dt>robust method</dt><dd>A method that still works well when its conditions are met only roughly.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-interval-for-proportion"><h2 id="s-interval-for-proportion"><span>7.6</span> A confidence interval for a proportion</h2>
+      <p>To estimate a proportion, take the sample proportion and go z* standard errors to each side. This standard interval needs at least about 10 successes and 10 failures. With smaller counts it is too short and can run below 0, so use the plus four, Wilson or exact interval. If an event never happened in n trials, its rate may still be as high as about 3/n.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo>±</mo><msup><mi>z</mi><mo>∗</mo></msup><msqrt><mfrac><mrow><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>p</mi><mo stretchy="false">&#x005E;</mo></mover><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\hat{p} \pm z^* \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}</annotation></semantics></math>, if there are at least 10 successes and 10 failures.</li><li>For small counts: plus four, Wilson or exact.</li><li>None in <i>n</i>? The true rate is probably below 3/<i>n</i>.</li><li>The size of the population does not matter, unless you sample a large share of it.</li></ul>
+      <p class="bst-sheet-chain">p-hat estimates p <span aria-hidden="true">&rarr;</span> p-hat is close to normal, so p-hat ± 1.96×SE works <span aria-hidden="true">&rarr;</span> the standard interval is too short and misses too often <span aria-hidden="true">&rarr;</span> the success rate comes back to about 95%</p>
+      <dl class="bst-sheet-terms"><div><dt>Wald interval</dt><dd>The standard interval for a proportion: the sample proportion plus and minus z* times √(p̂(1 − p̂)/n). It needs a large sample.</dd></div><div><dt>plus four interval</dt><dd>A 95% interval for a proportion that first adds 2 successes and 2 failures to the data. It works for small samples.</dd></div><div><dt>Wilson interval</dt><dd>An interval for a proportion that puts the unknown p, not p̂, in the standard error. It stays between 0 and 1 and usually works well in small samples.</dd></div><div><dt>exact binomial interval</dt><dd>An interval for a proportion built from binomial probabilities. It never succeeds less often than promised, so it is often a little wide.</dd></div><div><dt>rule of three</dt><dd>If an event did not occur in n independent trials, you can be about 95% confident that its true rate is below 3/n.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-sample-size-precision"><h2 id="s-sample-size-precision"><span>7.7</span> Sample size for a margin of error</h2>
+      <p>To plan a study, turn the margin of error around and solve for n. You need the margin you want, the confidence level, and a planning value for σ or p from a pilot study, an earlier paper or a safe guess. Round up. Half the margin takes four times the sample. Then add people for refusals and dropouts, and multiply by a design effect if the sample comes in clusters.</p>
+      <ul><li>For a mean: <math class="bst-m"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><msup><mi>z</mi><mo>∗</mo></msup><mi>σ</mi></mrow><mi>E</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n = \left(\frac{z^* \sigma}{E}\right)^2</annotation></semantics></math>. For a proportion: <math class="bst-m"><semantics><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><msup><mi>z</mi><mo>∗</mo></msup><mi>E</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n = p(1 - p)\left(\frac{z^*}{E}\right)^2</annotation></semantics></math>.</li><li>Round up to the next whole number.</li><li>No idea about <i>p</i>? Use 0.5.</li><li>Then adjust the plan for people who drop out or refuse, and for clusters.</li></ul>
+      <p class="bst-sheet-chain">the formula fixes the standard error that you need <span aria-hidden="true">&rarr;</span> you need more of them to reach it <span aria-hidden="true">&rarr;</span> the sample grows by a factor of 4 <span aria-hidden="true">&rarr;</span> you invite more than you need</p>
+      <dl class="bst-sheet-terms"><div><dt>required sample size</dt><dd>The smallest number of individuals that gives the margin of error you want, at the confidence level you want.</dd></div><div><dt>planning value</dt><dd>A guess, made before the study, for a number that the sample size formula needs, such as σ or p.</dd></div><div><dt>pilot study</dt><dd>A small first study used to try out the methods and to get planning values.</dd></div><div><dt>design effect</dt><dd>The factor by which a sample has to grow because its members come in clusters of similar individuals.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:estimation">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta-analysis and forest… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Does rolling your legs on a foam roller make them less sore after a hard run? Four trials have asked. Three are significant, and the most precise one is not.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/meta-analysis.html">
+<meta property="og:title" content="Meta-analysis and forest… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Does rolling your legs on a foam roller make them less sore after a hard run? Four trials have asked. Three are significant, and the most precise one is not.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/meta-analysis.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/meta-analysis.html#reading",
+      "name": "Meta-analysis and forest plots",
+      "url": "https://levlprep.com/biostatistics/notes/meta-analysis.html",
+      "description": "Does rolling your legs on a foam roller make them less sore after a hard run? Four trials have asked. Three are significant, and the most precise one is not.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "meta-analysis and forest plots explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Using statistics well",
+          "item": "https://levlprep.com/biostatistics/chapters/evidence-practice.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Meta-analysis and forest plots: notes",
+          "item": "https://levlprep.com/biostatistics/notes/meta-analysis.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="meta-analysis" data-unit="evidence-practice">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/evidence-practice.html">Using statistics well</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Meta-analysis and forest plots: notes</span></nav>
+<p class="issue">Chapter 18 <i></i> Topic 18.6</p>
+<h1 class="deck bk-title" id="r3Title">Meta-analysis <span>and forest plots</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=meta-analysis">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/meta-analysis.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="meta-analysis">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 18 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/survival-analysis.html"><span class="bk-toc-n">17</span>Survival analysis</a>
+    <a class="bk-toc-chap" href="../chapters/evidence-practice.html"><span class="bk-toc-chap-n">18</span><span><b>Using statistics well</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="evidence-practice"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="choosing-a-test"><a href="choosing-a-test.html"><span class="bk-toc-n">18.1</span>Choosing the right statistical test</a></li><li data-toc-t="software-output"><a href="software-output.html"><span class="bk-toc-n">18.2</span>Reading software output</a></li><li data-toc-t="p-hacking-reproducibility"><a href="p-hacking-reproducibility.html"><span class="bk-toc-n">18.3</span>P-hacking and reproducible research</a></li><li data-toc-t="bayesian-inference"><a href="bayesian-inference.html"><span class="bk-toc-n">18.4</span>Bayesian statistics</a></li><li data-toc-t="equivalence-interim"><a href="equivalence-interim.html"><span class="bk-toc-n">18.5</span>Noninferiority, equivalence and stopping a trial early</a></li><li class="current" data-toc-t="meta-analysis"><a href="#main" aria-current="page"><span class="bk-toc-n">18.6</span>Meta-analysis and forest plots</a><div class="bk-toc-onpage"><p>On this page</p><a href="#first-find-the-studies">First find the studies</a><a href="#then-weigh-them">Then weigh them</a><a href="#do-the-studies-agree">Do the studies agree?</a><a href="#which-studies-are-missing">Which studies are missing?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="reading-research-papers"><a href="reading-research-papers.html"><span class="bk-toc-n">18.7</span>Reading and reporting results in a paper</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Does rolling your legs on a foam roller make them less sore after a hard run? Four trials have asked. Three are significant, and the most precise one is not. Does the majority win? No. "Significant or not" is a poor summary of a study. Its <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> and its <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a> say far more, and they can be combined.</p>
+
+<h2 id="first-find-the-studies">First find the studies</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="systematic-review">systematic review</span></b> treats the search like an experiment. The steps are written down, and often registered, before it starts:</p>
+<ol>
+<li>State the question: which people, which treatment, compared with what, which outcome.</li>
+<li>Set the rules for which studies count.</li>
+<li>Search several databases, and look for unpublished results too.</li>
+<li>Let two people choose the studies and copy out the numbers, separately.</li>
+<li>Judge the quality of each study: <a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">random assignment</a>, <a class="gl" href="../notes/controls-blinding.html" data-c="blinding">blinding</a>, dropouts.</li>
+<li>Combine the numbers, if the studies are alike enough.</li>
+</ol>
+<p>The last step is the <b><span class="gl" tabindex="0" data-c="meta-analysis">meta-analysis</span></b>. An ordinary review, by contrast, may cite the studies that the author happens to know or like.</p>
+
+<h2 id="then-weigh-them">Then weigh them</h2>
+<p>A plain mean would treat a trial with 20 runners like one with 200. So each study gets an <b><span class="gl" tabindex="0" data-c="inverse-variance-weight">inverse variance weight</span></b>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>S</mi><msup><mi>E</mi><mn>2</mn></msup></mrow></mfrac><mspace width="2em"></mspace><mtext>combined effect</mtext><mo>=</mo><mfrac><mrow><mtext>sum of </mtext><mi>w</mi><mo>×</mo><mtext>effect</mtext></mrow><mrow><mtext>sum of </mtext><mi>w</mi></mrow></mfrac><mspace width="2em"></mspace><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mtext>sum of </mtext><mi>w</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">w = \frac{1}{SE^2} \qquad \text{combined effect} = \frac{\text{sum of } w \times \text{effect}}{\text{sum of } w} \qquad SE = \frac{1}{\sqrt{\text{sum of } w}}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: combine four trials.</b> Effects are differences in soreness on a scale from 0 to 100, rolling minus no rolling (invented data): −8 (SE 4), −3 (SE 2), −5 (SE 2.5) and −12 (SE 5).</p>
+<p><b>1. Weights.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>16</mn></mfrac><mo>=</mo><mn>0.0625</mn></mrow><annotation encoding="application/x-tex">\frac{1}{16} = 0.0625</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\frac{1}{4} = 0.25</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>6.25</mn></mfrac><mo>=</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">\frac{1}{6.25} = 0.16</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>25</mn></mfrac><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">\frac{1}{25} = 0.04</annotation></semantics></math>. Sum: 0.5125.</p>
+<p><b>2. Weight × effect.</b> −0.50, −0.75, −0.80 and −0.48. Sum: −2.53.</p>
+<p><b>3. Combined effect.</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2.53</mn></mrow><mn>0.5125</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4.9</mn></mrow><annotation encoding="application/x-tex">\frac{-2.53}{0.5125} = -4.9</annotation></semantics></math> points.</p>
+<p><b>4. Standard error.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><msqrt><mn>0.5125</mn></msqrt></mfrac><mo>=</mo><mn>1.40</mn></mrow><annotation encoding="application/x-tex">\frac{1}{\sqrt{0.5125}} = 1.40</annotation></semantics></math>, smaller than the 2 of the best trial.</p>
+<p><b>5. 95% interval.</b> <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4.9</mn><mo>±</mo><mn>1.96</mn><mo>×</mo><mn>1.40</mn></mrow><annotation encoding="application/x-tex">-4.9 \pm 1.96 \times 1.40</annotation></semantics></math>, or −7.7 to −2.2.</p>
+<p><b>6. Read it.</b> Taken together, the trials point to a small drop in soreness. The first trial alone gave −15.8 to −0.2, and the second −6.9 to 0.9.</p>
+</div>
+<figure id="fig-forest"  class="bst-figure"><div class="bst-figimg" data-fig="meta-forest-foam-rolling"><img src="../figures/meta-forest-foam-rolling.svg" alt="Forest plot of four trials of foam rolling. Each trial is a square on a horizontal interval. Trial 2, at minus 3, has the largest square and 49 percent of the weight. The other weights are 12, 31 and 8 percent. A diamond at the bottom shows the combined effect, minus 4.9 with an interval from minus 7.7 to minus 2.2, which does not touch the line at 0." width="640" height="499" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The four trials as a forest plot. The dashed line marks the combined effect. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In a <b>forest plot</b>, each study is a square with its <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a>. The size of the square shows the weight. The diamond is the combined effect, and its left and right tips are the ends of the interval. The vertical line is "no effect": 0 for differences, 1 for ratios. <a class="gl" href="../notes/risk-ratio-difference.html" data-c="risk-ratio">Risk ratios</a> and <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">odds ratios</a> are combined as logs and then turned back.</p>
+
+<h2 id="do-the-studies-agree">Do the studies agree?</h2>
+<p>The calculation above is a <b>common-effect</b> model, also called fixed-effect. It assumes that all trials estimate the same true effect and differ by chance. Often that is doubtful, because people, doses and methods differ. Differences beyond chance are called <b><span class="gl" tabindex="0" data-c="between-study-heterogeneity">heterogeneity</span></b>.</p>
+<p>Q measures it: the sum of <math class="bst-m"><semantics><mrow><mi>w</mi><mo>×</mo><mo stretchy="false">(</mo><mtext>effect</mtext><mo>−</mo><mtext>combined effect</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">w \times (\text{effect} - \text{combined effect})^2</annotation></semantics></math>. If chance is the only cause, Q lies near its <a class="gl" href="../notes/standard-deviation-variance.html" data-c="degrees-of-freedom">degrees of freedom</a>, the number of studies minus 1. From Q you get</p>
+<p><math class="bst-m" display="block"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>Q</mi><mo>−</mo><mi>d</mi><mi>f</mi></mrow><mi>Q</mi></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">I^2 = \frac{Q - df}{Q} \times 100\%</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: chance or more?</b> For the four trials, Q = 3.5. For a review of nine trials of another treatment, Q = 27. Compare.</p>
+<p><b>1. Rolling.</b> df = 3, so <math class="bst-m"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>3.5</mn><mo>−</mo><mn>3</mn></mrow><mn>3.5</mn></mfrac><mo>=</mo><mn>14</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">I^2 = \frac{3.5 - 3}{3.5} = 14\%</annotation></semantics></math>. Chance explains nearly all of the differences.</p>
+<p><b>2. The other review.</b> df = 8, so <math class="bst-m"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>27</mn><mo>−</mo><mn>8</mn></mrow><mn>27</mn></mfrac><mo>=</mo><mn>70</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">I^2 = \frac{27 - 8}{27} = 70\%</annotation></semantics></math>. Most of the variation is more than chance.</p>
+<p><b>3. What to do.</b> In the second case, one common effect is hard to believe. Use <a class="gl" href="../notes/nested-random-effects.html" data-c="random-effect">random effects</a>, and ask why the trials differ.</p>
+</div>
+<p>If Q is smaller than df, <math class="bst-m"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I^2</annotation></semantics></math> is set to 0%. As a rough guide, up to 40% may not matter much, and above 75% is a lot. With few studies, <math class="bst-m"><semantics><mrow><msup><mi>I</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I^2</annotation></semantics></math> is itself very uncertain, so do not treat these numbers as strict cutoffs.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Common effect</th><th>Random effects</th></tr></thead>
+<tbody>
+<tr><th>Assumes</th><td>one true effect</td><td>true effects that vary around a mean</td></tr>
+<tr><th>Estimates</th><td>that effect</td><td>the mean of the effects</td></tr>
+<tr><th>Weights</th><td>1/SE²</td><td>more equal, so small studies count more</td></tr>
+<tr><th>Interval</th><td>narrower</td><td>wider, if the studies differ</td></tr>
+</tbody>
+</table></div>
+<p>Choose the model from what you know about the studies, not by which result looks better.</p>
+
+<h2 id="which-studies-are-missing">Which studies are missing?</h2>
+<p>Plot each effect against its standard error, with the precise studies at the top. Small studies scatter more, so the points form an upside-down funnel. If <a class="gl" href="../notes/p-hacking-reproducibility.html" data-c="publication-bias">publication bias</a> has removed small studies with weak results, a lower corner is empty and the combined effect is too large.</p>
+<figure id="fig-funnel"  class="bst-figure"><div class="bst-figimg" data-fig="meta-funnel-two"><img src="../figures/meta-funnel-two.svg" alt="Two funnel plots of effect against standard error, large studies at the top. In the left one the points fill both sides of the funnel evenly around 0.2. In the right one the lower left corner is empty, because small studies with weak or negative effects are missing." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The same studies twice. On the right, small ones with weak results are missing. The dashed lines show where 95% of studies should fall. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A lopsided <b><span class="gl" tabindex="0" data-c="funnel-plot">funnel plot</span></b> can have other causes. Small trials may have treated sicker people, for example. And with just a few studies, the plot shows little.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Counting votes.</b> "Three of five were significant" ignores size and <a class="gl" href="../notes/sampling-bias-error.html" data-c="precision">precision</a>.</li>
+<li><b>Weighting by SE.</b> The weight is one over its square.</li>
+<li><b>Averaging apples and bricks.</b> A mean over very different treatments answers no question.</li>
+<li><b>Trusting the diamond blindly.</b> Biased studies give a biased diamond.</li>
+<li><b>Reading the line at 1 as 0</b>, or the other way round. Check if the plot shows ratios or differences.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:meta-analysis">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="equivalence-interim.html"><span>&larr; Previous topic</span><b>Noninferiority, equivalence and stopping a trial early</b></a><a class="tb-chapter-link next" href="reading-research-papers.html"><span>Next topic &rarr;</span><b>Reading and reporting results in a paper</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/meta-analysis.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:meta-analysis">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>
