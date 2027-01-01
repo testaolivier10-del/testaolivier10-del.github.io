@@ -969,6 +969,7 @@
     var L = Object.assign({ play: 'Play', pause: 'Pause', again: 'Play again', next: 'Next step', rest: 'To the end' }, o.labels || {});
     var b = el('button', 'tk2-play'); b.type = 'button';
     var raf = 0, last = 0, on = false, rate = 1, holdLeft = 0, held = null;
+    var cur = null, seen = null;   // where the player is, and what the tool made of it: a tool that rounds in set() (whole terms, whole ages) would throw each small step away
     function stops(){ return (o.stops ? o.stops() : []).filter(function(x){ return x != null && x > o.min && x < o.max; }).sort(function(a, c){ return a - c; }); }
     function speedAt(v){ return typeof o.speed === 'function' ? o.speed(v) : o.speed; }
     function paint(){
@@ -981,11 +982,11 @@
       if(!on) return;
       var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
       if(holdLeft > 0){ holdLeft -= dt * rate; raf = requestAnimationFrame(frame); return; }
-      var v0 = o.get(), v = Math.min(o.max, v0 + dt * speedAt(v0) * rate);
+      var g = o.get(), v0 = cur != null && g === seen ? cur : g, v = Math.min(o.max, v0 + dt * speedAt(v0) * rate);
       // a step on the way: stop there and hold it (o.hold seconds), so it can be watched and read
       var st = stops().filter(function(x){ return x > v0 + 1e-6 && x <= v && x !== held; })[0];
       if(st != null){ v = st; held = st; holdLeft = o.hold || 0; if(o.onHold) o.onHold(st); }
-      o.set(v);
+      o.set(v); cur = v; seen = o.get();
       if(v >= o.max){ stop(); if(o.onEnd) o.onEnd(); return; }
       raf = requestAnimationFrame(frame);
     }
@@ -998,7 +999,7 @@
         o.set(nx != null ? nx : o.max); if(nx != null && o.onHold) o.onHold(nx);
         paint(); if(nx == null && o.onEnd) o.onEnd(); return;
       }
-      on = true; last = 0; holdLeft = 0; paint(); raf = requestAnimationFrame(frame);
+      on = true; last = 0; holdLeft = 0; cur = null; paint(); raf = requestAnimationFrame(frame);
       if(o.onStart) o.onStart();
     }
     function stop(){ on = false; cancelAnimationFrame(raf); paint(); }
