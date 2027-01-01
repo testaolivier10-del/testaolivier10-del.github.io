@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bayesian statistics — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A physiotherapist tries a stretching routine for stiff necks. From earlier routines, about half of the patients improve. Now 16 of 20 do.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/bayesian-inference.html">
+<meta property="og:title" content="Bayesian statistics — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A physiotherapist tries a stretching routine for stiff necks. From earlier routines, about half of the patients improve. Now 16 of 20 do.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/bayesian-inference.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/bayesian-inference.html#reading",
+      "name": "Bayesian statistics",
+      "url": "https://levlprep.com/biostatistics/notes/bayesian-inference.html",
+      "description": "A physiotherapist tries a stretching routine for stiff necks. From earlier routines, about half of the patients improve. Now 16 of 20 do.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "bayesian statistics explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Using statistics well",
+          "item": "https://levlprep.com/biostatistics/chapters/evidence-practice.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Bayesian statistics: notes",
+          "item": "https://levlprep.com/biostatistics/notes/bayesian-inference.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="bayesian-inference" data-unit="evidence-practice">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/evidence-practice.html">Using statistics well</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Bayesian statistics: notes</span></nav>
+<p class="issue">Chapter 18 <i></i> Topic 18.4</p>
+<h1 class="deck bk-title" id="r3Title">Bayesian <span>statistics</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=bayesian-inference">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/bayesian-inference.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="bayesian-inference">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 18 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/survival-analysis.html"><span class="bk-toc-n">17</span>Survival analysis</a>
+    <a class="bk-toc-chap" href="../chapters/evidence-practice.html"><span class="bk-toc-chap-n">18</span><span><b>Using statistics well</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="evidence-practice"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="choosing-a-test"><a href="choosing-a-test.html"><span class="bk-toc-n">18.1</span>Choosing the right statistical test</a></li><li data-toc-t="software-output"><a href="software-output.html"><span class="bk-toc-n">18.2</span>Reading software output</a></li><li data-toc-t="p-hacking-reproducibility"><a href="p-hacking-reproducibility.html"><span class="bk-toc-n">18.3</span>P-hacking and reproducible research</a></li><li class="current" data-toc-t="bayesian-inference"><a href="#main" aria-current="page"><span class="bk-toc-n">18.4</span>Bayesian statistics</a><div class="bk-toc-onpage"><p>On this page</p><a href="#two-meanings-of-probability">Two meanings of probability</a><a href="#bayes-theorem-for-a-parameter">Bayes' theorem for a parameter</a><a href="#all-shares-at-once-the-beta">All shares at once: the beta distribution</a><a href="#when-does-the-prior-matter">When does the prior matter?</a><a href="#the-bayes-factor">The Bayes factor</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="equivalence-interim"><a href="equivalence-interim.html"><span class="bk-toc-n">18.5</span>Noninferiority, equivalence and stopping a trial early</a></li><li data-toc-t="meta-analysis"><a href="meta-analysis.html"><span class="bk-toc-n">18.6</span>Meta-analysis and forest plots</a></li><li data-toc-t="reading-research-papers"><a href="reading-research-papers.html"><span class="bk-toc-n">18.7</span>Reading and reporting results in a paper</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A physiotherapist tries a stretching routine for stiff necks. From earlier routines, about half of the patients improve. Now 16 of 20 do. Is the true share 0.80? The therapist doubts it: "I have never seen a routine that good." A <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a> has no place for this remark. <b><span class="gl" tabindex="0" data-c="bayesian-statistics">Bayesian statistics</span></b> does.</p>
+
+<h2 id="two-meanings-of-probability">Two meanings of probability</h2>
+<p>All tests and intervals so far were <b><span class="gl" tabindex="0" data-c="frequentist-statistics">frequentist</span></b>. The <a class="gl" href="../notes/populations-parameters.html" data-c="parameter">parameter</a> is a fixed, unknown number, and a <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> says how often something would happen over many samples. So a <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> is a chance for data, never for a hypothesis.</p>
+<p>In Bayesian statistics, probability also describes how sure we are. A parameter can then have a <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a>, and "the share is above 0.5 with a probability of 0.99" is a proper sentence.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Frequentist</th><th>Bayesian</th></tr></thead>
+<tbody>
+<tr><th>Probability is about</th><td>repeated samples</td><td>what we know</td></tr>
+<tr><th>Needs a prior</th><td>no</td><td>yes</td></tr>
+<tr><th>Interval</th><td>confidence interval: the method covers the truth in 95% of samples</td><td><span class="gl" tabindex="0" data-c="credible-interval">credible interval</span>: the parameter lies inside with a probability of 95%</td></tr>
+<tr><th>Evidence against a hypothesis</th><td>p-value</td><td><a class="gl" href="../notes/bayes-rule-events.html" data-c="posterior-probability">posterior probability</a>, or <span class="gl" tabindex="0" data-c="bayes-factor">Bayes factor</span></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="bayes-theorem-for-a-parameter">Bayes' theorem for a parameter</h2>
+<p>You know the rule for events. For a parameter it reads:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>posterior</mtext><mo>=</mo><mfrac><mrow><mtext>prior</mtext><mo>×</mo><mtext>likelihood</mtext></mrow><mtext>sum over all values</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{posterior} = \frac{\text{prior} \times \text{likelihood}}{\text{sum over all values}}</annotation></semantics></math></p>
+<p>Multiply for each possible value, then divide by the sum, so that the total is 1. The <b><span class="gl" tabindex="0" data-c="prior-distribution">prior distribution</span></b> says how plausible each value was before. The likelihood says how well each value predicted the data. The <b><span class="gl" tabindex="0" data-c="posterior-distribution">posterior distribution</span></b> is what you believe after.</p>
+<div class="worked">
+<p><b>Worked problem: three possible shares.</b> To keep it simple, allow three values for the share of patients who improve: 0.5, 0.7 and 0.9, with <a class="gl" href="../notes/bayes-rule-events.html" data-c="prior-probability">prior probabilities</a> 0.5, 0.4 and 0.1. In a first group, 4 of 5 improve. Update.</p>
+<p><b>1. Likelihoods</b> (binomial, 4 of 5): <math class="bst-m"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>0.5</mn><mn>4</mn></msup><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.156</mn></mrow><annotation encoding="application/x-tex">5 \times 0.5^4 \times 0.5 = 0.156</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>0.7</mn><mn>4</mn></msup><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>0.360</mn></mrow><annotation encoding="application/x-tex">5 \times 0.7^4 \times 0.3 = 0.360</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mn>5</mn><mo>×</mo><msup><mn>0.9</mn><mn>4</mn></msup><mo>×</mo><mn>0.1</mn><mo>=</mo><mn>0.328</mn></mrow><annotation encoding="application/x-tex">5 \times 0.9^4 \times 0.1 = 0.328</annotation></semantics></math>.</p>
+<p><b>2. Prior × likelihood:</b> 0.078, 0.144 and 0.033.</p>
+<p><b>3. Sum:</b> 0.255.</p>
+<p><b>4. Divide:</b> 0.31, 0.56 and 0.13. These are the posterior probabilities, and they add up to 1.</p>
+<p><b>5. Read it.</b> 0.7 is now the most plausible of the three. 0.9 predicted the data almost as well, but it started low.</p>
+</div>
+
+<h2 id="all-shares-at-once-the-beta">All shares at once: the beta distribution</h2>
+<p>A share can be any number from 0 to 1, so the prior should be a curve. The <b><span class="gl" tabindex="0" data-c="beta-distribution">beta distribution</span></b> is made for this. Think of Beta(<i>a</i>, <i>b</i>) as knowledge worth <i>a</i> successes and <i>b</i> failures. Beta(1, 1) is a <b><span class="gl" tabindex="0" data-c="flat-prior">flat prior</span></b>: all shares are equally plausible. The update is just adding:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>Beta</mtext><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo><mspace width="0.2778em"></mspace><mo>→</mo><mspace width="0.2778em"></mspace><mtext>Beta</mtext><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mtext>successes</mtext><mo>,</mo><mspace width="0.2778em"></mspace><mi>b</mi><mo>+</mo><mtext>failures</mtext><mo stretchy="false">)</mo><mspace width="2em"></mspace><mtext>mean</mtext><mo>=</mo><mfrac><mi>a</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Beta}(a, b) \;\rightarrow\; \text{Beta}(a + \text{successes}, \; b + \text{failures}) \qquad \text{mean} = \frac{a}{a + b}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: the stretching routine.</b> The therapist's prior is Beta(5, 5): about one half, but far from sure. 16 of 20 patients improve.</p>
+<p><b>1. Add.</b> <math class="bst-m"><semantics><mrow><mn>5</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">5 + 16 = 21</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mn>5</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">5 + 4 = 9</annotation></semantics></math>. The posterior is Beta(21, 9).</p>
+<p><b>2. Mean.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>21</mn><mn>30</mn></mfrac><mo>=</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">\frac{21}{30} = 0.70</annotation></semantics></math>. The data said 0.80 and the prior 0.50. The data count twice as much, since 20 patients weigh twice as much as a prior worth 10.</p>
+<p><b>3. Interval.</b> A program gives the middle 95% of Beta(21, 9): 0.53 to 0.85. This is the 95% <b>credible interval</b>.</p>
+<p><b>4. A probability for the claim.</b> The same program says that 0.988 of the curve lies above 0.5.</p>
+<p><b>5. Limits.</b> There was no <a class="gl" href="../notes/controls-blinding.html" data-c="control-group">control group</a>. Necks also get better on their own, and no prior can repair that.</p>
+</div>
+<figure id="fig-three"  class="bst-figure"><div class="bst-figimg" data-fig="bayesian-prior-data-posterior"><img src="../figures/bayesian-prior-data-posterior.svg" alt="Three curves over the share of patients who improve, from 0 to 1. The prior is wide and centered at 0.5. The curve for the data alone peaks near 0.8. The posterior is narrower than both and lies between them, with a mean of 0.7. The shaded middle 95 percent runs from 0.53 to 0.85." width="640" height="442" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The stretching routine. "Data alone" is the posterior that starts from a flat prior. The shaded area holds 95% of the posterior. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="when-does-the-prior-matter">When does the prior matter?</h2>
+<p>With few data, a lot. With many data, very little. After 1,600 of 2,000 patients, the prior Beta(5, 5) gives a mean of <math class="bst-m"><semantics><mrow><mfrac><mn>1605</mn><mn>2010</mn></mfrac><mo>=</mo><mn>0.799</mn></mrow><annotation encoding="application/x-tex">\frac{1605}{2010} = 0.799</annotation></semantics></math>, and the flat prior gives 0.800.</p>
+<p>Critics say that a prior is a matter of opinion. The reply is that it stands in the open, and that you can test it. A <b>skeptical prior</b> sits near "no effect". If even a skeptic is convinced in the end, the evidence is strong. Good reports show the result for several priors.</p>
+<p>For a mean, prior and data are combined as a <a class="gl" href="../notes/mean-median-mode.html" data-c="weighted-mean">weighted mean</a>, with weights of 1 divided by the squared <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> or <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a>. The one that is more precise counts more.</p>
+
+<h2 id="the-bayes-factor">The Bayes factor</h2>
+<p>To compare two hypotheses, work with <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds">odds</a>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>posterior odds</mtext><mo>=</mo><mtext>prior odds</mtext><mo>×</mo><mtext>Bayes factor</mtext></mrow><annotation encoding="application/x-tex">\text{posterior odds} = \text{prior odds} \times \text{Bayes factor}</annotation></semantics></math></p>
+<p>The <b>Bayes factor</b> says how many times more likely the data are under one hypothesis than under the other. You met the same rule as the likelihood ratio of a medical test. With prior odds of 1 to 10 and a Bayes factor of 5, the posterior odds are 0.5, a probability of <math class="bst-m"><semantics><mrow><mfrac><mn>0.5</mn><mn>1.5</mn></mfrac><mo>=</mo><mn>0.33</mn></mrow><annotation encoding="application/x-tex">\frac{0.5}{1.5} = 0.33</annotation></semantics></math>. As a rough custom, a Bayes factor from 1 to 3 is weak evidence, and one above 10 is strong, though published scales differ. A factor below 1 speaks for the other hypothesis.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading a confidence interval as a credible one.</b> With a flat prior the numbers may agree. The sentences do not.</li>
+<li><b>Adding n to the second number.</b> Add the failures.</li>
+<li><b>Choosing the prior after seeing the data.</b> That uses the data twice.</li>
+<li><b>Giving a value a prior probability of 0.</b> No data can bring it back.</li>
+<li><b>Taking a Bayes factor for posterior odds.</b> You still need the prior odds.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:bayesian-inference">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="p-hacking-reproducibility.html"><span>&larr; Previous topic</span><b>P-hacking and reproducible research</b></a><a class="tb-chapter-link next" href="equivalence-interim.html"><span>Next topic &rarr;</span><b>Noninferiority, equivalence and stopping a trial early</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/bayesian-inference.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:bayesian-inference">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

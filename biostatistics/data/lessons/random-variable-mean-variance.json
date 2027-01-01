@@ -1,0 +1,71 @@
+{
+ "topic": "random-variable-mean-variance",
+ "hook": "A pair of kestrels raises 0, 1, 2, 3 or 4 chicks. Nobody can say how many it will be this year. But for 1,000 pairs, a biologist can predict the total quite well. Chance is unruly for one nest and orderly for many.",
+ "prereq": [
+  {
+   "q": "Four outcomes exclude each other and cover all cases. What do their probabilities add up to?",
+   "options": [
+    "1",
+    "4",
+    "It depends on the outcomes"
+   ],
+   "correct": 0,
+   "why": "One of them has to happen.",
+   "review": "probability-addition-rule"
+  },
+  {
+   "q": "What does a standard deviation measure?",
+   "options": [
+    "The typical distance from the mean",
+    "The middle value",
+    "The distance between the smallest and the largest value"
+   ],
+   "correct": 0,
+   "why": "Here we give the same measure to a random variable.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "expected-value-balance",
+  "caption": "Think of the bars as weights on a plank. The expected value is where it balances."
+ },
+ "chain": [
+  {
+   "cause": "You list each possible value with its probability",
+   "effect": "you have the probability distribution"
+  },
+  {
+   "cause": "You weight each value by its probability and add",
+   "effect": "you get the expected value, the long-run average"
+  },
+  {
+   "cause": "You weight the squared distances from it in the same way",
+   "effect": "you get the variance"
+  },
+  {
+   "cause": "Independent random variables are added",
+   "effect": "their means add, and their variances add"
+  }
+ ],
+ "ideas": [
+  "Expected value: $E(X) = $ sum of $x \\times P(x)$.",
+  "Variance: sum of $(x - \\mu)^2 \\times P(x)$, or mean of the squares minus the square of the mean.",
+  "For $a + bX$: mean $a + b\\mu$, standard deviation $|b|\\sigma$.",
+  "For independent X and Y, variances add, for a sum and for a difference."
+ ],
+ "misconception": {
+  "wrong": "The standard deviations of two fish are 40 g and 30 g, so their total has a standard deviation of 70 g.",
+  "right": "Variances add, not standard deviations: √(1600 + 900) = 50 g."
+ },
+ "check": [
+  "bst-random-variable-mean-variance-1",
+  "bst-random-variable-mean-variance-2",
+  "bst-random-variable-mean-variance-3",
+  "bst-random-variable-mean-variance-4",
+  "bst-random-variable-mean-variance-6",
+  "bst-random-variable-mean-variance-7",
+  "bst-random-variable-mean-variance-9",
+  "bst-random-variable-mean-variance-10"
+ ],
+ "summary": "A random variable is a number that depends on chance, and its probability distribution lists the values with their probabilities. The expected value is the probability-weighted average, and the variance is the probability-weighted squared distance from it. Adding a constant shifts the mean only. For independent variables, means add and variances add."
+}

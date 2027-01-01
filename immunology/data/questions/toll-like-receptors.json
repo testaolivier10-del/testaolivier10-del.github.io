@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "toll-like-receptors-s1": {
+   "kind": "quantitative",
+   "title": "Which adaptor?",
+   "text": "Invented data. Macrophages from four kinds of mice are given a pure trigger for one Toll-like receptor. An alarm cytokine that needs NF-κB and type I interferon are measured 6 hours later, as a percent of ordinary cells given the same trigger.",
+   "invented": true,
+   "table": {
+    "caption": "Response as a percent of ordinary cells (invented data for practice)",
+    "cols": [
+     "Cells and trigger",
+     "Alarm cytokine",
+     "Type I interferon"
+    ],
+    "rows": [
+     [
+      "No TLR4, given LPS",
+      "2",
+      "1"
+     ],
+     [
+      "No MyD88, given LPS",
+      "12",
+      "95"
+     ],
+     [
+      "No TRIF, given LPS",
+      "55",
+      "4"
+     ],
+     [
+      "No MyD88, given flagellin",
+      "1",
+      "not made by ordinary cells"
+     ],
+     [
+      "No MyD88, given double-stranded RNA",
+      "98",
+      "97"
+     ],
+     [
+      "No TRIF, given double-stranded RNA",
+      "3",
+      "2"
+     ]
+    ]
+   }
+  },
+  "toll-like-receptors-s2": {
+   "kind": "quantitative",
+   "title": "Into the nucleus",
+   "text": "Invented data. After LPS is added, the share of cells with NF-κB in the nucleus is counted.",
+   "invented": true,
+   "table": {
+    "caption": "Cells with NF-κB in the nucleus (invented data for practice)",
+    "cols": [
+     "Minutes after LPS",
+     "Ordinary cells",
+     "No MyD88",
+     "Cells in which the inhibitor of NF-κB cannot be broken down"
+    ],
+    "rows": [
+     [
+      "0",
+      "3%",
+      "3%",
+      "2%"
+     ],
+     [
+      "20",
+      "85%",
+      "6%",
+      "3%"
+     ],
+     [
+      "60",
+      "60%",
+      "38%",
+      "3%"
+     ],
+     [
+      "120",
+      "25%",
+      "30%",
+      "2%"
+     ]
+    ]
+   }
+  },
+  "toll-like-receptors-s3": {
+   "kind": "quantitative",
+   "title": "Sensitive or not",
+   "text": "Invented data on the plan of studies from the 1990s. Two mouse strains differ in one amino acid of TLR4. The change stops the receptor from signaling.",
+   "invented": true,
+   "table": {
+    "caption": "Two strains, three tests (invented data for practice)",
+    "cols": [
+     "Test",
+     "Ordinary strain",
+     "Mutant strain"
+    ],
+    "rows": [
+     [
+      "Purified LPS, large dose: mice alive",
+      "1 of 20",
+      "20 of 20"
+     ],
+     [
+      "A few living gram-negative bacteria: mice alive",
+      "19 of 20",
+      "4 of 20"
+     ],
+     [
+      "A few living gram-positive bacteria: mice alive",
+      "18 of 20",
+      "18 of 20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-toll-like-receptors-1",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does TLR4 detect?",
+   "options": [
+    "Flagellin",
+    "Double-stranded RNA",
+    "Lipopolysaccharide",
+    "Unmethylated CpG DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "LPS comes from the outer membrane of gram-negative bacteria.",
+    "options": [
+     "TLR5 detects that.",
+     "TLR3 detects that.",
+     "Right: with the help of the protein MD-2, which holds its fatty part.",
+     "TLR9 detects that."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-2",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where in the cell do the receptors for microbial RNA and DNA, such as TLR7 and TLR9, sit?",
+   "options": [
+    "In vesicle membranes",
+    "On the cell surface",
+    "In the nucleus",
+    "Free in the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Position helps the cell to tell microbial RNA and DNA from its own.",
+    "options": [
+     "Right: swallowed microbes are opened there, and their RNA and DNA come out.",
+     "There they could also react to RNA and DNA from dead cells of the body.",
+     "The cell’s own DNA is there, so a DNA sensor would be set off by it.",
+     "Toll-like receptors are fixed in membranes."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-3",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which adaptor does TLR3 use, according to the table?",
+   "stimulus": "toll-like-receptors-s1",
+   "options": [
+    "MyD88 alone",
+    "Both MyD88 and TRIF",
+    "Neither of them",
+    "TRIF alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Double-stranded RNA is the trigger for TLR3.",
+    "options": [
+     "Without MyD88 the response to double-stranded RNA is 98 and 97.",
+     "Loss of MyD88 makes no difference with double-stranded RNA.",
+     "Loss of TRIF removes the response.",
+     "Right: the response is gone without TRIF and complete without MyD88."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-4",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does LPS need for a full response?",
+   "stimulus": "toll-like-receptors-s1",
+   "options": [
+    "MyD88 for both products",
+    "MyD88 and TRIF, for different products",
+    "TRIF for both products, and MyD88 for neither",
+    "Neither, because TLR4 acts on its own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "TLR4 is the one Toll-like receptor that uses both.",
+    "options": [
+     "Interferon is at 95 without MyD88.",
+     "Right: MyD88 matters most for the alarm cytokine, and TRIF for interferon.",
+     "The alarm cytokine falls to 12 without MyD88.",
+     "A receptor needs adaptors to pass the signal on."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-5",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the alarm cytokine fall when MyD88 is missing and LPS is given?",
+   "stimulus": "toll-like-receptors-s1",
+   "why": {
+    "correct": "From 100 to 12 is a fall of 88%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is what remains. The question asks for the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-6",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect from cells without both MyD88 and TRIF, given LPS?",
+   "stimulus": "toll-like-receptors-s1",
+   "options": [
+    "Almost no alarm cytokine and no interferon",
+    "Normal interferon and little alarm cytokine",
+    "Half of the usual amount of each product",
+    "A normal response through TLR3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two single mutants together predict the double mutant.",
+    "options": [
+     "Right: both routes from TLR4 are cut, much like losing TLR4 itself.",
+     "That is the result with MyD88 missing and TRIF present.",
+     "No route is left to carry half of the signal.",
+     "LPS does not bind TLR3, and TLR3 needs TRIF."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-7",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column show?",
+   "stimulus": "toll-like-receptors-s2",
+   "options": [
+    "The cell starts to make NF-κB after LPS arrives",
+    "The inhibitor carries NF-κB into the nucleus",
+    "The inhibitor holds NF-κB back",
+    "LPS does not reach these cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "NF-κB is held ready. Removing its inhibitor is quicker than making a new protein.",
+    "options": [
+     "It is there from the start, in the cytoplasm.",
+     "With the inhibitor in place, NF-κB stays out.",
+     "Right: if it cannot be broken down, the count stays at 2 to 3%.",
+     "Nothing in this column tests binding of LPS."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-8",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells without MyD88 do respond, but late. What explains this?",
+   "stimulus": "toll-like-receptors-s2",
+   "options": [
+    "LPS takes an hour to reach cells without MyD88",
+    "TLR4 also signals through TRIF, from vesicles",
+    "The cells make new MyD88 within the hour",
+    "NF-κB enters the nucleus by accident"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early NF-κB comes through MyD88, and a late wave comes through TRIF.",
+    "options": [
+     "MyD88 is inside the cell and does not affect how LPS travels.",
+     "Right: the second route needs the receptor to enter a vesicle, so it starts later.",
+     "They lack the gene for it.",
+     "It does not at time 0 or in the last column."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-9",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the 20 minute value in ordinary cells than in cells without MyD88?",
+   "stimulus": "toll-like-receptors-s2",
+   "why": {
+    "correct": "85/6 = 14 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      85,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        85,
+        6
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-10",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do mutant mice survive a large dose of LPS?",
+   "stimulus": "toll-like-receptors-s3",
+   "options": [
+    "They break LPS down faster",
+    "They have memory cells for LPS",
+    "LPS is a direct poison that they resist",
+    "Their cells do not detect it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "LPS outside a living bacterium does little by itself.",
+    "options": [
+     "The change is in the receptor, not in an enzyme.",
+     "Nothing says that they met it before.",
+     "LPS harms mainly through the response of the host.",
+     "Right: the danger of LPS is the body’s own strong reaction."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-11",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the same mice worse off with living gram-negative bacteria?",
+   "stimulus": "toll-like-receptors-s3",
+   "options": [
+    "They notice the infection too late",
+    "Living bacteria release no LPS",
+    "Their phagocytes are missing",
+    "The bacteria mutate in these mice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same reaction that can kill in excess protects in the right amount.",
+    "options": [
+     "Right: without the early alarm the bacteria multiply unchecked.",
+     "They carry and shed it.",
+     "Gram-positive bacteria are handled as usual, so phagocytes work.",
+     "The difference lies in the mice."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-12",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the mutant mice die from the few gram-negative bacteria?",
+   "stimulus": "toll-like-receptors-s3",
+   "why": {
+    "correct": "20 − 4 = 16 mice die, and 16/20 = 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        20
+       ]
+      },
+      "why": "That is the share that survives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-13",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the purpose of the test with gram-positive bacteria?",
+   "stimulus": "toll-like-receptors-s3",
+   "options": [
+    "It shows that both strains lack defenses",
+    "It shows that LPS is found in most bacteria",
+    "It shows that the defect is limited to LPS",
+    "It shows that TLR4 detects any wall molecule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good control asks whether anything else is broken.",
+    "options": [
+     "18 of 20 survive in each, so defenses work.",
+     "Gram-positive bacteria have no LPS.",
+     "Right: other bacteria are detected by other receptors.",
+     "The mutation makes no difference here."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-14",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the fast signal from LPS in order.",
+   "options": [
+    "LPS binds TLR4 and MD-2 on the surface",
+    "Two receptors pair up and bring in MyD88",
+    "A chain of kinases is activated",
+    "The inhibitor of NF-κB is marked and broken down",
+    "NF-κB enters the nucleus and switches on genes"
+   ],
+   "why": {
+    "correct": "The signal passes from the receptor to an adaptor, to kinases, to a transcription factor."
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-15",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 70 to 80% of the CG pairs in human DNA carry a methyl group, and most bacteria leave nearly all of theirs bare. If a stretch of human DNA has 50 CG pairs and 74% are methylated, how many are bare?",
+   "why": {
+    "correct": "26% are bare: 0.26 × 50 = 13. A bacterial stretch of the same kind would have close to 50, so TLR9 is triggered far more strongly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      0.26
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        0.74
+       ]
+      },
+      "why": "That is the number with a methyl group. Take the remaining 26%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-16",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs of receptor and trigger are right? Select all that apply.",
+   "options": [
+    "TLR5 and double-stranded RNA",
+    "TLR2 with TLR1 or TLR6, and bacterial lipoproteins",
+    "TLR9 and DNA with unmethylated CpG",
+    "TLR3 and peptidoglycan"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Lipids and proteins of the outside go with surface receptors. RNA and DNA go with vesicle receptors.",
+    "options": [
+     "TLR5 detects flagellin.",
+     "Right: TLR2 works in pairs.",
+     "Right: such DNA is typical of bacteria and some viruses.",
+     "TLR3 detects double-stranded RNA."
+    ]
+   }
+  },
+  {
+   "id": "imm-toll-like-receptors-17",
+   "unit": "innate-immune-recognition",
+   "topic": "toll-like-receptors",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child is born without working MyD88. What do you predict? Select all that apply.",
+   "options": [
+    "No response to double-stranded RNA through TLR3",
+    "A complete lack of B cells",
+    "Severe infections with some bacteria that form pus",
+    "A stronger fever than usual with each infection"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "People with this rare condition have dangerous infections in early childhood that become rarer with age. Other defenses, such as antibodies, take over part of the work.",
+    "options": [
+     "TLR3 uses TRIF.",
+     "MyD88 is not needed to make them.",
+     "Right: most Toll-like receptors, and some cytokine receptors, need MyD88.",
+     "Fever is often weak or late, because the alarm signals are."
+    ]
+   }
+  }
+ ]
+}

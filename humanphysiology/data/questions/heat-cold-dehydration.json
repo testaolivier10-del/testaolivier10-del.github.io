@@ -1,0 +1,820 @@
+{
+ "stimuli": {
+  "heat-cold-dehydration-s1": {
+   "kind": "quantitative",
+   "title": "Two hot workplaces",
+   "text": "An invented worker of 65 kg makes 520 W of heat in two places. \"Highest evaporation\" is the most heat that sweat can carry off in that air. Assume that sweating can reach it.",
+   "invented": true,
+   "table": {
+    "caption": "Heat in and heat out (invented data for practice)",
+    "cols": [
+     "",
+     "Dry quarry",
+     "Humid laundry"
+    ],
+    "rows": [
+     [
+      "Air temperature (°C)",
+      "40",
+      "35"
+     ],
+     [
+      "Relative humidity (%)",
+      "15",
+      "75"
+     ],
+     [
+      "Heat gained from the air and the sun (W)",
+      "60",
+      "0"
+     ],
+     [
+      "Highest evaporation (W)",
+      "640",
+      "340"
+     ]
+    ]
+   }
+  },
+  "heat-cold-dehydration-s2": {
+   "kind": "quantitative",
+   "title": "Ten days of heat",
+   "text": "An invented group walks on a treadmill in a hot room for an hour each day. Speed and room are the same on day 1 and day 10.",
+   "invented": true,
+   "table": {
+    "caption": "The same walk, ten days later (invented data for practice)",
+    "cols": [
+     "After one hour",
+     "Day 1",
+     "Day 10"
+    ],
+    "rows": [
+     [
+      "Core temperature (°C)",
+      "39.1",
+      "38.4"
+     ],
+     [
+      "Heart rate (beats/min)",
+      "158",
+      "138"
+     ],
+     [
+      "Sweat rate (L/h)",
+      "1.0",
+      "1.3"
+     ],
+     [
+      "Sodium in sweat (mmol/L)",
+      "60",
+      "35"
+     ],
+     [
+      "Resting plasma volume (L)",
+      "3.10",
+      "3.41"
+     ]
+    ]
+   }
+  },
+  "heat-cold-dehydration-s3": {
+   "kind": "quantitative",
+   "title": "With and without water",
+   "text": "The same invented cyclist rides for two hours in the heat, twice. On one day the lost water is replaced. On the other day nothing is drunk. Body mass before is 72 kg.",
+   "invented": true,
+   "table": {
+    "caption": "Two rides (invented data for practice)",
+    "cols": [
+     "At the end",
+     "Water replaced",
+     "Nothing drunk"
+    ],
+    "rows": [
+     [
+      "Change in body mass (%)",
+      "−0.3",
+      "−4.2"
+     ],
+     [
+      "Heart rate (beats/min)",
+      "148",
+      "166"
+     ],
+     [
+      "Stroke volume (mL)",
+      "128",
+      "108"
+     ],
+     [
+      "Plasma osmolality (mOsm/kg)",
+      "285",
+      "297"
+     ],
+     [
+      "Core temperature (°C)",
+      "38.6",
+      "39.4"
+     ]
+    ]
+   }
+  },
+  "heat-cold-dehydration-s4": {
+   "kind": "quantitative",
+   "title": "In a lake at 12 °C",
+   "text": "An invented volunteer in swimming trunks sits in cold water up to the neck, with doctors at hand.",
+   "invented": true,
+   "table": {
+    "caption": "An hour in cold water (invented data for practice)",
+    "cols": [
+     "Minutes",
+     "Core temperature (°C)",
+     "Breaths per minute",
+     "Oxygen use (L/min)",
+     "Grip strength (% of start)"
+    ],
+    "rows": [
+     [
+      "0",
+      "37.0",
+      "14",
+      "0.28",
+      "100"
+     ],
+     [
+      "1",
+      "37.1",
+      "52",
+      "0.60",
+      "95"
+     ],
+     [
+      "15",
+      "36.9",
+      "24",
+      "1.10",
+      "60"
+     ],
+     [
+      "60",
+      "35.1",
+      "22",
+      "1.34",
+      "30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-heat-cold-dehydration-1",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What separates heat stroke from heat exhaustion?",
+   "options": [
+    "In heat stroke the person sweats, and in heat exhaustion the skin is dry",
+    "In heat stroke the brain no longer works properly",
+    "In heat stroke the core temperature is above 38 °C",
+    "In heat stroke a person has lost more water than in heat exhaustion"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Older definitions add a core temperature above 40 °C. Some athletes go above that without illness, so the state of the brain matters more.",
+    "options": [
+     "People with heat stroke after hard work often still sweat. Sweat does not decide it.",
+     "Right: confusion, seizures or coma with a very high core temperature mark heat stroke.",
+     "Healthy people reach 38 °C and more in a normal workout.",
+     "It can happen with little loss of water, if heat is made fast."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-2",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much sweat has to evaporate each hour in the quarry to keep core temperature steady, in liters? One liter takes 2,430 kJ. (1 W is 1 J/s.)",
+   "stimulus": "heat-cold-dehydration-s1",
+   "why": {
+    "correct": "520 + 60 = 580 W have to leave. In an hour that is 580 × 3.6 = 2088 kJ, and 2088/2430 = 0.86 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          520,
+          60
+         ]
+        },
+        3.6
+       ]
+      },
+      2430
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          520,
+          3.6
+         ]
+        },
+        2430
+       ]
+      },
+      "why": "The body also takes up 60 W from the air and the sun."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          640,
+          3.6
+         ]
+        },
+        2430
+       ]
+      },
+      "why": "640 W is the most that could leave. The worker needs 580 W."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-3",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the laundry, write the setup for the rise in core temperature in one hour, in °C. It takes 3.47 kJ to warm 1 kg of body by 1 °C. Then give the number.",
+   "stimulus": "heat-cold-dehydration-s1",
+   "why": {
+    "correct": "180 W stay in the body: 648 kJ in an hour. 65 × 3.47 = 226 kJ for each degree. 648/226 = 2.9 °C."
+   },
+   "setup": {
+    "answer": "(520 - 340) * 3.6 / (65 * 3.47)",
+    "mistakes": [
+     {
+      "expr": "520 * 3.6 / (65 * 3.47)",
+      "why": "Take off the 340 W that leave by evaporation."
+     },
+     {
+      "expr": "(520 - 340) / (65 * 3.47)",
+      "why": "Watts are joules per second. Multiply by 3.6 to get kJ in an hour."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           520,
+           340
+          ]
+         },
+         3.6
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         65,
+         3.47
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-4",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The laundry is cooler than the quarry. Why is it more dangerous here?",
+   "stimulus": "heat-cold-dehydration-s1",
+   "options": [
+    "Warm, moist air holds much less oxygen for the worker to breathe",
+    "The worker makes more heat in moist air",
+    "Sweat evaporates slowly into moist air, so heat stays in",
+    "Skin blood flow stops when the air is moist"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When the air is as warm as the skin, evaporation is the last way out for heat. Humidity narrows it.",
+    "options": [
+     "The difference in oxygen is small and does not matter here.",
+     "Both make 520 W.",
+     "Right: sweat that drips off takes no heat with it.",
+     "It goes up as the core warms."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-5",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much sodium leaves in the sweat in an hour on day 10, in mmol?",
+   "stimulus": "heat-cold-dehydration-s2",
+   "why": {
+    "correct": "1.3 L × 35 mmol/L = 46 mmol. On day 1 it was 60 mmol. More sweat, less salt."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.3,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is day 1: 1.0 L × 60 mmol/L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-6",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percentage has plasma volume grown?",
+   "stimulus": "heat-cold-dehydration-s2",
+   "why": {
+    "correct": "3.41/3.10 = 1.10, a gain of 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        3.41,
+        3.1
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.31,
+      "why": "That is in liters. Divide it by the 3.10 L of day 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-7",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains most of the lower heart rate on day 10?",
+   "stimulus": "heat-cold-dehydration-s2",
+   "options": [
+    "More plasma and a cooler core leave more blood to fill the heart",
+    "The same walk now costs about half as much oxygen as it did on day 1",
+    "Less sweat is made, so less water is lost",
+    "The baroreceptors are less sensitive to a low pressure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same output, larger beats, fewer of them.",
+    "options": [
+     "Right: stroke volume is higher, and less blood has to go to the skin.",
+     "Speed and room are the same. Oxygen use falls a little at most.",
+     "Sweat rate went up.",
+     "Then pressure would be worse defended. The rate falls because filling is better."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-8",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which signal makes the sweat ducts take back more sodium by day 10?",
+   "stimulus": "heat-cold-dehydration-s2",
+   "options": [
+    "Insulin, which rises after each walk",
+    "Atrial natriuretic peptide, which saves sodium",
+    "Vasopressin, which opens water channels in the sweat duct",
+    "Aldosterone, which raises sodium channels in the duct"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heat and lost volume raise renin and aldosterone. The sweat gland is one more target.",
+    "options": [
+     "It falls in exercise and has no main part here.",
+     "It makes the kidney lose sodium.",
+     "It acts on the kidney. The sweat duct lets hardly any water through.",
+     "Right: it acts in sweat ducts much as it does in the collecting duct."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-9",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilograms did the cyclist lose on the day without water?",
+   "stimulus": "heat-cold-dehydration-s3",
+   "why": {
+    "correct": "4.2% of 72 kg is 3.0 kg, nearly all of it water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      72,
+      0.042
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.2,
+      "why": "That is the percentage. Take it of 72 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-10",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much is cardiac output lower without water, in L/min?",
+   "stimulus": "heat-cold-dehydration-s3",
+   "why": {
+    "correct": "148 × 0.128 = 18.9 and 166 × 0.108 = 17.9 L/min: 1.0 L/min less, although the heart beats faster."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "cardiacOutput",
+       "args": [
+        148,
+        128
+       ]
+      },
+      {
+       "fn": "cardiacOutput",
+       "args": [
+        166,
+        108
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cardiacOutput",
+       "args": [
+        166,
+        108
+       ]
+      },
+      "why": "That is the output itself. Subtract it from the one with water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-11",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the higher plasma osmolality tell you about sweat?",
+   "stimulus": "heat-cold-dehydration-s3",
+   "options": [
+    "Sweat has a higher concentration than plasma",
+    "Sweat is more dilute than plasma",
+    "Sweat has the same concentration as plasma",
+    "Sweat is pure water without salt"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The concentrated plasma pulls water out of cells. So cells share the loss, and plasma shrinks less than it would otherwise.",
+    "options": [
+     "Then the plasma left behind would get more dilute.",
+     "Right: more water than salt has left, and what stays is more concentrated.",
+     "Then osmolality would not have changed.",
+     "It tastes salty. It holds less than plasma does."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-12",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the core hotter on the day without water, although the work is the same?",
+   "stimulus": "heat-cold-dehydration-s3",
+   "options": [
+    "Less volume and a higher osmolality hold back skin flow and sweating",
+    "The muscles make twice as much heat when a person is thirsty",
+    "Water that is drunk is so cold that it explains the difference",
+    "A higher heart rate produces most of the additional heat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two regulated variables are in conflict here: temperature and volume.",
+    "options": [
+     "Right: the body gives up some cooling to protect blood pressure and water.",
+     "Heat production is nearly the same at the same power.",
+     "Cool water helps a little. It cannot explain the higher heart rate and osmolality.",
+     "The heart makes a small part of the heat."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-13",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What causes the fast breathing in the first minute?",
+   "stimulus": "heat-cold-dehydration-s4",
+   "options": [
+    "A low oxygen level in the arteries",
+    "A low core temperature that is sensed in the hypothalamus",
+    "Cold receptors in the skin that excite the breathing centers",
+    "Acid from shivering muscles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In very cold water, more people are in danger from the first minutes than from hypothermia.",
+    "options": [
+     "Arterial oxygen is normal in the first minute.",
+     "The core is still at 37 °C.",
+     "Right: this is the cold shock response. A gasp under water can be deadly.",
+     "There has been no time for that."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-14",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the core cool between 15 and 60 minutes, in °C per hour?",
+   "stimulus": "heat-cold-dehydration-s4",
+   "why": {
+    "correct": "1.8 °C in 45 minutes, or 0.75 h: 2.4 °C per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36.9,
+        35.1
+       ]
+      },
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "°C/h",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "That is the fall in 45 minutes. Divide by 0.75 h."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-15",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oxygen use is nearly five times the starting value after an hour, and still the core cools. Why?",
+   "stimulus": "heat-cold-dehydration-s4",
+   "options": [
+    "Shivering makes no heat, since it does no useful work",
+    "The extra oxygen is used by the heart alone",
+    "Blood flow to the skin is at its highest and carries the heat out",
+    "Water takes up heat faster than the muscles can make it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A person who would be cool but safe in air at 12 °C cools steadily in water of the same temperature.",
+    "options": [
+     "No useful work means that nearly all of the energy becomes heat.",
+     "Shivering muscles use most of it.",
+     "Skin vessels are narrow in the cold.",
+     "Right: still water conducts heat about 25 times better than still air."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-16",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The brain uses 3.4 mL of oxygen per 100 g each minute at 37 °C. With a Q<sub>10</sub> of 2.2, how much does it use at 29 °C, in mL per 100 g each minute? (Q<sub>10</sub> is the factor by which a rate changes for 10 °C.)",
+   "why": {
+    "correct": "The change is −8 °C, so the factor is 2.2<sup>−0.8</sup> = 0.53. 3.4 × 0.53 = 1.8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.4,
+      {
+       "fn": "pow",
+       "args": [
+        2.2,
+        -0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.4,
+        2.2
+       ]
+      },
+      "why": "That is for a fall of 10 °C. Here it is 8."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.4,
+        {
+         "fn": "pow",
+         "args": [
+          2.2,
+          0.8
+         ]
+        }
+       ]
+      },
+      "why": "Cooling slows the rate. The exponent is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-17",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these happen as core temperature falls from 34 to 27 °C? Select all that apply.",
+   "options": [
+    "Shivering fades and stops",
+    "The heart beats faster and faster",
+    "The person gets confused and then loses consciousness",
+    "Oxygen use of the tissues rises"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The slower the brain works, the less oxygen it needs. A few people have recovered fully after an hour or more without a heartbeat in icy water.",
+    "options": [
+     "Right: muscles and their nerves get too cold for it, usually near 30 to 32 °C.",
+     "Not right: it slows, and its rhythm becomes unstable.",
+     "Right: the brain slows with temperature.",
+     "Not right: it falls by roughly half for each 10 °C once shivering has stopped."
+    ]
+   }
+  },
+  {
+   "id": "hph-heat-cold-dehydration-18",
+   "unit": "integrative-physiology",
+   "topic": "heat-cold-dehydration",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone in the cold passes a lot of urine. Which explanation fits? Select all that apply.",
+   "options": [
+    "The kidneys make water from fat to warm the body",
+    "Narrow skin vessels push blood into the chest, and less vasopressin is released",
+    "Cold blood raises GFR to several times its value",
+    "The bladder shrinks in the cold and makes more urine"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "This cold diuresis leaves a person with too little volume when the vessels open again on warming.",
+    "options": [
+     "Not right: a little water comes from metabolism, far too little to notice.",
+     "Right: stretched vessels in the chest signal a high volume.",
+     "Not right: GFR stays about the same or falls.",
+     "Not right: the bladder stores urine. The kidneys make it."
+    ]
+   }
+  }
+ ]
+}

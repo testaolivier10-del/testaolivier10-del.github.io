@@ -1,0 +1,57 @@
+<p>For two or three weeks each winter, male antechinuses do little but mate. These small marsupials of eastern Australia stop eating well, their stress hormones soar and their immune systems break down. Within days all adult males are dead. The females live on, raise the young, and some breed again the next year. In a careful comparison of related species, Diana Fisher and colleagues (2013) found the reason in the timing of births. Food peaks for a short season, females all mate at nearly the same time, and males that put everything into that short contest leave the most young.</p>
+
+<h2>Once or many times</h2>
+<ul>
+<li><b>Semelparity:</b> breeding once and then dying. Examples are Pacific salmon, many squids and octopuses, agaves, some bamboos, and all annual plants.</li>
+<li><b>Iteroparity:</b> breeding again and again. Examples are most birds and mammals, oaks and sea turtles.</li>
+</ul>
+<p>The words say nothing about length of life. Some periodical cicadas wait 17 years underground and breed once. A mouse may live one year and have six litters. For plants, some books say monocarpic and polycarpic instead.</p>
+<figure id="fig-lives" data-fig="semelparity-iteroparity-two-lives"><figcaption>One great effort, or several small ones.</figcaption></figure>
+
+<h2>Compare the two with λ</h2>
+<p>Suppose both types first breed at age 1. A type that breeds once is replaced only by its young. If it has <i>B</i> young and each lives to breed with a chance <i>s</i><sub>0</sub>, then</p>
+<p>$$\lambda_{once} = s_0 B_1 \qquad \lambda_{many} = s_0 B_2 + s_A$$</p>
+<p><i>B</i><sub>1</sub> and <i>B</i><sub>2</sub> are the young per bout of the two types, and <i>s</i><sub>A</sub> is the chance that an adult lives to breed again. The type with the larger λ spreads.</p>
+<div class="worked">
+<p><b>Worked problem: which plant wins on the dune?</b> A plant that flowers once makes 300 seeds. One that flowers each year makes 100, and 70% of its adults live on. The chance that a seed becomes a flowering plant is 0.004 on open sand. Among other plants it is 0.002.</p>
+<p><b>1. Open sand:</b> once = 300 × 0.004 = 1.2. Many = 100 × 0.004 + 0.7 = 1.1. Once wins.</p>
+<p><b>2. Among other plants:</b> once = 300 × 0.002 = 0.6. Many = 0.2 + 0.7 = 0.9. Many wins.</p>
+<p><b>3. Why it flips:</b> an adult that lives is worth <i>s</i><sub>A</sub>/<i>s</i><sub>0</sub> seeds: 175 on sand and 350 among other plants. The worse it is to be young, the more it pays to stay alive.</p>
+</div>
+
+<h2>Cole's paradox</h2>
+<p>In 1954 Lamont Cole found something odd. Suppose that all young and all adults live. A type that breeds once with <i>B</i> + 1 young then grows exactly as fast as one that lives forever and has <i>B</i> young a year. One extra egg makes up for being immortal! So why does any species bother to breed twice? This is <b>Cole's paradox</b>.</p>
+<p>The way out is in the assumption. In most species the young die at far higher rates than adults. If 1 newborn in 50 grows up and 9 in 10 adults live on, an adult is worth 45 newborns, not one.</p>
+
+<h2>The shape of the payoff</h2>
+<p><b>Reproductive effort</b> is the share of its energy that an organism puts into breeding at one time. Ask what the last bit of effort brings. If it brings less and less, it is best to stop halfway and save the rest. If it brings more and more, it is best to go all the way.</p>
+<figure id="fig-payoff" data-fig="semelparity-iteroparity-payoff"><figcaption>The dots mark the best effort in one season. The curves are sketches of two cases.</figcaption></figure>
+<p>When might large efforts pay out of proportion? A salmon must swim up a river to spawn at all, whether it carries few eggs or many. A tall flower stalk can draw far more pollinators than a short one. When a whole forest of bamboo seeds at once, animals cannot eat all the seeds.</p>
+<table class="compare">
+<thead><tr><th>Favors breeding once</th><th>Favors breeding many times</th></tr></thead>
+<tbody>
+<tr><td>Adults rarely live to a second season</td><td>Adults live long</td></tr>
+<tr><td>Young do well</td><td>Young often fail</td></tr>
+<tr><td>Large efforts pay out of proportion</td><td>Added effort brings less and less</td></tr>
+<tr><td>Conditions are much the same each year</td><td>Good and bad years for the young are mixed</td></tr>
+</tbody>
+</table>
+<p>On Mount Kenya, Truman Young (1990) found the pattern in two giant lobelias. The one on dry slopes, where a plant waits long for a second chance and often dies first, flowers once. The one in moist valleys flowers again and again.</p>
+
+<h2>Spreading the risk</h2>
+<p>A year of drought can kill every seedling. A plant that has staked everything on that year is gone. Since λ values multiply, a single zero ends the line. Any habit that avoids the zero can win, even if it costs something in good years. This is <b>bet hedging</b>. Breeding in many years is one form of it. Another is to leave some seeds asleep in the soil.</p>
+<div class="worked">
+<p><b>Worked problem: all at once or some asleep?</b> Good and bad years are equally common. A sprouted seed leaves 6 seeds in a good year and 0.2 in a bad one. A sleeping seed lives on with a chance of 0.8. Compare 100% sprouting with 60%.</p>
+<p><b>1. All sprout:</b> λ is 6 and 0.2. Geometric mean: $\sqrt{6 \times 0.2} = 1.10$.</p>
+<p><b>2. 60% sprout, good year:</b> 0.6 × 6 + 0.4 × 0.8 = 3.92. Bad year: 0.6 × 0.2 + 0.32 = 0.44.</p>
+<p><b>3. Geometric mean:</b> $\sqrt{3.92 \times 0.44} = 1.31$.</p>
+<p><b>4. Read it:</b> the ordinary mean is higher if all sprout (3.1 against 2.2), but the careful type grows faster in the long run.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"Short life means semelparous."</b> Count the bouts of breeding, not the years.</li>
+<li><b>Leaving out adult survival.</b> A parent that lives is part of next year's population.</li>
+<li><b>"It dies for the good of its young."</b> In some species the body may feed the stream or the soil, but the habit spreads because such parents leave more descendants.</li>
+<li><b>Treating the two as boxes.</b> Some species, and even some populations of one species, lie between them.</li>
+</ul>

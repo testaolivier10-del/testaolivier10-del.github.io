@@ -1,0 +1,180 @@
+{
+ "id": "frq-a-family-and-one-peptide",
+ "type": "problem",
+ "points": 9,
+ "title": "A family, a virus and one peptide",
+ "units": [
+  "mhc-antigen-presentation"
+ ],
+ "topics": [
+  "hla-genetics",
+  "mhc-class-i-ii-structure",
+  "mhc-restriction"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four people, one viral peptide",
+  "invented": true,
+  "text": "A family is typed for two HLA genes. A viral peptide, GMYDSRNHL, binds HLA-A*02 with anchors at positions 2 (M) and 9 (L). Cytotoxic T cells from the mother, who recovered from the virus, are mixed with skin cells from each person. The skin cells are either infected or coated with the peptide.",
+  "table": {
+   "caption": "HLA types and killing by the mother's T cells (invented data for practice)",
+   "cols": [
+    "Cells from",
+    "HLA-A",
+    "HLA-B",
+    "Infected cells killed (%)",
+    "Cells with peptide killed (%)"
+   ],
+   "rows": [
+    [
+     "Mother",
+     "A*02, A*24",
+     "B*15, B*40",
+     "52",
+     "55"
+    ],
+    [
+     "Father",
+     "A*03, A*11",
+     "B*07, B*35",
+     "2",
+     "3"
+    ],
+    [
+     "Daughter",
+     "A*02, A*11",
+     "B*40, B*35",
+     "49",
+     "53"
+    ],
+    [
+     "Son",
+     "A*24, A*03",
+     "B*15, B*07",
+     "3",
+     "2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the two haplotypes of the mother, using her children.",
+   "rubric": [
+    {
+     "point": "A*02 with B*40.",
+     "accept": [
+      "from the daughter"
+     ]
+    },
+    {
+     "point": "A*24 with B*15.",
+     "accept": [
+      "from the son"
+     ]
+    }
+   ],
+   "sample": "The daughter got A*02 and B*40 from her mother, since A*11 and B*35 are the father's. The son got A*24 and B*15. So the mother's haplotypes are A*02 with B*40 and A*24 with B*15."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which HLA molecule do these T cells use? Explain with the data for the coated cells.",
+   "rubric": [
+    {
+     "point": "HLA-A*02.",
+     "accept": [
+      "A*02"
+     ]
+    },
+    {
+     "point": "Coated cells from the mother and the daughter are killed and they share A*02. The son has A*24 and B*15 from his mother, and his cells are spared.",
+     "accept": [
+      "the father and son lack A*02 and their cells are not killed"
+     ]
+    }
+   ],
+   "sample": "HLA-A*02. Coated cells of the mother and the daughter are killed, and both carry A*02. The father and the son lack it, and their coated cells are left alone. The mother and daughter also share B*40, but the peptide is known to bind A*02."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The father's infected cells are not killed. Does this show that he has no defense against the virus? Explain.",
+   "rubric": [
+    {
+     "point": "No: the mother's T cells are restricted by HLA-A*02, which he lacks.",
+     "accept": [
+      "MHC restriction"
+     ]
+    },
+    {
+     "point": "His own T cells can use other viral peptides on his own HLA molecules.",
+     "accept": [
+      "A*03, A*11, B*07 or B*35 can hold other peptides of the virus"
+     ]
+    }
+   ],
+   "sample": "No. The test used the mother's T cells, which read this peptide on HLA-A*02 and nothing else. The father has his own T cells. They can recognize other peptides of the virus on his own molecules, such as A*03 or B*07."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "A changed virus has the peptide GDYDSRNHL. Predict what happens to killing of the daughter's infected cells by these T cells, and why.",
+   "rubric": [
+    {
+     "point": "Killing falls, because the anchor at position 2 is lost (M to D) and the peptide no longer binds HLA-A*02 well.",
+     "accept": [
+      "the peptide cannot be held in the groove"
+     ]
+    }
+   ],
+   "sample": "It falls to near the background. Position 2 is an anchor, and D does not fit the pocket that held M. The peptide is hardly displayed on HLA-A*02."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The parents have two more children, not twins. What is the chance that at least one of them matches the daughter at both haplotypes? Show your work.",
+   "rubric": [
+    {
+     "point": "One child matches with a chance of 1/4, so it fails to match with a chance of 3/4.",
+     "accept": [
+      "1/2 × 1/2"
+     ]
+    },
+    {
+     "point": "1 − (3/4)<sup>2</sup> = 7/16, about 0.44.",
+     "accept": [
+      "0.4375"
+     ]
+    }
+   ],
+   "sample": "Each child has a chance of 1/2 × 1/2 = 1/4 of getting the same two haplotypes. Neither matches: 3/4 × 3/4 = 9/16. At least one matches: 1 − 9/16 = 7/16, about 44%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "siblingMatch",
+      "args": [
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "value": 0.5,
+       "why": "You added 1/4 and 1/4. That counts the case in which both match twice. Use 1 minus the chance that neither matches."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

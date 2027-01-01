@@ -1,0 +1,76 @@
+{
+ "topic": "b-cell-receptor-signaling",
+ "hook": "A B cell has about a hundred thousand copies of one receptor. A single copy that catches something does little. When many are pulled together at one spot, the cell wakes up, grows and goes to look for help.",
+ "prereq": [
+  {
+   "q": "Where is C3d found after complement has done its work?",
+   "options": [
+    "Attached to the surface of the antigen",
+    "Free in the cytoplasm of the B cell",
+    "On the constant region of IgE"
+   ],
+   "correct": 0,
+   "why": "C3b on a microbe is trimmed down to C3d, which stays there.",
+   "review": "complement-functions"
+  },
+  {
+   "q": "What did boys with a broken BTK gene lack?",
+   "options": [
+    "Mature B cells",
+    "Neutrophils",
+    "A thymus"
+   ],
+   "correct": 0,
+   "why": "BTK passes on the message of the pre-B cell receptor.",
+   "review": "b-cell-development-stages"
+  }
+ ],
+ "figure": {
+  "figure": "b-cell-receptor-signaling-route",
+  "caption": "Read it from the top: cluster, phosphate, docking, messengers, genes."
+ },
+ "chain": [
+  {
+   "cause": "An antigen holds several receptors",
+   "effect": "the receptors cluster"
+  },
+  {
+   "cause": "Lyn reaches the tails of Igα and Igβ",
+   "effect": "they get phosphate groups, and Syk docks"
+  },
+  {
+   "cause": "Syk and BTK switch on phospholipase C",
+   "effect": "calcium rises and gene switches enter the nucleus"
+  },
+  {
+   "cause": "The B cell takes in the antigen",
+   "effect": "peptides appear on MHC class II"
+  },
+  {
+   "cause": "CCR7 goes up",
+   "effect": "the B cell moves to the edge of the follicle to meet a helper T cell"
+  }
+ ],
+ "ideas": [
+  "Pulling receptors together is the start.",
+  "IgM recognizes. Igα and Igβ report.",
+  "C3d on the antigen, held by CD21, lowers the dose that is needed.",
+  "IgG on the antigen, felt by an Fc receptor, slows the B cell.",
+  "The receptor also takes in antigen, so that the cell can ask a T cell for help."
+ ],
+ "misconception": {
+  "wrong": "Once antigen binds its receptor, a B cell starts to release antibody.",
+  "right": "The signal wakes the cell and prepares it. For most proteins it still needs a helper T cell before plasma cells form."
+ },
+ "check": [
+  "imm-b-cell-receptor-signaling-1",
+  "imm-b-cell-receptor-signaling-2",
+  "imm-b-cell-receptor-signaling-3",
+  "imm-b-cell-receptor-signaling-5",
+  "imm-b-cell-receptor-signaling-7",
+  "imm-b-cell-receptor-signaling-13",
+  "imm-b-cell-receptor-signaling-14",
+  "imm-b-cell-receptor-signaling-15"
+ ],
+ "summary": "Antigen pulls B cell receptors together. Lyn adds phosphate to Igα and Igβ, Syk docks, and BTK and phospholipase C pass the signal on until calcium and gene switches rise. C3d on the antigen makes the signal stronger, and IgG on it makes the signal weaker. The B cell also takes in the antigen, shows its peptides on MHC class II and moves toward the T cells."
+}

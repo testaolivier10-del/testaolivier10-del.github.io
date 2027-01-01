@@ -1,0 +1,71 @@
+{
+ "topic": "lotka-volterra-predation",
+ "hook": "In the 1920s the zoologist Umberto D'Ancona saw something odd in the records of Italian fish markets. During the First World War, when there was little fishing, the share of sharks and rays in the catch went up. He asked his future father-in-law, the mathematician Vito Volterra, for an explanation. The answer was a pair of equations that Alfred Lotka had also found in the United States.",
+ "prereq": [
+  {
+   "q": "What does <i>rN</i> stand for in exponential growth?",
+   "options": [
+    "The number added per unit of time",
+    "The number per unit of area",
+    "The largest possible number"
+   ],
+   "correct": 0,
+   "why": "It is the growth rate per head times the number of heads.",
+   "review": "exponential-growth"
+  },
+  {
+   "q": "Which deaths lower a population below the number it would have had?",
+   "options": [
+    "Additive deaths",
+    "Compensatory deaths",
+    "Deaths of old animals"
+   ],
+   "correct": 0,
+   "why": "Additive deaths come on top of all others.",
+   "review": "predator-prey-populations"
+  }
+ ],
+ "figure": {
+  "figure": "lotka-volterra-time",
+  "caption": "Computed with <i>r</i> = 1.2, <i>a</i> = 0.05, <i>c</i> = 0.02 and <i>m</i> = 0.60. Read mice on the left and stoats on the right."
+ },
+ "chain": [
+  {
+   "cause": "Prey are many",
+   "effect": "predators find much food and increase"
+  },
+  {
+   "cause": "Predators are many",
+   "effect": "they eat prey faster than these are born, and prey fall"
+  },
+  {
+   "cause": "Prey are few",
+   "effect": "predators starve faster than they breed, and predators fall"
+  },
+  {
+   "cause": "Predators are few",
+   "effect": "prey recover, and the cycle begins again"
+  }
+ ],
+ "ideas": [
+  "Prey: <i>dN/dt</i> = <i>rN</i> − <i>aNP</i>. Predators: <i>dP/dt</i> = <i>caNP</i> − <i>mP</i>.",
+  "Prey stand still at <i>P</i> = <i>r/a</i>. Predators stand still at <i>N</i> = <i>m/(ca)</i>.",
+  "Predators peak a quarter of a cycle after prey.",
+  "Killing both at the same rate raises the prey and lowers the predators, on average."
+ ],
+ "misconception": {
+  "wrong": "The equilibrium number of prey depends on how fast the prey grow.",
+  "right": "It is <i>m/(ca)</i>. Faster growing prey end up feeding more predators."
+ },
+ "check": [
+  "eco-lotka-volterra-predation-1",
+  "eco-lotka-volterra-predation-2",
+  "eco-lotka-volterra-predation-4",
+  "eco-lotka-volterra-predation-5",
+  "eco-lotka-volterra-predation-7",
+  "eco-lotka-volterra-predation-9",
+  "eco-lotka-volterra-predation-13",
+  "eco-lotka-volterra-predation-15"
+ ],
+ "summary": "The Lotka-Volterra predator-prey model links two populations by the term <i>aNP</i>, the prey eaten. Set each equation to zero to find its isocline: the prey are steady at <i>r/a</i> predators, the predators at <i>m/(ca)</i> prey. Around the crossing point the numbers cycle, with predators always a quarter of a cycle behind. The size of the cycle depends on the start, a sign that the model leaves out something that real populations have."
+}

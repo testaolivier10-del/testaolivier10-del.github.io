@@ -1,0 +1,72 @@
+{
+ "topic": "sampling-field-data",
+ "hook": "How many daisies grow in a field the size of ten soccer pitches? Nobody counts them all. You count a few small squares well, and let arithmetic do the rest. The hard part is deciding where to put the squares.",
+ "prereq": [
+  {
+   "q": "Why do researchers assign plots to treatments by tossing a coin?",
+   "options": [
+    "so that hidden differences do not line up with the treatment",
+    "so that every plot gets the same treatment",
+    "so that fewer plots are needed"
+   ],
+   "correct": 0,
+   "why": "Chance does not favor either group.",
+   "review": "experiments-ecology"
+  },
+  {
+   "q": "You take 8 soil samples from one treated pond. How many replicates is that?",
+   "options": [
+    "1",
+    "8",
+    "4"
+   ],
+   "correct": 0,
+   "why": "The pond was treated once, so it is one replicate.",
+   "review": "experiments-ecology"
+  }
+ ],
+ "figure": {
+  "figure": "sampling-designs",
+  "caption": "One meadow, three plans. The plants are the same in each picture."
+ },
+ "chain": [
+  {
+   "cause": "You cannot count everything",
+   "effect": "you count in a sample of known area"
+  },
+  {
+   "cause": "Spots are picked by chance and not by eye",
+   "effect": "the sample stands for the whole site"
+  },
+  {
+   "cause": "The count divided by the area sampled",
+   "effect": "gives a number per square meter"
+  },
+  {
+   "cause": "That number times the whole area",
+   "effect": "gives an estimate of the total"
+  }
+ ],
+ "ideas": [
+  "Quadrats give numbers per area. Transects show change along a gradient.",
+  "A zero is data. Keep it.",
+  "Stratify when zones differ, and weight each zone by its area.",
+  "Bias pushes every estimate the same way. More samples do not cure it.",
+  "What you see is not all there is: some individuals are missed."
+ ],
+ "misconception": {
+  "wrong": "To place a quadrat at random, close your eyes and throw it.",
+  "right": "You still choose where to stand and which way to throw. Use random numbers as coordinates on a grid."
+ },
+ "check": [
+  "eco-sampling-field-data-1",
+  "eco-sampling-field-data-2",
+  "eco-sampling-field-data-3",
+  "eco-sampling-field-data-4",
+  "eco-sampling-field-data-6",
+  "eco-sampling-field-data-7",
+  "eco-sampling-field-data-14",
+  "eco-sampling-field-data-17"
+ ],
+ "summary": "Ecologists count samples and scale up. Quadrats have a known area, transects follow a gradient, and spots are chosen by chance, at regular steps, or by chance within zones. Watch for bias from choosing spots, from skipping zeros and from animals that go unseen."
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "fermentation-other-fuels",
+ "hook": "When a pond freezes over and its oxygen runs out, most fish die. The crucian carp, a cousin of the goldfish, stays alive for weeks or even months. Its muscles make alcohol, and the alcohol seeps out through its gills. It uses the same trick as the yeast in bread dough, and for the same reason.",
+ "prereq": [
+  {
+   "q": "Which molecule picks up electrons in glycolysis?",
+   "options": [
+    "NAD<sup>+</sup>",
+    "O<sub>2</sub>",
+    "ADP"
+   ],
+   "correct": 0,
+   "why": "It becomes NADH. Without empty NAD<sup>+</sup>, glycolysis stops.",
+   "review": "glycolysis-steps"
+  },
+  {
+   "q": "What takes the electrons at the end of the transport chain in your cells?",
+   "options": [
+    "Oxygen",
+    "Glucose",
+    "Carbon dioxide"
+   ],
+   "correct": 0,
+   "why": "Without oxygen the chain backs up and NADH cannot unload there.",
+   "review": "electron-transport-chemiosmosis"
+  }
+ ],
+ "figure": {
+  "figure": "fermentation-other-fuels-loop",
+  "caption": "Different products, same loop of NAD⁺."
+ },
+ "chain": [
+  {
+   "cause": "Oxygen runs out",
+   "effect": "the transport chain backs up and NADH stays full"
+  },
+  {
+   "cause": "NAD<sup>+</sup> runs short",
+   "effect": "glycolysis is about to stop"
+  },
+  {
+   "cause": "NADH gives its electrons to pyruvate or what is made from it",
+   "effect": "lactate or ethanol forms"
+  },
+  {
+   "cause": "NAD<sup>+</sup> is free again",
+   "effect": "glycolysis goes on, with two ATP for each glucose"
+  }
+ ],
+ "ideas": [
+  "<b>Lactic acid fermentation:</b> pyruvate → lactate. No CO<sub>2</sub>.",
+  "<b>Alcohol fermentation:</b> pyruvate → CO<sub>2</sub> + ethanol.",
+  "<b>Anaerobic respiration</b> is not fermentation. It has a transport chain that ends on something other than O<sub>2</sub>.",
+  "Fats enter as acetyl CoA. Amino acids lose their amino group and enter at several points."
+ ],
+ "misconception": {
+  "wrong": "Lactic acid stays in your muscles and makes them sore for days.",
+  "right": "Lactate is cleared within an hour or so of hard exercise. Soreness the next day comes from small damage to muscle fibers and the repair that follows."
+ },
+ "check": [
+  "gbi-fermentation-other-fuels-1",
+  "gbi-fermentation-other-fuels-2",
+  "gbi-fermentation-other-fuels-3",
+  "gbi-fermentation-other-fuels-4",
+  "gbi-fermentation-other-fuels-10",
+  "gbi-fermentation-other-fuels-11",
+  "gbi-fermentation-other-fuels-12",
+  "gbi-fermentation-other-fuels-16"
+ ],
+ "summary": "Without oxygen, cells keep glycolysis going by giving the electrons of NADH to pyruvate or a product of it. Lactate or ethanol is what is left. The gain is two ATP for each glucose. Fats and proteins feed into the same pathways as glucose, at later points."
+}

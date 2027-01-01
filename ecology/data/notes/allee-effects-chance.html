@@ -1,0 +1,56 @@
+<p>The heath hen was a grouse of the eastern United States. By 1907 it was left on a single island, Martha's Vineyard, and about 77 birds were counted. A reserve helped. By early 1916 there were nearly 2,000. Then a fire crossed the breeding grounds in May, and a winter with many hawks followed. Fewer than 100 birds were left. Numbers rose again for a few years, but disease and a shortage of females followed. By 1928 one male remained. He was last seen in 1932.</p>
+<p>The logistic model says that a small population should do well, since each member has plenty. This topic is about why small populations often do badly.</p>
+
+<h2>When company helps</h2>
+<p>Two things change as a population gets smaller. There is more food for each, which helps. There are also fewer others, which can hurt:</p>
+<ul>
+<li>Mates are hard to find. For plants, less pollen arrives.</li>
+<li>Fewer eyes watch for predators, and a small colony cannot drive them off.</li>
+<li>Hunting in a group, or keeping warm in one, no longer works.</li>
+</ul>
+<p>If the harm wins, growth per head <i>rises</i> with numbers at first. This is an <b>Allee effect</b>, named after Warder Clyde Allee, who studied group life in animals in the first half of the 1900s. It is density dependence with the sign turned around.</p>
+<p>Smooth cordgrass shows it well. The grass invaded Willapa Bay in Washington State and is pollinated by wind. Heather Davis and colleagues (2004) found nine times as much pollen on flowers in thick meadows as on plants standing alone. Lone plants set about one eighth of the seed. The invader spread more slowly because its pioneers were lonely.</p>
+<figure id="fig-curve" data-fig="allee-effects-chance-curve"><figcaption>Dashed: the logistic model. Solid: a strong Allee effect (invented values, threshold 50 and <i>K</i> 400).</figcaption></figure>
+<p>If growth per head drops below zero at low numbers, the effect is called strong. The size at which it crosses zero is the <b>Allee threshold</b>, <i>A</i> (some books say critical density). If growth is slower at low numbers but still positive, the effect is weak and there is no threshold.</p>
+<p>One common model adds a bracket to the logistic equation. (Other books write the last bracket in a slightly different way.)</p>
+<p>$$\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right)\left(\frac{N}{A} - 1\right)$$</p>
+<div class="worked">
+<p><b>Worked problem: how many partridges to release?</b> For a partridge, <i>r</i> = 0.20 per year, <i>K</i> = 300 and <i>A</i> = 40. Compare a release of 30 birds with a release of 60.</p>
+<p><b>1. With 30:</b> 0.20 × 30 × (1 − 0.10) × (0.75 − 1) = 5.4 × (−0.25) = −1.35 birds per year. The flock shrinks.</p>
+<p><b>2. With 60:</b> 0.20 × 60 × (1 − 0.20) × (1.5 − 1) = 9.6 × 0.5 = +4.8 birds per year. The flock grows.</p>
+<p><b>3. Read it:</b> two releases of 30 at two sites would both be expected to fail. One release of 60 has a chance. A real plan aims far above the threshold, because luck comes on top.</p>
+</div>
+
+<h2>The luck of single lives</h2>
+<p>Toss 1,000 coins and close to half show heads. Toss four, and you may well get four tails. Births and deaths work in the same way. Chance in who lives, who breeds and whether a chick is male or female is <b>demographic stochasticity</b>. It averages out in a crowd and can wipe out a handful.</p>
+<figure id="fig-runs" data-fig="allee-effects-chance-runs"><figcaption>A computer simulation. Each year every animal lives on with a chance of 0.6 and has 0.4 young on average, so the expected growth is zero. The two graphs differ only in the starting number.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three pairs of finches.</b> Three females and three males live on an islet. Each bird has a chance of 0.30 of dying in winter, whatever happens to the others. What is the chance that they cannot breed in spring?</p>
+<p><b>1. All six die:</b> 0.30<sup>6</sup> = 0.0007. That is rare.</p>
+<p><b>2. But one sex is enough.</b> All three females die with a chance of 0.30<sup>3</sup> = 0.027. The same goes for the males.</p>
+<p><b>3. Add, and take away the overlap:</b> 0.027 + 0.027 − 0.0007 = 0.053. That is about 1 in 19 every winter.</p>
+<p><b>4. Compare with 30 pairs:</b> 0.30<sup>30</sup> is close to zero. The same risk per bird no longer threatens the group.</p>
+</div>
+
+<h2>The luck of whole years</h2>
+<p>Droughts, floods, fires and epidemics change the chances of all members at once. This is <b>environmental stochasticity</b>. Rare and very large events are often called catastrophes. More individuals do not average it out, because all of them have the same bad year.</p>
+<table class="compare">
+<thead><tr><th></th><th>Demographic</th><th>Environmental</th></tr></thead>
+<tbody>
+<tr><th>What varies</th><td>The fate of each individual</td><td>The conditions for all</td></tr>
+<tr><th>Example</th><td>Five chicks hatch and all are male</td><td>A late frost kills most chicks</td></tr>
+<tr><th>In a large population</th><td>Averages out</td><td>Still acts</td></tr>
+<tr><th>What helps</th><td>More individuals</td><td>Several populations in separate places</td></tr>
+</tbody>
+</table>
+
+<h2>How the dangers add up</h2>
+<p>A drought makes a population small. The Allee effect then keeps it small, and luck can finish it. Genetic drift and mating between relatives, which chapter 19 takes up, add to the load. Still, small does not mean doomed. In 1990 Joel Berger reported that bighorn sheep herds of fewer than 50 had all died out within 50 years. Later work on herds in California found that many herds of that size had lasted. Small size raises the risk. It does not set a date.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling any decline an Allee effect.</b> The test is growth <i>per head</i> at low numbers, compared with growth at somewhat higher numbers.</li>
+<li><b>Mixing up the two balance points.</b> Numbers move toward <i>K</i> and away from <i>A</i>.</li>
+<li><b>Adding chances that should be multiplied.</b> For all to die, each must die: multiply.</li>
+<li><b>Thinking that more animals protect against any danger.</b> They do not protect against a freeze that kills every one.</li>
+</ul>

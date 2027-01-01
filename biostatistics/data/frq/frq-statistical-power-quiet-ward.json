@@ -1,0 +1,245 @@
+{
+ "id": "frq-statistical-power-quiet-ward",
+ "type": "problem",
+ "points": 9,
+ "title": "A quieter hospital ward",
+ "units": [
+  "hypothesis-tests"
+ ],
+ "topics": [
+  "statistical-power",
+  "type-i-type-ii",
+  "significance-critical-values"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Plan of a sleep study",
+  "invented": true,
+  "text": "Patients on a ward get a mean of 95 minutes of deep sleep a night, with a known standard deviation of 20 minutes. The hospital wants to know whether quieter carts and dimmer lights raise the mean. It plans a one-sided z-test at α = 0.05 with 25 patients. The changes are costly, and they will be made on every ward if the test rejects.",
+  "table": {
+   "caption": "Plan of the study (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Null value",
+     "95 min"
+    ],
+    [
+     "Standard deviation",
+     "20 min"
+    ],
+    [
+     "Patients",
+     "25"
+    ],
+    [
+     "α",
+     "0.05, one-sided"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Describe a Type I error and a Type II error for this study. Give the consequence of each.",
+   "rubric": [
+    {
+     "point": "Type I: mean deep sleep is still 95 minutes, but the test rejects, so the hospital pays for changes that do not help.",
+     "accept": [
+      "false alarm, money wasted, in context"
+     ]
+    },
+    {
+     "point": "Type II: the changes do raise mean deep sleep, but the test does not reject, so patients lose a real benefit.",
+     "accept": [
+      "miss, benefit lost, in context"
+     ]
+    }
+   ],
+   "sample": "Type I: the changes do nothing and mean deep sleep is still 95 minutes, but the test rejects. The hospital pays for changes on every ward for nothing. Type II: the changes really raise mean deep sleep, but the test does not reject. The wards stay as they are, and patients miss out on better sleep."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Suppose that the changes really raise the mean to 101 minutes. Find the cutoff for the sample mean, and then the power of the study.",
+   "rubric": [
+    {
+     "point": "The standard error is $\\frac{20}{\\sqrt{25}} = 4$ minutes.",
+     "accept": [
+      "4"
+     ]
+    },
+    {
+     "point": "The cutoff is $95 + 1.645 \\times 4 = 101.6$ minutes.",
+     "accept": [
+      "101.58",
+      "101.6"
+     ]
+    },
+    {
+     "point": "The power is the area above the cutoff when the mean is 101: about 0.44.",
+     "accept": [
+      "0.44 to 0.45"
+     ]
+    }
+   ],
+   "sample": "The standard error is 20/√25 = 4 minutes. The test rejects if the sample mean is at least 95 + 1.645(4) = 101.58 minutes. If the true mean is 101, then $z = \\frac{101.58 - 101}{4} = 0.145$. The area above that is 0.44, so the power is 0.44.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "normCdf",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           95,
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "invNorm",
+              "args": [
+               0.95,
+               0,
+               1
+              ]
+             },
+             4
+            ]
+           }
+          ]
+         },
+         101,
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "normCdf",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           95,
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "invNorm",
+              "args": [
+               0.95,
+               0,
+               1
+              ]
+             },
+             4
+            ]
+           }
+          ]
+         },
+         101,
+         4
+        ]
+       },
+       "why": "That is the area below the cutoff, β. Power is the area above it."
+      },
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "normCdf",
+          "args": [
+           {
+            "fn": "add",
+            "args": [
+             95,
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "zCrit",
+                "args": [
+                 0.95
+                ]
+               },
+               4
+              ]
+             }
+            ]
+           },
+           101,
+           4
+          ]
+         }
+        ]
+       },
+       "why": "That uses 1.96, the two-sided critical value. This test is one-sided: 1.645."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The study is run, and the sample mean is 99 minutes. What is the decision, and which type of error is possible?",
+   "rubric": [
+    {
+     "point": "99 is below the cutoff (z = 1.0, p = 0.16), so fail to reject the null hypothesis.",
+     "accept": [
+      "do not reject"
+     ]
+    },
+    {
+     "point": "A Type II error is possible, because the test did not reject.",
+     "accept": [
+      "a miss"
+     ]
+    }
+   ],
+   "sample": "The sample mean of 99 minutes is below 101.58 (z = (99 − 95)/4 = 1.0, p = 0.16), so the hospital fails to reject the null hypothesis. The possible error is Type II: the changes may help, and this small study may have missed it."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A statistician suggests 100 patients in place of 25. Explain what this does to the Type I error rate and to the power for a true mean of 101 minutes.",
+   "rubric": [
+    {
+     "point": "The Type I error rate stays at 0.05, because it is set by α.",
+     "accept": [
+      "no change"
+     ]
+    },
+    {
+     "point": "The power rises, because the standard error falls from 4 to 2 minutes (the power becomes about 0.91).",
+     "accept": [
+      "smaller standard error, so more power"
+     ]
+    }
+   ],
+   "sample": "The Type I error rate stays at 0.05, since α has not changed. The standard error falls to 20/√100 = 2 minutes, so the cutoff drops to 98.29 minutes. For a true mean of 101, $z = \\frac{98.29 - 101}{2} = -1.355$, and the power rises to about 0.91."
+  }
+ ]
+}

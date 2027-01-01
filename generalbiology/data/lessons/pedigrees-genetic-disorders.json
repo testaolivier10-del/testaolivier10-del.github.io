@@ -1,0 +1,71 @@
+{
+ "topic": "pedigrees-genetic-disorders",
+ "hook": "A healthy couple has a child with a condition that no one in either family has ever had. They ask how that is possible, and what it means for the next child. Nobody can set up crosses with people. The answers come from drawing the family.",
+ "prereq": [
+  {
+   "q": "Two <i>Aa</i> parents have a child. What is the chance of <i>aa</i>?",
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "Each parent gives <i>a</i> half the time: 1/2 × 1/2.",
+   "review": "mendel-segregation"
+  },
+  {
+   "q": "When do you multiply two chances?",
+   "options": [
+    "When both things must happen",
+    "When either of two things will do",
+    "When one of them is above 1/2"
+   ],
+   "correct": 0,
+   "why": "“Both” means multiply.",
+   "review": "probability-chi-square"
+  }
+ ],
+ "figure": {
+  "figure": "pedigrees-genetic-disorders-patterns",
+  "caption": "Find an affected child and look at the parents. That one step often decides it."
+ },
+ "chain": [
+  {
+   "cause": "A recessive allele hides in heterozygotes",
+   "effect": "unaffected carriers pass it on unseen"
+  },
+  {
+   "cause": "Two carriers have a child",
+   "effect": "the chance of an affected child is 1/4 each time"
+  },
+  {
+   "cause": "A dominant allele shows with one copy",
+   "effect": "an affected person usually has an affected parent"
+  },
+  {
+   "cause": "The pattern in the family fits one of these",
+   "effect": "you can give genotypes and work out risks"
+  }
+ ],
+ "ideas": [
+  "Two unaffected parents with an affected child: recessive.",
+  "Affected people in every generation, each with an affected parent: likely dominant.",
+  "A healthy brother or sister of a person with a recessive condition is a carrier with a chance of 2/3.",
+  "Chain the chances: both parents carriers, then 1/4 for the child."
+ ],
+ "misconception": {
+  "wrong": "If a couple has one child with a recessive condition, the next three will be healthy.",
+  "right": "The chance is 1/4 for each child, every time. Past children do not change it."
+ },
+ "check": [
+  "gbi-pedigrees-genetic-disorders-1",
+  "gbi-pedigrees-genetic-disorders-2",
+  "gbi-pedigrees-genetic-disorders-3",
+  "gbi-pedigrees-genetic-disorders-4",
+  "gbi-pedigrees-genetic-disorders-5",
+  "gbi-pedigrees-genetic-disorders-7",
+  "gbi-pedigrees-genetic-disorders-8",
+  "gbi-pedigrees-genetic-disorders-13"
+ ],
+ "summary": "A pedigree shows how a trait runs in a family. Recessive conditions can appear in children of unaffected carriers. Dominant ones usually show in each generation. Once you know the pattern, you can write genotypes and calculate the risk for the next child. Tests can find carriers and check cells before or after birth."
+}

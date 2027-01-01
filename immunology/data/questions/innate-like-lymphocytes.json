@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "innate-like-lymphocytes-s1": {
+   "kind": "quantitative",
+   "title": "Hours, not days",
+   "text": "The signal IL-33, which damaged lining cells release, is put into the airways of mice. After 12 hours the lab measures IL-13. No mouse has met this signal before.",
+   "invented": true,
+   "table": {
+    "caption": "IL-13 after 12 hours (invented data for practice)",
+    "cols": [
+     "Mice",
+     "IL-13 in the airways (pg/mL)"
+    ],
+    "rows": [
+     [
+      "complete",
+      "440"
+     ],
+     [
+      "without RAG",
+      "418"
+     ],
+     [
+      "without RAG and without the common gamma chain",
+      "11"
+     ]
+    ]
+   }
+  },
+  "innate-like-lymphocytes-s2": {
+   "kind": "quantitative",
+   "title": "A small share of the blood",
+   "text": "Researchers in Hungary counted three kinds of T cell in the blood of 203 healthy adults.",
+   "source": "Singh et al., GeroScience, 2022",
+   "table": {
+    "caption": "Unconventional T cells in blood",
+    "cols": [
+     "Kind of T cell",
+     "Median share of T cells (%)",
+     "Range that holds 95% of people (%)"
+    ],
+    "rows": [
+     [
+      "MAIT cells",
+      "2.99",
+      "0.27 to 10.74"
+     ],
+     [
+      "gamma delta T cells",
+      "2.175",
+      "0.31 to 11.94"
+     ],
+     [
+      "NKT cells with the fixed receptor",
+      "0.095",
+      "0.01 to 1.52"
+     ]
+    ]
+   }
+  },
+  "innate-like-lymphocytes-s3": {
+   "kind": "quantitative",
+   "title": "What does each cell read?",
+   "text": "Three pure lines of human T cells are mixed with cells that have swallowed bacteria. The lab removes one gene at a time from these presenting cells and measures the response.",
+   "invented": true,
+   "table": {
+    "caption": "Responses of three T cell lines (invented data for practice)",
+    "cols": [
+     "Gene removed from the presenting cells",
+     "Line 1 (%)",
+     "Line 2 (%)",
+     "Line 3 (%)"
+    ],
+    "rows": [
+     [
+      "none",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "CD1d",
+      "6",
+      "97",
+      "103"
+     ],
+     [
+      "MR1",
+      "99",
+      "4",
+      "96"
+     ],
+     [
+      "a butyrophilin (BTN3A1)",
+      "101",
+      "98",
+      "5"
+     ]
+    ]
+   }
+  },
+  "innate-like-lymphocytes-s4": {
+   "kind": "quantitative",
+   "title": "Who mends the gut?",
+   "text": "The lining of the mouse gut is infected with bacteria. The lab measures IL-22 on three days and finds out which cells made it.",
+   "invented": true,
+   "table": {
+    "caption": "Sources of IL-22 (invented data for practice)",
+    "cols": [
+     "Day",
+     "IL-22 in total (units)",
+     "Share from ILC3s (%)",
+     "Share from T cells (%)"
+    ],
+    "rows": [
+     [
+      "2",
+      "60",
+      "95",
+      "5"
+     ],
+     [
+      "5",
+      "120",
+      "60",
+      "40"
+     ],
+     [
+      "9",
+      "200",
+      "20",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-innate-like-lymphocytes-1",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which cell is the most likely source of the IL-13?",
+   "stimulus": "innate-like-lymphocytes-s1",
+   "options": [
+    "A goblet cell of the airway",
+    "A B cell of the airway",
+    "A Th2 cell of the airway",
+    "An ILC2 of the airway"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "RAG separates lymphocytes with made-to-measure receptors from those without.",
+    "options": [
+     "Goblet cells answer IL-13 with mucus. They do not depend on the common gamma chain.",
+     "B cells also need RAG.",
+     "Without RAG there are no T cells, and yet IL-13 is almost unchanged.",
+     "Right: it needs no RAG, answers IL-33, and needs the common gamma chain to develop."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-2",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the loss of the common gamma chain remove these cells?",
+   "stimulus": "innate-like-lymphocytes-s1",
+   "options": [
+    "They use the chain as their antigen receptor",
+    "They need the chain to bind IL-33",
+    "They need the chain to respond to IL-7",
+    "They need the chain to cut and join their DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From Cytokines and their receptors: IL-2, IL-4, IL-7, IL-9, IL-15 and IL-21 share the chain.",
+    "options": [
+     "They have no antigen receptor.",
+     "The receptor for IL-33 belongs to the IL-1 receptor family and does not use this chain.",
+     "Right: IL-7 keeps innate lymphoid cells alive, as it does for young T cells.",
+     "RAG cuts DNA. The common gamma chain is part of cytokine receptors."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-3",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the IL-13 level of complete mice do mice without RAG reach?",
+   "stimulus": "innate-like-lymphocytes-s1",
+   "why": {
+    "correct": "$\\frac{418}{440} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      418,
+      440
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the part that is missing. The question asks what is reached."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-4",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mice of the first two groups are given IL-33 with an egg protein. Three weeks later they get the egg protein alone. Which group can respond to it with IL-13?",
+   "stimulus": "innate-like-lymphocytes-s1",
+   "options": [
+    "Both groups in the same way",
+    "The complete mice",
+    "Neither of the two groups",
+    "The mice without RAG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Innate lymphoid cells are fast and general. T cells are slow and precise.",
+    "options": [
+     "A response to one protein needs lymphocytes with antigen receptors.",
+     "Right: they can have Th2 cells that recognize the egg protein. ILC2s cannot recognize it.",
+     "Complete mice have T cells that can remember the egg protein.",
+     "They have ILC2s, which respond to IL-33 and not to an egg protein."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-5",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has 1,200 T cells per µL of blood and the median share of NKT cells. How many NKT cells are in 1 mL (1,000 µL)?",
+   "stimulus": "innate-like-lymphocytes-s2",
+   "why": {
+    "correct": "1,200 per µL is 1,200,000 per mL. $1{,}200{,}000 \\times 0.00095 = 1{,}140$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellCount",
+     "args": [
+      1200000,
+      [
+       0.095
+      ]
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 114000,
+      "why": "You used 0.095 as a fraction. It is a percentage, so divide by 100."
+     },
+     {
+      "value": 1.14,
+      "why": "That is the number per µL. The question asks for 1 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-6",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Going by the medians, how many MAIT cells are there for each NKT cell?",
+   "stimulus": "innate-like-lymphocytes-s2",
+   "why": {
+    "correct": "$\\frac{2.99}{0.095} \\approx 31.5$, so about 31."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      2.99,
+      0.095
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        2.175,
+        0.095
+       ]
+      },
+      "why": "That is the ratio for gamma delta T cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-7",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column tell you about a person with 0.4% MAIT cells?",
+   "stimulus": "innate-like-lymphocytes-s2",
+   "options": [
+    "The value lies in the usual range",
+    "The value shows a recent infection",
+    "The value is at the median of the group",
+    "The value shows that MAIT cells are missing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A median without a range can mislead, above all for cells that vary this much.",
+    "options": [
+     "Right: 95% of healthy adults lie between 0.27% and 10.74%.",
+     "The table cannot show this. It lists healthy adults.",
+     "The median is 2.99%.",
+     "The median is higher, but healthy people differ up to about 40 times."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-8",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which line consists of MAIT cells?",
+   "stimulus": "innate-like-lymphocytes-s3",
+   "options": [
+    "Line 3",
+    "Line 2",
+    "Line 1",
+    "Lines 1 and 3 together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Match the display molecule to the cell: CD1d with NKT, MR1 with MAIT, butyrophilins with many gamma delta T cells.",
+    "options": [
+     "It needs a butyrophilin, so these are gamma delta T cells of the common blood type.",
+     "Right: it needs MR1, which shows small molecules from microbial vitamin B2 production.",
+     "It needs CD1d, so these are NKT cells.",
+     "They do not need MR1."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-9",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The presenting cells are replaced by cells from an unrelated person with other HLA types. What do you expect for the three lines?",
+   "stimulus": "innate-like-lymphocytes-s3",
+   "options": [
+    "They respond about as well as before",
+    "They respond to the foreign HLA with full strength",
+    "They respond in line 1 and stop in lines 2 and 3",
+    "They stop responding, like most CD8 T cells would"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This makes such cells interesting for treatments with cells from a donor.",
+    "options": [
+     "Right: CD1d, MR1 and butyrophilins hardly differ between people.",
+     "Their receptors are made for other display molecules.",
+     "None of the three depends on HLA-A, HLA-B or HLA-C.",
+     "Ordinary T cells depend on the HLA type. These lines do not read peptides on HLA."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-10",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bacterium does not make its own vitamin B2 and takes it up from its food. Which line responds weakly to it?",
+   "stimulus": "innate-like-lymphocytes-s3",
+   "options": [
+    "Line 2",
+    "Line 1",
+    "Line 3",
+    "Lines 1 and 3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Human cells do not make vitamin B2. So its by-products are a good sign of a microbe.",
+    "options": [
+     "Right: the molecules that MR1 shows arise while a microbe makes the vitamin.",
+     "It reads lipids, and the bacterium still has lipids.",
+     "It reads molecules from another pathway, the one that makes certain lipids.",
+     "Neither reads products of vitamin B2."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-11",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many units of IL-22 come from ILC3s on day 5?",
+   "stimulus": "innate-like-lymphocytes-s4",
+   "why": {
+    "correct": "$0.60 \\times 120 = 72$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ofParent",
+     "args": [
+      120,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the percentage. Multiply it by the total."
+     },
+     {
+      "value": 48,
+      "why": "That is the amount from T cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-12",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does the falling share show that ILC3s make much less IL-22 on day 9 than on day 2?",
+   "stimulus": "innate-like-lymphocytes-s4",
+   "options": [
+    "Yes, since T cells take over ILC3s",
+    "No, the amount falls from 57 to 40 units",
+    "Yes, it falls from 95 to 20 units",
+    "No, the amount rises from 57 to 160 units"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A share can fall steeply while the amount changes little. Always go back to the total.",
+    "options": [
+     "T cells add their own IL-22. They do not turn into ILC3s or remove them.",
+     "Right: 95% of 60 is 57, and 20% of 200 is 40. Most of the change comes from the added T cells.",
+     "These are percentages of two different totals.",
+     "160 units is the amount from T cells on day 9."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-13",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the time course suggest about the division of labor?",
+   "stimulus": "innate-like-lymphocytes-s4",
+   "options": [
+    "ILC3s bridge the days until T cells are ready",
+    "T cells start and ILC3s finish the response",
+    "Both work at the same level at each time",
+    "ILC3s teach T cells which peptide to read"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same cytokine, two sources, two time scales.",
+    "options": [
+     "Right: they supply nearly all IL-22 on day 2, and T cells most of it on day 9.",
+     "The shares show the reverse order.",
+     "The shares shift from 95 to 5 toward 20 to 80.",
+     "IL-22 carries no information about peptides."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-14",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do innate lymphoid cells lack that T cells have?",
+   "options": [
+    "A nucleus",
+    "The ability to release their own cytokines",
+    "An origin in the lymphoid lineage",
+    "A receptor built from gene segments"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Innate in recognition, lymphoid in origin.",
+    "options": [
+     "They are ordinary cells with a nucleus.",
+     "Releasing cytokines is their main work.",
+     "They come from the same lymphoid progenitors as T cells and B cells.",
+     "Right: they respond to cytokines and other signals of the tissue instead."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-15",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about NKT cells are right? Select all that apply.",
+   "options": [
+    "They recognize lipids on CD1d",
+    "They need a week to release their first cytokines",
+    "They carry a T cell receptor",
+    "They are a kind of NK cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The name mixes up two cells. The receptor settles it.",
+    "options": [
+     "A lipid first found in a sea sponge is their best known activator.",
+     "They do so within hours.",
+     "They are T cells with a nearly fixed alpha chain.",
+     "They share some surface proteins with NK cells, hence the name. NK cells have no T cell receptor."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-16",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks IL-33 in the airways. Which cell loses a direct wake-up signal? Select all that apply.",
+   "options": [
+    "ILC2",
+    "ILC1",
+    "MAIT cell",
+    "ILC3"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Alarm cytokines differ, and each finds its own listeners. Drugs that block TSLP, a relative in function, are used in severe asthma.",
+    "options": [
+     "IL-33 from damaged lining cells is one of its main signals.",
+     "It answers IL-12 and IL-18.",
+     "It reads small molecules on MR1, with help from IL-12 and IL-18.",
+     "It answers IL-1β and IL-23."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-17",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A worm damages the gut lining of a mouse that has never had worms. Which cell makes the first IL-13, on day 1 or 2?",
+   "options": [
+    "A memory Th2 cell for this worm",
+    "A resident ILC2",
+    "A Th17 cell",
+    "A naive helper T cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First the resident cells, then the specialists.",
+    "options": [
+     "The mouse has never had worms, so it has no such memory.",
+     "Right: it is already in the tissue and answers alarm cytokines within hours.",
+     "Its products are IL-17 and IL-22.",
+     "It is in a lymph node or the blood, and needs days to divide and choose a kind."
+    ]
+   }
+  },
+  {
+   "id": "imm-innate-like-lymphocytes-18",
+   "unit": "effector-t-nk-cells",
+   "topic": "innate-like-lymphocytes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Pair each innate lymphoid cell with its T cell twin.",
+   "why": {
+    "correct": "The same switches and cytokines, reached with an antigen receptor or without one."
+   },
+   "specific": {
+    "frame": "ILC1 and Th1 cells both release interferon gamma. ILC2 and ___ cells both release IL-5 and IL-13. ILC3 and ___ cells both release IL-22, and both use the gene switch ___.",
+    "slots": {
+     "a": {
+      "label": "Twin of ILC2",
+      "options": [
+       "Th2",
+       "Th1",
+       "Tfh"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Th1 cells are the twin of ILC1.",
+       "2": "Tfh cells help B cells in follicles."
+      }
+     },
+     "b": {
+      "label": "Twin of ILC3",
+      "options": [
+       "Th17",
+       "Th2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Th2 cells are the twin of ILC2."
+      }
+     },
+     "c": {
+      "label": "Switch",
+      "options": [
+       "RORγt",
+       "GATA3",
+       "T-bet"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "GATA3 is shared by ILC2 and Th2 cells.",
+       "2": "T-bet is shared by ILC1 and Th1 cells."
+      }
+     }
+    },
+    "model": "ILC2 pairs with Th2. ILC3 pairs with Th17, and both use RORγt."
+   }
+  }
+ ]
+}

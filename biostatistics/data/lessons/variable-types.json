@@ -1,0 +1,71 @@
+{
+ "topic": "variable-types",
+ "hook": "A spreadsheet from a clinic says that the average blood type is 2.3. The computer made no mistake. Somebody stored the types as 1, 2, 3 and 4, and nobody asked what kind of variable it was.",
+ "prereq": [
+  {
+   "q": "Fifty of 40,000 trout are weighed. What are the 50 trout?",
+   "options": [
+    "The sample",
+    "The population",
+    "The parameter"
+   ],
+   "correct": 0,
+   "why": "The sample is the part that is measured.",
+   "review": "populations-parameters"
+  },
+  {
+   "q": "The average of those 50 weights is a...",
+   "options": [
+    "statistic",
+    "parameter",
+    "census"
+   ],
+   "correct": 0,
+   "why": "It describes the sample, so it is a statistic.",
+   "review": "populations-parameters"
+  }
+ ],
+ "figure": {
+  "figure": "variable-types-one-plant",
+  "caption": "The same plant gives all four kinds. The kind depends on what you record."
+ },
+ "chain": [
+  {
+   "cause": "You decide what one row stands for",
+   "effect": "that is the observational unit"
+  },
+  {
+   "cause": "You record something about each unit",
+   "effect": "each thing you record is a variable, with its own column"
+  },
+  {
+   "cause": "You ask what values it can take",
+   "effect": "groups make it categorical, amounts make it numerical"
+  },
+  {
+   "cause": "The type is known",
+   "effect": "you know which graphs, summaries and tests make sense"
+  }
+ ],
+ "ideas": [
+  "Categorical: <b>nominal</b> (no order) or <b>ordinal</b> (in order). Numerical: <b>discrete</b> (counts) or <b>continuous</b> (any value in a range).",
+  "Digits do not make a variable numerical. Ask whether a difference between two values means anything.",
+  "The <b>explanatory</b> variable helps to explain the <b>response</b> variable. The question decides which is which.",
+  "In a data table, one row is one observation and one column is one variable. Missing values are marked, never typed as 0."
+ ],
+ "misconception": {
+  "wrong": "The inhaler brands are coded 1, 2 and 3, so inhaler is a numerical variable.",
+  "right": "The codes are names written in digits. Inhaler is nominal, and its average means nothing."
+ },
+ "check": [
+  "bst-variable-types-1",
+  "bst-variable-types-2",
+  "bst-variable-types-3",
+  "bst-variable-types-4",
+  "bst-variable-types-8",
+  "bst-variable-types-14",
+  "bst-variable-types-15",
+  "bst-variable-types-18"
+ ],
+ "summary": "Decide what one row stands for, then classify each column. Categorical variables are nominal or ordinal, and numerical variables are discrete or continuous. The explanatory variable helps to explain the response variable. Keep one observation in a row and one variable in a column, and mark missing values as missing."
+}

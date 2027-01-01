@@ -1,0 +1,770 @@
+{
+ "stimuli": {
+  "equivalence-interim-s1": {
+   "kind": "quantitative",
+   "title": "Rehab at home",
+   "text": "After a new knee, patients usually exercise at a clinic. A trial assigns 300 patients at random to the clinic or to video sessions at home. The outcome is the distance walked in 6 minutes, and more is better. Before the trial, patients and doctors agreed that home sessions may cost up to 20 m, since they save so much travel.",
+   "invented": true,
+   "table": {
+    "caption": "Distance walked in 6 minutes, three months after surgery (invented data for practice)",
+    "cols": [
+     "Group",
+     "Patients",
+     "Mean distance (m)",
+     "SD (m)"
+    ],
+    "rows": [
+     [
+      "Home",
+      "150",
+      "412",
+      "60"
+     ],
+     [
+      "Clinic",
+      "150",
+      "417",
+      "60"
+     ]
+    ]
+   }
+  },
+  "equivalence-interim-s2": {
+   "kind": "quantitative",
+   "title": "Five new treatments",
+   "text": "Five trials compare a new treatment with a standard one. The outcome is the share of patients cured. The margin was set at −8 percentage points in each trial.",
+   "invented": true,
+   "table": {
+    "caption": "Results of five noninferiority trials (invented data for practice)",
+    "cols": [
+     "Trial",
+     "New minus standard (points)",
+     "95% interval"
+    ],
+    "rows": [
+     [
+      "1",
+      "3",
+      "−3 to 9"
+     ],
+     [
+      "2",
+      "−4",
+      "−12 to 4"
+     ],
+     [
+      "3",
+      "−4",
+      "−7 to −1"
+     ],
+     [
+      "4",
+      "7",
+      "2 to 12"
+     ],
+     [
+      "5",
+      "−12",
+      "−15 to −9"
+     ]
+    ]
+   }
+  },
+  "equivalence-interim-s3": {
+   "kind": "quantitative",
+   "title": "Generic tablets",
+   "text": "Three generic tablets are compared with the original. The table shows the ratio of the mean amounts of drug in the blood (generic divided by original). The usual rule of the US drug agency, the FDA, is that the 90% interval of the ratio has to lie between 0.80 and 1.25.",
+   "invented": true,
+   "table": {
+    "caption": "Amount of drug in the blood, generic compared with original (invented data for practice)",
+    "cols": [
+     "Tablet",
+     "Ratio",
+     "90% interval"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.97",
+      "0.91 to 1.04"
+     ],
+     [
+      "2",
+      "1.12",
+      "0.99 to 1.27"
+     ],
+     [
+      "3",
+      "0.88",
+      "0.82 to 0.95"
+     ]
+    ]
+   }
+  },
+  "equivalence-interim-s4": {
+   "kind": "quantitative",
+   "title": "A trial with five looks",
+   "text": "A trial of a drug against migraine is planned with five equally spaced looks at the data. The table shows the two-sided cutoffs for p at each look under two plans. Both keep the Type I error rate of the whole trial at 0.05. The last column shows what the trial found.",
+   "invented": true,
+   "table": {
+    "caption": "Cutoffs for five looks (invented data for practice)",
+    "cols": [
+     "Look",
+     "Pocock",
+     "O'Brien-Fleming",
+     "p in this trial"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.016",
+      "0.00001",
+      "0.036"
+     ],
+     [
+      "2",
+      "0.016",
+      "0.0013",
+      "0.012"
+     ],
+     [
+      "3",
+      "0.016",
+      "0.0085",
+      "0.007"
+     ],
+     [
+      "4",
+      "0.016",
+      "0.023",
+      "(not reached)"
+     ],
+     [
+      "5",
+      "0.016",
+      "0.041",
+      "(not reached)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-equivalence-interim-1",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the lower end of the 95% interval for the difference, home minus clinic, with 1.96 as the multiplier. Then give it in meters.",
+   "stimulus": "equivalence-interim-s1",
+   "why": {
+    "correct": "The standard error is $\\sqrt{\\frac{3600}{150} + \\frac{3600}{150}} = 6.93$ m. The interval is $-5 \\pm 13.6$, or −18.6 to 8.6 m."
+   },
+   "setup": {
+    "answer": "(412 - 417) - 1.96 * sqrt(60^2/150 + 60^2/150)",
+    "mistakes": [
+     {
+      "expr": "(412 - 417) + 1.96 * sqrt(60^2/150 + 60^2/150)",
+      "why": "That is the upper end. For \"not much worse\", the lower end decides."
+     },
+     {
+      "expr": "(412 - 417) - sqrt(60^2/150 + 60^2/150)",
+      "why": "Multiply the standard error by 1.96."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       -5,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "zCrit",
+          "args": [
+           0.95
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           60,
+           {
+            "fn": "sqrt",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               2,
+               150
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-2",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The noninferiority margin is −20 m. What do you conclude?",
+   "stimulus": "equivalence-interim-s1",
+   "options": [
+    "Home sessions are better than the clinic",
+    "Home sessions are noninferior to the clinic",
+    "Home sessions are worse than the clinic",
+    "The trial leaves its question open"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the lower end with the margin, not with 0.",
+    "options": [
+     "The interval contains 0, and the estimate is on the side of the clinic.",
+     "Right: the whole interval, from −18.6 m up, lies above −20 m.",
+     "The interval contains 0.",
+     "It gives an answer. The interval lies on one side of the margin."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-3",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Test the null hypothesis that home sessions are worse by 20 m or more. The statistic is $z = \\frac{-5 - (-20)}{6.93}$. What is the one-sided p-value?",
+   "stimulus": "equivalence-interim-s1",
+   "why": {
+    "correct": "$z = \\frac{15}{6.93} = 2.17$, and the area above it is 0.015. This is below 0.025, which matches the 95% interval."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zP",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        15,
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              2,
+              150
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "greater"
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          -5,
+          {
+           "fn": "mul",
+           "args": [
+            60,
+            {
+             "fn": "sqrt",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                2,
+                150
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "two"
+       ]
+      },
+      "why": "That is the usual test with a null value of 0. Here the null value is the margin, −20 m."
+     },
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          15,
+          {
+           "fn": "mul",
+           "args": [
+            60,
+            {
+             "fn": "sqrt",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                2,
+                150
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "two"
+       ]
+      },
+      "why": "The question has one side: \"not worse by 20 m or more\". Do not double."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-4",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The usual two-sided test of \"no difference\" gives p = 0.47. A reporter writes, \"This proves that home and clinic are the same.\" What is wrong?",
+   "stimulus": "equivalence-interim-s1",
+   "options": [
+    "Nothing, because p is far above 0.05",
+    "The p-value should have been compared with 0.025",
+    "The test should have been a paired one, since there are two groups",
+    "A large p-value is no proof of sameness"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Absence of evidence is not evidence of absence. A noninferiority trial is the honest way to ask.",
+    "options": [
+     "A large p-value does not show that there is no difference.",
+     "The reading would be wrong with any cutoff.",
+     "The patients in the two groups are different people.",
+     "Right: the margin and the interval support \"not much worse\". The p-value of 0.47 supports nothing."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-5",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that a third of the patients in both groups skipped most of their sessions. Why is that a special problem in this trial?",
+   "stimulus": "equivalence-interim-s1",
+   "options": [
+    "It makes the groups more alike, which is what the trial hopes for",
+    "It makes the groups less alike, so home sessions would look worse than they are",
+    "It makes the standard error 0, so that there is no interval to work out",
+    "It breaks the random assignment, so that the trial becomes a cohort study"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a trial for a better treatment, sloppiness hides the effect and works against the claim. Here it works for the claim.",
+    "options": [
+     "Right: sloppy trials favor noninferiority. So a per-protocol comparison is reported too.",
+     "If neither group exercises, the difference shrinks.",
+     "The distances still vary from person to person.",
+     "People were assigned at random, whatever they did later."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-6",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these trials show noninferiority? Select all that apply.",
+   "stimulus": "equivalence-interim-s2",
+   "options": [
+    "Trial 1",
+    "Trial 4",
+    "Trial 2",
+    "Trial 5"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Look at the lower end of each interval. Trial 3 passes as well.",
+    "options": [
+     "Right: the lower end, −3, is above −8.",
+     "Right: the lower end is 2, so the new treatment is even better than the standard.",
+     "Not shown: values below −8 are still possible.",
+     "Not shown: the whole interval lies below −8, so the new treatment is worse by more than the margin."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-7",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does trial 3 show?",
+   "stimulus": "equivalence-interim-s2",
+   "options": [
+    "The new treatment is better than the standard",
+    "The trial is inconclusive",
+    "The new treatment is worse, but by less than the margin",
+    "There is a mistake, since \"worse\" and \"noninferior\" exclude each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whether a loss of 1 to 7 points is acceptable was decided when the margin was set.",
+    "options": [
+     "All values in the interval are negative.",
+     "The interval gives clear answers to both questions.",
+     "Right: the interval excludes 0 and it excludes −8.",
+     "They do not. \"Noninferior\" means \"not worse by more than the margin\"."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-8",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trials 2 and 3 have the same estimate. Why do they lead to different conclusions?",
+   "stimulus": "equivalence-interim-s2",
+   "options": [
+    "Trial 2 used a different margin",
+    "Trial 2 has a wider interval, which reaches below −8",
+    "Trial 3 has a higher cure rate in both groups",
+    "Trial 3 used a one-sided test and trial 2 a two-sided test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A small trial cannot show noninferiority by accident of its estimate. It needs precision.",
+    "options": [
+     "The margin was −8 in each trial.",
+     "Right: it is less precise, so a loss of more than 8 points is still possible.",
+     "The table does not show the rates, and they are not the reason.",
+     "Both were judged in the same way."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-9",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tablets meet the rule?",
+   "stimulus": "equivalence-interim-s3",
+   "options": [
+    "Tablet 1 alone",
+    "Tablets 1 and 2",
+    "Tablets 2 and 3",
+    "Tablets 1 and 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tablet 2 has not been shown to differ. It has not been shown to be equivalent either.",
+    "options": [
+     "The interval of tablet 3 lies inside 0.80 to 1.25 as well.",
+     "The interval of tablet 2 ends at 1.27, just above 1.25.",
+     "Tablet 2 fails at the upper end.",
+     "Right: both intervals lie within the limits."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-10",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The interval of tablet 3 leaves out 1. What follows?",
+   "stimulus": "equivalence-interim-s3",
+   "options": [
+    "It gives a little less drug than the original, but the difference is within the limits",
+    "It gives the same amount of drug as the original, because it meets the rule",
+    "It breaks the rule, because a significant difference means that it is not equivalent",
+    "It gives 88% of patients the right dose, and the others get too little"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Significance asks about 1. Equivalence asks about the limits.",
+    "options": [
+     "Right: a real difference can be too small to matter.",
+     "Meeting the rule means \"close enough\", not \"the same\".",
+     "The rule looks at the limits 0.80 and 1.25, not at 1.",
+     "0.88 is a ratio of means, not a share of patients."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-11",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The limits are symmetric for ratios: if the generic may give 0.80 times the original, then the original may give 0.80 times the generic. Work out the upper limit from this.",
+   "stimulus": "equivalence-interim-s3",
+   "why": {
+    "correct": "$\\frac{1}{0.80} = 1.25$. On a log scale, 0.80 and 1.25 are equally far from 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "0.80 and 1.20 are symmetric for differences. For ratios, divide 1 by 0.80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-12",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which look does this trial stop under the O'Brien-Fleming plan?",
+   "stimulus": "equivalence-interim-s4",
+   "options": [
+    "At look 1",
+    "At look 2",
+    "At look 3",
+    "It goes on past look 3"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Go down the column and stop at the first p that meets its cutoff.",
+    "options": [
+     "0.036 is far above 0.00001.",
+     "0.012 is above 0.0013. The Pocock plan would stop here, since 0.012 is below 0.016.",
+     "Right: 0.007 is below 0.0085.",
+     "Compare 0.007 with 0.0085."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-13",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With no plan, a team tests at 0.05 at each of five looks. The chance of at least one false alarm is then 0.142. How many times the planned risk is that?",
+   "stimulus": "equivalence-interim-s4",
+   "why": {
+    "correct": "$\\frac{0.142}{0.05} = 2.8$ times. It is less than $1 - 0.95^5 = 0.226$, because each look contains the data of the earlier ones."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.142,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Five looks do not multiply the risk by 5, since the looks share data."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "familyError",
+         "args": [
+          0.05,
+          5
+         ]
+        },
+        0.05
+       ]
+      },
+      "why": "That treats the looks as independent tests. The given chance is 0.142."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-14",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many trials prefer O'Brien-Fleming to Pocock. Which advantage does the table show?",
+   "stimulus": "equivalence-interim-s4",
+   "options": [
+    "It makes it easier to stop the trial at the first of the looks",
+    "At the end, the last cutoff is still close to 0.05",
+    "Its cutoffs add up to 0.05",
+    "It needs no more than one look"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early on, just an overwhelming result can stop the trial. That is what most boards want.",
+    "options": [
+     "The opposite is true: 0.00001 is much stricter than 0.016.",
+     "Right: 0.041 against 0.016. Little is lost by having looked.",
+     "They do not have to. The looks overlap.",
+     "The plan has five."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-15",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an interim analysis?",
+   "options": [
+    "An analysis of the data by a second team",
+    "An analysis of a subgroup of the patients",
+    "An analysis that was added after the trial had ended",
+    "A planned analysis while the trial is still running"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Interim means \"in the meantime\".",
+    "options": [
+     "That is an independent check.",
+     "That can happen at any time.",
+     "That would be exploratory.",
+     "Right: a data monitoring board usually looks at it."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-16",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reason for stopping a trial early is <i>not</i> a good one? Select all that apply.",
+   "options": [
+    "Patients on the new drug have clearly more heart attacks",
+    "The planned boundary for benefit was crossed at the second look",
+    "p has just dropped below 0.05 at a look that nobody had planned",
+    "Even a lucky second half could hardly lead to a positive result"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Harm, clear benefit and futility are the three usual reasons, each with rules made in advance.",
+    "options": [
+     "This is a good reason: harm comes first.",
+     "This is a good reason: the plan allowed for it.",
+     "Not a good reason: this is optional stopping.",
+     "This is a good reason: it is called stopping for futility."
+    ]
+   }
+  },
+  {
+   "id": "bst-equivalence-interim-17",
+   "unit": "evidence-practice",
+   "topic": "equivalence-interim",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trial stops early for benefit after 60 of 400 planned patients. What should you expect of its estimate?",
+   "options": [
+    "It is probably too large, because trials stop when chance is on their side",
+    "It is probably too small, because the trial had no time to show the full effect",
+    "It is about right, because the boundary has corrected the estimate",
+    "It is worthless, because the trial did not reach its planned size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the filter from P-hacking and reproducible research again: you see the result because it was extreme.",
+    "options": [
+     "Right: later studies often find a smaller effect.",
+     "Trials stop at a high point, not at a low one.",
+     "The boundary controls false alarms. It does not correct the size.",
+     "A planned early stop is valid. The size of the effect is just less certain."
+    ]
+   }
+  }
+ ]
+}

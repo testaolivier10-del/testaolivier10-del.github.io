@@ -1,0 +1,212 @@
+{
+ "id": "frq-cisco-summer-squeeze",
+ "type": "problem",
+ "title": "A cold-water fish runs out of room",
+ "units": [
+  "biomes-waters"
+ ],
+ "topics": [
+  "lake-zones-turnover",
+  "light-oxygen-salinity"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Lake Orrin in summer",
+  "invented": true,
+  "text": "Cisco are fish of cold water. In this problem they need water below 18 °C with at least 3.0 mg/L of oxygen. Lake Orrin forms its layers on June 1. The bottom water then holds 9.6 mg/L of oxygen, and bacteria use 0.075 mg/L a day. The attenuation coefficient for light is <i>k</i> = 0.46 per m. The lake turns over on October 1, after 122 days.",
+  "table": {
+   "caption": "Temperature on July 20 (invented data for practice)",
+   "cols": [
+    "Depth (m)",
+    "Temperature (°C)"
+   ],
+   "rows": [
+    [
+     "0",
+     "23.6"
+    ],
+    [
+     "4",
+     "23.1"
+    ],
+    [
+     "7",
+     "21.9"
+    ],
+    [
+     "9",
+     "15.1"
+    ],
+    [
+     "12",
+     "10.3"
+    ],
+    [
+     "18",
+     "8.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Between which two depths in the table does the thermocline lie? Support your answer with a calculation.",
+   "rubric": [
+    {
+     "point": "Between 7 and 9 m.",
+     "accept": [
+      "7 to 9 m"
+     ]
+    },
+    {
+     "point": "The drop there is (21.9 − 15.1)/2 = 3.4 °C per m, more than in any other step.",
+     "accept": [
+      "a comparison of at least two steps with the right numbers"
+     ]
+    }
+   ],
+   "sample": "Between 7 and 9 m. The temperature falls by (21.9 − 15.1)/2 = 3.4 °C per m there. From 9 to 12 m it falls by only 1.6 °C per m, and from 4 to 7 m by 0.4 °C per m."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "At what depth is 1% of the surface light left? Use it to explain why algae add little oxygen to the bottom layer.",
+   "rubric": [
+    {
+     "point": "$z = \\ln(100)/0.46 = 10.0$ m.",
+     "accept": [
+      "about 10 m"
+     ]
+    },
+    {
+     "point": "Below about 10 m it is too dark for photosynthesis to pay, and most of the bottom layer lies deeper than that.",
+     "accept": [
+      "the bottom layer is mostly outside the photic zone"
+     ]
+    }
+   ],
+   "sample": "$z = \\frac{\\ln 100}{0.46} = \\frac{4.61}{0.46} = 10.0$ m. The bottom layer begins at about 9 m, so nearly all of it lies below the photic zone. Algae there would use more oxygen than they make.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "ln",
+        "args": [
+         100
+        ]
+       },
+       0.46
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         100,
+         0.46
+        ]
+       },
+       "why": "Take the natural logarithm of 100 before you divide by k."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "After how many days is the bottom water down to 3.0 mg/L? Do the cisco make it to turnover?",
+   "rubric": [
+    {
+     "point": "(9.6 − 3.0)/0.075 = 88 days.",
+     "accept": [
+      "88 days, about August 28"
+     ]
+    },
+    {
+     "point": "No: turnover comes after 122 days, so for about 34 days the bottom water has too little oxygen.",
+     "accept": [
+      "88 is less than 122, with a conclusion"
+     ]
+    },
+    {
+     "point": "The water above is too warm for them, so they cannot simply move up.",
+     "accept": [
+      "they are caught between warm water and water low in oxygen"
+     ]
+    }
+   ],
+   "sample": "It takes (9.6 − 3.0)/0.075 = 88 days, until about August 28. Turnover comes on day 122, about 34 days later. In that time the deep water has too little oxygen, and the water above the thermocline is warmer than 18 °C. Some fish may survive in a thin band between the two, but the lake as a whole no longer has room for them.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         9.6,
+         3
+        ]
+       },
+       0.075
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         9.6,
+         0.075
+        ]
+       },
+       "why": "That is the time until all oxygen is gone. The fish need 3.0 mg/L, so stop there."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Less fertilizer now reaches the lake, and fewer algae grow. Explain how this could save the cisco, although the lake is as warm as before.",
+   "rubric": [
+    {
+     "point": "Fewer algae die and sink into the bottom layer.",
+     "accept": [
+      "less dead matter reaches the bottom"
+     ]
+    },
+    {
+     "point": "Bacteria then use less oxygen a day, so the bottom water stays above 3.0 mg/L for longer, perhaps until turnover.",
+     "accept": [
+      "a daily use below 6.6/122 = 0.054 mg/L would be low enough"
+     ]
+    }
+   ],
+   "sample": "With fewer algae, less dead matter sinks to the bottom. Bacteria there use less oxygen each day. If the use drops below (9.6 − 3.0)/122 = 0.054 mg/L a day, the cold bottom water keeps at least 3.0 mg/L until October 1, and the fish have a refuge."
+  }
+ ],
+ "points": 9
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "transcription-basics",
+ "hook": "The death cap is a pale, ordinary-looking mushroom. Its poison does not burn or sting. It jams one enzyme, the one that copies genes into RNA. For hours the person may feel fine, because the cells are living on old messages. Then the messages run out.",
+ "prereq": [
+  {
+   "q": "What is made when a gene is transcribed?",
+   "options": [
+    "RNA",
+    "Protein",
+    "A second DNA helix"
+   ],
+   "correct": 0,
+   "why": "Transcription makes an RNA copy. Translation makes the protein.",
+   "review": "central-dogma-code"
+  },
+  {
+   "q": "In which direction does a new DNA strand grow?",
+   "options": [
+    "From 5′ to 3′",
+    "From 3′ to 5′",
+    "In both directions"
+   ],
+   "correct": 0,
+   "why": "Nucleotides are added at the 3′ end. RNA grows the same way.",
+   "review": "how-dna-replicates"
+  }
+ ],
+ "figure": {
+  "figure": "transcription-basics-bubble",
+  "caption": "The enzyme opens a short stretch, copies one strand, and closes the helix behind it."
+ },
+ "chain": [
+  {
+   "cause": "Proteins and RNA polymerase gather at a promoter",
+   "effect": "the helix opens, and the direction is set"
+  },
+  {
+   "cause": "RNA polymerase reads the template from 3′ to 5′",
+   "effect": "the RNA grows from 5′ to 3′"
+  },
+  {
+   "cause": "The enzyme moves on",
+   "effect": "the RNA peels off, and the helix closes behind it"
+  },
+  {
+   "cause": "The end signal is copied",
+   "effect": "the RNA is let go, and the enzyme leaves"
+  }
+ ],
+ "ideas": [
+  "The <b>promoter</b> decides where copying starts, in which direction, and so which strand is read.",
+  "RNA = the coding strand with U for T.",
+  "RNA polymerase needs no primer and no helicase.",
+  "Many polymerases can copy one gene at the same time, one behind the other.",
+  "In bacteria a <b>terminator</b> ends transcription. A <b>stop codon</b> ends translation."
+ ],
+ "misconception": {
+  "wrong": "The coding strand is the one that RNA polymerase reads.",
+  "right": "It reads the <i>template</i> strand. The coding strand gets its name because it has the same order of bases as the RNA."
+ },
+ "check": [
+  "gbi-transcription-basics-1",
+  "gbi-transcription-basics-2",
+  "gbi-transcription-basics-3",
+  "gbi-transcription-basics-5",
+  "gbi-transcription-basics-6",
+  "gbi-transcription-basics-9",
+  "gbi-transcription-basics-13",
+  "gbi-transcription-basics-17"
+ ],
+ "summary": "Transcription begins when RNA polymerase attaches at a promoter. The enzyme opens the helix and pairs RNA nucleotides with the template strand, building the RNA from 5′ to 3′. It lets go near the end of the gene. The RNA has the same order of bases as the coding strand, with U in place of T. How often copying starts is the main way in which a cell controls a gene."
+}

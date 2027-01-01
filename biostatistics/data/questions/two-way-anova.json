@@ -1,0 +1,839 @@
+{
+ "stimuli": {
+  "two-way-anova-s1": {
+   "kind": "quantitative",
+   "title": "Calling frogs, noise and warmth",
+   "text": "Twelve male frogs are put in separate tanks at random. Two frogs get each combination of background sound (quiet, road, stream) and night temperature (cool, warm). The response is calls per minute. The grand mean is 8.5, and the total sum of squares is 103.",
+   "invented": true,
+   "table": {
+    "caption": "Calls per minute (invented data for practice)",
+    "cols": [
+     "Sound",
+     "Cool night",
+     "Warm night",
+     "Mean"
+    ],
+    "rows": [
+     [
+      "Quiet",
+      "3, 5",
+      "6, 8",
+      "5.5"
+     ],
+     [
+      "Road",
+      "7, 9",
+      "12, 14",
+      "10.5"
+     ],
+     [
+      "Stream",
+      "8, 10",
+      "9, 11",
+      "9.5"
+     ],
+     [
+      "Mean",
+      "7",
+      "?",
+      "8.5"
+     ]
+    ]
+   }
+  },
+  "two-way-anova-s2": {
+   "kind": "quantitative",
+   "title": "A vaccine schedule in four age groups",
+   "text": "In a trial, 120 volunteers get one of two vaccine schedules, with 15 volunteers for each combination of schedule and age group. The response is the logarithm of the antibody level.",
+   "invented": true,
+   "table": {
+    "caption": "Two-way ANOVA (invented data for practice)",
+    "cols": [
+     "Source",
+     "Degrees of freedom",
+     "F",
+     "p"
+    ],
+    "rows": [
+     [
+      "Schedule",
+      "1",
+      "9.80",
+      "0.002"
+     ],
+     [
+      "Age group",
+      "3",
+      "1.20",
+      "0.31"
+     ],
+     [
+      "Schedule × age group",
+      "3",
+      "0.70",
+      "0.55"
+     ],
+     [
+      "Within cells",
+      "?",
+      "",
+      ""
+     ],
+     [
+      "Total",
+      "?",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  "two-way-anova-s3": {
+   "kind": "quantitative",
+   "title": "How well geckos cling",
+   "text": "A lab measures how firmly 40 geckos hold on, as a score from 0 to 100. Lots assign 10 geckos to each combination of surface and air. The standard deviation is 8 in every cell.",
+   "invented": true,
+   "table": {
+    "caption": "Mean grip score, 10 geckos per cell (invented data for practice)",
+    "cols": [
+     "Surface",
+     "Dry air",
+     "Humid air",
+     "Mean"
+    ],
+    "rows": [
+     [
+      "Glass",
+      "52",
+      "60",
+      "56"
+     ],
+     [
+      "Leaf",
+      "55",
+      "71",
+      "63"
+     ],
+     [
+      "Mean",
+      "53.5",
+      "65.5",
+      "59.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-two-way-anova-1",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the marginal mean for warm nights?",
+   "stimulus": "two-way-anova-s1",
+   "why": {
+    "correct": "$\\frac{6 + 8 + 12 + 14 + 9 + 11}{6} = 10$ calls per minute, averaged over all three sounds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       6,
+       8,
+       12,
+       14,
+       9,
+       11
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the cell mean for road noise on warm nights. Average over all three sounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-2",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sum of squares <i>within</i> cells?",
+   "stimulus": "two-way-anova-s1",
+   "why": {
+    "correct": "In every cell the two values lie 1 above and 1 below the cell mean, so each cell adds $1 + 1 = 2$. Six cells give 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anova2",
+     "args": [
+      [
+       [
+        [
+         3,
+         5
+        ],
+        [
+         6,
+         8
+        ]
+       ],
+       [
+        [
+         7,
+         9
+        ],
+        [
+         12,
+         14
+        ]
+       ],
+       [
+        [
+         8,
+         10
+        ],
+        [
+         9,
+         11
+        ]
+       ]
+      ]
+     ],
+     "pick": "ssw"
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Each cell has two values, and each of them adds 1."
+     },
+     {
+      "value": 2,
+      "why": "That is one cell. There are six."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-3",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the sum of squares for <i>sound</i>. Then give its value.",
+   "stimulus": "two-way-anova-s1",
+   "why": {
+    "correct": "Each sound mean stands for 4 frogs: $4(9 + 4 + 1) = 56$."
+   },
+   "setup": {
+    "answer": "4 * ((5.5 - 8.5)^2 + (10.5 - 8.5)^2 + (9.5 - 8.5)^2)",
+    "mistakes": [
+     {
+      "expr": "2 * ((5.5 - 8.5)^2 + (10.5 - 8.5)^2 + (9.5 - 8.5)^2)",
+      "why": "Each sound was used with 4 frogs: 2 on cool and 2 on warm nights."
+     },
+     {
+      "expr": "(5.5 - 8.5)^2 + (10.5 - 8.5)^2 + (9.5 - 8.5)^2",
+      "why": "Multiply by the number of frogs behind each mean, 4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "anova2",
+      "args": [
+       [
+        [
+         [
+          3,
+          5
+         ],
+         [
+          6,
+          8
+         ]
+        ],
+        [
+         [
+          7,
+          9
+         ],
+         [
+          12,
+          14
+         ]
+        ],
+        [
+         [
+          8,
+          10
+         ],
+         [
+          9,
+          11
+         ]
+        ]
+       ]
+      ],
+      "pick": "ssa"
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bst-two-way-anova-4",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sum of squares for temperature is 27. What is the one for the interaction?",
+   "stimulus": "two-way-anova-s1",
+   "why": {
+    "correct": "What is left of the total: $103 - 56 - 27 - 12 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anova2",
+     "args": [
+      [
+       [
+        [
+         3,
+         5
+        ],
+        [
+         6,
+         8
+        ]
+       ],
+       [
+        [
+         7,
+         9
+        ],
+        [
+         12,
+         14
+        ]
+       ],
+       [
+        [
+         8,
+         10
+        ],
+        [
+         9,
+         11
+        ]
+       ]
+      ]
+     ],
+     "pick": "ssi"
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Take out the sum of squares within cells too, 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-5",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find F for sound.",
+   "stimulus": "two-way-anova-s1",
+   "why": {
+    "correct": "Mean square for sound: $\\frac{56}{2} = 28$. Within cells: $\\frac{12}{6} = 2$, since each of the 6 cells gives 1 degree of freedom. $F = \\frac{28}{2} = 14$, and p = 0.005."
+   },
+   "numeric": {
+    "from": {
+     "fn": "anova2",
+     "args": [
+      [
+       [
+        [
+         3,
+         5
+        ],
+        [
+         6,
+         8
+        ]
+       ],
+       [
+        [
+         7,
+         9
+        ],
+        [
+         12,
+         14
+        ]
+       ],
+       [
+        [
+         8,
+         10
+        ],
+        [
+         9,
+         11
+        ]
+       ]
+      ]
+     ],
+     "pick": "fa"
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        56,
+        2
+       ]
+      },
+      "why": "That is the mean square for sound. Divide it by the mean square within cells."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        12
+       ]
+      },
+      "why": "Turn the sum of squares within cells into a mean square: 12 ÷ 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-6",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom are there within cells?",
+   "stimulus": "two-way-anova-s2",
+   "why": {
+    "correct": "There are $2 \\times 4 = 8$ cells, and each gives $15 - 1 = 14$. So $8 \\times 14 = 112$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 119,
+      "why": "That is the total: 120 − 1."
+     },
+     {
+      "value": 116,
+      "why": "One degree of freedom is lost for each of the 8 cell means, not for the 4 age groups alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-7",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line of the table should you read first?",
+   "stimulus": "two-way-anova-s2",
+   "options": [
+    "The line for schedule, because it has the smallest p-value of the three",
+    "The line for age group, because nobody can assign an age to a volunteer",
+    "The line for the interaction, because it tells you how to read the others",
+    "The line within cells, because it is the bottom of the F ratios"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interaction first, main effects second.",
+    "options": [
+     "The order of reading does not depend on which p-value is smallest.",
+     "That matters for claims about cause, not for the order of reading.",
+     "Right: if the effect of schedule depended on age, one average effect could mislead.",
+     "It is needed for the calculation, but it answers no question."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-8",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the table show at α = 0.05?",
+   "stimulus": "two-way-anova-s2",
+   "options": [
+    "The schedule makes a difference, with no clear sign that its effect changes with age",
+    "The schedule makes a difference and so does age, but not the two of them taken together",
+    "The schedule works equally well in the four age groups, as p = 0.55 proves it",
+    "Schedule and age group are linked, since they stand in one table with each other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "State the main effect, and say that no interaction was detected.",
+    "options": [
+     "Right: p = 0.002 for schedule, and 0.55 for the interaction.",
+     "Age has p = 0.31, so there is no clear effect of age.",
+     "A large p-value does not prove equal effects. It shows no clear difference.",
+     "Volunteers were spread evenly over the cells, so the two factors are not linked."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-9",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Age group was not assigned by chance, but schedule was. What follows?",
+   "stimulus": "two-way-anova-s2",
+   "options": [
+    "Neither factor may be tested in this design",
+    "Both effects can be called causes of the response",
+    "The interaction may not be tested",
+    "Only the schedule effect supports a claim of cause"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A design can mix an assigned factor with one that people bring along.",
+    "options": [
+     "Both can be tested. The difference lies in what you may conclude.",
+     "Age groups may differ in many other ways.",
+     "It can be. It asks if the effect of the schedule is alike at all ages.",
+     "Right: chance made the two schedule groups alike in other respects."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-10",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the main effect of humid air (humid minus dry)?",
+   "stimulus": "two-way-anova-s3",
+   "why": {
+    "correct": "Compare the marginal means: $65.5 - 53.5 = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      65.5,
+      53.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the effect on glass alone. The main effect averages over both surfaces."
+     },
+     {
+      "value": 16,
+      "why": "That is the effect on leaves alone. The main effect averages over both surfaces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-11",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the sum of squares for <i>air</i>. Then give its value.",
+   "stimulus": "two-way-anova-s3",
+   "why": {
+    "correct": "Each marginal mean for air stands for 20 geckos: $20(36 + 36) = 1440$."
+   },
+   "setup": {
+    "answer": "20 * ((53.5 - 59.5)^2 + (65.5 - 59.5)^2)",
+    "mistakes": [
+     {
+      "expr": "10 * ((53.5 - 59.5)^2 + (65.5 - 59.5)^2)",
+      "why": "10 is the number in one cell. Each air mean covers two cells, so 20 geckos."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       20,
+       72
+      ]
+     },
+     "prob": false,
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "bst-two-way-anova-12",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is F for air?",
+   "stimulus": "two-way-anova-s3",
+   "why": {
+    "correct": "Mean square for air: $\\frac{1440}{1} = 1440$. Within cells: the common variance, $8^2 = 64$. $F = \\frac{1440}{64} = 22.5$ with 1 and 36 degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1440,
+      64
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "Divide by the variance, 8² = 64, not by the standard deviation."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        720,
+        64
+       ]
+      },
+      "why": "Air has 2 levels, so 1 degree of freedom. Divide 1440 by 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-13",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many F-tests does a two-way ANOVA with several units per cell give?",
+   "options": [
+    "One, for the two factors taken together",
+    "Two, one for each of the two factors",
+    "Three, with one for the interaction",
+    "Four, one for each cell of a two-by-two table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two main effects and one interaction.",
+    "options": [
+     "Each factor has its own test.",
+     "The interaction has a test too.",
+     "Right: two main effects and one interaction.",
+     "The number of tests does not depend on the number of cells."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-14",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student crosses two diets with three temperatures but keeps one fish in each of the six tanks. Why can the usual two-way ANOVA not test the interaction?",
+   "options": [
+    "Six fish are too few for the calculation of the six cell means",
+    "With one value per cell there is no scatter within cells",
+    "Diet and temperature are factors of two different kinds",
+    "The three temperatures are numbers and not categories"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Plan at least two independent units per cell, and preferably more.",
+    "options": [
+     "A mean of one value is just that value.",
+     "Right: 6 cells × 0 degrees of freedom leave nothing to judge the interaction against.",
+     "Factors of any kind can be crossed.",
+     "The levels of a factor may be numbers."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-15",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "You plan a study with 3 soils, 4 watering plans and 6 pots per combination. How many pots do you need?",
+   "why": {
+    "correct": "$3 \\times 4 \\times 6 = 72$ pots."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        7,
+        6
+       ]
+      },
+      "why": "Multiply the levels. Three soils and four plans make 12 combinations, not 7."
+     },
+     {
+      "value": 12,
+      "why": "That is the number of combinations. Each needs 6 pots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-16",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conditions does a two-way ANOVA need? Select all that apply.",
+   "options": [
+    "Units are independent, within and between cells",
+    "Both factors were assigned by chance",
+    "The two factors do not interact",
+    "Spreads are similar in the cells, and values roughly normal"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Think of the cells as the groups of a one-way ANOVA. The conditions are the same.",
+    "options": [
+     "Right: this comes from the design.",
+     "That is needed for claims about cause, not for the test itself.",
+     "The analysis tests for an interaction. It does not rule one out.",
+     "Right: these are the conditions of one-way ANOVA, applied to the cells."
+    ]
+   }
+  },
+  {
+   "id": "bst-two-way-anova-17",
+   "unit": "anova-several-factors",
+   "topic": "two-way-anova",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sixty bean plants get one of two lights and one of three soils, 10 plants per cell. F(light) = 11.0, p = 0.002. F(soil) = 0.8, p = 0.45. F(light × soil) = 0.5, p = 0.61. Complete the report.",
+   "why": {
+    "correct": "Name the factor, say that the effect is an average over the other factor, and report the interaction."
+   },
+   "specific": {
+    "frame": "Mean height {a}. The data {b}.",
+    "slots": {
+     "a": {
+      "label": "Main effect of light",
+      "options": [
+       "differs between the two lights, averaged over the soils",
+       "differs between the two lights in one of the soils",
+       "is the same under both lights"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A main effect is an average over all the soils.",
+       "2": "p = 0.002 speaks against equal means."
+      }
+     },
+     "b": {
+      "label": "The interaction",
+      "options": [
+       "give no clear sign that the effect of light depends on the soil",
+       "show that light and soil work together",
+       "prove that light has the same effect in each soil"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "p = 0.61 gives no evidence of an interaction.",
+       "2": "A large p-value cannot prove that effects are equal."
+      }
+     }
+    },
+    "model": "Mean height differs between the two lights, averaged over the soils. The data give no clear sign that the effect of light depends on the soil."
+   }
+  }
+ ]
+}

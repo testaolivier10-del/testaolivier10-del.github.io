@@ -1,0 +1,76 @@
+{
+ "topic": "negative-selection-aire",
+ "hook": "Insulin is made in the pancreas. T cells grow up in the thymus, behind the breastbone, and never see the pancreas before they graduate. So how does the body find the T cells that would attack it? The thymus makes a little insulin itself.",
+ "prereq": [
+  {
+   "q": "What does a weak grip on self MHC do for a double-positive cell?",
+   "options": [
+    "It saves the cell",
+    "It kills the cell",
+    "It sends the cell back to the marrow"
+   ],
+   "correct": 0,
+   "why": "That is positive selection.",
+   "review": "positive-selection"
+  },
+  {
+   "q": "What happens to a B cell that keeps binding self strongly after editing?",
+   "options": [
+    "It dies by clonal deletion",
+    "It becomes a plasma cell",
+    "It moves to the thymus"
+   ],
+   "correct": 0,
+   "why": "Deletion is the last resort for B cells.",
+   "review": "b-cell-selection-subsets"
+  }
+ ],
+ "figure": {
+  "figure": "negative-selection-aire-window",
+  "caption": "The same receptor property, read three ways."
+ },
+ "chain": [
+  {
+   "cause": "AIRE switches on genes of other tissues in medullary cells",
+   "effect": "small amounts of insulin, eye and gland proteins are made"
+  },
+  {
+   "cause": "Peptides are shown there and on nearby dendritic cells",
+   "effect": "T cells meet samples of distant organs"
+  },
+  {
+   "cause": "A receptor grips a self peptide strongly",
+   "effect": "the T cell gets a strong signal and dies"
+  },
+  {
+   "cause": "A T cell meets nothing that it grips strongly",
+   "effect": "it leaves the thymus as a naive T cell"
+  },
+  {
+   "cause": "AIRE is missing",
+   "effect": "T cells against many organs get out: APS-1"
+  }
+ ],
+ "ideas": [
+  "No grip: neglect. Weak grip: live. Strong grip: die.",
+  "Proteins found everywhere delete in the cortex. Tissue proteins need AIRE and the medulla.",
+  "Both dendritic cells and medullary epithelial cells delete.",
+  "Loss of AIRE causes disease in several organs at once.",
+  "Selection leaks, so the tissues need controls of their own."
+ ],
+ "misconception": {
+  "wrong": "Negative selection removes T cells that fail to recognize self.",
+  "right": "Those die by neglect. Negative selection removes cells that recognize self too strongly."
+ },
+ "check": [
+  "imm-negative-selection-aire-1",
+  "imm-negative-selection-aire-4",
+  "imm-negative-selection-aire-6",
+  "imm-negative-selection-aire-8",
+  "imm-negative-selection-aire-9",
+  "imm-negative-selection-aire-10",
+  "imm-negative-selection-aire-11",
+  "imm-negative-selection-aire-14"
+ ],
+ "summary": "Negative selection removes thymocytes that grip self too strongly. Much of it happens in the cortex, on proteins found everywhere. In the medulla AIRE lets epithelial cells make samples of tissue proteins, so T cells against distant organs can be found as well. When AIRE is missing, such cells escape and attack several glands. The strength of the grip sets the fate: none, weak or strong."
+}

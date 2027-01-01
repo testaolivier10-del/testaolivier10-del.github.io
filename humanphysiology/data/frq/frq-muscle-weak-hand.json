@@ -1,0 +1,231 @@
+{
+ "id": "frq-muscle-weak-hand",
+ "type": "problem",
+ "points": 9,
+ "title": "A hand that tires too soon",
+ "units": [
+  "muscle-physiology"
+ ],
+ "topics": [
+  "neuromuscular-junction",
+  "twitch-tetanus-motor-units"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Tests of one hand muscle",
+  "invented": true,
+  "text": "Rui, an invented adult, has a grip that starts well and fades within a minute. A needle electrode records from single fibers at the end plate. A drug blocks the muscle’s own action potentials, so that the end-plate potentials can be seen. In both people 20 mV of depolarization are needed to reach threshold.",
+  "table": {
+   "caption": "End plates of Rui and of a healthy person (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Healthy",
+    "Rui"
+   ],
+   "rows": [
+    [
+     "Response to one vesicle (mV)",
+     "0.60",
+     "0.24"
+    ],
+    [
+     "End-plate potential, 1st impulse (mV)",
+     "42",
+     "21.6"
+    ],
+    [
+     "End-plate potential, 5th impulse (mV)",
+     "36",
+     "18"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "How many vesicles does the first impulse release at each end plate? Is the fault in the nerve terminal or in the muscle?",
+   "rubric": [
+    {
+     "point": "Healthy: 42/0.60 = 70 vesicles.",
+     "accept": [
+      "70"
+     ]
+    },
+    {
+     "point": "Rui: 21.6/0.24 = 90 vesicles.",
+     "accept": [
+      "90"
+     ]
+    },
+    {
+     "point": "Release is not reduced. The response to each vesicle is small, so the fault is in the muscle membrane (the receptors).",
+     "accept": [
+      "too few acetylcholine receptors"
+     ]
+    }
+   ],
+   "sample": "Healthy: 42/0.60 = 70 vesicles. Rui: 21.6/0.24 = 90 vesicles. Rui’s nerve releases at least as much as normal. Each vesicle causes 0.24 mV and not 0.60 mV, so the end plate responds poorly. The receptors are at fault.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       21.6,
+       0.24
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         21.6,
+         0.6
+        ]
+       },
+       "why": "Use Rui’s own response to one vesicle, 0.24 mV."
+      },
+      {
+       "value": 70,
+       "why": "That is the healthy person."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the safety factor for the 1st and the 5th impulse in Rui. What happens to the fiber each time?",
+   "rubric": [
+    {
+     "point": "1st: 21.6/20 = 1.08. The fiber fires.",
+     "accept": [
+      "1.1, above 1"
+     ]
+    },
+    {
+     "point": "5th: 18/20 = 0.90. The fiber does not fire.",
+     "accept": [
+      "0.9, below 1"
+     ]
+    }
+   ],
+   "sample": "For the first impulse 21.6/20 = 1.08, just enough, so the fiber fires. For the fifth 18/20 = 0.90, so threshold is not reached and the fiber stays silent.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       18,
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         21.6,
+         20
+        ]
+       },
+       "why": "That is the 1st impulse. The number to enter is the one for the 5th."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         36,
+         20
+        ]
+       },
+       "why": "That is the healthy person."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Release also falls in the healthy person, from 42 to 36 mV. Explain why only Rui’s grip fades, using motor units and the all-or-none rule.",
+   "rubric": [
+    {
+     "point": "36 mV is still well above 20 mV, so every healthy fiber goes on firing.",
+     "accept": [
+      "the safety margin covers the fall"
+     ]
+    },
+    {
+     "point": "In Rui more and more fibers fall below threshold and give no force at all, so motor units lose fibers and the grip weakens.",
+     "accept": [
+      "fibers drop out one by one"
+     ]
+    }
+   ],
+   "sample": "In the healthy person 36 mV is still far above the 20 mV that are needed, so each fiber fires a full action potential and pulls as before. In Rui the margin is so thin that the same fall takes many fibers below threshold. A fiber below threshold gives no force, so each motor unit works with fewer fibers and the grip fades."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A drug that slows acetylcholinesterase raises Rui’s end-plate potentials by 30%. Does the fiber now fire at the 5th impulse? Why would the drug not cure the disease?",
+   "rubric": [
+    {
+     "point": "18 × 1.30 = 23.4 mV, above 20 mV, so it fires.",
+     "accept": [
+      "23.4 mV"
+     ]
+    },
+    {
+     "point": "The number of receptors is still low. The drug makes better use of those that are left.",
+     "accept": [
+      "the immune attack goes on"
+     ]
+    }
+   ],
+   "sample": "18 × 1.30 = 23.4 mV. That is more than 20 mV, so the fiber fires. The drug lets acetylcholine stay longer and find the remaining receptors more often. The loss of receptors goes on, so the cause is untouched.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       18,
+       1.3
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         18,
+         0.3
+        ]
+       },
+       "why": "That is the increase alone. Add it to 18 mV."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

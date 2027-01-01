@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk ratio… needed to treat — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A cream is said to &quot;cut the risk of a rash by 40%&quot;. Would you use it every day for a year? You cannot tell yet.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/risk-ratio-difference.html">
+<meta property="og:title" content="Risk ratio… needed to treat — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A cream is said to &quot;cut the risk of a rash by 40%&quot;. Would you use it every day for a year? You cannot tell yet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/risk-ratio-difference.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/risk-ratio-difference.html#reading",
+      "name": "Risk ratio, risk difference and number needed to treat",
+      "url": "https://levlprep.com/biostatistics/notes/risk-ratio-difference.html",
+      "description": "A cream is said to \"cut the risk of a rash by 40%\". Would you use it every day for a year? You cannot tell yet.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "risk ratio risk difference and number needed to treat explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Risk ratio, risk difference and number needed to treat: notes",
+          "item": "https://levlprep.com/biostatistics/notes/risk-ratio-difference.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="risk-ratio-difference" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Risk ratio, risk difference and number needed to treat: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.3</p>
+<h1 class="deck bk-title" id="r3Title">Risk ratio, risk difference <span>and number needed to treat</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=risk-ratio-difference">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/risk-ratio-difference.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="risk-ratio-difference">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/probability-rules.html"><span class="bk-toc-n">4</span>Probability</a>
+    <a class="bk-toc-chap" href="../chapters/rates-risk-screening.html"><span class="bk-toc-chap-n">5</span><span><b>Rates, risk and screening tests</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="rates-risk-screening"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="prevalence-incidence"><a href="prevalence-incidence.html"><span class="bk-toc-n">5.1</span>Prevalence and incidence</a></li><li data-toc-t="vital-statistics-adjusted-rates"><a href="vital-statistics-adjusted-rates.html"><span class="bk-toc-n">5.2</span>Vital statistics and adjusted rates</a></li><li class="current" data-toc-t="risk-ratio-difference"><a href="#main" aria-current="page"><span class="bk-toc-n">5.3</span>Risk ratio, risk difference and number needed to treat</a><div class="bk-toc-onpage"><p>On this page</p><a href="#start-with-a-two-by-two">Start with a two-by-two table</a><a href="#divide-or-subtract">Divide or subtract</a><a href="#how-many-people-does-it-take">How many people does it take?</a><a href="#the-same-ratio-can-mean-very">The same ratio can mean very different things</a><a href="#when-you-cannot-use-a-risk">When you cannot use a risk</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="odds-odds-ratio"><a href="odds-odds-ratio.html"><span class="bk-toc-n">5.4</span>Odds and the odds ratio</a></li><li data-toc-t="sensitivity-specificity"><a href="sensitivity-specificity.html"><span class="bk-toc-n">5.5</span>Sensitivity and specificity</a></li><li data-toc-t="predictive-values"><a href="predictive-values.html"><span class="bk-toc-n">5.6</span>Predictive values and prevalence</a></li><li data-toc-t="roc-likelihood-ratios"><a href="roc-likelihood-ratios.html"><span class="bk-toc-n">5.7</span>ROC curves and likelihood ratios for tests</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/distributions.html"><span class="bk-toc-n">6</span>Probability distributions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A cream is said to "cut the risk of a rash by 40%". Would you use it every day for a year? You cannot tell yet. If 50 in 100 people get the rash, the cream spares 20 of them. If 5 in 10,000 do, it spares 2. To judge an effect, you need more than one number.</p>
+
+<h2 id="start-with-a-two-by-two">Start with a two-by-two table</h2>
+<p>Two groups and a yes or no outcome give a <b><span class="gl" tabindex="0" data-c="two-by-two-table">two-by-two table</span></b>. Put the groups in the rows and the outcome in the columns. In a trial of 500 people:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Rash</th><th>No rash</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Cream</th><td>15</td><td>235</td><td>250</td></tr>
+<tr><th>No cream</th><td>25</td><td>225</td><td>250</td></tr>
+</tbody>
+</table></div>
+<p>The <b>risk</b> of an outcome is the proportion of a group that gets it during the study. This is the <a class="gl" href="../notes/prevalence-incidence.html" data-c="incidence-proportion">incidence proportion</a> (from <a class="gl" href="../notes/prevalence-incidence.html" data-c="prevalence">Prevalence</a> and incidence). Divide by the <i>row total</i>: 15/250 = 0.06 with the cream, and 25/250 = 0.10 without.</p>
+
+<h2 id="divide-or-subtract">Divide or subtract</h2>
+<p>There are two ways to compare 0.06 with 0.10.</p>
+<p>The <b><span class="gl" tabindex="0" data-c="risk-ratio">risk ratio</span></b> divides: 0.06/0.10 = 0.60. The risk with the cream is 0.60 times the risk without it. This is also called relative risk (RR). A ratio of 1 means no difference, above 1 a higher risk, and below 1 a lower risk.</p>
+<p>The <b><span class="gl" tabindex="0" data-c="risk-difference">risk difference</span></b> subtracts: 0.06 − 0.10 = −0.04. There are 4 fewer rashes per 100 people. A difference of 0 means no effect. When a treatment helps, the size of this number is called the absolute risk reduction.</p>
+<figure id="fig-dots"  class="bst-figure"><div class="bst-figimg" data-fig="risk-ratio-difference-dots"><img src="../figures/risk-ratio-difference-dots.svg" alt="Two grids of 100 dots. Without the treatment, 10 dots are red (ill). With it, 6 are red and 4 are green rings, the people spared. The risk ratio is 0.60, the difference is 4 in 100, and 1 person in 25 is spared." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The cream trial, per 100 people. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>From the ratio comes one more number. The <b><span class="gl" tabindex="0" data-c="relative-risk-reduction">relative risk reduction</span></b> is 1 − 0.60 = 0.40. The cream removes 40% of the risk. This is the number in most headlines. For a vaccine it is called vaccine efficacy.</p>
+
+<h2 id="how-many-people-does-it-take">How many people does it take?</h2>
+<p>If the cream spares 4 people in 100, then it spares 1 in 25. This is the <b><span class="gl" tabindex="0" data-c="number-needed-to-treat">number needed to treat</span></b>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>NNT</mtext><mo>=</mo><mfrac><mn>1</mn><mtext>size of the risk difference</mtext></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>0.04</mn></mfrac><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\text{NNT} = \frac{1}{\text{size of the risk difference}} = \frac{1}{0.04} = 25</annotation></semantics></math></p>
+<p>On average, 25 people must use the cream for one of them to be spared a rash. The other 24 either get it anyway or would not have had it. If the number is not whole, round it up, so that you do not promise too much. When a treatment or an exposure <i>raises</i> a risk, the same sum gives the <b><span class="gl" tabindex="0" data-c="number-needed-to-harm">number needed to harm</span></b>.</p>
+<p>Give the length of the study with it. "25 people for one year" and "25 people for ten years" are different offers.</p>
+<div class="worked">
+<p><b>Worked problem: a risk that goes up.</b> A <a class="gl" href="../notes/cohort-case-control.html" data-c="cohort-study">cohort study</a> follows 800 nurses who work nights and 1,200 who work days for eight years. Of the night nurses 72 develop high blood pressure, and of the day nurses 60. Compare the risks.</p>
+<p><b>1. Risk at night:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>72</mn><mn>800</mn></mfrac><mo>=</mo><mn>0.09</mn></mrow><annotation encoding="application/x-tex">\frac{72}{800} = 0.09</annotation></semantics></math>.</p>
+<p><b>2. Risk by day:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>60</mn><mn>1200</mn></mfrac><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\frac{60}{1200} = 0.05</annotation></semantics></math>.</p>
+<p><b>3. Risk ratio:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>0.09</mn><mn>0.05</mn></mfrac><mo>=</mo><mn>1.8</mn></mrow><annotation encoding="application/x-tex">\frac{0.09}{0.05} = 1.8</annotation></semantics></math>. Night nurses had 1.8 times the risk, which is 80% higher.</p>
+<p><b>4. Risk difference:</b> 0.09 − 0.05 = 0.04, or 4 more cases per 100 nurses in eight years.</p>
+<p><b>5. Number needed to harm:</b> 1/0.04 = 25.</p>
+<p><b>6. Be careful.</b> Nobody was assigned to nights at random. The difference is an <a class="gl" href="../notes/two-variable-graphs.html" data-c="association">association</a>. It may come partly from age, income or sleep.</p>
+</div>
+
+<h2 id="the-same-ratio-can-mean-very">The same ratio can mean very different things</h2>
+<div class="worked">
+<p><b>Worked problem: two villages.</b> A water filter has a risk ratio of 0.5 for stomach illness. In village P the yearly risk without the filter is 30%, and in village Q it is 1%. How many homes need a filter for a year to spare one person the illness? (Take one person per home.)</p>
+<p><b>1. Village P:</b> the risk falls from 0.30 to 0.15. The difference is 0.15, so NNT = 1/0.15 = 6.7. Round up to 7.</p>
+<p><b>2. Village Q:</b> the risk falls from 0.01 to 0.005. The difference is 0.005, so NNT = 200.</p>
+<p><b>3. Compare.</b> The filter works equally well in both, in the relative sense. Given to village P, the same number of filters spares about 30 times as many people.</p>
+</div>
+<p>The risk ratio often stays about the same from one <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> to the next, so it is good for describing how strongly a cause acts. The risk difference depends on the baseline, so it is good for decisions.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Measure</th><th>Cream trial</th><th>No effect</th><th>In words</th></tr></thead>
+<tbody>
+<tr><th>Risk ratio</th><td>0.60</td><td>1</td><td>0.60 times the risk</td></tr>
+<tr><th>Relative risk reduction</th><td>40%</td><td>0%</td><td>40% of the risk is removed</td></tr>
+<tr><th>Risk difference</th><td>−4 points</td><td>0</td><td>4 fewer per 100</td></tr>
+<tr><th>Number needed to treat</th><td>25</td><td>no value</td><td>treat 25 to spare 1</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="when-you-cannot-use-a-risk">When you cannot use a risk</h2>
+<p>A risk needs a group followed forward from a known starting number, as in a cohort study or a trial. In a <a class="gl" href="../notes/cohort-case-control.html" data-c="case-control-study">case-control study</a> the researcher picks how many ill and healthy people to include. Then "the proportion who are ill" was set by the researcher, and a risk ratio makes no sense. The next topic has the tool for that.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong total.</b> A risk uses its own group: 15/250, not 15/40.</li>
+<li><b>Mixing percent and percentage points.</b> From 10% to 6% is a drop of 4 percentage points, and also a drop of 40%.</li>
+<li><b>Reading a ratio of 1.8 as "180% higher".</b> It is 80% higher, or 1.8 times as high.</li>
+<li><b>Leaving out the baseline.</b> Without it, nobody can tell how many people are helped.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:risk-ratio-difference">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="vital-statistics-adjusted-rates.html"><span>&larr; Previous topic</span><b>Vital statistics and adjusted rates</b></a><a class="tb-chapter-link next" href="odds-odds-ratio.html"><span>Next topic &rarr;</span><b>Odds and the odds ratio</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/risk-ratio-difference.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:risk-ratio-difference">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

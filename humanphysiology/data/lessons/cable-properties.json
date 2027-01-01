@@ -1,0 +1,71 @@
+{
+ "topic": "cable-properties",
+ "hook": "The first telegraph cable under the Atlantic, in 1858, needed hours to pass a short message. Charge leaked, and the long cable took time to fill with it. Your nerve cells face the same two problems, and the same mathematics describes both.",
+ "prereq": [
+  {
+   "q": "What happens to a graded potential as it spreads along a dendrite?",
+   "options": [
+    "It gets smaller",
+    "It gets larger",
+    "It keeps its size"
+   ],
+   "correct": 0,
+   "why": "Charge leaks out through the membrane on the way.",
+   "review": "neurons-graded-potentials"
+  },
+  {
+   "q": "More channels open in a membrane. What happens to its resistance?",
+   "options": [
+    "It falls",
+    "It rises",
+    "It does not change"
+   ],
+   "correct": 0,
+   "why": "Conductance is 1 divided by resistance.",
+   "review": "driving-force-conductance"
+  }
+ ],
+ "figure": {
+  "figure": "cable-properties-leaky",
+  "caption": "What reaches the far end depends on how easy it is to leak out."
+ },
+ "chain": [
+  {
+   "cause": "Current enters at one point",
+   "effect": "charge spreads along the inside both ways"
+  },
+  {
+   "cause": "At each point some charge leaks out",
+   "effect": "the voltage change shrinks with distance, set by λ"
+  },
+  {
+   "cause": "The membrane must be charged first",
+   "effect": "the voltage changes with a delay, set by τ"
+  },
+  {
+   "cause": "A wide axon or a tight membrane",
+   "effect": "lets the signal reach farther"
+  }
+ ],
+ "ideas": [
+  "After one length constant λ, 37% is left. After 2 λ, 14%. After 3 λ, 5%.",
+  "λ is long when the membrane is tight and the axon is wide. It grows with the square root of the diameter.",
+  "After one time constant τ, 63% of a voltage change is done.",
+  "τ = membrane resistance × capacitance. A long τ gives inputs time to add up."
+ ],
+ "misconception": {
+  "wrong": "A signal is gone after one length constant.",
+  "right": "About 37% is left after one length constant. It takes about five to fall below 1%."
+ },
+ "check": [
+  "hph-cable-properties-1",
+  "hph-cable-properties-3",
+  "hph-cable-properties-4",
+  "hph-cable-properties-5",
+  "hph-cable-properties-6",
+  "hph-cable-properties-8",
+  "hph-cable-properties-12",
+  "hph-cable-properties-13"
+ ],
+ "summary": "A voltage change spreads along a neuron by local current, with no help from channels. It fades because charge leaks out, and the length constant says how far it reaches. It lags because the membrane must be charged, and the time constant says how fast it can change. Wide axons and tight membranes carry signals farthest."
+}

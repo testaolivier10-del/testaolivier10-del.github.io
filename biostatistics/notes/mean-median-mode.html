@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mean, median and mode — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Eight patients with a cold coughed for 5, 2, 26, 3, 7, 4, 3 and 6 days. How long does a cough last? The average is 7 days.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/mean-median-mode.html">
+<meta property="og:title" content="Mean, median and mode — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Eight patients with a cold coughed for 5, 2, 26, 3, 7, 4, 3 and 6 days. How long does a cough last? The average is 7 days.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/mean-median-mode.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/mean-median-mode.html#reading",
+      "name": "Mean, median and mode",
+      "url": "https://levlprep.com/biostatistics/notes/mean-median-mode.html",
+      "description": "Eight patients with a cold coughed for 5, 2, 26, 3, 7, 4, 3 and 6 days. How long does a cough last? The average is 7 days.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "mean median and mode explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Graphs and summaries",
+          "item": "https://levlprep.com/biostatistics/chapters/graphs-summaries.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Mean, median and mode: notes",
+          "item": "https://levlprep.com/biostatistics/notes/mean-median-mode.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="mean-median-mode" data-unit="graphs-summaries">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graphs-summaries.html">Graphs and summaries</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Mean, median and mode: notes</span></nav>
+<p class="issue">Chapter 2 <i></i> Topic 2.5</p>
+<h1 class="deck bk-title" id="r3Title">Mean, median <span>and mode</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=mean-median-mode">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/mean-median-mode.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="mean-median-mode">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 2 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/data-samples.html"><span class="bk-toc-n">1</span>Data and samples</a>
+    <a class="bk-toc-chap" href="../chapters/graphs-summaries.html"><span class="bk-toc-chap-n">2</span><span><b>Graphs and summaries</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="graphs-summaries"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="frequency-tables-bar-graphs"><a href="frequency-tables-bar-graphs.html"><span class="bk-toc-n">2.1</span>Frequency tables and bar graphs</a></li><li data-toc-t="histograms-shape"><a href="histograms-shape.html"><span class="bk-toc-n">2.2</span>Histograms and the shape of a distribution</a></li><li data-toc-t="two-variable-graphs"><a href="two-variable-graphs.html"><span class="bk-toc-n">2.3</span>Graphs for two variables</a></li><li data-toc-t="misleading-graphs"><a href="misleading-graphs.html"><span class="bk-toc-n">2.4</span>Clear graphs and misleading graphs</a></li><li class="current" data-toc-t="mean-median-mode"><a href="#main" aria-current="page"><span class="bk-toc-n">2.5</span>Mean, median and mode</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-mean">The mean</a><a href="#the-median">The median</a><a href="#the-mode">The mode</a><a href="#shape-decides">Shape decides</a><a href="#means-from-a-frequency-table">Means from a frequency table</a><a href="#weighted-means">Weighted means</a><a href="#the-geometric-mean">The geometric mean</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="standard-deviation-variance"><a href="standard-deviation-variance.html"><span class="bk-toc-n">2.6</span>Standard deviation, variance and coefficient of variation</a></li><li data-toc-t="quartiles-box-plots"><a href="quartiles-box-plots.html"><span class="bk-toc-n">2.7</span>Quartiles, percentiles and box plots</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/study-design.html"><span class="bk-toc-n">3</span>Designing studies</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Eight patients with a cold coughed for 5, 2, 26, 3, 7, 4, 3 and 6 days. How long does a cough last? The average is 7 days. But seven of the eight patients were done within a week. The question "what is typical?" has more than one answer, and the right one depends on the shape of the data.</p>
+
+<h2 id="the-mean">The mean</h2>
+<p>Add up the values and divide by how many there are:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>=</mo><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>x</mi></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\bar{x} = \frac{\sum x}{n}</annotation></semantics></math></p>
+<p>The sign <math class="bst-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><annotation encoding="application/x-tex">\sum</annotation></semantics></math> (sigma) means "add up all of these", and <i>n</i> is the <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> size. The mean of a whole <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> is written μ and is worked out in the same way.</p>
+<p>Think of the values as equal weights on a beam. The mean is the point where the beam balances.</p>
+<figure id="fig-balance"  class="bst-figure"><div class="bst-figimg" data-fig="mean-as-balance-point"><img src="../figures/mean-as-balance-point.svg" alt="Two beams carry eight dots, one for each patient. In the first, a dot at 26 days lies far to the right: the beam balances at the mean, 7 days, while the median is 4.5. In the second, that dot is at 10 days: the balance point moves to 5 and the median stays at 4.5." width="640" height="570" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> One patient with a cough of 26 days pulls the balance point to 7. The median does not feel it. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="the-median">The median</h2>
+<p>Put the values in order. The <b><span class="gl" tabindex="0" data-c="median">median</span></b> is the one in the middle. Its position is (<i>n</i> + 1)/2.</p>
+<div class="worked">
+<p><b>Worked problem: mean and median by hand.</b> Seven monarch butterflies fly 38, 41, 45, 47, 52, 60 and 102 km in one day. Find the mean and the median. Then find both without the butterfly of 102 km.</p>
+<p><b>1. Mean:</b> the sum is 385, so <math class="bst-m"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>=</mo><mfrac><mn>385</mn><mn>7</mn></mfrac><mo>=</mo><mn>55</mn></mrow><annotation encoding="application/x-tex">\bar{x} = \frac{385}{7} = 55</annotation></semantics></math> km.</p>
+<p><b>2. Median:</b> the position is <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>7</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{7 + 1}{2} = 4</annotation></semantics></math>, and the 4th value is 47 km.</p>
+<p><b>3. Without 102 km:</b> the mean is <math class="bst-m"><semantics><mrow><mfrac><mn>283</mn><mn>6</mn></mfrac><mo>=</mo><mn>47.2</mn></mrow><annotation encoding="application/x-tex">\frac{283}{6} = 47.2</annotation></semantics></math> km. The position of the median is 3.5, halfway between 45 and 47, so the median is 46 km.</p>
+<p><b>4. Compare:</b> one butterfly moved the mean by almost 8 km and the median by 1 km.</p>
+</div>
+<p>The median is a <b><span class="gl" tabindex="0" data-c="resistant-statistic">resistant statistic</span></b>: a few extreme values hardly change it. The mean is not. A compromise is the <b><span class="gl" tabindex="0" data-c="trimmed-mean">trimmed mean</span></b>, which cuts the same share, say 10%, from each end and averages the rest.</p>
+
+<h2 id="the-mode">The mode</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="mode">mode</span></b> is the most common value. It is the one measure of the center that works for <a class="gl" href="../notes/variable-types.html" data-c="nominal-variable">nominal</a> data, such as the most common blood type. For measured values, where hardly any value repeats, speak of the class with the most values, the peak of the <a class="gl" href="../notes/histograms-shape.html" data-c="histogram">histogram</a>.</p>
+
+<h2 id="shape-decides">Shape decides</h2>
+<figure id="fig-skew"  class="bst-figure"><div class="bst-figimg" data-fig="mean-median-and-skew"><img src="../figures/mean-median-and-skew.svg" alt="Three curves. Skewed right: the mean lies to the right of the median, toward the long tail. Symmetric: the mean and the median are at the same place. Skewed left: the mean lies to the left of the median." width="640" height="662" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The mean moves toward the long tail. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Shape</th><th>Mean and median</th><th>Report</th></tr></thead>
+<tbody>
+<tr><th>Roughly symmetric</th><td>about equal</td><td>the mean</td></tr>
+<tr><th>Skewed right</th><td>mean above median</td><td>the median, or both</td></tr>
+<tr><th>Skewed left</th><td>mean below median</td><td>the median, or both</td></tr>
+<tr><th>Two peaks</th><td>both may lie in the dip</td><td>each group apart</td></tr>
+</tbody>
+</table></div>
+<p>The link between <a class="gl" href="../notes/histograms-shape.html" data-c="skewed-distribution">skew</a> and the order of mean and median holds for most data with one peak. With small or odd data sets it can fail, so look at the graph as well.</p>
+<p>The question matters too. A patient who asks "how long will I wait?" needs the median. A manager who asks "how many nurse hours will 500 patients take?" needs the mean, because the mean times the number of patients gives the total.</p>
+
+<h2 id="means-from-a-frequency-table">Means from a frequency table</h2>
+<p>If 12 dens have 3 pups each, the value 3 counts 12 times. So multiply each value by its <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="frequency">frequency</a>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>=</mo><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>f</mi><mi>x</mi></mrow><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>f</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\bar{x} = \frac{\sum f x}{\sum f}</annotation></semantics></math></p>
+<p>For a table with classes, such as ages 20 to 29, use the middle of each class for <i>x</i>. The answer is then approximate.</p>
+
+<h2 id="weighted-means">Weighted means</h2>
+<p>The same idea joins groups. In a <b><span class="gl" tabindex="0" data-c="weighted-mean">weighted mean</span></b> each value counts according to its weight <i>w</i>: <math class="bst-m"><semantics><mrow><msub><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mi>w</mi></msub><mo>=</mo><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>w</mi><mi>x</mi></mrow><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>w</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\bar{x}_w = \frac{\sum w x}{\sum w}</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: combine two group means.</b> In a study 80 women have a mean cholesterol of 185 mg/dL and 20 men have a mean of 205 mg/dL. What is the mean of all 100 people?</p>
+<p><b>1. Totals:</b> <math class="bst-m"><semantics><mrow><mn>80</mn><mo>×</mo><mn>185</mn><mo>=</mo><mn>14800</mn></mrow><annotation encoding="application/x-tex">80 \times 185 = 14800</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mn>20</mn><mo>×</mo><mn>205</mn><mo>=</mo><mn>4100</mn></mrow><annotation encoding="application/x-tex">20 \times 205 = 4100</annotation></semantics></math>.</p>
+<p><b>2. Add and divide:</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>14800</mn><mo>+</mo><mn>4100</mn></mrow><mn>100</mn></mfrac><mo>=</mo><mn>189</mn></mrow><annotation encoding="application/x-tex">\frac{14800 + 4100}{100} = 189</annotation></semantics></math> mg/dL.</p>
+<p><b>3. Check:</b> the answer lies between 185 and 205, and much closer to the larger group. The plain average, 195, would be wrong here.</p>
+</div>
+
+<h2 id="the-geometric-mean">The geometric mean</h2>
+<p>Some quantities grow by multiplying. Antibody titers go 10, 20, 40, 80, and counts of bacteria spread over powers of ten. For them, multiply the <i>n</i> values and take the <i>n</i>-th root. The <b><span class="gl" tabindex="0" data-c="geometric-mean">geometric mean</span></b> of 10 and 1,000 is <math class="bst-m"><semantics><mrow><msqrt><mrow><mn>10</mn><mo>×</mo><mn>1000</mn></mrow></msqrt><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\sqrt{10 \times 1000} = 100</annotation></semantics></math>, halfway in steps of ten. The ordinary mean, 505, is close to the larger value alone. Vaccine studies report "geometric mean titers" for this reason. All values have to be above zero.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Finding the median before ordering the data.</b></li>
+<li><b>Averaging averages.</b> Weight each one by its group size.</li>
+<li><b>Giving a frequency as the mode.</b> The mode is 3 pups, not 12 dens.</li>
+<li><b>"Half the values are above the mean."</b> That is true of the median.</li>
+<li><b>Expecting the mean to be a possible value.</b> A mean of 3.7 pups is fine, though no den has 3.7 pups.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:mean-median-mode">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="misleading-graphs.html"><span>&larr; Previous topic</span><b>Clear graphs and misleading graphs</b></a><a class="tb-chapter-link next" href="standard-deviation-variance.html"><span>Next topic &rarr;</span><b>Standard deviation, variance and coefficient of variation</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/mean-median-mode.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:mean-median-mode">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

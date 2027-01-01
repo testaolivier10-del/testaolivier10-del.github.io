@@ -1,0 +1,71 @@
+{
+ "topic": "conditional-probability-trees",
+ "hook": "Two of three turtle nests on a beach hatch. That is true, and it is of little use. For a flooded nest it is one in four, and for a dry one four in five. The word \"given\" makes the difference.",
+ "prereq": [
+  {
+   "q": "How do you find P(A and B) for two independent events?",
+   "options": [
+    "Multiply their probabilities",
+    "Add their probabilities",
+    "Take the larger one"
+   ],
+   "correct": 0,
+   "why": "This topic adds what to do when they are not independent.",
+   "review": "independence-multiplication-rule"
+  },
+  {
+   "q": "Of 200 pellets, 50 hold a mouse. What is P(mouse)?",
+   "options": [
+    "0.25",
+    "50",
+    "4"
+   ],
+   "correct": 0,
+   "why": "Divide by the group you are talking about, here all 200.",
+   "review": "probability-addition-rule"
+  }
+ ],
+ "figure": {
+  "figure": "nests-given-flood",
+  "caption": "Look at one box at a time. That is all that \"given\" asks of you."
+ },
+ "chain": [
+  {
+   "cause": "You learn that B is true",
+   "effect": "cases without B drop out"
+  },
+  {
+   "cause": "You ask for A among the cases that are left",
+   "effect": "that is P(A | B)"
+  },
+  {
+   "cause": "You multiply P(B) by P(A | B)",
+   "effect": "you get the share of all cases with both"
+  },
+  {
+   "cause": "You do so for each way to reach A and add",
+   "effect": "you get the overall P(A)"
+  }
+ ],
+ "ideas": [
+  "P(A | B) = P(A and B) / P(B). In a table: divide by the total of the row or column that is given.",
+  "P(A | B) and P(B | A) are different questions with different answers.",
+  "<b>Tree:</b> multiply along a path, add across paths. Branches from one point add to 1.",
+  "A and B are independent if P(A | B) = P(A)."
+ ],
+ "misconception": {
+  "wrong": "91% of hatched nests were dry, so a dry nest hatches with probability 0.91.",
+  "right": "That swaps the parts. A dry nest hatches with probability 304/380 = 0.80. Ask \"out of which group?\""
+ },
+ "check": [
+  "bst-conditional-probability-trees-1",
+  "bst-conditional-probability-trees-2",
+  "bst-conditional-probability-trees-3",
+  "bst-conditional-probability-trees-5",
+  "bst-conditional-probability-trees-10",
+  "bst-conditional-probability-trees-11",
+  "bst-conditional-probability-trees-13",
+  "bst-conditional-probability-trees-14"
+ ],
+ "summary": "A conditional probability looks at one group: P(A | B) is the share of A among the cases with B. In a table, divide by the total of the given row or column. Multiplying a probability by the conditional probability of the next step gives the probability of both. A tree does this for each path, and adding the paths gives the overall probability. Swapping the two sides of the bar changes the question."
+}

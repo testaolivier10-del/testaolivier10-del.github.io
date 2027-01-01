@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "ovarian-cycle-s1": {
+   "kind": "quantitative",
+   "title": "How many follicles are left?",
+   "text": "Wallace and Kelsey combined counts from 325 ovaries. The table gives rounded values from their average model, for one ovary.",
+   "source": "Wallace and Kelsey, PLoS ONE 5(1): e8772, 2010; values rounded",
+   "table": {
+    "caption": "Resting follicles by age",
+    "cols": [
+     "Age",
+     "Resting follicles in one ovary"
+    ],
+    "rows": [
+     [
+      "18 to 22 weeks after conception (the peak)",
+      "300,000"
+     ],
+     [
+      "30 years",
+      "36,000"
+     ],
+     [
+      "40 years",
+      "9,000"
+     ],
+     [
+      "about 50 years",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "ovarian-cycle-s2": {
+   "kind": "quantitative",
+   "title": "Two follicles",
+   "text": "An invented patient had ultrasound scans during one cycle. Two follicles in the same ovary were followed. Day 1 is the first day of her period.",
+   "invented": true,
+   "table": {
+    "caption": "Follicle size and FSH (invented data for practice)",
+    "cols": [
+     "Day",
+     "Follicle P (mm)",
+     "Follicle Q (mm)",
+     "FSH (IU/L)"
+    ],
+    "rows": [
+     [
+      "3",
+      "5",
+      "5",
+      "8.0"
+     ],
+     [
+      "5",
+      "7",
+      "7",
+      "7.6"
+     ],
+     [
+      "7",
+      "10",
+      "9",
+      "6.1"
+     ],
+     [
+      "9",
+      "14",
+      "8",
+      "4.9"
+     ],
+     [
+      "11",
+      "18",
+      "6",
+      "4.4"
+     ],
+     [
+      "13",
+      "22",
+      "not seen",
+      "4.2"
+     ]
+    ]
+   }
+  },
+  "ovarian-cycle-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of cells",
+   "text": "Theca cells and granulosa cells from invented follicles were grown apart and together. The hormones in the fluid were measured after a day.",
+   "invented": true,
+   "table": {
+    "caption": "Steroids in the fluid (units per dish) (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Cells",
+     "Added",
+     "Androgen",
+     "Estradiol"
+    ],
+    "rows": [
+     [
+      "1",
+      "theca",
+      "LH",
+      "90",
+      "1"
+     ],
+     [
+      "2",
+      "granulosa",
+      "FSH",
+      "0",
+      "1"
+     ],
+     [
+      "3",
+      "granulosa",
+      "androgen",
+      "60",
+      "9"
+     ],
+     [
+      "4",
+      "granulosa",
+      "androgen and FSH",
+      "20",
+      "85"
+     ],
+     [
+      "5",
+      "both",
+      "LH and FSH",
+      "25",
+      "110"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-ovarian-cycle-1",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which state are the oocytes of a newborn girl?",
+   "options": [
+    "They still divide by mitosis to make more",
+    "They wait in the first division of meiosis",
+    "They have finished both divisions of meiosis",
+    "They have not yet copied their DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They may stay in this state for 12 to 50 years.",
+    "options": [
+     "That part ended before birth.",
+     "Right: they began meiosis before birth and stopped partway.",
+     "The second division ends only if a sperm enters.",
+     "The DNA was copied before meiosis began."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-2",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the peak number is left at age 30?",
+   "stimulus": "ovarian-cycle-s1",
+   "why": {
+    "correct": "36,000/300,000 = 0.12, or 12%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36000,
+      300000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 88,
+      "why": "That is the share that is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-3",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Between ages 30 and 40, how many follicles leave the resting pool per month, counting both ovaries?",
+   "stimulus": "ovarian-cycle-s1",
+   "why": {
+    "correct": "One ovary loses 27,000 in 120 months. Two lose 54,000, which is 450 a month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "sub",
+         "args": [
+          36000,
+          9000
+         ]
+        }
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 225,
+      "why": "That is for one ovary. The question counts both."
+     },
+     {
+      "value": 5400,
+      "why": "That is per year. Divide by 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-4",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About one egg is released per month. What does this say about the 450?",
+   "stimulus": "ovarian-cycle-s1",
+   "options": [
+    "Most of the 450 are released later in the same month",
+    "Most of the 450 return to the resting pool",
+    "Nearly all of the 450 die inside the ovary",
+    "Most of the 450 are made new in each month"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Release uses up very little of the store. Loss inside the ovary is what empties it.",
+    "options": [
+     "One egg a month is released, seldom two.",
+     "A follicle that has begun to grow does not go back.",
+     "Right: more than 99% undergo atresia.",
+     "Few or none are made after birth, so the pool shrinks."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-5",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does follicle P grow from day 7 to day 13, in mm per day?",
+   "stimulus": "ovarian-cycle-s2",
+   "why": {
+    "correct": "(22 − 10)/(13 − 7) = 12/6 = 2.0 mm per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        22,
+        10
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        13,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm/day",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        22,
+        13
+       ]
+      },
+      "why": "Use the change in size and the change in time, not the values on day 13."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-6",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes FSH fall after day 5?",
+   "stimulus": "ovarian-cycle-s2",
+   "options": [
+    "The follicles release more estradiol and inhibin",
+    "The pituitary has used up its store of FSH",
+    "Follicle Q breaks FSH down as it shrinks",
+    "The ovary stops the release of GnRH for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The growing follicles cause the fall that most of them do not survive.",
+    "options": [
+     "Right: both act on the pituitary as brakes.",
+     "The pituitary makes more FSH when it is told to.",
+     "The fall begins before Q shrinks.",
+     "GnRH pulses go on through the cycle."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-7",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both follicles see the same falling FSH. Why does P go on growing?",
+   "stimulus": "ovarian-cycle-s2",
+   "options": [
+    "P lies closer to the pituitary gland than Q",
+    "P no longer needs any hormone from the pituitary",
+    "P has taken over the oocyte of follicle Q",
+    "P has more FSH receptors and also LH receptors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A small lead turns into a large one. The follicle with more granulosa cells makes more estradiol, and it stays sensitive while the rest lose their support.",
+    "options": [
+     "Both get their hormones from the blood.",
+     "It still needs them, but it responds to less FSH and also to LH.",
+     "Each follicle keeps its own oocyte.",
+     "Right: with more receptors it still responds when the level is low."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-8",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In fertility treatment, FSH is injected each day so that its level does not fall. What do you expect?",
+   "stimulus": "ovarian-cycle-s2",
+   "options": [
+    "The largest follicle grows faster, and the rest still stop",
+    "Several follicles go on growing to a large size",
+    "No follicle grows, since the receptors are blocked",
+    "New follicles are formed from the granulosa cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is how several eggs can be collected in one cycle. They come from follicles that would have died that month.",
+    "options": [
+     "The rest stop because FSH falls. Now it does not.",
+     "Right: the squeeze that leaves only one is taken away.",
+     "FSH stimulates its receptors. It does not block them.",
+     "The number of resting follicles is fixed. More of them survive."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-9",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does FSH raise estradiol when granulosa cells have androgen?",
+   "stimulus": "ovarian-cycle-s3",
+   "why": {
+    "correct": "Compare dishes 4 and 3: 85/9 = 9.4 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      85,
+      9
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 85,
+      "why": "That compares dish 4 with dish 2, where the androgen is missing too. Change one thing at a time."
+     },
+     {
+      "value": 76,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-10",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is there almost no estradiol in dish 1?",
+   "stimulus": "ovarian-cycle-s3",
+   "options": [
+    "Theca cells have no receptors for LH",
+    "Theca cells are unable to make steroids",
+    "Theca cells have hardly any aromatase",
+    "Theca cells use up estradiol as a fuel"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The androgen has to move to a cell that has the enzyme.",
+    "options": [
+     "They made androgen, so LH did act on them.",
+     "They made 90 units of androgen.",
+     "Right: the androgen is there, but it is not changed.",
+     "Steroids are signals, not fuel."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-11",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks LH receptors but not FSH receptors. What happens to estradiol in a dish like number 5?",
+   "stimulus": "ovarian-cycle-s3",
+   "options": [
+    "It falls, as the starting material is missing",
+    "It stays the same, as FSH still acts",
+    "It rises, as more androgen stays unused",
+    "It falls, as the drug blocks aromatase itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two cells, two gonadotropins, one product.",
+    "options": [
+     "Right: without androgen from the theca cells, aromatase has nothing to work on.",
+     "FSH turns on the enzyme. Dish 2 shows that this is not enough.",
+     "Androgen is no longer made.",
+     "The drug acts on LH receptors."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-12",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In an invented sample, 12 primary spermatocytes and 12 primary oocytes complete meiosis. How many more sperm than eggs are formed?",
+   "why": {
+    "correct": "12 × 4 = 48 sperm. Each oocyte gives one egg, so 12 eggs. 48 − 12 = 36."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        4
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Each spermatocyte gives four sperm, but each oocyte gives just one egg."
+     },
+     {
+      "value": 24,
+      "why": "That counts two sperm for each spermatocyte. Two divisions give four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-13",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is gained when an oocyte divides so unequally?",
+   "options": [
+    "The egg can carry more chromosomes than a sperm does",
+    "The polar body can be fertilized in place of the egg",
+    "The oocyte gets through meiosis in much less time",
+    "One cell keeps nearly all the cytosol and its stores"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An egg is about 0.1 mm across, one of the largest cells in the body.",
+    "options": [
+     "Both have 23.",
+     "It is tiny and soon breaks down.",
+     "It takes decades.",
+     "Right: the early embryo lives on them for about a week."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-14",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the timeline of one oocyte.",
+   "why": {
+    "correct": "Two stops: a long one before ovulation and a short one after it."
+   },
+   "specific": {
+    "frame": "It stops in the first division of meiosis ___. It finishes this division just before ___, and then stops again. It finishes the second division only if ___.",
+    "slots": {
+     "a": {
+      "label": "First stop",
+      "options": [
+       "before birth",
+       "at puberty"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Meiosis begins and pauses before birth."
+      }
+     },
+     "b": {
+      "label": "Goes on",
+      "options": [
+       "ovulation",
+       "each period"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The burst of LH that causes ovulation also restarts meiosis."
+      }
+     },
+     "c": {
+      "label": "Finishes",
+      "options": [
+       "a sperm enters",
+       "the follicle grows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The follicle is left behind at ovulation."
+      }
+     }
+    },
+    "model": "It stops in the first division of meiosis before birth. It finishes this division just before ovulation, and then stops again. It finishes the second division only if a sperm enters."
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-15",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the corpus luteum are right? Select all that apply.",
+   "options": [
+    "It forms from the follicles that stopped growing",
+    "It makes progesterone and estradiol",
+    "It needs LH and lasts about two weeks",
+    "It holds the oocyte until a sperm arrives"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The same cells change their job. Granulosa and theca cells turn into cells that mostly make progesterone.",
+    "options": [
+     "Not right: it forms from the follicle that ovulated.",
+     "Right: progesterone in large amounts.",
+     "Right: then it shrinks to a scar, unless a pregnancy rescues it.",
+     "Not right: the oocyte has left."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-16",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A woman has one ovary removed at age 25. What do you expect in the next months? Select all that apply.",
+   "options": [
+    "She now ovulates in alternate months",
+    "Her other ovary makes new follicles",
+    "Her estradiol stays at half its usual level",
+    "Her FSH rises for a while, and the ovary left responds"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Choosing one follicle a month is done by hormone levels, not by the ovaries taking turns.",
+    "options": [
+     "Not right: the other ovary takes over, and one egg a month is still usual.",
+     "Not right: no large new supply is formed.",
+     "Not right: one dominant follicle makes nearly all of it, and it can sit in either ovary.",
+     "Right: less inhibin and estradiol mean a weaker brake."
+    ]
+   }
+  },
+  {
+   "id": "hph-ovarian-cycle-17",
+   "unit": "reproductive-physiology",
+   "topic": "ovarian-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the risk of a wrong chromosome number rise with the age of the mother more than with the age of the father?",
+   "options": [
+    "Eggs divide more often in older women",
+    "Oocytes wait in meiosis for decades",
+    "Older women make eggs with more cytosol",
+    "Sperm repair the errors of an old egg"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sperm are only about two months old. An oocyte is as old as the woman, plus a few months.",
+    "options": [
+     "Oocytes stopped dividing by mitosis before birth.",
+     "Right: what holds the paired chromosomes together weakens with time.",
+     "The amount of cytosol does not decide how chromosomes part.",
+     "A sperm adds its own set. It does not correct the count."
+    ]
+   }
+  }
+ ]
+}

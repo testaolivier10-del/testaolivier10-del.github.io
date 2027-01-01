@@ -1,0 +1,214 @@
+{
+ "id": "frq-circulation-gas-exchange-warm-pond",
+ "type": "problem",
+ "points": 10,
+ "title": "Two fishes in a warming pond",
+ "units": [
+  "circulation-gas-exchange"
+ ],
+ "topics": [
+  "circulatory-systems",
+  "heart-blood-pressure",
+  "gas-exchange-surfaces",
+  "breathing-hemoglobin"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A pond in early and in late summer",
+  "text": "Two kinds of fish of the same mass live in a pond. In June the water is at 12 °C, and in August it is at 26 °C. A team measures the water and both fishes at rest. Each fish takes up 80% of the oxygen in the water that passes its gills. The last row gives the partial pressure of oxygen at which half the binding sites of the fish’s hemoglobin are filled.",
+  "table": {
+   "caption": "Water and fishes (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "June",
+    "August"
+   ],
+   "rows": [
+    [
+     "Oxygen in the water (mL per liter)",
+     "7.5",
+     "5.0"
+    ],
+    [
+     "Oxygen used by species K (mL per hour)",
+     "30",
+     "72"
+    ],
+    [
+     "Oxygen used by species L (mL per hour)",
+     "24",
+     "48"
+    ],
+    [
+     "Half-filled hemoglobin, species K (mmHg)",
+     "22",
+     "30"
+    ],
+    [
+     "Half-filled hemoglobin, species L (mmHg)",
+     "6",
+     "9"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many liters of water must species K pass over its gills per hour in August?",
+   "rubric": [
+    {
+     "point": "Oxygen gained per liter: 80% of 5.0 mL, which is 4.0 mL.",
+     "accept": [
+      "0.80 × 5.0"
+     ]
+    },
+    {
+     "point": "72 ÷ 4.0 = 18 liters per hour.",
+     "accept": [
+      "18 L per hour"
+     ]
+    }
+   ],
+   "sample": "From each liter the fish gains $0.80 \\times 5.0 = 4.0$ mL of oxygen. It needs 72 mL per hour, so it must pass $\\frac{72}{4.0} = 18$ liters over its gills per hour.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       72,
+       {
+        "fn": "mul",
+        "args": [
+         5,
+         0.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         72,
+         5
+        ]
+       },
+       "why": "That assumes the fish takes up all the oxygen. It takes up 80%."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         30,
+         {
+          "fn": "mul",
+          "args": [
+           7.5,
+           0.8
+          ]
+         }
+        ]
+       },
+       "why": "That is the value for June."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Give two reasons, both visible in the table, why breathing is harder work for species K in August than in June.",
+   "rubric": [
+    {
+     "point": "Each liter of warm water holds less oxygen, so more water must be moved for the same gain.",
+     "accept": [
+      "5.0 instead of 7.5 mL per liter"
+     ]
+    },
+    {
+     "point": "The warm fish uses more oxygen per hour.",
+     "accept": [
+      "72 instead of 30 mL per hour"
+     ]
+    }
+   ],
+   "sample": "The water holds just 5.0 mL of oxygen per liter instead of 7.5. At the same time the fish’s need rises from 30 to 72 mL per hour, because a fish’s body warms with the water and its reactions run faster. In June it had to move 5 liters per hour, in August 18."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain how blood that leaves a gill can hold oxygen at a higher partial pressure than the water that leaves the gill.",
+   "rubric": [
+    {
+     "point": "Blood and water flow in opposite directions (countercurrent exchange).",
+     "accept": [
+      "opposite flow"
+     ]
+    },
+    {
+     "point": "Blood that is about to leave meets fresh water with the most oxygen, so a difference remains and diffusion goes on along the whole gill.",
+     "accept": [
+      "a gradient is kept along the whole surface"
+     ]
+    }
+   ],
+   "sample": "Blood and water flow in opposite directions through the gill. Blood that is about to leave runs beside water that has just come in and still has all its oxygen, so oxygen keeps diffusing into it. The water that leaves has passed blood that was poor in oxygen, so it has given most of its oxygen away."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "On hot nights the partial pressure of oxygen in the pond falls to 15 mmHg. Which species is more likely to survive? Use the last two rows.",
+   "rubric": [
+    {
+     "point": "Species L.",
+     "accept": [
+      "L"
+     ]
+    },
+    {
+     "point": "At 15 mmHg its hemoglobin is more than half full (half is reached at 9 mmHg), while that of K is less than half full (half at 30 mmHg), so L can still load oxygen in its gills.",
+     "accept": [
+      "L’s hemoglobin binds oxygen more tightly"
+     ]
+    }
+   ],
+   "sample": "Species L. In August its hemoglobin is half full at 9 mmHg, so at 15 mmHg more than half of its sites are filled. The hemoglobin of species K needs 30 mmHg to be half full, so at 15 mmHg much less than half is filled. L also needs less oxygen per hour."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A student says: “A fish would do better if its blood went back to the heart after the gills, as a mammal’s blood does after the lungs.” Give one gain that this would bring and one reason why a fish can do without it.",
+   "rubric": [
+    {
+     "point": "Gain: blood would get a second push and reach the body at higher pressure and speed.",
+     "accept": [
+      "higher pressure to the body"
+     ]
+    },
+    {
+     "point": "A fish needs less oxygen than a mammal of its size, since it does not heat its body, so the slower flow is enough. (Also accepted: its weight is carried by the water, or its swimming muscles squeeze the veins.)",
+     "accept": [
+      "lower demand for oxygen"
+     ]
+    }
+   ],
+   "sample": "With a second pass through the heart, blood would reach the body at high pressure and flow faster. A fish can do without it because its demand is low: most fishes do not keep their bodies warm, and water carries their weight. Its swimming muscles also help to push blood along the veins."
+  }
+ ]
+}

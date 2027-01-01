@@ -1,0 +1,211 @@
+{
+ "id": "frq-two-crabs-in-the-mangroves",
+ "type": "problem",
+ "points": 10,
+ "title": "Two crabs in the mangroves",
+ "units": [
+  "competition-species"
+ ],
+ "topics": [
+  "lotka-volterra-competition",
+  "competition-isoclines",
+  "competitive-exclusion",
+  "resource-partitioning"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Crabs on bare and rooted mud",
+  "invented": true,
+  "text": "A red crab (species 1) and a gray crab (species 2) feed on the same fallen leaves. On bare mud the red crab chases the gray one from the leaves. Among roots the gray crab can hide. Biologists estimated the values of the Lotka-Volterra competition model for both kinds of mud, in crabs per 100 m². Each species lives on both kinds of mud when alone.",
+  "table": {
+   "caption": "Values for two crabs (invented data for practice)",
+   "cols": [
+    "Value",
+    "Bare mud",
+    "Among roots"
+   ],
+   "rows": [
+    [
+     "<i>K</i><sub>1</sub>, red crab",
+     "240",
+     "240"
+    ],
+    [
+     "<i>K</i><sub>2</sub>, gray crab",
+     "200",
+     "200"
+    ],
+    [
+     "α<sub>12</sub>, effect of one gray on red",
+     "0.6",
+     "0.6"
+    ],
+    [
+     "α<sub>21</sub>, effect of one red on gray",
+     "1.1",
+     "0.5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "On bare mud there are 100 red and 50 gray crabs per 100 m². The red crab has <i>r</i><sub>1</sub> = 0.50 per year. Find the growth of the red crab now, per year.",
+   "rubric": [
+    {
+     "point": "Room filled for the red crab: 100 + 0.6 × 50 = 130 of 240.",
+     "accept": [
+      "a free share of 0.458"
+     ]
+    },
+    {
+     "point": "0.50 × 100 × (1 − 130/240) = 22.9 crabs per 100 m² per year.",
+     "accept": [
+      "23"
+     ]
+    }
+   ],
+   "sample": "The gray crabs count for 0.6 × 50 = 30 red ones, so 130 of the 240 places are filled. Growth is 0.50 × 100 × (1 − 130/240) = 22.9 per year.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "lvRate",
+      "args": [
+       0.5,
+       100,
+       50,
+       240,
+       0.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "logisticRate",
+        "args": [
+         0.5,
+         100,
+         240
+        ]
+       },
+       "why": "That leaves out the gray crabs. Add 0.6 × 50 to the 100."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Can each species increase when it is rare on bare mud? State the outcome.",
+   "rubric": [
+    {
+     "point": "Red: 0.6 × 200 = 120 is below 240, so yes. Gray: 1.1 × 240 = 264 is above 200, so no.",
+     "accept": [
+      "the same comparison made with the ends of the isoclines"
+     ]
+    },
+    {
+     "point": "The red crab takes over and the gray crab is lost from bare mud.",
+     "accept": [
+      "competitive exclusion of the gray crab"
+     ]
+    }
+   ],
+   "sample": "A few red crabs among 200 gray ones face 0.6 × 200 = 120, below 240, so they increase. A few gray crabs among 240 red ones face 1.1 × 240 = 264, above 200, so they decline. The red crab excludes the gray one."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Among roots both species last. Find the number of red crabs at the balance point.",
+   "rubric": [
+    {
+     "point": "<i>N</i><sub>1</sub> = (240 − 0.6 × 200)/(1 − 0.6 × 0.5).",
+     "accept": [
+      "the two isocline equations solved together"
+     ]
+    },
+    {
+     "point": "120/0.70 = 171 red crabs per 100 m².",
+     "accept": [
+      "171.4"
+     ]
+    }
+   ],
+   "sample": "<i>N</i><sub>1</sub> = (<i>K</i><sub>1</sub> − α<sub>12</sub><i>K</i><sub>2</sub>)/(1 − α<sub>12</sub>α<sub>21</sub>) = (240 − 120)/(1 − 0.30) = 171. The gray crab then stands at 200 − 0.5 × 171 = 114.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "lvCoexist1",
+      "args": [
+       240,
+       200,
+       0.6,
+       0.5
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 120,
+       "why": "That holds the gray crab at 200. It is pushed down too, so divide by 1 − 0.30."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Describe the fundamental and the realized niche of the gray crab with respect to kind of mud, and name the kind of competition that causes the difference.",
+   "rubric": [
+    {
+     "point": "Fundamental: bare mud and roots. Realized: roots only.",
+     "accept": [
+      "it lives on both when alone but lasts just among roots with the red crab"
+     ]
+    },
+    {
+     "point": "Interference competition, since the red crab chases it from the food.",
+     "accept": [
+      "interference by direct action"
+     ]
+    }
+   ],
+   "sample": "Alone the gray crab lives on both kinds of mud, which is its fundamental niche here. With the red crab it lasts only among roots, its realized niche. The red crab chases it away, so this is interference competition."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Design a field experiment that tests whether the red crab keeps the gray crab off bare mud. Give the result that would support this.",
+   "rubric": [
+    {
+     "point": "Remove red crabs from several plots of bare mud chosen by lot, and leave like plots untouched as controls. Fences or repeated removal keep the plots in that state.",
+     "accept": [
+      "removal with replicated control plots"
+     ]
+    },
+    {
+     "point": "Support: gray crabs increase on bare mud in the removal plots and not in the controls (competitive release).",
+     "accept": [
+      "more gray crabs in plots without red crabs"
+     ]
+    }
+   ],
+   "sample": "Pick a set of plots on bare mud near roots. By lot, remove red crabs from half of them and keep removing them. Leave the others as controls, but walk on them as often. Count gray crabs for several months. If the red crab is the cause, gray crabs will spread onto bare mud in the removal plots and stay rare in the controls."
+  }
+ ]
+}

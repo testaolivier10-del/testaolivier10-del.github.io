@@ -1,0 +1,71 @@
+{
+ "topic": "poisson-counts",
+ "hook": "Look at a map of cancer cases or of oak seedlings, and you will see clusters. Some of them mean something. But dots thrown down purely at random make clusters too. How many should chance produce?",
+ "prereq": [
+  {
+   "q": "Which counts follow a binomial distribution?",
+   "options": [
+    "Successes in a fixed number of independent trials",
+    "Events in an hour",
+    "Trials until the first success"
+   ],
+   "correct": 0,
+   "why": "Today there is no fixed number of trials.",
+   "review": "binomial-probabilities"
+  },
+  {
+   "q": "What does a variance measure?",
+   "options": [
+    "How spread out the values are",
+    "How many values there are",
+    "Which value is the most common"
+   ],
+   "correct": 0,
+   "why": "Comparing it with the mean will tell us about patterns.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "poisson-three-patterns",
+  "caption": "The same number of plants each time. The spread of the counts gives the pattern away."
+ },
+ "chain": [
+  {
+   "cause": "Events happen independently and at a constant average rate",
+   "effect": "each small piece of time or space has the same small chance of an event"
+  },
+  {
+   "cause": "You count events in equal units",
+   "effect": "the counts follow a Poisson distribution"
+  },
+  {
+   "cause": "Events attract each other",
+   "effect": "there are too many empty and too many crowded units, and the variance is above the mean"
+  },
+  {
+   "cause": "Events push each other away",
+   "effect": "the units are too much alike, and the variance is below the mean"
+  }
+ ],
+ "ideas": [
+  "$P(X = k) = \\frac{\\mu^k e^{-\\mu}}{k!}$, with <i>e</i> = 2.718.",
+  "No events: $e^{-\\mu}$. At least one: $1 - e^{-\\mu}$.",
+  "Mean = variance = μ. Fit μ to the size of your unit.",
+  "Large <i>n</i>, small <i>p</i>: a Poisson distribution with μ = <i>np</i> stands in for the binomial."
+ ],
+ "misconception": {
+  "wrong": "The plants form a few groups, so they cannot be scattered at random.",
+  "right": "Random scatter makes some groups by chance. Compare the variance of the counts with their mean before you decide."
+ },
+ "check": [
+  "bst-poisson-counts-1",
+  "bst-poisson-counts-2",
+  "bst-poisson-counts-3",
+  "bst-poisson-counts-4",
+  "bst-poisson-counts-6",
+  "bst-poisson-counts-7",
+  "bst-poisson-counts-8",
+  "bst-poisson-counts-13"
+ ],
+ "summary": "The Poisson distribution gives the chance of 0, 1, 2 and more events in a stretch of time or space, when events are independent and come at a constant average rate. One number, the mean, fixes it, and the variance equals the mean. So the variance-to-mean ratio of real counts shows whether a pattern is random, clumped or even."
+}

@@ -1,0 +1,72 @@
+<p>A nurse says that a baby is at the 40th percentile for weight. That is not a grade. It means that about 40% of babies of the same age and sex weigh less, and about 60% weigh more. A percentile is a place in line, and lines are the idea behind this whole topic.</p>
+
+<h2>Percentiles and quartiles</h2>
+<p>The <i>k</i>-th <b>percentile</b> is the value with about <i>k</i>% of the data below it. The median is the 50th percentile. Two more have names of their own:</p>
+<ul>
+<li><b>Q1</b>, the first or lower <b>quartile</b>, is the 25th percentile.</li>
+<li><b>Q3</b>, the third or upper quartile, is the 75th percentile.</li>
+</ul>
+<p>Together with the median (Q2) they cut the ordered data into four parts with equal numbers of values. The <b>interquartile range</b> is the width of the middle half:</p>
+<p>$$IQR = Q_3 - Q_1$$</p>
+<p>One huge value cannot stretch it, because the top quarter is left out. The IQR is resistant, as the median is.</p>
+
+<h2>Finding quartiles by hand</h2>
+<p>Order the data. Find the median. Then Q1 is the median of the lower half and Q3 is the median of the upper half.</p>
+<div class="worked">
+<p><b>Worked problem: five numbers and an outlier.</b> A seal makes 12 dives, in minutes: 4, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 27. Find the quartiles, the IQR and any outliers.</p>
+<p><b>1. Median:</b> between the 6th and 7th values: $\frac{10 + 11}{2} = 10.5$.</p>
+<p><b>2. Lower half:</b> 4, 6, 7, 8, 9, 10, so $Q_1 = \frac{7 + 8}{2} = 7.5$.</p>
+<p><b>3. Upper half:</b> 11, 12, 13, 15, 16, 27, so $Q_3 = \frac{13 + 15}{2} = 14$.</p>
+<p><b>4. IQR:</b> $14 - 7.5 = 6.5$ minutes. One step is $1.5 \times 6.5 = 9.75$.</p>
+<p><b>5. Limits:</b> $7.5 - 9.75 = -2.25$ and $14 + 9.75 = 23.75$.</p>
+<p><b>6. Outliers:</b> 27 lies above 23.75, so it is flagged. Nothing lies below the lower limit.</p>
+</div>
+<p>The minimum, Q1, the median, Q3 and the maximum are the <b>five-number summary</b>: 4, 7.5, 10.5, 14, 27.</p>
+
+<h2>Why your calculator may disagree</h2>
+<p>There is no single rule for quartiles. With an odd number of values, some books leave the median out of both halves and others put it into both. Programs often go part of the way between two values.</p>
+<table class="compare">
+<thead><tr><th>Rule, for 2, 4, 5, 9, 11, 12, 20</th><th>Q1</th><th>Q3</th></tr></thead>
+<tbody>
+<tr><th>Median left out of both halves</th><td>4</td><td>12</td></tr>
+<tr><th>Median in both halves (many programs agree here)</th><td>4.5</td><td>11.5</td></tr>
+</tbody>
+</table>
+<p>Neither is wrong. On these pages we leave the median out. In class, use the rule you were taught, and in a report say which program you used. With large data sets the differences vanish.</p>
+
+<h2>The box plot</h2>
+<figure id="fig-anatomy" data-fig="box-plot-anatomy"><figcaption>The dives from the worked problem. The whisker stops at 16, the longest dive inside the limit, and the dive of 27 minutes gets its own point.</figcaption></figure>
+<p>A <b>box plot</b> draws the box from Q1 to Q3 with a line at the median. The whiskers reach to the most distant values that are not outliers, and outliers are separate points. This kind follows the <b>1.5 × IQR rule</b>. A simpler kind draws the whiskers all the way to the minimum and the maximum. Read the caption to see which one you have.</p>
+<p>Shape shows as well. If the median sits near the left end of the box and the right whisker is long, the data are skewed right. What a box plot cannot show is the number of peaks, or how many values there are. Write <i>n</i> next to it.</p>
+
+<h2>Comparing groups</h2>
+<p>Box plots are at their best side by side on one scale.</p>
+<figure id="fig-mayflies" data-fig="box-plots-mayflies"><figcaption>Young mayflies at three sites of one river.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: compare three groups in words.</b> Describe the mayfly counts above the mine, just below it and 10 km downstream.</p>
+<p><b>1. Center:</b> the medians are 30, 5 and 21. Counts drop at the mine and partly come back.</p>
+<p><b>2. Spread:</b> the IQRs are $37 - 22 = 15$, $9 - 2 = 7$ and $31 - 14 = 17$. Counts below the mine are packed near zero.</p>
+<p><b>3. Overlap:</b> the boxes above and just below the mine do not overlap at all. The boxes above and 10 km downstream overlap a good deal.</p>
+<p><b>4. Unusual values:</b> one sample just below the mine had 27. Find out where that stone lay.</p>
+<p><b>5. Limits of the data:</b> the sites may also differ in depth or speed of the water, so the graph alone does not prove that the mine is the reason.</p>
+</div>
+
+<h2>Which pair to report?</h2>
+<table class="compare">
+<thead><tr><th>Data</th><th>Center</th><th>Spread</th></tr></thead>
+<tbody>
+<tr><th>Roughly symmetric, no outliers</th><td>mean</td><td>standard deviation</td></tr>
+<tr><th>Skewed, or with outliers</th><td>median</td><td>IQR, or Q1 and Q3</td></tr>
+</tbody>
+</table>
+<p>Medical papers often write "median 4.5 days (IQR 3 to 6.5)". There IQR stands for the two quartiles, not for their difference.</p>
+<p>A flagged value is not an error. In skewed data the rule flags honest values all the time. Follow the advice from <i>Histograms and the shape of a distribution</i>: check it, correct a proven slip, keep the rest, and report what you did.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to order the data.</b></li>
+<li><b>Measuring 1.5 × IQR from the median.</b> Start at Q1 and at Q3.</li>
+<li><b>Drawing the whisker to the limit.</b> It ends at a real value.</li>
+<li><b>Reading a long box as "more data".</b> It means more spread.</li>
+<li><b>Reading a percentile as a percent score.</b></li>
+</ul>

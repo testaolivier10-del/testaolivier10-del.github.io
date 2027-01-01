@@ -1,0 +1,71 @@
+{
+ "topic": "hazard-ratio-cox",
+ "hook": "\"Hazard ratio 0.60 (95% confidence interval 0.43 to 0.84).\" Sentences like this stand in nearly each report of a trial. Does it mean 40% fewer deaths? Or 40% more time? Neither, quite.",
+ "prereq": [
+  {
+   "q": "What does the log-rank test leave out?",
+   "options": [
+    "The size of the difference between the groups",
+    "The censored patients",
+    "The events in the first weeks"
+   ],
+   "correct": 0,
+   "why": "It gives a p-value and no measure of size.",
+   "review": "log-rank"
+  },
+  {
+   "q": "A logistic coefficient is 0.40. How do you find the odds ratio?",
+   "options": [
+    "Raise e to 0.40",
+    "Take the logarithm of 0.40",
+    "Divide 0.40 by its standard error"
+   ],
+   "correct": 0,
+   "why": "The same step works here.",
+   "review": "logistic-odds-ratios"
+  }
+ ],
+ "figure": {
+  "figure": "cox-hazard-ratio-curves",
+  "caption": "The rates differ by a constant factor. The curves do not differ by a constant amount."
+ },
+ "chain": [
+  {
+   "cause": "Look at a single moment",
+   "effect": "the hazard is the rate of the event among those still free of it"
+  },
+  {
+   "cause": "Divide the hazards of two groups",
+   "effect": "you get the hazard ratio"
+  },
+  {
+   "cause": "Assume that this ratio stays the same over time",
+   "effect": "one number describes the whole follow-up"
+  },
+  {
+   "cause": "Put several variables into the exponent",
+   "effect": "Cox regression gives a hazard ratio for each, adjusted for the others"
+  }
+ ],
+ "ideas": [
+  "Hazard ratio = $e^b$. Interval: $e^{b \\pm 1.96 \\times SE}$. No difference: 1.",
+  "Below 1: the event comes at a lower rate. Good or bad depends on the event.",
+  "It is not a risk ratio and not a ratio of times.",
+  "Check that the ratio is about constant over time."
+ ],
+ "misconception": {
+  "wrong": "A hazard ratio of 0.60 means that 40% fewer patients have the event.",
+  "right": "It means a 40% lower rate at each moment among those still at risk. The share of patients with the event depends on how long you watch."
+ },
+ "check": [
+  "bst-hazard-ratio-cox-1",
+  "bst-hazard-ratio-cox-2",
+  "bst-hazard-ratio-cox-3",
+  "bst-hazard-ratio-cox-5",
+  "bst-hazard-ratio-cox-7",
+  "bst-hazard-ratio-cox-9",
+  "bst-hazard-ratio-cox-12",
+  "bst-hazard-ratio-cox-14"
+ ],
+ "summary": "The hazard is the rate of an event among those who have not had it yet. The hazard ratio compares two groups by one factor. Cox regression estimates such ratios for several variables at once and leaves the shape of the hazard open. It assumes that the ratio is constant over time, so look at the curves first. Report the ratio with its interval, and add medians or survival at a fixed time."
+}

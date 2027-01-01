@@ -1,0 +1,76 @@
+{
+ "topic": "positive-selection",
+ "hook": "A T cell that cannot read the body's own MHC molecules is like a guard who does not speak the language. He will never raise a false alarm. He will never raise any alarm. The thymus lets him go within days.",
+ "prereq": [
+  {
+   "q": "What does MHC restriction mean?",
+   "options": [
+    "A T cell sees its peptide on one certain MHC molecule",
+    "A cell makes one MHC class",
+    "MHC molecules hold foreign peptides alone"
+   ],
+   "correct": 0,
+   "why": "The receptor touches peptide and MHC together.",
+   "review": "mhc-restriction"
+  },
+  {
+   "q": "What does a double-positive cell do with its genes?",
+   "options": [
+    "Join V and J of alpha",
+    "Join V, D and J of beta",
+    "Join a light chain"
+   ],
+   "correct": 0,
+   "why": "Beta is already done.",
+   "review": "thymus-t-cell-development"
+  }
+ ],
+ "figure": {
+  "figure": "positive-selection-grip",
+  "caption": "Three receptors, one question."
+ },
+ "chain": [
+  {
+   "cause": "A double-positive cell makes a receptor by chance",
+   "effect": "it may or may not fit any MHC molecule of the body"
+  },
+  {
+   "cause": "Epithelial cells in the cortex show self peptides on both classes",
+   "effect": "each receptor can be tried"
+  },
+  {
+   "cause": "A weak grip sends a survival signal",
+   "effect": "the cell stops joining alpha and lives"
+  },
+  {
+   "cause": "No grip gives no signal",
+   "effect": "the cell tries a new alpha, and dies by neglect if time runs out"
+  },
+  {
+   "cause": "Grip on class I or on class II",
+   "effect": "the cell keeps CD8 or CD4"
+  }
+ ],
+ "ideas": [
+  "Positive selection asks: is this receptor useful here?",
+  "It happens on epithelial cells of the cortex, with self peptides.",
+  "Class I leads to CD8. Class II leads to CD4.",
+  "It is why T cells are restricted to the MHC they grew up with.",
+  "Most double-positive cells fail it."
+ ],
+ "misconception": {
+  "wrong": "Positive selection picks the T cells that recognize microbes.",
+  "right": "No microbe is there. It picks cells that can weakly grip self MHC with self peptides. Which microbes they will fit is left to chance."
+ },
+ "check": [
+  "imm-positive-selection-1",
+  "imm-positive-selection-2",
+  "imm-positive-selection-4",
+  "imm-positive-selection-5",
+  "imm-positive-selection-6",
+  "imm-positive-selection-8",
+  "imm-positive-selection-9",
+  "imm-positive-selection-11"
+ ],
+ "summary": "Positive selection saves double-positive cells whose receptor grips the body's own MHC weakly. The test runs in the cortex, on epithelial cells that show self peptides. Cells that grip nothing die by neglect, after several tries at alpha. A grip on class I leads to CD8 and a grip on class II to CD4. This is how T cells become restricted to self MHC, as bone marrow chimeras showed."
+}

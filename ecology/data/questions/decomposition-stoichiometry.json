@@ -1,0 +1,682 @@
+{
+ "stimuli": {
+  "decomposition-stoichiometry-s1": {
+   "kind": "quantitative",
+   "title": "Bags under the trees",
+   "text": "Mesh bags with 10.0 g of dry leaves lie on the floor of a damp forest. Some are collected after six months, others after a year. Each value is an average of eight bags.",
+   "invented": true,
+   "table": {
+    "caption": "Leaves in litterbags (invented data for practice)",
+    "cols": [
+     "Leaf",
+     "Nitrogen (%)",
+     "Lignin (%)",
+     "Left after 0.5 years (g)",
+     "Left after 1 year (g)"
+    ],
+    "rows": [
+     [
+      "Alder",
+      "2.8",
+      "12",
+      "5.5",
+      "3.0"
+     ],
+     [
+      "Oak",
+      "0.9",
+      "23",
+      "8.6",
+      "7.4"
+     ]
+    ]
+   }
+  },
+  "decomposition-stoichiometry-s2": {
+   "kind": "quantitative",
+   "title": "Three forest floors",
+   "text": "In each forest the litter layer has been about the same for decades. So the litter that falls each year equals what decays, and <i>k</i> = litterfall/litter layer.",
+   "invented": true,
+   "table": {
+    "caption": "Litter in three forests (invented data for practice)",
+    "cols": [
+     "Forest",
+     "Litterfall (g per m² per year)",
+     "Litter layer (g per m²)"
+    ],
+    "rows": [
+     [
+      "Tropical rainforest",
+      "1,000",
+      "600"
+     ],
+     [
+      "Temperate oak",
+      "450",
+      "1,500"
+     ],
+     [
+      "Boreal spruce",
+      "240",
+      "4,000"
+     ]
+    ]
+   }
+  },
+  "decomposition-stoichiometry-s3": {
+   "kind": "quantitative",
+   "title": "Food for microbes",
+   "text": "Soil microbes have a C:N ratio of 8 by mass. Of the carbon they eat, they build one third into their bodies and respire the rest.",
+   "invented": true,
+   "table": {
+    "caption": "What is put on the soil (invented data for practice)",
+    "cols": [
+     "Material",
+     "C:N ratio by mass"
+    ],
+    "rows": [
+     [
+      "Clover leaves",
+      "14"
+     ],
+     [
+      "Old manure",
+      "20"
+     ],
+     [
+      "Maize stalks",
+      "60"
+     ],
+     [
+      "Sawdust",
+      "400"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-decomposition-stoichiometry-1",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which leaf rots fastest under the same conditions?",
+   "options": [
+    "A stiff leaf with much lignin and little nitrogen",
+    "A soft leaf with little lignin and much nitrogen",
+    "A stiff leaf with much lignin and much nitrogen",
+    "A soft leaf with much tannin and little nitrogen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Quality for a microbe is much like quality for a caterpillar.",
+    "options": [
+     "Lignin is hard to digest, and microbes run short of nitrogen.",
+     "Right: easy food with enough nitrogen.",
+     "Lignin still slows it.",
+     "Tannins and lack of nitrogen both slow it."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-2",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the decomposition constant <i>k</i> of alder leaves, per year? Use the value after 1 year.",
+   "stimulus": "decomposition-stoichiometry-s1",
+   "why": {
+    "correct": "$k = \\frac{\\ln(10.0/3.0)}{1} = 1.20$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ln",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "That is the share lost in a year. The constant is ln(<i>X</i>₀/<i>X</i>)/<i>t</i>."
+     },
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "The sign is turned around. Take the logarithm of the start divided by the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-3",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much of the 10.0 g of oak leaves will be left after 5 years, if the constant stays at 0.30 per year? Write the setup, then give the number in g.",
+   "stimulus": "decomposition-stoichiometry-s1",
+   "why": {
+    "correct": "$10.0 \\times e^{-0.30 \\times 5} = 10.0 \\times 0.223 = 2.2$ g."
+   },
+   "setup": {
+    "answer": "10.0 * e^(-0.30 * 5)",
+    "mistakes": [
+     {
+      "expr": "10.0 - 10.0 * 0.30 * 5",
+      "why": "A straight line would go below zero. Each year takes a share of what is left."
+     },
+     {
+      "expr": "10.0 * e^(-0.30) * 5",
+      "why": "The time belongs in the exponent."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "litter",
+      "args": [
+       10,
+       0.3,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.04
+    }
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-4",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Real oak litter often decays more slowly in later years than the curve predicts. Why?",
+   "stimulus": "decomposition-stoichiometry-s1",
+   "options": [
+    "The bags let in more animals as they get older",
+    "The leaves gain carbon from the air as they lie there",
+    "Sugars go first, and lignin is what remains",
+    "Weighing the bags adds a constant amount to each"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A single <i>k</i> is a model. Some studies use two pools, one fast and one slow.",
+    "options": [
+     "More animals would speed up the loss.",
+     "Dead leaves do not fix carbon.",
+     "Right: the quality of the rest gets worse, so <i>k</i> falls.",
+     "That would show from the first weighing on."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-5",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second set of bags has a mesh so fine that earthworms and insects cannot enter. What can be learned by comparing the two?",
+   "stimulus": "decomposition-stoichiometry-s1",
+   "options": [
+    "How much soil animals add to the loss of litter",
+    "How much lignin the leaves of each tree contain",
+    "How much rain falls on the forest floor in a year",
+    "How much litter the trees drop onto the ground"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fine mesh may also change moisture inside the bag, so part of the difference can come from that.",
+    "options": [
+     "Right: fungi and bacteria get into both kinds of bag.",
+     "That is measured in the lab.",
+     "A rain gauge would tell.",
+     "That needs traps that catch falling leaves."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-6",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>k</i> in the boreal forest, per year?",
+   "stimulus": "decomposition-stoichiometry-s2",
+   "why": {
+    "correct": "$\\frac{240}{4000} = 0.060$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      4000
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4000,
+        240
+       ]
+      },
+      "why": "That is the residence time in years. Turn the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-7",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as long does litter stay in the boreal forest as in the rainforest?",
+   "stimulus": "decomposition-stoichiometry-s2",
+   "why": {
+    "correct": "Residence times: $\\frac{4000}{240} = 16.7$ years and $\\frac{600}{1000} = 0.6$ years. $\\frac{16.7}{0.6} = 28$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4000,
+        240
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4000,
+        600
+       ]
+      },
+      "why": "That compares the layers alone. Divide each by its litterfall first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-8",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where would you find the larger share of the nutrients of the whole forest in living plants, and not on the ground?",
+   "stimulus": "decomposition-stoichiometry-s2",
+   "options": [
+    "In the boreal forest, since its trees grow slowly",
+    "In the oak forest, since its leaves fall each year",
+    "About the same in the three forests, since each is at equilibrium",
+    "In the rainforest, since litter decays within months"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is one reason why cleared rainforest soil loses its fertility so soon.",
+    "options": [
+     "Slow growth there comes with a thick litter layer that holds nutrients.",
+     "Leaves that fall bring nutrients to the ground.",
+     "Equal in and out does not mean equal pools.",
+     "Right: nutrients are set free fast and taken up again at once."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-9",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which C:N ratio of the food do these microbes get just enough nitrogen?",
+   "stimulus": "decomposition-stoichiometry-s3",
+   "why": {
+    "correct": "For 24 g of carbon eaten, 8 g go into the body, and these need 1 g of nitrogen. So the ratio is $\\frac{8}{1/3} = 24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That would be right if they kept all the carbon. Two thirds are respired."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        3
+       ]
+      },
+      "why": "Food needs more carbon per nitrogen than the body has, not less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-10",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Microbes eat maize stalks with 120 g of carbon. How many grams of nitrogen do they have to take from the soil?",
+   "stimulus": "decomposition-stoichiometry-s3",
+   "why": {
+    "correct": "Built into bodies: $\\frac{120}{3} = 40$ g of carbon, which need $\\frac{40}{8} = 5$ g of nitrogen. The stalks supply $\\frac{120}{60} = 2$ g. Missing: 3 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "The stalks bring 2 g along. Subtract it."
+     },
+     {
+      "value": 13,
+      "why": "You used all the carbon. A third of it ends up in the microbes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-11",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farmer wants nitrogen for a crop that is sown next week. Which material should go on the field now?",
+   "stimulus": "decomposition-stoichiometry-s3",
+   "options": [
+    "Clover leaves",
+    "Maize stalks",
+    "Sawdust",
+    "A mix of sawdust and maize stalks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stalks and sawdust are useful at another time: in the fall they can hold back nitrate that rain would wash out.",
+    "options": [
+     "Right: 14 is well below 24, so microbes release ammonium soon.",
+     "They make microbes take nitrogen away from the crop at first.",
+     "It locks up nitrogen for a long time.",
+     "Both are above 24, and so is the mix."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-12",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Maize stalks are plowed in. Mineral nitrogen in the soil drops for some weeks and then rises again. Why does it rise?",
+   "stimulus": "decomposition-stoichiometry-s3",
+   "options": [
+    "The stalks take nitrogen gas from the air as they rot",
+    "The crop gives back the nitrogen that it had taken up",
+    "Carbon runs short, microbes die, and others digest them",
+    "Rain brings the missing nitrogen back within a few weeks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each round of eating burns carbon and keeps nitrogen. The C:N ratio falls until it passes the critical value.",
+    "options": [
+     "Dead stalks fix no nitrogen.",
+     "The crop is still growing.",
+     "Right: respiration has lowered the C:N ratio of what is left, so release takes over.",
+     "Rain brings a few kilograms per hectare in a whole year."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-13",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to test whether warmth alone speeds up the decay of pine needles. Which design is best?",
+   "options": [
+    "Bags of pine needles in Florida and bags of birch leaves in Maine",
+    "Bags of pine needles in one forest, collected in summer and in winter",
+    "Bags of pine needles in a bog and in a dry dune of the same region",
+    "Bags of pine needles on heated and unheated plots, kept equally moist"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heating dries the soil, so moisture has to be checked.",
+    "options": [
+     "Two things differ, warmth and litter.",
+     "Time in the field and moisture differ too.",
+     "That tests water and oxygen.",
+     "Right: just the temperature differs, and several plots of each kind show the chance spread."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-14",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sea plankton has about 16 atoms of nitrogen per atom of phosphorus. In a bay the dissolved ratio is 6. What does this suggest?",
+   "options": [
+    "Phosphorus will run out first",
+    "Nitrogen will run out first",
+    "Both will run out at the same moment",
+    "Neither can run out, as deep water has plenty"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a hint and not a proof. An enrichment experiment tests it.",
+    "options": [
+     "For each P just 6 N are there, and 16 are needed.",
+     "Right: there is less of it than the algae need for the phosphorus.",
+     "That would need a ratio of 16.",
+     "Surface water often runs out in summer, when it does not mix."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-15",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lake has 480 atoms of nitrogen for every 20 atoms of phosphorus in the forms that algae can use. The Redfield ratio of N to P is 16. How many atoms of nitrogen are left when the phosphorus is used up?",
+   "why": {
+    "correct": "20 atoms of P go with $20 \\times 16 = 320$ atoms of N. $480 - 320 = 160$ are left. Phosphorus runs out first."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      480,
+      320
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the ratio in the water. The question asks for the atoms left over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-16",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Water fleas need a lot of phosphorus. They are fed algae with a C:P ratio of 700, far above what they need. What do you expect? Select all that apply.",
+   "options": [
+    "They grow faster, since there is so much carbon",
+    "They grow slowly though their guts are full",
+    "They give off a lot of phosphate in their urine",
+    "They get rid of extra carbon by respiration"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Animals keep the ratios in their bodies nearly constant. Algae do not: with much light and little phosphorus, their C:P ratio shoots up.",
+    "options": [
+     "Not right: they cannot build tissue without phosphorus.",
+     "Right: they lack phosphorus, not energy.",
+     "Not right: they hold on to the scarce element.",
+     "Right: they burn or excrete what they cannot use."
+    ]
+   }
+  },
+  {
+   "id": "eco-decomposition-stoichiometry-17",
+   "unit": "nutrient-cycles",
+   "topic": "decomposition-stoichiometry",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about climate and decay.",
+   "why": {
+    "correct": "Climate sets the broad pattern, and the quality of the litter sets the differences within one place."
+   },
+   "specific": {
+    "frame": "Litter decays fastest where it is ___ and moist. In a flooded bog it decays slowly because ___ is missing. In a desert it decays slowly mostly because ___ is missing.",
+    "slots": {
+     "a": {
+      "label": "Temperature",
+      "options": [
+       "warm",
+       "cold"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Microbes work slowly in the cold."
+      }
+     },
+     "b": {
+      "label": "In a bog",
+      "options": [
+       "oxygen",
+       "water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A bog has plenty of water."
+      }
+     },
+     "c": {
+      "label": "In a desert",
+      "options": [
+       "water",
+       "warmth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Deserts are warm for much of the year."
+      }
+     }
+    },
+    "model": "Decay is fastest where it is warm and moist. A bog lacks oxygen, and a desert lacks water."
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "blocking-factorial-designs",
+ "hook": "The sunny side of a greenhouse gives 40 grams more lettuce than the cool side. The fertilizer you want to test gives 15. Place the trays without a plan, and the sun will drown out the answer.",
+ "prereq": [
+  {
+   "q": "What does random assignment do about differences between units?",
+   "options": [
+    "It spreads them over the groups by chance",
+    "It removes them from the units",
+    "It measures them"
+   ],
+   "correct": 0,
+   "why": "The differences are still there and make the groups scatter. Blocking goes one step further.",
+   "review": "randomization-replication"
+  },
+  {
+   "q": "A heater warms a whole tank. Four tanks are warm, four are cool. How many units are there for each temperature?",
+   "options": [
+    "4",
+    "8",
+    "1"
+   ],
+   "correct": 0,
+   "why": "The tank gets the treatment, and there are 4 for each temperature.",
+   "review": "randomization-replication"
+  }
+ ],
+ "figure": {
+  "figure": "benches-as-blocks",
+  "caption": "The benches differ a lot. Inside a bench, the comparison is fair and clear."
+ },
+ "chain": [
+  {
+   "cause": "Units differ in something that you know affects the response",
+   "effect": "the groups scatter, and small effects get lost"
+  },
+  {
+   "cause": "You sort similar units into blocks",
+   "effect": "each block holds a fair comparison of its own"
+  },
+  {
+   "cause": "Chance assigns the treatments within each block",
+   "effect": "unknown differences are spread as well"
+  },
+  {
+   "cause": "You combine two factors in one experiment",
+   "effect": "you see each effect, and whether one changes the other"
+  }
+ ],
+ "ideas": [
+  "<b>Block</b> what you know, <b>randomize</b> what you do not know.",
+  "<b>Matched pairs</b> are blocks of two. One person measured under both conditions is the closest match there is.",
+  "In a <b>crossover design</b> chance decides the order, and a break lets the first treatment wear off.",
+  "A <b>factorial design</b> needs levels × levels × replicates units."
+ ],
+ "misconception": {
+  "wrong": "Blocks are the groups that get different treatments.",
+  "right": "A block holds all the treatments. Its units are alike, and the treatments differ inside it."
+ },
+ "check": [
+  "bst-blocking-factorial-designs-1",
+  "bst-blocking-factorial-designs-2",
+  "bst-blocking-factorial-designs-3",
+  "bst-blocking-factorial-designs-4",
+  "bst-blocking-factorial-designs-10",
+  "bst-blocking-factorial-designs-12",
+  "bst-blocking-factorial-designs-14",
+  "bst-blocking-factorial-designs-16"
+ ],
+ "summary": "Blocking sorts units into groups that are alike and compares the treatments within each group, so known differences drop out. Matched pairs are blocks of two, and in a crossover design each person is a block. A factorial design combines each level of one factor with each level of another. It answers two questions with the same units and shows whether one factor changes the effect of the other."
+}

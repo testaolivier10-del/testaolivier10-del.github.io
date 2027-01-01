@@ -1,0 +1,59 @@
+<p>Washington State once paid people to kill harbor seals. That ended in 1960, and since 1972 a federal law has protected them. Counts on the outer coast rose from about 3,000 in 1978 to about 10,400 in 1999. But the rise was not steady. It was fast at first, and by the end it had nearly stopped. The biologists who counted them, Steven Jeffries and colleagues (2003), tried a model of endless growth and one that levels off. The second fit far better.</p>
+
+<h2>Why growth must slow</h2>
+<p>A habitat has only so much food, water, light and nesting space. When a population is small, each individual has plenty. As it grows, each one gets a smaller share. Some have fewer young, and some die sooner. So births per head go down, deaths per head go up, or both.</p>
+<p>At some number the two are equal. That number is the <b>carrying capacity</b>, <i>K</i>: how many individuals the place can support over a long time.</p>
+
+<h2>The logistic equation</h2>
+<p>Take exponential growth and put a brake on it:</p>
+<p>$$\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right)$$</p>
+<p><i>N</i> is the number now, <i>r</i> is the per capita rate with no crowding (many books write <i>r</i><sub>max</sub>), and <i>K</i> is in individuals, like <i>N</i>. The bracket is the share of <i>K</i> that is still free. You may also see it as (<i>K</i> − <i>N</i>)/<i>K</i>, which is the same thing.</p>
+<ul>
+<li><i>N</i> is tiny: the bracket is near 1, and growth is almost exponential.</li>
+<li><i>N</i> = <i>K</i>/2: the bracket is 0.5, and the whole population grows fastest.</li>
+<li><i>N</i> = <i>K</i>: the bracket is 0, and growth stops.</li>
+<li><i>N</i> is above <i>K</i>: the bracket is negative, and the number falls.</li>
+</ul>
+<p>This is <b>logistic growth</b>. Plotted against time it makes an S.</p>
+<figure id="fig-three" data-fig="logistic-growth-three-graphs"><figcaption>Top: number against time, with the exponential curve for comparison. Below: what the whole group adds, and what each individual adds.</figcaption></figure>
+<p>Look at the two lower graphs. What each individual adds falls all the way. What the group adds rises and then falls, because there are more and more individuals that each do less.</p>
+<div class="worked">
+<p><b>Worked problem: moose on a reserve.</b> A reserve can support 1,500 moose, and <i>r</i> is 0.24 per year. There are 600 moose now. How fast is the herd growing, and what does each moose add?</p>
+<p><b>1. Share still free:</b> 1 − 600/1500 = 1 − 0.40 = 0.60.</p>
+<p><b>2. Whole herd:</b> 0.24 × 600 × 0.60 = 86.4 moose per year.</p>
+<p><b>3. Per moose:</b> 0.24 × 0.60 = 0.144 per year.</p>
+<p><b>4. Compare:</b> with no crowding, 600 moose would add 0.24 × 600 = 144 a year. Crowding takes away 40% of that.</p>
+<p><b>5. When is it fastest?</b> At 750 moose: 0.24 × 750 × 0.5 = 90 a year.</p>
+</div>
+
+<h2>Finding <i>r</i> and <i>K</i> from data</h2>
+<p>Divide the equation by <i>N</i>. The growth per head is $r - \frac{r}{K}N$. That is a straight line. It starts at <i>r</i> when <i>N</i> is 0 and reaches 0 when <i>N</i> is <i>K</i>. So plot growth per head against <i>N</i> and read both ends.</p>
+<div class="worked">
+<p><b>Worked problem: lizards on small islands.</b> On an islet with 40 lizards, the growth per head is 0.45 per year. On a similar islet with 120 lizards it is 0.25. Assume a straight line and find <i>r</i> and <i>K</i>.</p>
+<p><b>1. Slope:</b> $\frac{0.25 - 0.45}{120 - 40} = \frac{-0.20}{80} = -0.0025$ per lizard.</p>
+<p><b>2. <i>r</i>:</b> go back 40 lizards from the first point: 0.45 + 40 × 0.0025 = 0.55 per year.</p>
+<p><b>3. <i>K</i>:</b> 0.55/0.0025 = 220 lizards.</p>
+<p><b>4. Check:</b> at 120 lizards, 0.55 × (1 − 120/220) = 0.25. It fits.</p>
+</div>
+<p>To find the number at a given time, use</p>
+<p>$$N_t = \frac{K}{1 + \left(\frac{K}{N_0} - 1\right)e^{-rt}}$$</p>
+
+<h2>How real populations differ</h2>
+<table class="compare">
+<thead><tr><th>The model says</th><th>What is often seen</th></tr></thead>
+<tbody>
+<tr><th><i>K</i> stays the same</th><td>A dry year lowers it and a wet year raises it.</td></tr>
+<tr><th>Each added individual has the same effect</th><td>In many large mammals crowding hardly matters until numbers are high. For the Washington seals, the fastest growth came at about 56% to 60% of <i>K</i>, not 50%.</td></tr>
+<tr><th>Crowding acts at once</th><td>It often acts late, so numbers pass <i>K</i> and swing back.</td></tr>
+<tr><th>Fewer is better for each individual</th><td>Very small populations can do badly, for example if mates are hard to find.</td></tr>
+</tbody>
+</table>
+<p>The model is still worth knowing. It has only two numbers, both have a clear meaning, and the places where it fails tell you what else is going on.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"Growth is fastest when there are the most animals."</b> It is fastest at <i>K</i>/2.</li>
+<li><b>"Each animal does best at <i>K</i>/2."</b> Growth per head is highest when the place is almost empty.</li>
+<li><b>Losing the minus sign above <i>K</i>.</b> Work out the bracket first.</li>
+<li><b>Treating <i>K</i> as a trait of the species.</b> It depends on the place and the year.</li>
+</ul>

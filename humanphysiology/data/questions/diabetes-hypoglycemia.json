@@ -1,0 +1,819 @@
+{
+ "stimuli": {
+  "diabetes-hypoglycemia-s1": {
+   "kind": "quantitative",
+   "title": "Two sisters over twelve years",
+   "text": "Two invented sisters were tested every four years. Sensitivity shows how much glucose the tissues take up for a given amount of insulin. Release is the insulin that leaves the beta cells in the first ten minutes after glucose is put into a vein. In 2026, the American Diabetes Association (ADA) uses a fasting glucose of 126 mg/dL or more as a limit for diabetes, and calls 100 to 125 the range just below.",
+   "invented": true,
+   "table": {
+    "caption": "Two sisters (invented data for practice)",
+    "cols": [
+     "Year",
+     "Kai: sensitivity",
+     "Kai: release",
+     "Kai: fasting glucose (mg/dL)",
+     "Lin: sensitivity",
+     "Lin: release",
+     "Lin: fasting glucose (mg/dL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "6.0",
+      "400",
+      "88",
+      "6.0",
+      "400",
+      "89"
+     ],
+     [
+      "4",
+      "4.0",
+      "600",
+      "90",
+      "4.0",
+      "560",
+      "93"
+     ],
+     [
+      "8",
+      "3.0",
+      "800",
+      "91",
+      "3.0",
+      "420",
+      "112"
+     ],
+     [
+      "12",
+      "3.0",
+      "790",
+      "92",
+      "2.8",
+      "150",
+      "164"
+     ]
+    ]
+   }
+  },
+  "diabetes-hypoglycemia-s2": {
+   "kind": "quantitative",
+   "title": "What an average can hide",
+   "text": "Three invented people with type 1 diabetes wear a sensor that reads glucose day and night. The ADA uses this line to turn A1C into an average plasma glucose: average (mg/dL) = 28.7 × A1C (%) − 46.7.",
+   "invented": true,
+   "table": {
+    "caption": "Three months of sensor data (invented data for practice)",
+    "cols": [
+     "Person",
+     "Sensor average, three months (mg/dL)",
+     "Time below 70 mg/dL (%)",
+     "Time above 180 mg/dL (%)",
+     "A1C (%)"
+    ],
+    "rows": [
+     [
+      "Rae",
+      "154",
+      "1",
+      "24",
+      "7.0"
+     ],
+     [
+      "Sol",
+      "154",
+      "9",
+      "37",
+      "7.0"
+     ],
+     [
+      "Tam",
+      "183",
+      "1",
+      "52",
+      "not yet measured"
+     ]
+    ]
+   }
+  },
+  "diabetes-hypoglycemia-s3": {
+   "kind": "quantitative",
+   "title": "The first eight hours",
+   "text": "An invented patient with type 1 diabetes arrives with ketoacidosis after two days without insulin. Fluid and insulin are given by drip. K<sup>+</sup> is added only from hour 4 on, which is late: guidelines add it as soon as the level is below 5.0 mEq/L.",
+   "invented": true,
+   "table": {
+    "caption": "Blood during treatment (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Glucose (mg/dL)",
+     "Na<sup>+</sup> (mEq/L)",
+     "Cl<sup>−</sup> (mEq/L)",
+     "HCO<sub>3</sub><sup>−</sup> (mEq/L)",
+     "K<sup>+</sup> (mEq/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "540",
+      "131",
+      "94",
+      "9",
+      "5.6"
+     ],
+     [
+      "2",
+      "410",
+      "134",
+      "99",
+      "11",
+      "4.3"
+     ],
+     [
+      "4",
+      "290",
+      "137",
+      "105",
+      "14",
+      "3.4"
+     ],
+     [
+      "8",
+      "205",
+      "139",
+      "112",
+      "17",
+      "3.9"
+     ]
+    ]
+   }
+  },
+  "diabetes-hypoglycemia-s4": {
+   "kind": "quantitative",
+   "title": "Defenses against low glucose",
+   "text": "Plasma glucose was lowered slowly in two invented people. The table gives the level at which each response began.",
+   "invented": true,
+   "table": {
+    "caption": "When each defense begins (invented data for practice)",
+    "cols": [
+     "Response",
+     "Person without diabetes (mg/dL)",
+     "Person with type 1 diabetes for 20 years (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Insulin release falls",
+      "82",
+      "no change: insulin comes from an injection"
+     ],
+     [
+      "Glucagon rises",
+      "68",
+      "no response"
+     ],
+     [
+      "Epinephrine rises",
+      "67",
+      "52"
+     ],
+     [
+      "Shaking, pounding heart, sweating",
+      "56",
+      "50"
+     ],
+     [
+      "Slower thinking",
+      "50",
+      "50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-diabetes-hypoglycemia-1",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is happening in the body as type 1 diabetes develops?",
+   "options": [
+    "T cells destroy the beta cells, until hardly any insulin is made",
+    "Muscle and fat lose their insulin receptors, one after the other",
+    "Beta cells release more and more insulin to make up for resistance",
+    "Hormones of the placenta make the tissues respond more weakly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Type 1 begins in the immune system. Type 2 begins with a weak response to insulin.",
+    "options": [
+     "Right: symptoms often start when most of the beta cells no longer work.",
+     "The receptors are there. Injected insulin works on them.",
+     "This is what happens before type 2 diabetes.",
+     "This happens in gestational diabetes."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-2",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "When does Lin first reach the limit for diabetes?",
+   "stimulus": "diabetes-hypoglycemia-s1",
+   "options": [
+    "At year 4, when her tissues respond less well",
+    "At year 8, when glucose leaves the usual range",
+    "At year 12, when fasting glucose is above 126",
+    "At no time, since some insulin is still released"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Resistance came years before the high glucose. In practice, a second abnormal result is needed if there are no clear signs of illness.",
+    "options": [
+     "Her glucose is 93 mg/dL then, in the usual range.",
+     "112 mg/dL lies in the range just below the limit.",
+     "Right: 164 mg/dL is well above it.",
+     "The limit is set for glucose. Insulin is not part of it."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-3",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Kai's sensitivity falls by half in eight years, yet her fasting glucose hardly changes. Why?",
+   "stimulus": "diabetes-hypoglycemia-s1",
+   "options": [
+    "Her kidneys excrete the glucose that is left over",
+    "Her muscles no longer need insulin to take it up",
+    "Her liver has used up the glycogen it had in store",
+    "Her beta cells release twice as much insulin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Resistance can be made up for as long as the beta cells keep up.",
+    "options": [
+     "At 91 mg/dL the kidneys take back nearly all of it.",
+     "Then her sensitivity would not matter at all.",
+     "The liver fills its glycogen again after each meal.",
+     "Right: 800 instead of 400. Half the effect times twice the amount is the same."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-4",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At year 8 both sisters have the same sensitivity. Why is Lin's glucose higher?",
+   "stimulus": "diabetes-hypoglycemia-s1",
+   "options": [
+    "Her tissues respond less well than Kai's do",
+    "Her beta cells release only about half as much insulin",
+    "Her immune system has destroyed all of her beta cells",
+    "Her blood was taken two hours after a large meal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Resistance is shared by the two. The difference lies in the beta cells.",
+    "options": [
+     "Sensitivity is 3.0 in both.",
+     "Right: 420 against 800. This is what fails first in Lin.",
+     "A release of 420 shows that many still work.",
+     "The table gives fasting values."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-5",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Multiply sensitivity by release. What percent of its value at year 0 is Lin's product at year 12?",
+   "stimulus": "diabetes-hypoglycemia-s1",
+   "why": {
+    "correct": "Year 0: 6.0 × 400 = 2400. Year 12: 2.8 × 150 = 420. 420/2400 = 17.5%. For Kai the product stays near 2400."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.8,
+        150
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        400
+       ]
+      },
+      "why": "That is release alone. Sensitivity has fallen as well."
+     },
+     {
+      "value": 82.5,
+      "why": "That is how much is lost. The question asks what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-6",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "On average, how many hours a day is Sol's glucose below 70 mg/dL?",
+   "stimulus": "diabetes-hypoglycemia-s2",
+   "why": {
+    "correct": "9% of 24 hours: 0.09 × 24 = 2.2 hours. For Rae it is about a quarter of an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.09,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.37,
+        24
+       ]
+      },
+      "why": "That is the time above 180 mg/dL."
+     },
+     {
+      "value": 9,
+      "why": "That is the percentage. Take 9% of the 24 hours in a day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-7",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the A1C, in percent, that Tam's sensor average predicts. Then give the number.",
+   "stimulus": "diabetes-hypoglycemia-s2",
+   "why": {
+    "correct": "Turn the line around: (183 + 46.7)/28.7 = 8.0%."
+   },
+   "setup": {
+    "answer": "(183 + 46.7) / 28.7",
+    "mistakes": [
+     {
+      "expr": "(183 - 46.7) / 28.7",
+      "why": "To undo a subtraction, add 46.7."
+     },
+     {
+      "expr": "183 / 28.7 + 46.7",
+      "why": "Add 46.7 to the glucose first. Then divide the sum."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         183,
+         46.7
+        ]
+       },
+       28.7
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-8",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rae and Sol have the same A1C. Who is in more danger in the coming days, and why?",
+   "stimulus": "diabetes-hypoglycemia-s2",
+   "options": [
+    "Sol, since the average hides many hours of low glucose",
+    "Sol, since glucose leaves hemoglobin during each low",
+    "Rae, since a steady level sticks to hemoglobin faster",
+    "Neither, since the same A1C means the same daily curve"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A1C is an average over months. It says nothing about how far glucose swings.",
+    "options": [
+     "Right: highs and lows cancel in an average, but the brain meets each low as it comes.",
+     "It stays on for the life of the red blood cell.",
+     "The same average gives about the same A1C.",
+     "The sensor shows how different their days are."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-9",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mEq/L does the anion gap fall in the first four hours?",
+   "stimulus": "diabetes-hypoglycemia-s3",
+   "why": {
+    "correct": "Hour 0: 131 − 94 − 9 = 28. Hour 4: 137 − 105 − 14 = 18. It falls by 10 mEq/L. A usual gap is about 12, so ketone bodies are still there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "anionGap",
+       "args": [
+        131,
+        94,
+        9
+       ]
+      },
+      {
+       "fn": "anionGap",
+       "args": [
+        137,
+        105,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mEq/L",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the gap at hour 4. Subtract it from the gap at the start."
+     },
+     {
+      "value": 5,
+      "why": "That is the rise in bicarbonate. Work out both gaps from all three ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-10",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Winters' formula from \"Acid-base disorders\" is 1.5 × bicarbonate + 8. What P<sub>CO<sub>2</sub></sub> would you expect at hour 4, in mmHg, if the lungs respond as they should?",
+   "stimulus": "diabetes-hypoglycemia-s3",
+   "why": {
+    "correct": "1.5 × 14 + 8 = 29, give or take 2. At the start it was about 21.5. Breathing slows down as the acid goes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "winters",
+     "args": [
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 21.5,
+      "why": "That is for the 9 mEq/L at the start. Use the bicarbonate of hour 4."
+     },
+     {
+      "value": 40,
+      "why": "That is the usual value. There is still acid in the blood, so the lungs go on blowing off carbon dioxide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-11",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At hour 4 glucose is down by almost half, but the anion gap is still well above 12. What is the simplest reading?",
+   "stimulus": "diabetes-hypoglycemia-s3",
+   "options": [
+    "Glucose is being turned into ketone bodies in the blood",
+    "The insulin works on glucose but not on fat cells",
+    "Ketone bodies take longer to clear than glucose does",
+    "The kidneys have started to make ketone bodies of their own"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So the acid is followed on its own. A better glucose value does not mean that the ketoacidosis is over.",
+    "options": [
+     "Ketone bodies are made from fatty acids, in the liver.",
+     "Fat cells respond to even less insulin than muscle does.",
+     "Right: production has slowed, but what is there has to be burned or excreted.",
+     "They burn them and excrete them. The liver is the main source."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-12",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Plasma K<sup>+</sup> falls from 5.6 to 3.4 mEq/L in four hours. Where has most of it gone?",
+   "stimulus": "diabetes-hypoglycemia-s3",
+   "options": [
+    "Into the drip, which washes it out of the blood",
+    "Into cells, since insulin speeds up the sodium-potassium pump",
+    "Into ketone bodies, which bind it as they are burned",
+    "Into red blood cells, to take the place of glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The high value at the start came from K<sup>+</sup> that had left the cells. The total in the body was low all along, and this is why K<sup>+</sup> is added early.",
+    "options": [
+     "Fluid dilutes it a little, but not by this much.",
+     "Right: and the fall shows how little K<sup>+</sup> the body has left after days of loss in the urine.",
+     "Ketone bodies do not take K<sup>+</sup> out of the plasma.",
+     "Muscle holds most of the K<sup>+</sup> of the body and takes up the largest part."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-13",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far must glucose fall below the epinephrine threshold before thinking slows in the person without diabetes, in mg/dL?",
+   "stimulus": "diabetes-hypoglycemia-s4",
+   "why": {
+    "correct": "67 − 50 = 17 mg/dL. This gap is the safety margin."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      67,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        56,
+        50
+       ]
+      },
+      "why": "That is the gap from the symptoms. Start from the epinephrine row."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52,
+        50
+       ]
+      },
+      "why": "That is the other person, whose margin is almost gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-14",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the person with long-standing type 1 diabetes at greater risk?",
+   "stimulus": "diabetes-hypoglycemia-s4",
+   "options": [
+    "The brain of this person needs more glucose to work well",
+    "The liver of this person has no glycogen left to break down",
+    "The injected insulin is stronger than the insulin of the body",
+    "The early defenses are gone, and the warning comes late"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After many low values, the brain gets used to them and raises the alarm later. Some people feel no warning at all.",
+    "options": [
+     "Thinking slows at the same level in both.",
+     "The table does not show this. What is missing is the signal.",
+     "It is the same kind of hormone. The problem is that it cannot be turned off.",
+     "Right: there is no glucagon, and symptoms begin when thinking is already slow."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-15",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Alpha cells survive in type 1 diabetes. Why might they still fail to answer low glucose?",
+   "stimulus": "diabetes-hypoglycemia-s4",
+   "options": [
+    "They need glucagon from other cells to get going",
+    "They miss the cue of falling insulin from beta cells next door",
+    "They have turned into beta cells to replace the ones lost",
+    "They respond to high glucose alone, as beta cells do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Neighbors in an islet talk to each other. Lose one partner, and the other works less well. The full explanation is still being worked out.",
+    "options": [
+     "They are the source of glucagon.",
+     "Right: in a healthy islet a drop in insulin helps to release the alpha cells.",
+     "This is studied in animals but does not explain the loss here.",
+     "Their usual trigger is low glucose."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-16",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs of untreated diabetes come straight from glucose in the urine? Select all that apply.",
+   "options": [
+    "Passing a lot of urine",
+    "Breath that smells of fruit or solvent",
+    "Thirst",
+    "Deep, fast breathing"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two chains run side by side. One starts with glucose, the other with fat.",
+    "options": [
+     "Right: the glucose holds water in the tubule. This is osmotic diuresis.",
+     "Not right: this is acetone, one of the ketone bodies.",
+     "Right: the lost water raises osmolality and lowers blood volume.",
+     "Not right: this answers the acid in the blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-17",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has newly found diabetes. Which result points most clearly to type 1? Select all that apply.",
+   "options": [
+    "A fasting glucose of 190 mg/dL",
+    "Very low C-peptide while glucose is high",
+    "An A1C of 9%",
+    "Glucose in the urine"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Tests of glucose show that there is diabetes. C-peptide shows what the beta cells can still do. Antibodies against islet cells are a second clue.",
+    "options": [
+     "Not right: both types can give this.",
+     "Right: the beta cells are not answering, so few can be left.",
+     "Not right: this shows the average glucose and says nothing about the cause.",
+     "Not right: it appears whenever plasma glucose is above the renal threshold."
+    ]
+   }
+  },
+  {
+   "id": "hph-diabetes-hypoglycemia-18",
+   "unit": "metabolism-temperature",
+   "topic": "diabetes-hypoglycemia",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person without diabetes has skipped two meals and plasma glucose drifts to 66 mg/dL. Complete the sentence.",
+   "why": {
+    "correct": "Turning insulin down is the first line of defense. Injected insulin takes it away."
+   },
+   "specific": {
+    "frame": "Insulin has ___, glucagon has ___, and epinephrine has the ___ release more glucose.",
+    "slots": {
+     "a": {
+      "label": "Insulin",
+      "options": [
+       "fallen",
+       "risen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More insulin would push glucose down further."
+      }
+     },
+     "b": {
+      "label": "Glucagon",
+      "options": [
+       "risen",
+       "fallen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucagon is the first hormone that pushes glucose back up."
+      }
+     },
+     "c": {
+      "label": "Organ",
+      "options": [
+       "liver",
+       "skeletal muscle",
+       "brain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Muscle breaks down glycogen for itself. It cannot release glucose.",
+       "2": "The brain holds almost no glycogen and gives none away."
+      }
+     }
+    },
+    "model": "Insulin has fallen, glucagon has risen, and epinephrine has the liver release more glucose."
+   }
+  }
+ ]
+}

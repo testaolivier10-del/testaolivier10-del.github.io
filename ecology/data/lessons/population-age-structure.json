@@ -1,0 +1,71 @@
+{
+ "topic": "population-age-structure",
+ "hook": "In some old forests you can walk among great oaks and find no young ones. There are seedlings by the thousand, and there are trees older than your great-grandparents, with almost nothing in between. The forest looks healthy. Its age structure says that something has been wrong for a long time.",
+ "prereq": [
+  {
+   "q": "A population has <i>R</i><sub>0</sub> = 1. What does that mean?",
+   "options": [
+    "Each female is replaced by one daughter",
+    "Each female has one daughter a year",
+    "Each female lives for one year"
+   ],
+   "correct": 0,
+   "why": "<i>R</i><sub>0</sub> is the mean number of daughters in a life.",
+   "review": "net-reproductive-rate"
+  },
+  {
+   "q": "Of 100 newborns, 60 reach age 1 and 30 reach age 2. What is <i>l</i><sub>2</sub>?",
+   "options": [
+    "0.30",
+    "0.50",
+    "0.60"
+   ],
+   "correct": 0,
+   "why": "30 of the first 100 are left.",
+   "review": "life-table-basics"
+  }
+ ],
+ "figure": {
+  "figure": "population-age-structure-three-pyramids",
+  "caption": "Three populations with the same survival at each age. Only the growth rate differs."
+ },
+ "chain": [
+  {
+   "cause": "Births have been high for years",
+   "effect": "the young classes are wide compared with the old"
+  },
+  {
+   "cause": "Survival and births at each age stay the same",
+   "effect": "the shares of the classes settle: a stable age distribution"
+  },
+  {
+   "cause": "The shares are stable",
+   "effect": "the whole population grows by one steady λ"
+  },
+  {
+   "cause": "Births fail for some years",
+   "effect": "a gap appears and moves up the ages with time"
+  }
+ ],
+ "ideas": [
+  "Age structure is the share of the population in each age class.",
+  "With steady rates the shares become stable, even if the number grows or shrinks.",
+  "If the number is steady too, the shares follow <i>l<sub>x</sub></i>.",
+  "Growth means more young. Decline means more old. One good or bad year can blur both."
+ ],
+ "misconception": {
+  "wrong": "A population with many adults is safe.",
+  "right": "Adults grow old. Without young ones to follow, the number will fall later."
+ },
+ "check": [
+  "eco-population-age-structure-2",
+  "eco-population-age-structure-3",
+  "eco-population-age-structure-4",
+  "eco-population-age-structure-9",
+  "eco-population-age-structure-10",
+  "eco-population-age-structure-11",
+  "eco-population-age-structure-12",
+  "eco-population-age-structure-13"
+ ],
+ "summary": "Two populations of the same size can have very different futures, because their members differ in age. Many young point to growth and few young to decline. If survival and births at each age hold steady, the shares of the ages settle at a stable set, and the population then changes by a steady factor. Gaps and bulges record good and bad years of the past."
+}

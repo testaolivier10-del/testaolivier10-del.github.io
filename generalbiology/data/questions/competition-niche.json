@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "competition-niche-s1": {
+   "kind": "quantitative",
+   "title": "Two mosses at a waterfall",
+   "text": "Two mosses, P and Q, grow on rocks beside a waterfall. A student plants each alone, and both together, at four distances from the spray. After two years she measures how much of the rock each one covers.",
+   "invented": true,
+   "table": {
+    "caption": "Rock covered after two years (invented data for practice)",
+    "cols": [
+     "Distance from the spray (m)",
+     "P alone (%)",
+     "P with Q (%)",
+     "Q alone (%)",
+     "Q with P (%)"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "62",
+      "60",
+      "30",
+      "0"
+     ],
+     [
+      "1.5",
+      "70",
+      "58",
+      "55",
+      "9"
+     ],
+     [
+      "3",
+      "40",
+      "5",
+      "60",
+      "52"
+     ],
+     [
+      "5",
+      "0",
+      "0",
+      "45",
+      "45"
+     ]
+    ]
+   }
+  },
+  "competition-niche-s2": {
+   "kind": "quantitative",
+   "title": "Two yeasts and two sugars",
+   "text": "Yeasts K and M are grown for 20 days in flasks. Fresh broth is added every day. K grows fast on sugar 1 and hardly uses sugar 2. M can use both.",
+   "invented": true,
+   "table": {
+    "caption": "Yeast cells on day 20 (invented data for practice)",
+    "cols": [
+     "Flask",
+     "K (thousand per mL)",
+     "M (thousand per mL)"
+    ],
+    "rows": [
+     [
+      "K alone, sugar 1",
+      "900",
+      "0"
+     ],
+     [
+      "M alone, sugar 1",
+      "0",
+      "600"
+     ],
+     [
+      "K and M, sugar 1",
+      "870",
+      "0"
+     ],
+     [
+      "K and M, sugars 1 and 2",
+      "880",
+      "410"
+     ]
+    ]
+   }
+  },
+  "competition-niche-s3": {
+   "kind": "quantitative",
+   "title": "Two mud snakes",
+   "text": "Snakes A and B eat fish. Large heads can swallow large fish. Biologists measure head width in lakes with one species and in lakes with both.",
+   "invented": true,
+   "table": {
+    "caption": "Mean head width of adults (invented data for practice)",
+    "cols": [
+     "Lakes with",
+     "Head of A (mm)",
+     "Head of B (mm)"
+    ],
+    "rows": [
+     [
+      "A alone",
+      "31",
+      "none"
+     ],
+     [
+      "B alone",
+      "none",
+      "32"
+     ],
+     [
+      "both species",
+      "26",
+      "38"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-competition-niche-1",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which distances belong to the fundamental niche of Q?",
+   "stimulus": "competition-niche-s1",
+   "options": [
+    "3 and 5 m",
+    "1.5, 3 and 5 m",
+    "5 m",
+    "All four of them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The plots with one species alone show what a species can stand.",
+    "options": [
+     "There it does well with P present. The fundamental niche is about life without P.",
+     "These are the places it holds beside P.",
+     "That is where P is missing. Look at the column for Q alone.",
+     "Right: alone, Q grows at every distance that was tested."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-2",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 3 m, by what percent does Q lower the cover of P?",
+   "stimulus": "competition-niche-s1",
+   "why": {
+    "correct": "$\\frac{40 - 5}{40} = 0.875$, or 87.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        5
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the drop in percentage points. Compare it with the 40% that P covers alone."
+     },
+     {
+      "value": 12.5,
+      "why": "That is the part that is left. Ask how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-3",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What keeps Q off the rocks at 0.5 m?",
+   "stimulus": "competition-niche-s1",
+   "options": [
+    "Competition from P, because Q can grow there alone",
+    "Too much spray, because mosses have no roots",
+    "Lack of light, because the falling water shades the rocks",
+    "Chance, because each plot was planted just once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To tell a limit set by the place from a limit set by a rival, look at the plots without the rival.",
+    "options": [
+     "Right: 30% alone and 0% with P. The place suits Q, but P takes it.",
+     "Q covers 30% of the rock there when it is alone.",
+     "Then it would fail there alone as well.",
+     "A drop from 30% to 0%, and from 55% to 9% next to it, is a clear pattern."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-4",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What limits P on the side away from the water?",
+   "stimulus": "competition-niche-s1",
+   "options": [
+    "Moss Q, because Q is strong at 5 m",
+    "Dryness, because P fails at 5 m even when alone",
+    "Moss Q, because P covers more rock when it is alone",
+    "Spray, because P covers more rock close to the water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "P is held back by dryness at 5 m and by Q at 3 m. One species can have different limits at its two ends.",
+    "options": [
+     "P does not grow at 5 m even without Q.",
+     "Right: the end of its fundamental niche lies between 3 and 5 m.",
+     "That explains the drop at 3 m, not the zero at 5 m.",
+     "Spray helps P. It is the lack of water that stops it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-5",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the first three flasks show?",
+   "stimulus": "competition-niche-s2",
+   "options": [
+    "M is unable to live on sugar 1",
+    "K kills M with a poison",
+    "K excludes M if there is one sugar",
+    "The two yeasts share sugar 1 evenly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two species that need one limiting resource in the same way do not last together. This is competitive exclusion.",
+    "options": [
+     "Alone on sugar 1 it reaches 600 thousand per mL.",
+     "Nothing was measured that shows a poison, and in the last flask M lives beside K.",
+     "Right: each lives well alone, but together M is gone by day 20.",
+     "Then M would still be there on day 20."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-6",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "K and M grow together in the last two flasks. How many times as many yeast cells, of both kinds, does the flask with two sugars hold?",
+   "stimulus": "competition-niche-s2",
+   "why": {
+    "correct": "$\\frac{880 + 410}{870 + 0} = \\frac{1{,}290}{870} = 1.48$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        880,
+        410
+       ]
+      },
+      870
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        880,
+        870
+       ]
+      },
+      "why": "That counts K alone. Add M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-7",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can M stay when sugar 2 is added?",
+   "stimulus": "competition-niche-s2",
+   "options": [
+    "Sugar 2 slows the growth of K",
+    "It has a resource that K hardly touches",
+    "Two species last longer in richer broth of any kind",
+    "M becomes better than K at using sugar 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A difference in resources can turn exclusion into living side by side.",
+    "options": [
+     "K reaches 880, about as many as before.",
+     "Right: the niches now differ enough. Each species is limited mostly by its own sugar.",
+     "More of sugar 1 would only feed more K. The kind of sugar matters.",
+     "No change in M was seen. It simply eats something else."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-8",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many mm apart are the mean heads in the lakes with both species?",
+   "stimulus": "competition-niche-s3",
+   "why": {
+    "correct": "$38 - 26 = 12$ mm. When each lives alone, the means are 1 mm apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      38,
+      26
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That compares the lakes with one species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-9",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is this pattern called, and how could it arise?",
+   "stimulus": "competition-niche-s3",
+   "options": [
+    "Character displacement: where they meet, snakes that ate other fish left more young",
+    "Competitive exclusion: one of the two species disappears from each of the lakes with both",
+    "Character displacement: each snake’s jaw was stretched by the fish it ate and passed on that way",
+    "Convergent evolution: the two species became more alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The trait differs more where the two live together than where each lives alone.",
+    "options": [
+     "Right: natural selection drove the two apart where they shared the fish.",
+     "In the third group of lakes both are still there.",
+     "Changes made by use are not inherited.",
+     "In the shared lakes they differ more, not less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-10",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would weaken this explanation?",
+   "stimulus": "competition-niche-s3",
+   "options": [
+    "Head width is inherited in both species",
+    "In shared lakes, A eats small fish and B eats large fish",
+    "Fish of both sizes are found in the three kinds of lakes",
+    "Lakes with both snakes hold other fish than the rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A pattern in nature can have more than one cause. The lakes should be alike in all but the snakes.",
+    "options": [
+     "That is needed for the explanation.",
+     "That fits a division of the food.",
+     "Then the food does not explain the difference, so competition stays the better reason.",
+     "Right: then the food, and not the rival, may have shaped the heads."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-11",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which signs describe competition between two species?",
+   "options": [
+    "+/−",
+    "+/0",
+    "−/−",
+    "0/0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Even the winner pays: it would do better without the rival.",
+    "options": [
+     "One gains and one loses when one eats the other.",
+     "Here one gains and the other is not affected.",
+     "Right: each has less of the resource than it would have alone.",
+     "Then the species would not affect each other."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-12",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kangaroo rats and seed-eating ants live in one desert. When do they compete?",
+   "options": [
+    "When they are of about the same size",
+    "When both use seeds that are in short supply",
+    "When they meet and fight at a seed store",
+    "When they belong to the same group of animals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If there were seeds to spare, sharing them would cost nobody anything.",
+    "options": [
+     "A tiny ant can compete with a rat for the same seeds.",
+     "Right: a shared resource has to be limited.",
+     "They can compete without ever meeting, by taking seeds the other would have found.",
+     "Kinship does not matter. The shared, scarce resource does."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-13",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are examples of resource partitioning? Select all that apply.",
+   "options": [
+    "Two bats hunt over one lake, one close to the water, the other above the trees",
+    "Two species of vine race for one gap of light, and one dies out",
+    "Three grasses in one prairie take water from different depths of soil",
+    "One owl eats fewer mice in winter than in summer"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Partitioning means that similar species use different parts of what is there, by place, time or kind.",
+    "options": [
+     "Right: they divide the space.",
+     "Not right: this is exclusion.",
+     "Right: they divide the soil.",
+     "Not right: one species changes its own diet. No resource is divided between species."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-14",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate says that a niche is the place where an animal lives. What is missing?",
+   "options": [
+    "Nothing, since niche is another word for the address of a species",
+    "The number of animals that live there",
+    "The names of its nearest relatives",
+    "The conditions it stands and everything it uses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The place is one part of a niche. A common comparison: the habitat is the address, and the niche is the job.",
+    "options": [
+     "The place alone does not say how the species lives there.",
+     "That is the size of the population.",
+     "That is its place on the tree of life.",
+     "Right: food, temperature, time of day and nesting holes all belong to the niche."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-15",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Alone in a pot, a clover makes 240 seeds and a daisy makes 180. Together in one pot, the clover makes 150 and the daisy 120. By what percent does competition cut the seeds of the daisy?",
+   "why": {
+    "correct": "$\\frac{180 - 120}{180} = 0.333$, or 33%. The clover loses 37.5%, so both pay."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        180,
+        120
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        180
+       ]
+      },
+      "why": "That is the part the daisy keeps. Ask what it lost."
+     },
+     {
+      "value": 37.5,
+      "why": "That is the loss of the clover."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-16",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new gecko from ships spreads through a port. It eats the same insects at the same lamps as the native gecko and catches them faster. What do you expect at the lamps?",
+   "options": [
+    "Both geckos in equal numbers, once they get used to each other",
+    "More native geckos, since a rival makes them stronger",
+    "Fewer and fewer native geckos",
+    "No change, since geckos are of two different species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The native gecko may last in places without lamps, where its niche differs from that of the newcomer.",
+    "options": [
+     "Getting used to each other does not make more insects.",
+     "A rival takes food away. It does not add strength.",
+     "Right: the niches are the same and the newcomer uses the food better.",
+     "Different species can compete for the same food."
+    ]
+   }
+  },
+  {
+   "id": "gbi-competition-niche-17",
+   "unit": "community-ecology",
+   "topic": "competition-niche",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the 1950s Joseph Connell studied two barnacles on a rocky shore in Scotland. When he removed the lower species, the upper one spread down the rock. Complete the explanation.",
+   "why": {
+    "correct": "Removing one species and watching the other is the clearest test for competition."
+   },
+   "specific": {
+    "frame": "The lower rocks are part of the ___ niche of the upper species. While the rival was there, they were missing from its ___ niche. The cause was ___.",
+    "slots": {
+     "a": {
+      "label": "Could live there",
+      "options": [
+       "fundamental",
+       "realized"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It did not live there until the rival was gone."
+      }
+     },
+     "b": {
+      "label": "Did live there",
+      "options": [
+       "realized",
+       "fundamental"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fundamental niche does not change when a rival is removed."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "competition for space",
+       "drying at low tide",
+       "a lack of food in the water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lower rocks stay wet for longer, so drying is less of a problem there.",
+       "2": "It grew well there once the rival was gone."
+      }
+     }
+    },
+    "model": "The lower rocks are part of the fundamental niche of the upper species. While the rival was there, they were missing from its realized niche. The cause was competition for space."
+   }
+  }
+ ]
+}

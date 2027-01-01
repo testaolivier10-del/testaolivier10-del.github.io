@@ -1,0 +1,216 @@
+{
+ "id": "frq-jays-acorns-and-helpers",
+ "type": "problem",
+ "points": 8,
+ "title": "A jay, two oaks and a nest",
+ "units": [
+  "evolution-behavior"
+ ],
+ "topics": [
+  "optimal-foraging",
+  "game-theory-behavior",
+  "group-living-kin"
+ ],
+ "practices": [
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "Loading acorns",
+  "text": "A jay collects acorns at an oak and carries them to a store beside its nest. The first acorns are easy to find. The later ones take longer. The near oak is a trip of 30 s, there and back. The far oak is a trip of 120 s.",
+  "table": {
+   "caption": "Acorns in the throat after some time at the tree (invented data for practice)",
+   "cols": [
+    "Time at the tree (s)",
+    "Acorns loaded"
+   ],
+   "rows": [
+    [
+     "20",
+     "2"
+    ],
+    [
+     "45",
+     "3"
+    ],
+    [
+     "80",
+     "4"
+    ],
+    [
+     "130",
+     "5"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "For the near oak, find the rate of delivery in acorns per second for loads of 2, 3 and 4. Which load is best?",
+   "rubric": [
+    {
+     "point": "Rates: 2/50 = 0.040, 3/75 = 0.040, 4/110 = 0.036.",
+     "accept": [
+      "the three rates, with travel time included"
+     ]
+    },
+    {
+     "point": "2 or 3 acorns do equally well, and 4 is worse.",
+     "accept": [
+      "leave after 20 to 45 s"
+     ]
+    }
+   ],
+   "sample": "With 30 s of travel the rates are $\\frac{2}{50} = 0.040$, $\\frac{3}{75} = 0.040$ and $\\frac{4}{110} = 0.036$ acorns per second. Loads of 2 and 3 are equally good, and staying for a fourth costs more than it brings.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3,
+       75
+      ]
+     },
+     "prob": false,
+     "tol": 0.0008,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         3,
+         45
+        ]
+       },
+       "why": "Add the 30 s of travel to the 45 s at the tree."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show that the best load is larger at the far oak, and explain why.",
+   "rubric": [
+    {
+     "point": "Rates with 120 s of travel: 2/140 = 0.014, 3/165 = 0.018, 4/200 = 0.020, 5/250 = 0.020, so 4 or 5 is best.",
+     "accept": [
+      "the best load is 4 to 5"
+     ]
+    },
+    {
+     "point": "A long trip is a large fixed cost, so it pays to carry more each time.",
+     "accept": [
+      "travel time is spread over more acorns"
+     ]
+    }
+   ],
+   "sample": "The rates are 0.014, 0.018, 0.020 and 0.020 acorns per second for 2, 3, 4 and 5 acorns. The best load is 4 or 5. The long trip has to be paid for each time, so it is worth staying until the load is large."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Forty jays share the two oaks. The near oak drops 12 acorns a minute and the far oak drops 4. If travel did not matter, how many jays would an ideal free distribution put at each? Name one reason why real numbers may differ.",
+   "rubric": [
+    {
+     "point": "30 at the near oak and 10 at the far oak.",
+     "accept": [
+      "three quarters and one quarter"
+     ]
+    },
+    {
+     "point": "A valid reason: travel costs differ, strong jays keep others out, or jays do not know both trees.",
+     "accept": [
+      "unequal competitors",
+      "danger differs between the trees"
+     ]
+    }
+   ],
+   "sample": "The near oak gives $\\frac{12}{16}$ of the acorns, so 30 of the 40 jays go there and 10 to the far oak. Each then gets 0.4 acorns a minute. In reality the far oak costs more travel, so fewer jays should use it.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       40,
+       {
+        "fn": "div",
+        "args": [
+         12,
+         16
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         40,
+         2
+        ]
+       },
+       "why": "The two trees are not equal. Match the share of jays to the share of acorns."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A young jay without a mate can bring acorns to its half-sister's nest. This would cost it 0.10 offspring and add 0.60 young to her nest. Is helping favored by kin selection? Show the calculation.",
+   "rubric": [
+    {
+     "point": "rB = 0.25 × 0.60 = 0.15.",
+     "accept": [
+      "0.15"
+     ]
+    },
+    {
+     "point": "0.15 is more than the cost of 0.10, so helping is favored.",
+     "accept": [
+      "yes, because rB > C"
+     ]
+    }
+   ],
+   "sample": "Half-siblings have $r = 0.25$. So $rB = 0.25 \\times 0.60 = 0.15$, which is larger than $C = 0.10$. Helping is favored.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.25,
+       0.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.5,
+         0.6
+        ]
+       },
+       "why": "0.5 is for full siblings. Half-siblings share one parent, so r is 0.25."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

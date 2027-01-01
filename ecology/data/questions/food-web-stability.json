@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "food-web-stability-s1": {
+   "kind": "quantitative",
+   "title": "A spring and a marsh",
+   "text": "Researchers draw the food webs of a small spring and of a large marsh.",
+   "invented": true,
+   "table": {
+    "caption": "Two food webs (invented data for practice)",
+    "cols": [
+     "Web",
+     "Species, S",
+     "Links, L"
+    ],
+    "rows": [
+     [
+      "Spring",
+      "12",
+      "36"
+     ],
+     [
+      "Marsh",
+      "30",
+      "90"
+     ]
+    ]
+   }
+  },
+  "food-web-stability-s2": {
+   "kind": "quantitative",
+   "title": "A random web grows",
+   "text": "A computer model builds random webs with connectance 0.10 and average interaction strength σ = 0.40. It adds species step by step.",
+   "invented": true,
+   "table": {
+    "caption": "Random webs of growing size (invented data for practice)",
+    "cols": [
+     "Species, S",
+     "S × C",
+     "σ√(SC)"
+    ],
+    "rows": [
+     [
+      "20",
+      "2",
+      "0.57"
+     ],
+     [
+      "40",
+      "4",
+      "0.80"
+     ],
+     [
+      "100",
+      "10",
+      "?"
+     ]
+    ]
+   }
+  },
+  "food-web-stability-s3": {
+   "kind": "quantitative",
+   "title": "Who goes next?",
+   "text": "On a rocky slope each insect lives on certain plants, and one hunter lives on one insect.",
+   "invented": true,
+   "table": {
+    "caption": "Links on a rocky slope (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Food"
+    ],
+    "rows": [
+     [
+      "Clover bee",
+      "clover"
+     ],
+     [
+      "Striped bee",
+      "clover, thyme"
+     ],
+     [
+      "Leaf bug",
+      "thyme, sage"
+     ],
+     [
+      "Sage moth",
+      "sage"
+     ],
+     [
+      "Bug wasp",
+      "sage moths"
+     ]
+    ]
+   }
+  },
+  "food-web-stability-s4": {
+   "kind": "quantitative",
+   "title": "Taking species out",
+   "text": "In a computer, species are removed from a real food web of 40 species until half of the species are gone, counting removals and secondary extinctions.",
+   "invented": true,
+   "table": {
+    "caption": "How much a web can take (invented data for practice)",
+    "cols": [
+     "Order of removal",
+     "Species removed when half were gone"
+    ],
+    "rows": [
+     [
+      "Most connected species first",
+      "8"
+     ],
+     [
+      "At random",
+      "19"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-food-web-stability-1",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the connectance of a food web?",
+   "options": [
+    "The number of species in the longest chain",
+    "The share of the possible links that are present",
+    "The number of links of the best connected species",
+    "The share of energy that is passed along each link"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With <i>S</i> species there are <i>S</i>² possible links, if each could eat each, even its own kind.",
+    "options": [
+     "That is chain length.",
+     "Right: links found, divided by links that could exist.",
+     "This is a property of one species, not of the web.",
+     "That has to do with trophic efficiency."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-2",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the connectance <i>L</i>/<i>S</i>² of the spring web?",
+   "stimulus": "food-web-stability-s1",
+   "why": {
+    "correct": "$\\frac{36}{12^2} = \\frac{36}{144} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      144
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of links per species, 36/12. Divide by <i>S</i> squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-3",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the connectance of the marsh web?",
+   "stimulus": "food-web-stability-s1",
+   "why": {
+    "correct": "$\\frac{90}{30^2} = 0.10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of links per species, 90/30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-4",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both webs have three links per species. Why is the connectance of the marsh lower?",
+   "stimulus": "food-web-stability-s1",
+   "options": [
+    "Its animals each eat fewer kinds of food than those of the spring",
+    "Its web was drawn less carefully than that of the spring",
+    "It has many more links that could exist but do not",
+    "Its food chains are shorter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In many sets of webs connectance falls as webs get larger.",
+    "options": [
+     "On average they eat as many: three links per species in both.",
+     "This may happen, but it is not needed to explain the numbers.",
+     "Right: possible links grow with the square of the species number, real links grew in proportion to it.",
+     "Nothing in the table says so."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-5",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "By May's criterion a random web is stable if σ√(<i>SC</i>) is below 1. What is the highest average interaction strength σ for the spring web?",
+   "stimulus": "food-web-stability-s1",
+   "why": {
+    "correct": "$SC = 12 \\times 0.25 = 3$, so $\\sigma < \\frac{1}{\\sqrt{3}} = 0.58$. The marsh has $SC = 30 \\times 0.10 = 3$ too, and so the same limit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "Take the square root of <i>SC</i> first."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        3
+       ]
+      },
+      "why": "Turn it over: σ has to be below 1/√(<i>SC</i>)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-6",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is σ√(<i>SC</i>) for 100 species?",
+   "stimulus": "food-web-stability-s2",
+   "why": {
+    "correct": "$0.40 \\times \\sqrt{10} = 1.26$. This is above 1, so such webs are almost surely unstable."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.4,
+      {
+       "fn": "sqrt",
+       "args": [
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You left out the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-7",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At how many species does σ√(<i>SC</i>) reach 1?",
+   "stimulus": "food-web-stability-s2",
+   "why": {
+    "correct": "Set $\\sigma^2 SC = 1$. Then $S = \\frac{1}{0.40^2 \\times 0.10} = \\frac{1}{0.016} = 62.5$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.4,
+          2
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "You did not square σ."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.16
+       ]
+      },
+      "why": "You left out the connectance, 0.10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-8",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Real webs with hundreds of species last for a long time. What does this say about the model?",
+   "stimulus": "food-web-stability-s2",
+   "options": [
+    "Its mathematics is wrong, since real webs with many species exist",
+    "Real webs are held steady by chance",
+    "Real webs have fewer species than the lists of researchers suggest",
+    "Real webs are not random, and their structure matters"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The model turned the question round: how are real webs built, so that they can be complex and last?",
+    "options": [
+     "The math has been checked and extended many times.",
+     "Chance is what the random model has already.",
+     "Species counts are mostly too low, not too high.",
+     "Right: weak links, compartments and the match between eater and eaten make the difference."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-9",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sage dies out. How many animal species are lost as a result, if an animal is lost when none of its food is left?",
+   "stimulus": "food-web-stability-s3",
+   "why": {
+    "correct": "The sage moth loses its one food. Then the bug wasp loses the sage moth. The leaf bug still has thyme. That makes 2 secondary extinctions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "After the moth, look again: the wasp ate nothing else."
+     },
+     {
+      "value": 3,
+      "why": "The leaf bug can still eat thyme."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-10",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single plant loss causes no loss of an animal?",
+   "stimulus": "food-web-stability-s3",
+   "options": [
+    "Thyme",
+    "Clover",
+    "Sage",
+    "No plant of the three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Animals with several foods are safer than specialists.",
+    "options": [
+     "Right: the striped bee still has clover and the leaf bug still has sage.",
+     "The clover bee has nothing else.",
+     "The sage moth and the bug wasp go.",
+     "Look at who depends on thyme alone."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-11",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this kind of count too simple for a real slope?",
+   "stimulus": "food-web-stability-s3",
+   "options": [
+    "Real animals do not depend on plants",
+    "It leaves out changes in numbers and in diet",
+    "It counts each animal species more than once",
+    "It assumes that the plants are equally common"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The count gives a lower limit in one way (no declines) and too much in another (no switching).",
+    "options": [
+     "They do.",
+     "Right: a species can decline long before its last food is gone, or it can switch to a new food.",
+     "Each is counted once.",
+     "It makes no use of how common they are."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-12",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Robustness is the share of species removed at that point. What is it for the most connected first?",
+   "stimulus": "food-web-stability-s4",
+   "why": {
+    "correct": "$\\frac{8}{40} = 0.20$. For random removal it is $\\frac{19}{40} = 0.475$, close to the highest possible value, 0.50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "You divided by the 20 species that were lost. Divide by all 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-13",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When the most connected species go first, how many of the 20 lost species are secondary extinctions?",
+   "stimulus": "food-web-stability-s4",
+   "why": {
+    "correct": "Half of 40 is 20. Of these, 8 were removed and $20 - 8 = 12$ followed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      20,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "These are the species that were taken out on purpose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-14",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What follows for the protection of species?",
+   "stimulus": "food-web-stability-s4",
+   "options": [
+    "Protect the rarest species first, since they have the most links",
+    "Webs can lose species safely, since random loss does little",
+    "Watch the well connected species, since their loss pulls others along",
+    "Protect predators alone, since they stand at the top"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Jennifer Dunne and colleagues (2002) found this pattern in all of 16 real webs they examined.",
+    "options": [
+     "Rare species often have few links.",
+     "Random loss still ends in the loss of half, and people do not remove species at random.",
+     "Right: 8 such losses do what 19 random ones do.",
+     "The best connected species are often in the middle of the web."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-15",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which features tend to make a complex web more stable? Select all that apply.",
+   "options": [
+    "Many weak and few strong links",
+    "Each eater taking just one kind of prey",
+    "Strong links between most pairs of species",
+    "Compartments, so that trouble in one part stays there"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Random webs lack these features. Real webs often have them.",
+    "options": [
+     "Right: weak links damp the swings that strong ones cause.",
+     "Specialists fall with their prey.",
+     "In May's model this is the surest way to instability.",
+     "Right: a shock spreads less."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-16",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hunter lives on one prey, and the two swing up and down strongly. Then it begins to take a little of a second prey. What is likely, following McCann and colleagues (1998)?",
+   "options": [
+    "The swings get smaller",
+    "The swings get larger, since there is more food",
+    "The first prey dies out at once",
+    "Nothing changes, since the second link is weak"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Weak in effect on numbers does not mean unimportant.",
+    "options": [
+     "Right: the weak link feeds the hunter when the first prey is scarce, and draws it off when it is common.",
+     "That can happen with a rich main prey, but a weak side link works the other way.",
+     "It is hunted a little less.",
+     "Weak links can matter a lot for stability."
+    ]
+   }
+  },
+  {
+   "id": "eco-food-web-stability-17",
+   "unit": "food-webs-energy",
+   "topic": "food-web-stability",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the short history of an idea.",
+   "why": {
+    "correct": "Both sides were partly right. They meant different webs and different kinds of stability."
+   },
+   "specific": {
+    "frame": "In the 1950s Robert MacArthur and Charles Elton argued that complex communities are ___ stable. In 1972 Robert May showed that random webs get ___ stable with more species and links. Since then the question has been which ___ allows real webs to be large.",
+    "slots": {
+     "a": {
+      "label": "1950s",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Elton pointed to crop fields and small islands, simple places with frequent outbreaks and invasions."
+      }
+     },
+     "b": {
+      "label": "1972",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In his model σ√(SC) has to stay below 1, so growth in S or C works against stability."
+      }
+     },
+     "c": {
+      "label": "Since then",
+      "options": [
+       "structure",
+       "climate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "May's result is about how webs are put together."
+      }
+     }
+    },
+    "model": "MacArthur and Elton: more stable. May: random webs get less stable. Since then the question has been which structure allows real webs to be large."
+   }
+  }
+ ]
+}

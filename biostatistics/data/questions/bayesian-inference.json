@@ -1,0 +1,1002 @@
+{
+ "stimuli": {
+  "bayesian-inference-s1": {
+   "kind": "quantitative",
+   "title": "Old orchid seeds",
+   "text": "A seed bank wants to know which share of its ten-year-old orchid seeds can still sprout. From work with a related orchid, a botanist chooses the prior Beta(6, 4). It counts about as much as having seen 6 seeds sprout and 4 fail. Then 30 seeds are tested, and 9 sprout. The botanist adds: sprouted seeds to the first number, failed seeds to the second.",
+   "invented": true,
+   "table": {
+    "caption": "Share of orchid seeds that sprout (invented data for practice)",
+    "cols": [
+     "Stage",
+     "First number",
+     "Second number",
+     "Mean",
+     "95% interval from the program"
+    ],
+    "rows": [
+     [
+      "Prior",
+      "6",
+      "4",
+      "0.60",
+      "0.30 to 0.86"
+     ],
+     [
+      "Data",
+      "9 of 30 sprouted",
+      "21 failed",
+      "0.30",
+      ""
+     ],
+     [
+      "Posterior",
+      "?",
+      "?",
+      "?",
+      "0.23 to 0.53"
+     ]
+    ]
+   }
+  },
+  "bayesian-inference-s2": {
+   "kind": "quantitative",
+   "title": "Do the beetles turn to the light?",
+   "text": "Beetles in a T-shaped tube turn toward a lamp or away from it. A student allows three values for the chance θ of turning toward the lamp, and gives each a prior probability. Then 7 of 8 beetles turn toward it. (θ is the Greek letter theta.)",
+   "invented": true,
+   "table": {
+    "caption": "Three hypotheses about the beetles (invented data for practice)",
+    "cols": [
+     "θ",
+     "Prior",
+     "Likelihood of 7 of 8",
+     "Prior × likelihood"
+    ],
+    "rows": [
+     [
+      "0.50 (no preference)",
+      "0.60",
+      "0.031",
+      "0.0188"
+     ],
+     [
+      "0.75",
+      "0.30",
+      "0.267",
+      "0.0801"
+     ],
+     [
+      "0.90",
+      "0.10",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "bayesian-inference-s3": {
+   "kind": "quantitative",
+   "title": "Three views of one trial",
+   "text": "A trial of a low-salt bread finds that systolic blood pressure changes by −6 mmHg, with a standard error of 3 mmHg. Three readers start from different normal priors for the true change. A program works out each posterior distribution, which is normal as well.",
+   "invented": true,
+   "table": {
+    "caption": "Change in blood pressure (mmHg) (invented data for practice)",
+    "cols": [
+     "Reader",
+     "Prior mean (SD)",
+     "Posterior mean (SD)",
+     "Probability that the bread lowers pressure"
+    ],
+    "rows": [
+     [
+      "Flat prior",
+      "no preference",
+      "−6.0 (3.0)",
+      "?"
+     ],
+     [
+      "Skeptic",
+      "0 (2)",
+      "? (1.7)",
+      "0.87"
+     ],
+     [
+      "Optimist",
+      "−8 (3)",
+      "−7.0 (2.1)",
+      "0.9995"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-bayesian-inference-1",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the <i>second</i> number of the posterior beta distribution?",
+   "stimulus": "bayesian-inference-s1",
+   "why": {
+    "correct": "Add the failures to the prior: $4 + 21 = 25$. The first number is $6 + 9 = 15$, so the posterior is Beta(15, 25)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      21
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "Add the 21 seeds that failed, not all 30."
+     },
+     {
+      "value": 13,
+      "why": "Those are the seeds that sprouted. They belong to the first number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-2",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean of the posterior distribution?",
+   "stimulus": "bayesian-inference-s1",
+   "why": {
+    "correct": "$\\frac{15}{15 + 25} = 0.375$. It lies between the prior mean, 0.60, and the share in the data, 0.30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      15,
+      {
+       "fn": "add",
+       "args": [
+        15,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.45,
+      "why": "That is halfway between 0.60 and 0.30. The data count more here: 30 seeds against a prior worth 10."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the share in the data alone. The prior counts too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        25
+       ]
+      },
+      "why": "Divide by the total, 15 + 25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-3",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A colleague starts from a flat prior, Beta(1, 1). Which posterior mean does the colleague get?",
+   "stimulus": "bayesian-inference-s1",
+   "why": {
+    "correct": "$\\frac{1 + 9}{1 + 9 + 1 + 21} = \\frac{10}{32} = 0.31$, close to the share in the data."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        10,
+        22
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        40
+       ]
+      },
+      "why": "That uses the prior Beta(6, 4)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-4",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the interval from 0.23 to 0.53 in the last row mean?",
+   "stimulus": "bayesian-inference-s1",
+   "options": [
+    "95% of the seeds have a chance between 0.23 and 0.53 to sprout",
+    "If the test were repeated, 95% of the sample shares would fall into this same range",
+    "Given prior and data, the share lies in this range with a 95% probability",
+    "The share was in this range in 95% of earlier studies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The direct reading has a price: it depends on the prior.",
+    "options": [
+     "The interval is about one number, the share for the whole stock.",
+     "That describes repeated samples. This interval describes the parameter.",
+     "Right: this is a credible interval, and it can be read in this direct way.",
+     "The interval does not count earlier studies."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-5",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bank tests 300 more seeds. What happens to the difference between the botanist and the colleague?",
+   "stimulus": "bayesian-inference-s1",
+   "options": [
+    "It stays, because each keeps the prior that they chose",
+    "It almost vanishes, as the data outweigh both priors",
+    "It grows, because each new seed strengthens both views",
+    "It vanishes at once, because a prior is used for just one study"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With much data, reasonable priors lead to nearly the same answer.",
+    "options": [
+     "The priors stay the same, but they count for less and less.",
+     "Right: a prior worth 10 seeds, or 2, matters little beside 330 seeds.",
+     "The same data pull both toward the same share.",
+     "The posterior of the first test becomes the prior of the next one."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-6",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the likelihood of 7 of 8 if θ = 0.90.",
+   "stimulus": "bayesian-inference-s2",
+   "why": {
+    "correct": "Binomial: $8 \\times 0.90^7 \\times 0.10 = 0.383$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      8,
+      7,
+      0.9
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.9,
+        7
+       ]
+      },
+      "why": "The eighth beetle turned away (chance 0.10), and it could have been any of the 8."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.9,
+          7
+         ]
+        },
+        0.1
+       ]
+      },
+      "why": "There are 8 ways to choose the beetle that turned away. Multiply by 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-7",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The three products add up to 0.0188 + 0.0801 + 0.0383 = 0.1372. What is the posterior probability of θ = 0.75?",
+   "stimulus": "bayesian-inference-s2",
+   "why": {
+    "correct": "$\\frac{0.0801}{0.1372} = 0.58$. Before the data it was 0.30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        {
+         "fn": "binomial",
+         "args": [
+          8,
+          7,
+          0.75
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.6,
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.5
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.75
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.1,
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.9
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.3,
+        {
+         "fn": "binomial",
+         "args": [
+          8,
+          7,
+          0.75
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the sum of the three products, so that the posterior probabilities add up to 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "binomial",
+         "args": [
+          8,
+          7,
+          0.75
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.5
+           ]
+          },
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.75
+           ]
+          },
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.9
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the prior. Use prior × likelihood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-8",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"No preference\" had the largest prior and ends with a posterior probability of 0.14. Why?",
+   "stimulus": "bayesian-inference-s2",
+   "options": [
+    "Its prior was too large to be allowed",
+    "Eight beetles are too few for a posterior to be worked out",
+    "A null hypothesis loses ground in this method, whatever the data show",
+    "The data are less likely under it than under the others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The likelihood moves probability toward the values that predicted the data well.",
+    "options": [
+     "Any prior between 0 and 1 is allowed, if you say why.",
+     "Bayes' theorem works with any amount of data. With few data, the prior matters more.",
+     "It can gain as well. With 4 of 8 it would have gained.",
+     "Right: 0.031 against 0.267 and 0.383."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-9",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The posterior probabilities are 0.137, 0.584 and 0.279. What is the probability that the next beetle turns toward the lamp?",
+   "stimulus": "bayesian-inference-s2",
+   "why": {
+    "correct": "Weigh each θ by its posterior probability: $0.137 \\times 0.50 + 0.584 \\times 0.75 + 0.279 \\times 0.90 = 0.76$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          {
+           "fn": "mul",
+           "args": [
+            0.6,
+            {
+             "fn": "binomial",
+             "args": [
+              8,
+              7,
+              0.5
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.75,
+          {
+           "fn": "mul",
+           "args": [
+            0.3,
+            {
+             "fn": "binomial",
+             "args": [
+              8,
+              7,
+              0.75
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.9,
+          {
+           "fn": "mul",
+           "args": [
+            0.1,
+            {
+             "fn": "binomial",
+             "args": [
+              8,
+              7,
+              0.9
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.6,
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.5
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.75
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.1,
+          {
+           "fn": "binomial",
+           "args": [
+            8,
+            7,
+            0.9
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.875,
+      "why": "That is the share in the data. The prior pulls it down."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.5,
+          0.75,
+          0.9
+         ]
+        },
+        3
+       ]
+      },
+      "why": "The three values are no longer equally plausible. Use the posterior probabilities as weights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-10",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The posterior mean is a weighted mean of the prior mean and the estimate. Each weight is $\\frac{1}{SD^2}$ or $\\frac{1}{SE^2}$. Write the setup for the skeptic's posterior mean, then give it in mmHg.",
+   "stimulus": "bayesian-inference-s3",
+   "why": {
+    "correct": "The weights are $\\frac{1}{4} = 0.25$ for the prior and $\\frac{1}{9} = 0.111$ for the data: $\\frac{0.25 \\times 0 + 0.111 \\times (-6)}{0.361} = -1.8$ mmHg."
+   },
+   "setup": {
+    "answer": "(0/2^2 + (-6)/3^2) / (1/2^2 + 1/3^2)",
+    "mistakes": [
+     {
+      "expr": "(0*2^2 + (-6)*3^2) / (2^2 + 3^2)",
+      "why": "A large spread means little information. The weight is 1 divided by the square."
+     },
+     {
+      "expr": "(0 + (-6)) / 2",
+      "why": "That gives both the same weight. The skeptic is surer (SD 2) than the trial (SE 3)."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         -6,
+         9
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             2,
+             2
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "pow",
+            "args": [
+             3,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mmHg",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-11",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the flat prior, the posterior is normal with mean −6 and standard deviation 3. What is the probability that the true change is below 0?",
+   "stimulus": "bayesian-inference-s3",
+   "why": {
+    "correct": "$z = \\frac{0 - (-6)}{3} = 2$, and 0.977 of the curve lies below 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "normCdf",
+     "args": [
+      0,
+      -6,
+      3
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "normCdf",
+       "args": [
+        -2,
+        0,
+        1
+       ]
+      },
+      "why": "That is the chance that the change is above 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-12",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A two-sided test of the same trial gives p = 0.046. Compare this with the flat-prior probability of 0.977.",
+   "stimulus": "bayesian-inference-s3",
+   "options": [
+    "They fit: with a flat prior, 1 minus the one-sided p-value is also 0.977",
+    "They clash: the p-value gives a chance of 0.954 that the bread works",
+    "They clash: a Bayesian result has to be more cautious than a test",
+    "They fit: each of them is the chance that the null hypothesis is true"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A flat prior often gives the same numbers as the usual methods, with another meaning.",
+    "options": [
+     "Right: the numbers match here, but the reading as a chance for the claim needs the prior.",
+     "A p-value does not give the chance that a claim is true.",
+     "That depends on the prior. The optimist is less cautious.",
+     "Neither one is. The p-value takes the null hypothesis as given."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-13",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should a journal ask of a paper that reports just the posterior of the optimist?",
+   "stimulus": "bayesian-inference-s3",
+   "options": [
+    "To replace the prior by the one of the skeptic",
+    "To leave out the prior and to report the likelihood of the data",
+    "To give reasons for the prior and to show others too",
+    "To collect data until the three readers agree"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If skeptic and optimist reach the same conclusion, the data have done the work.",
+    "options": [
+     "Then the choice would be just as one-sided.",
+     "That gives up the posterior, which is the point of the method.",
+     "Right: a sensitivity analysis shows how much the result depends on that choice.",
+     "More data would help, but the paper can be judged now."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-14",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a test, a team gives odds of 1 to 4 that a gene affects flower color. The data give a Bayes factor of 12 in favor of an effect. What is the probability of an effect now?",
+   "why": {
+    "correct": "Posterior odds: $\\frac{1}{4} \\times 12 = 3$. Odds of 3 to 1 are a probability of $\\frac{3}{1 + 3} = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      4
+     ]
+    },
+    "prob": true,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        13
+       ]
+      },
+      "why": "That starts from even odds of 1 to 1. The prior odds here are 1 to 4."
+     },
+     {
+      "value": 3,
+      "why": "That is the odds. Turn it into a probability: odds/(1 + odds)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-15",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In Bayesian statistics, what does the posterior distribution combine?",
+   "options": [
+    "The p-value and the power",
+    "The prior and the likelihood of the data",
+    "The sample mean and the median",
+    "The null hypothesis and the alternative hypothesis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before, evidence, after.",
+    "options": [
+     "These belong to hypothesis tests.",
+     "Right: multiply the two, then scale so that the total is 1.",
+     "These describe a sample.",
+     "A Bayes factor compares two hypotheses, but a posterior needs more than that."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-16",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements would a frequentist analysis allow? Select all that apply.",
+   "options": [
+    "\"There is a 95% chance that the true mean lies between 3.1 and 4.8.\"",
+    "\"The method gives an interval that covers the true mean in 95% of samples.\"",
+    "\"The null hypothesis is true with a probability of 0.03.\"",
+    "\"The drug works with a probability of 0.98.\""
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask what the probability is about: the procedure, or the parameter.",
+    "options": [
+     "Not allowed: that is a credible interval. A frequentist parameter has no probability.",
+     "Allowed: here probability belongs to the method.",
+     "Not allowed: a p-value is not that.",
+     "Not allowed: this needs a prior and a posterior."
+    ]
+   }
+  },
+  {
+   "id": "bst-bayesian-inference-17",
+   "unit": "evidence-practice",
+   "topic": "bayesian-inference",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic starts with a flat prior for the share of patients who sleep better with a new pillow. 16 of 20 do. Complete the report.",
+   "why": {
+    "correct": "Bayesian methods change the analysis. They do not repair the design."
+   },
+   "specific": {
+    "frame": "The posterior is ___. Its mean is ___. The pillow itself ___.",
+    "slots": {
+     "p": {
+      "label": "Posterior",
+      "options": [
+       "Beta(17, 5)",
+       "Beta(16, 20)",
+       "Beta(16, 4)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second number counts the failures: 1 + 4.",
+       "2": "Add the data to the flat prior, Beta(1, 1)."
+      }
+     },
+     "m": {
+      "label": "Mean",
+      "options": [
+       "0.77",
+       "0.80"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 16/20. The prior adds one to each side: 17/22."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "may not be the reason, as there was no control group",
+       "is shown to be the reason, thanks to the prior"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A prior cannot replace a comparison group."
+      }
+     }
+    },
+    "model": "The posterior is Beta(17, 5). Its mean is 0.77. The pillow itself may not be the reason, as there was no control group."
+   }
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk ratio, risk… to treat — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="The risk ratio says how many times as likely an outcome is, and the risk difference says how many more or fewer people have it.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/risk-ratio-difference.html">
+<meta property="og:title" content="Risk ratio, risk… to treat — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="The risk ratio says how many times as likely an outcome is, and the risk difference says how many more or fewer people have it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/risk-ratio-difference.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/risk-ratio-difference.html#lesson",
+      "name": "Risk ratio, risk difference and number needed to treat",
+      "url": "https://levlprep.com/biostatistics/lessons/risk-ratio-difference.html",
+      "description": "The risk ratio says how many times as likely an outcome is, and the risk difference says how many more or fewer people have it.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "two-by-two table"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "risk ratio"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "risk difference"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "relative risk reduction"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "number needed to treat"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "number needed to harm"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Risk ratio, risk difference and number needed to treat",
+          "item": "https://levlprep.com/biostatistics/lessons/risk-ratio-difference.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="risk-ratio-difference" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Risk ratio, risk difference and number needed to treat</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/prevalence-incidence.html" data-toc-t="prevalence-incidence"><span class="tb-toc-tick"></span>Prevalence and incidence</a><a class="tb-toc-topic" href="../lessons/vital-statistics-adjusted-rates.html" data-toc-t="vital-statistics-adjusted-rates"><span class="tb-toc-tick"></span>Vital statistics and adjusted rates</a><a class="tb-toc-topic on" href="../lessons/risk-ratio-difference.html" data-toc-t="risk-ratio-difference" aria-current="page"><span class="tb-toc-tick"></span>Risk ratio, risk difference and number needed to treat</a><a class="tb-toc-topic" href="../lessons/odds-odds-ratio.html" data-toc-t="odds-odds-ratio"><span class="tb-toc-tick"></span>Odds and the odds ratio</a><a class="tb-toc-topic" href="../lessons/sensitivity-specificity.html" data-toc-t="sensitivity-specificity"><span class="tb-toc-tick"></span>Sensitivity and specificity</a><a class="tb-toc-topic" href="../lessons/predictive-values.html" data-toc-t="predictive-values"><span class="tb-toc-tick"></span>Predictive values and prevalence</a><a class="tb-toc-topic" href="../lessons/roc-likelihood-ratios.html" data-toc-t="roc-likelihood-ratios"><span class="tb-toc-tick"></span>ROC curves and likelihood ratios for tests</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Odds and the odds ratio" data-next-unit="rates-risk-screening">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 5 · Topic 5.3</div>
+    <h1>Risk ratio, risk difference and number needed to treat</h1>
+    <p class="lede">Compare two groups by working out the risk in each.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Calculate</span><span class="bst-tag">Interpret data and output</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 5 · Rates, risk and screening tests</p>
+    <p class="bst-ls-links"><a href="../chapters/rates-risk-screening.html">&larr; Back to the chapter</a><a href="../notes/risk-ratio-difference.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">"New drug cuts heart attacks in half!" That could mean from 40 in 100 people down to 20. It could also mean from 2 in 10,000 down to 1. The headline is the same. The choice you would make is not.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/prevalence-incidence.html">Prevalence and incidence</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="risk-ratio-difference-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> How do you find an incidence proportion?</p><ol class="bst-opts"><li>New cases / people at risk at the start</li><li>New cases / all current cases</li><li>People at risk / new cases</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>This proportion is the risk that we compare here.</p><ul><li><b>Correct:</b> New cases / people at risk at the start: </li><li>New cases / all current cases: </li><li>People at risk / new cases: </li></ul></details></div><div class="bst-q" data-qid="risk-ratio-difference-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> Why are people in a trial assigned at random?</p><ol class="bst-opts"><li>So that the groups differ by chance alone, apart from the treatment</li><li>So that the groups stand for the whole country</li><li>So that the groups have the same number of people</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Then a difference in risk can be put down to the treatment or to chance.</p><ul><li><b>Correct:</b> So that the groups differ by chance alone, apart from the treatment: </li><li>So that the groups stand for the whole country: </li><li>So that the groups have the same number of people: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="risk-ratio-difference-dots"><img src="../figures/risk-ratio-difference-dots.svg" alt="Two grids of 100 dots. Without the treatment, 10 dots are red (ill). With it, 6 are red and 4 are green rings, the people spared. The risk ratio is 0.60, the difference is 4 in 100, and 1 person in 25 is spared." width="640" height="464" loading="lazy" decoding="async"></div><figcaption>Six red dots in place of ten. The ratio, the difference and the <span class="gl" tabindex="0" data-c="number-needed-to-treat">number needed to treat</span> all describe this one picture. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">You find the risk in each group</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">both groups are on the same scale, whatever their size</span></li><li><span class="bst-cause">You divide the two risks</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you see how many times as likely the outcome is</span></li><li><span class="bst-cause">You subtract the two risks</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you see how many people in 100 are affected</span></li><li><span class="bst-cause">You turn the difference over</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you see how many must be treated to spare one</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li><span class="gl" tabindex="0" data-c="risk-ratio">Risk ratio</span> = risk in group 1 / risk in group 2. No effect: 1.</li><li><span class="gl" tabindex="0" data-c="risk-difference">Risk difference</span> = risk 1 − risk 2. No effect: 0.</li><li><span class="gl" tabindex="0" data-c="relative-risk-reduction">Relative risk reduction</span> = 1 − risk ratio.</li><li>Number needed to treat = 1 / size of the risk difference, rounded up.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> A risk ratio of 0.40 means that the risk fell by 40%.</p><p class="bst-right"><b>What actually happens:</b> It means that 40% of the risk is left, so the risk fell by 60%.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-risk-ratio-difference-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does a risk ratio of 1 mean?</p><ol class="bst-opts"><li>One person in the study had the outcome</li><li>The two groups have the same risk</li><li>The outcome is certain in both groups</li><li>The treatment prevents the outcome</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>For a ratio, "no difference" is 1. For a difference, it is 0.</p><ul><li>One person in the study had the outcome: The ratio compares two risks. It does not count people.</li><li><b>Correct:</b> The two groups have the same risk: Right: a number divided by itself is 1.</li><li>The outcome is certain in both groups: A risk of 1 means certain. A ratio of 1 means equal.</li><li>The treatment prevents the outcome: Prevention gives a ratio below 1.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="risk-ratio-difference-s1" aria-labelledby="stim-risk-ratio-difference-s1"><p class="bst-stim-k">Data</p><h3 id="stim-risk-ratio-difference-s1">Blisters on a long hike</h3><div class="bst-stim-text">In a trial, 600 hikers are assigned at random to wear either double-layer socks or ordinary socks for a three-day hike.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Blisters after three days (invented data for practice)"><table class="bst-data"><caption>Blisters after three days (invented data for practice)</caption><thead><tr><th scope="col">Group</th><th scope="col">Blister</th><th scope="col">No blister</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Double-layer socks</th><td>24</td><td>276</td><td>300</td></tr><tr><th scope="row">Ordinary socks</th><td>60</td><td>240</td><td>300</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-risk-ratio-difference-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What is the risk ratio for a blister, double-layer socks against ordinary socks?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The risks are <math class="bst-m"><semantics><mrow><mfrac><mn>24</mn><mn>300</mn></mfrac><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">\frac{24}{300} = 0.08</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mfrac><mn>60</mn><mn>300</mn></mfrac><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">\frac{60}{300} = 0.20</annotation></semantics></math>. The ratio is <math class="bst-m"><semantics><mrow><mfrac><mn>0.08</mn><mn>0.20</mn></mfrac><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">\frac{0.08}{0.20} = 0.40</annotation></semantics></math>.</p><ul><li>Answer: 0.4</li></ul></details></div><div class="bst-q" data-qid="bst-risk-ratio-difference-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> How many hikers must wear double-layer socks to prevent one blister, on average? Round up to a whole hiker.</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The risk difference is <math class="bst-m"><semantics><mrow><mn>0.20</mn><mo>−</mo><mn>0.08</mn><mo>=</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">0.20 - 0.08 = 0.12</annotation></semantics></math>. Then <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>0.12</mn></mfrac><mo>=</mo><mn>8.3</mn></mrow><annotation encoding="application/x-tex">\frac{1}{0.12} = 8.3</annotation></semantics></math>, so 9 hikers.</p><ul><li>Answer: 9</li></ul></details></div><div class="bst-q" data-qid="bst-risk-ratio-difference-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> Which sentence describes the result correctly?</p><ol class="bst-opts"><li>Double-layer socks lowered the risk of a blister by 40%</li><li>Double-layer socks lowered the risk of a blister by 12%</li><li>Double-layer socks lowered the risk of a blister by 60%</li><li>Double-layer socks lowered the risk of a blister to 40%</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Say "percentage points" for a difference between two percents.</p><ul><li>Double-layer socks lowered the risk of a blister by 40%: The risk ratio is 0.40, so 40% of the risk is left. The drop is 60%.</li><li>Double-layer socks lowered the risk of a blister by 12%: The drop is 12 percentage points. As a percent of 20% it is 60%.</li><li><b>Correct:</b> Double-layer socks lowered the risk of a blister by 60%: Right: 1 − 0.40 = 0.60. That is the relative risk reduction.</li><li>Double-layer socks lowered the risk of a blister to 40%: It was lowered to 8%.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="risk-ratio-difference-s3" aria-labelledby="stim-risk-ratio-difference-s3"><p class="bst-stim-k">Data</p><h3 id="stim-risk-ratio-difference-s3">One drug, three kinds of patients</h3><div class="bst-stim-text">A drug is tested in three kinds of patients. Its risk ratio for a heart attack within five years is 0.75 in each of them.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Baseline risk (invented data for practice)"><table class="bst-data"><caption>Baseline risk (invented data for practice)</caption><thead><tr><th scope="col">Patients</th><th scope="col">Five-year risk without the drug</th></tr></thead><tbody><tr><th scope="row">Low risk</th><td>2%</td></tr><tr><th scope="row">Medium risk</th><td>10%</td></tr><tr><th scope="row">High risk</th><td>40%</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-risk-ratio-difference-10"><p class="bst-q-stem"><span class="bst-q-n">5.</span> What is the number needed to treat for high-risk patients?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>With the drug the risk is <math class="bst-m"><semantics><mrow><mn>0.40</mn><mo>×</mo><mn>0.75</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">0.40 \times 0.75 = 0.30</annotation></semantics></math>. The difference is 0.10, so <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>0.10</mn></mfrac><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\frac{1}{0.10} = 10</annotation></semantics></math>.</p><ul><li>Answer: 10</li></ul></details></div><div class="bst-q" data-qid="bst-risk-ratio-difference-11"><p class="bst-q-stem"><span class="bst-q-n">6.</span> What is the number needed to treat for low-risk patients?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>With the drug the risk is <math class="bst-m"><semantics><mrow><mn>0.02</mn><mo>×</mo><mn>0.75</mn><mo>=</mo><mn>0.015</mn></mrow><annotation encoding="application/x-tex">0.02 \times 0.75 = 0.015</annotation></semantics></math>. The difference is 0.005, so <math class="bst-m"><semantics><mrow><mfrac><mn>1</mn><mn>0.005</mn></mfrac><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">\frac{1}{0.005} = 200</annotation></semantics></math>.</p><ul><li>Answer: 200</li></ul></details></div><div class="bst-q" data-qid="bst-risk-ratio-difference-12"><p class="bst-q-stem"><span class="bst-q-n">7.</span> The drug is described as "cutting the risk by a quarter" in all three groups. What does that leave out?</p><ol class="bst-opts"><li>That the drug works by a different route in each group</li><li>That low-risk patients gain far less from it</li><li>That the risk ratio is different from group to group</li><li>That high-risk patients end up with a lower risk than the others</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The same relative effect gives very different absolute effects. Ask "a quarter of what?"</p><ul><li>That the drug works by a different route in each group: Nothing in the table speaks about how it works.</li><li><b>Correct:</b> That low-risk patients gain far less from it: Right: 5 fewer heart attacks per 1,000 low-risk patients, against 100 per 1,000 high-risk patients.</li><li>That the risk ratio is different from group to group: It is 0.75 in each group.</li><li>That high-risk patients end up with a lower risk than the others: They still have a risk of 30% with the drug.</li></ul></details></div></div><div class="bst-q" data-qid="bst-risk-ratio-difference-17"><p class="bst-q-stem"><span class="bst-q-n">8.</span> A risk ratio is 0.5. What do you know from this number alone? Select all that apply.</p><ol class="bst-opts"><li>Out of 100 people treated, 50 are helped</li><li>The risk in the first group is 50%</li><li>The risk in the first group is half of that in the second</li><li>The number needed to treat is 2</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A ratio needs a baseline to become a number of people.</p><ul><li>Out of 100 people treated, 50 are helped: That depends on the baseline risk. If it is 2%, one person in 100 is helped.</li><li>The risk in the first group is 50%: It is half of the other risk, whatever that is.</li><li><b>Correct:</b> The risk in the first group is half of that in the second: Right: that is what a ratio of two risks says.</li><li>The number needed to treat is 2: That needs the risk difference. A ratio does not give it.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Compare two groups by working out the risk in each. The risk ratio says how many times as likely an outcome is, and the risk difference says how many more or fewer people have it. The number needed to treat turns the difference into people. A ratio alone can make a tiny effect sound large, so ask for the baseline risk.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="odds-odds-ratio.html">Odds and the odds ratio &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/prevalence-incidence.html">Back: Prevalence and incidence (5.1)</a></li><li><a href="odds-odds-ratio.html">Next: Odds and the odds ratio (5.4)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="odds-odds-ratio.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:risk-ratio-difference">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"risk-ratio-difference","unit":"rates-risk-screening","free":false,"prereq":[{"id":"risk-ratio-difference-pre-1","type":"single","unit":"rates-risk-screening","topic":"risk-ratio-difference","q":"How do you find an incidence proportion?","options":["New cases / people at risk at the start","New cases / all current cases","People at risk / new cases"],"correct":0,"why":{"correct":"This proportion is the risk that we compare here.","options":["","",""]},"reviewHref":"../notes/prevalence-incidence.html","reviewTitle":"Prevalence and incidence"},{"id":"risk-ratio-difference-pre-2","type":"single","unit":"rates-risk-screening","topic":"risk-ratio-difference","q":"Why are people in a trial assigned at random?","options":["So that the groups differ by chance alone, apart from the treatment","So that the groups stand for the whole country","So that the groups have the same number of people"],"correct":0,"why":{"correct":"Then a difference in risk can be put down to the treatment or to chance.","options":["","",""]},"reviewHref":"../notes/randomization-replication.html","reviewTitle":"Random assignment, replication and pseudoreplication"}],"check":[{"id":"bst-risk-ratio-difference-1","type":"single","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"1","level":"recall","diff":1,"q":"What does a risk ratio of 1 mean?","options":["One person in the study had the outcome","The two groups have the same risk","The outcome is certain in both groups","The treatment prevents the outcome"],"correct":1,"why":{"correct":"For a ratio, \"no difference\" is 1. For a difference, it is 0.","options":["The ratio compares two risks. It does not count people.","Right: a number divided by itself is 1.","A risk of 1 means certain. A ratio of 1 means equal.","Prevention gives a ratio below 1."]}},{"id":"bst-risk-ratio-difference-2","type":"numeric","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"2","level":"apply","diff":1,"stimulus":"risk-ratio-difference-s1","q":"What is the risk ratio for a blister, double-layer socks against ordinary socks?","numeric":{"from":{"fn":"riskRatio","args":[24,276,60,240]},"prob":false,"tol":0.01,"mistakes":[{"from":{"fn":"riskRatio","args":[60,240,24,276]},"why":"The question puts double-layer socks on top. You compared the other way round.","value":2.5},{"from":{"fn":"oddsRatio","args":[24,276,60,240]},"why":"You divided by the hikers without a blister. A risk divides by the whole group, 300.","value":0.347826086957}],"answer":0.4},"why":{"correct":"The risks are \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmn>300\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.08\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{24}{300} = 0.08\u003c/annotation>\u003c/semantics>\u003c/math> and \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>60\u003c/mn>\u003cmn>300\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.20\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{60}{300} = 0.20\u003c/annotation>\u003c/semantics>\u003c/math>. The ratio is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>0.08\u003c/mn>\u003cmn>0.20\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.40\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{0.08}{0.20} = 0.40\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-risk-ratio-difference-3","type":"numeric","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"2","level":"apply","diff":2,"stimulus":"risk-ratio-difference-s1","q":"How many hikers must wear double-layer socks to prevent one blister, on average? Round up to a whole hiker.","numeric":{"from":{"fn":"add","args":[{"fn":"round","args":[{"fn":"nnt","args":[24,276,60,240]}]},1]},"prob":false,"tol":0.75,"mistakes":[{"from":{"fn":"div","args":[1,0.4]},"why":"You used the ratio. The number needed to treat comes from the risk difference, 0.12.","value":2.5},{"value":12,"why":"That is how many blisters are prevented per 100 hikers. Take 1 divided by 0.12."}],"answer":9},"why":{"correct":"The risk difference is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.20\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.08\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.20 - 0.08 = 0.12\u003c/annotation>\u003c/semantics>\u003c/math>. Then \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>0.12\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>8.3\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{1}{0.12} = 8.3\u003c/annotation>\u003c/semantics>\u003c/math>, so 9 hikers."}},{"id":"bst-risk-ratio-difference-4","type":"single","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"5","level":"apply","diff":2,"stimulus":"risk-ratio-difference-s1","q":"Which sentence describes the result correctly?","options":["Double-layer socks lowered the risk of a blister by 40%","Double-layer socks lowered the risk of a blister by 12%","Double-layer socks lowered the risk of a blister by 60%","Double-layer socks lowered the risk of a blister to 40%"],"correct":2,"why":{"correct":"Say \"percentage points\" for a difference between two percents.","options":["The risk ratio is 0.40, so 40% of the risk is left. The drop is 60%.","The drop is 12 percentage points. As a percent of 20% it is 60%.","Right: 1 − 0.40 = 0.60. That is the relative risk reduction.","It was lowered to 8%."]}},{"id":"bst-risk-ratio-difference-10","type":"numeric","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"2","level":"apply","diff":2,"stimulus":"risk-ratio-difference-s3","q":"What is the number needed to treat for high-risk patients?","numeric":{"from":{"fn":"div","args":[1,{"fn":"mul","args":[0.4,0.25]}]},"prob":false,"tol":0.2,"mistakes":[{"from":{"fn":"div","args":[1,0.25]},"why":"You used the relative reduction. Work out the two risks, then subtract.","value":4}],"answer":10},"why":{"correct":"With the drug the risk is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.40\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.75\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.30\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.40 \\times 0.75 = 0.30\u003c/annotation>\u003c/semantics>\u003c/math>. The difference is 0.10, so \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>0.10\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>10\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{1}{0.10} = 10\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-risk-ratio-difference-11","type":"numeric","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"2","level":"apply","diff":2,"stimulus":"risk-ratio-difference-s3","q":"What is the number needed to treat for low-risk patients?","numeric":{"from":{"fn":"div","args":[1,{"fn":"mul","args":[0.02,0.25]}]},"prob":false,"tol":2,"mistakes":[{"value":2,"why":"Percents have to become proportions first: 0.5% is 0.005, and 1/0.005 is 200."}],"answer":200},"why":{"correct":"With the drug the risk is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.02\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.75\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.015\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.02 \\times 0.75 = 0.015\u003c/annotation>\u003c/semantics>\u003c/math>. The difference is 0.005, so \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>0.005\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>200\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{1}{0.005} = 200\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-risk-ratio-difference-12","type":"single","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"6","level":"analyze","diff":2,"stimulus":"risk-ratio-difference-s3","q":"The drug is described as \"cutting the risk by a quarter\" in all three groups. What does that leave out?","options":["That the drug works by a different route in each group","That low-risk patients gain far less from it","That the risk ratio is different from group to group","That high-risk patients end up with a lower risk than the others"],"correct":1,"why":{"correct":"The same relative effect gives very different absolute effects. Ask \"a quarter of what?\"","options":["Nothing in the table speaks about how it works.","Right: 5 fewer heart attacks per 1,000 low-risk patients, against 100 per 1,000 high-risk patients.","It is 0.75 in each group.","They still have a risk of 30% with the drug."]}},{"id":"bst-risk-ratio-difference-17","type":"multi","unit":"rates-risk-screening","topic":"risk-ratio-difference","practice":"1","level":"analyze","diff":2,"q":"A risk ratio is 0.5. What do you know from this number alone? Select all that apply.","options":["Out of 100 people treated, 50 are helped","The risk in the first group is 50%","The risk in the first group is half of that in the second","The number needed to treat is 2"],"correct":[2],"why":{"correct":"A ratio needs a baseline to become a number of people.","options":["That depends on the baseline risk. If it is 2%, one person in 100 is helped.","It is half of the other risk, whatever that is.","Right: that is what a ratio of two risks says.","That needs the risk difference. A ratio does not give it."]}}],"stimuli":{"risk-ratio-difference-s1":{"kind":"quantitative","title":"Blisters on a long hike","html":"\u003cdiv class=\"bst-stim-text\">In a trial, 600 hikers are assigned at random to wear either double-layer socks or ordinary socks for a three-day hike.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Blisters after three days (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Blisters after three days (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Group\u003c/th>\u003cth scope=\"col\">Blister\u003c/th>\u003cth scope=\"col\">No blister\u003c/th>\u003cth scope=\"col\">Total\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Double-layer socks\u003c/th>\u003ctd>24\u003c/td>\u003ctd>276\u003c/td>\u003ctd>300\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Ordinary socks\u003c/th>\u003ctd>60\u003c/td>\u003ctd>240\u003c/td>\u003ctd>300\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"risk-ratio-difference-s3":{"kind":"quantitative","title":"One drug, three kinds of patients","html":"\u003cdiv class=\"bst-stim-text\">A drug is tested in three kinds of patients. Its risk ratio for a heart attack within five years is 0.75 in each of them.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Baseline risk (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Baseline risk (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Patients\u003c/th>\u003cth scope=\"col\">Five-year risk without the drug\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Low risk\u003c/th>\u003ctd>2%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Medium risk\u003c/th>\u003ctd>10%\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">High risk\u003c/th>\u003ctd>40%\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

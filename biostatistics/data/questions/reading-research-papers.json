@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "reading-research-papers-s1": {
+   "kind": "text",
+   "title": "Abstract: evening walks in a nursing home",
+   "text": "Read the abstract.",
+   "passage": "<b>Background.</b> Many residents of nursing homes sleep badly. <b>Methods.</b> 84 residents of one home were assigned at random to a guided evening walk or to a quiet evening for 8 weeks. The main outcome was sleep per night, measured with a wristband. There were eight other outcomes. <b>Results.</b> Walkers slept 9 minutes longer than the others (95% CI −6 to 24, p = 0.24). They took fewer naps (p = 0.03). The other seven outcomes did not differ significantly. <b>Conclusion.</b> Evening walks improve sleep in older adults and should be offered widely.",
+   "source": "Invented passage for practice"
+  },
+  "reading-research-papers-s2": {
+   "kind": "quantitative",
+   "title": "Who was in the trial?",
+   "text": "A trial compares a phone app with a leaflet for people with asthma. The paper gives the number of people at each step.",
+   "invented": true,
+   "table": {
+    "caption": "People at each step (invented data for practice)",
+    "cols": [
+     "Step",
+     "App",
+     "Leaflet"
+    ],
+    "rows": [
+     [
+      "Assessed for the trial (both groups)",
+      "412",
+      ""
+     ],
+     [
+      "Excluded or refused",
+      "180",
+      ""
+     ],
+     [
+      "Assigned at random",
+      "116",
+      "116"
+     ],
+     [
+      "Lost before the end",
+      "29",
+      "9"
+     ],
+     [
+      "Finished the trial",
+      "87",
+      "107"
+     ]
+    ]
+   }
+  },
+  "reading-research-papers-s3": {
+   "kind": "quantitative",
+   "title": "The first table",
+   "text": "The same paper describes the two groups at the start.",
+   "invented": true,
+   "table": {
+    "caption": "The groups at the start of the asthma trial (invented data for practice)",
+    "cols": [
+     "",
+     "App (n = 116)",
+     "Leaflet (n = 116)"
+    ],
+    "rows": [
+     [
+      "Age in years, mean (SD)",
+      "41.2 (12.6)",
+      "40.5 (13.1)"
+     ],
+     [
+      "Women, n (%)",
+      "67 (58%)",
+      "70 (60%)"
+     ],
+     [
+      "Smokers, n (%)",
+      "14 (12%)",
+      "26 (22%)"
+     ],
+     [
+      "Asthma score, mean (SD)",
+      "17.9 (3.8)",
+      "18.2 (4.0)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-reading-research-papers-1",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the result for the main outcome?",
+   "stimulus": "reading-research-papers-s1",
+   "options": [
+    "Walkers took fewer naps than the other residents, p = 0.03",
+    "Walkers slept 24 minutes longer",
+    "No clear evidence that walks lengthen sleep",
+    "Walks do not change how long residents sleep"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the main outcome in the methods first. Then look for exactly this outcome in the results.",
+    "options": [
+     "That is one of the eight other outcomes.",
+     "24 is the upper end of the interval.",
+     "Right: the interval runs from −6 to 24 minutes and contains 0.",
+     "The interval still allows a gain of 24 minutes. The trial leaves the question open."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-2",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that walks have no effect on any of the eight other outcomes. How many of them would you expect to be significant at α = 0.05?",
+   "stimulus": "reading-research-papers-s1",
+   "why": {
+    "correct": "$8 \\times 0.05 = 0.4$. So one result such as the naps, at p = 0.03, is no great surprise."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Each true null hypothesis gives a false alarm in just 5% of studies."
+     },
+     {
+      "value": 0.05,
+      "why": "That is the expected number for one outcome. There are eight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-3",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The conclusion does not fit the results. What is this called?",
+   "stimulus": "reading-research-papers-s1",
+   "options": [
+    "Spin",
+    "Blinding",
+    "Heterogeneity",
+    "Attrition"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the conclusion of an abstract with its numbers each time.",
+    "options": [
+     "Right: the words promise what the main outcome did not show.",
+     "That means that people do not know who got which treatment.",
+     "That is about differences between studies.",
+     "That is the loss of participants during a study."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-4",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion would be fair?",
+   "stimulus": "reading-research-papers-s1",
+   "options": [
+    "Evening walks reduce naps, and so they improve sleep at night",
+    "Evening walks do not help, so homes should stop offering them",
+    "Evening walks add 9 minutes of sleep in older adults",
+    "Walks had no clear effect on sleep in this home"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One home and 84 residents cannot speak for all older adults.",
+    "options": [
+     "The nap result is one of eight side results, and sleep did not clearly change.",
+     "A wide interval is not proof of \"no effect\".",
+     "This leaves out the uncertainty and stretches the result to all older adults.",
+     "Right: it names the place, the main outcome and the uncertainty."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-5",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which percentage of the app group was lost?",
+   "stimulus": "reading-research-papers-s2",
+   "why": {
+    "correct": "$\\frac{29}{116} = 25\\%$. In the leaflet group it was $\\frac{9}{116} = 7.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      29,
+      116
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        29,
+        87
+       ]
+      },
+      "why": "Divide by the 116 who were assigned, not by the 87 who finished."
+     },
+     {
+      "value": 29,
+      "why": "That is the number of people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-6",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why should the different losses worry you?",
+   "stimulus": "reading-research-papers-s2",
+   "options": [
+    "The groups no longer have equal size, and a t-test needs that",
+    "People may have left because the app did not help",
+    "The random assignment was probably done badly at the start",
+    "A loss of any size makes a trial worthless"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Losses that differ between groups can bring back the bias that random assignment removed.",
+    "options": [
+     "A t-test works with unequal groups.",
+     "Right: then those who stayed are the ones for whom it worked, and the app looks too good.",
+     "116 and 116 is a fine start. The trouble came later.",
+     "Small, equal losses do little harm."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-7",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An intention-to-treat analysis counts all people as assigned. How many people does it include in total?",
+   "stimulus": "reading-research-papers-s2",
+   "why": {
+    "correct": "$116 + 116 = 232$. The outcomes of the 38 who were lost have to be found out or estimated, and the paper should say how."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      116
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 194,
+      "why": "Those are the people who finished. Intention-to-treat keeps the others too."
+     },
+     {
+      "value": 412,
+      "why": "180 of these were never assigned to a group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-8",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "180 of 412 people did not enter the trial. What does this affect most?",
+   "stimulus": "reading-research-papers-s2",
+   "options": [
+    "The p-value of the comparison",
+    "The balance between the two groups",
+    "How far the result holds for other people",
+    "The blinding of the people who measured the outcome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the reasons why people were left out.",
+    "options": [
+     "That comes from those who took part.",
+     "Chance made the groups after these people had left.",
+     "Right: those who joined may be younger, keener or healthier. This is external validity.",
+     "This has nothing to do with who joined."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-9",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this table mainly for?",
+   "stimulus": "reading-research-papers-s3",
+   "options": [
+    "To test if the app works",
+    "To show how many people were lost from each group in the trial",
+    "To list the outcomes of the trial",
+    "To show who took part and how alike the groups were"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the people in the table with the people you have in mind.",
+    "options": [
+     "Nothing has been measured after the treatment yet.",
+     "That is the job of the flow diagram.",
+     "These are the values at the start.",
+     "Right: so you can judge both the comparison and whom it is about."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-10",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There are fewer smokers in the app group: 12% against 22%. The groups were made at random. What is the best reading?",
+   "stimulus": "reading-research-papers-s3",
+   "options": [
+    "The random assignment was faked",
+    "It arose by chance, but adjust for smoking all the same",
+    "It does no harm, because the groups were made at random",
+    "The smokers should be removed from both groups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What counts is how strongly the variable affects the outcome, not whether the gap is significant.",
+    "options": [
+     "Chance alone often gives a gap like this in one of several rows.",
+     "Right: smoking can worsen asthma. Such an adjustment is best planned in advance.",
+     "Random assignment makes groups alike on average, not in each row of each trial.",
+     "This changes the question and throws away data."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-11",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Assume that ages in the app group are roughly normal. About how many of the 116 people are older than 53.8 years?",
+   "stimulus": "reading-research-papers-s3",
+   "why": {
+    "correct": "53.8 is $41.2 + 12.6$, one standard deviation above the mean. About 16% lie beyond it: $0.16 \\times 116 \\approx 18$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      116,
+      {
+       "fn": "normCdf",
+       "args": [
+        -1,
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        116,
+        0.32
+       ]
+      },
+      "why": "32% lie more than one SD away on both sides together. Take half."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        116,
+        0.05
+       ]
+      },
+      "why": "That is for two standard deviations, on both sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-12",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper says, \"Mean length was 4.2 ± 0.6 cm (n = 36)\", and a footnote says that ± means the standard error. What is the standard deviation, in cm?",
+   "why": {
+    "correct": "$SD = SE \\times \\sqrt{n} = 0.6 \\times 6 = 3.6$ cm. If a paper does not say what ± means, you cannot use the number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      {
+       "fn": "sqrt",
+       "args": [
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the standard error. The data scatter more than their mean does."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.6,
+        6
+       ]
+      },
+      "why": "Multiply by √n to go from the standard error to the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-13",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A headline says, \"Painkiller raises the risk of a stroke by 50%.\" In the paper, the risk rises from 4 to 6 in 10,000 people a year. How many people have to take the painkiller for a year for one extra stroke?",
+   "why": {
+    "correct": "2 extra strokes in 10,000 people is 1 in 5,000. \"50% more\" is true as well, but it hides how rare the event is."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10000,
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "units": [
+     "person"
+    ],
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number of extra strokes in 10,000 people. Ask how many people there are for one extra stroke."
+     },
+     {
+      "value": 200,
+      "why": "A risk of 50% more does not mean 50 extra in 10,000. Subtract the two risks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-14",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence reports a result best?",
+   "options": [
+    "Fever lasted 0.8 days less with the drug (95% CI 0.2 to 1.4, p = 0.01).",
+    "The drug had a highly significant effect on the length of the fever (p &lt; 0.05).",
+    "Fever was shorter with the drug, with a trend toward significance (p = 0.11).",
+    "The mean fever lasted 3.41729 days with the drug and 4.21588 days without it."
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A reader should be able to use your sentence in a meta-analysis.",
+    "options": [
+     "Right: direction, size with its unit, uncertainty and an exact p-value.",
+     "How large was it, and in which direction? \"p &lt; 0.05\" hides the exact value.",
+     "\"Trend\" is a way to dress up a result that is not significant.",
+     "Too many decimals, and no interval."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-15",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which part of a paper do you look for the main outcome, the sample size calculation and the choice of tests?",
+   "options": [
+    "Introduction",
+    "Methods",
+    "Results",
+    "Discussion"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read this part with the most care. The rest depends on it.",
+    "options": [
+     "This says why the question matters.",
+     "Right: here the authors say what they planned and did.",
+     "This gives the numbers that came out.",
+     "This gives the authors' reading of the results, and the limits."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-16",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You write up a case-control study of a skin disease. Which reporting guideline fits?",
+   "options": [
+    "CONSORT",
+    "PRISMA",
+    "STROBE",
+    "No guideline, since the study is not a trial"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use the checklist while you plan, not just when you write.",
+    "options": [
+     "That is for randomized trials.",
+     "That is for systematic reviews and meta-analyses.",
+     "Right: it covers cohort, case-control and cross-sectional studies.",
+     "There are guidelines for most kinds of study."
+    ]
+   }
+  },
+  {
+   "id": "bst-reading-research-papers-17",
+   "unit": "evidence-practice",
+   "topic": "reading-research-papers",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trial of a knee brace took place in one army hospital, with men of 20 to 30. It was randomized and blinded, with 2% losses. Which statement is right? Select all that apply.",
+   "options": [
+    "Its internal validity is low, because the men are of similar age",
+    "Its result holds for women of 70, because it was randomized",
+    "Its external validity is high, because few people were lost",
+    "Its answer is probably right for these men, and uncertain for older women"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Internal validity comes first. A wrong answer is of no use to anyone.",
+    "options": [
+     "Not right: a narrow group can give a clean comparison.",
+     "Not right: random assignment does not tell you about people who were not there.",
+     "Not right: few losses support the answer for the men in the study.",
+     "Right: high internal validity, limited external validity."
+    ]
+   }
+  }
+ ]
+}

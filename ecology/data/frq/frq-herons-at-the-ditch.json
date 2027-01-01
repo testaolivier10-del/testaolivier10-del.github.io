@@ -1,0 +1,212 @@
+{
+ "id": "frq-herons-at-the-ditch",
+ "type": "problem",
+ "points": 10,
+ "title": "Herons at the ditch",
+ "units": [
+  "food-webs-energy"
+ ],
+ "topics": [
+  "trophic-levels-food-webs",
+  "trophic-efficiency-pyramids",
+  "trophic-cascades",
+  "indirect-interactions",
+  "primary-production"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Ditches with and without herons",
+  "invented": true,
+  "text": "In a wet grassland, herons eat sticklebacks (a small fish), sticklebacks eat water lice, and water lice graze the algae on stones. Eight ditches are chosen. By lot, four are covered with wide nets that keep herons out, and four are left open. After one summer the living mass and the production of the summer are measured.",
+  "table": {
+   "caption": "Averages of four ditches each (invented data for practice)",
+   "cols": [
+    "Group",
+    "Living mass, open (g/m²)",
+    "Living mass, netted (g/m²)",
+    "Production, open (kJ/m²)",
+    "Production, netted (kJ/m²)"
+   ],
+   "rows": [
+    [
+     "Algae",
+     "12",
+     "30",
+     "4,000",
+     "5,200"
+    ],
+    [
+     "Water lice",
+     "8.0",
+     "3.0",
+     "480",
+     "200"
+    ],
+    [
+     "Sticklebacks",
+     "1.0",
+     "2.6",
+     "24",
+     "36"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the trophic level of the heron. Then use the signs of the links to predict what herons do to the algae, and check your prediction with the table.",
+   "rubric": [
+    {
+     "point": "The heron is at level 4 (algae 1, water lice 2, sticklebacks 3).",
+     "accept": [
+      "level 4"
+     ]
+    },
+    {
+     "point": "Herons lower sticklebacks, so water lice rise and algae fall. The table agrees: algae are 12 g/m² with herons and 30 without.",
+     "accept": [
+      "(−)(−)(−) = − for the algae, with the values 12 and 30"
+     ]
+    }
+   ],
+   "sample": "The algae are level 1, water lice 2, sticklebacks 3 and herons 4. Three harmful links in a row give a harmful effect, so herons should lower the algae. They do: 12 g/m² in open ditches, 30 g/m² under nets."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the trophic efficiency from algae to water lice in the open ditches and in the netted ones, in percent. (The number checked here is the one for the open ditches.)",
+   "rubric": [
+    {
+     "point": "Open: 480/4,000 = 12%.",
+     "accept": [
+      "12%",
+      "0.12"
+     ]
+    },
+    {
+     "point": "Netted: 200/5,200 = 3.8%.",
+     "accept": [
+      "3.8% or 4%"
+     ]
+    }
+   ],
+   "sample": "Open ditches: 480/4,000 = 12%. Netted ditches: 200/5,200 = 3.8%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       480,
+       4000
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "value": 5,
+       "why": "You went from water lice to sticklebacks, 24/480. Start with the algae."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain the difference between the two efficiencies in part b.",
+   "rubric": [
+    {
+     "point": "Under nets there are few water lice, since more sticklebacks eat them.",
+     "accept": [
+      "3.0 against 8.0 g/m²"
+     ]
+    },
+    {
+     "point": "So a smaller share of the algae is eaten: the consumption efficiency falls, and more algae end as detritus.",
+     "accept": [
+      "less of the production is eaten",
+      "the rest goes to decomposers"
+     ]
+    }
+   ],
+   "sample": "Under the nets sticklebacks are more common and keep the water lice at 3.0 g/m². So few lice eat only a small part of what the algae make. Consumption efficiency drops, and most algae die uneaten and go to the decomposers."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the open ditches the living mass of water lice (8.0) is two thirds of that of the algae (12), but their production is just 12% of it. Find the turnover time of the algae in open ditches in days. The summer has 92 days and 1 g of algae holds 20 kJ.",
+   "rubric": [
+    {
+     "point": "Production of the algae in grams: 4,000/20 = 200 g/m² in 92 days.",
+     "accept": [
+      "200 g/m²",
+      "2.17 g/m² per day"
+     ]
+    },
+    {
+     "point": "Turnover time: 12/200 × 92 = 5.5 days.",
+     "accept": [
+      "5 to 6 days"
+     ]
+    }
+   ],
+   "sample": "The algae make 4,000/20 = 200 g/m² in the summer. Their living mass is 12 g/m², so it is replaced 200/12 = 16.7 times in 92 days, once in 5.5 days. A small stock with a fast turnover can feed a large stock of grazers.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         12,
+         200
+        ]
+       },
+       92
+      ]
+     },
+     "prob": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "value": 1533,
+       "why": "You turned the fraction over. Divide the living mass by the production."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A farmer suggests that the nets themselves, by their shade, changed the algae. Is this a likely reason for the result, and how could the team rule it out?",
+   "rubric": [
+    {
+     "point": "Not likely: shade would lower the algae, but there are more algae under the nets.",
+     "accept": [
+      "the effect of shade goes in the other direction"
+     ]
+    },
+    {
+     "point": "Add ditches with nets that have openings large enough for herons, or nets over ditches without fish, and compare.",
+     "accept": [
+      "a control for the net itself"
+     ]
+    }
+   ],
+   "sample": "Shade should give fewer algae, but there are more under the nets, so shade cannot explain the result. To be sure, the team could add ditches with nets that are open at the sides. They have the same shade, but herons can walk in. If these ditches look like the open ones, the net itself does not matter."
+  }
+ ]
+}

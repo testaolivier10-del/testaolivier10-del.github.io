@@ -1,0 +1,71 @@
+{
+ "topic": "central-limit",
+ "hook": "Most things in biology are not bell-shaped. Parasites, hospital bills and distances that seeds travel all have long tails. Yet the normal curve is in half of the methods that follow. One theorem explains why.",
+ "prereq": [
+  {
+   "q": "What is the standard error of the mean for σ = 20 and <i>n</i> = 100?",
+   "options": [
+    "2",
+    "0.2",
+    "20"
+   ],
+   "correct": 0,
+   "why": "$\\frac{20}{\\sqrt{100}} = 2$.",
+   "review": "standard-error-bars"
+  },
+  {
+   "q": "What does a <i>z</i>-score tell you?",
+   "options": [
+    "How many standard deviations a value is from the mean",
+    "What percent of the values lie below it",
+    "How likely the value is"
+   ],
+   "correct": 0,
+   "why": "It counts standard deviations.",
+   "review": "z-scores-normal-areas"
+  }
+ ],
+ "figure": {
+  "figure": "central-limit-dandelion",
+  "caption": "From top to bottom the same thing happens twice: the curve gets narrower, and the skew disappears."
+ },
+ "chain": [
+  {
+   "cause": "A population is skewed",
+   "effect": "single values often land far out in the long tail"
+  },
+  {
+   "cause": "You average many independent values",
+   "effect": "one far value is diluted by the rest"
+  },
+  {
+   "cause": "Many small pushes up and down add together",
+   "effect": "the means pile up in a bell shape"
+  },
+  {
+   "cause": "The mean is close to normal",
+   "effect": "you can use <i>z</i>-scores for means, even with skewed data"
+  }
+ ],
+ "ideas": [
+  "For a large random sample, the sample mean is close to normal, with mean μ and standard deviation σ/√<i>n</i>.",
+  "If the population is normal, this holds for any sample size.",
+  "\"At least 30\" is a rough guide. Strong skew needs more.",
+  "A count of successes is close to normal when <i>np</i> and <i>n</i>(1 − <i>p</i>) are both at least 10 (some classes use 5)."
+ ],
+ "misconception": {
+  "wrong": "With 30 or more values, my data are normally distributed.",
+  "right": "Your data keep the shape of the population. It is the sampling distribution of the mean that becomes normal."
+ },
+ "check": [
+  "bst-central-limit-1",
+  "bst-central-limit-2",
+  "bst-central-limit-3",
+  "bst-central-limit-4",
+  "bst-central-limit-10",
+  "bst-central-limit-12",
+  "bst-central-limit-13",
+  "bst-central-limit-15"
+ ],
+ "summary": "The central limit theorem says that means of large random samples are close to normal, whatever the shape of the population. The center is μ and the spread is the standard error. That lets you find probabilities for a mean with a z-score. The same idea lets a normal curve stand in for a binomial distribution when both expected counts are large enough."
+}

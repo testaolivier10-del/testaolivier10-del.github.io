@@ -1,0 +1,71 @@
+{
+ "topic": "rank-abundance-curves",
+ "hook": "Walk through almost any wood and most of the trees belong to a handful of species. Look longer and you keep adding species that you see once and not again. A few common, many rare: this holds for beetles, birds, corals and trees on all continents. Is there a law behind it? The first step is to draw it.",
+ "prereq": [
+  {
+   "q": "What is the relative abundance of a species?",
+   "options": [
+    "Its share of all individuals",
+    "Its rank among the species",
+    "The number of plots it occurs in"
+   ],
+   "correct": 0,
+   "why": "The shares of all species add up to 1.",
+   "review": "diversity-indices"
+  },
+  {
+   "q": "What does evenness describe?",
+   "options": [
+    "How equally individuals are shared among the species",
+    "How many species there are",
+    "How evenly plants are spaced on the ground"
+   ],
+   "correct": 0,
+   "why": "Spacing on the ground is another matter, dispersion.",
+   "review": "diversity-indices"
+  }
+ ],
+ "figure": {
+  "figure": "rank-abundance-models",
+  "caption": "Three ways to share the individuals. The names of the species do not matter here."
+ },
+ "chain": [
+  {
+   "cause": "You sort the species from common to rare",
+   "effect": "each gets a rank, and the last rank equals the richness"
+  },
+  {
+   "cause": "Shares are nearly equal",
+   "effect": "the curve is flat"
+  },
+  {
+   "cause": "One species has most of the individuals",
+   "effect": "the curve starts high and falls steeply"
+  },
+  {
+   "cause": "Stress or pollution removes species and favors a few",
+   "effect": "the curve becomes shorter and steeper"
+  }
+ ],
+ "ideas": [
+  "Rank on the horizontal axis, share on a log scale on the vertical axis.",
+  "Length = richness. Slope = evenness.",
+  "Geometric series: steep and straight, few species. Log series: many singletons. Lognormal: most species in the middle. Broken stick: very even.",
+  "Many processes can give the same curve. A fit is not proof."
+ ],
+ "misconception": {
+  "wrong": "Two places with the same rank abundance curve have the same community.",
+  "right": "They have the same shares. The species can be quite different, since the graph has no names on it."
+ },
+ "check": [
+  "eco-rank-abundance-curves-1",
+  "eco-rank-abundance-curves-2",
+  "eco-rank-abundance-curves-3",
+  "eco-rank-abundance-curves-6",
+  "eco-rank-abundance-curves-8",
+  "eco-rank-abundance-curves-9",
+  "eco-rank-abundance-curves-10",
+  "eco-rank-abundance-curves-17"
+ ],
+ "summary": "A rank abundance curve shows richness as length and evenness as slope, so you see both at once. Most communities have a few common and many rare species. Models such as the geometric series, log series, lognormal and broken stick describe the shapes. A model that fits does not prove how the pattern came about."
+}

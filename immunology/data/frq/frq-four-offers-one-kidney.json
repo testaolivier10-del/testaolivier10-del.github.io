@@ -1,0 +1,206 @@
+{
+ "id": "frq-four-offers-one-kidney",
+ "type": "problem",
+ "points": 9,
+ "title": "Four offers for one patient",
+ "units": [
+  "transplant-immunology"
+ ],
+ "topics": [
+  "graft-rejection",
+  "hla-matching-crossmatch",
+  "alloreactivity-graft-types"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Which kidney?",
+  "invented": true,
+  "text": "A woman of blood group B needs a kidney. Her HLA types are A3, A26; B14, B38; DR7, DR11. She has had two children. In a crossmatch her serum is mixed with cells of each donor and complement. A result of 20% dead cells or more is positive.",
+  "table": {
+   "caption": "Four offers (invented data for practice)",
+   "cols": [
+    "Donor",
+    "Blood group",
+    "HLA-A",
+    "HLA-B",
+    "HLA-DR",
+    "Dead cells in the crossmatch (%)"
+   ],
+   "rows": [
+    [
+     "her husband",
+     "B",
+     "2, 30",
+     "13, 38",
+     "7, 12",
+     "85"
+    ],
+    [
+     "her sister",
+     "B",
+     "3, 32",
+     "14, 51",
+     "11, 16",
+     "5"
+    ],
+    [
+     "a colleague",
+     "O",
+     "1, 26",
+     "14, 57",
+     "7, 8",
+     "4"
+    ],
+    [
+     "a cousin",
+     "AB",
+     "3, 26",
+     "14, 38",
+     "7, 11",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Count the HLA mismatches of the sister and of the colleague.",
+   "rubric": [
+    {
+     "point": "Sister: 3 (A32, B51, DR16).",
+     "accept": [
+      "3"
+     ]
+    },
+    {
+     "point": "Colleague: 3 (A1, B57, DR8).",
+     "accept": [
+      "3"
+     ]
+    }
+   ],
+   "sample": "A mismatch is a type that the donor has and the patient lacks. The sister has A32, B51 and DR16, so 3. The colleague has A1, B57 and DR8, so 3 as well."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "The cousin matches at all six types. Why can this kidney not be used in the usual way?",
+   "rubric": [
+    {
+     "point": "Blood group AB carries A, and the patient (group B) has antibodies against A.",
+     "accept": [
+      "ABO incompatible",
+      "hyperacute rejection because of blood group A"
+     ]
+    }
+   ],
+   "sample": "The cousin is group AB, so the vessels of the kidney carry the A sugar. A person of group B has antibodies against A. They would bind at once and could cause hyperacute rejection."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The patient has never had a transplant. Explain where the antibodies against her husband's cells probably come from, and what they would do to his kidney.",
+   "rubric": [
+    {
+     "point": "From her pregnancies: the children carry HLA types of the father.",
+     "accept": [
+      "exposure to paternal HLA in pregnancy"
+     ]
+    },
+    {
+     "point": "They would bind HLA on the vessels, activate complement and cause clots within minutes to hours: hyperacute rejection.",
+     "accept": [
+      "hyperacute rejection"
+     ]
+    }
+   ],
+   "sample": "The children inherited one HLA haplotype from their father. During the pregnancies and births, cells of the children entered her blood, and she made antibodies against these types. If she got his kidney, the antibodies would bind HLA on its vessels, start complement and clotting, and destroy it within hours."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The kidney of the sister is used. What percentage of brothers and sisters shares exactly one HLA haplotype, as these two do?",
+   "rubric": [
+    {
+     "point": "50%.",
+     "accept": [
+      "one half"
+     ]
+    }
+   ],
+   "sample": "Each parent passes on one of two haplotypes. The chance to share exactly one is 1/2, or 50%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         1,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "unit": "%",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 25,
+       "why": "That is the chance to share both haplotypes, or to share none."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "On day 10 her creatinine rises. A biopsy shows many T cells between the tubules and no C4d. Name the kind of rejection and give a treatment that fits.",
+   "rubric": [
+    {
+     "point": "Acute rejection by T cells.",
+     "accept": [
+      "T cell-mediated rejection",
+      "acute cellular rejection"
+     ]
+    },
+    {
+     "point": "High doses of steroids (or an antibody that removes T cells).",
+     "accept": [
+      "steroids",
+      "antithymocyte globulin"
+     ]
+    }
+   ],
+   "sample": "Many T cells, no sign of antibody, and day 10 fit acute rejection by T cells. High doses of steroids are given first. If they do not help, an antibody that depletes T cells can be used."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "How could the husband still help his wife to get a kidney, without giving his own to her?",
+   "rubric": [
+    {
+     "point": "Kidney paired donation: he gives to another patient whose donor fits her.",
+     "accept": [
+      "paired exchange",
+      "a swap with another pair"
+     ]
+    }
+   ],
+   "sample": "They can join a kidney exchange. He gives his kidney to a patient whom it fits, and the donor of that patient gives a kidney to his wife."
+  }
+ ]
+}

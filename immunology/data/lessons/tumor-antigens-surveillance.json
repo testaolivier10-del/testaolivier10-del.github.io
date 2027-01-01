@@ -1,0 +1,72 @@
+{
+ "topic": "tumor-antigens-surveillance",
+ "hook": "A cancer grows from your own cells. It has your HLA type and nearly all of your proteins. So how could an immune system that has learned to spare the body ever attack it? The answer is in the few things that a tumor cell makes and a healthy cell does not.",
+ "prereq": [
+  {
+   "q": "What do CD8 T cells read on a body cell?",
+   "options": [
+    "Peptides on MHC class I",
+    "Whole proteins in the nucleus",
+    "Sugars on MHC class II"
+   ],
+   "correct": 0,
+   "why": "MHC class I shows pieces of the proteins made inside.",
+   "review": "class-i-presentation"
+  },
+  {
+   "q": "Which T cells are removed in the thymus?",
+   "options": [
+    "Those that grip self peptides strongly",
+    "Those that grip foreign peptides strongly",
+    "Those that carry CD8"
+   ],
+   "correct": 0,
+   "why": "So strong T cells against normal self are rare.",
+   "review": "negative-selection-aire"
+  }
+ ],
+ "figure": {
+  "figure": "tumor-antigens-sources",
+  "caption": "The same MHC molecule, four kinds of news about the cell."
+ },
+ "chain": [
+  {
+   "cause": "A mutation, a virus or a switched-on gene changes what the cell makes",
+   "effect": "new peptides or too many of a normal one appear on MHC class I"
+  },
+  {
+   "cause": "A dendritic cell picks up pieces of dying tumor cells",
+   "effect": "it carries them to a lymph node and cross-presents them"
+  },
+  {
+   "cause": "CD8 T cells that fit the peptide multiply",
+   "effect": "they move into the tumor as tumor-infiltrating lymphocytes"
+  },
+  {
+   "cause": "They kill the cells that show the peptide",
+   "effect": "many small tumors may vanish before anyone notices"
+  }
+ ],
+ "ideas": [
+  "Neoantigen: from a mutation, found in the tumor alone, usually different in each patient.",
+  "Shared antigens: cancer-testis antigens, overproduced normal proteins and virus proteins.",
+  "A mutation counts only if the gene is read, the peptide binds the patient's HLA, and a T cell fits.",
+  "Mice without lymphocytes get more tumors. So do people whose T cells are held down by drugs.",
+  "Surveillance of virus-linked cancers is partly control of the virus."
+ ],
+ "misconception": {
+  "wrong": "Each mutation in a tumor gives the immune system a target.",
+  "right": "Most do not. The peptide must be made, bind the patient's own HLA molecules and be met by a fitting T cell. Only a small share passes."
+ },
+ "check": [
+  "imm-tumor-antigens-surveillance-1",
+  "imm-tumor-antigens-surveillance-3",
+  "imm-tumor-antigens-surveillance-4",
+  "imm-tumor-antigens-surveillance-5",
+  "imm-tumor-antigens-surveillance-6",
+  "imm-tumor-antigens-surveillance-8",
+  "imm-tumor-antigens-surveillance-9",
+  "imm-tumor-antigens-surveillance-15"
+ ],
+ "summary": "Tumor antigens are what the immune system can see on a cancer. Neoantigens come from mutations and are new to the body. Other antigens are normal proteins in the wrong place or amount, or proteins of a virus. CD8 T cells read them on MHC class I. Experiments in mice and the higher cancer risk after transplants support the idea that lymphocytes remove some tumors early."
+}

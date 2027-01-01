@@ -1,0 +1,58 @@
+<p>On land you can guess a biome from rain and temperature. Under water, rain means nothing. Three other questions matter: how much light gets down here, how much oxygen is in the water, and how salty is it?</p>
+
+<h2>Light fades fast</h2>
+<p>Water takes up light. So do algae, mud and the brown stain of rotting leaves. Each meter removes the same <i>share</i> of what is left. That is <b>light attenuation</b>, and it follows an exponential curve:</p>
+<p>$$I_z = I_0 e^{-kz}$$</p>
+<p>$I_0$ is the light just below the surface, $I_z$ the light at depth $z$ (in m), and $k$ the attenuation coefficient (per m). A large $k$ means murky water.</p>
+<figure id="fig-light" data-fig="light-fades-with-depth"><figcaption>Curves from the equation. Depth runs downward.</figcaption></figure>
+<p>The layer with enough light for photosynthesis to pay is the <b>photic zone</b>. A common rule puts its lower edge where 1% of the surface light is left. Below it is the <b>aphotic zone</b>. In the clearest sea the photic zone reaches about 200 m, in a green pond perhaps 3 m.</p>
+<div class="worked">
+<p><b>Worked problem: how deep can plants grow?</b> At 3 m in a lake you measure 40% of the surface light. Find $k$ and the 1% depth.</p>
+<p><b>1. Solve for $k$:</b> $0.40 = e^{-3k}$, so $k = \frac{-\ln 0.40}{3} = \frac{0.916}{3} = 0.305$ per m.</p>
+<p><b>2. The 1% depth:</b> $z = \frac{\ln 100}{k} = \frac{4.61}{0.305} = 15$ m.</p>
+<p><b>3. Check:</b> $e^{-0.305 \times 15} = 0.010$. Good.</p>
+</div>
+<p>No light meter? Lower a white disk on a rope and note where it disappears. That is the <b>Secchi depth</b>. The clearer the water, the deeper it is.</p>
+<p>Colors fade at different rates. Red is mostly gone within the first ten meters. Blue goes deepest in clear water. That is why a red fish at 40 m looks black, and hides well.</p>
+
+<h2>Oxygen is scarce</h2>
+<p>At 20 °C a liter of fresh water holds at most about 9 mg of <b>dissolved oxygen</b>. A liter of air holds about 280 mg. Water is also much heavier to move. Breathing is hard work for a fish.</p>
+<p>How much oxygen can dissolve depends on temperature and salt.</p>
+<figure id="fig-oxygen" data-fig="oxygen-solubility-temperature"><figcaption>Water in balance with the air at sea level (Engineering ToolBox; the values agree with USGS tables).</figcaption></figure>
+<p>That is the ceiling when water is in balance with air. The real amount depends on what goes in and what goes out:</p>
+<table class="compare">
+<thead><tr><th>Adds oxygen</th><th>Removes oxygen</th></tr></thead>
+<tbody>
+<tr><td>Contact with air, helped by waves, rapids and waterfalls</td><td>Respiration of animals, plants, algae and bacteria, day and night</td></tr>
+<tr><td>Photosynthesis, in the light</td><td>Bacteria that break down dead matter, often at the bottom</td></tr>
+</tbody>
+</table>
+<p>So a weedy pond swings through the day. Oxygen climbs in the light, even above the ceiling, and drops all night. The low point comes at sunrise. When less than about 2 mg per liter is left, we speak of <b>hypoxia</b>. Most fish leave or die. Trout and salmon need much more, around 6 mg per liter or above.</p>
+<div class="worked">
+<p><b>Worked problem: will the fish make it to dawn?</b> At 9 p.m. a pond holds 7.5 mg/L. Respiration uses 0.60 mg/L per hour. Sunrise is at 6 a.m. What is left?</p>
+<p><b>1. Hours of darkness:</b> 9 p.m. to 6 a.m. is 9 hours.</p>
+<p><b>2. Oxygen used:</b> $0.60 \times 9 = 5.4$ mg/L.</p>
+<p><b>3. What is left:</b> $7.5 - 5.4 = 2.1$ mg/L. The pond ends right at the edge of hypoxia.</p>
+<p><b>4. What we left out:</b> some oxygen enters from the air at night. Wind would help, a still night would not.</p>
+</div>
+
+<h2>Salt</h2>
+<p><b>Salinity</b> is the amount of dissolved salt, in grams per kilogram of water. You may also see ppt, ‰ or PSU. The numbers are the same for our purposes.</p>
+<ul>
+<li>Fresh water: less than about 0.5 g/kg.</li>
+<li><b>Brackish water:</b> about 0.5 to 30 g/kg, for example where rivers meet the sea.</li>
+<li>The open sea: about 35 g/kg, with small differences from place to place.</li>
+<li>Salt lakes without an outlet can be saltier than the sea. Water leaves as vapor and the salt stays.</li>
+</ul>
+<p>Salt sorts species sharply. It pulls water out of a freshwater animal and forces the animal to pump. Most species live in fresh water or in the sea, and few can do both. Salty water is also denser, so river water often floats on top of sea water.</p>
+
+<h2>Temperature is steadier, but not everywhere</h2>
+<p>It takes about four times as much heat to warm a kilogram of water by one degree as a kilogram of air, and a lake or sea holds a huge mass of water. Large waters therefore change slowly. A tide pool or a puddle can swing by 15 °C in a day.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Subtracting light instead of multiplying.</b> Each meter takes a share, not a fixed amount.</li>
+<li><b>"Cold water has less oxygen."</b> It can hold more.</li>
+<li><b>"Plants only make oxygen."</b> They also use it, and at night they only use it.</li>
+<li><b>Mixing percent and g/kg.</b> 35 g/kg is 3.5%.</li>
+</ul>

@@ -1,0 +1,71 @@
+{
+ "topic": "sensory-receptors-coding",
+ "hook": "You put on socks in the morning, feel them for a few seconds, and forget them for the rest of the day. The socks still press on your skin. Your receptors have stopped mentioning it.",
+ "prereq": [
+  {
+   "q": "What happens to the size of a graded potential when the stimulus is stronger?",
+   "options": [
+    "It gets larger",
+    "It stays the same",
+    "It gets smaller"
+   ],
+   "correct": 0,
+   "why": "Graded potentials are sized to the signal.",
+   "review": "neurons-graded-potentials"
+  },
+  {
+   "q": "Which statement about the action potentials of one axon is right?",
+   "options": [
+    "They all have about the same height",
+    "A strong stimulus makes them taller",
+    "They fade as they travel"
+   ],
+   "correct": 0,
+   "why": "An action potential is all-or-none.",
+   "review": "action-potential-phases"
+  }
+ ],
+ "figure": {
+  "figure": "sensory-receptors-coding-graded",
+  "caption": "A receptor turns strength into voltage, and voltage into frequency."
+ },
+ "chain": [
+  {
+   "cause": "A stimulus opens or closes channels in a receptor",
+   "effect": "the membrane potential changes: a graded receptor potential"
+  },
+  {
+   "cause": "The receptor potential passes threshold",
+   "effect": "action potentials start in the axon"
+  },
+  {
+   "cause": "A stronger stimulus gives a larger receptor potential",
+   "effect": "action potentials come more often, in more axons"
+  },
+  {
+   "cause": "The stimulus stays the same",
+   "effect": "most receptors adapt, and firing falls"
+  }
+ ],
+ "ideas": [
+  "<b>What kind?</b> Labeled lines: each pathway stands for one kind of sensation.",
+  "<b>How strong?</b> How often each axon fires and how many axons fire.",
+  "<b>Where?</b> Which receptive field was touched. Small fields and lateral inhibition make the answer sharper.",
+  "<b>How long?</b> Tonic receptors keep firing. Phasic ones mark the start and the end."
+ ],
+ "misconception": {
+  "wrong": "A stronger stimulus makes bigger action potentials.",
+  "right": "A stronger stimulus makes a bigger receptor potential. The action potentials keep their size and come more often."
+ },
+ "check": [
+  "hph-sensory-receptors-coding-1",
+  "hph-sensory-receptors-coding-2",
+  "hph-sensory-receptors-coding-4",
+  "hph-sensory-receptors-coding-5",
+  "hph-sensory-receptors-coding-7",
+  "hph-sensory-receptors-coding-13",
+  "hph-sensory-receptors-coding-14",
+  "hph-sensory-receptors-coding-15"
+ ],
+ "summary": "Every sense begins with transduction: a stimulus changes the membrane potential of a receptor. This receptor potential is graded. If it reaches threshold it becomes a train of action potentials, whose frequency stands for strength. The pathway stands for the kind of stimulus, the receptive field for the place, and adaptation decides how long the message goes on."
+}

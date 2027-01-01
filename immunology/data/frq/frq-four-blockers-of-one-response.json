@@ -1,0 +1,203 @@
+{
+ "id": "frq-four-blockers-of-one-response",
+ "type": "problem",
+ "points": 10,
+ "title": "Four blockers, one T cell response",
+ "units": [
+  "t-cell-activation"
+ ],
+ "topics": [
+  "lymphocyte-homing",
+  "t-cell-receptor-signaling",
+  "costimulation-cd28",
+  "ctla4-pd1-anergy",
+  "il2-clonal-expansion"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Where does each blocker act?",
+  "invented": true,
+  "text": "Naive human T cells with a known receptor are mixed in a dish with mature dendritic cells that show their peptide. One of four substances is added. In a second experiment the T cells are washed, rested for a week, and given fresh dendritic cells with the peptide and no blocker.",
+  "table": {
+   "caption": "T cell responses, as a percentage of cells without a blocker (invented data for practice)",
+   "cols": [
+    "Blocker",
+    "Calcium rise",
+    "IL-2 in the fluid",
+    "Cells that divide",
+    "Cells that divide after washing and rest"
+   ],
+   "rows": [
+    [
+     "K",
+     "97",
+     "3",
+     "9",
+     "88"
+    ],
+    [
+     "L",
+     "91",
+     "8",
+     "12",
+     "14"
+    ],
+    [
+     "M",
+     "102",
+     "170",
+     "31",
+     "92"
+    ],
+    [
+     "N",
+     "99",
+     "101",
+     "98",
+     "97"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Blocker K leaves calcium alone and stops IL-2. Name a protein that K could block, and explain what happens to NFAT.",
+   "rubric": [
+    {
+     "point": "Calcineurin (or NFAT itself).",
+     "accept": [
+      "the enzyme that is switched on by calcium"
+     ]
+    },
+    {
+     "point": "NFAT keeps its phosphates and stays in the cytoplasm, so the IL-2 gene is not read.",
+     "accept": [
+      "NFAT does not enter the nucleus"
+     ]
+    }
+   ],
+   "sample": "K could block calcineurin. Calcium rises, but nobody takes the phosphates off NFAT. NFAT stays in the cytoplasm and the IL-2 gene stays off."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Blocker L covers proteins on the dendritic cells. Suggest which ones. Then explain why the cells still fail a week later, although L is gone, while the cells from K recover.",
+   "rubric": [
+    {
+     "point": "CD80 and CD86.",
+     "accept": [
+      "B7"
+     ]
+    },
+    {
+     "point": "The T cells got signal 1 without signal 2 and became anergic, a state that lasts.",
+     "accept": [
+      "anergy"
+     ]
+    },
+    {
+     "point": "K blocked the signal inside the cell for a time. Without the calcium branch the cells did not go through the program that leads to anergy.",
+     "accept": [
+      "anergy needs NFAT, which K keeps out of the nucleus",
+      "K cells were not turned anergic, since their NFAT was blocked"
+     ]
+    }
+   ],
+   "sample": "L covers CD80 and CD86, as CTLA4-Ig does. The T cells saw their peptide without costimulation. NFAT entered the nucleus without its partners, and the cells became anergic, which lasts. With K, NFAT never entered the nucleus, so the cells were only held back while the drug was there."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Blocker M is an antibody against CD25. Explain why division falls while IL-2 in the fluid rises above normal.",
+   "rubric": [
+    {
+     "point": "Without CD25 the cells lack the high-affinity receptor and hardly respond to IL-2, so they divide less.",
+     "accept": [
+      "the grip on IL-2 is about 100 times weaker"
+     ]
+    },
+    {
+     "point": "The cells still make IL-2, but less of it is bound and taken up, so it collects in the fluid.",
+     "accept": [
+      "IL-2 is not used up"
+     ]
+    }
+   ],
+   "sample": "The cells make IL-2 as usual, since signals 1 and 2 are intact. Without CD25 they cannot grip it well, so most do not divide. Normally the cells take up the IL-2 that they bind. Here it stays in the fluid."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Blocker N does nothing in the dish. Given to a mouse, it lowers the T cells in the blood by 75% within a day, and the lymph nodes swell. Suggest its target.",
+   "rubric": [
+    {
+     "point": "The S1P receptor, which T cells need to leave lymph nodes.",
+     "accept": [
+      "S1PR1",
+      "the exit from the lymph node"
+     ]
+    }
+   ],
+   "sample": "N probably acts on the S1P receptor. The T cells enter the lymph nodes and cannot leave. A dish has no exits, so nothing is seen there."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Free IL-2 in the dish is 30 pM. The K<sub>d</sub> is 10 pM with CD25 and 1,000 pM without. How many times more of the receptors are filled with CD25? Show your work.",
+   "rubric": [
+    {
+     "point": "With CD25: 30/(30 + 10) = 75%. Without: 30/(30 + 1000) = 2.9%.",
+     "accept": [
+      "0.75 and 0.029"
+     ]
+    },
+    {
+     "point": "0.75 / 0.029 = 26 times.",
+     "accept": [
+      "25.75"
+     ]
+    }
+   ],
+   "sample": "With CD25, 30/40 = 0.75 of the receptors are filled. Without it, 30/1030 = 0.029. The ratio is 0.75/0.029 = 26.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "bound",
+        "args": [
+         30,
+         10
+        ]
+       },
+       {
+        "fn": "bound",
+        "args": [
+         30,
+         1000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 100,
+       "why": "That is the ratio of the K<sub>d</sub> values. Work out the filled share for each receptor first."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "protein-binding-enzymes",
+ "hook": "One drink too many takes hours to wear off, and nothing you do speeds it up much. The reason is a curve that you will meet again and again: a protein with all of its sites full.",
+ "prereq": [
+  {
+   "q": "What gives a protein its shape in water?",
+   "options": [
+    "Its folded chain of amino acids, with hydrophobic parts mostly inside",
+    "A shell of phospholipids",
+    "A long chain of sugars"
+   ],
+   "correct": 0,
+   "why": "The shape makes the site where another molecule fits.",
+   "review": "body-molecules-ph"
+  },
+  {
+   "q": "How can a cell make more of an enzyme?",
+   "options": [
+    "By expressing its gene more strongly",
+    "By dividing its mitochondria",
+    "By opening its vesicles"
+   ],
+   "correct": 0,
+   "why": "More messenger RNA leads to more protein, but it takes time.",
+   "review": "cells-genes-proteins"
+  }
+ ],
+ "figure": {
+  "figure": "binding-two-affinities",
+  "caption": "The curve of P lies further to the left: it needs less ligand, so its affinity is higher."
+ },
+ "chain": [
+  {
+   "cause": "More ligand is added",
+   "effect": "more binding sites are filled"
+  },
+  {
+   "cause": "Fewer empty sites are left",
+   "effect": "each further addition fills fewer new ones"
+  },
+  {
+   "cause": "Practically all sites are full",
+   "effect": "the curve is flat: saturation"
+  },
+  {
+   "cause": "The cell adds more protein",
+   "effect": "the top of the curve rises"
+  }
+ ],
+ "ideas": [
+  "Share filled = [L] / ([L] + <i>K</i><sub>d</sub>). At [L] = <i>K</i><sub>d</sub> half of the sites are filled.",
+  "Low <i>K</i><sub>d</sub> = high affinity.",
+  "Enzyme rate = <i>V</i><sub>max</sub> × [S] / (<i>K</i><sub>m</sub> + [S]). It has the same shape.",
+  "A competitor shifts the curve to the right. More protein lifts the top.",
+  "Saturated: equal amounts per hour. Not saturated: equal fractions per hour."
+ ],
+ "misconception": {
+  "wrong": "A high <i>K</i><sub>d</sub> means strong binding.",
+  "right": "It is the reverse. A high <i>K</i><sub>d</sub> means that a lot of ligand is needed to fill half of the sites, so the binding is weak."
+ },
+ "check": [
+  "hph-protein-binding-enzymes-1",
+  "hph-protein-binding-enzymes-2",
+  "hph-protein-binding-enzymes-3",
+  "hph-protein-binding-enzymes-5",
+  "hph-protein-binding-enzymes-6",
+  "hph-protein-binding-enzymes-7",
+  "hph-protein-binding-enzymes-14",
+  "hph-protein-binding-enzymes-17"
+ ],
+ "summary": "Proteins work by binding. The affinity says how much ligand is needed, and the number of sites says how much can bind at most. Enzymes follow the same curve, with a maximal rate at saturation. Competitors take the same site, and allosteric modulators bind elsewhere and change the shape. Cells tune proteins quickly by changing them and slowly by making more."
+}

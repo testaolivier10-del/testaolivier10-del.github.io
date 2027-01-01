@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "dna-genetic-material-s1": {
+   "kind": "quantitative",
+   "title": "Four groups of mice",
+   "text": "Frederick Griffith worked with a germ that causes pneumonia. The smooth (S) strain has a slippery sugar coat that hides it from the immune system. The rough (R) strain has no coat.",
+   "source": "After F. Griffith, 1928, simplified",
+   "table": {
+    "caption": "Results of the four injections",
+    "cols": [
+     "Injected into mice",
+     "Mice",
+     "Living bacteria found in the mice"
+    ],
+    "rows": [
+     [
+      "Living S",
+      "died",
+      "S"
+     ],
+     [
+      "Living R",
+      "lived",
+      "none"
+     ],
+     [
+      "Heat-killed S",
+      "lived",
+      "none"
+     ],
+     [
+      "Heat-killed S + living R",
+      "died",
+      "S"
+     ]
+    ]
+   }
+  },
+  "dna-genetic-material-s2": {
+   "kind": "quantitative",
+   "title": "Bacteria that cannot make their own histidine",
+   "text": "A strain of soil bacteria cannot make the amino acid histidine, so it does not grow on plates without it. A lab adds an extract from a strain that can. Before that, the extract gets one of several treatments. All plates lack histidine.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies after two days (invented data for practice)",
+    "cols": [
+     "Extract added",
+     "Colonies on the plate"
+    ],
+    "rows": [
+     [
+      "None",
+      "0"
+     ],
+     [
+      "Untreated",
+      "412"
+     ],
+     [
+      "Treated with an enzyme that cuts protein",
+      "398"
+     ],
+     [
+      "Treated with an enzyme that cuts RNA",
+      "405"
+     ],
+     [
+      "Treated with DNase",
+      "0"
+     ],
+     [
+      "Treated with DNase that was boiled first",
+      "401"
+     ]
+    ]
+   }
+  },
+  "dna-genetic-material-s3": {
+   "kind": "quantitative",
+   "title": "A blender and a new phage",
+   "text": "Students repeat the Hershey-Chase experiment with another phage that has a protein coat and DNA. One batch has radioactive sulfur in its protein. Another has radioactive phosphorus in its DNA. After infection they shake the cells in a blender and spin them down. Cells go to the pellet, and loose phage parts stay in the liquid.",
+   "invented": true,
+   "table": {
+    "caption": "Radioactivity after the spin (invented data for practice)",
+    "cols": [
+     "Label",
+     "Counts in the liquid",
+     "Counts in the pellet"
+    ],
+    "rows": [
+     [
+      "Sulfur (protein)",
+      "7,200",
+      "1,800"
+     ],
+     [
+      "Phosphorus (DNA)",
+      "3,000",
+      "9,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-dna-genetic-material-1",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Griffith mixed heat-killed deadly bacteria with living harmless ones. What did he find?",
+   "options": [
+    "The heat-killed bacteria came back to life",
+    "Some of the harmless bacteria became deadly, and so did their descendants",
+    "The mice became immune to both kinds",
+    "DNA was the molecule that had changed them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The change was passed on to later generations, so it was a change in inherited information.",
+    "options": [
+     "Griffith found living deadly bacteria, but heat had killed the first ones. The harmless ones had changed.",
+     "Right: something had passed from the dead cells to the living ones.",
+     "The mice that got the mixture died.",
+     "He did not know which molecule it was. That came 16 years later."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-2",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why was the group with heat-killed S alone needed?",
+   "stimulus": "dna-genetic-material-s1",
+   "options": [
+    "To show that the R strain is harmless",
+    "To show that the S strain is deadly when it is alive and has its coat",
+    "To show that the heat had really killed the S bacteria",
+    "To show that DNA carries information"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a control. It rules out the simplest other explanation.",
+    "options": [
+     "The group with living R does that.",
+     "The group with living S does that.",
+     "Right: otherwise, surviving S could explain the deaths in the last group.",
+     "This group says nothing about the kind of molecule."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-3",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Living S bacteria were found in the last group. Where did they come from?",
+   "stimulus": "dna-genetic-material-s1",
+   "options": [
+    "From R bacteria that had gained the ability to make the coat",
+    "From S bacteria that had survived the heat",
+    "From the cells of the mice",
+    "From R bacteria that put on the empty coats that dead S bacteria had left behind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An inherited change means new information, not just borrowed material.",
+    "options": [
+     "Right: they were the only living bacteria that went in.",
+     "The third group shows that none survived.",
+     "Mouse cells do not make bacteria.",
+     "Then their descendants would have no coat. They kept making it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-4",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the S coat itself, stuck onto R cells, had killed the mice. What would you see when the bacteria from the dead mice were grown in a dish for many generations?",
+   "stimulus": "dna-genetic-material-s1",
+   "options": [
+    "S cells, as Griffith saw",
+    "An empty dish, since the bacteria are dead",
+    "A mix of living S cells and heat-killed S cells",
+    "R cells, because a borrowed coat is not passed on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why it matters that the change lasted. Information is copied. Loose parts are not.",
+    "options": [
+     "A coat that is only stuck on is not copied when cells divide.",
+     "The R cells were alive, so they would grow.",
+     "Dead cells do not multiply in a dish, and a coat that is stuck on does not make a cell S.",
+     "Right: the cells would lack the instructions for it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-5",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which molecule in the extract changes the bacteria?",
+   "stimulus": "dna-genetic-material-s2",
+   "options": [
+    "Protein",
+    "DNA",
+    "RNA",
+    "Histidine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Destroy one kind of molecule at a time. The effect disappears with the one that matters.",
+    "options": [
+     "With the protein cut up, there are still 398 colonies.",
+     "Right: the effect is lost only when DNA is destroyed.",
+     "With the RNA cut up, there are still 405 colonies.",
+     "Then an enzyme that cuts DNA would make no difference."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-6",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row show?",
+   "stimulus": "dna-genetic-material-s2",
+   "options": [
+    "That boiling destroys DNA",
+    "That the bacteria are killed by the boiled enzyme solution",
+    "That the cutting of DNA matters, not the rest of the solution",
+    "That DNase changes bacteria on its own, without any extract"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Boiling denatures the enzyme. Everything else in the solution is still there.",
+    "options": [
+     "The extract itself was not boiled. The enzyme was.",
+     "There are 401 colonies.",
+     "Right: the same solution without a working enzyme does no harm.",
+     "The plate with working DNase has no colonies."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-7",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The protein-cutting enzyme gave 398 colonies. By what percent is that below the untreated extract?",
+   "stimulus": "dna-genetic-material-s2",
+   "why": {
+    "correct": "$\\frac{412 - 398}{412} = \\frac{14}{412} = 3.4\\%$. A difference this small is what you expect from chance between plates."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          412,
+          398
+         ]
+        },
+        412
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the difference in colonies. Divide it by 412."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          398,
+          412
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-8",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A colony from the untreated plate is moved to a new plate without histidine. No extract is added. What do you expect?",
+   "stimulus": "dna-genetic-material-s2",
+   "options": [
+    "It grows, because its cells now have the gene",
+    "It dies, because the extract is gone",
+    "It grows if DNase is added, and otherwise it dies",
+    "It dies, because it has used up its histidine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Transformed cells pass the new DNA to their descendants.",
+    "options": [
+     "Right: the DNA was taken up and is copied at each division.",
+     "The extract supplied DNA once. That is enough.",
+     "DNase in the liquid would not help a cell that has the gene.",
+     "It now makes its own."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-9",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percent of the phosphorus label that ended up with the cells. Then give the number.",
+   "stimulus": "dna-genetic-material-s3",
+   "why": {
+    "correct": "The total is $9{,}000 + 3{,}000 = 12{,}000$ counts. $\\frac{9{,}000}{12{,}000} = 75\\%$."
+   },
+   "setup": {
+    "answer": "9000/(9000+3000)*100",
+    "mistakes": [
+     {
+      "expr": "9000/3000*100",
+      "why": "Divide by the total of liquid and pellet, not by the liquid alone."
+     },
+     {
+      "expr": "3000/(9000+3000)*100",
+      "why": "That is the share left in the liquid."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       9000,
+       12000
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-10",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the sulfur label was in the pellet?",
+   "stimulus": "dna-genetic-material-s3",
+   "why": {
+    "correct": "$\\frac{1{,}800}{7{,}200 + 1{,}800} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1800,
+      9000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the share in the liquid."
+     },
+     {
+      "value": 25,
+      "why": "Divide by the total of 9,000, not by the 7,200 in the liquid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-11",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some sulfur is in the pellet. What is the most likely reason?",
+   "stimulus": "dna-genetic-material-s3",
+   "options": [
+    "The DNA of this phage contains sulfur as well as phosphorus",
+    "Protein is the genetic material of this phage",
+    "The spin turned phosphorus into sulfur",
+    "Some phage coats stayed stuck to the cells in the blender"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why Hershey and Chase also looked at the next generation of phages, which had almost no sulfur label.",
+    "options": [
+     "DNA has phosphorus but no sulfur.",
+     "Most of the protein stayed outside, and it could be shaken off.",
+     "The two labels were in separate batches, and spinning does not change atoms.",
+     "Right: real experiments are not perfectly clean."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-12",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The infected cells are now left alone until they burst and release new phages. Where would you look for the old label?",
+   "stimulus": "dna-genetic-material-s3",
+   "options": [
+    "Mostly sulfur in the new phages",
+    "Some phosphorus in the new phages, but little sulfur",
+    "Equal amounts of both in the new phages",
+    "Neither, because new phages are built from new atoms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What is passed from one generation to the next is the genetic material.",
+    "options": [
+     "The sulfur is in old coats, which did not go in.",
+     "Right: old DNA is packed into some of the new phages.",
+     "Much more of the DNA than of the protein had entered.",
+     "Old DNA is still there and is used again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-13",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "specific",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the reason for the two labels.",
+   "why": {
+    "correct": "Each label is in one kind of molecule and not in the other."
+   },
+   "specific": {
+    "frame": "Sulfur labels ___, because it is found in ___. Phosphorus labels ___, because it is found in ___.",
+    "slots": {
+     "a": {
+      "label": "Sulfur marks",
+      "options": [
+       "protein",
+       "DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA has no sulfur."
+      }
+     },
+     "b": {
+      "label": "Where sulfur sits",
+      "options": [
+       "some amino acid side chains",
+       "the sugar-phosphate backbone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where phosphorus sits."
+      }
+     },
+     "c": {
+      "label": "Phosphorus marks",
+      "options": [
+       "DNA",
+       "protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Phage coat protein has hardly any phosphorus."
+      }
+     },
+     "d": {
+      "label": "Where phosphorus sits",
+      "options": [
+       "the sugar-phosphate backbone",
+       "the nitrogenous bases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bases have nitrogen but no phosphorus."
+      }
+     }
+    },
+    "model": "Sulfur labels protein, because it is found in some amino acid side chains. Phosphorus labels DNA, because it is found in the sugar-phosphate backbone."
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-14",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why would radioactive carbon have been a poor choice for the phage experiment?",
+   "options": [
+    "Carbon is not found in viruses",
+    "Radioactive carbon kills the bacteria before the phages can infect them",
+    "Carbon is in both protein and DNA, so you could not tell them apart",
+    "Carbon would leave the DNA during the spin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The whole test rests on a label that belongs to one molecule.",
+    "options": [
+     "Phage DNA and protein are both full of carbon.",
+     "Low amounts do not, and that is not the main problem.",
+     "Right: a label must mark one and not the other.",
+     "The atoms are held by covalent bonds."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-15",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the 1930s many biologists thought that genes were made of protein. Which reasons were behind this? Select all that apply.",
+   "options": [
+    "Protein had been shown to transform bacteria",
+    "Proteins have 20 kinds of building blocks, and DNA has 4",
+    "Chromosomes contain protein as well as DNA",
+    "DNA was unknown until 1944"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "It was a sensible guess. Experiments, not opinion, changed it.",
+    "options": [
+     "Not a reason: no such result existed.",
+     "Right: protein seemed able to hold more information.",
+     "Right: so finding genes on chromosomes did not settle it.",
+     "Not a reason: Miescher found it in 1869."
+    ]
+   }
+  },
+  {
+   "id": "gbi-dna-genetic-material-16",
+   "unit": "dna-replication",
+   "topic": "dna-genetic-material",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some plant viruses have protein and RNA but no DNA. A lab puts the RNA of strain X into the protein coat of strain Y and infects a leaf. The new viruses all have coats of strain X. What does this support? Select all that apply.",
+   "options": [
+    "RNA is the genetic material of this virus",
+    "Protein is the genetic material of this virus",
+    "This virus has hidden DNA",
+    "Cells use RNA as their genetic material"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "An experiment like this was done with tobacco mosaic virus in the 1950s. DNA is the genetic material of all cells. Some viruses use RNA.",
+    "options": [
+     "Right: the offspring match the strain that gave the RNA.",
+     "Not supported: the protein came from Y, and the offspring look like X.",
+     "Not supported: the result is explained by the RNA that was put in.",
+     "Not supported: this is a virus. The genes of cells are DNA."
+    ]
+   }
+  }
+ ]
+}

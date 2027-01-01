@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "competitive-exclusion-s1": {
+   "kind": "quantitative",
+   "title": "Two grasshoppers on the mountains",
+   "text": "Some mountains in one range have grasshopper A, some have B and some have both. On ten mountains of each kind, researchers noted the lowest and the highest place where each species lives. The climate is much the same on all of them.",
+   "invented": true,
+   "table": {
+    "caption": "Mean limits in meters above sea level (invented data for practice)",
+    "cols": [
+     "Mountains with",
+     "Grasshopper A",
+     "Grasshopper B"
+    ],
+    "rows": [
+     [
+      "A alone",
+      "400 to 1,800",
+      "none"
+     ],
+     [
+      "B alone",
+      "none",
+      "1,200 to 2,600"
+     ],
+     [
+      "Both",
+      "400 to 1,500",
+      "1,500 to 2,600"
+     ]
+    ]
+   }
+  },
+  "competitive-exclusion-s2": {
+   "kind": "quantitative",
+   "title": "Two weevils in rice",
+   "text": "Two weevils are put together in jars of rice, 25 jars for each climate. Each species does well alone in all of these climates. After 18 months each jar holds one species.",
+   "invented": true,
+   "table": {
+    "caption": "The winner in each jar (invented data for practice)",
+    "cols": [
+     "Climate",
+     "Jars held by weevil S",
+     "Jars held by weevil T"
+    ],
+    "rows": [
+     [
+      "Warm and moist",
+      "25",
+      "0"
+     ],
+     [
+      "Warm and dry",
+      "8",
+      "17"
+     ],
+     [
+      "Cool and moist",
+      "19",
+      "6"
+     ],
+     [
+      "Cool and dry",
+      "0",
+      "25"
+     ]
+    ]
+   }
+  },
+  "competitive-exclusion-s3": {
+   "kind": "quantitative",
+   "title": "Bare rock after storms",
+   "text": "Storms rip patches of rock bare. The table gives the percent of rock covered by sea lettuce and by mussels in patches of different age. Mussels overgrow sea lettuce.",
+   "invented": true,
+   "table": {
+    "caption": "Patches of five ages (invented data for practice)",
+    "cols": [
+     "Years since the storm",
+     "Sea lettuce (%)",
+     "Mussels (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "50",
+      "2"
+     ],
+     [
+      "2",
+      "60",
+      "10"
+     ],
+     [
+      "4",
+      "35",
+      "45"
+     ],
+     [
+      "6",
+      "10",
+      "75"
+     ],
+     [
+      "8",
+      "0",
+      "90"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-competitive-exclusion-1",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the competitive exclusion principle say?",
+   "options": [
+    "Two species that eat some of the same foods will not be found in one place",
+    "Two species limited by the same resource in the same way cannot both last",
+    "The larger of two species will in the end replace the smaller one",
+    "Two species that compete will evolve to avoid each other in time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The key words are \"same limiting resource\", \"same way\" and \"steady place\".",
+    "options": [
+     "Many species overlap in part and live together.",
+     "Right: in a steady place, the slightly better one replaces the other.",
+     "Size may help, but the principle does not depend on it.",
+     "That can happen, but it is another idea."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-2",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far does the fundamental niche of grasshopper B reach in height, as far as this survey shows?",
+   "stimulus": "competitive-exclusion-s1",
+   "options": [
+    "From 400 to 1,800 m",
+    "From 1,500 to 2,600 m",
+    "From 1,200 to 1,500 m",
+    "From 1,200 to 2,600 m"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the row in which B lives without its rival. The row \"Both\" shows the realized niche.",
+    "options": [
+     "That is the range of A where it lives alone.",
+     "That is what is left to B where A lives too.",
+     "That is only the part that B loses to A.",
+     "Right: this is where B lives when A is missing."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-3",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How wide is the band of heights in which either species could live if it were alone, in meters?",
+   "stimulus": "competitive-exclusion-s1",
+   "why": {
+    "correct": "B can live from 1,200 m up and A can live up to 1,800 m. The band is $1{,}800 - 1{,}200 = 600$ m wide. With both present it is split at 1,500 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1800,
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 2200,
+      "why": "That runs from the lowest A to the highest B. Take the heights that suit both."
+     },
+     {
+      "value": 300,
+      "why": "That is what each species loses. Compare the two rows with one species."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-4",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What sets the upper limit of grasshopper A on mountains with both species?",
+   "stimulus": "competitive-exclusion-s1",
+   "options": [
+    "Grasshopper B, since A lives 300 m higher where B is missing",
+    "Cold, since A does not live above 1,500 m on any mountain",
+    "Its own kind, since A is most crowded at its upper limit",
+    "Lack of time, since A is still on its way up the slopes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the same species with and without the rival. If the limit shifts, the rival is the likely cause.",
+    "options": [
+     "Right: 1,800 m without B, 1,500 m with B. A removal test would make the case stronger.",
+     "It lives up to 1,800 m where it is alone. That limit may be set by cold.",
+     "Crowding would push it farther up, not hold it down.",
+     "On mountains without B it has reached 1,800 m."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-5",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A disease wipes out grasshopper B on a mountain that had both. What do you expect of grasshopper A?",
+   "stimulus": "competitive-exclusion-s1",
+   "options": [
+    "It stays below 1,500 m, since that is where it fits best",
+    "It moves up the slope and gives up the lower part",
+    "It spreads up to about 1,800 m",
+    "It spreads to the top of B's range, at 2,600 m"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take the rival away and the realized niche grows toward the fundamental one, but not beyond it.",
+    "options": [
+     "Where B is missing it lives higher than that.",
+     "It lives down to 400 m with or without B.",
+     "Right: this is competitive release, and it ends where conditions stop A.",
+     "Even with no rival it does not live above 1,800 m."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-6",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the jars show about exclusion?",
+   "stimulus": "competitive-exclusion-s2",
+   "options": [
+    "Weevil S is the better competitor",
+    "Conditions decide who wins",
+    "In mild climates both species last",
+    "Weevil T fails in moist rice"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One species replaced the other in 100 of 100 jars, but not the same one.",
+    "options": [
+     "That holds in moist jars. In dry ones T wins more often.",
+     "Right: the winner changes from climate to climate.",
+     "Each jar ended with a single species.",
+     "Alone it did well in all of these climates."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-7",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the warm, dry jars went to weevil T?",
+   "stimulus": "competitive-exclusion-s2",
+   "why": {
+    "correct": "$17/25 = 68\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        17,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the number of jars. Divide by 25."
+     },
+     {
+      "value": 32,
+      "why": "That is the share held by weevil S."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-8",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A wild rice store is moist in some months and dry in others, and cycles between them quickly. Why might both weevils last there?",
+   "stimulus": "competitive-exclusion-s2",
+   "options": [
+    "The rice in a real store is so much that it hardly runs out",
+    "The weevils learn to avoid each other",
+    "The average climate suits both equally well",
+    "Neither climate lasts long enough to finish the other off"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Exclusion takes time. In a changing place it may never be completed.",
+    "options": [
+     "Then they would not compete. The claim here is about change.",
+     "Nothing in the data points to this.",
+     "An average would still favor one of them a little.",
+     "Right: the advantage changes sides before exclusion is complete."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-9",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shore has equal areas of patches of these five ages. What is the mean cover of sea lettuce on the whole shore, in percent?",
+   "stimulus": "competitive-exclusion-s3",
+   "why": {
+    "correct": "$\\frac{50 + 60 + 35 + 10 + 0}{5} = 31\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       50,
+       60,
+       35,
+       10,
+       0
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the youngest patch alone. Take the mean of all five."
+     },
+     {
+      "value": 38.75,
+      "why": "Divide by 5 patches. The oldest one, with 0%, counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-10",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to sea lettuce if storms no longer open bare rock?",
+   "stimulus": "competitive-exclusion-s3",
+   "options": [
+    "It covers more rock, since storms no longer tear it off",
+    "It stays near 31% of the shore, as before",
+    "It is lost from the shore as mussels fill all patches",
+    "It wins in half of the patches by chance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It loses each local contest and still persists on the shore.",
+    "options": [
+     "Storms take off the mussels, which is what it needs.",
+     "That mean comes from young patches, and there would be none.",
+     "Right: it lasts by finding new patches, not by holding old ones.",
+     "In each old patch the mussels won."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-11",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which name fits sea lettuce here?",
+   "stimulus": "competitive-exclusion-s3",
+   "options": [
+    "A fugitive species",
+    "A superior competitor",
+    "A sink population",
+    "A K-selected species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Good at arriving, poor at staying: a trade-off that lets a weak competitor persist.",
+    "options": [
+     "Right: it arrives first and is gone from a patch before the end.",
+     "It is overgrown by mussels in each patch.",
+     "Young patches produce spores, so it does replace itself.",
+     "It is quick to arrive and quick to grow."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-12",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the two niches.",
+   "why": {
+    "correct": "You need an experiment to see the first. A field survey shows the second."
+   },
+   "specific": {
+    "frame": "The ___ niche is measured without rivals. The ___ niche is what a species fills in nature. Competition makes the second one ___ than the first.",
+    "slots": {
+     "a": {
+      "label": "Without rivals",
+      "options": [
+       "fundamental",
+       "realized"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what is left when others are present."
+      }
+     },
+     "b": {
+      "label": "In nature",
+      "options": [
+       "realized",
+       "fundamental"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one is measured when the species is alone."
+      }
+     },
+     "c": {
+      "label": "The second is",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rival takes space away. A helpful partner could enlarge it, but that is not competition."
+      }
+     }
+    },
+    "model": "The fundamental niche is measured without rivals. The realized niche is what a species fills in nature. Competition makes the second one smaller than the first."
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-13",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Alone, a sedge grows where the water table is 0 to 60 cm deep. Next to cattail it is found from 35 to 60 cm. What percent of its fundamental niche on this axis does it lose?",
+   "why": {
+    "correct": "It loses the part from 0 to 35 cm: $35/60 = 58\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        35,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          25,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "That is the part it keeps, from 35 to 60 cm."
+     },
+     {
+      "value": 35,
+      "why": "That is in centimeters. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-14",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two rotifers eat the same algae. Rotifer 1 has <i>r</i><sub>1</sub> = 0.50 per day, <i>K</i><sub>1</sub> = 400 and α<sub>12</sub> = 1.6. Rotifer 2 is at its <i>K</i><sub>2</sub> of 300. Write the setup for the growth per head of a few newly added rotifer 1, per day. Then give the number, with its sign.",
+   "why": {
+    "correct": "The 300 rivals count for $1.6 \\times 300 = 480$, more than the 400 places. $0.50 \\times (1 - 1.2) = -0.10$ per day. Rotifer 1 is kept out."
+   },
+   "setup": {
+    "answer": "0.50*(1-1.6*300/400)",
+    "mistakes": [
+     {
+      "expr": "0.50*(1-300/400)",
+      "why": "Turn the rivals into units of rotifer 1: multiply by 1.6."
+     },
+     {
+      "expr": "0.50*(1.6*300/400)",
+      "why": "The bracket is 1 minus the share that is filled."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.5,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           480,
+           400
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "per day",
+     "askUnit": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-15",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a meadow, sedge and fescue are equally common. Each year the ratio of sedge to fescue is multiplied by 0.90. After how many years is the ratio down to 0.01?",
+   "why": {
+    "correct": "$0.90^t = 0.01$, so $t = \\frac{\\ln 0.01}{\\ln 0.90} = \\frac{-4.605}{-0.1054} = 44$ years. Exclusion between close rivals is slow, so two species found together today may still be on the way to one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        0.01
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 9.9,
+      "why": "The loss is 10% of what is left each year, so the ratio does not fall in a straight line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-16",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two seed-eating finches live in the same scrub for many years. Which facts could explain this without breaking the principle? Select all that apply.",
+   "options": [
+    "One takes mostly large seeds, the other mostly small ones",
+    "They belong to different genera",
+    "One of them is much more numerous than the other",
+    "Hawks keep both so scarce that seeds are plentiful"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The principle has conditions. Look for the one that is not met.",
+    "options": [
+     "Right: they are not limited by the same resource in the same way.",
+     "Names do not matter. Use of the resource does.",
+     "A small number that lasts still needs an explanation.",
+     "Right: then seeds do not limit them."
+    ]
+   }
+  },
+  {
+   "id": "eco-competitive-exclusion-17",
+   "unit": "competition-species",
+   "topic": "competitive-exclusion",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lizard is found on tree trunks where a larger lizard lives, and on trunks and ground where it does not. Which study tests best whether the larger lizard causes this?",
+   "options": [
+    "Record the perches of both lizards on ten more islands",
+    "Remove the larger one from some plots, by lot, and record perches",
+    "Measure the legs of the smaller lizard in both kinds of place",
+    "Count the prey on the ground and on trunks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Release after removal is the clearest sign of competition.",
+    "options": [
+     "That adds to the pattern but leaves other differences between islands.",
+     "Right: plots differ in the rival and in little else.",
+     "Leg length does not show what keeps it off the ground.",
+     "It helps to explain the choice, but does not test the role of the rival."
+    ]
+   }
+  }
+ ]
+}

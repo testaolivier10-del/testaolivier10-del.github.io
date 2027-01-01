@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blocking, matching and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A greenhouse has four benches. On the sunny one, lettuce grows 40 grams heavier than by the cool wall.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/blocking-factorial-designs.html">
+<meta property="og:title" content="Blocking, matching and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A greenhouse has four benches. On the sunny one, lettuce grows 40 grams heavier than by the cool wall.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/blocking-factorial-designs.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/blocking-factorial-designs.html#reading",
+      "name": "Blocking, matching and factorial designs",
+      "url": "https://levlprep.com/biostatistics/notes/blocking-factorial-designs.html",
+      "description": "A greenhouse has four benches. On the sunny one, lettuce grows 40 grams heavier than by the cool wall.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "blocking matching and factorial designs explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Designing studies",
+          "item": "https://levlprep.com/biostatistics/chapters/study-design.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Blocking, matching and factorial designs: notes",
+          "item": "https://levlprep.com/biostatistics/notes/blocking-factorial-designs.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="blocking-factorial-designs" data-unit="study-design">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/study-design.html">Designing studies</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Blocking, matching and factorial designs: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.5</p>
+<h1 class="deck bk-title" id="r3Title">Blocking, matching <span>and factorial designs</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=blocking-factorial-designs">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/blocking-factorial-designs.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="blocking-factorial-designs">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/graphs-summaries.html"><span class="bk-toc-n">2</span>Graphs and summaries</a>
+    <a class="bk-toc-chap" href="../chapters/study-design.html"><span class="bk-toc-chap-n">3</span><span><b>Designing studies</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="study-design"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="observational-experimental"><a href="observational-experimental.html"><span class="bk-toc-n">3.1</span>Observational studies and experiments</a></li><li data-toc-t="confounding-cause"><a href="confounding-cause.html"><span class="bk-toc-n">3.2</span>Confounding and cause</a></li><li data-toc-t="controls-blinding"><a href="controls-blinding.html"><span class="bk-toc-n">3.3</span>Controls, placebos and blinding</a></li><li data-toc-t="randomization-replication"><a href="randomization-replication.html"><span class="bk-toc-n">3.4</span>Random assignment, replication and pseudoreplication</a></li><li class="current" data-toc-t="blocking-factorial-designs"><a href="#main" aria-current="page"><span class="bk-toc-n">3.5</span>Blocking, matching and factorial designs</a><div class="bk-toc-onpage"><p>On this page</p><a href="#blocking-compare-within-groups-that-are">Blocking: compare within groups that are alike</a><a href="#matched-pairs-and-crossover-designs">Matched pairs and crossover designs</a><a href="#factorial-designs-two-questions-at-once">Factorial designs: two questions at once</a><a href="#which-design-when">Which design when?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="cohort-case-control"><a href="cohort-case-control.html"><span class="bk-toc-n">3.6</span>Cohort, case-control and cross-sectional studies</a></li><li data-toc-t="clinical-trials-ethics"><a href="clinical-trials-ethics.html"><span class="bk-toc-n">3.7</span>Clinical trials and research ethics</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/probability-rules.html"><span class="bk-toc-n">4</span>Probability</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A greenhouse has four benches. On the sunny one, lettuce grows 40 grams heavier than by the cool wall. You want to test a fertilizer that adds perhaps 15 grams. If you spread the trays by lot over the whole house, the comparison is fair, but each group is a jumble of sunny and cool trays. The effect may well get lost. There is a better plan, and it costs nothing.</p>
+
+<h2 id="blocking-compare-within-groups-that-are">Blocking: compare within groups that are alike</h2>
+<p>A block is a group of units that are alike in something that affects the response. With <b><span class="gl" tabindex="0" data-c="blocking">blocking</span></b>, each block gets all the treatments, and lots decide which unit in the block gets which one. The result is a randomized block design.</p>
+<figure id="fig-benches"  class="bst-figure"><div class="bst-figimg" data-fig="benches-as-blocks"><img src="../figures/benches-as-blocks.svg" alt="Four benches from the cool wall on the left to the sunny side on the right. Each bench holds one tray with no fertilizer, one with fertilizer A and one with fertilizer B, in a different order. Harvests rise from 82 to 97 grams on bench 1 to 122 to 138 grams on bench 4. Within each bench, B beats none by 14 to 16 grams." width="640" height="493" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Do not compare trays across benches. Look inside each bench, and the same gap appears four times. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: what blocking removes.</b> Two mowing plans are tested on three meadows, half of each meadow for each plan, by lot. Flowering species found: meadow 1, 12 and 17; meadow 2, 25 and 29; meadow 3, 31 and 37 (plan A first). How large is the effect of plan B?</p>
+<p><b>1. Differences within each block:</b> <math class="bst-m"><semantics><mrow><mn>17</mn><mo>−</mo><mn>12</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">17 - 12 = 5</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mn>29</mn><mo>−</mo><mn>25</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">29 - 25 = 4</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mn>37</mn><mo>−</mo><mn>31</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">37 - 31 = 6</annotation></semantics></math>.</p>
+<p><b>2. Mean difference:</b> <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>5</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>6</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\frac{5 + 4 + 6}{3} = 5</annotation></semantics></math> species.</p>
+<p><b>3. Without blocks</b> you would set 12, 25, 31 against 17, 29, 37. The two lists overlap almost completely, and the 5 species would look like luck.</p>
+<p><b>4. Nothing was measured twice.</b> The gain comes from comparing like with like.</p>
+</div>
+<p>Good blocks are things that you expect to matter and that are known before the start: litters, fields, hospitals, age groups, days in the lab. A saying sums it up: <i>block what you can, randomize what you cannot.</i> Blocking does not take the place of <a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">random assignment</a>. Chance still works inside each block.</p>
+<p>Blocks look like the strata of a <a class="gl" href="../notes/sampling-methods.html" data-c="stratified-sample">stratified sample</a>, and the idea is the same. Strata are used to choose units. Blocks are used to assign treatments.</p>
+
+<h2 id="matched-pairs-and-crossover-designs">Matched pairs and crossover designs</h2>
+<p><b><span class="gl" tabindex="0" data-c="matched-pairs">Matched pairs</span></b> are blocks of two. The pair can be two similar units, such as twins or two plants from one cutting. Or it can be one unit measured under both conditions: two legs, two eyes, two days. You then work with one difference for each pair.</p>
+<p>In a <b><span class="gl" tabindex="0" data-c="crossover-design">crossover design</span></b> each person gets both treatments, one after the other. Chance decides which comes first, because people may be fresher or more practiced the second time. The first treatment also has to be gone before the second starts. What lingers is a <b><span class="gl" tabindex="0" data-c="carryover-effect">carryover effect</span></b>, and the break that is meant to prevent it is the washout period. So a crossover suits conditions that are steady and treatments that wear off. It does not suit surgery, vaccines or an illness that clears up by itself.</p>
+<p>Matching is also used in <a class="gl" href="../notes/observational-experimental.html" data-c="observational-study">observational studies</a>, to make two groups equal in age or sex. There it removes the <a class="gl" href="../notes/confounding-cause.html" data-c="confounding-variable">confounders</a> that you matched on, and no others.</p>
+
+<h2 id="factorial-designs-two-questions-at-once">Factorial designs: two questions at once</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="factorial-design">factorial design</span></b> combines each level of one factor with each level of another. Each cell of the grid is one <b><span class="gl" tabindex="0" data-c="treatment-combination">treatment combination</span></b>. A 2 × 3 design has 6 of them.</p>
+<figure id="fig-tadpoles"  class="bst-figure"><div class="bst-figimg" data-fig="tadpole-factorial-grid"><img src="../figures/tadpole-factorial-grid.svg" alt="A grid of six tanks. At 18 degrees the mean mass is 210, 260 and 300 milligrams with low, medium and high food. At 24 degrees it is 190, 300 and 390. Warmth changes the mass by minus 20, plus 40 and plus 90 milligrams." width="640" height="483" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Read down each column to see what warmth does. The answer depends on the food. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: plan and read a <a class="gl" href="../notes/binomial-probabilities.html" data-c="factorial-count">factorial</a> design.</b> Yeast is grown at 2 pH values and 4 sugar levels, with 3 cultures for each combination. How many cultures are needed? And at low sugar the lower pH changes growth from 40 to 34, at the highest sugar from 90 to 60. What does that show?</p>
+<p><b>1. Combinations:</b> <math class="bst-m"><semantics><mrow><mn>2</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2 \times 4 = 8</annotation></semantics></math>.</p>
+<p><b>2. Cultures:</b> <math class="bst-m"><semantics><mrow><mn>8</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">8 \times 3 = 24</annotation></semantics></math>.</p>
+<p><b>3. Effect of pH at low sugar:</b> <math class="bst-m"><semantics><mrow><mn>34</mn><mo>−</mo><mn>40</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">34 - 40 = -6</annotation></semantics></math>.</p>
+<p><b>4. Effect of pH at high sugar:</b> <math class="bst-m"><semantics><mrow><mn>60</mn><mo>−</mo><mn>90</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">60 - 90 = -30</annotation></semantics></math>.</p>
+<p><b>5. Reading:</b> a lower pH costs growth, and it costs much more when sugar is plentiful. "The effect of pH" is not one number here.</p>
+</div>
+<p>Two separate experiments would each hold the other factor at one level, and would miss this. The factorial design is thrifty as well, since each unit serves both questions. Its price is that the number of combinations grows fast. Three factors with 3 levels each already make 27.</p>
+
+<h2 id="which-design-when">Which design when?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Design</th><th>Use it when</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><th>Completely randomized</th><td>units are much alike</td><td>scatter if they are not</td></tr>
+<tr><th>Randomized blocks</th><td>you know what makes units differ</td><td>each block must hold all treatments</td></tr>
+<tr><th>Matched pairs, crossover</th><td>there are two treatments and a close match exists</td><td>order and carryover</td></tr>
+<tr><th>Factorial design</th><td>two or more factors may work together</td><td>the number of combinations</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Mixing up blocks and treatments.</b> You want to learn about treatments. You just want blocks out of the way.</li>
+<li><b>Forgetting the blocks in the analysis.</b> If you paired the units, analyze the differences. The chapters on tests show how.</li>
+<li><b>Adding levels.</b> Two temperatures and three foods make six combinations, not five.</li>
+<li><b>Giving the treatments in the same order to all.</b> Then order and treatment are confounded.</li>
+<li><b>Matching on the thing you want to study.</b> What you made equal can no longer differ.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:blocking-factorial-designs">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="randomization-replication.html"><span>&larr; Previous topic</span><b>Random assignment, replication and pseudoreplication</b></a><a class="tb-chapter-link next" href="cohort-case-control.html"><span>Next topic &rarr;</span><b>Cohort, case-control and cross-sectional studies</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/blocking-factorial-designs.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:blocking-factorial-designs">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

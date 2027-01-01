@@ -1,0 +1,669 @@
+{
+ "stimuli": {
+  "bacterial-cells-s1": {
+   "kind": "quantitative",
+   "title": "Mud on an old boot",
+   "text": "A museum finds dried mud on a boot that was put in storage in 1911. A lab mixes the mud with sterile water. It spreads one part on plates at once. It heats another part at 80 °C for 10 minutes first, which kills growing bacteria. The plates show how many living bacteria there were.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria that grew (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Colonies per gram of mud"
+    ],
+    "rows": [
+     [
+      "Not heated",
+      "40,000"
+     ],
+     [
+      "Heated at 80 °C",
+      "36,000"
+     ],
+     [
+      "Fresh garden soil, not heated",
+      "90,000,000"
+     ],
+     [
+      "Fresh garden soil, heated",
+      "1,800,000"
+     ]
+    ]
+   }
+  },
+  "bacterial-cells-s2": {
+   "kind": "quantitative",
+   "title": "Three strains and a trout",
+   "text": "Bacteria from the gills of trout are grown and tested. The lab stains them, mixes them with white blood cells of the fish, and counts how many stick to a gill cell.",
+   "invented": true,
+   "table": {
+    "caption": "Three strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Gram stain",
+     "Eaten by white blood cells in 1 hour (%)",
+     "Bacteria stuck to one gill cell"
+    ],
+    "rows": [
+     [
+      "P",
+      "pink",
+      "85",
+      "22"
+     ],
+     [
+      "Q",
+      "pink",
+      "12",
+      "20"
+     ],
+     [
+      "R",
+      "purple",
+      "80",
+      "1"
+     ]
+    ]
+   }
+  },
+  "bacterial-cells-s3": {
+   "kind": "quantitative",
+   "title": "A film in a pipe",
+   "text": "Bacteria of one species are treated with a disinfectant for 10 minutes. In one test they swim freely. In the other they form a biofilm on a piece of pipe.",
+   "invented": true,
+   "table": {
+    "caption": "Living cells (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Before",
+     "After 10 minutes"
+    ],
+    "rows": [
+     [
+      "Swimming",
+      "10,000,000",
+      "100"
+     ],
+     [
+      "In a biofilm",
+      "10,000,000",
+      "2,000,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-bacterial-cells-1",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bacteria in the old mud survived the heating?",
+   "stimulus": "bacterial-cells-s1",
+   "why": {
+    "correct": "$\\frac{36{,}000}{40{,}000} = 0.90$, or 90%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36000,
+      40000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4000,
+        40000
+       ]
+      },
+      "why": "That is the share that died."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-2",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "And in the fresh garden soil?",
+   "stimulus": "bacterial-cells-s1",
+   "why": {
+    "correct": "$\\frac{1{,}800{,}000}{90{,}000{,}000} = 0.02$, or 2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1800000.0,
+      90000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36000,
+        40000
+       ]
+      },
+      "why": "That is the old mud. Use the two rows for fresh soil."
+     },
+     {
+      "value": 0.02,
+      "why": "That is the fraction. Multiply by 100 for percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-3",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the difference between the two samples?",
+   "stimulus": "bacterial-cells-s1",
+   "options": [
+    "Bacteria in old mud have learned to live with heat",
+    "In the dry mud, mostly endospores were left",
+    "Old mud holds more bacteria than fresh soil",
+    "Dry mud shields growing cells from the heat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Heating is a simple way to count endospores: whatever grows afterward was one.",
+    "options": [
+     "A single cell does not learn, and no growth took place in dry mud.",
+     "Right: growing cells died long ago. Endospores survive drying, and heat as well.",
+     "It holds far fewer.",
+     "The mud was mixed with water before it was heated."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-4",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A colony from the heated mud is grown in rich broth and then heated in the same way at once. Now 99.9% of the cells die. Why?",
+   "stimulus": "bacterial-cells-s1",
+   "options": [
+    "The broth took away their genes for endospores",
+    "The colony came from another species that fell on the plate by chance",
+    "Heat works better in broth than in water",
+    "In the broth, endospores had become growing cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An endospore is a state of the cell. It is not a kind of offspring.",
+    "options": [
+     "Their genes are the same as before.",
+     "Nothing points to that, and it is not needed to explain the result.",
+     "Broth is mostly water.",
+     "Right: an endospore wakes up when conditions are good, and growing cells die at 80 °C."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-5",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which structure does strain Q most likely have that P and R lack?",
+   "stimulus": "bacterial-cells-s2",
+   "options": [
+    "A capsule",
+    "An outer membrane",
+    "Pili",
+    "A nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The odd result of Q is that it is rarely eaten.",
+    "options": [
+     "Right: its slippery sugar layer keeps white blood cells from getting a grip.",
+     "P is pink too, so it has one, and it was eaten.",
+     "P sticks to gill cells as well as Q does.",
+     "No bacterium has one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-6",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the simplest explanation for the last column?",
+   "stimulus": "bacterial-cells-s2",
+   "options": [
+    "R has no cell wall and slides off the gill cells",
+    "P and Q are larger than R",
+    "P and Q have pili that fit the gill cells",
+    "R was eaten by the gill cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sticking comes first in many infections. What cannot hold on is washed away.",
+    "options": [
+     "It is purple, so it has a thick wall.",
+     "The table says nothing about size.",
+     "Right: pili hold a bacterium to certain cells.",
+     "Gill cells do not eat bacteria. White blood cells do."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-7",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can you say about strain R from its color? Select all that apply.",
+   "stimulus": "bacterial-cells-s2",
+   "options": [
+    "It has an outer membrane",
+    "Its wall has a thick layer of peptidoglycan",
+    "It has no lipopolysaccharide",
+    "It causes no disease"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The color tells how the wall is built, and nothing about danger.",
+    "options": [
+     "Not right: that belongs to the pink, Gram-negative kind.",
+     "Right: the thick layer keeps the purple dye.",
+     "Right: that molecule sits in an outer membrane, which R lacks.",
+     "Not right: many bacteria that cause disease are Gram-positive."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-8",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the cells in the biofilm survived?",
+   "stimulus": "bacterial-cells-s3",
+   "why": {
+    "correct": "$\\frac{2{,}000{,}000}{10{,}000{,}000} = 0.2$, one cell in five."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2000000.0,
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        10000000.0
+       ]
+      },
+      "why": "That is the fraction of swimming cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-9",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more cells survived in the biofilm than among the swimming cells? Write the setup, then give the number.",
+   "stimulus": "bacterial-cells-s3",
+   "why": {
+    "correct": "Both tests started with the same number, so compare the survivors: $\\frac{2{,}000{,}000}{100} = 20{,}000$ times."
+   },
+   "setup": {
+    "answer": "2000000/100",
+    "mistakes": [
+     {
+      "expr": "10000000/100",
+      "why": "That compares the cells before and after for swimming cells."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2000000.0,
+       100
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-10",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All the cells have the same genes. What makes the difference?",
+   "stimulus": "bacterial-cells-s3",
+   "options": [
+    "Cells in a film have no cell wall that could be damaged",
+    "Swimming cells take the disinfectant along to the others",
+    "Resistant mutants had formed in the film",
+    "The slime slows the disinfectant on its way in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why biofilms on teeth are brushed off and not just rinsed.",
+    "options": [
+     "They have the same walls as before.",
+     "That would harm cells and not protect them.",
+     "A fifth of all cells in 10 minutes is far too many for new mutants.",
+     "Right, and many cells inside grow slowly, which helps too. Each cell alone is as weak as any other."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-11",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are most bacterial cell walls made of?",
+   "options": [
+    "Cellulose",
+    "Peptidoglycan",
+    "Chitin",
+    "Phospholipids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Your cells have no peptidoglycan, which makes it a good target for drugs.",
+    "options": [
+     "That is the wall material of plants.",
+     "Right: sugar chains tied together by short peptides.",
+     "That is found in fungi and in insects.",
+     "They make up membranes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-12",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One bacterium in warm rice divides every 30 minutes. Write the setup for the number of cells after 6 hours, if nothing slows them. Then give the number.",
+   "why": {
+    "correct": "Six hours hold $\\frac{6}{0.5} = 12$ divisions: $2^{12} = 4{,}096$."
+   },
+   "setup": {
+    "answer": "2^(6/0.5)",
+    "mistakes": [
+     {
+      "expr": "2^6",
+      "why": "That is one division per hour. There are two in each hour."
+     },
+     {
+      "expr": "2*(6/0.5)",
+      "why": "Each division doubles the number. Use a power of 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       2,
+       {
+        "fn": "div",
+        "args": [
+         6,
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-13",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do bacteria usually reproduce?",
+   "options": [
+    "By binary fission: copy the DNA, grow, split",
+    "By mitosis: line up the chromosomes and pull them apart",
+    "By meiosis: make cells with half of the DNA",
+    "By endospores: each one makes many new cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There is one parent, and the two cells are alike unless a mutation happens.",
+    "options": [
+     "Right: one cell becomes two with the same DNA.",
+     "Mitosis needs a spindle and belongs to eukaryotes.",
+     "Bacteria have no meiosis.",
+     "One cell makes one endospore, which becomes one cell again."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-14",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Penicillin stops the building of peptidoglycan. Which cells does it harm most?",
+   "options": [
+    "Bacteria that are resting as endospores",
+    "Bacteria that have already died",
+    "Bacteria that are growing and dividing",
+    "Human cells near the infection"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This also helps to explain why slow cells in a biofilm survive such drugs better.",
+    "options": [
+     "They build no wall while they rest.",
+     "Dead cells build nothing.",
+     "Right: they must build new wall. The gaps let the cell burst as water flows in.",
+     "Human cells have no peptidoglycan."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-15",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bacterial flagellum and the flagellum of a sperm cell are both used to swim. What is a real difference?",
+   "options": [
+    "The bacterial one is made of DNA",
+    "The bacterial one turns like a propeller",
+    "The bacterial one is much larger",
+    "The bacterial one is covered by the plasma membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They share a name and a job. They evolved separately.",
+    "options": [
+     "It is made of protein.",
+     "Right: a motor in the membrane spins it. The tail of a sperm cell bends from side to side.",
+     "It is far thinner, about 20 nm across.",
+     "That holds for the flagellum of the sperm cell."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-16",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about endospores are right? Select all that apply.",
+   "options": [
+    "An endospore can survive boiling water for some time",
+    "Making endospores is how these bacteria multiply",
+    "Most bacteria can make endospores",
+    "An endospore has an active metabolism"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Endospores are for waiting.",
+    "options": [
+     "Right: this is why canned food is heated above 100 °C under pressure.",
+     "Not right: one cell makes one endospore.",
+     "Not right: a few groups can, such as <i>Bacillus</i> and <i>Clostridium</i>.",
+     "Not right: it is nearly at rest and holds little water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-17",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Name the shapes.",
+   "why": {
+    "correct": "<i>Staphylococcus</i>: a cluster of round cells."
+   },
+   "specific": {
+    "frame": "Round cells are ___. Rod-shaped cells are ___. Round cells in clusters like grapes have names that begin with ___.",
+    "slots": {
+     "a": {
+      "label": "Round",
+      "options": [
+       "cocci",
+       "bacilli",
+       "spirilla"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the rods.",
+       "2": "Those are coiled."
+      }
+     },
+     "b": {
+      "label": "Rods",
+      "options": [
+       "bacilli",
+       "cocci"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are round."
+      }
+     },
+     "c": {
+      "label": "In clusters",
+      "options": [
+       "staphylo-",
+       "strepto-"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That means chains, as in <i>Streptococcus</i>."
+      }
+     }
+    },
+    "model": "Round cells are cocci and rods are bacilli. Clusters of round cells have names with staphylo-, and chains have names with strepto-."
+   }
+  },
+  {
+   "id": "gbi-bacterial-cells-18",
+   "unit": "viruses-prokaryotes",
+   "topic": "bacterial-cells",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bacterium swims straight for a while, tumbles, and sets off in a new direction. Near sugar, its straight runs toward the sugar get longer. What is the result?",
+   "options": [
+    "It stops as soon as it senses sugar",
+    "It swims in one straight line to the source",
+    "It drifts toward the sugar, though each turn is random",
+    "It moves away, because longer runs carry it past"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is chemotaxis. Changing the length of the runs is enough to steer.",
+    "options": [
+     "It keeps moving, with fewer turns on the way up.",
+     "It still tumbles into random directions.",
+     "Right: longer runs in the good direction add up.",
+     "Runs that lead away stay short."
+    ]
+   }
+  }
+ ]
+}

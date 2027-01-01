@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistic regression — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A mountain guide asks 240 hikers about the last night: how high did you sleep, and did you wake up with a headache?">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/logistic-regression-idea.html">
+<meta property="og:title" content="Logistic regression — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A mountain guide asks 240 hikers about the last night: how high did you sleep, and did you wake up with a headache?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/logistic-regression-idea.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/logistic-regression-idea.html#reading",
+      "name": "Logistic regression",
+      "url": "https://levlprep.com/biostatistics/notes/logistic-regression-idea.html",
+      "description": "A mountain guide asks 240 hikers about the last night: how high did you sleep, and did you wake up with a headache?",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "logistic regression explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Models with several variables",
+          "item": "https://levlprep.com/biostatistics/chapters/many-variables.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Logistic regression: notes",
+          "item": "https://levlprep.com/biostatistics/notes/logistic-regression-idea.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="logistic-regression-idea" data-unit="many-variables">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/many-variables.html">Models with several variables</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Logistic regression: notes</span></nav>
+<p class="issue">Chapter 16 <i></i> Topic 16.6</p>
+<h1 class="deck bk-title" id="r3Title">Logistic <span>regression</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=logistic-regression-idea">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/logistic-regression-idea.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="logistic-regression-idea">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 16 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/linear-regression.html"><span class="bk-toc-n">15</span>Linear regression</a>
+    <a class="bk-toc-chap" href="../chapters/many-variables.html"><span class="bk-toc-chap-n">16</span><span><b>Models with several variables</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="many-variables"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="multiple-regression"><a href="multiple-regression.html"><span class="bk-toc-n">16.1</span>Multiple regression</a></li><li data-toc-t="categories-ancova"><a href="categories-ancova.html"><span class="bk-toc-n">16.2</span>Categories in regression and ANCOVA</a></li><li data-toc-t="adjusting-confounders"><a href="adjusting-confounders.html"><span class="bk-toc-n">16.3</span>Adjusting for confounders and effect modification</a></li><li data-toc-t="maximum-likelihood"><a href="maximum-likelihood.html"><span class="bk-toc-n">16.4</span>Likelihood, likelihood ratio tests and the G-test</a></li><li data-toc-t="choosing-a-model"><a href="choosing-a-model.html"><span class="bk-toc-n">16.5</span>Collinearity, overfitting and choosing a model</a></li><li class="current" data-toc-t="logistic-regression-idea"><a href="#main" aria-current="page"><span class="bk-toc-n">16.6</span>Logistic regression</a><div class="bk-toc-onpage"><p>On this page</p><a href="#why-a-straight-line-fails">Why a straight line fails</a><a href="#the-trick-change-the-scale">The trick: change the scale</a><a href="#what-the-slope-says-and-what">What the slope says, and what it does not</a><a href="#how-it-is-fitted-and-tested">How it is fitted and tested</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="logistic-odds-ratios"><a href="logistic-odds-ratios.html"><span class="bk-toc-n">16.7</span>Odds ratios from logistic regression</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/survival-analysis.html"><span class="bk-toc-n">17</span>Survival analysis</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A mountain guide asks 240 hikers about the last night: how high did you sleep, and did you wake up with a headache? (The data are invented.) At 2 km, 3 of 32 had a headache. At 5 km, 30 of 32 did. The response is not a number on a scale. It is yes or no, a <b><span class="gl" tabindex="0" data-c="binary-response">binary response</span></b>.</p>
+
+<h2 id="why-a-straight-line-fails">Why a straight line fails</h2>
+<p>Code a headache as 1 and no headache as 0. You can fit a <a class="gl" href="../notes/least-squares-line.html" data-c="least-squares-regression-line">least squares line</a>, and here it is <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.49</mn><mo>+</mo><mn>0.27</mn><mo>×</mo><mtext>altitude</mtext></mrow><annotation encoding="application/x-tex">-0.49 + 0.27 \times \text{altitude}</annotation></semantics></math>. At 1.5 km it predicts −0.09, a chance below zero. At 6 km it predicts 1.13. A <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> cannot do that. It should level off at both ends.</p>
+<figure id="fig-headache"  class="bst-figure"><div class="bst-figimg" data-fig="logistic-headache-curve"><img src="../figures/logistic-headache-curve.svg" alt="Dots show the share of hikers with a headache at eight altitudes from 1.5 to 5 kilometers, rising from 0 to 0.94. An S-shaped logistic curve follows them and stays between 0 and 1. A dashed straight line falls below 0 on the left. Dotted lines mark a probability of 0.5 at 3.76 kilometers." width="640" height="493" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Each dot is the share of hikers with a headache at one altitude. The dotted lines show where the curve reaches 0.5. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="the-trick-change-the-scale">The trick: change the scale</h2>
+<p>A probability <i>p</i> lies between 0 and 1. The <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds">odds</a>, <math class="bst-m"><semantics><mrow><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{p}{1 - p}</annotation></semantics></math>, run from 0 upward without a limit. The logarithm of the odds, called the <b><span class="gl" tabindex="0" data-c="log-odds">log odds</span></b> or logit, runs in both directions without a limit. On that scale there is room for a straight line:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln\left(\frac{p}{1 - p}\right) = b_0 + b_1 x</annotation></semantics></math></p>
+<p>This is <b><span class="gl" tabindex="0" data-c="logistic-regression">logistic regression</span></b>. The logarithm is the natural one.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Probability</th><th>0.05</th><th>0.20</th><th>0.50</th><th>0.80</th><th>0.95</th></tr></thead>
+<tbody>
+<tr><th>Odds</th><td>0.053</td><td>0.25</td><td>1</td><td>4</td><td>19</td></tr>
+<tr><th>Log odds</th><td>−2.94</td><td>−1.39</td><td>0</td><td>1.39</td><td>2.94</td></tr>
+</tbody>
+</table></div>
+<p>To get back to a probability, undo the steps: raise e to the log odds, then divide by 1 + odds. In one formula,</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{1}{1 + e^{-(b_0 + b_1 x)}}</annotation></semantics></math></p>
+<p>A straight line for the log odds becomes an S-shaped <b><span class="gl" tabindex="0" data-c="logistic-curve">logistic curve</span></b> for the probability. For the hikers the program finds log odds = −6.02 + 1.60 × altitude.</p>
+<div class="worked">
+<p><b>Worked problem: a night at 3 km.</b> What is the predicted chance of a headache?</p>
+<p><b>1. Line.</b> <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6.02</mn><mo>+</mo><mn>1.60</mn><mo>×</mo><mn>3</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.22</mn></mrow><annotation encoding="application/x-tex">-6.02 + 1.60 \times 3 = -1.22</annotation></semantics></math>. This is negative, so expect less than 0.5.</p>
+<p><b>2. Odds.</b> <math class="bst-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.22</mn></mrow></msup><mo>=</mo><mn>0.295</mn></mrow><annotation encoding="application/x-tex">e^{-1.22} = 0.295</annotation></semantics></math>.</p>
+<p><b>3. Probability.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>0.295</mn><mrow><mn>1</mn><mo>+</mo><mn>0.295</mn></mrow></mfrac><mo>=</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">\frac{0.295}{1 + 0.295} = 0.23</annotation></semantics></math>.</p>
+<p><b>4. Compare.</b> In the <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>, 5 of 28 hikers at 3 km had a headache, or 0.18. The curve uses all 240 hikers, so it need not hit each dot.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: the halfway point.</b> At what altitude is the chance 0.5?</p>
+<p><b>1. Log odds.</b> A probability of 0.5 means odds of 1 and log odds of 0.</p>
+<p><b>2. Solve.</b> <math class="bst-m"><semantics><mrow><mn>0</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6.02</mn><mo>+</mo><mn>1.60</mn><mo>×</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">0 = -6.02 + 1.60 \times x</annotation></semantics></math>, so <math class="bst-m"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mn>6.02</mn><mn>1.60</mn></mfrac><mo>=</mo><mn>3.76</mn></mrow><annotation encoding="application/x-tex">x = \frac{6.02}{1.60} = 3.76</annotation></semantics></math> km.</p>
+<p><b>3. In general.</b> The halfway point is <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><msub><mi>b</mi><mn>0</mn></msub><msub><mi>b</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">-\frac{b_0}{b_1}</annotation></semantics></math>. If <i>x</i> is a dose and the response is death, it is the <b><span class="gl" tabindex="0" data-c="median-effective-dose">LD50</span></b>, the dose that is expected to kill half. For a wanted effect, such as sleep, it is the <b>ED50</b>. Some labs fit a very similar curve called probit.</p>
+</div>
+
+<h2 id="what-the-slope-says-and-what">What the slope says, and what it does not</h2>
+<p>One more kilometer adds 1.60 to the log odds, wherever you start. It does not add the same amount to the probability. From 1 to 2 km the chance rises from 0.01 to 0.06. From 3 to 4 km it rises from 0.23 to 0.59. The curve is steepest at 0.5 and flat at the ends. The sign of the slope tells you the direction. The next topic turns the slope into an <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds-ratio">odds ratio</a>, which is easier to report.</p>
+
+<h2 id="how-it-is-fitted-and-tested">How it is fitted and tested</h2>
+<p>There is no straight line of points to measure squares from, since each hiker is a 0 or a 1. The program uses <a class="gl" href="../notes/maximum-likelihood.html" data-c="maximum-likelihood-estimate">maximum likelihood</a>: it tries coefficients until the observed pattern of yes and no is as probable as possible.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Linear regression</th><th>Logistic regression</th></tr></thead>
+<tbody>
+<tr><th>Response</th><td>a number</td><td>yes or no</td></tr>
+<tr><th>The line describes</th><td>the mean response</td><td>the log odds of yes</td></tr>
+<tr><th>Fitted by</th><td>least squares</td><td>maximum likelihood</td></tr>
+<tr><th>Test of a slope</th><td>t</td><td>z, or a <a class="gl" href="../notes/maximum-likelihood.html" data-c="likelihood-ratio-test">likelihood ratio test</a></td></tr>
+<tr><th>Scatter</th><td>normal, equal spread</td><td>binomial, set by <i>p</i></td></tr>
+</tbody>
+</table></div>
+<p>For altitude, the slope is 1.60 with a <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a> of 0.203, so <math class="bst-m"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mn>1.60</mn><mn>0.203</mn></mfrac><mo>=</mo><mn>7.9</mn></mrow><annotation encoding="application/x-tex">z = \frac{1.60}{0.203} = 7.9</annotation></semantics></math> and p is below 0.001. Some programs print <math class="bst-m"><semantics><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z^2</annotation></semantics></math> in place of <i>z</i>, with the same <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a>.</p>
+<p>The conditions: independent units, one yes or no for each, and log odds that follow a straight line in <i>x</i>. Look at the last one by grouping the data, as in the figure. You also need enough cases of <i>both</i> results. With 300 patients and 4 infections, the sample is small in the way that counts.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Stopping at the log odds.</b> A prediction of −1.22 is not a probability. Convert it.</li>
+<li><b>Reading the slope as a change in probability.</b></li>
+<li><b>Using a logarithm to base 10.</b> The formulas use the natural logarithm, <i>ln</i>.</li>
+<li><b>Not checking which result is coded 1.</b> If the program models "no headache", all the signs turn around.</li>
+<li><b>Predicting far outside the data.</b> The curve will always give a number between 0 and 1. That does not make it right.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:logistic-regression-idea">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="choosing-a-model.html"><span>&larr; Previous topic</span><b>Collinearity, overfitting and choosing a model</b></a><a class="tb-chapter-link next" href="logistic-odds-ratios.html"><span>Next topic &rarr;</span><b>Odds ratios from logistic regression</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/logistic-regression-idea.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:logistic-regression-idea">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

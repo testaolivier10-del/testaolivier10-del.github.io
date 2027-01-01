@@ -1,0 +1,72 @@
+{
+ "topic": "gas-diffusion-lung",
+ "hook": "A red blood cell rushes through a lung capillary in less than a second. It needs only a third of that time to fill up with oxygen. The other two thirds are there for the day you have to run.",
+ "prereq": [
+  {
+   "q": "In Fick's law, what happens to the rate of diffusion when the barrier gets twice as thick?",
+   "options": [
+    "It is cut in half",
+    "It doubles",
+    "It falls to a quarter"
+   ],
+   "correct": 0,
+   "why": "Thickness is below the line: rate = permeability terms × area × difference/thickness.",
+   "review": "diffusion-ficks-law"
+  },
+  {
+   "q": "Which value sets the direction in which oxygen diffuses?",
+   "options": [
+    "The difference in partial pressure",
+    "The difference in total oxygen content",
+    "The difference in total pressure"
+   ],
+   "correct": 0,
+   "why": "Bound oxygen makes no pressure, so content does not decide.",
+   "review": "gas-laws-partial-pressure"
+  }
+ ],
+ "figure": {
+  "figure": "gas-diffusion-lung-transit",
+  "caption": "Where a curve meets the dashed line at the top, that gas has come to equilibrium."
+ },
+ "chain": [
+  {
+   "cause": "Blood arrives with a P<sub>O2</sub> of 40 mmHg",
+   "effect": "oxygen diffuses in from alveoli at 100"
+  },
+  {
+   "cause": "Within about 0.25 s the pressures are equal",
+   "effect": "net diffusion stops, with 0.5 s to spare"
+  },
+  {
+   "cause": "More blood flows",
+   "effect": "more oxygen is taken up: perfusion-limited"
+  },
+  {
+   "cause": "The wall is thick or the time is short",
+   "effect": "blood leaves before equilibrium: diffusion-limited"
+  }
+ ],
+ "ideas": [
+  "Rate = area × solubility and speed of the gas × ΔP/thickness.",
+  "Transit time is about 0.75 s at rest. Oxygen needs about 0.25 s.",
+  "<b>Perfusion-limited:</b> oxygen in healthy lungs, CO<sub>2</sub>, nitrous oxide. <b>Diffusion-limited:</b> carbon monoxide.",
+  "A thick membrane shows first in exercise, and in oxygen before CO<sub>2</sub>.",
+  "DLCO = carbon monoxide taken up/its alveolar pressure."
+ ],
+ "misconception": {
+  "wrong": "Faster blood flow always means less oxygen on each red cell.",
+  "right": "With 0.75 s on hand and 0.25 s needed, healthy lungs can cut the time a lot before any cell leaves short of oxygen."
+ },
+ "check": [
+  "hph-gas-diffusion-lung-1",
+  "hph-gas-diffusion-lung-2",
+  "hph-gas-diffusion-lung-3",
+  "hph-gas-diffusion-lung-5",
+  "hph-gas-diffusion-lung-8",
+  "hph-gas-diffusion-lung-9",
+  "hph-gas-diffusion-lung-11",
+  "hph-gas-diffusion-lung-15"
+ ],
+ "summary": "Oxygen and CO<sub>2</sub> cross a wall about half a micrometer thick, each down its own partial pressure. In healthy lungs oxygen comes to equilibrium in a third of the transit time, so blood flow sets how much is taken up. Less area, a thicker wall, a smaller driving pressure or a very short transit time can make diffusion the limit."
+}

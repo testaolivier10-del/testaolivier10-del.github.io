@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "plant-hormones-tropisms-s1": {
+   "kind": "quantitative",
+   "title": "How much auxin is in the gel?",
+   "text": "Grass seedlings lose their tips. A small gel block with a known amount of auxin is set on one side of each stump. After 2 hours in the dark, the bend is measured. The picture shows the method.",
+   "invented": true,
+   "table": {
+    "caption": "Bend of the stumps (invented data for practice)",
+    "cols": [
+     "Auxin in the gel (mg per liter)",
+     "Mean bend (degrees)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0.05",
+      "6"
+     ],
+     [
+      "0.10",
+      "12"
+     ],
+     [
+      "0.15",
+      "18"
+     ],
+     [
+      "0.25",
+      "20"
+     ],
+     [
+      "0.35",
+      "19"
+     ]
+    ]
+   },
+   "figure": "plant-hormones-tropisms-gel"
+  },
+  "plant-hormones-tropisms-s2": {
+   "kind": "quantitative",
+   "title": "A seedling lies on its side",
+   "text": "The seedling in the picture was laid flat two hours ago. The table gives the auxin in the upper and lower half of shoot and root, and how fast the cells there lengthen.",
+   "invented": true,
+   "table": {
+    "caption": "Auxin and growth after two hours (invented data for practice)",
+    "cols": [
+     "Part",
+     "Auxin (relative)",
+     "Growth (mm per hour)"
+    ],
+    "rows": [
+     [
+      "Shoot, upper half",
+      "1.0",
+      "0.5"
+     ],
+     [
+      "Shoot, lower half",
+      "2.0",
+      "1.5"
+     ],
+     [
+      "Root, upper half",
+      "1.0",
+      "0.9"
+     ],
+     [
+      "Root, lower half",
+      "2.0",
+      "0.3"
+     ]
+    ]
+   },
+   "figure": "plant-hormones-tropisms-gravity"
+  },
+  "plant-hormones-tropisms-s3": {
+   "kind": "quantitative",
+   "title": "Pinching basil",
+   "text": "A gardener treats basil plants in five ways. After two weeks she measures the side shoots.",
+   "invented": true,
+   "table": {
+    "caption": "Side shoots after two weeks (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Length of side shoots (cm)"
+    ],
+    "rows": [
+     [
+      "Nothing done",
+      "1.2"
+     ],
+     [
+      "Shoot tip cut off",
+      "9.6"
+     ],
+     [
+      "Tip cut off, plain paste on the cut",
+      "9.5"
+     ],
+     [
+      "Tip cut off, paste with auxin on the cut",
+      "1.6"
+     ],
+     [
+      "Tip left on, cytokinin on the side buds",
+      "6.4"
+     ]
+    ]
+   }
+  },
+  "plant-hormones-tropisms-s4": {
+   "kind": "quantitative",
+   "title": "Two dwarfs",
+   "text": "Two dwarf mutants of barley and a normal line are sprayed with gibberellin or with plain water.",
+   "invented": true,
+   "table": {
+    "caption": "Height at eight weeks (invented data for practice)",
+    "cols": [
+     "Line",
+     "Height with water (cm)",
+     "Height with gibberellin (cm)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "82",
+      "85"
+     ],
+     [
+      "Dwarf P",
+      "34",
+      "81"
+     ],
+     [
+      "Dwarf Q",
+      "33",
+      "34"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-plant-hormones-tropisms-1",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The block sits on the right side of the stump. To which side does the stump bend, and why?",
+   "stimulus": "plant-hormones-tropisms-s1",
+   "options": [
+    "To the left, since the right side grows more",
+    "To the right, since the gel pulls the stump down",
+    "To the right, since shoots grow toward auxin",
+    "To the left, since auxin kills the cells on the right"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When one side gets longer, the shoot curves away from it.",
+    "options": [
+     "Right: auxin flows down on the right and lengthens the cells there.",
+     "The block is tiny. A block without auxin gives no bend at all.",
+     "The shoot does not grow toward anything here. One side becomes longer than the other.",
+     "Then the right side would be shorter, and the bend would be to the right."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-2",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tips of a wild oat stand on a gel for 3 hours. A block of this gel gives a bend of 9 degrees. How much auxin does it hold, in mg per liter?",
+   "stimulus": "plant-hormones-tropisms-s1",
+   "why": {
+    "correct": "Up to 0.15 the bend rises evenly, 12 degrees for 0.10 mg per liter. So 9 degrees means $9 \\times \\frac{0.10}{12} = 0.075$ mg per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      {
+       "fn": "div",
+       "args": [
+        0.1,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by degrees per mg. Divide the bend by 120 degrees per mg per liter."
+     },
+     {
+      "value": 0.15,
+      "why": "That amount gives 18 degrees, twice as much as was seen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-3",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a bend of 20 degrees no good for telling how much auxin a gel holds?",
+   "stimulus": "plant-hormones-tropisms-s1",
+   "options": [
+    "A bend of 20 degrees is too small to measure",
+    "Auxin starts to break down at that point",
+    "The stump has used up its own auxin by then",
+    "Several amounts give this same bend"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test is useful where the response still climbs. To measure more, thin the sample.",
+    "options": [
+     "A bend of 6 degrees could be measured too.",
+     "The table does not show this, and the bend stays large.",
+     "The bend depends on what flows in from the gel.",
+     "Right: above 0.15 the curve is flat, so 0.25 and 0.35 look alike."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-4",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row with 0 mg per liter show?",
+   "stimulus": "plant-hormones-tropisms-s1",
+   "options": [
+    "Stumps without a gel do not bend",
+    "Seedlings in the dark do not make auxin",
+    "The block itself does not cause a bend",
+    "Auxin works at any concentration"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A block without the hormone is the control group.",
+    "options": [
+     "These stumps did carry a gel, just without auxin.",
+     "The tips were cut off. The row says nothing about what tips make.",
+     "Right: it is the control for weight, touch and wetness of the block.",
+     "Zero auxin gave zero bend."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-5",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the extra auxin in the lower half do?",
+   "stimulus": "plant-hormones-tropisms-s2",
+   "options": [
+    "It speeds up growth in shoot and root",
+    "It speeds up the shoot and slows the root",
+    "It slows growth in shoot and root",
+    "It affects the shoot, and the root gives no response"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So the shoot curves up and the root curves down.",
+    "options": [
+     "In the root, the lower half grows more slowly: 0.3 against 0.9.",
+     "Right: the same signal has opposite effects in the two organs.",
+     "In the shoot, the lower half grows three times as fast.",
+     "The halves of the root grow at very different rates."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-6",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as fast do the cells on the lower side of the shoot lengthen as those on the upper side?",
+   "stimulus": "plant-hormones-tropisms-s2",
+   "why": {
+    "correct": "$\\frac{1.5}{0.5} = 3$ times as fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the difference in mm per hour. “Times as fast” asks for a ratio."
+     },
+     {
+      "value": 2,
+      "why": "That is the ratio of the auxin. Use the growth column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-7",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At these rates, how many mm longer is the upper side of the root than the lower side after 3 more hours?",
+   "stimulus": "plant-hormones-tropisms-s2",
+   "why": {
+    "correct": "The upper side gains $0.9 - 0.3 = 0.6$ mm on the lower side each hour: $0.6 \\times 3 = 1.8$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.9,
+        0.3
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the gain in one hour. Multiply by 3 hours."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.9,
+        3
+       ]
+      },
+      "why": "That is the growth of the upper side alone. Take away what the lower side grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-8",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a mutant, the cells of the root cap have no heavy starch grains. The seedling is laid on its side. What do you expect of its root?",
+   "stimulus": "plant-hormones-tropisms-s2",
+   "options": [
+    "It curves down faster than usual",
+    "It curves up, like a shoot",
+    "It stops growing until it is set upright",
+    "It keeps growing sideways, with little or no curve"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sense first, then signal, then growth. Break the first link, and the rest does not follow.",
+    "options": [
+     "The grains settle on the lower side and signal where down is. Losing them does not help.",
+     "That would need auxin on the lower side to speed up its growth.",
+     "Growth does not depend on knowing which way is down.",
+     "Right: the root cannot sense its new position, so auxin is not shifted."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-9",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two rows show most clearly that auxin can take the place of the tip?",
+   "stimulus": "plant-hormones-tropisms-s3",
+   "options": [
+    "Nothing done, and tip cut off",
+    "Tip cut off, and plain paste",
+    "Plain paste, and paste with auxin",
+    "Nothing done, and cytokinin on the buds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the pair in which one thing changes.",
+    "options": [
+     "They show that the tip matters. They do not show which substance does it.",
+     "They show that the paste alone has no effect.",
+     "Right: they differ in auxin alone, 9.5 cm against 1.6 cm.",
+     "They show the effect of cytokinin."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-10",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you conclude from the whole table? Select all that apply.",
+   "stimulus": "plant-hormones-tropisms-s3",
+   "options": [
+    "Basil grows taller when it is pinched",
+    "The tip holds the side buds back",
+    "Cytokinin works against the effect of the tip",
+    "Side buds are free of auxin"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The tip sends auxin down, cytokinin comes up from the roots, and the balance decides.",
+    "options": [
+     "Not right: height was not measured, and the main shoot has lost its tip.",
+     "Right: without it they grew 8 times as long.",
+     "Right: the side buds grew although the tip was there.",
+     "Not right: nobody measured what the buds contain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-11",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long were the side shoots after cutting off the tip as with nothing done?",
+   "stimulus": "plant-hormones-tropisms-s3",
+   "why": {
+    "correct": "$\\frac{9.6}{1.2} = 8$ times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.6,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8.4,
+      "why": "That is the difference in cm. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-12",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely defect in dwarf P?",
+   "stimulus": "plant-hormones-tropisms-s4",
+   "options": [
+    "Its cells do not respond to gibberellin",
+    "It makes too little gibberellin",
+    "Its stem cells have lost the ability to lengthen",
+    "It makes too much gibberellin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If adding the signal repairs it, the signal was missing.",
+    "options": [
+     "Then spraying would not help. It gained 47 cm.",
+     "Right: when the hormone is supplied, the plant reaches normal height.",
+     "They lengthened as soon as the spray came.",
+     "Too much should make a plant tall and thin."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-13",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You can examine one molecule of dwarf Q to find its defect. Which one would you look at first?",
+   "stimulus": "plant-hormones-tropisms-s4",
+   "options": [
+    "The receptor for gibberellin",
+    "The enzymes that make gibberellin",
+    "Chlorophyll",
+    "The enzymes that take gibberellin apart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No response to added hormone points to the receptor or the pathway behind it.",
+    "options": [
+     "Right: Q does not respond to the hormone, so a step after the hormone is broken.",
+     "If they were broken, the spray would have helped.",
+     "The plants are short, not pale.",
+     "A broken one would leave more hormone, not a dwarf."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-14",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the height of a sprayed normal plant does a sprayed dwarf P reach?",
+   "stimulus": "plant-hormones-tropisms-s4",
+   "why": {
+    "correct": "$\\frac{81}{85} = 0.95$, or 95%. The spray closes almost the whole gap."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      81,
+      85
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        34,
+        82
+       ]
+      },
+      "why": "That compares the plants that got water. Use the gibberellin column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-15",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A corn mutant makes no abscisic acid. What do you expect to see? Select all that apply.",
+   "options": [
+    "Kernels that sprout while they are still on the ear",
+    "Plants that stay very short",
+    "Roots that grow upward",
+    "Leaves that wilt quickly on a dry day"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "ABA holds seeds back and saves water. Without it, both jobs are left undone.",
+    "options": [
+     "Right: without ABA the seeds do not become dormant.",
+     "Not right: that would fit a lack of gibberellin.",
+     "Not right: gravitropism depends on auxin.",
+     "Right: the stomata do not get the signal to close."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-16",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Hard avocados soften faster in a closed paper bag with a ripe banana. Why?",
+   "options": [
+    "The bag keeps out light, and light stops ripening",
+    "The banana gives off heat",
+    "Auxin moves from the banana to the avocados",
+    "The bag traps ethylene from the banana"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ripening fruit gives off more ethylene, and that ripens its neighbors.",
+    "options": [
+     "Light is not what decides. The banana is.",
+     "The warming is far too small to matter.",
+     "Auxin does not travel through the air.",
+     "Right: ethylene is a gas, and it starts ripening in the avocados."
+    ]
+   }
+  },
+  {
+   "id": "gbi-plant-hormones-tropisms-17",
+   "unit": "plant-reproduction-responses",
+   "topic": "plant-hormones-tropisms",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each hormone with its job.",
+   "why": {
+    "correct": "Most processes depend on the balance of several hormones."
+   },
+   "specific": {
+    "frame": "In a drought, ___ closes the stomata. In a sprouting grain, ___ starts the breakdown of starch. In a tissue culture, auxin together with ___ makes cells divide.",
+    "slots": {
+     "a": {
+      "label": "Drought",
+      "options": [
+       "abscisic acid",
+       "gibberellin",
+       "ethylene"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gibberellin promotes growth and germination.",
+       "2": "Ethylene is best known for ripening."
+      }
+     },
+     "b": {
+      "label": "Grain",
+      "options": [
+       "gibberellin",
+       "abscisic acid",
+       "auxin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It keeps seeds dormant, so it does the opposite.",
+       "2": "Auxin lengthens shoot cells. The signal in the grain is another one."
+      }
+     },
+     "c": {
+      "label": "Division",
+      "options": [
+       "cytokinin",
+       "ethylene",
+       "abscisic acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ethylene does not drive division.",
+       "2": "It slows growth."
+      }
+     }
+    },
+    "model": "Abscisic acid closes stomata, gibberellin starts starch breakdown, and cytokinin with auxin makes cells divide."
+   }
+  }
+ ]
+}

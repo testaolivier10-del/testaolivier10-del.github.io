@@ -1,0 +1,71 @@
+{
+ "topic": "probability-chi-square",
+ "hook": "A class expects 100 green seedlings out of 400 and counts 82. Is the theory wrong, or was it just luck? Guessing will not settle it. A short calculation will.",
+ "prereq": [
+  {
+   "q": "What phenotype ratio do you expect from <i>Pp</i> × <i>Pp</i> with full dominance?",
+   "options": [
+    "3:1",
+    "1:1",
+    "9:3:3:1"
+   ],
+   "correct": 0,
+   "why": "One quarter of the offspring are <i>pp</i>.",
+   "review": "mendel-segregation"
+  },
+  {
+   "q": "How do you find the share of <i>aabb</i> offspring from <i>AaBb</i> × <i>AaBb</i>?",
+   "options": [
+    "Multiply 1/4 by 1/4",
+    "Add 1/4 and 1/4",
+    "Multiply 3/4 by 3/4"
+   ],
+   "correct": 0,
+   "why": "Both genes must be homozygous recessive, so multiply.",
+   "review": "dihybrid-independent-assortment"
+  }
+ ],
+ "figure": {
+  "figure": "probability-chi-square-spread",
+  "caption": "If 3:1 is true, the count lands in the red about 5 or 6 times in 100. Batch 1 did."
+ },
+ "chain": [
+  {
+   "cause": "A ratio gives the chance for each offspring",
+   "effect": "multiply by the total to get expected counts"
+  },
+  {
+   "cause": "Chance makes real counts differ",
+   "effect": "every experiment has gaps"
+  },
+  {
+   "cause": "Square each gap, divide by the expected count and add",
+   "effect": "one number, chi-square, measures the misfit"
+  },
+  {
+   "cause": "Compare it with the critical value",
+   "effect": "above it, reject the ratio; below it, fail to reject"
+  }
+ ],
+ "ideas": [
+  "“Both” means multiply. “Either” means add, if the two cannot happen together.",
+  "At least one = 1 − none.",
+  "Chi-square = sum of (observed − expected)<sup>2</sup> / expected, with counts.",
+  "Degrees of freedom = classes − 1. Critical values at 5%: 3.84, 5.99, 7.81 for 1, 2, 3."
+ ],
+ "misconception": {
+  "wrong": "A chi-square below the critical value proves that the ratio is right.",
+  "right": "It shows that the data do not conflict with the ratio. Another ratio might fit as well."
+ },
+ "check": [
+  "gbi-probability-chi-square-1",
+  "gbi-probability-chi-square-2",
+  "gbi-probability-chi-square-3",
+  "gbi-probability-chi-square-6",
+  "gbi-probability-chi-square-7",
+  "gbi-probability-chi-square-8",
+  "gbi-probability-chi-square-13",
+  "gbi-probability-chi-square-16"
+ ],
+ "summary": "Use the product rule when two things must both happen and the sum rule when either of two exclusive things will do. To test a ratio, turn it into expected counts, work out chi-square, and compare it with the critical value for classes minus 1 degrees of freedom. Above it you reject the ratio. Below it you fail to reject, which is not the same as proof."
+}

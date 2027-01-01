@@ -1,0 +1,206 @@
+{
+ "id": "frq-senses-hair-cell-battery",
+ "type": "problem",
+ "points": 9,
+ "title": "A hair cell loses its battery",
+ "units": [
+  "sensory-physiology"
+ ],
+ "topics": [
+  "hearing",
+  "sensory-receptors-coding"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Before and after a pump blocker",
+  "invented": true,
+  "text": "A drug blocks the pumps in the wall of the cochlea that keep the endolymph positive. It does not touch the hair cells themselves. Voltages are relative to perilymph. The same tone is played both times.",
+  "table": {
+   "caption": "One inner hair cell (invented data for practice)",
+   "cols": [
+    "",
+    "Before",
+    "After"
+   ],
+   "rows": [
+    [
+     "Voltage of the endolymph (mV)",
+     "+80",
+     "+5"
+    ],
+    [
+     "K<sup>+</sup> in the endolymph (mM)",
+     "150",
+     "150"
+    ],
+    [
+     "K<sup>+</sup> in the hair cell (mM)",
+     "140",
+     "140"
+    ],
+    [
+     "Hair cell at rest (mV)",
+     "−55",
+     "−60"
+    ],
+    [
+     "Change of voltage during the tone (mV)",
+     "14",
+     "6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the voltage across the tips of the stereocilia (inside minus endolymph) before and after the drug.",
+   "rubric": [
+    {
+     "point": "Before: −55 − 80 = −135 mV.",
+     "accept": [
+      "−135"
+     ]
+    },
+    {
+     "point": "After: −60 − 5 = −65 mV.",
+     "accept": [
+      "−65"
+     ]
+    }
+   ],
+   "sample": "Before: −55 − (+80) = −135 mV. After: −60 − (+5) = −65 mV. The voltage that pulls K<sup>+</sup> into the cell has fallen to about half.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       -60,
+       5
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": -55,
+       "why": "Subtract +5. That makes the difference larger, not smaller."
+      },
+      {
+       "value": -135,
+       "why": "That is the value before the drug."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the equilibrium potential for K<sup>+</sup> across the tips, and use it to explain why K<sup>+</sup> enters there although it leaves most cells.",
+   "rubric": [
+    {
+     "point": "E = 61.5 × log(150/140) = +1.8 mV.",
+     "accept": [
+      "about +2 mV",
+      "close to 0 mV"
+     ]
+    },
+    {
+     "point": "The voltage across the tips is far more negative than that, so the driving force pulls K<sup>+</sup> in.",
+     "accept": [
+      "−135 is far below +1.8"
+     ]
+    },
+    {
+     "point": "Most cells sit in fluid with little K<sup>+</sup>, where the equilibrium potential is near −90 mV, below their resting potential.",
+     "accept": [
+      "outside K<sup>+</sup> is about 5 mM for other cells"
+     ]
+    }
+   ],
+   "sample": "E = 61.5 × log(150/140) = 61.5 × 0.030 = +1.8 mV. Across the tips the voltage is −135 mV, far below this, so K<sup>+</sup> is pulled in and depolarizes the cell. Other cells are bathed in about 5 mM K<sup>+</sup>. Their equilibrium potential for K<sup>+</sup> is near −90 mV, more negative than the resting potential, so K<sup>+</sup> leaves.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "equilibriumMv",
+      "args": [
+       1,
+       150,
+       140
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "equilibriumMv",
+        "args": [
+         1,
+         140,
+         150
+        ]
+       },
+       "why": "Outside goes on top: the endolymph with 150 mM."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What happens to the firing of the auditory nerve and to the hearing thresholds through air and through bone? Name the type of hearing loss.",
+   "rubric": [
+    {
+     "point": "The receptor potential is smaller, less transmitter is released, and the nerve fires less.",
+     "accept": [
+      "fewer action potentials"
+     ]
+    },
+    {
+     "point": "Thresholds through air and bone both get worse: sensorineural hearing loss.",
+     "accept": [
+      "no gap between air and bone",
+      "sensorineural"
+     ]
+    }
+   ],
+   "sample": "The tone now changes the voltage by 6 mV and not by 14 mV. Fewer Ca<sup>2+</sup> channels open, less glutamate is released, and the nerve fires less often. Sound still reaches the cochlea equally well by both routes, so air and bone thresholds rise together. That is a sensorineural loss."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A second drug silences only the outer hair cells. How would the hearing loss differ from a stiff chain of ossicles? Give one difference.",
+   "rubric": [
+    {
+     "point": "Outer hair cells: quiet sounds are not amplified, so thresholds rise through air and through bone.",
+     "accept": [
+      "bone conduction is poor too",
+      "pitches are harder to tell apart"
+     ]
+    },
+    {
+     "point": "Stiff ossicles: air thresholds rise, and bone thresholds stay normal.",
+     "accept": [
+      "conductive loss with an air-bone gap"
+     ]
+    }
+   ],
+   "sample": "Without outer hair cells the cochlea lacks its amplifier. Thresholds are raised through air and through bone, and close pitches are harder to tell apart. With stiff ossicles the cochlea is healthy, so bone thresholds stay normal and only the air route is poor."
+  }
+ ]
+}

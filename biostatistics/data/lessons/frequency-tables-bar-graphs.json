@@ -1,0 +1,71 @@
+{
+ "topic": "frequency-tables-bar-graphs",
+ "hook": "A lab identifies the bacteria in 250 samples and ends up with a list of 250 names. Nobody can read that list. Five numbers and five bars tell the whole story.",
+ "prereq": [
+  {
+   "q": "Kind of bacteria is recorded for each sample. What type of variable is it?",
+   "options": [
+    "Nominal",
+    "Ordinal",
+    "Continuous"
+   ],
+   "correct": 0,
+   "why": "The kinds are groups with no natural order.",
+   "review": "variable-types"
+  },
+  {
+   "q": "Damage is scored as none, light or heavy. What type of variable is it?",
+   "options": [
+    "Ordinal",
+    "Nominal",
+    "Discrete"
+   ],
+   "correct": 0,
+   "why": "The groups have a natural order.",
+   "review": "variable-types"
+  }
+ ],
+ "figure": {
+  "figure": "bar-graph-and-pie-chart",
+  "caption": "Rank the four small groups. The bars show it at once. The slices make you guess."
+ },
+ "chain": [
+  {
+   "cause": "Each observation is put into one group",
+   "effect": "every group gets a count, its frequency"
+  },
+  {
+   "cause": "Each count is divided by the total",
+   "effect": "relative frequencies can be compared between groups of different size"
+  },
+  {
+   "cause": "The bars are drawn from zero, with gaps",
+   "effect": "height alone shows how common each group is"
+  },
+  {
+   "cause": "Nominal bars are sorted by count, ordinal bars by their own order",
+   "effect": "the reader sees the pattern at a glance"
+  }
+ ],
+ "ideas": [
+  "Relative frequency = count / total. All of them add to 1.",
+  "Counts say how many. Percents say how common. Use percents to compare groups of different size.",
+  "Cumulative frequency means \"this group or less\". It needs groups in order.",
+  "A pie chart needs parts of one whole and just a few of them. A bar graph is almost always easier to read."
+ ],
+ "misconception": {
+  "wrong": "Coast treated 96 animals hit by vehicles and Inland treated 45, so vehicles are the bigger problem at Coast.",
+  "right": "Coast has more cases because it is larger. As a share of all animals, vehicles are 24% at Coast and 36% at Inland."
+ },
+ "check": [
+  "bst-frequency-tables-bar-graphs-1",
+  "bst-frequency-tables-bar-graphs-2",
+  "bst-frequency-tables-bar-graphs-4",
+  "bst-frequency-tables-bar-graphs-6",
+  "bst-frequency-tables-bar-graphs-7",
+  "bst-frequency-tables-bar-graphs-11",
+  "bst-frequency-tables-bar-graphs-14",
+  "bst-frequency-tables-bar-graphs-16"
+ ],
+ "summary": "A frequency table lists each group with its count and its relative frequency, the count divided by the total. Compare groups of different size with relative frequencies. Add up a cumulative column when the groups have an order. Draw bars with gaps, from zero, sorted by count for nominal groups and in their own order for ordinal groups."
+}

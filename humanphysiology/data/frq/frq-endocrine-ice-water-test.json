@@ -1,0 +1,209 @@
+{
+ "id": "frq-endocrine-ice-water-test",
+ "type": "problem",
+ "points": 9,
+ "title": "A hand in ice water",
+ "units": [
+  "endocrine-control"
+ ],
+ "topics": [
+  "adrenal-cortisol-stress",
+  "hormone-classes-levels",
+  "autonomic-nervous-system"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two groups in a stress test",
+  "invented": true,
+  "text": "Volunteers hold a hand in ice water for 3 minutes. Group 1 takes no medicine. Group 2 has taken a strong cortisol-like medicine every day for three months. The laboratory test for cortisol does not detect this medicine. In group 1, release of cortisol falls back to nearly nothing at 30 minutes.",
+  "table": {
+   "caption": "Average levels (invented data for practice)",
+   "cols": [
+    "Time after the start",
+    "Epinephrine, group 1 (nM)",
+    "Epinephrine, group 2 (nM)",
+    "Cortisol, group 1 (nM)",
+    "Cortisol, group 2 (nM)"
+   ],
+   "rows": [
+    [
+     "0 min",
+     "0.2",
+     "0.2",
+     "260",
+     "30"
+    ],
+    [
+     "3 min",
+     "1.1",
+     "1.0",
+     "265",
+     "30"
+    ],
+    [
+     "30 min",
+     "0.3",
+     "0.3",
+     "520",
+     "32"
+    ],
+    [
+     "100 min",
+     "0.2",
+     "0.2",
+     "260",
+     "30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Epinephrine peaks at 3 minutes and cortisol at 30 minutes. Give two reasons for the difference.",
+   "rubric": [
+    {
+     "point": "Epinephrine is released on orders from nerves, and cortisol needs a chain of two hormones first (CRH and ACTH).",
+     "accept": [
+      "nerves against a hormone axis"
+     ]
+    },
+    {
+     "point": "Epinephrine is stored in vesicles. Cortisol is a steroid and is made when needed.",
+     "accept": [
+      "stored against made on demand"
+     ]
+    }
+   ],
+   "sample": "The adrenal medulla is excited directly by sympathetic neurons, while the cortex waits for CRH and then ACTH to arrive in the blood. In addition, epinephrine is ready in vesicles, while cortisol has to be made from cholesterol when the order comes."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use group 1 to find the half-life of cortisol. Then predict its level at 170 minutes if release stays near zero.",
+   "rubric": [
+    {
+     "point": "From 30 to 100 minutes the level falls from 520 to 260 nM, so the half-life is 70 minutes.",
+     "accept": [
+      "70 min"
+     ]
+    },
+    {
+     "point": "170 minutes is another 70 minutes later: 130 nM.",
+     "accept": [
+      "130"
+     ]
+    }
+   ],
+   "sample": "Between 30 and 100 minutes the level halves, from 520 to 260 nM. The half-life is 70 minutes. From 100 to 170 minutes another half-life passes, so the level falls to 130 nM.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       520,
+       {
+        "fn": "pow",
+        "args": [
+         0.5,
+         {
+          "fn": "div",
+          "args": [
+           140,
+           70
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nM",
+     "askUnit": false,
+     "tol": 3,
+     "mistakes": [
+      {
+       "value": 0,
+       "why": "After two half-lives a quarter is left, not nothing."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         520,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           {
+            "fn": "div",
+            "args": [
+             170,
+             70
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "Count the time from the peak at 30 minutes, not from 0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Explain the cortisol values of group 2, at rest and during the test.",
+   "rubric": [
+    {
+     "point": "The medicine acts like cortisol on the hypothalamus and pituitary, so CRH and ACTH are held back.",
+     "accept": [
+      "negative feedback"
+     ]
+    },
+    {
+     "point": "Without ACTH for months the middle layer of the cortex has shrunk.",
+     "accept": [
+      "atrophy of the gland"
+     ]
+    },
+    {
+     "point": "So the level is low at rest, and the stress hardly raises it.",
+     "accept": [
+      "no reserve"
+     ]
+    }
+   ],
+   "sample": "The medicine binds the same receptors as cortisol, so the hypothalamus and the pituitary release little CRH and ACTH. ACTH also keeps the gland large. After months without it, the layer that makes cortisol has shrunk. The level is therefore very low at rest, and the gland cannot respond to the ice water."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Why is the epinephrine response of group 2 normal? What does the whole result mean if a person in group 2 stops the medicine suddenly and then gets a serious infection?",
+   "rubric": [
+    {
+     "point": "The adrenal medulla is driven by sympathetic nerves and does not depend on ACTH.",
+     "accept": [
+      "separate control"
+     ]
+    },
+    {
+     "point": "The person has neither the medicine nor enough cortisol of their own, so blood pressure and glucose can fall dangerously.",
+     "accept": [
+      "adrenal insufficiency under stress"
+     ]
+    }
+   ],
+   "sample": "The medulla gets its orders from sympathetic nerves and not from ACTH, so three months of the medicine leave it able to respond. The cortex cannot. If the medicine stops suddenly, there is neither the medicine nor enough cortisol. In a serious infection the need for cortisol rises several times. Vessels then respond poorly to norepinephrine and less glucose is made, so pressure and glucose can fall dangerously. This is why such medicine is reduced slowly and under medical care."
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROC curves and likelihood… — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="A ROC curve shows what a test can do at each cutoff, and its area sums that up in one number between 0.5 and 1.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/roc-likelihood-ratios.html">
+<meta property="og:title" content="ROC curves and likelihood… — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="A ROC curve shows what a test can do at each cutoff, and its area sums that up in one number between 0.5 and 1.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/roc-likelihood-ratios.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/roc-likelihood-ratios.html#lesson",
+      "name": "ROC curves and likelihood ratios for tests",
+      "url": "https://levlprep.com/biostatistics/lessons/roc-likelihood-ratios.html",
+      "description": "A ROC curve shows what a test can do at each cutoff, and its area sums that up in one number between 0.5 and 1.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "ROC curve"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "area under the ROC curve"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Youden index"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "positive likelihood ratio"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "negative likelihood ratio"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "pretest probability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "post-test probability"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ROC curves and likelihood ratios for tests",
+          "item": "https://levlprep.com/biostatistics/lessons/roc-likelihood-ratios.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="roc-likelihood-ratios" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">ROC curves and likelihood ratios for tests</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/prevalence-incidence.html" data-toc-t="prevalence-incidence"><span class="tb-toc-tick"></span>Prevalence and incidence</a><a class="tb-toc-topic" href="../lessons/vital-statistics-adjusted-rates.html" data-toc-t="vital-statistics-adjusted-rates"><span class="tb-toc-tick"></span>Vital statistics and adjusted rates</a><a class="tb-toc-topic" href="../lessons/risk-ratio-difference.html" data-toc-t="risk-ratio-difference"><span class="tb-toc-tick"></span>Risk ratio, risk difference and number needed to treat</a><a class="tb-toc-topic" href="../lessons/odds-odds-ratio.html" data-toc-t="odds-odds-ratio"><span class="tb-toc-tick"></span>Odds and the odds ratio</a><a class="tb-toc-topic" href="../lessons/sensitivity-specificity.html" data-toc-t="sensitivity-specificity"><span class="tb-toc-tick"></span>Sensitivity and specificity</a><a class="tb-toc-topic" href="../lessons/predictive-values.html" data-toc-t="predictive-values"><span class="tb-toc-tick"></span>Predictive values and prevalence</a><a class="tb-toc-topic on" href="../lessons/roc-likelihood-ratios.html" data-toc-t="roc-likelihood-ratios" aria-current="page"><span class="tb-toc-tick"></span>ROC curves and likelihood ratios for tests</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Random variables and expected value" data-next-unit="distributions">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 5 · Topic 5.7</div>
+    <h1>ROC curves and likelihood ratios for tests</h1>
+    <p class="lede">A ROC curve shows what a test can do at each cutoff, and its area sums that up in one number between 0.5 and 1.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Interpret data and output</span><span class="bst-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 5 · Rates, risk and screening tests</p>
+    <p class="bst-ls-links"><a href="../chapters/rates-risk-screening.html">&larr; Back to the chapter</a><a href="../notes/roc-likelihood-ratios.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A lab sells a blood marker with the words "<a class="gl" href="../notes/sensitivity-specificity.html" data-c="sensitivity">sensitivity</a> 98%!" A rival sells another one with "<a class="gl" href="../notes/sensitivity-specificity.html" data-c="specificity">specificity</a> 98%!" Each picked the cutoff that made its test look best. How do you compare the tests themselves?</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/prevalence-incidence.html">Prevalence and incidence</a></li><li><a href="../notes/odds-odds-ratio.html">Odds and the odds ratio</a></li><li><a href="../notes/sensitivity-specificity.html">Sensitivity and specificity</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="roc-likelihood-ratios-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What happens to sensitivity and specificity when the cutoff is raised, if high values mean disease?</p><ol class="bst-opts"><li>Sensitivity falls and specificity rises</li><li>Both rise</li><li>Sensitivity rises and specificity falls</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A stricter line misses more ill people and raises fewer false alarms.</p><ul><li><b>Correct:</b> Sensitivity falls and specificity rises: </li><li>Both rise: </li><li>Sensitivity rises and specificity falls: </li></ul></details></div><div class="bst-q" data-qid="roc-likelihood-ratios-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> A probability is 0.20. What are the odds?</p><ol class="bst-opts"><li>0.25</li><li>0.20</li><li>5</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>0.20/0.80 = 0.25.</p><ul><li><b>Correct:</b> 0.25: </li><li>0.20: </li><li>5: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="roc-curve-five-cutoffs"><img src="../figures/roc-curve-five-cutoffs.svg" alt="A graph of sensitivity against the false positive rate. Five points for cutoffs from 6 down to 2 rise steeply from the bottom left and then level off toward the top right. The point for a cutoff of 4, at a false positive rate of 0.26 and a sensitivity of 0.80, is marked. A dashed diagonal shows a useless test. The area under the curve is 0.85." width="640" height="544" loading="lazy" decoding="async"></div><figcaption>Each point is one cutoff of the same score. A better test bends closer to the top left corner. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">You try each possible cutoff</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">each gives a sensitivity and a <a class="gl" href="../notes/sensitivity-specificity.html" data-c="false-positive-rate">false positive rate</a></span></li><li><span class="bst-cause">You plot these pairs</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the points form the <span class="gl" tabindex="0" data-c="roc-curve">ROC curve</span></span></li><li><span class="bst-cause">The two groups overlap less</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the curve bends toward the top left corner, and its area grows</span></li><li><span class="bst-cause">You pick one cutoff and see a result</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the likelihood ratio tells you how far to move the <a class="gl" href="../notes/odds-odds-ratio.html" data-c="odds">odds</a></span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>ROC curve: sensitivity up, 1 − specificity across, one point for each cutoff.</li><li><span class="gl" tabindex="0" data-c="area-under-roc">AUC</span> = chance that a random ill person scores higher than a random healthy one. Useless: 0.5. Perfect: 1.</li><li><span class="gl" tabindex="0" data-c="positive-likelihood-ratio">LR+</span> = sensitivity/(1 − specificity). <span class="gl" tabindex="0" data-c="negative-likelihood-ratio">LR−</span> = (1 − sensitivity)/specificity.</li><li><span class="gl" tabindex="0" data-c="post-test-probability">Post-test odds</span> = <span class="gl" tabindex="0" data-c="pretest-probability">pretest odds</span> × likelihood ratio.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> An area under the curve of 0.85 means that 85% of patients are diagnosed correctly.</p><p class="bst-right"><b>What actually happens:</b> It means that in 85% of random pairs, the ill person has the higher score. No cutoff has been chosen yet.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-roc-likelihood-ratios-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does each point on a ROC curve stand for?</p><ol class="bst-opts"><li>One person who took the test</li><li>One possible cutoff of the test</li><li>One study in which the test was used</li><li>One level of prevalence</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Slide the cutoff from high to low, and the point moves from the bottom left to the top right.</p><ul><li>One person who took the test: A person has one score. A point sums up two whole groups.</li><li><b>Correct:</b> One possible cutoff of the test: Right: each cutoff has its own sensitivity and false positive rate.</li><li>One study in which the test was used: All points come from the same study.</li><li>One level of prevalence: Prevalence does not appear on a ROC curve at all.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="roc-likelihood-ratios-s1" aria-labelledby="stim-roc-likelihood-ratios-s1"><p class="bst-stim-k">Data</p><h3 id="stim-roc-likelihood-ratios-s1">A urine marker for bladder stones in cats</h3><div class="bst-stim-text">A clinic compares a urine marker in cats with bladder stones and cats without them. A level above the cutoff counts as positive.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Four cutoffs (invented data for practice)"><table class="bst-data"><caption>Four cutoffs (invented data for practice)</caption><thead><tr><th scope="col">Cutoff</th><th scope="col">Sensitivity</th><th scope="col">Specificity</th></tr></thead><tbody><tr><th scope="row">above 10</th><td>0.95</td><td>0.40</td></tr><tr><th scope="row">above 20</th><td>0.85</td><td>0.70</td></tr><tr><th scope="row">above 30</th><td>0.60</td><td>0.88</td></tr><tr><th scope="row">above 40</th><td>0.30</td><td>0.98</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-roc-likelihood-ratios-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> The point for "above 20" is drawn on a ROC curve. How far across (on the horizontal axis) is it?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The horizontal axis shows the false positive rate, <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.70</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">1 - 0.70 = 0.30</annotation></semantics></math>. The height is the sensitivity, 0.85.</p><ul><li>Answer: 0.3</li></ul></details></div><div class="bst-q" data-qid="bst-roc-likelihood-ratios-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What is the largest Youden index among the four cutoffs?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The four values are 0.35, 0.55, 0.48 and 0.28. The largest is <math class="bst-m"><semantics><mrow><mn>0.85</mn><mo>+</mo><mn>0.70</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0.55</mn></mrow><annotation encoding="application/x-tex">0.85 + 0.70 - 1 = 0.55</annotation></semantics></math>, for "above 20".</p><ul><li>Answer: 0.55</li></ul></details></div><div class="bst-q" data-qid="bst-roc-likelihood-ratios-5"><p class="bst-q-stem"><span class="bst-q-n">4.</span> A vet wants a cutoff at which a <i>positive</i> result says the most. Which cutoff is best, and what is the price?</p><ol class="bst-opts"><li>Above 10; it raises many false alarms</li><li>Above 20; it misses 15% of the cats with stones</li><li>Above 30; it is a fair middle way</li><li>Above 40; it misses 70% of the cats with stones</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>There is no best cutoff without a purpose. The Youden index is one choice among several.</p><ul><li>Above 10; it raises many false alarms: It finds most cats with stones, but its positive likelihood ratio is just 1.6.</li><li>Above 20; it misses 15% of the cats with stones: It has the largest Youden index, but its positive likelihood ratio is just 2.8.</li><li>Above 30; it is a fair middle way: Its positive likelihood ratio is 5. One cutoff does better.</li><li><b>Correct:</b> Above 40; it misses 70% of the cats with stones: Right: its positive likelihood ratio is 15, but the sensitivity is 0.30.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="roc-likelihood-ratios-s3" aria-labelledby="stim-roc-likelihood-ratios-s3"><p class="bst-stim-k">Data</p><h3 id="stim-roc-likelihood-ratios-s3">A bedside sign</h3><div class="bst-stim-text">A doctor checks a simple sign for a joint infection. Its sensitivity is 0.80 and its specificity is 0.90. In patients like these, the chance of an infection before the check is 20%.</div><div class="table-wrap" tabindex="0" role="region" aria-label="What is known (invented data for practice)"><table class="bst-data"><caption>What is known (invented data for practice)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Sensitivity</th><td>0.80</td></tr><tr><th scope="row">Specificity</th><td>0.90</td></tr><tr><th scope="row">Pretest probability</th><td>0.20</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-roc-likelihood-ratios-9"><p class="bst-q-stem"><span class="bst-q-n">5.</span> What is the positive likelihood ratio of the sign?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mfrac><mn>0.80</mn><mrow><mn>1</mn><mo>−</mo><mn>0.90</mn></mrow></mfrac><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\frac{0.80}{1 - 0.90} = 8</annotation></semantics></math>. The sign is 8 times as common in infected patients as in the others.</p><ul><li>Answer: 8</li></ul></details></div><div class="bst-q" data-qid="bst-roc-likelihood-ratios-10"><p class="bst-q-stem"><span class="bst-q-n">6.</span> What is the negative likelihood ratio?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><mn>0.80</mn></mrow><mn>0.90</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1 - 0.80}{0.90}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>0.20</mn><mn>0.90</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.20}{0.90}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>0.22</mn></mrow><annotation encoding="application/x-tex">= 0.22</annotation></semantics></math>.</p><ul><li>Answer: 0.2222</li></ul></details></div><div class="bst-q" data-qid="bst-roc-likelihood-ratios-11"><p class="bst-q-stem"><span class="bst-q-n">7.</span> The sign is present. What is the post-test probability of an infection?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Pretest odds: <math class="bst-m"><semantics><mrow><mfrac><mn>0.20</mn><mn>0.80</mn></mfrac><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\frac{0.20}{0.80} = 0.25</annotation></semantics></math>. Times 8 gives post-test odds of 2. As a probability: <math class="bst-m"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>=</mo><mn>0.67</mn></mrow><annotation encoding="application/x-tex">\frac{2}{3} = 0.67</annotation></semantics></math>.</p><ul><li>Answer: 2/3 (0.6667)</li></ul></details></div></div><div class="bst-q" data-qid="bst-roc-likelihood-ratios-14"><p class="bst-q-stem"><span class="bst-q-n">8.</span> A new marker has an area under the ROC curve of 0.10. What does this suggest?</p><ol class="bst-opts"><li>Low values point to the disease</li><li>The marker has no link with the disease</li><li>The disease is found in 10% of the patients</li><li>The marker misses 90% of the patients</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A curve far below the diagonal is a good test read the wrong way round.</p><ul><li><b>Correct:</b> Low values point to the disease: Right: call low values positive, and the area becomes 0.90.</li><li>The marker has no link with the disease: That would give an area near 0.5.</li><li>The disease is found in 10% of the patients: Prevalence does not affect the area.</li><li>The marker misses 90% of the patients: That describes a sensitivity at one cutoff.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">A ROC curve shows what a test can do at each cutoff, and its area sums that up in one number between 0.5 and 1. For one cutoff, likelihood ratios say how much a result should move you. Turn the pretest <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> into odds, multiply by the likelihood ratio and turn the result back into a probability.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="random-variable-mean-variance.html">Random variables and expected value &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/odds-odds-ratio.html">Back: Odds and the odds ratio (5.4)</a></li><li><a href="../notes/sensitivity-specificity.html">Back: Sensitivity and specificity (5.5)</a></li><li><a href="random-variable-mean-variance.html">Next: Random variables and expected value (6.1)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="random-variable-mean-variance.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:roc-likelihood-ratios">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"roc-likelihood-ratios","unit":"rates-risk-screening","free":false,"prereq":[{"id":"roc-likelihood-ratios-pre-1","type":"single","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","q":"What happens to sensitivity and specificity when the cutoff is raised, if high values mean disease?","options":["Sensitivity falls and specificity rises","Both rise","Sensitivity rises and specificity falls"],"correct":0,"why":{"correct":"A stricter line misses more ill people and raises fewer false alarms.","options":["","",""]},"reviewHref":"../notes/sensitivity-specificity.html","reviewTitle":"Sensitivity and specificity"},{"id":"roc-likelihood-ratios-pre-2","type":"single","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","q":"A probability is 0.20. What are the odds?","options":["0.25","0.20","5"],"correct":0,"why":{"correct":"0.20/0.80 = 0.25.","options":["","",""]},"reviewHref":"../notes/odds-odds-ratio.html","reviewTitle":"Odds and the odds ratio"}],"check":[{"id":"bst-roc-likelihood-ratios-1","type":"single","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"1","level":"recall","diff":1,"q":"What does each point on a ROC curve stand for?","options":["One person who took the test","One possible cutoff of the test","One study in which the test was used","One level of prevalence"],"correct":1,"why":{"correct":"Slide the cutoff from high to low, and the point moves from the bottom left to the top right.","options":["A person has one score. A point sums up two whole groups.","Right: each cutoff has its own sensitivity and false positive rate.","All points come from the same study.","Prevalence does not appear on a ROC curve at all."]}},{"id":"bst-roc-likelihood-ratios-2","type":"numeric","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"5","level":"apply","diff":1,"stimulus":"roc-likelihood-ratios-s1","q":"The point for \"above 20\" is drawn on a ROC curve. How far across (on the horizontal axis) is it?","numeric":{"from":{"fn":"sub","args":[1,0.7]},"prob":true,"tol":0.003,"mistakes":[{"value":0.7,"why":"That is the specificity. The axis shows 1 minus specificity."},{"value":0.85,"why":"That is the height of the point."}],"answer":0.3},"why":{"correct":"The horizontal axis shows the false positive rate, \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.70\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.30\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">1 - 0.70 = 0.30\u003c/annotation>\u003c/semantics>\u003c/math>. The height is the sensitivity, 0.85."}},{"id":"bst-roc-likelihood-ratios-3","type":"numeric","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"2","level":"apply","diff":2,"stimulus":"roc-likelihood-ratios-s1","q":"What is the largest Youden index among the four cutoffs?","numeric":{"from":{"fn":"sub","args":[{"fn":"add","args":[0.85,0.7]},1]},"prob":false,"tol":0.005,"mistakes":[{"value":1.55,"why":"Subtract 1 from the sum."},{"value":0.48,"why":"That is for \"above 30\". Check the other cutoffs."}],"answer":0.55},"why":{"correct":"The four values are 0.35, 0.55, 0.48 and 0.28. The largest is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.85\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>0.70\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.55\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.85 + 0.70 - 1 = 0.55\u003c/annotation>\u003c/semantics>\u003c/math>, for \"above 20\"."}},{"id":"bst-roc-likelihood-ratios-5","type":"single","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"6","level":"analyze","diff":2,"stimulus":"roc-likelihood-ratios-s1","q":"A vet wants a cutoff at which a \u003ci>positive\u003c/i> result says the most. Which cutoff is best, and what is the price?","options":["Above 10; it raises many false alarms","Above 20; it misses 15% of the cats with stones","Above 30; it is a fair middle way","Above 40; it misses 70% of the cats with stones"],"correct":3,"why":{"correct":"There is no best cutoff without a purpose. The Youden index is one choice among several.","options":["It finds most cats with stones, but its positive likelihood ratio is just 1.6.","It has the largest Youden index, but its positive likelihood ratio is just 2.8.","Its positive likelihood ratio is 5. One cutoff does better.","Right: its positive likelihood ratio is 15, but the sensitivity is 0.30."]}},{"id":"bst-roc-likelihood-ratios-9","type":"numeric","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"2","level":"apply","diff":1,"stimulus":"roc-likelihood-ratios-s3","q":"What is the positive likelihood ratio of the sign?","numeric":{"from":{"fn":"div","args":[0.8,0.1]},"prob":false,"tol":0.1,"mistakes":[{"from":{"fn":"div","args":[0.8,0.9]},"why":"Divide by the false positive rate, 0.10.","value":0.888888888889}],"answer":8},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>0.80\u003c/mn>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.90\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>8\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{0.80}{1 - 0.90} = 8\u003c/annotation>\u003c/semantics>\u003c/math>. The sign is 8 times as common in infected patients as in the others."}},{"id":"bst-roc-likelihood-ratios-10","type":"numeric","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"2","level":"apply","diff":2,"stimulus":"roc-likelihood-ratios-s3","q":"What is the negative likelihood ratio?","numeric":{"from":{"fn":"div","args":[0.2,0.9]},"prob":false,"tol":0.005,"mistakes":[{"from":{"fn":"div","args":[0.8,0.9]},"why":"The top is the false negative rate, 1 − 0.80.","value":0.888888888889},{"from":{"fn":"div","args":[0.9,0.2]},"why":"Upside down. People with the infection go on top.","value":4.5}],"answer":0.222222222222},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>1\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>0.80\u003c/mn>\u003c/mrow>\u003cmn>0.90\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{1 - 0.80}{0.90}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmfrac>\u003cmn>0.20\u003c/mn>\u003cmn>0.90\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= \\frac{0.20}{0.90}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>0.22\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 0.22\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-roc-likelihood-ratios-11","type":"numeric","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"2","level":"analyze","diff":3,"stimulus":"roc-likelihood-ratios-s3","q":"The sign is present. What is the post-test probability of an infection?","numeric":{"from":{"fn":"ppv","args":[0.2,0.8,0.9]},"prob":true,"tol":0.006,"mistakes":[{"value":2,"why":"Those are the odds. Turn them into a probability: 2/(1 + 2)."},{"from":{"fn":"mul","args":[0.2,8]},"why":"Multiply the odds, not the probability. The result cannot be above 1.","value":1.6}],"answer":0.666666666667},"why":{"correct":"Pretest odds: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>0.20\u003c/mn>\u003cmn>0.80\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.25\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{0.20}{0.80} = 0.25\u003c/annotation>\u003c/semantics>\u003c/math>. Times 8 gives post-test odds of 2. As a probability: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>2\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.67\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{2}{3} = 0.67\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-roc-likelihood-ratios-14","type":"single","unit":"rates-risk-screening","topic":"roc-likelihood-ratios","practice":"6","level":"analyze","diff":3,"q":"A new marker has an area under the ROC curve of 0.10. What does this suggest?","options":["Low values point to the disease","The marker has no link with the disease","The disease is found in 10% of the patients","The marker misses 90% of the patients"],"correct":0,"why":{"correct":"A curve far below the diagonal is a good test read the wrong way round.","options":["Right: call low values positive, and the area becomes 0.90.","That would give an area near 0.5.","Prevalence does not affect the area.","That describes a sensitivity at one cutoff."]}}],"stimuli":{"roc-likelihood-ratios-s1":{"kind":"quantitative","title":"A urine marker for bladder stones in cats","html":"\u003cdiv class=\"bst-stim-text\">A clinic compares a urine marker in cats with bladder stones and cats without them. A level above the cutoff counts as positive.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Four cutoffs (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Four cutoffs (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Cutoff\u003c/th>\u003cth scope=\"col\">Sensitivity\u003c/th>\u003cth scope=\"col\">Specificity\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">above 10\u003c/th>\u003ctd>0.95\u003c/td>\u003ctd>0.40\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">above 20\u003c/th>\u003ctd>0.85\u003c/td>\u003ctd>0.70\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">above 30\u003c/th>\u003ctd>0.60\u003c/td>\u003ctd>0.88\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">above 40\u003c/th>\u003ctd>0.30\u003c/td>\u003ctd>0.98\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"roc-likelihood-ratios-s3":{"kind":"quantitative","title":"A bedside sign","html":"\u003cdiv class=\"bst-stim-text\">A doctor checks a simple sign for a joint infection. Its sensitivity is 0.80 and its specificity is 0.90. In patients like these, the chance of an infection before the check is 20%.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"What is known (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>What is known (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Quantity\u003c/th>\u003cth scope=\"col\">Value\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Sensitivity\u003c/th>\u003ctd>0.80\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Specificity\u003c/th>\u003ctd>0.90\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Pretest probability\u003c/th>\u003ctd>0.20\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

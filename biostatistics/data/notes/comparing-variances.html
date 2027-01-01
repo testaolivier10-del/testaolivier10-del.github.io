@@ -1,0 +1,58 @@
+<p>A machine fills capsules. The rules allow a standard deviation of 2.0 mg around the right dose. A sample of 16 capsules has a standard deviation of 2.9 mg (invented data). The mean dose is fine. Is the machine too unsteady, or could 16 capsules look this uneven by luck?</p>
+<p>So far every test was about a center. This one is about <b>spread</b>. You need it for two reasons: spread can be the question itself, as here, or it can be a condition that you want to check for another test.</p>
+
+<h2>One variance: the chi-square statistic</h2>
+<p>Compare the sample variance with the variance that the null hypothesis states, $\sigma_0^2$:</p>
+<p>$$\chi^2 = \frac{(n - 1)s^2}{\sigma_0^2}$$</p>
+<p>χ is the Greek letter chi, so say "kai square". If the null hypothesis is true, the statistic lands near n − 1. If the true spread is larger, it lands higher. When the population is normal, its values follow the <b>chi-square distribution</b> with n − 1 degrees of freedom. That curve starts at 0 and has a long right tail, because a sum of squares cannot be negative but can be large.</p>
+<div class="worked">
+<p><b>Worked problem: unsteady capsules?</b> Test at α = 0.05 whether the standard deviation is above 2.0 mg. Then give a 95% interval for σ.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: σ = 2.0 mg. <i>H</i><sub>A</sub>: σ &gt; 2.0 mg.</p>
+<p><b>2. Statistic.</b> $\chi^2 = \frac{15 \times 2.9^2}{2.0^2} = \frac{126.15}{4} = 31.5$ with 15 degrees of freedom.</p>
+<p><b>3. Decision.</b> The upper 5% critical value is 25.0, and p = 0.007. Reject.</p>
+<p><b>4. Interval for the variance.</b> The values 6.262 and 27.49 cut off 2.5% on each side. Divide by the <i>larger</i> one to get the lower end: $\frac{126.15}{27.49} = 4.59$ and $\frac{126.15}{6.262} = 20.1$ mg².</p>
+<p><b>5. Interval for σ.</b> Take square roots: 2.1 to 4.5 mg.</p>
+<p><b>6. Conclusion.</b> The contents vary more than allowed. The standard deviation is somewhere between 2.1 and 4.5 mg.</p>
+</div>
+<figure id="fig-capsules" data-fig="variances-chi-square-capsules"><figcaption>The shape of the curve is why the interval, 2.1 to 4.5, is not centered on 2.9.</figcaption></figure>
+
+<h2>Two variances: the F ratio</h2>
+<p>To compare the spread of two groups, divide one variance by the other. Equal variances give a ratio near 1.</p>
+<p>$$F = \frac{s_1^2}{s_2^2}$$</p>
+<p>For normal populations with equal variances, this ratio follows the <b>F distribution</b>. It has two degrees of freedom, $n_1 - 1$ for the top and $n_2 - 1$ for the bottom. Tables expect the larger variance on top. For a two-sided test at 0.05, compare with the upper 2.5% point.</p>
+<div class="worked">
+<p><b>Worked problem: eggs of two breeds.</b> Egg mass has a standard deviation of 5.1 g in 13 hens of one breed and 3.2 g in 11 hens of another, one egg per hen. Do the breeds differ in spread?</p>
+<p><b>1. Ratio.</b> $F = \frac{5.1^2}{3.2^2} = \frac{26.01}{10.24} = 2.54$.</p>
+<p><b>2. Degrees of freedom.</b> 12 for the top and 10 for the bottom.</p>
+<p><b>3. Decision.</b> The upper 2.5% point is 3.62, and the two-sided p-value is 0.15. Fail to reject.</p>
+<p><b>4. Interval.</b> The 95% interval for the ratio of the variances is 0.70 to 8.57. It contains 1.</p>
+<p><b>5. Conclusion.</b> There is no clear evidence that the spreads differ. The data also fit a variance eight times as large, so they do not show that the spreads are equal.</p>
+</div>
+
+<h2>The weak spot: normal data</h2>
+<p>A t-test forgives data that are a little skewed, especially in large samples. These two tests do not. We let a computer draw pairs of samples of 20 from one strongly skewed population. The spreads were equal, so 5% false alarms were allowed. The F-test gave 27%. It took the skew for a difference in spread.</p>
+<p><b>Levene's test</b> gets around this. Replace each value by its distance from the center of its own group. Then ask whether the mean distance differs between the groups. Larger distances mean more spread. Levene used the mean as the center. The version with the median, also called the Brown-Forsythe test, copes better with skew: in the same simulation it gave 5% false alarms.</p>
+<figure id="fig-levene" data-fig="variances-levene-distances"><figcaption>With two groups, Levene's test is a pooled t-test on these distances.</figcaption></figure>
+
+<h2>Several groups</h2>
+<p>With three or more groups of equal size, some classes use the F<sub>max</sub> test, also called Hartley's test: divide the largest variance by the smallest and look it up in its own table. It also needs normal data. Levene's test works for any number of groups.</p>
+<table class="compare">
+<thead><tr><th>Question</th><th>Test</th><th>Needs normal data?</th></tr></thead>
+<tbody>
+<tr><th>One variance against a stated value</th><td>Chi-square</td><td>Yes, strongly</td></tr>
+<tr><th>Two variances</th><td>F ratio</td><td>Yes, strongly</td></tr>
+<tr><th>Several variances, equal n</th><td>F<sub>max</sub></td><td>Yes, strongly</td></tr>
+<tr><th>Two or more groups</th><td>Levene</td><td>No, it copes well</td></tr>
+</tbody>
+</table>
+
+<h2>Should you test the spread before a t-test?</h2>
+<p>Many classes teach that. Know its limits. In small samples the test misses large differences in spread, and in very large samples it flags tiny ones that do no harm. The Welch test needs no such check, which is one reason to prefer it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using standard deviations.</b> Both statistics use variances. Square first, and take the root at the end if you want σ.</li>
+<li><b>Swapping the interval ends.</b> The larger table value gives the lower end.</li>
+<li><b>Looking for 0 in the interval of a ratio.</b> Look for 1.</li>
+<li><b>Reading a large Levene p-value as "equal spreads".</b> It says that no difference was found.</li>
+</ul>

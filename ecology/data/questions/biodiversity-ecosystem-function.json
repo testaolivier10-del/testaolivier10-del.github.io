@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "biodiversity-ecosystem-function-s1": {
+   "kind": "quantitative",
+   "title": "Three plants, alone and together",
+   "text": "Plots are sown with one species or with an equal mix of three. The number of seeds per plot is the same in all. The table shows dry mass at harvest.",
+   "invented": true,
+   "table": {
+    "caption": "Yield alone and in a mixture (invented data for practice)",
+    "cols": [
+     "Species",
+     "Alone (g per m²)",
+     "In the mixture (g per m²)"
+    ],
+    "rows": [
+     [
+      "Tall grass",
+      "600",
+      "300"
+     ],
+     [
+      "Clover",
+      "400",
+      "160"
+     ],
+     [
+      "Chicory",
+      "200",
+      "60"
+     ],
+     [
+      "Sum of the mixture",
+      "",
+      "520"
+     ]
+    ]
+   }
+  },
+  "biodiversity-ecosystem-function-s2": {
+   "kind": "quantitative",
+   "title": "Ten summers of a prairie",
+   "text": "Plant mass above ground was weighed each summer for ten years in plots with 1 species and in plots with 12. The standard deviation (SD) shows how much a typical plot changed from year to year.",
+   "invented": true,
+   "table": {
+    "caption": "Production over ten years. CV is SD/average. (invented data for practice)",
+    "cols": [
+     "Species sown",
+     "Average (g per m²)",
+     "SD between years (g per m²)",
+     "CV of a single species (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "150",
+      "60",
+      "40"
+     ],
+     [
+      "12",
+      "320",
+      "64",
+      "75"
+     ]
+    ]
+   }
+  },
+  "biodiversity-ecosystem-function-s3": {
+   "kind": "quantitative",
+   "title": "Life in the mud",
+   "text": "A bay has eight common species of animals in its mud. Scientists sort them by what they do.",
+   "invented": true,
+   "table": {
+    "caption": "Eight animals and three roles (invented data for practice)",
+    "cols": [
+     "Role",
+     "Species",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Dig deep burrows",
+      "1",
+      "Bring oxygen down, so that nitrate forms and is then denitrified"
+     ],
+     [
+      "Stir the upper centimeter",
+      "5",
+      "Mix fresh algae into the mud"
+     ],
+     [
+      "Filter water",
+      "2",
+      "Clear the water"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-biodiversity-ecosystem-function-1",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is an ecosystem function?",
+   "options": [
+    "The number of species in a meadow",
+    "The height of the tallest tree",
+    "The date on which the first swallow arrives",
+    "The uptake of nitrate by a marsh"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A function is a rate of something: growth, decay, uptake, pollination.",
+    "options": [
+     "That is a measure of diversity.",
+     "That is a trait of one tree.",
+     "That is an event in the life of a bird.",
+     "Right: it is a process, and many species share in it."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-2",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "If each plant in the mixture grew just as well as when alone with its own kind, what would the mixture yield, in g per m²?",
+   "stimulus": "biodiversity-ecosystem-function-s1",
+   "why": {
+    "correct": "Each species has a third of the seeds: $\\frac{600 + 400 + 200}{3} = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       600,
+       400,
+       200
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "g/m²",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 1200,
+      "why": "That adds three full plots. Each species has a third of one plot."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-3",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the net effect of mixing, in g per m²?",
+   "stimulus": "biodiversity-ecosystem-function-s1",
+   "why": {
+    "correct": "Observed minus expected: $520 - 400 = 120$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      520,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "g/m²",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": -80,
+      "why": "You compared with the best species alone. The net effect is measured from the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-4",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The relative yield of a species is its yield in the mixture divided by its yield alone. What is the sum of the three relative yields?",
+   "stimulus": "biodiversity-ecosystem-function-s1",
+   "why": {
+    "correct": "$\\frac{300}{600} + \\frac{160}{400} + \\frac{60}{200} = 0.5 + 0.4 + 0.3 = 1.2$. You would need 1.2 m² of single plots to get what 1 m² of mixture gives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.5,
+      0.4,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        520,
+        1200
+       ]
+      },
+      "why": "Divide species by species first, then add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-5",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does the mixture show transgressive overyielding?",
+   "stimulus": "biodiversity-ecosystem-function-s1",
+   "options": [
+    "Yes, since the sum of relative yields is above 1",
+    "No, since tall grass alone yields more",
+    "Yes, since it yields more than clover and chicory do",
+    "No, since chicory yields less than a third of its own plot"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So a farmer who wants hay in this one year does best with grass alone. Over several years, or without fertilizer, the answer may change.",
+    "options": [
+     "That shows overyielding, but not the transgressive kind.",
+     "Right: 600 is above 520. The mixture beats the average, not the best.",
+     "It has to beat the best species.",
+     "The test looks at the total, not at one species."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-6",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the CV of the total plant mass in the plots with 12 species, in percent?",
+   "stimulus": "biodiversity-ecosystem-function-s2",
+   "why": {
+    "correct": "$\\frac{64}{320} = 20\\%$. With one species it is 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      64,
+      320
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "You divided the average by the SD."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-7",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The SD is about the same in both kinds of plot. Why do ecologists still call the diverse plots more stable?",
+   "stimulus": "biodiversity-ecosystem-function-s2",
+   "options": [
+    "Compared with their higher average, they vary half as much",
+    "The diverse plots were weighed on more days than the others",
+    "A higher SD would have meant that plants had died out",
+    "The SD of a plot says nothing about change over time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A swing of 60 g matters more for a plot of 150 g than for one of 320 g.",
+    "options": [
+     "Right: the CV falls from 40% to 20%. Many papers use the inverse, average/SD, as \"stability\".",
+     "All were weighed once each summer.",
+     "SD measures spread, not extinction.",
+     "Here it was taken over ten summers, so it does."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-8",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the diverse plots each single species varies more than in the plots with one species. How can the total vary less?",
+   "stimulus": "biodiversity-ecosystem-function-s2",
+   "options": [
+    "The numbers look wrong, since a sum varies as much as its parts",
+    "The rare species grow in each year and carry the total",
+    "In a bad year for some species, others do well and fill the gap",
+    "Each species has more room, so weather does not reach it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is like a mix of shares in a fund. This is called the portfolio effect.",
+    "options": [
+     "A sum varies less if the parts do not move together.",
+     "Rare species add little mass.",
+     "Right: competitors take over the light and water that is left.",
+     "Weather affects all plots alike."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-9",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two of the eight species disappear at random. What is the chance that the deep burrower is one of them?",
+   "stimulus": "biodiversity-ecosystem-function-s3",
+   "why": {
+    "correct": "Each species has the same chance to be among the two: $\\frac{2}{8} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.125,
+      "why": "That is the chance if one species disappears."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-10",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In fact large animals are lost first when oxygen runs low, and the deep burrower is the largest. What follows for predictions from random losses?",
+   "stimulus": "biodiversity-ecosystem-function-s3",
+   "options": [
+    "They overstate the damage",
+    "They understate the damage",
+    "They are correct, since eight species are lost in the end",
+    "They have no link with a real loss of species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Experiments usually pick species at random. Real extinctions are not random: large, rare and specialized species tend to go first.",
+    "options": [
+     "Random loss often hits one of the five that stir the surface, where others can step in.",
+     "Right: the one species without a substitute goes first.",
+     "What matters is which role is lost at which point.",
+     "They can: compare which roles are left in each case."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-11",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which role shows the most functional redundancy?",
+   "stimulus": "biodiversity-ecosystem-function-s3",
+   "options": [
+    "Stirring the upper centimeter",
+    "Digging deep burrows",
+    "Filtering the water",
+    "The three roles are equal in this respect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Redundant does not mean useless. In a year that is bad for four of the five, the fifth keeps the job done.",
+    "options": [
+     "Right: five species share it, so the loss of one can be made up.",
+     "One species does it alone.",
+     "Two species do it, fewer than five.",
+     "The number of species per role differs."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-12",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a seven-year experiment at Cedar Creek, Minnesota, plots with 16 prairie species reached 2.7 times the plant mass of plots with one species (Tilman and colleagues, 2001). By what percent was it higher?",
+   "why": {
+    "correct": "2.7 times as much is $(2.7 - 1) \\times 100 = 170\\%$ more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        2.7,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "2.7 times as much includes the first 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-13",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an experiment, 1, 4 or 16 species are drawn at random from a list of 18. Critics say that mixtures of 16 yield more just because they nearly always contain the most productive species. Which comparison answers them best?",
+   "options": [
+    "Mixtures of 16 with the average of the single plots",
+    "Mixtures of 16 with mixtures of 4",
+    "Mixtures of 16 with the best single plot",
+    "Mixtures of 16 with plots without plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In short trials the best species often matches the mixture. In longer ones, mixtures win more often.",
+    "options": [
+     "This is what the critics object to.",
+     "The best species is also more often in the larger mix.",
+     "Right: if mixtures beat it, the presence of one strong species cannot explain the result.",
+     "That shows that plants make plant mass."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-14",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A forester mixes four tree species to protect the yield against bad years. For which mix is the portfolio effect largest?",
+   "options": [
+    "Four species that suffer from the same drought in the same years",
+    "Four species whose good and bad years differ",
+    "Four species with the highest yield in an average year",
+    "Four species that are closely related and look alike"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the parts rose and fell in step, the total would vary just as much as each part.",
+    "options": [
+     "Then the bad years add up, and mixing helps little.",
+     "Right: the less the parts move together, the steadier the sum.",
+     "High yield does not make the years more even.",
+     "Relatives often respond alike to weather and pests."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-15",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observations point to a complementarity effect? Select all that apply.",
+   "options": [
+    "Roots of the partners reach different depths",
+    "One tall species shades out the rest",
+    "The species of the mix take up nitrate at the same time and depth",
+    "Grass is greener next to clover than next to grass"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Different use of resources and help between species both count.",
+    "options": [
+     "Right: together they use more of the soil.",
+     "Not right: this is a selection effect.",
+     "Not right: then they compete fully.",
+     "Right: clover brings in nitrogen, which helps its neighbor."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-16",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a survey of natural meadows, the plots with the most species have the least plant mass. Does this refute the experiments?",
+   "options": [
+    "Yes, since nature is a better guide than plots sown by hand",
+    "Yes, since the experiments should have used more species",
+    "No, since surveys of plants are not accurate enough",
+    "No, since fertile soil can raise mass and lower diversity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fertility is a confounding variable. In rich soil a few tall species shade out the rest.",
+    "options": [
+     "The two ask different questions.",
+     "More species would not change the point.",
+     "Counting plants is accurate enough for such a large pattern.",
+     "Right: soil differs between natural plots. In the experiment soil is the same, and just diversity is changed."
+    ]
+   }
+  },
+  {
+   "id": "eco-biodiversity-ecosystem-function-17",
+   "unit": "nutrient-cycles",
+   "topic": "biodiversity-ecosystem-function",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Three salmon populations each bring back 100 thousand fish on average, with an SD of 60 thousand, and they rise and fall independently. The SD of the sum is $\\sqrt{3}$ times 60. Write the setup for the CV of the total catch as a fraction. Then give the number.",
+   "why": {
+    "correct": "$\\frac{\\sqrt{3} \\times 60}{3 \\times 100} = \\frac{104}{300} = 0.35$, against $\\frac{60}{100} = 0.60$ for one population."
+   },
+   "setup": {
+    "answer": "sqrt(3) * 60 / (3 * 100)",
+    "mistakes": [
+     {
+      "expr": "3 * 60 / (3 * 100)",
+      "why": "That holds if all three rise and fall together."
+     },
+     {
+      "expr": "sqrt(3) * 60 / 100",
+      "why": "The average grows too: three populations bring 300."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sqrt",
+          "args": [
+           3
+          ]
+         },
+         60
+        ]
+       },
+       300
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  }
+ ]
+}

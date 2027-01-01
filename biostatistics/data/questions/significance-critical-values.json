@@ -1,0 +1,745 @@
+{
+ "stimuli": {
+  "significance-critical-values-s1": {
+   "kind": "quantitative",
+   "title": "An infusion pump on the test bench",
+   "text": "A pump is set to deliver 50.0 mL each hour. From thousands of earlier tests, the standard deviation of one hourly reading is known: 1.5 mL. In 25 test hours the mean is 50.7 mL. The technicians ask whether the true mean differs from 50.0 mL, with α = 0.05.",
+   "invented": true,
+   "table": {
+    "caption": "Pump readings (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Null value",
+      "50.0 mL"
+     ],
+     [
+      "Known standard deviation, σ",
+      "1.5 mL"
+     ],
+     [
+      "Number of test hours, n",
+      "25"
+     ],
+     [
+      "Sample mean",
+      "50.7 mL"
+     ]
+    ]
+   }
+  },
+  "significance-critical-values-s2": {
+   "kind": "quantitative",
+   "title": "Four field tests",
+   "text": "Four students each run a z-test at the 0.05 level.",
+   "invented": true,
+   "table": {
+    "caption": "Results of four z-tests (invented data for practice)",
+    "cols": [
+     "Student",
+     "Alternative",
+     "Test statistic <i>z</i>"
+    ],
+    "rows": [
+     [
+      "Fern",
+      "greater than the null value",
+      "1.80"
+     ],
+     [
+      "Gale",
+      "different from the null value",
+      "1.80"
+     ],
+     [
+      "Hana",
+      "greater than the null value",
+      "−2.40"
+     ],
+     [
+      "Ilan",
+      "different from the null value",
+      "−2.70"
+     ]
+    ]
+   }
+  },
+  "significance-critical-values-s3": {
+   "kind": "quantitative",
+   "title": "Output from a z-test",
+   "text": "A river has had a mean July temperature of 18.0 °C for decades, with a known standard deviation of 2.0 °C between daily readings. After a dam was removed, 16 July days chosen at random were measured. Treat the days as independent. A program gives this output.",
+   "invented": true,
+   "table": {
+    "caption": "Software output for the river study (invented data for practice)",
+    "cols": [
+     "Line",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Null hypothesis",
+      "mean = 18.0"
+     ],
+     [
+      "Alternative",
+      "mean ≠ 18.0"
+     ],
+     [
+      "n",
+      "16"
+     ],
+     [
+      "Sample mean",
+      "16.9"
+     ],
+     [
+      "Known σ",
+      "2.0"
+     ],
+     [
+      "Standard error",
+      "0.50"
+     ],
+     [
+      "z",
+      "−2.20"
+     ],
+     [
+      "p-value",
+      "0.028"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-significance-critical-values-1",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a significance level?",
+   "options": [
+    "The cutoff for the p-value that is chosen before the data are seen",
+    "The chance that the null hypothesis turns out to be true in the end",
+    "The size that a difference needs to have to matter to patients",
+    "The p-value that the software prints after it has read the data"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is written α (alpha). Many fields use 0.05.",
+    "options": [
+     "Right: the p-value is compared with it to make the decision.",
+     "No test gives that chance.",
+     "That is a medical question. A significance level is a cutoff for a probability.",
+     "The p-value comes from the data. The significance level is set before them."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-2",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup for the test statistic <i>z</i>. Then give its value.",
+   "stimulus": "significance-critical-values-s1",
+   "why": {
+    "correct": "$z = \\frac{50.7 - 50.0}{1.5/\\sqrt{25}} = \\frac{0.7}{0.3} = 2.33$. The mean lies 2.33 standard errors above the null value."
+   },
+   "setup": {
+    "answer": "(50.7 - 50.0) / (1.5 / sqrt(25))",
+    "mistakes": [
+     {
+      "expr": "(50.7 - 50.0) / 1.5",
+      "why": "That divides by the spread of single readings. A mean of 25 readings varies less: divide by 1.5/√25."
+     },
+     {
+      "expr": "(50.7 - 50.0) / (1.5 / 25)",
+      "why": "Divide σ by the square root of <i>n</i>, not by <i>n</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         50.7,
+         50
+        ]
+       },
+       {
+        "fn": "se",
+        "args": [
+         1.5,
+         25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-3",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the p-value of this two-sided test?",
+   "stimulus": "significance-critical-values-s1",
+   "why": {
+    "correct": "The area above $z = 2.33$ is 0.0099, and two tails make 0.0198. (Unrounded <i>z</i> gives 0.0196.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "zP",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.7,
+        0.3
+       ]
+      },
+      "two"
+     ]
+    },
+    "prob": true,
+    "tol": 0.0012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.7,
+          0.3
+         ]
+        },
+        "greater"
+       ]
+      },
+      "why": "That is one tail. \"Differs\" counts both, so double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-4",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion fits α = 0.05?",
+   "stimulus": "significance-critical-values-s1",
+   "options": [
+    "Reject the null hypothesis: the pump is broken and harms patients",
+    "Fail to reject the null hypothesis: the pump delivers exactly 50.0 mL",
+    "Reject the null hypothesis: the sample mean flow differs from 50.0 mL",
+    "Reject the null hypothesis: the true mean flow differs from 50.0 mL"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare, decide, then say it in the words of the study. Here the evidence points to a true mean above 50.0 mL.",
+    "options": [
+     "The test is about the mean flow. It says nothing about harm.",
+     "The p-value is 0.02, which is below 0.05. Also, a test never shows an exact value.",
+     "We knew that before the test. A conclusion is about the true mean.",
+     "Right: 0.02 is below 0.05, and the claim is about the population."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-5",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that the technicians had chosen α = 0.01 before the test. What would change?",
+   "stimulus": "significance-critical-values-s1",
+   "options": [
+    "The p-value would drop to about 0.004",
+    "They would fail to reject the null hypothesis",
+    "The test statistic would fall to about 0.47",
+    "The null value would move from 50.0 to 50.7"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The data give the p-value. The significance level only decides what you do with it.",
+    "options": [
+     "The p-value comes from the data and the null hypothesis. It does not depend on α.",
+     "Right: 0.02 is above 0.01, although the data are the same.",
+     "The test statistic does not depend on α.",
+     "The null value is the pump setting."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-6",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What critical value does Fern's one-sided test use? Give at least two decimal places.",
+   "stimulus": "significance-critical-values-s2",
+   "why": {
+    "correct": "All 5% sits in the upper tail, so the critical value has 95% of the area below it: 1.645."
+   },
+   "numeric": {
+    "from": {
+     "fn": "invNorm",
+     "args": [
+      0.95,
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "invNorm",
+       "args": [
+        0.975,
+        0,
+        1
+       ]
+      },
+      "why": "That leaves 2.5% in the upper tail, which is the two-sided critical value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-7",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fern and Gale have the same test statistic. How do their decisions compare?",
+   "stimulus": "significance-critical-values-s2",
+   "options": [
+    "Both reject, because the test statistics are equal",
+    "Both fail to reject, because 1.80 is below 1.96",
+    "Fern rejects and Gale fails to reject",
+    "Gale rejects and Fern fails to reject"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A two-sided test splits α between the tails, so each cutoff lies farther out.",
+    "options": [
+     "Gale compares 1.80 with 1.96, and it falls short.",
+     "1.96 is the two-sided critical value. Fern compares with 1.645.",
+     "Right: 1.80 is beyond 1.645 but not beyond 1.96.",
+     "It is the other way round. A two-sided test needs a larger <i>z</i>."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-8",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should Hana conclude?",
+   "stimulus": "significance-critical-values-s2",
+   "options": [
+    "Fail to reject: the result lies on the other side from the alternative",
+    "Reject: 2.40 is larger than the critical value once the minus sign is dropped",
+    "Reject: the p-value is 0.008, far below the 0.05 level that she has chosen",
+    "Switch the alternative to \"less than\" and reject the null hypothesis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A one-sided test gives no support for the direction that it left out.",
+    "options": [
+     "Right: \"greater\" looks at the upper tail, and −2.40 lies in the lower one. Her p-value is 0.99.",
+     "The sign matters in a one-sided test. This result points away from her alternative.",
+     "0.008 is the area below −2.40. \"Greater\" needs the area above, 0.992.",
+     "The alternative was fixed before the data. Switching now is unfair."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-9",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the p-value of Ilan's test?",
+   "stimulus": "significance-critical-values-s2",
+   "why": {
+    "correct": "The area below −2.70 is 0.0035, and the area above 2.70 is the same: 0.0069 in all. That is below 0.05, so Ilan rejects."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zP",
+     "args": [
+      -2.7,
+      "two"
+     ]
+    },
+    "prob": true,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "zP",
+       "args": [
+        -2.7,
+        "less"
+       ]
+      },
+      "why": "That is one tail. \"Different\" counts both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-10",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At α = 0.05, how low must the sample mean be (in °C) for the lower part of the rejection region?",
+   "stimulus": "significance-critical-values-s3",
+   "why": {
+    "correct": "Go 1.96 standard errors below the null value: $18.0 - 1.96 \\times 0.50 = 17.02$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "zCrit",
+         "args": [
+          0.95
+         ]
+        },
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        18,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That uses σ = 2.0. A mean of 16 days varies less, so use the standard error, 0.50."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        16.9,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "zCrit",
+           "args": [
+            0.95
+           ]
+          },
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "The rejection region is centered on the null value, not on the sample mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-11",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which significance levels does this result lead you to reject the null hypothesis? Select all that apply.",
+   "stimulus": "significance-critical-values-s3",
+   "options": [
+    "0.10",
+    "0.05",
+    "0.02",
+    "0.01"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Reject when the p-value is at or below α.",
+    "options": [
+     "Right: 0.028 is below 0.10.",
+     "Right: 0.028 is below 0.05.",
+     "0.028 is above 0.02, so you fail to reject.",
+     "0.028 is above 0.01, so you fail to reject."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-12",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence reports the result best?",
+   "stimulus": "significance-critical-values-s3",
+   "options": [
+    "Removing the dam had no effect on the temperature of the river (p > 0.01)",
+    "The mean July temperature differs from the old mean of 18.0 °C (z = −2.20, p = 0.028)",
+    "The result was significant, so the cooling of the river is large and important for fish",
+    "There is a 97.2% chance that the removal of the dam cooled the river in July"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Give the direction, the test statistic and the exact p-value. This before and after study cannot show by itself that the dam was the cause.",
+    "options": [
+     "Failing to reject at some level does not show that there was no effect.",
+     "Right: it states the finding and gives the exact p-value, so readers can judge for themselves.",
+     "Statistically significant does not mean large or important.",
+     "A p-value does not give the chance that a claim is true."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-13",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the rule for a test at the 0.05 level.",
+   "why": {
+    "correct": "Compare, decide, name."
+   },
+   "specific": {
+    "frame": "A p-value of 0.03 is ___ the significance level, so you ___. The result is called ___.",
+    "slots": {
+     "a": {
+      "label": "Compare",
+      "options": [
+       "below",
+       "above"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.03 is a smaller number than 0.05."
+      }
+     },
+     "b": {
+      "label": "Decide",
+      "options": [
+       "reject the null hypothesis",
+       "fail to reject the null hypothesis",
+       "accept the alternative as proven"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the decision when the p-value is above 0.05.",
+       "2": "A test gives evidence, not proof."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "statistically significant",
+       "practically important"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A p-value does not measure importance."
+      }
+     }
+    },
+    "model": "A p-value of 0.03 is below the significance level, so you reject the null hypothesis. The result is called statistically significant."
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-14",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A test gives p = 0.21 with α = 0.05. Which wording is right?",
+   "options": [
+    "We accept the null hypothesis, since it has been confirmed",
+    "We reject the alternative hypothesis, since it is now ruled out",
+    "We fail to reject the null hypothesis, since the evidence is weak",
+    "We reject the null hypothesis, since 0.21 is larger than 0.05"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Fail to reject\" sounds clumsy, but it says exactly what happened.",
+    "options": [
+     "A large p-value does not confirm it. Other values would fit the data too.",
+     "A test does not rule out the alternative.",
+     "Right: the data do not speak clearly against it, and that is all we can say.",
+     "Reject when the p-value is at or below α."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-15",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student gets p = 0.07 and then says, \"I will use α = 0.10, so it is significant.\" What is the problem?",
+   "options": [
+    "A significance level of 0.10 is not allowed in science",
+    "The p-value should have been doubled before the comparison",
+    "A p-value of 0.07 is above 0.10, so the claim is false",
+    "A cutoff picked to fit the result is no longer a test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Choose α before you see the data, and keep it.",
+    "options": [
+     "Some fields use it. The trouble is the timing.",
+     "Nothing here says that the test left out a tail.",
+     "0.07 is below 0.10.",
+     "Right: with a movable cutoff, nearly any result can be called significant."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-16",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two studies test the same treatment at α = 0.05. One finds p = 0.048, the other p = 0.053. What is the best view?",
+   "options": [
+    "The two studies give almost the same strength of evidence",
+    "The first shows that the treatment works, and the second shows that it fails",
+    "The second study was carried out with less care than the first one was",
+    "The studies contradict each other, so one of them has an error in it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why you report the exact p-value and not just \"significant\" or \"not significant\".",
+    "options": [
+     "Right: 0.048 and 0.053 are nearly equal. The cutoff lies between them by accident.",
+     "Neither shows either. A cutoff does not turn nearly equal evidence into opposite facts.",
+     "Nothing in a p-value tells you about care.",
+     "Their results agree closely."
+    ]
+   }
+  },
+  {
+   "id": "bst-significance-critical-values-17",
+   "unit": "hypothesis-tests",
+   "topic": "significance-critical-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab that tests drug purity uses α = 0.01 and two-sided <i>z</i>-tests. How far from 0 must <i>z</i> be to reject? Give at least two decimal places.",
+   "why": {
+    "correct": "Split 0.01 into two tails of 0.005. The value with 99.5% of the area below it is 2.576."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zCrit",
+     "args": [
+      0.99
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "invNorm",
+       "args": [
+        0.99,
+        0,
+        1
+       ]
+      },
+      "why": "That puts all of the 1% in one tail. A two-sided test puts 0.5% in each."
+     },
+     {
+      "from": {
+       "fn": "zCrit",
+       "args": [
+        0.95
+       ]
+      },
+      "why": "That is the critical value for α = 0.05."
+     }
+    ]
+   }
+  }
+ ]
+}

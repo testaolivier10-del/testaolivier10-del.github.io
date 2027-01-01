@@ -1,0 +1,248 @@
+{
+ "about": "The Immunology app pages. scripts/build-immunology.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in immunology/assets/<script>, which mounts into #app. premium names the Premium feature (ImmCore gates it). tools[] are the trainers of docs/immunology-spec.md section 5: page immunology/tools/<slug>.html, script immunology/assets/tools/<slug>.js, model immunology/assets/tools/math/<slug>.js (ImmMath.<camelSlug>), content immunology/data/tools/<slug>.json, validator scripts/lib/immunology-tool-checks/<slug>.mjs, test scripts/test/immunology-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; cross-builder and chi-square-lab carry none and are free (spec section 5).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Immunology practice problems by chapter, topic or skill: experiments, flow plots and case studies, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with experiments, flow plots and case studies.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Immunology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Immunology problems in several parts, from antibodies and antigen presentation to vaccines, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition immunology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Immunology tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your immunology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every immunology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "germinal-center-lab",
+   "kind": "simulator",
+   "name": "Germinal Center Lab",
+   "title": "Germinal Center Lab: where a better antibody comes from",
+   "topic": "somatic-hypermutation",
+   "also": [
+    {
+     "topic": "germinal-centers",
+     "query": ""
+    }
+   ],
+   "blurb": "Take the antigen away and watch a crowd of B cells turn into a contest.",
+   "lede": "Take the antigen away and watch a crowd of B cells turn into a contest.",
+   "desc": "Run a germinal center round by round: B cells mutate and compete for antigen, and affinity climbs. Then take away the antigen, AID or T cell help.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "two-signal-lab",
+   "kind": "simulator",
+   "name": "Two Signal Lab",
+   "title": "Two Signal Lab: what says dangerous",
+   "premium": "tools",
+   "topic": "costimulation-cd28",
+   "also": [
+    {
+     "topic": "ctla4-pd1-anergy",
+     "query": ""
+    },
+    {
+     "topic": "checkpoint-inhibitors",
+     "query": ""
+    }
+   ],
+   "blurb": "Give a T cell one signal, then both, and see which one it can come back from.",
+   "lede": "Give a T cell one signal, then both, and see which one it can come back from.",
+   "desc": "See why a T cell needs two signals: give it peptide with or without B7, run the week, and watch IL-2, CTLA-4 and a PD-1 blocker change the outcome.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "mhc-presentation-lab",
+   "kind": "simulator",
+   "name": "MHC Presentation Lab",
+   "title": "MHC Presentation Lab: which class carries it",
+   "premium": "tools",
+   "topic": "class-i-presentation",
+   "also": [
+    {
+     "topic": "class-ii-presentation",
+     "query": ""
+    },
+    {
+     "topic": "mhc-restriction",
+     "query": ""
+    },
+    {
+     "topic": "mhc-class-i-ii-structure",
+     "query": ""
+    }
+   ],
+   "blurb": "Drag a protein into the cytosol or in from outside, and watch which molecule carries it to the surface.",
+   "lede": "Drag a protein into the cytosol or in from outside, and watch which molecule carries it to the surface.",
+   "desc": "See how class I and class II MHC get their peptides: send a protein down either route, take out TAP or HLA-DM, and see where the traffic stops.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "vdj-lab",
+   "kind": "simulator",
+   "name": "V(D)J Lab",
+   "title": "V(D)J Lab: how one cell builds its own receptor gene",
+   "premium": "tools",
+   "topic": "rag-recombination",
+   "also": [
+    {
+     "topic": "vdj-gene-segments",
+     "query": ""
+    },
+    {
+     "topic": "receptor-diversity",
+     "query": ""
+    }
+   ],
+   "blurb": "Tap two segments and watch RAG refuse the pair, or cut it and build the seam base by base.",
+   "lede": "Tap two segments and watch RAG refuse the pair, or cut it and build the seam base by base.",
+   "desc": "Build an antibody gene: join V, D and J segments by the 12/23 rule, watch P and N nucleotides fill the seam, and see if it stays in frame.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "transplant-match-lab",
+   "kind": "simulator",
+   "name": "Transplant Match Lab",
+   "title": "Transplant Match Lab: a match is not a crossmatch",
+   "premium": "tools",
+   "topic": "hla-matching-crossmatch",
+   "also": [
+    {
+     "topic": "hla-genetics",
+     "query": ""
+    },
+    {
+     "topic": "graft-rejection",
+     "query": ""
+    }
+   ],
+   "blurb": "Tap a donor and see what stops a kidney: blood group, antibody, or nothing at all.",
+   "lede": "Tap a donor and see what stops a kidney: blood group, antibody, or nothing at all.",
+   "desc": "Match a kidney donor to an invented patient: blood group, crossmatch and HLA types, one test at a time. Then see how antibodies shrink the donor pool.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "flow-gating-lab",
+   "kind": "simulator",
+   "name": "Flow Gating Lab",
+   "title": "Flow Gating Lab: percent of what",
+   "premium": "tools",
+   "topic": "flow-cytometry",
+   "also": [
+    {
+     "topic": "t-cell-assays",
+     "query": ""
+    },
+    {
+     "topic": "scid-t-cell-defects",
+     "query": ""
+    }
+   ],
+   "blurb": "Draw a gate, and watch the same cells become two different percentages.",
+   "lede": "Draw a gate, and watch the same cells become two different percentages.",
+   "desc": "Learn to read flow cytometry: watch cells pass the laser, drag a gate, and see why the same cells give two different percentages.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "avidity-lab",
+   "kind": "simulator",
+   "name": "Avidity Lab",
+   "title": "Avidity Lab: why two arms are not twice one",
+   "premium": "tools",
+   "topic": "affinity-avidity",
+   "also": [
+    {
+     "topic": "antibody-isotypes",
+     "query": ""
+    },
+    {
+     "topic": "agglutination-precipitation",
+     "query": ""
+    }
+   ],
+   "blurb": "Drag the epitopes apart and watch the second arm stop reaching.",
+   "lede": "Drag the epitopes apart and watch the second arm stop reaching.",
+   "desc": "See the difference between affinity and avidity: drag epitopes apart on a virus, watch the second arm lose its grip, and see the binding curve move.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
+}

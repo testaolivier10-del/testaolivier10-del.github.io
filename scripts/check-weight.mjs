@@ -104,7 +104,7 @@ const SHELL_BUDGETS = [
   /* 35 -> 36 (tools v2 Test yourself navigation review, 2026-12-07): the "More below" cue and the natural height
      Test yourself stage on phones (tools audit 2026-12, data hidden in the stage); measured 35.5 KB. 35.8 KB with the
      "Question below" cue on phones and tablets (nav fix recheck, 2026-12-16). */
-  ['assets/course/kit2', 36],
+  ['assets/course/kit2', 36.5], // 36 -> 36.5: the plain sentence (K.cause().say) and Play that keeps its own place; measured 36.3
   /* A&P Predict the change's Explore, tools/predict-explore.js and .css (docs/tools-v2-anp-predict-brief.md): loaded only
      by that tool's page (its landing), so it is its own shell, not part of every A&P page's (review round 1). Four drawn
      body systems and the chain engine. Measured 32.8 KB in review round 1; 33.3 KB after recheck 1 (the adaptive ambient rate, the keep-out for the "before" word, arrows held until the shown number moves). */
@@ -282,7 +282,7 @@ const SHELL_BUDGETS = [
      today); measured 364.6 KB. */
   /* 366 -> 366.5 for registering General Chemistry, College Physics and Evolution (docs/college-science-courses.md):
      their rows in each shared course list and their color rules. Measured 366.9 KB live, with their Premium entries. */
-  ['site', 367], // Student test fixes (2026-12-23, docs/open-work.md).
+  ['site', 369 /* 367 -> 369: five more college courses in the registry copies (367.9 KB) */], // Student test fixes (2026-12-23, docs/open-work.md).
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -658,6 +658,11 @@ const SHELL_BUDGETS = [
      GenCalc (gen-calc.js) and the expression parser (gen-expr.js). Pedigrees are drawn at build time, so
      gen-pedigree.js is not shell. GEN_SHELL above, measured at Phase 0. */
   ['genetics', GEN_SHELL],
+  ['generalbiology', GEN_SHELL],
+  ['immunology', GEN_SHELL],
+  ['biostatistics', GEN_SHELL + 2], // the statistics calculator: measured 93.1 KB
+  ['humanphysiology', GEN_SHELL],
+  ['ecology', GEN_SHELL],
   ['evolution', GEN_SHELL],
   ['collegephysics', GEN_SHELL],
   ['generalchemistry', GEN_SHELL],
@@ -1026,6 +1031,11 @@ const BUDGETS = [
   ['human-geography/models.html', 27.5],
   ['human-geography/justify.html', 5],
   ['genetics/index.html', 8.5], // as environmental-science/index.html
+  ['generalbiology/index.html', 8.5], // as environmental-science/index.html
+  ['immunology/index.html', 8.5], // as environmental-science/index.html
+  ['biostatistics/index.html', 8.5], // as environmental-science/index.html
+  ['humanphysiology/index.html', 8.5], // as environmental-science/index.html
+  ['ecology/index.html', 8.5], // as environmental-science/index.html
   ['evolution/index.html', 8.5], // as environmental-science/index.html
   ['collegephysics/index.html', 8.5], // as environmental-science/index.html
   ['generalchemistry/index.html', 8.5], // as environmental-science/index.html
@@ -1033,6 +1043,11 @@ const BUDGETS = [
   ['microbiology/index.html', 8.5], // as environmental-science/index.html
   ['biochemistry/index.html', 8.5], // as environmental-science/index.html
   ['genetics/practice.html', 3.8],
+  ['generalbiology/practice.html', 3.8],
+  ['immunology/practice.html', 3.8],
+  ['biostatistics/practice.html', 3.8],
+  ['humanphysiology/practice.html', 3.8],
+  ['ecology/practice.html', 3.8],
   ['evolution/practice.html', 3.8],
   ['collegephysics/practice.html', 3.8],
   ['generalchemistry/practice.html', 3.8],
@@ -1040,6 +1055,11 @@ const BUDGETS = [
   ['microbiology/practice.html', 3.8],
   ['biochemistry/practice.html', 3.8],
   ['genetics/exams.html', 3],
+  ['generalbiology/exams.html', 3],
+  ['immunology/exams.html', 3],
+  ['biostatistics/exams.html', 3],
+  ['humanphysiology/exams.html', 3],
+  ['ecology/exams.html', 3],
   ['evolution/exams.html', 3],
   ['collegephysics/exams.html', 3],
   ['generalchemistry/exams.html', 3],
@@ -1047,6 +1067,11 @@ const BUDGETS = [
   ['microbiology/exams.html', 3],
   ['biochemistry/exams.html', 3],
   ['genetics/frq.html', 3],
+  ['generalbiology/frq.html', 3],
+  ['immunology/frq.html', 3],
+  ['biostatistics/frq.html', 3],
+  ['humanphysiology/frq.html', 3],
+  ['ecology/frq.html', 3],
   ['evolution/frq.html', 3],
   ['collegephysics/frq.html', 3],
   ['generalchemistry/frq.html', 3],
@@ -1054,6 +1079,11 @@ const BUDGETS = [
   ['microbiology/frq.html', 3],
   ['biochemistry/frq.html', 3],
   ['genetics/glossary.html', 30],
+  ['generalbiology/glossary.html', 30],
+  ['immunology/glossary.html', 30],
+  ['biostatistics/glossary.html', 30],
+  ['humanphysiology/glossary.html', 30],
+  ['ecology/glossary.html', 30],
   ['evolution/glossary.html', 30],
   ['collegephysics/glossary.html', 30],
   ['generalchemistry/glossary.html', 30],
@@ -1061,6 +1091,11 @@ const BUDGETS = [
   ['microbiology/glossary.html', 30],
   ['biochemistry/glossary.html', 30],
   ['genetics/tools.html', 5],
+  ['generalbiology/tools.html', 5],
+  ['immunology/tools.html', 5],
+  ['biostatistics/tools.html', 5],
+  ['humanphysiology/tools.html', 5],
+  ['ecology/tools.html', 5],
   ['evolution/tools.html', 5],
   ['collegephysics/tools.html', 5],
   ['generalchemistry/tools.html', 5],
@@ -1668,6 +1703,66 @@ function weigh(pageRel) {
     if (sheet) BUDGETS.push([`evolution/chapter-sheets/${sheet}`, 14]);
   }
 }
+/* The same for General Biology (generalbiology/assets/notes-index.json, build-generalbiology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'generalbiology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`generalbiology/lessons/${id}.html`, 22], [`generalbiology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'generalbiology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`generalbiology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Biostatistics (biostatistics/assets/notes-index.json, build-biostatistics.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'biostatistics', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`biostatistics/lessons/${id}.html`, 22], [`biostatistics/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'biostatistics', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`biostatistics/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Human Physiology (humanphysiology/assets/notes-index.json, build-humanphysiology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'humanphysiology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`humanphysiology/lessons/${id}.html`, 22], [`humanphysiology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'humanphysiology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`humanphysiology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Ecology (ecology/assets/notes-index.json, build-ecology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'ecology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`ecology/lessons/${id}.html`, 22], [`ecology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'ecology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`ecology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Immunology (immunology/assets/notes-index.json, build-immunology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'immunology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`immunology/lessons/${id}.html`, 22], [`immunology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'immunology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`immunology/chapter-sheets/${sheet}`, 14]);
+  }
+}
 /* The same for AP® Calculus AB (calculus/assets/notes-index.json, build-apcalc.mjs).
    Math is MathML on the page, so a calculus page is heavier than its text. */
 {
@@ -1890,6 +1985,41 @@ if (existsSync(EVO_BANK_DIR)) {
   }
 }
 DATA_BUDGETS.push(['evolution/assets/glossary.json', 150], ['evolution/assets/notes-index.json', 4], ['evolution/assets/summaries.json', 40]);
+const GBI_BANK_DIR = join(ROOT, 'generalbiology', 'assets', 'bank');
+if (existsSync(GBI_BANK_DIR)) {
+  for (const f of readdirSync(GBI_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`generalbiology/assets/bank/${f}`, f === 'index.json' ? 16 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['generalbiology/assets/glossary.json', 150], ['generalbiology/assets/notes-index.json', 5], ['generalbiology/assets/summaries.json', 40]);
+const BST_BANK_DIR = join(ROOT, 'biostatistics', 'assets', 'bank');
+if (existsSync(BST_BANK_DIR)) {
+  for (const f of readdirSync(BST_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`biostatistics/assets/bank/${f}`, f === 'index.json' ? 9.5 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['biostatistics/assets/glossary.json', 150], ['biostatistics/assets/notes-index.json', 4], ['biostatistics/assets/summaries.json', 40]);
+const HPH_BANK_DIR = join(ROOT, 'humanphysiology', 'assets', 'bank');
+if (existsSync(HPH_BANK_DIR)) {
+  for (const f of readdirSync(HPH_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`humanphysiology/assets/bank/${f}`, f === 'index.json' ? 12 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['humanphysiology/assets/glossary.json', 150], ['humanphysiology/assets/notes-index.json', 4], ['humanphysiology/assets/summaries.json', 40]);
+const ECO_BANK_DIR = join(ROOT, 'ecology', 'assets', 'bank');
+if (existsSync(ECO_BANK_DIR)) {
+  for (const f of readdirSync(ECO_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`ecology/assets/bank/${f}`, f === 'index.json' ? 9.5 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['ecology/assets/glossary.json', 150], ['ecology/assets/notes-index.json', 4], ['ecology/assets/summaries.json', 40]);
+const IMM_BANK_DIR = join(ROOT, 'immunology', 'assets', 'bank');
+if (existsSync(IMM_BANK_DIR)) {
+  for (const f of readdirSync(IMM_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`immunology/assets/bank/${f}`, f === 'index.json' ? 10 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['immunology/assets/glossary.json', 150], ['immunology/assets/notes-index.json', 4], ['immunology/assets/summaries.json', 40]);
 
 const dataRows = [];
 for (const [rel, budgetKb] of DATA_BUDGETS) {

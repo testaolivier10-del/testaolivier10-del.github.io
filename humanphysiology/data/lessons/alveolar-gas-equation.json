@@ -1,0 +1,72 @@
+{
+ "topic": "alveolar-gas-equation",
+ "hook": "Two people have the same low oxygen in their arteries. One has a sick lung and one has a healthy lung that gets too little air. A line of arithmetic tells them apart.",
+ "prereq": [
+  {
+   "q": "Alveolar ventilation is cut in half while the body makes the same CO₂. What happens to the CO₂ in the alveoli?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "All the CO₂ made has to leave in half the air.",
+   "review": "alveolar-ventilation"
+  },
+  {
+   "q": "What is the P<sub>O2</sub> of moist air in the trachea at sea level?",
+   "options": [
+    "150 mmHg",
+    "160 mmHg",
+    "47 mmHg"
+   ],
+   "correct": 0,
+   "why": "0.21 × (760 − 47) = 150 mmHg.",
+   "review": "gas-laws-partial-pressure"
+  }
+ ],
+ "figure": {
+  "figure": "alveolar-gas-equation-steps",
+  "caption": "Each step down has its own cause. The equation covers the step from trachea to alveoli."
+ },
+ "chain": [
+  {
+   "cause": "Air is moistened",
+   "effect": "P<sub>O2</sub> is 150 mmHg at sea level"
+  },
+  {
+   "cause": "In the alveoli oxygen leaves and CO<sub>2</sub> comes in",
+   "effect": "P<sub>O2</sub> drops by P<sub>CO2</sub>/R, about 50"
+  },
+  {
+   "cause": "Less ventilation means more CO<sub>2</sub>",
+   "effect": "so alveolar P<sub>O2</sub> falls further"
+  },
+  {
+   "cause": "Compare alveolar with arterial P<sub>O2</sub>",
+   "effect": "a large gap means trouble inside the lung"
+  }
+ ],
+ "ideas": [
+  "P<sub>A</sub>O<sub>2</sub> = F<sub>I</sub>O<sub>2</sub> × (P<sub>B</sub> − 47) − P<sub>a</sub>CO<sub>2</sub>/R.",
+  "On room air at sea level: 150 − 1.25 × P<sub>a</sub>CO<sub>2</sub>, with R = 0.8.",
+  "P<sub>CO2</sub> = 863 × CO<sub>2</sub> made/alveolar ventilation. Halve one, double the other.",
+  "<b>A–a difference:</b> small means healthy exchange, even when arterial P<sub>O2</sub> is low.",
+  "Capital A is alveolar. Small a is arterial."
+ ],
+ "misconception": {
+  "wrong": "A low arterial P<sub>O2</sub> means the lungs are damaged.",
+  "right": "Healthy lungs give a low value too, if they get too little air or thin air. Work out the A–a difference first."
+ },
+ "check": [
+  "hph-alveolar-gas-equation-1",
+  "hph-alveolar-gas-equation-2",
+  "hph-alveolar-gas-equation-3",
+  "hph-alveolar-gas-equation-4",
+  "hph-alveolar-gas-equation-7",
+  "hph-alveolar-gas-equation-8",
+  "hph-alveolar-gas-equation-10",
+  "hph-alveolar-gas-equation-13"
+ ],
+ "summary": "Alveolar P<sub>O2</sub> is the moist inspired value minus P<sub>CO2</sub>/R. Ventilation sets P<sub>CO2</sub>, so too little breathing raises CO<sub>2</sub> and lowers oxygen together. The gap between alveolar and arterial P<sub>O2</sub> tells you if the lungs pass oxygen on as they should."
+}

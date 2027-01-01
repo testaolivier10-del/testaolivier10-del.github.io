@@ -1,0 +1,71 @@
+{
+ "topic": "mann-whitney",
+ "hook": "Eleven birds with a broken wing get a soft wrap or a splint. Most heal in two to six weeks. One bird needs 160 days. Should that single bird decide which bandage is better?",
+ "prereq": [
+  {
+   "q": "In a signed-rank test, what rank does the largest of 9 differences get, if it is 40 times as large as the smallest?",
+   "options": [
+    "9",
+    "40",
+    "1"
+   ],
+   "correct": 0,
+   "why": "Ranks keep the order and forget the distance.",
+   "review": "sign-signed-rank"
+  },
+  {
+   "q": "What makes two groups independent samples?",
+   "options": [
+    "No unit in one is tied to a unit in the other",
+    "They have equal sizes",
+    "They have equal means"
+   ],
+   "correct": 0,
+   "why": "Otherwise the data are paired.",
+   "review": "two-sample-t-pooled"
+  }
+ ],
+ "figure": {
+  "figure": "mann-whitney-pairs",
+  "caption": "Forget the days. Just ask who took longer, pair by pair."
+ },
+ "chain": [
+  {
+   "cause": "You rank all values together",
+   "effect": "outliers and skew lose their pull"
+  },
+  {
+   "cause": "If the groups do not differ, high and low ranks are dealt out by luck",
+   "effect": "each group wins about half of the pairs"
+  },
+  {
+   "cause": "One group wins far more than half",
+   "effect": "the smaller U is far below its expected value"
+  },
+  {
+   "cause": "Few of the possible deals give a U that small",
+   "effect": "the p-value is small"
+  }
+ ],
+ "ideas": [
+  "$U_1 = R_1 - \\frac{n_1(n_1 + 1)}{2}$, and $U_1 + U_2 = n_1 n_2$. The smaller U is the test statistic.",
+  "The smaller U is, the stronger the evidence.",
+  "$\\frac{U}{n_1 n_2}$ estimates the chance that a value from one group beats a value from the other.",
+  "It is a test of medians only if both groups have the same shape and spread."
+ ],
+ "misconception": {
+  "wrong": "The Mann-Whitney U test compares two medians.",
+  "right": "It compares how often values in one group exceed values in the other. That matches the medians when the two shapes are alike. Otherwise two groups with the same median can still differ."
+ },
+ "check": [
+  "bst-mann-whitney-1",
+  "bst-mann-whitney-2",
+  "bst-mann-whitney-3",
+  "bst-mann-whitney-4",
+  "bst-mann-whitney-6",
+  "bst-mann-whitney-7",
+  "bst-mann-whitney-9",
+  "bst-mann-whitney-16"
+ ],
+ "summary": "For two independent groups with outliers, strong skew or ordered categories, rank all values together. U counts the pairs in which one group is ahead. A small U for one group, or a large one, means that values in one group tend to be larger. Report the medians and the share of pairs."
+}

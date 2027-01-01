@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "allelic-exclusion-s1": {
+   "kind": "quantitative",
+   "title": "Whose heavy chain is on the cell?",
+   "text": "A mouse inherits heavy chain allele <i>a</i> from one parent and allele <i>b</i> from the other. The two constant regions differ slightly, so labeled antibodies can tell them apart. Flow cytometry sorts its blood B cells.",
+   "invented": true,
+   "table": {
+    "caption": "Heavy chains on 100,000 B cells (invented data for practice)",
+    "cols": [
+     "Heavy chain on the surface",
+     "B cells (%)"
+    ],
+    "rows": [
+     [
+      "<i>a</i> only",
+      "48.8"
+     ],
+     [
+      "<i>b</i> only",
+      "50.7"
+     ],
+     [
+      "both <i>a</i> and <i>b</i>",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "allelic-exclusion-s2": {
+   "kind": "quantitative",
+   "title": "Reading both chromosomes",
+   "text": "A lab grows 500 separate B cell clones and reads the heavy chain locus on both chromosomes of each. One copy holds a productive VDJ joint in every clone. The table describes the other copy.",
+   "invented": true,
+   "table": {
+    "caption": "The second heavy chain copy in 500 clones (invented data for practice)",
+    "cols": [
+     "The other copy",
+     "Clones"
+    ],
+    "rows": [
+     [
+      "D joined to J, no V joined yet",
+      "298"
+     ],
+     [
+      "VDJ joined, out of frame",
+      "202"
+     ],
+     [
+      "VDJ joined, productive",
+      "0"
+     ]
+    ]
+   }
+  },
+  "allelic-exclusion-s3": {
+   "kind": "quantitative",
+   "title": "A ready-made heavy chain",
+   "text": "Researchers put a finished heavy chain gene into the germline of mice. They then ask how many B cells also joined a heavy chain gene of their own.",
+   "invented": true,
+   "table": {
+    "caption": "Joining in three kinds of mice (invented data for practice)",
+    "cols": [
+     "Mice",
+     "B cells with a VDJ joint of their own (%)"
+    ],
+    "rows": [
+     [
+      "no added gene",
+      "100"
+     ],
+     [
+      "added gene, chain can sit in the membrane",
+      "4"
+     ],
+     [
+      "added gene, chain lacks the membrane piece",
+      "98"
+     ]
+    ]
+   }
+  },
+  "allelic-exclusion-s4": {
+   "kind": "quantitative",
+   "title": "One gene, three messages",
+   "text": "The same rearranged heavy chain gene is read in a resting B cell and in a plasma cell that came from it. Each messenger RNA is given as a share of all heavy chain mRNA in that cell.",
+   "invented": true,
+   "table": {
+    "caption": "Heavy chain messages (invented data for practice)",
+    "cols": [
+     "mRNA",
+     "Resting B cell (%)",
+     "Plasma cell (%)"
+    ],
+    "rows": [
+     [
+      "IgM, membrane form",
+      "61",
+      "3"
+     ],
+     [
+      "IgM, secreted form",
+      "4",
+      "97"
+     ],
+     [
+      "IgD, membrane form",
+      "35",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-allelic-exclusion-1",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does allelic exclusion mean for one B cell?",
+   "options": [
+    "It makes one heavy chain and then stops dividing",
+    "It uses the heavy chain gene of one chromosome",
+    "It throws away one of its two chromosomes 14",
+    "It uses the mother's copy of the heavy chain gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most genes are read from both chromosomes. Antigen receptor genes are an exception.",
+    "options": [
+     "The cell goes on dividing. What stops is the joining of more heavy chain genes.",
+     "Right: one of the two copies is used and the other stays silent, so all its receptors are alike.",
+     "Both chromosomes stay. Just one makes a working heavy chain.",
+     "Either copy can be used. Which one is a matter of chance in each cell."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-2",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 100,000 cells carry both kinds of heavy chain?",
+   "stimulus": "allelic-exclusion-s1",
+   "why": {
+    "correct": "0.5% is 0.005: $100{,}000 \\times 0.005 = 500$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100000,
+      0.005
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50000,
+      "why": "That is 50%, not 0.5%. Divide the percentage by 100 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-3",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers show about the choice between the two alleles?",
+   "stimulus": "allelic-exclusion-s1",
+   "options": [
+    "Each cell uses both, but <i>b</i> is a little stronger",
+    "The mouse is a mixture of cells from two parents",
+    "Each cell picks one, and about half pick each",
+    "Allele <i>a</i> is damaged in about half of the mice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The body as a whole uses both alleles. A single cell uses one.",
+    "options": [
+     "Then most cells would show both. Just 0.5% do.",
+     "Every cell inherited both alleles. They differ in which one they use.",
+     "Right: single positive cells split almost evenly, and double positive cells are rare.",
+     "One mouse was tested, and both alleles work in it."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-4",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose there were no exclusion: each copy is joined once, each has a 1/3 chance of being productive, and cells with no working copy die. What percentage of the surviving cells would show both heavy chains?",
+   "stimulus": "allelic-exclusion-s1",
+   "why": {
+    "correct": "Both work: $\\frac{1}{3} \\times \\frac{1}{3} = \\frac{1}{9}$. At least one works: $1 - \\frac{4}{9} = \\frac{5}{9}$. So $\\frac{1/9}{5/9} = 20\\%$. The mouse shows 0.5%, so chance alone does not explain it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        "1/3",
+        "1/3"
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          "2/3",
+          "2/3"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        9
+       ]
+      },
+      "why": "That is the share of all cells. The question asks about survivors, 5/9 of the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-5",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a clone whose other copy is out of frame, which copy was probably tried first?",
+   "stimulus": "allelic-exclusion-s2",
+   "options": [
+    "Neither, because the joints came from the parents",
+    "Both copies were joined in the same instant",
+    "The productive one, and then the cell tried again",
+    "The out-of-frame one, and then the cell tried again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Success stops the process. Failure lets it continue.",
+    "options": [
+     "Germline DNA has no joints. Each cell makes its own.",
+     "V joins DJ on one copy at a time. Simultaneous joints would sometimes both be productive.",
+     "A success stops further joining, so the other copy would have stayed at DJ.",
+     "Right: a failure lets the cell go on to its second copy, which then worked."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-6",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the clones needed a second try?",
+   "stimulus": "allelic-exclusion-s2",
+   "why": {
+    "correct": "$\\frac{202}{500} = 40.4\\%$. The simple model says 40%: 2/9 succeed on the second try out of 5/9 that succeed at all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      202,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        298,
+        500
+       ]
+      },
+      "why": "Those clones succeeded the first time. Their other copy never got past DJ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-7",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would argue against the idea that a working heavy chain stops further joining?",
+   "stimulus": "allelic-exclusion-s2",
+   "options": [
+    "Many clones with one DJ and one VDJ joint",
+    "Many clones with two productive VDJ joints",
+    "Some clones with one out-of-frame VDJ joint",
+    "Some cells that die with two failed joints"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good model says in advance what would prove it wrong.",
+    "options": [
+     "This is what stopping after a success leaves behind.",
+     "Right: that would mean joining went on after a success. The lab found none.",
+     "A failed first try is expected in the model.",
+     "The model predicts this for about 4 cells in 9."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-8",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What tells a developing B cell to stop joining heavy chain genes?",
+   "stimulus": "allelic-exclusion-s3",
+   "options": [
+    "A heavy chain that has been released by the cell",
+    "An antigen that binds to the finished antibody",
+    "A heavy chain gene of any kind in its DNA",
+    "A heavy chain that has reached the cell membrane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The chain must report from the membrane. There it pairs with a stand-in for the light chain and signals \"it works\".",
+    "options": [
+     "A chain without the membrane piece did not stop joining.",
+     "No antigen is part of this experiment. The signal comes before antigen.",
+     "The third row has an added gene too, and joining went on.",
+     "Right: the added gene stops joining when its chain can sit in the membrane, and fails to when it cannot."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-9",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage did the added membrane chain lower the share of cells with their own joint?",
+   "stimulus": "allelic-exclusion-s3",
+   "why": {
+    "correct": "It fell from 100 to 4: $\\frac{100 - 4}{100} = 96\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        4
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is what remains. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-10",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mice with the added membrane chain have which kind of B cells?",
+   "stimulus": "allelic-exclusion-s3",
+   "options": [
+    "Most have two heavy chains, one of them their own",
+    "Most have no antigen receptor on their surface",
+    "Most share one heavy chain and also one light chain",
+    "Most share one heavy chain but differ in light chains"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such mice are used to follow B cells with a known heavy chain.",
+    "options": [
+     "Just 4% joined a heavy chain gene of their own.",
+     "A heavy chain that works and a light chain give a receptor.",
+     "The light chain genes were not added. Each cell joins its own.",
+     "Right: the heavy chain is given, while each cell still joins its own light chain gene."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-11",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can one resting B cell make IgM and IgD at the same time?",
+   "stimulus": "allelic-exclusion-s4",
+   "options": [
+    "It cuts the mu exons out of its DNA",
+    "One long RNA is spliced in two ways",
+    "It joins two different V, D and J sets",
+    "It uses one chromosome for each class"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IgM and IgD on one cell have the same variable regions.",
+    "options": [
+     "Then it could no longer make IgM. The DNA keeps both.",
+     "Right: the same VDJ exon is joined to either the mu or the delta exons.",
+     "Then the two would bind different things. They share one binding site.",
+     "One chromosome is excluded. Both messages come from the other."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-12",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is the ratio of secreted to membrane IgM message higher in the plasma cell than in the resting cell? Give a whole number.",
+   "stimulus": "allelic-exclusion-s4",
+   "why": {
+    "correct": "Plasma cell: $\\frac{97}{3} = 32.3$. Resting cell: $\\frac{4}{61} = 0.0656$. The ratio of the two is $\\frac{32.3}{0.0656} \\approx 493$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        97,
+        3
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4,
+        61
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        97,
+        3
+       ]
+      },
+      "why": "That is the ratio in the plasma cell. Divide it by the ratio in the resting cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-13",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The plasma cell releases IgM. How does the antigen specificity of this IgM compare with that of the old receptor?",
+   "stimulus": "allelic-exclusion-s4",
+   "options": [
+    "It is new, since the cell has joined new segments",
+    "It is the same, since the VDJ exon has not changed",
+    "It is broader, since the membrane piece is gone",
+    "It is lost, since the secreted tail blocks the site"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Splicing changes the tail and leaves the tips alone.",
+    "options": [
+     "Mature B cells do not join a new heavy chain gene to make plasma cells.",
+     "Right: only the end of the heavy chain is different.",
+     "The membrane piece is far from the binding site.",
+     "The tail is at the other end of the molecule."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-14",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After its heavy chain works, a B cell can try light chains at four places: two kappa copies and two lambda copies. If each is tried once with a 1/3 chance, what is the chance that at least one works?",
+   "why": {
+    "correct": "All four fail with a chance of $(\\frac{2}{3})^4 = \\frac{16}{81}$. So $1 - \\frac{16}{81} = \\frac{65}{81} = 0.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        "2/3",
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        "2/3",
+        4
+       ]
+      },
+      "why": "That is the chance that all four fail. Subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        3
+       ]
+      },
+      "why": "Adding the chances gives more than 1, which no probability can be."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-15",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Imagine a B cell in which allelic exclusion failed, so that two heavy chains and one light chain are made. What could follow? Select all that apply.",
+   "options": [
+    "The cell has two kinds of binding site",
+    "Some of its antibodies have two unlike arms",
+    "The cell loses its light chain genes",
+    "Its antibodies stop binding any antigen"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Clonal selection works because one cell stands for one specificity.",
+    "options": [
+     "Each heavy chain forms its own site with the light chain.",
+     "Two different heavy chains can pair with each other.",
+     "Nothing in this failure removes light chain genes.",
+     "Each site can still bind. The trouble is that they bind different things."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-16",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a strain of mice, the M1 and M2 exons of the mu gene are removed from both chromosomes. What do you expect in developing B cells that join a productive VDJ? Select all that apply.",
+   "options": [
+    "They lose the VDJ exon that they have just made",
+    "They place mu chains in the membrane as usual",
+    "They switch to making T cell receptors instead",
+    "They get no signal that the heavy chain works"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The membrane form is a checkpoint as well as a receptor.",
+    "options": [
+     "Removing M1 and M2 does not touch the VDJ exon.",
+     "M1 and M2 code for the piece that crosses the membrane.",
+     "Losing two mu exons does not turn a B cell into a T cell.",
+     "The chain cannot sit in the membrane, so it cannot report. Such mice have hardly any mature B cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-17",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A blood sample from a patient with a B cell tumor shows kappa chains on 98% of the B cells. In most people it is about 60%. Why does this suggest a clone?",
+   "options": [
+    "Tumor cells read kappa and lambda genes at the same time",
+    "Each B cell and its daughters keep one light chain type",
+    "Kappa chains make a B cell divide faster than lambda does",
+    "Tumor cells join new kappa segments each time they divide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Laboratories use the kappa to lambda ratio in this way.",
+    "options": [
+     "Then cells with both would rise. Here one type crowds out the other.",
+     "Right: a tumor that grew from a single kappa cell adds kappa cells and no lambda cells.",
+     "Healthy kappa and lambda cells grow alike. The cause is the shared ancestor.",
+     "Mature B cells keep the light chain that they have."
+    ]
+   }
+  },
+  {
+   "id": "imm-allelic-exclusion-18",
+   "unit": "receptor-gene-rearrangement",
+   "topic": "allelic-exclusion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about how B cell genes are controlled.",
+   "why": {
+    "correct": "One acts on the choice of gene, the other on the finished RNA."
+   },
+   "specific": {
+    "frame": "Which chromosome supplies the heavy chain is settled by ___. Whether IgM stays in the membrane or is secreted is settled by ___.",
+    "slots": {
+     "a": {
+      "label": "Chromosome",
+      "options": [
+       "allelic exclusion",
+       "alternative splicing",
+       "the 12/23 rule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Splicing works on RNA from the copy that is already in use.",
+       "2": "That rule says which segments can be joined, not which chromosome is used."
+      }
+     },
+     "b": {
+      "label": "Membrane or secreted",
+      "options": [
+       "alternative splicing",
+       "allelic exclusion",
+       "a second joint of V, D and J"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That picks the gene copy. The tail is chosen when its RNA is processed.",
+       "2": "The variable region has nothing to do with the tail."
+      }
+     }
+    },
+    "model": "Allelic exclusion settles which chromosome is used. Alternative splicing settles whether IgM stays in the membrane or is secreted."
+   }
+  }
+ ]
+}

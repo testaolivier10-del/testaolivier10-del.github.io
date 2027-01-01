@@ -1,0 +1,72 @@
+{
+ "topic": "calcium-phosphate-pth",
+ "hook": "Your skeleton holds about a thousand times as much calcium as all the fluid outside your cells. A change of only a third in the free part can bring on cramps or stop you from thinking straight. Four glands, each as big as a grain of rice, keep watch.",
+ "prereq": [
+  {
+   "q": "What does RANKL do?",
+   "options": [
+    "It makes osteoclasts form",
+    "It makes osteoblasts die",
+    "It hardens the osteoid"
+   ],
+   "correct": 0,
+   "why": "Osteoclasts then free calcium and phosphate.",
+   "review": "bone-remodeling"
+  },
+  {
+   "q": "Nerve fires more easily when threshold and resting potential are how far apart?",
+   "options": [
+    "Closer together",
+    "Further apart",
+    "The distance does not matter"
+   ],
+   "correct": 0,
+   "why": "A small depolarization is then enough.",
+   "review": "action-potential-phases"
+  }
+ ],
+ "figure": {
+  "figure": "calcium-phosphate-pth-organs",
+  "caption": "Start at the glands and follow each arrow to the plasma."
+ },
+ "chain": [
+  {
+   "cause": "Free calcium in plasma falls",
+   "effect": "the parathyroid glands release more PTH within seconds"
+  },
+  {
+   "cause": "PTH reaches the kidney",
+   "effect": "calcium is kept, phosphate is lost and calcitriol is made"
+  },
+  {
+   "cause": "PTH reaches bone, and calcitriol reaches the gut",
+   "effect": "more calcium enters the blood"
+  },
+  {
+   "cause": "Free calcium climbs",
+   "effect": "the sensing receptor turns PTH down"
+  }
+ ],
+ "ideas": [
+  "Free (ionized) calcium is about half of the total. It is what is controlled.",
+  "<b>PTH</b>: calcium up, phosphate down.",
+  "<b>Calcitriol</b>: calcium up, phosphate up, by way of the gut.",
+  "<b>FGF23</b> from bone: phosphate down, calcitriol down.",
+  "High calcium with high PTH: the gland is at fault. Low calcium with high PTH: the gland is responding."
+ ],
+ "misconception": {
+  "wrong": "Low calcium makes muscles weak and quiet, since they need calcium to contract.",
+  "right": "Muscle uses calcium from its own store. Low calcium outside makes nerves fire too easily, so the result is cramps."
+ },
+ "check": [
+  "hph-calcium-phosphate-pth-1",
+  "hph-calcium-phosphate-pth-2",
+  "hph-calcium-phosphate-pth-3",
+  "hph-calcium-phosphate-pth-5",
+  "hph-calcium-phosphate-pth-8",
+  "hph-calcium-phosphate-pth-11",
+  "hph-calcium-phosphate-pth-14",
+  "hph-calcium-phosphate-pth-18"
+ ],
+ "summary": "Free calcium is held within a narrow range. When it falls, PTH rises at once. It has bone release calcium, the kidney keep it and drop phosphate, and the kidney make calcitriol, which raises absorption in the gut. FGF23 looks after phosphate. To read a blood test, ask whether PTH fits the calcium."
+}

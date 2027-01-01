@@ -1,0 +1,51 @@
+/* Odds Lab (biostatistics/assets/tools/odds-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: blue a share of all (risk), purple ill against well (odds), rust ill. */
+.od-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .od-stage{flex:1;}
+.od-stage [hidden]{display:none !important;}
+.od-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#F0DFB4;font-family:var(--font-ui);}
+.od-svg{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.od-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* the row above the picture */
+.od-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none;} .od-pre,.od-acts{display:flex;flex-wrap:wrap;gap:6px;} .od-acts{margin-left:auto;}
+.od-b,.od-chip,.od-sel{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 15px;margin:0;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:900 14.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer;touch-action:manipulation;} .od-sel{border-radius:14px;}
+.od-b:hover,.od-chip:hover{border-color:var(--cink);} .od-b:focus-visible,.od-chip:focus-visible,.od-sel:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .od-b .tk2-i{width:18px;height:18px;}
+.od-chip[aria-pressed="true"],.od-b[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);color:var(--cink);}
+/* the line under the picture: room for two lines from the start, so nothing jumps during a drag */
+.od-why{flex:none;min-height:46px;} .od-why .is-risk{--cz-ink:#1B5FA8;} .od-why .is-odds{--cz-ink:#8A2F86;}
+:root[data-theme="dark"] .od-why .is-risk{--cz-ink:#A9CDF8;} :root[data-theme="dark"] .od-why .is-odds{--cz-ink:#F0B4EC;}
+/* Test yourself */
+.od-num{display:flex;flex-direction:column;gap:5px;} .od-lab{font:800 14px var(--font-ui);color:var(--ink);} .od-in{display:flex;}
+.od-in input{width:150px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.od-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .od-num.is-no input{border-color:var(--bad);} .od-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.od-q,.od-form,.od-msg,.od-act{display:flex;flex-direction:column;gap:12px;}
+.od-msg:empty,.od-act:empty,.od-sol:empty,.od-q:empty,.od-below:empty{display:none;}
+.od-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.od-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.od-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 15.5px/1.3 var(--font-ui);cursor:pointer;}
+.od-op:hover{border-color:var(--cink);} .od-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .od-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.od-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .od-op input{color-scheme:dark;}
+.od-op.is-no{border-color:var(--bad);} .od-op.is-ok{border-color:var(--good);} .od-op.is-off{opacity:.55;cursor:default;}
+.od-below .tk2-ok-t{margin-top:4px;} .od-below .od-msg:has(.tk2-ok-t) ~ .od-form .od-ops{display:none;}
+.od-check{align-self:flex-start;min-width:130px;} .od-check[hidden]{display:none;}
+.od-msg .tk2-ok-t{margin:0;}
+.od-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.od-act .tk2-btn{align-self:stretch;}
+.od-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.od-ref p{margin:0 0 10px;} .od-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px) and (max-width:1300px){ .od-chip,.od-b{padding:0 11px;font-size:13.5px;} }
+@media (max-width:1239px){ .od-pre{flex:1 1 150px;max-width:300px;} .od-sel{width:100%;} }
+@media (max-width:999px){ .od-pre{max-width:none;} }
+@media (min-width:1000px) and (max-height:800px){ .ls-root .od-scene{min-height:430px;} }
+@media (max-width:640px){
+  .od-scene{border-radius:14px;min-height:0;} .od-row{gap:6px;} .od-pre{flex:1 1 100%;} .od-acts{margin:0;flex:1 1 100%;flex-wrap:nowrap;} .od-b{flex:1 1 auto;padding:0 8px;font-size:13.5px;}
+  .od-why{min-height:90px;}
+}
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+@media (max-width:379px){ .od-acts .od-b{font-size:12.5px;padding:0 5px;gap:4px;} }
+/* its own pieces */
+.od-row .tk2-tabs{margin:0;} .od-pre{margin-left:auto;} .od-u{align-self:center;margin-left:8px;font:800 18px var(--font-ui);color:var(--ink);}
+@media (max-width:999px){ .od-pre{margin-left:0;flex:1 1 140px;} } @media (max-width:640px){ .od-row .tk2-tabs{flex:1 1 100%;} }
+@media (min-width:1000px){ .od-why{min-height:60px;} }
+@media (max-width:379px){ .od-row .tk2-tab-n{display:none;} .od-row .tk2-tab{padding-left:8px;padding-right:8px;font-size:14px;} }

@@ -1,0 +1,71 @@
+{
+ "topic": "glycolysis-steps",
+ "hook": "A red blood cell spends about 120 days racing through your vessels with no nucleus and no mitochondria. It still has to pump ions and keep its shape, and that takes ATP. It earns every bit of it from ten small reactions in its cytosol, the same ten that run in yeast, in oak roots and in most bacteria.",
+ "prereq": [
+  {
+   "q": "A molecule loses electrons to NAD<sup>+</sup>. What has happened to the molecule?",
+   "options": [
+    "It has been oxidized",
+    "It has been reduced",
+    "It has been hydrolyzed"
+   ],
+   "correct": 0,
+   "why": "Loss of electrons is oxidation. NAD<sup>+</sup> is the one that is reduced.",
+   "review": "redox-respiration-overview"
+  },
+  {
+   "q": "What does it mean to phosphorylate a molecule?",
+   "options": [
+    "To add a phosphate group to it",
+    "To split it with water",
+    "To take its electrons"
+   ],
+   "correct": 0,
+   "why": "The phosphate often comes from ATP, and it leaves the molecule more reactive.",
+   "review": "atp-energy-coupling"
+  }
+ ],
+ "figure": {
+  "figure": "glycolysis-steps-phases",
+  "caption": "Pay two, split, then collect on both halves."
+ },
+ "chain": [
+  {
+   "cause": "Two ATP put phosphate groups on glucose",
+   "effect": "the sugar is trapped in the cell and ready to split"
+  },
+  {
+   "cause": "The six carbon sugar splits",
+   "effect": "two G3P are left, so every later step happens twice"
+  },
+  {
+   "cause": "Each G3P gives electrons to NAD<sup>+</sup>",
+   "effect": "two NADH form and more phosphate is added"
+  },
+  {
+   "cause": "Phosphate groups move to ADP",
+   "effect": "four ATP form and two pyruvates are left"
+  }
+ ],
+ "ideas": [
+  "Net from one glucose: <b>2 ATP, 2 NADH, 2 pyruvate</b>. Four ATP are made and two are spent.",
+  "It runs in the cytosol. It needs no oxygen and releases no CO<sub>2</sub>.",
+  "The ATP comes from <b>substrate-level phosphorylation</b>: phosphate goes from a fuel molecule to ADP.",
+  "<b>PFK</b> sets the pace: slowed by ATP, sped up by AMP."
+ ],
+ "misconception": {
+  "wrong": "Glycolysis makes two ATP, so only two ATP are ever formed.",
+  "right": "Four are formed. Two were spent at the start, so the cell is two ahead at the end."
+ },
+ "check": [
+  "gbi-glycolysis-steps-1",
+  "gbi-glycolysis-steps-2",
+  "gbi-glycolysis-steps-3",
+  "gbi-glycolysis-steps-4",
+  "gbi-glycolysis-steps-5",
+  "gbi-glycolysis-steps-9",
+  "gbi-glycolysis-steps-10",
+  "gbi-glycolysis-steps-11"
+ ],
+ "summary": "Glycolysis splits one glucose into two pyruvates in the cytosol. It costs two ATP and returns four, with two NADH as well. It needs no oxygen, and nearly every kind of cell can do it."
+}

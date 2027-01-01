@@ -1,0 +1,71 @@
+{
+ "topic": "adjusting-confounders",
+ "hook": "People who take fish oil have higher blood pressure, by 14 points. Does the oil raise it? Then look at the ages: the people with the capsules are 16 years older. How much of the 14 points is left when you compare people of the same age?",
+ "prereq": [
+  {
+   "q": "What makes a variable a confounder?",
+   "options": [
+    "It is linked to the exposure and also affects the outcome",
+    "It is measured with a large error",
+    "It is caused by the outcome"
+   ],
+   "correct": 0,
+   "why": "A confounder offers another explanation for the link.",
+   "review": "confounding-cause"
+  },
+  {
+   "q": "What does a stratified analysis do?",
+   "options": [
+    "It compares exposed and unexposed units within each level of a third variable",
+    "It draws the same number of units from each group",
+    "It leaves out the units that do not fit"
+   ],
+   "correct": 0,
+   "why": "Within a stratum the third variable cannot confuse the comparison.",
+   "review": "simpson-mantel-haenszel"
+  }
+ ],
+ "figure": {
+  "figure": "adjusting-three-roles",
+  "caption": "Which way do the arrows point? That decides whether to adjust."
+ },
+ "chain": [
+  {
+   "cause": "Exposed and unexposed people differ in age",
+   "effect": "the crude estimate mixes exposure with age"
+  },
+  {
+   "cause": "Compare people of equal age, by strata or by regression",
+   "effect": "the adjusted estimate is left"
+  },
+  {
+   "cause": "The estimate changes a lot",
+   "effect": "age was confounding the crude result"
+  },
+  {
+   "cause": "The strata differ from each other instead",
+   "effect": "the effect itself depends on the group, so report each one"
+  }
+ ],
+ "ideas": [
+  "Confounding: a distortion. Remove it.",
+  "Effect modification: a finding. Describe it.",
+  "Adjust for causes of both exposure and outcome. Leave mediators and colliders alone.",
+  "Adjusted is not the same as proven: unmeasured confounders remain."
+ ],
+ "misconception": {
+  "wrong": "The more variables you adjust for, the better the estimate.",
+  "right": "Adjusting for a mediator hides part of the effect, and adjusting for a collider can create an association. Choose variables by their role."
+ },
+ "check": [
+  "bst-adjusting-confounders-1",
+  "bst-adjusting-confounders-2",
+  "bst-adjusting-confounders-3",
+  "bst-adjusting-confounders-6",
+  "bst-adjusting-confounders-7",
+  "bst-adjusting-confounders-9",
+  "bst-adjusting-confounders-11",
+  "bst-adjusting-confounders-15"
+ ],
+ "summary": "A crude estimate mixes the exposure with whatever travels with it. An adjusted estimate compares units that are alike in the confounders. If strata agree with each other but not with the crude value, that is confounding, and you report the adjusted value. If the strata truly differ, that is effect modification, and you report each of them. A causal diagram tells you which variables to adjust for."
+}

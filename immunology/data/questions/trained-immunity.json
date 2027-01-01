@@ -1,0 +1,616 @@
+{
+ "stimuli": {
+  "trained-immunity-s1": {
+   "kind": "quantitative",
+   "title": "Two stimuli, two weeks apart",
+   "text": "Human monocytes are taken from blood and given one stimulus on day 0. They rest in a dish for six days. On day 6 every well gets the same new stimulus, LPS from a different bacterium, and TNF is measured.",
+   "invented": true,
+   "table": {
+    "caption": "TNF from monocytes (invented data for practice)",
+    "cols": [
+     "First stimulus on day 0",
+     "TNF after the day 6 stimulus (pg/mL)"
+    ],
+    "rows": [
+     [
+      "nothing (plain medium)",
+      "900"
+     ],
+     [
+      "beta-glucan from yeast, low dose",
+      "3,150"
+     ],
+     [
+      "much LPS",
+      "260"
+     ],
+     [
+      "beta-glucan, with a blocker of the glucan receptor",
+      "940"
+     ]
+    ]
+   }
+  },
+  "trained-immunity-s2": {
+   "kind": "quantitative",
+   "title": "A vaccine in the first week of life",
+   "text": "Invented data in the style of trials in West Africa. Newborns are given a live bacterial vaccine against tuberculosis at birth or at 6 weeks. Deaths from all causes in the first 6 weeks are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Deaths in the first six weeks (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Deaths in the first 6 weeks",
+     "Deaths from tuberculosis"
+    ],
+    "rows": [
+     [
+      "vaccine at birth",
+      "1,500",
+      "18",
+      "0"
+     ],
+     [
+      "vaccine at 6 weeks",
+      "1,500",
+      "31",
+      "0"
+     ]
+    ]
+   }
+  },
+  "trained-immunity-s3": {
+   "kind": "quantitative",
+   "title": "How long does training last?",
+   "text": "Volunteers get a live bacterial vaccine. Their monocytes are taken before and at four later times and given the same test stimulus. The response is given as a percentage of the response before the vaccine.",
+   "invented": true,
+   "table": {
+    "caption": "One group of volunteers (invented data for practice)",
+    "cols": [
+     "Weeks after the vaccine",
+     "Response to the test stimulus (% of before)",
+     "H3K4me3 at the gene for the measured cytokine (% of before)"
+    ],
+    "rows": [
+     [
+      "2",
+      "310",
+      "290"
+     ],
+     [
+      "12",
+      "260",
+      "250"
+     ],
+     [
+      "52",
+      "180",
+      "170"
+     ],
+     [
+      "104",
+      "105",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-trained-immunity-1",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which row shows trained immunity?",
+   "stimulus": "trained-immunity-s1",
+   "options": [
+    "much LPS",
+    "beta-glucan, low dose",
+    "nothing",
+    "beta-glucan with a blocker"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Training and tolerance are two directions from the same starting point.",
+    "options": [
+     "These cells answer more weakly. That is tolerance.",
+     "Right: a first stimulus of one kind leaves the cells answering a different one more strongly, days later.",
+     "This is the line the others are compared with.",
+     "It is the same as plain medium, so no training took place."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-2",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the low dose of beta-glucan raise the TNF response?",
+   "stimulus": "trained-immunity-s1",
+   "why": {
+    "correct": "$\\frac{3{,}150}{900} = 3.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      3150,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2250,
+      "why": "That is the difference in pg/mL. A factor is one value divided by the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-3",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add to the experiment?",
+   "stimulus": "trained-immunity-s1",
+   "options": [
+    "It shows that beta-glucan is toxic to monocytes",
+    "It shows that the blocker trains the cells by itself",
+    "It shows that the glucan had to be recognized",
+    "It shows that LPS and glucan use the same receptor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Blocking the first step is the usual way to show that a response starts there.",
+    "options": [
+     "The cells answer the day 6 stimulus normally, so they are alive and able.",
+     "940 is about the same as plain medium, 900.",
+     "Right: with its receptor blocked the glucan does nothing, so the effect runs through that receptor.",
+     "This row has no LPS on day 0."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-4",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The experiment uses cells in a dish, with no lymphocytes. Why does that matter for the conclusion?",
+   "stimulus": "trained-immunity-s1",
+   "options": [
+    "It rules out memory T and B cells as the cause",
+    "It shows that antibody is not needed for the first stimulus",
+    "It proves that the change lasts for years",
+    "It makes the result true for the whole body"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Training is defined by what it is not: a response without antigen receptors.",
+    "options": [
+     "Right: the change must be in the monocytes themselves.",
+     "No antibody was added, but the design is not aimed at that question.",
+     "The experiment runs for six days.",
+     "One kind of cell in a dish never shows that."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-5",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the death rate per 1,000 children in the group vaccinated at birth?",
+   "stimulus": "trained-immunity-s2",
+   "why": {
+    "correct": "$\\frac{18}{1{,}500} \\times 1{,}000 = 12$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      18,
+      1500,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "/1000",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the number of deaths, not a rate per 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-6",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percentage is the death rate lower in the group vaccinated at birth?",
+   "stimulus": "trained-immunity-s2",
+   "why": {
+    "correct": "The rates differ in the same way as the counts, since the groups are the same size: $\\frac{31 - 18}{31} = 42\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          31,
+          18
+         ]
+        },
+        31
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the difference in the number of deaths, not a percentage."
+     },
+     {
+      "value": 72,
+      "why": "That is the ratio 18/31 as a percentage, which is what remains, not the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-7",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nobody died of tuberculosis in either group. Why is that column worth printing?",
+   "stimulus": "trained-immunity-s2",
+   "options": [
+    "It rules out fewer tuberculosis deaths",
+    "It shows that the children were healthy",
+    "It shows that the two groups were the same size",
+    "It shows that the vaccine does not work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the vaccine lowers deaths from other causes, something broader than specific immunity is at work. Trained immunity is one proposed explanation.",
+    "options": [
+     "Right: the vaccine is for that disease, so the obvious explanation has to be ruled out first.",
+     "Children died in both groups.",
+     "The second column says that.",
+     "Six weeks is far too short to judge that, and there is no tuberculosis to prevent here."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-8",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Trials like this are hard to read. Which weakness matters most here?",
+   "stimulus": "trained-immunity-s2",
+   "options": [
+    "Deaths were counted in both groups",
+    "The number of children is above 1,000 per group",
+    "The two groups got the same vaccine",
+    "The follow-up is short"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trials of this kind have given mixed results, so researchers argue about how large the effect is. A good answer names what would settle it.",
+    "options": [
+     "That is what makes a comparison possible.",
+     "Larger groups give a clearer answer.",
+     "They differ in timing, which is the point of the trial.",
+     "Right: a gap in the first six weeks may shrink or vanish later, and only a longer count would show it."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-9",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two columns together suggest?",
+   "stimulus": "trained-immunity-s3",
+   "options": [
+    "The histone mark tracks the stronger response",
+    "The response is kept up by antibody",
+    "The histone mark causes the vaccine to last longer",
+    "The cells divide more each week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Changes that run together point to a mechanism. Showing cause takes an experiment that blocks the mark.",
+    "options": [
+     "Right: both rise and fall together, which fits the mark as part of the mechanism.",
+     "Antibody is not measured here, and monocytes in a dish answer without it.",
+     "The data show that they change together. They do not show which drives which.",
+     "Division is not measured, and the response falls over time."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-10",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does the response fall between week 2 and week 52?",
+   "stimulus": "trained-immunity-s3",
+   "why": {
+    "correct": "$310 - 180 = 130$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      310,
+      180
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1.72,
+      "why": "That is the ratio of the two values, not a difference in points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-11",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blood monocytes live only a few days. How can an effect still be seen at week 52?",
+   "stimulus": "trained-immunity-s3",
+   "options": [
+    "The same monocytes survive for a year",
+    "Memory T cells put the marks on the monocytes each week",
+    "Antibody from the vaccine keeps new monocytes alert",
+    "Their parent cells in the marrow are trained"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trained immunity in the marrow is sometimes called central, and training of cells in a tissue peripheral.",
+    "options": [
+     "They do not. Their life is measured in days.",
+     "The cells are tested alone in a dish.",
+     "Monocytes in a dish were washed free of serum antibody.",
+     "Right: training reaches the stem and progenitor cells, and new monocytes are born with the setting."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-12",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A researcher wants to show that the histone mark is needed, not just present. What is the best next experiment?",
+   "stimulus": "trained-immunity-s3",
+   "options": [
+    "Measure the mark in more volunteers",
+    "Give the vaccine twice and measure again",
+    "Measure the response at week 150",
+    "Block the enzyme that sets the mark during training"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From \"goes together\" to \"is needed\": remove the step and see whether the effect goes.",
+    "options": [
+     "More of the same measurement still shows only that they go together.",
+     "That tests the dose, not the mechanism.",
+     "That shows how long it lasts, not why.",
+     "Right: if training fails when the mark cannot be set, the mark is needed."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-13",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes trained immunity different from the memory of T and B cells?",
+   "options": [
+    "It happens in lymph nodes",
+    "It lasts longer than T cell memory",
+    "It is aimed at one antigen",
+    "It needs no rearranged receptor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Broad, shorter, and in cells with no receptor of their own.",
+    "options": [
+     "It is seen in blood, tissues and the bone marrow.",
+     "It fades within months to a few years, while T cell memory can last decades.",
+     "It raises the answer to many stimuli, the first one included.",
+     "Right: monocytes, macrophages and natural killer cells have none, and they are trained all the same."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-14",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations fit trained immunity? Select all that apply.",
+   "options": [
+    "Antibody against the vaccine protein rises after a second dose",
+    "Natural killer cells of vaccinated people make more cytokine after a month",
+    "A sore arm for two days after a vaccine",
+    "Macrophages in the lung respond faster weeks after a cleared infection",
+    "Monocytes answer a new microbe more strongly weeks after a vaccine"
+   ],
+   "correct": [
+    1,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Ask two questions: is a receptor from rearranged genes involved, and is the second stimulus a different one?",
+    "options": [
+     "That is B cell memory.",
+     "Natural killer cells can be trained as well.",
+     "That is ordinary inflammation.",
+     "Training of cells in a tissue is described as peripheral.",
+     "This is the classic finding, with a different microbe."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-15",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient who has been in intensive care with a long, severe infection catches a new one easily, and their monocytes answer weakly in a dish. What fits best?",
+   "options": [
+    "Trained immunity",
+    "A new mutation in the monocytes",
+    "A shortage of memory T cells",
+    "Innate tolerance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same cells can be tuned up or down. Dose and length seem to decide which way.",
+    "options": [
+     "That would give a stronger answer, not a weaker one.",
+     "Nothing points to that, and a general weak response after sepsis is well described.",
+     "The finding is in monocytes tested on their own.",
+     "Right: a large, long stimulus can leave innate cells answering less, which is one reason why later infections are a danger."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-16",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A trained monocyte uses much more glucose and makes lactate even with oxygen around. Why would blocking that change stop the training?",
+   "options": [
+    "This route supplies the histone marks",
+    "Glucose is the antigen that the cell remembers",
+    "A cell without glucose loses its receptors",
+    "Lactate is the cytokine that is measured"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Metabolism and the marks on DNA are tied together. That is why blocking one step stops the other.",
+    "options": [
+     "Right: the cell builds its marks and its new proteins from what the route provides.",
+     "Glucose is not an antigen.",
+     "Receptors are proteins, and the cells are alive and responding.",
+     "Lactate is a small acid, not a cytokine."
+    ]
+   }
+  },
+  {
+   "id": "imm-trained-immunity-17",
+   "unit": "immune-memory-tolerance",
+   "topic": "trained-immunity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the two directions.",
+   "why": {
+    "correct": "Training and tolerance are both lasting settings of innate cells."
+   },
+   "specific": {
+    "frame": "A low dose of fungal beta-glucan leaves monocytes answering ___ to a later, different stimulus, while a large dose of LPS leaves them answering ___.",
+    "slots": {
+     "a": {
+      "label": "After glucan",
+      "options": [
+       "more strongly",
+       "less strongly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the pattern after much LPS."
+      }
+     },
+     "b": {
+      "label": "After much LPS",
+      "options": [
+       "less strongly",
+       "more strongly",
+       "exactly as before"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the pattern after a low dose of glucan.",
+       "2": "Tolerance is a measurable fall."
+      }
+     }
+    },
+    "model": "A low dose of fungal beta-glucan leaves monocytes answering more strongly to a later, different stimulus, while a large dose of LPS leaves them answering less strongly."
+   }
+  }
+ ]
+}

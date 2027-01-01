@@ -1,0 +1,721 @@
+{
+ "stimuli": {
+  "herbivory-plant-defenses-s1": {
+   "kind": "quantitative",
+   "title": "How much gets eaten?",
+   "text": "The table gives the plant or algal mass that grows in a year at three places, and how much of it herbivores eat while it is alive.",
+   "invented": true,
+   "table": {
+    "caption": "Growth and herbivory in three places (invented data for practice)",
+    "cols": [
+     "Place",
+     "Grown (g per m²)",
+     "Eaten alive (g per m²)"
+    ],
+    "rows": [
+     [
+      "Forest",
+      "900",
+      "45"
+     ],
+     [
+      "Meadow",
+      "600",
+      "72"
+     ],
+     [
+      "Algae in a lake",
+      "300",
+      "150"
+     ]
+    ]
+   }
+  },
+  "herbivory-plant-defenses-s2": {
+   "kind": "quantitative",
+   "title": "Cabbages that were warned",
+   "text": "Half of the wild cabbages on a field get a small dose of damage early in the season, which switches on their defenses. The other half are left alone. Some plots have caterpillars later, others are kept free of them.",
+   "invented": true,
+   "table": {
+    "caption": "Seeds per plant (invented data for practice)",
+    "cols": [
+     "Later in the season",
+     "Seeds, defense switched on",
+     "Seeds, not switched on"
+    ],
+    "rows": [
+     [
+      "Caterpillars",
+      "340",
+      "210"
+     ],
+     [
+      "No caterpillars",
+      "380",
+      "420"
+     ]
+    ]
+   }
+  },
+  "herbivory-plant-defenses-s3": {
+   "kind": "quantitative",
+   "title": "A grass under the scissors",
+   "text": "Pots of a grass in rich, moist soil are clipped once, early in the season. Later the seeds are counted. Unclipped pots are set to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Seeds after clipping (invented data for practice)",
+    "cols": [
+     "Leaf mass removed",
+     "Seeds (unclipped = 100)"
+    ],
+    "rows": [
+     [
+      "0%",
+      "100"
+     ],
+     [
+      "25%",
+      "118"
+     ],
+     [
+      "50%",
+      "100"
+     ],
+     [
+      "75%",
+      "55"
+     ]
+    ]
+   }
+  },
+  "herbivory-plant-defenses-s4": {
+   "kind": "quantitative",
+   "title": "Good years for acorns",
+   "text": "All oaks of a valley together made these crops. Weevils, mice and jays ate most of the acorns.",
+   "invented": true,
+   "table": {
+    "caption": "Four acorn crops (invented data for practice)",
+    "cols": [
+     "Year",
+     "Acorns",
+     "Eaten"
+    ],
+    "rows": [
+     [
+      "1",
+      "20,000",
+      "19,000"
+     ],
+     [
+      "2",
+      "30,000",
+      "28,000"
+     ],
+     [
+      "3",
+      "25,000",
+      "23,000"
+     ],
+     [
+      "4",
+      "600,000",
+      "210,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-herbivory-plant-defenses-1",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does herbivory usually differ from predation on animals?",
+   "options": [
+    "Plants have little that could protect them from an animal",
+    "Herbivores do not lower the fitness of plants",
+    "The plant is damaged but often lives and regrows",
+    "Herbivores eat just dead plant parts"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Seed eaters are an exception. A seed that is eaten is a whole young plant killed.",
+    "options": [
+     "They have thorns, poisons and more.",
+     "Lost leaves and seeds usually do lower it.",
+     "Right: a plant can lose leaves or a branch and go on.",
+     "Herbivory means eating living plants."
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-2",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its growth do the algae lose to herbivores?",
+   "stimulus": "herbivory-plant-defenses-s1",
+   "why": {
+    "correct": "$\\frac{150}{300} = 0.50$, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      150,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "That is the mass eaten. Divide it by the mass grown."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-3",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do herbivores take a larger share of the algae than of the forest?",
+   "stimulus": "herbivory-plant-defenses-s1",
+   "options": [
+    "Algae have no wood and little tough fiber",
+    "Algae grow more mass per square meter than trees",
+    "Lakes have more kinds of herbivores than forests",
+    "Trees move out of reach of their herbivores"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same contrast shows up in real data. A review found that herbivores remove about half of the yearly growth of algae and water plants, some three times the share on land (Cyr and Pace, 1993).",
+    "options": [
+     "Right: nearly the whole cell can be digested, and it is rich in nitrogen.",
+     "They grow less here, 300 against 900.",
+     "The number of kinds is not given, and it does not set the share.",
+     "Trees stay put. Their wood and tough leaves protect them."
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-4",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Insects could eat far more of the forest than 5%. Which reason does NOT explain why the forest stays green?",
+   "stimulus": "herbivory-plant-defenses-s1",
+   "options": [
+    "Many leaves are tough or poisonous",
+    "Birds, spiders and wasps eat many of the insects",
+    "Leaves hold little nitrogen, so insects grow slowly",
+    "Insects save leaves for the next generation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Defense, poor food and enemies all play a part. Which counts most differs from place to place.",
+    "options": [
+     "This does protect leaves.",
+     "Enemies do keep insects down.",
+     "Poor food does slow insects down.",
+     "Right: this is the odd one out. No insect holds back for the good of others."
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-5",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With caterpillars, by what percent does the switched-on defense raise the number of seeds?",
+   "stimulus": "herbivory-plant-defenses-s2",
+   "why": {
+    "correct": "$\\frac{340 - 210}{210} = 0.62$, or 62% more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        340,
+        210
+       ]
+      },
+      210
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        130,
+        340
+       ]
+      },
+      "why": "Divide by the plants without the defense, 210."
+     },
+     {
+      "value": 130,
+      "why": "That is the difference in seeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-6",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the defense cost in seeds when no caterpillars come, in percent?",
+   "stimulus": "herbivory-plant-defenses-s2",
+   "why": {
+    "correct": "$\\frac{420 - 380}{420} = 0.095$, or 9.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        420,
+        380
+       ]
+      },
+      420
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        380
+       ]
+      },
+      "why": "Compare with the plants that did not pay the cost, 420."
+     },
+     {
+      "value": 40,
+      "why": "That is the number of seeds. The question asks for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-7",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four numbers say about when a plant should defend itself?",
+   "stimulus": "herbivory-plant-defenses-s2",
+   "options": [
+    "At any time, since defended plants set more seed",
+    "When caterpillars are likely to come",
+    "At no time, since defense costs seeds",
+    "Just when the plant is about to die"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the logic of an inducible defense, now in a plant.",
+    "options": [
+     "Without caterpillars they set fewer, 380 against 420.",
+     "Right: defense has a cost. It pays with caterpillars and loses without.",
+     "With caterpillars the defended plants set 130 more seeds.",
+     "Then it would be too late to gain seeds."
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-8",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a share <i>x</i> of the seasons there are caterpillars. At which <i>x</i> do plants with a permanent defense set as many seeds on average as plants without? Write the setup, then give the number.",
+   "stimulus": "herbivory-plant-defenses-s2",
+   "why": {
+    "correct": "Defended: $340x + 380(1 - x)$. Undefended: $210x + 420(1 - x)$. Setting them equal gives $130x = 40(1 - x)$, so $x = \\frac{40}{170} = 0.24$."
+   },
+   "setup": {
+    "answer": "(420 - 380) / ((420 - 380) + (340 - 210))",
+    "mistakes": [
+     {
+      "expr": "(420 - 380) / (340 - 210)",
+      "why": "That compares cost with gain. The cost is paid in a share 1 − <i>x</i> of seasons, so add the two."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       40,
+       170
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-9",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do you call the result at 25%?",
+   "stimulus": "herbivory-plant-defenses-s3",
+   "options": [
+    "Loss of fitness",
+    "Full compensation",
+    "Overcompensation",
+    "A constitutive defense"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Losing the top of a shoot can wake up side buds, so that the plant makes more shoots.",
+    "options": [
+     "More seeds than without clipping is a gain here.",
+     "That would be 100, as at 50%.",
+     "Right: the plant ends up with more than it would have had without damage.",
+     "Regrowth is tolerance, not a defense against being eaten."
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-10",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Grazers take 25% from half of the plants and 75% from the other half. What is the average number of seeds, with unclipped plants at 100?",
+   "stimulus": "herbivory-plant-defenses-s3",
+   "why": {
+    "correct": "$\\frac{118 + 55}{2} = 86.5$. The average loss of leaves is 50%, but the result is below the 100 found at 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       118,
+       55
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the value if each plant loses 50%. Here the damage is uneven, and the curve bends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-11",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rancher reads the table and says that grazing is good for plants. Which answer is best?",
+   "stimulus": "herbivory-plant-defenses-s3",
+   "options": [
+    "Right, since the plants set the most seed after damage",
+    "Right, since plants evolved to feed grazers",
+    "Wrong, since damage lowers the number of seeds in each case",
+    "Light clipping helped here, and heavy clipping did harm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Overcompensation is real in some studies and absent in many others.",
+    "options": [
+     "That holds at 25% but not at 75%.",
+     "Selection acts on the plants' own offspring.",
+     "At 25% it rose in this test.",
+     "Right: amount, timing and soil decide."
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-12",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the acorns escaped in year 4?",
+   "stimulus": "herbivory-plant-defenses-s4",
+   "why": {
+    "correct": "$\\frac{600{,}000 - 210{,}000}{600{,}000} = 0.65$, or 65%. In year 1 it was 5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        600000,
+        210000
+       ]
+      },
+      600000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the share eaten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-13",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of all acorns that escaped in the four years came from year 4?",
+   "stimulus": "herbivory-plant-defenses-s4",
+   "why": {
+    "correct": "Escaped: 1,000, 2,000, 2,000 and 390,000, together 395,000. $\\frac{390{,}000}{395{,}000} = 98.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      390000,
+      395000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the share of the crop of year 4 that escaped."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        600000,
+        675000
+       ]
+      },
+      "why": "That is the share of all acorns made. Subtract those eaten first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-14",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the poor years matter for the success of year 4?",
+   "stimulus": "herbivory-plant-defenses-s4",
+   "options": [
+    "They keep the number of seed eaters low",
+    "They let the oaks learn when mice are rare",
+    "They make the acorns of year 4 poisonous",
+    "They give the seedlings of earlier years more light"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is predator satiation again. It needs hunger before the feast.",
+    "options": [
+     "Right: few mice and weevils are left when the huge crop falls, so they are soon full.",
+     "Trees do not learn this. Weather and stored reserves set the timing.",
+     "Nothing in the table shows this.",
+     "The question is about acorns that escape being eaten."
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-15",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A caterpillar needs 60 mg of nitrogen to grow up. Leaves are 1.5% nitrogen, and the caterpillar keeps 40% of the nitrogen it eats. How many grams of leaves must it eat?",
+   "why": {
+    "correct": "Each gram of leaf holds 15 mg of nitrogen, and 6 mg of that are kept. $\\frac{60}{6} = 10$ g. Food with twice the nitrogen would cut this in half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.06,
+      {
+       "fn": "mul",
+       "args": [
+        0.015,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You left out that just 40% is kept."
+     },
+     {
+      "value": 1.6,
+      "why": "You multiplied 4 g by 0.40. If less is kept, more has to be eaten, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-16",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Caterpillars chew the leaves of a wild tobacco plant. Complete the statement.",
+   "why": {
+    "correct": "The enemies of the caterpillar are part of the plant's defense."
+   },
+   "specific": {
+    "frame": "The plant sends more nicotine to its leaves, which is ___. It also gives off scents that draw ___. Both are switched on by damage, so they are ___.",
+    "slots": {
+     "a": {
+      "label": "Nicotine",
+      "options": [
+       "a secondary compound",
+       "a storage sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nicotine is a poison to most insects, not a store of energy."
+      }
+     },
+     "b": {
+      "label": "Scents draw",
+      "options": [
+       "insects that eat the caterpillars",
+       "more caterpillars to share the plant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would harm the plant."
+      }
+     },
+     "c": {
+      "label": "Kind of defense",
+      "options": [
+       "inducible",
+       "constitutive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word is for defenses that are there all the time."
+      }
+     }
+    },
+    "model": "The plant sends more nicotine to its leaves, which is a secondary compound. It also gives off scents that draw insects that eat the caterpillars. Both are switched on by damage, so they are inducible."
+   }
+  },
+  {
+   "id": "eco-herbivory-plant-defenses-17",
+   "unit": "predation-herbivory",
+   "topic": "herbivory-plant-defenses",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements fit a shrub in deep shade whose leaves live for five years, according to the resource availability hypothesis? Select all that apply.",
+   "options": [
+    "It invests much in tough, bitter leaves",
+    "It regrows lost leaves within days",
+    "It grows slowly",
+    "It is eaten more than fast plants of sunny gaps"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Where a leaf is expensive to replace, it pays to protect it.",
+    "options": [
+     "Right: a lost leaf is hard to replace in the shade.",
+     "Fast regrowth needs plenty of light and nutrients.",
+     "Right: light is short, and defense takes a share of what there is.",
+     "The fast plants have softer leaves and are eaten more."
+    ]
+   }
+  }
+ ]
+}

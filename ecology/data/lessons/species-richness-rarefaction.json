@@ -1,0 +1,70 @@
+{
+ "topic": "species-richness-rarefaction",
+ "hook": "In the 1940s an insect collector in Malaya had a problem. He had caught over 9,000 butterflies of 620 species. Of 118 species he had just one specimen. How many species had he missed? And would someone with 1,000 butterflies from another country have a poorer fauna, or just a smaller box?",
+ "prereq": [
+  {
+   "q": "Why lay many plots at random instead of one?",
+   "options": [
+    "More plots give a better estimate for the whole place",
+    "One plot takes longer",
+    "Plants grow better in small plots"
+   ],
+   "correct": 0,
+   "why": "One plot may be unusual. Many random plots show the average and the spread.",
+   "review": "sampling-field-data"
+  },
+  {
+   "q": "Can two communities have the same number of species but none in common?",
+   "options": [
+    "Yes, number and composition are different things",
+    "No, the number fixes the list"
+   ],
+   "correct": 0,
+   "why": "Composition is the list of names.",
+   "review": "community-structure"
+  }
+ ],
+ "figure": {
+  "figure": "richness-two-frames",
+  "caption": "The same meadow looks richer through the larger frame."
+ },
+ "chain": [
+  {
+   "cause": "You collect a few individuals",
+   "effect": "you mostly meet the common species"
+  },
+  {
+   "cause": "You collect more",
+   "effect": "rare species turn up one by one, and the list grows more slowly"
+  },
+  {
+   "cause": "Two samples differ in size",
+   "effect": "the larger one has a longer list, even if the places are equal"
+  },
+  {
+   "cause": "You rarefy the larger sample to the size of the smaller",
+   "effect": "the lists can be compared"
+  }
+ ],
+ "ideas": [
+  "Richness, <i>S</i>, is the number of species. It rises with effort.",
+  "Rarefaction works downward: from the large sample to the size of the small one.",
+  "A flat accumulation curve means that few species are still missing.",
+  "Many singletons mean that more species are waiting. Chao1 turns this into a number."
+ ],
+ "misconception": {
+  "wrong": "The place with the longer species list has more species.",
+  "right": "The longer list may come from a larger sample. Compare at equal numbers of individuals."
+ },
+ "check": [
+  "eco-species-richness-rarefaction-1",
+  "eco-species-richness-rarefaction-2",
+  "eco-species-richness-rarefaction-3",
+  "eco-species-richness-rarefaction-8",
+  "eco-species-richness-rarefaction-9",
+  "eco-species-richness-rarefaction-10",
+  "eco-species-richness-rarefaction-11",
+  "eco-species-richness-rarefaction-14"
+ ],
+ "summary": "Species richness is the simplest measure of diversity and the easiest to get wrong, because every larger sample finds more species. Accumulation curves show whether the search is nearly complete. Rarefaction brings samples to the same size. Chao1 uses the species seen once or twice to estimate how many are still unseen."
+}

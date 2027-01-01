@@ -1,0 +1,813 @@
+{
+ "stimuli": {
+  "cells-genes-proteins-s1": {
+   "kind": "quantitative",
+   "title": "How the body renews itself",
+   "text": "A 2021 study estimated how many cells a healthy young man of 70 kg replaces: about 330 billion a day, with a mass of about 80 g. The table shows which cells they are.",
+   "source": "Sender and Milo, Nature Medicine 27 (2021) 45, rounded",
+   "table": {
+    "caption": "Cells replaced each day",
+    "cols": [
+     "Cell type",
+     "Share of the number",
+     "Share of the mass"
+    ],
+    "rows": [
+     [
+      "Blood cells",
+      "86%",
+      "49%"
+     ],
+     [
+      "Lining of the gut",
+      "12%",
+      "41%"
+     ],
+     [
+      "Skin",
+      "1.1%",
+      "4%"
+     ],
+     [
+      "Others",
+      "about 1%",
+      "about 6%"
+     ]
+    ]
+   }
+  },
+  "cells-genes-proteins-s2": {
+   "kind": "quantitative",
+   "title": "Four cells under the microscope",
+   "text": "The share of the cell volume taken up by some organelles in four human cells.",
+   "invented": true,
+   "table": {
+    "caption": "Organelles in four cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Mitochondria",
+     "Rough ER",
+     "Smooth ER",
+     "Nucleus"
+    ],
+    "rows": [
+     [
+      "W",
+      "35%",
+      "1%",
+      "4%",
+      "2%"
+     ],
+     [
+      "X",
+      "6%",
+      "40%",
+      "2%",
+      "15%"
+     ],
+     [
+      "Y",
+      "12%",
+      "4%",
+      "30%",
+      "9%"
+     ],
+     [
+      "Z",
+      "0%",
+      "0%",
+      "0%",
+      "0%"
+     ]
+    ]
+   }
+  },
+  "cells-genes-proteins-s3": {
+   "kind": "quantitative",
+   "title": "One set of genes, three tissues",
+   "text": "The number of messenger RNA copies per cell was measured for three genes. The DNA in the cells was the same.",
+   "invented": true,
+   "table": {
+    "caption": "Messenger RNA per cell (invented data for practice)",
+    "cols": [
+     "Gene for",
+     "Pancreas (hormone cells)",
+     "Liver",
+     "Skeletal muscle"
+    ],
+    "rows": [
+     [
+      "Insulin",
+      "9,000",
+      "0",
+      "0"
+     ],
+     [
+      "Albumin, a protein of the blood",
+      "0",
+      "12,000",
+      "0"
+     ],
+     [
+      "An enzyme that breaks down glucose",
+      "40",
+      "60",
+      "900"
+     ]
+    ]
+   }
+  },
+  "cells-genes-proteins-s4": {
+   "kind": "quantitative",
+   "title": "From gene to protein",
+   "text": "Numbers for one protein that the liver releases into the blood.",
+   "invented": true,
+   "table": {
+    "caption": "Making one protein (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Coding part of the messenger RNA, with the stop signal",
+      "1,338 bases"
+     ],
+     [
+      "Speed of a ribosome",
+      "5 amino acids per second"
+     ],
+     [
+      "Ribosomes working on one messenger RNA at once",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-cells-genes-proteins-1",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where are proteins that will leave the cell made?",
+   "options": [
+    "In the nucleus, next to the DNA",
+    "On ribosomes that float in the cytosol",
+    "In the Golgi apparatus",
+    "On ribosomes attached to the rough ER"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rough ER, Golgi apparatus, vesicle, cell surface: this is the route for export.",
+    "options": [
+     "RNA copies are made there. Proteins are not.",
+     "Those make proteins that stay in the cytosol or go to the nucleus or mitochondria.",
+     "It finishes and packs proteins that were made elsewhere.",
+     "Right: the growing protein is threaded into the ER and starts its way out."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-2",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells does the body replace each second, in millions?",
+   "stimulus": "cells-genes-proteins-s1",
+   "why": {
+    "correct": "A day has $24 \\times 3600 = 86{,}400$ seconds. $\\frac{330 \\times 10^9}{86400} = 3.8 \\times 10^6$, nearly 4 million a second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        330000,
+        24
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "units": [],
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        330000,
+        1440
+       ]
+      },
+      "why": "You divided by the minutes in a day. A day has 86,400 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-3",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of gut lining cells are replaced each day?",
+   "stimulus": "cells-genes-proteins-s1",
+   "why": {
+    "correct": "$0.41 \\times 80 = 33$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.41,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.12,
+        80
+       ]
+      },
+      "why": "That uses the share of the number. For grams, use the share of the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-4",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the mean mass of a replaced gut lining cell divided by the mean mass of a replaced blood cell?",
+   "stimulus": "cells-genes-proteins-s1",
+   "why": {
+    "correct": "Mass per cell goes as share of mass / share of number. Gut: $\\frac{41}{12} = 3.42$. Blood: $\\frac{49}{86} = 0.57$. The ratio is $\\frac{3.42}{0.57} = 6.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.41,
+        0.12
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.49,
+        0.86
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.49,
+        0.41
+       ]
+      },
+      "why": "That compares the two total masses. Divide each by its number of cells first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.49,
+          0.86
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.41,
+          0.12
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down: blood cell divided by gut cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-5",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Heart muscle cells and most nerve cells hardly show up in such a table. Why?",
+   "stimulus": "cells-genes-proteins-s1",
+   "options": [
+    "They are too small to add to the mass",
+    "They are rarely replaced in adults",
+    "They have no DNA, so they were left out of the count",
+    "They are replaced within the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tissues differ in how fast they renew. Gut and blood do so in days to months, heart and brain hardly at all.",
+    "options": [
+     "They are large cells. The heart alone weighs about 300 g.",
+     "Right: most of them have to last a lifetime, so damage to heart or brain heals poorly.",
+     "They have a nucleus with DNA.",
+     "Blood cells come from the bone marrow and form only blood."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-6",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cancer drug stops cells from finishing mitosis. Which side effects would you expect first?",
+   "stimulus": "cells-genes-proteins-s1",
+   "options": [
+    "Few white blood cells and a sore gut",
+    "Weak heart muscle and memory loss",
+    "Brittle bones and stiff joints",
+    "Loss of vision and hearing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A drug against dividing cells also hits healthy cells that divide often.",
+    "options": [
+     "Right: these tissues depend on fast division, so they run short of new cells first.",
+     "These cells hardly divide, so a block in mitosis matters less there.",
+     "Bone renews slowly. This would take much longer to show.",
+     "The cells that sense light and sound are not replaced by constant division."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-7",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cell most likely makes large amounts of antibodies, which are proteins that go into the blood?",
+   "stimulus": "cells-genes-proteins-s2",
+   "options": [
+    "Cell W",
+    "Cell X",
+    "Cell Y",
+    "Cell Z"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antibodies are made on the rough ER, so a cell that makes a lot of them has a lot of it.",
+    "options": [
+     "Its volume is full of mitochondria. It has little machinery for export.",
+     "Right: rough ER takes up 40% of the volume.",
+     "Smooth ER makes lipids, not proteins for export.",
+     "It has no organelles, so it can't make proteins."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-8",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cell most likely makes steroid hormones, which are lipids?",
+   "stimulus": "cells-genes-proteins-s2",
+   "options": [
+    "Cell W",
+    "Cell X",
+    "Cell Y",
+    "Cell Z"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Smooth ER is where lipids are made and changed.",
+    "options": [
+     "Many mitochondria suggest heavy use of ATP, as in heart muscle.",
+     "Rough ER is for proteins. Steroids are built from cholesterol.",
+     "Right: its smooth ER holds the enzymes that change one lipid into another.",
+     "A cell without organelles has nowhere to make them."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-9",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cell Z is a red blood cell. What follows from its row?",
+   "stimulus": "cells-genes-proteins-s2",
+   "options": [
+    "It lives longer than other cells, because it needs no ATP",
+    "It divides quickly in order to replace losses",
+    "It takes up oxygen and burns it to CO<sub>2</sub>",
+    "It cannot repair itself by making new proteins"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Losing all organelles leaves room for hemoglobin. The price is a short life.",
+    "options": [
+     "It needs ATP for the pumps in its membrane, and it lives for only about 120 days.",
+     "Without a nucleus it is not able to divide. New ones come from the bone marrow.",
+     "Without mitochondria it uses none of the oxygen that it carries.",
+     "Right: it has no DNA and no ribosomes, so its proteins wear out with time."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-10",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many copies of the insulin gene does a liver cell have in its DNA?",
+   "stimulus": "cells-genes-proteins-s3",
+   "options": [
+    "Two, like the pancreas cell",
+    "Zero, since it makes no insulin",
+    "9,000, like the pancreas cell",
+    "Fewer than two, since the unused gene is lost"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cells of one body differ in gene expression. Their DNA is the same.",
+    "options": [
+     "Right: one from each parent. The liver cell has the gene but does not use it.",
+     "It makes no RNA from the gene. The gene itself is there.",
+     "That is the number of RNA copies in the pancreas cell.",
+     "Cells keep unused genes. They are switched off, not removed."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-11",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row suggest?",
+   "stimulus": "cells-genes-proteins-s3",
+   "options": [
+    "Muscle has more copies of this gene than liver",
+    "Liver and pancreas do not use glucose",
+    "Many cells use this gene, and muscle uses it most",
+    "The enzyme works faster in muscle cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gene expression is less like a switch and more like a dimmer.",
+    "options": [
+     "The DNA is the same. The number of RNA copies differs.",
+     "Their numbers are low but not zero, so they make some of the enzyme.",
+     "Right: some genes are on in all cells, at different strengths.",
+     "The table shows how much RNA there is, not how fast the enzyme works."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-12",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A signal makes the pancreas cells release insulin within a minute. A second signal raises transcription of the insulin gene, but blood insulin goes up from that only after an hour or more. Why the difference?",
+   "stimulus": "cells-genes-proteins-s3",
+   "options": [
+    "The second signal takes an hour to travel in the blood",
+    "Transcription takes an hour for each copy",
+    "Insulin made in this way is not released",
+    "New insulin still has to be made, processed and packed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Release from a store is fast. Making new protein is slow, and it lasts longer. Hormones often use both.",
+    "options": [
+     "Blood goes around the body in about a minute.",
+     "A copy is made in minutes. It is only one of several steps.",
+     "It is released, but it has to be made first.",
+     "Right: the first signal only lets go of insulin that is waiting in vesicles."
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-13",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many amino acids does the protein have when it leaves the ribosome? Three bases code for one amino acid, and the last three are the stop signal.",
+   "stimulus": "cells-genes-proteins-s4",
+   "why": {
+    "correct": "$\\frac{1338}{3} = 446$ groups of three. The last one means stop, so 445 amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1338,
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 446,
+      "why": "The last group of three is the stop signal. It adds no amino acid."
+     },
+     {
+      "value": 1338,
+      "why": "Each amino acid needs three bases. Divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-14",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does one ribosome need for one protein, in seconds?",
+   "stimulus": "cells-genes-proteins-s4",
+   "why": {
+    "correct": "$\\frac{445}{5} = 89$ s, about a minute and a half."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      445,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        445,
+        5
+       ]
+      },
+      "why": "You multiplied. At 5 amino acids per second, 445 of them take 445/5 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-15",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When all 9 ribosomes keep working, how many proteins does one messenger RNA give per hour?",
+   "stimulus": "cells-genes-proteins-s4",
+   "why": {
+    "correct": "Each ribosome makes one in 89 s, or $\\frac{3600}{89} = 40$ an hour. Nine make $9 \\times 40.4 = 364$ an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9,
+      {
+       "fn": "div",
+       "args": [
+        3600,
+        89
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "units": [],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3600,
+        89
+       ]
+      },
+      "why": "That is for a single ribosome. Nine work at the same time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-16",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path from gene to protein.",
+   "why": {
+    "correct": "Transcription stays in the same language, from one nucleic acid to another. Translation changes the language, from bases to amino acids."
+   },
+   "specific": {
+    "frame": "In the nucleus, the gene is copied into messenger RNA. This step is ___. The RNA leaves the nucleus and is read by a ___. This step is ___.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "transcription",
+       "translation",
+       "mitosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Translation is the second step, from RNA to protein.",
+       "2": "Mitosis divides the nucleus. It makes no RNA."
+      }
+     },
+     "b": {
+      "label": "Reader",
+      "options": [
+       "ribosome",
+       "mitochondrion",
+       "Golgi apparatus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A mitochondrion makes most of the ATP.",
+       "2": "It packs finished proteins."
+      }
+     },
+     "c": {
+      "label": "Second step",
+      "options": [
+       "translation",
+       "transcription",
+       "secretion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the copying of DNA into RNA.",
+       "2": "Secretion is the release from the cell, much later."
+      }
+     }
+    },
+    "model": "The gene is copied into messenger RNA by transcription. The RNA is read by a ribosome, and this step is translation."
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-17",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A scrape removes 48,000 skin cells. At its edge, 3,000 cells start to divide, and all of them and their daughter cells divide once every 16 hours. After how many hours have 48,000 cells been added to the first 3,000?",
+   "why": {
+    "correct": "3,000 have to grow to $3000 + 48000 = 51{,}000$, which is 17 times as many. $\\frac{\\log 17}{\\log 2} = 4.09$ divisions, and $4.09 \\times 16 = 65$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      16,
+      {
+       "fn": "generations",
+       "args": [
+        3000,
+        51000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        16,
+        4
+       ]
+      },
+      "why": "Four divisions give 48,000 in all, but that includes the first 3,000. You need 51,000."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        16,
+        17
+       ]
+      },
+      "why": "The number has to become 17 times as large. That takes about 4 doublings, not 17."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cells-genes-proteins-18",
+   "unit": "cells-molecules",
+   "topic": "cells-genes-proteins",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about mitosis are right? Select all that apply.",
+   "options": [
+    "It gives two nuclei with the same genes as the first",
+    "It produces eggs and sperm",
+    "It turns a stem cell into a nerve cell",
+    "It replaces worn-out cells in the gut and the skin"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Mitosis is for growth and replacement. The other kind of division belongs to the chapter on reproduction.",
+    "options": [
+     "Right: the DNA is copied before, and each nucleus gets a full set.",
+     "Not right: those need a special division that halves the number of chromosomes.",
+     "Not right: that is a change in which genes are used. Mitosis alone makes more cells of the same kind.",
+     "Right: these linings lose cells all the time."
+    ]
+   }
+  }
+ ]
+}

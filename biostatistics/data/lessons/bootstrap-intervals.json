@@ -1,0 +1,71 @@
+{
+ "topic": "bootstrap-intervals",
+ "hook": "You have one sample of 12 patients and one median. To see how much a median varies, you would need a thousand more samples. There is no money for that. So you use the sample that you have, again and again, and it works surprisingly well.",
+ "prereq": [
+  {
+   "q": "What does a sampling distribution show?",
+   "options": [
+    "How a statistic varies from sample to sample",
+    "How single values vary in one sample",
+    "How a population changes over time"
+   ],
+   "correct": 0,
+   "why": "It is the ideal that the bootstrap imitates.",
+   "review": "sampling-distribution-idea"
+  },
+  {
+   "q": "In a permutation test, what gets shuffled?",
+   "options": [
+    "The group labels",
+    "The values, with some drawn twice",
+    "The p-values"
+   ],
+   "correct": 0,
+   "why": "Each value stays in the data once.",
+   "review": "permutation-tests"
+  }
+ ],
+ "figure": {
+  "figure": "bootstrap-cards",
+  "caption": "Each new sample has the same size and uses real values. Some come up twice, and some not at all."
+ },
+ "chain": [
+  {
+   "cause": "You cannot sample the population again",
+   "effect": "you let the sample stand in for it"
+  },
+  {
+   "cause": "You draw from the sample with replacement",
+   "effect": "each bootstrap sample is a little different"
+  },
+  {
+   "cause": "You compute the statistic for each one",
+   "effect": "you see how much it varies"
+  },
+  {
+   "cause": "You take the middle 95% of these values",
+   "effect": "you have a confidence interval, with no formula"
+  }
+ ],
+ "ideas": [
+  "Draw n values with replacement from the n real ones. Compute the statistic. Repeat 10,000 times.",
+  "The standard deviation of the bootstrap values is the standard error.",
+  "The 2.5th and 97.5th percentiles are the ends of a 95% percentile interval.",
+  "More resamples steady the result. They do not replace more data."
+ ],
+ "misconception": {
+  "wrong": "The bootstrap creates new information out of nothing.",
+  "right": "It uses the information in the sample, and nothing else. If the sample is tiny or biased, every resample is tiny or biased too."
+ },
+ "check": [
+  "bst-bootstrap-intervals-1",
+  "bst-bootstrap-intervals-2",
+  "bst-bootstrap-intervals-3",
+  "bst-bootstrap-intervals-5",
+  "bst-bootstrap-intervals-7",
+  "bst-bootstrap-intervals-8",
+  "bst-bootstrap-intervals-9",
+  "bst-bootstrap-intervals-12"
+ ],
+ "summary": "The bootstrap treats the sample as a stand-in for the population and draws from it with replacement, thousands of times. The spread of the results shows how uncertain the statistic is. It works for medians, ratios and other statistics without a handy formula, but not for tiny or biased samples."
+}

@@ -1,0 +1,66 @@
+<p>Under a microscope most lymphocytes look alike: small and round, with a large nucleus. Yet some are B cells, some are helper T cells and some are killers. Their surfaces differ. If you could ask each cell "do you carry CD4?" and count the answers, you would know what is in the blood. <b>Flow cytometry</b> does this, thousands of times a second.</p>
+
+<h2>One cell, one flash</h2>
+<p>Cells are mixed with antibodies, each with its own fluorophore: green for CD4, say, and red for CD8. The liquid is then squeezed so thin that the cells pass a laser in single file. Each cell gives several signals at the same moment.</p>
+<figure id="fig-machine" data-fig="flow-cytometry-machine"><figcaption>Top: reading. Bottom: sorting, which not every machine can do.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Signal</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><th><b>Forward scatter</b></th><td>roughly how large the cell is</td></tr>
+<tr><th><b>Side scatter</b></th><td>how much structure is inside, such as granules</td></tr>
+<tr><th>Fluorescence, one detector per color</th><td>how much of each labeled molecule the cell carries</td></tr>
+</tbody>
+</table>
+<p>Scatter alone splits white blood cells into three groups. Lymphocytes are small and smooth. Monocytes are larger. Neutrophils, full of granules, throw a lot of light sideways.</p>
+
+<h2>Gates: from all to one</h2>
+<p>Each cell becomes a dot on a plot. You draw a line around a group, a gate, and plot these cells again by other signals. This is <b>gating</b>.</p>
+<figure id="fig-plots" data-fig="flow-cytometry-plots"><figcaption>Left: choose the lymphocytes. Right: split them by two markers.</figcaption></figure>
+<p>Common markers in blood: CD3 for T cells, with CD4 for helper and CD8 for cytotoxic cells; CD19 for B cells; CD56 without CD3 for natural killer cells.</p>
+<p>A plot with two markers has four corners: neither, one, the other, both. Cells that show two markers that should exclude each other are often two cells stuck together.</p>
+<div class="worked">
+<p><b>Worked problem: percent of what?</b> Of 80,000 recorded cells, 25% are lymphocytes. Of these, 12% are CD19 positive. The blood count says 1,600 lymphocytes per µL. How many B cells were recorded? What share of all recorded cells are they? How many are there per µL of blood?</p>
+<p><b>1. Recorded:</b> 80,000 × 0.25 × 0.12 = 2,400 cells.</p>
+<p><b>2. Share of all:</b> 0.25 × 0.12 = 0.03, or 3%.</p>
+<p><b>3. Per µL:</b> 1,600 × 0.12 = 192. The 1,600 are lymphocytes already, so the 25% is not used here.</p>
+<p>The same cells are "12%" and "3%". Always write down the parent.</p>
+</div>
+
+<h2>How many, and how much</h2>
+<p>If you plot the brightness of one color, you get a histogram, a curve that shows how many cells have each brightness. Two numbers describe it. The <b>percentage positive</b> says how many cells carry the marker. The <b>median brightness</b> says how much of it they carry. A drug could lower the second and leave the first unchanged.</p>
+
+<h2>Controls</h2>
+<ul>
+<li><b>Unstained cells</b> show the light that cells give off by themselves.</li>
+<li>An <b>isotype control</b> is an antibody of the same class and label that fits nothing on the cells. It shows how much sticks through Fc receptors and by chance.</li>
+<li><b>Single labels</b> are needed when several colors are used. The light of one label can spill into the detector of the next. <b>Fluorescence compensation</b> measures the spill and subtracts it.</li>
+<li>A <b>dye for dead cells</b> helps to leave them out, because dead cells hold on to many antibodies.</li>
+</ul>
+
+<h2>Sorting</h2>
+<p>A <b>cell sorter</b> goes one step further. The stream breaks into drops with one cell or none. If the cell is the wanted kind, its drop gets an electric charge, and charged plates pull it into a tube. The cells stay alive and can be grown, transferred or read gene by gene. FACS, for fluorescence-activated cell sorting, is a brand name that many people use for any flow cytometry.</p>
+<p>A simpler way uses magnetic beads linked to antibodies. A magnet holds the tagged cells while the rest flows by. It is fast and gentle, but it uses one marker at a time and is usually less pure.</p>
+<div class="worked">
+<p><b>Worked problem: purity and yield.</b> You sort 30 million cells, of which 10% are the wanted kind. You collect 2.5 million, and 96% of them are right. Find the yield and the enrichment.</p>
+<p><b>1. At the start:</b> 30 × 0.10 = 3.0 million wanted cells.</p>
+<p><b>2. Collected:</b> 2.5 × 0.96 = 2.4 million wanted cells.</p>
+<p><b>3. Yield:</b> 2.4 / 3.0 = 80%.</p>
+<p><b>4. Enrichment:</b> from 10% to 96% is 9.6 times.</p>
+</div>
+
+<h2>What it is used for</h2>
+<ul>
+<li><b>CD4 counts</b> in people with HIV. A healthy adult usually has about 500 to 1,500 per µL.</li>
+<li><b>Leukemia and lymphoma.</b> The markers show which kind of cell has multiplied.</li>
+<li><b>Inherited immune diseases.</b> No CD18 on neutrophils points to leukocyte adhesion deficiency.</li>
+<li><b>Research.</b> Which cells respond, divide or die? Newer machines read more than 40 markers on each cell.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dropping the parent.</b> 60% of T cells is not 60% of the blood.</li>
+<li><b>Reading a dot as a protein.</b> A dot is a cell.</li>
+<li><b>Swapping the two scatters.</b> Forward is for size, side is for what is inside.</li>
+<li><b>Expecting a picture.</b> The method gives brightness, not the place of the label.</li>
+<li><b>Calling each faint cell positive.</b> Compare with the control.</li>
+</ul>

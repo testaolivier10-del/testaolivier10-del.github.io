@@ -1,0 +1,72 @@
+{
+ "topic": "antigens-epitopes",
+ "hook": "A person can carry antibodies against a drug, a pesticide or a perfume. None of these is a microbe, and each is too small to alarm the immune system. How does something that small get noticed?",
+ "prereq": [
+  {
+   "q": "What is an antigen?",
+   "options": [
+    "Anything that a B or T cell receptor can bind",
+    "A protein that a plasma cell releases",
+    "A cell that remembers an infection"
+   ],
+   "correct": 0,
+   "why": "Antigen names the target. The antibody is what binds it.",
+   "review": "clonal-selection"
+  },
+  {
+   "q": "How does a T cell receptor see a protein from a virus?",
+   "options": [
+    "As a short piece shown by another cell",
+    "As a whole protein floating in blood",
+    "As a gene inside the virus"
+   ],
+   "correct": 0,
+   "why": "B cells and antibodies can bind free, whole molecules. T cells need a piece on display.",
+   "review": "lymphocyte-types"
+  }
+ ],
+ "figure": {
+  "figure": "antigens-epitopes-fold",
+  "caption": "The purple patch exists only in the fold. The orange patch survives unfolding."
+ },
+ "chain": [
+  {
+   "cause": "An antigen offers many small patches",
+   "effect": "each antibody grips one of them, its epitope"
+  },
+  {
+   "cause": "A protein is heated and unfolds",
+   "effect": "conformational epitopes vanish, and linear ones remain"
+  },
+  {
+   "cause": "A small molecule meets a B cell alone",
+   "effect": "it binds, but no T cell can help, so no response starts"
+  },
+  {
+   "cause": "The small molecule is linked to a carrier protein",
+   "effect": "T cells recognize the protein, and antibodies form against both"
+  }
+ ],
+ "ideas": [
+  "<b>Antigen:</b> can be bound. <b>Immunogen:</b> can start a response.",
+  "An <b>epitope</b> is the patch that one antibody touches. One antigen has many.",
+  "<b>Linear:</b> neighbors in the chain. <b>Conformational:</b> brought together by folding.",
+  "A <b>hapten</b> is bound but not immunogenic until a <b>carrier protein</b> holds it.",
+  "Foreign, large, complex and easy to take up: good immunogens."
+ ],
+ "misconception": {
+  "wrong": "An antibody recognizes a whole microbe.",
+  "right": "An antibody touches one small epitope. Many different antibodies can bind one microbe at the same time, each at its own patch."
+ },
+ "check": [
+  "imm-antigens-epitopes-1",
+  "imm-antigens-epitopes-2",
+  "imm-antigens-epitopes-3",
+  "imm-antigens-epitopes-6",
+  "imm-antigens-epitopes-7",
+  "imm-antigens-epitopes-9",
+  "imm-antigens-epitopes-10",
+  "imm-antigens-epitopes-14"
+ ],
+ "summary": "An antigen is anything a receptor can bind, and an immunogen is an antigen that starts a response. Antibodies grip small patches called epitopes. Linear epitopes are stretches of the chain, and conformational ones depend on the fold. A hapten is too small to start a response, but it can do so on a carrier protein."
+}

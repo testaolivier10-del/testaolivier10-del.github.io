@@ -1,0 +1,88 @@
+/* V(D)J Lab (immunology/assets/tools/vdj-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: teal V, amber D, violet J, gray C; green P nucleotides, pink N nucleotides, blue RAG,
+   red what cannot be read through. */
+:root{--vj-v:#0F766E;--vj-d:#B45309;--vj-j:#6D28D9;--vj-p:#15803D;--vj-n:#BE185D;--vj-rag:#1D4ED8;--vj-stop:#B91C1C;
+ --vj-paper:#FFFFFF;--vj-ink:#1F2A33;--vj-grid:#D3DEE6;}
+:root[data-theme="dark"]{--vj-v:#5EEAD4;--vj-d:#FCD34D;--vj-j:#CDB4FF;--vj-p:#6FDC98;--vj-n:#F9A8D4;--vj-rag:#8AB4FF;--vj-stop:#FF9B9B;
+ --vj-paper:#1C2932;--vj-ink:#EAF1F5;--vj-grid:#3A4A56;}
+.vj-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .vj-stage{flex:1;}
+.vj-stage [hidden]{display:none !important;}
+/* with motion off the site shortens every transition, so a new height would lag a frame */
+.vj-stage .vj-scene,.vj-stage .vj-svg,.vj-stage .vj-field,.vj-stage .vj-field canvas,.vj-stage .vj-hits,.vj-stage .tk2-cue{transition:none !important;}
+.vj-scene{position:relative;flex:1 1 auto;min-height:330px;border-radius:18px;overflow:hidden;background:#EEF3F7;font-family:var(--font-ui);}
+:root[data-theme="dark"] .vj-scene{background:#22303C;}
+.vj-svg{position:absolute;left:0;top:0;display:block;touch-action:pan-y;}
+.vj-svg text{font-family:var(--font-ui);font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;}
+.vj-wall{fill:#EAF0F4;} :root[data-theme="dark"] .vj-wall{fill:#243039;}
+/* outside the cell, and the strip the protein is dragged along */
+.vj-nuc{fill:#E8EEF3;} :root[data-theme="dark"] .vj-nuc{fill:#2A3946;}
+.vj-bar{fill:#E6EDF2;} :root[data-theme="dark"] .vj-bar{fill:#1F2B35;}
+/* the graph */
+.vj-paper{fill:var(--vj-paper);stroke:var(--vj-grid);}
+.vj-gr{stroke:var(--vj-grid);stroke-width:1.2;fill:none;} .vj-gr.is-half{opacity:.55;}
+.vj-axl{stroke:var(--vj-ink);stroke-width:2;fill:none;}
+.vj-tk{font-size:13px;font-weight:700;fill:var(--vj-ink);} .vj-tt{font-size:14px;font-weight:800;fill:var(--vj-ink);}
+.vj-zs{font-size:12.5px;font-weight:700;fill:var(--vj-ink);opacity:.8;}
+.vj-base{font-weight:900;font-variant-numeric:tabular-nums;fill:var(--vj-ink);}
+.vj-en{font-size:13.5px;font-weight:800;fill:var(--vj-ink);}
+.vj-en.is-stop{fill:var(--vj-stop);}
+/* the live cell */
+.vj-field{position:absolute;overflow:hidden;pointer-events:none;}
+.vj-field canvas{position:absolute;left:0;top:0;width:100%;height:100%;}
+.vj-hits{position:absolute;}
+.vj-hit{position:absolute;margin:0;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;touch-action:manipulation;}
+.vj-hit:hover{background:rgba(29,78,216,.12);}
+.vj-hit:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.vj-hit.is-on{background:rgba(29,78,216,.14);}
+/* the settings */
+.vj-ctl{display:flex;flex-direction:column;gap:8px;align-items:stretch;}
+.vj-pre{display:flex;flex-wrap:wrap;gap:6px;}
+.vj-p,.vj-c{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 14px var(--font-ui);cursor:pointer;touch-action:manipulation;}
+.vj-p:hover,.vj-c:hover{border-color:var(--cink);} .vj-p:focus-visible,.vj-c:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.vj-p.is-on{background:#2F4557;border-color:#2F4557;color:#fff;}
+:root[data-theme="dark"] .vj-p.is-on{background:#DDE8EF;border-color:#DDE8EF;color:#14202A;}
+.vj-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.vj-chips-t{font:800 13px var(--font-ui);color:var(--muted);margin-right:2px;}
+.vj-c{min-height:36px;padding:0 12px;font-size:13.5px;}
+.vj-c.is-on{background:#2F4557;border-color:#2F4557;color:#fff;}
+:root[data-theme="dark"] .vj-c.is-on{background:#DDE8EF;border-color:#DDE8EF;color:#14202A;}
+.vj-reset{align-self:flex-start;}
+.vj-short{display:none;}
+/* the cause line */
+.vj-stage .tk2-cause{flex:none;min-height:50px;box-sizing:border-box;}
+.vj-stage .is-v{--cz:#D7F2EC;--cz-ink:#0B5B53;} .vj-stage .is-p{--cz:#DDF3E4;--cz-ink:#0F5E2C;}
+.vj-stage .is-n{--cz:#FBE1EE;--cz-ink:#9D1458;} .vj-stage .is-stop{--cz:#FBE2E2;--cz-ink:#8E1414;}
+:root[data-theme="dark"] .vj-stage .is-v{--cz:rgba(94,234,212,.16);--cz-ink:#9BE8DC;}
+:root[data-theme="dark"] .vj-stage .is-p{--cz:rgba(111,220,152,.14);--cz-ink:#93E8B3;}
+:root[data-theme="dark"] .vj-stage .is-n{--cz:rgba(249,168,212,.16);--cz-ink:#F9BBD8;}
+:root[data-theme="dark"] .vj-stage .is-stop{--cz:rgba(255,155,155,.16);--cz-ink:#FFB3B3;}
+/* Test yourself */
+.vj-q,.vj-form,.vj-msg,.vj-act{display:flex;flex-direction:column;gap:12px;}
+.vj-msg:empty,.vj-act:empty,.vj-sol:empty{display:none;}
+.vj-in{display:flex;align-items:center;gap:10px;font:750 15px var(--font-ui);color:var(--ink);}
+.vj-in input{flex:0 1 190px;min-width:0;width:100%;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.vj-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .vj-in input.is-no{border-color:var(--bad);} .vj-in input.is-ok{border-color:var(--good);}
+.vj-check{align-self:flex-start;min-width:130px;} .vj-opts{display:flex;flex-direction:column;gap:8px;}
+.vj-ch{min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:750 15px/1.35 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;}
+.vj-ch:hover:not(:disabled){border-color:var(--cink);} .vj-ch:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.vj-ch.is-no{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;opacity:.75;}
+.vj-ch.is-ok{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good);} .vj-ch:disabled{cursor:default;} .vj-done .vj-ch.is-out{display:none;}
+.vj-msg .tk2-ok-t{margin:0;}
+.vj-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.vj-act .tk2-btn{align-self:stretch;} .vj-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.vj-ref p{margin:8px 0 10px;} .vj-ref h3{margin:16px 0 8px;} .vj-ref sup,.vj-ref sub{line-height:0;font-size:.7em;}
+@media (min-width:1000px){ .ls-root .vj-scene{min-height:460px;} }
+/* a phone on its side: fitHeight() shortens the picture so that all of it is on the screen */
+@media (max-height:640px) and (orientation:landscape){ .ls-root .vj-scene,.vj-scene{min-height:0;} }
+.vj-scene.is-narrow{border-radius:14px;}
+.is-narrow .vj-tk,.is-narrow .vj-tt,.is-narrow .vj-en{font-size:12.5px;} .is-narrow .vj-zs{font-size:11.5px;}
+.is-narrow .vj-key{gap:2px 7px;max-width:none;flex-wrap:nowrap;white-space:nowrap;padding:2px 8px;font-size:11.5px;}
+.is-tiny .vj-key{gap:2px 5px;padding:2px 6px;font-size:10.5px;}
+.is-short .vj-key{gap:2px 7px;flex-wrap:nowrap;white-space:nowrap;max-width:none;padding:1px 8px;font-size:11px;}
+@media (max-width:860px){ .vj-long{display:none;} .vj-short{display:inline;} .vj-p,.vj-c{padding:0 11px;font-size:13px;} .vj-chips-t{width:100%;margin:0;} }
+@media (max-width:640px){ .vj-stage .tk2-cause{min-height:84px;} }
+/* a phone on its side: the dock goes under the stage instead of beside it */
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* Check must never be hidden in the stage's scroll box on a small laptop (tools-v2 known fault) */
+@media (min-width:1000px){ .ls-root.tk2 .ls-stage{max-height:none;} }

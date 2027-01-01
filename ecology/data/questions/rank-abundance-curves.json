@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "rank-abundance-curves-s1": {
+   "kind": "quantitative",
+   "title": "Three ponds, three curves",
+   "text": "The water plants of three ponds are ranked. The table gives the percent cover of each rank.",
+   "invented": true,
+   "table": {
+    "caption": "Percent cover by rank (invented data for practice)",
+    "cols": [
+     "Rank",
+     "Mill pond (%)",
+     "Wood pond (%)",
+     "Farm pond (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "28",
+      "64",
+      "90"
+     ],
+     [
+      "2",
+      "24",
+      "23",
+      "9"
+     ],
+     [
+      "3",
+      "20",
+      "8",
+      "1"
+     ],
+     [
+      "4",
+      "16",
+      "3",
+      "none"
+     ],
+     [
+      "5",
+      "12",
+      "2",
+      "none"
+     ]
+    ]
+   }
+  },
+  "rank-abundance-curves-s2": {
+   "kind": "quantitative",
+   "title": "Moss on a bare wall",
+   "text": "Four mosses arrive on a new wall one after the other. Each covers 60% of the space that is still free. The wall is taken as 100%.",
+   "invented": true,
+   "table": {
+    "caption": "A geometric series (invented data for practice)",
+    "cols": [
+     "Order of arrival",
+     "Share of the wall (%)"
+    ],
+    "rows": [
+     [
+      "First",
+      "60.0"
+     ],
+     [
+      "Second",
+      "24.0"
+     ],
+     [
+      "Third",
+      "?"
+     ],
+     [
+      "Fourth",
+      "3.84"
+     ]
+    ]
+   }
+  },
+  "rank-abundance-curves-s3": {
+   "kind": "quantitative",
+   "title": "Beetles by the number caught",
+   "text": "A trap survey catches 77 species of rove beetle. The species are grouped by how many individuals were caught.",
+   "invented": true,
+   "table": {
+    "caption": "Species by abundance class (invented data for practice)",
+    "cols": [
+     "Individuals caught",
+     "Species"
+    ],
+    "rows": [
+     [
+      "1",
+      "30"
+     ],
+     [
+      "2 or 3",
+      "16"
+     ],
+     [
+      "4 to 7",
+      "11"
+     ],
+     [
+      "8 to 15",
+      "8"
+     ],
+     [
+      "16 to 31",
+      "6"
+     ],
+     [
+      "32 or more",
+      "6"
+     ]
+    ]
+   }
+  },
+  "rank-abundance-curves-s4": {
+   "kind": "quantitative",
+   "title": "A stream before and after a spill",
+   "text": "Waste from a dairy enters a stream. Stream insects are sampled above and below the pipe.",
+   "invented": true,
+   "table": {
+    "caption": "Insects above and below a pipe (invented data for practice)",
+    "cols": [
+     "Rank",
+     "Above the pipe (%)",
+     "Below the pipe (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "22",
+      "81"
+     ],
+     [
+      "2",
+      "18",
+      "14"
+     ],
+     [
+      "3",
+      "15",
+      "4"
+     ],
+     [
+      "4",
+      "12",
+      "1"
+     ],
+     [
+      "5 to 14",
+      "33 together",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-rank-abundance-curves-1",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is on the horizontal axis of a rank abundance curve?",
+   "options": [
+    "The place of each species in the order from most to least common",
+    "The number of individuals of each species that were counted in the field",
+    "The time since the community began to form, given in years",
+    "The number of plots or traps that were used to collect the species so far"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The names of the species do not appear on the axis, so you can compare places that share no species.",
+    "options": [
+     "Right: rank 1 is the most common species.",
+     "Abundance goes on the vertical axis.",
+     "Time plays no part in this graph.",
+     "That is the axis of a species accumulation curve."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-2",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which pond has the flattest curve, and what does that mean?",
+   "stimulus": "rank-abundance-curves-s1",
+   "options": [
+    "Farm pond, and its plants are the most evenly shared",
+    "Wood pond, and it has the most species",
+    "Mill pond, and its plants are the most evenly shared",
+    "Mill pond, and it has the largest amount of plants in total"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Slope shows evenness. Length shows richness.",
+    "options": [
+     "Its curve drops fastest: 90, 9, 1.",
+     "It has as many species as Mill pond, and a steeper curve.",
+     "Right: from rank 1 to rank 5 its cover falls just from 28% to 12%.",
+     "The table gives shares, not the total amount of plants."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-3",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as common is rank 1 as rank 3 in Farm pond?",
+   "stimulus": "rank-abundance-curves-s1",
+   "why": {
+    "correct": "$\\frac{90}{1} = 90$ times. In Mill pond the same ratio is 1.4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        9
+       ]
+      },
+      "why": "That is rank 1 against rank 2. The question asks about rank 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-4",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two ponds have the same richness but differ in evenness?",
+   "stimulus": "rank-abundance-curves-s1",
+   "options": [
+    "Wood pond and Farm pond",
+    "Mill pond and Wood pond",
+    "Mill pond and Farm pond",
+    "No two of the three ponds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The curves end at the same rank, so the number of species is equal.",
+    "options": [
+     "Wood pond has five species, and Farm pond has three.",
+     "Right: both curves reach rank 5, but the curve of Wood pond is much steeper.",
+     "Farm pond has three species, and Mill pond has five.",
+     "Two of the three have five species."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-5",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Simpson's 1 − <i>D</i> for Farm pond?",
+   "stimulus": "rank-abundance-curves-s1",
+   "why": {
+    "correct": "$1 - (0.90^2 + 0.09^2 + 0.01^2) = 1 - 0.8182 = 0.18$. A steep curve goes with a low index."
+   },
+   "numeric": {
+    "from": {
+     "fn": "simpsonIndex",
+     "args": [
+      [
+       90,
+       9,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "simpsonD",
+       "args": [
+        [
+         90,
+         9,
+         1
+        ]
+       ]
+      },
+      "why": "That is <i>D</i>. Take it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-6",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the wall does the third moss cover?",
+   "stimulus": "rank-abundance-curves-s2",
+   "why": {
+    "correct": "After two mosses, $100 - 60 - 24 = 16\\%$ is free. The third takes 60% of that: $16 \\times 0.60 = 9.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        0.4
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the free space. The moss takes 60% of it."
+     },
+     {
+      "value": 14.4,
+      "why": "You took 60% of what the second moss covers. Take 60% of the space still free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-7",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the share of the wall that is still bare after four mosses. Then give it in percent.",
+   "stimulus": "rank-abundance-curves-s2",
+   "why": {
+    "correct": "Each moss leaves 40% of what it finds: $100 \\times 0.40^4 = 2.56\\%$."
+   },
+   "setup": {
+    "answer": "100 * (1 - 0.60)^4",
+    "mistakes": [
+     {
+      "expr": "100 * 0.60^4",
+      "why": "You multiplied the parts taken. Multiply the parts left, 0.40 each time."
+     },
+     {
+      "expr": "100 - 4 * 0.60 * 100",
+      "why": "Each moss takes 60% of what is left, not 60% of the wall."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "pow",
+        "args": [
+         0.4,
+         4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-8",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this series look on a rank abundance curve with a log scale?",
+   "stimulus": "rank-abundance-curves-s2",
+   "options": [
+    "A flat line",
+    "An S-shaped curve",
+    "A curve that bends upward at the end",
+    "A straight line that falls steeply"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the signature of the geometric series.",
+    "options": [
+     "The shares differ: 60, 24, 9.6 and 3.84.",
+     "That shape comes from many middling species.",
+     "Rare species never rise again when they are put in order.",
+     "Right: each species has 0.4 times the share of the one before, and equal ratios are equal steps on a log scale."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-9",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the species are singletons?",
+   "stimulus": "rank-abundance-curves-s3",
+   "why": {
+    "correct": "$\\frac{30}{77} = 39\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      30,
+      77
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        47
+       ]
+      },
+      "why": "You divided by the other species. Divide by all 77."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-10",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which model does this pattern fit best?",
+   "stimulus": "rank-abundance-curves-s3",
+   "options": [
+    "A broken stick, since most species are about equally common",
+    "A log series, since species caught once are the largest group",
+    "A lognormal, since the largest group lies in the middle",
+    "A geometric series, since there are many species and few classes in the table"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the class with the most species.",
+    "options": [
+     "They are not: some have one individual, and others have more than 32.",
+     "Right: the number of species falls steadily from the rare to the common classes.",
+     "The largest group is at the rare end.",
+     "A geometric series fits places with few species."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-11",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The team traps for ten more years. The largest group is now 4 to 7 individuals, and few species are singletons. What is the likeliest reason?",
+   "stimulus": "rank-abundance-curves-s3",
+   "options": [
+    "Rare beetles have died out, and the common ones have taken their place",
+    "The new traps attract middling species more than rare ones",
+    "With more effort the species that seemed rare are caught several times",
+    "The beetle species have become more and more equal in number over the ten years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Frank Preston (1948) described this as a veil line that hides the rarest species. More sampling moves the veil.",
+    "options": [
+     "Longer trapping on its own can explain the change.",
+     "Nothing says that the traps were changed.",
+     "Right: the whole curve moves toward higher counts, and a hidden peak comes into view.",
+     "The table would then have one class with nearly all species."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-12",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many fewer species are there below the pipe?",
+   "stimulus": "rank-abundance-curves-s4",
+   "why": {
+    "correct": "Above the pipe the ranks go up to 14, below it to 4. That is 10 fewer species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Ranks 5 to 14 are 10 species, not 9. Count both ends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-13",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the curve change from above to below the pipe?",
+   "stimulus": "rank-abundance-curves-s4",
+   "options": [
+    "It gets shorter and steeper",
+    "It gets longer and flatter",
+    "It gets shorter and flatter",
+    "It stays as it is, with other names on it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Few species do well in water with little oxygen, and those that do can become very common.",
+    "options": [
+     "Right: fewer species, and one of them has 81% of the insects.",
+     "That would mean more species with more equal shares.",
+     "It has fewer ranks, but the drop from rank to rank is greater.",
+     "Both the number of ranks and the shares change."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-14",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town wants to see each year whether the stream is recovering. Why might it plot rank abundance curves, and not just <i>H</i>′?",
+   "stimulus": "rank-abundance-curves-s4",
+   "options": [
+    "The curves need no counting of insects",
+    "The curves show which species are native to the stream",
+    "<i>H</i>′ values of two different years are not comparable with each other",
+    "The curves show whether richness or evenness has changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A curve keeps what an index throws away.",
+    "options": [
+     "They need the same counts.",
+     "The names of the species are not on the graph.",
+     "It can, if sampling stays the same.",
+     "Right: one number mixes the two, but length and slope can be read apart."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-15",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two forests have exactly the same rank abundance curve. What follows? Select all that apply.",
+   "options": [
+    "They have the same species",
+    "They have the same richness",
+    "They have the same number of trees",
+    "They have the same Shannon index"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Everything that depends on shares is equal. Composition can still differ.",
+    "options": [
+     "The graph shows no names. The lists could be quite different.",
+     "Right: the curves end at the same rank.",
+     "The axis shows shares, not totals.",
+     "Right: <i>H</i>′ depends on the shares alone."
+    ]
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-16",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each picture of how species share a resource with its model.",
+   "why": {
+    "correct": "Both are simple stories about sharing. A good fit does not prove that the story is true."
+   },
+   "specific": {
+    "frame": "Each new species takes the same fraction of what is left: ___. The resource is split at random places all at once: ___. Of the two, the first gives the ___ curve.",
+    "slots": {
+     "a": {
+      "label": "Same fraction of what is left",
+      "options": [
+       "geometric series",
+       "broken stick"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The broken stick has no order of arrival and gives more equal shares."
+      }
+     },
+     "b": {
+      "label": "Split at random",
+      "options": [
+       "broken stick",
+       "geometric series"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There, one species after the other takes its part."
+      }
+     },
+     "c": {
+      "label": "Shape",
+      "options": [
+       "steeper",
+       "flatter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Early species take much more than late ones, so the shares differ greatly."
+      }
+     }
+    },
+    "model": "The first is a geometric series, the second is a broken stick. The first gives the steeper curve."
+   }
+  },
+  {
+   "id": "eco-rank-abundance-curves-17",
+   "unit": "community-diversity",
+   "topic": "rank-abundance-curves",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The abundances of plants on a dune fit a geometric series well. Can you conclude that early species took space from later ones?",
+   "options": [
+    "Yes, since that model was built on this idea",
+    "No, since different processes can give the same curve",
+    "Yes, if the fit is statistically significant",
+    "No, since a geometric series does not occur in nature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pattern does not prove process. This comes back in the next topics.",
+    "options": [
+     "The model is one way to get the pattern, not the only one.",
+     "Right: you would have to test the process, for example by removing the most common species.",
+     "A good fit supports the pattern, not the process behind it.",
+     "It does, often in places with few species."
+    ]
+   }
+  }
+ ]
+}

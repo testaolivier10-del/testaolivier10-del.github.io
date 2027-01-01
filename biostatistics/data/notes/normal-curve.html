@@ -1,0 +1,55 @@
+<p>You measure the body length of 60 lizards and draw a histogram. It is lumpy. With 3,000 lizards you can use thinner bars, and the lumps smooth out. Imagine more and more lizards and thinner and thinner bars. The tops of the bars melt into a smooth curve. That curve is a model of the whole population.</p>
+<figure id="fig-hist" data-fig="density-curve-from-histogram"><figcaption>Three views of the same kind of lizard. The curve on the right is the model.</figcaption></figure>
+
+<h2>Area is probability</h2>
+<p>A <b>density curve</b> describes a continuous random variable. It follows two rules: it is never below zero, and the whole area under it is 1. The probability of a value between <i>a</i> and <i>b</i> is the area under the curve from <i>a</i> to <i>b</i>.</p>
+<p>This has an odd result. The probability of one exact value is 0, because a line has no area. So for a measurement, "less than 62" and "at most 62" have the same probability. For a count they do not.</p>
+<p>The height of the curve is not a probability. It is a density: chance per millimeter, or per day. It says where values are crowded.</p>
+<p>The <b>median</b> of a density curve splits the area into two halves. The <b>mean</b> is the point where the curve would balance. They agree when the curve is symmetric. With a long tail, the mean moves toward the tail.</p>
+
+<h2>The simplest curve: uniform</h2>
+<p>In a <b>uniform distribution</b>, equal stretches have equal chances. The curve is a flat line from <i>a</i> to <i>b</i>. For the area to be 1, its height must be 1/(<i>b</i> − <i>a</i>). The mean is the middle, (<i>a</i> + <i>b</i>)/2, and the standard deviation is (<i>b</i> − <i>a</i>)/√12.</p>
+<div class="worked">
+<p><b>Worked problem: when does the tide pool fill?</b> A wave will reach a tide pool at some moment between 0 and 25 minutes from now, all moments being equally likely. Find the chance that it comes after minute 18.</p>
+<p><b>1. Height:</b> 1/25 = 0.04 per minute.</p>
+<p><b>2. Width:</b> 25 − 18 = 7 minutes.</p>
+<p><b>3. Area:</b> 7 × 0.04 = 0.28.</p>
+</div>
+
+<h2>The normal distribution</h2>
+<p>The most used curve in statistics is the <b>normal distribution</b>, a symmetric bell. It is also called Gaussian. Two numbers fix it. The mean μ says where the center is. The standard deviation σ says how wide it is: the curve changes from bending down to bending up at exactly one σ on either side.</p>
+<figure id="fig-three" data-fig="normal-curves-three"><figcaption>A new mean moves the curve. A larger standard deviation makes it lower and wider, because the area stays 1.</figcaption></figure>
+<p>People write $N(\mu, \sigma)$ for short, such as <i>N</i>(60, 3). Some books put the variance in the second place and would write <i>N</i>(60, 9). Check which one your class uses.</p>
+<p>The 68-95-99.7 rule (from Standard deviation, variance and coefficient of variation) comes from this curve. For a normal distribution, about 68% of the area lies within 1σ of the mean, 95% within 2σ, and 99.7% within 3σ. And since the curve is symmetric, you can split each part in half.</p>
+<div class="worked">
+<p><b>Worked problem: pieces of the bell.</b> The lizards follow <i>N</i>(60, 3) in millimeters. About what share is between 57 and 66 mm? What share is shorter than 54 mm?</p>
+<p><b>1. Mark the distances.</b> 57 is 1σ below the mean, 66 is 2σ above, and 54 is 2σ below.</p>
+<p><b>2. From 57 to 60:</b> half of 68%, which is 34%.</p>
+<p><b>3. From 60 to 66:</b> half of 95%, which is 47.5%.</p>
+<p><b>4. Add:</b> 81.5% are between 57 and 66 mm.</p>
+<p><b>5. Below 54:</b> 5% lie outside 2σ, and half of them are at the bottom: 2.5%.</p>
+</div>
+<p>For distances that are not whole numbers of σ, you need the next topic.</p>
+
+<h2>Why bells are common, and when they are not</h2>
+<p>Body length depends on many genes, on food, on temperature and more. Each adds or takes away a little. To be very long, a lizard needs almost all of them on the plus side, and that is rare. Sums of many small, independent effects tend toward a normal curve.</p>
+<p>"Normal" is only a name. It does not mean healthy or usual. Many variables have other shapes:</p>
+<table class="compare">
+<thead><tr><th>Variable</th><th>Shape</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><th>Hospital bills, body mass across species</th><td>long tail to the right</td><td>effects multiply, or a few values are huge</td></tr>
+<tr><th>Survival times</th><td>long tail to the right</td><td>time cannot be below zero</td></tr>
+<tr><th>Small counts</th><td>bars crowded at 0</td><td>use a Poisson or binomial distribution</td></tr>
+<tr><th>Heights of women and men together</th><td>wide, sometimes two peaks</td><td>two groups are mixed</td></tr>
+</tbody>
+</table>
+<p>One of these shapes has a name you may meet. If events follow a Poisson distribution, the waiting time from one event to the next has an <i>exponential</i> distribution: high at zero, then falling steadily, with a long tail to the right.</p>
+<p>No real variable is exactly normal. The bell goes on forever in both directions, and no lizard is −5 mm long. That is fine for a model, as long as it is close where it matters. Chapter 10 shows how to check.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading height as probability.</b> Shade an area.</li>
+<li><b>Using the 68-95-99.7 rule on any data.</b> It belongs to the bell shape.</li>
+<li><b>Giving both tails when one is asked for.</b> Outside 2σ is 5%. Above 2σ is 2.5%.</li>
+<li><b>Thinking that more data make a variable normal.</b> More data show its true shape.</li>
+</ul>

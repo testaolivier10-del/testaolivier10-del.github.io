@@ -1,0 +1,195 @@
+{
+ "id": "frq-seal-dive-oxygen-budget",
+ "type": "problem",
+ "points": 8,
+ "title": "A seal runs low on oxygen",
+ "units": [
+  "cellular-respiration"
+ ],
+ "topics": [
+  "fermentation-other-fuels",
+  "electron-transport-chemiosmosis",
+  "glycolysis-steps"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A long dive",
+  "invented": true,
+  "text": "A seal dives for 40 minutes without taking a breath. It carries its oxygen in its blood and muscles. When the oxygen runs short, its muscles go on working by lactic acid fermentation. Assume that respiration of 1 mole of glucose uses 6 moles of O<sub>2</sub> and gives 30 moles of ATP, and that 1 mole of glucose has a mass of 180 g.",
+  "table": {
+   "caption": "One dive (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Oxygen carried at the start",
+     "1.80 mol"
+    ],
+    [
+     "Length of the dive",
+     "40 min"
+    ],
+    [
+     "ATP needed",
+     "0.30 mol per min"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many moles of ATP can the seal make with the oxygen it carries?",
+   "rubric": [
+    {
+     "point": "Each mole of O<sub>2</sub> gives 30/6 = 5 mol of ATP, or 1.80 mol of O<sub>2</sub> uses 0.30 mol of glucose.",
+     "accept": [
+      "0.30 mol of glucose",
+      "5 ATP for each O2"
+     ]
+    },
+    {
+     "point": "9.0 mol of ATP.",
+     "accept": [
+      "9 mol"
+     ]
+    }
+   ],
+   "sample": "Six O<sub>2</sub> go with 30 ATP, so each O<sub>2</sub> pays for 5 ATP. 1.80 × 5 = 9.0 mol of ATP.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.8,
+       {
+        "fn": "div",
+        "args": [
+         30,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 54,
+       "why": "That is 30 ATP for each O2. The 30 ATP go with one glucose, which uses six O2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The rest of the ATP comes from fermentation. How many grams of glucose does that take?",
+   "rubric": [
+    {
+     "point": "The dive needs 0.30 × 40 = 12 mol of ATP, so 3.0 mol are missing.",
+     "accept": [
+      "3 mol of ATP from fermentation"
+     ]
+    },
+    {
+     "point": "At 2 ATP for each glucose that is 1.5 mol, or 270 g.",
+     "accept": [
+      "270 g",
+      "1.5 mol × 180 g/mol"
+     ]
+    }
+   ],
+   "sample": "The dive needs 0.30 × 40 = 12 mol of ATP. Oxygen pays for 9.0, so 3.0 mol are left. Fermentation gives 2 ATP for each glucose: 3.0/2 = 1.5 mol, and 1.5 × 180 = 270 g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           12,
+           9
+          ]
+         },
+         2
+        ]
+       },
+       180
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 135,
+       "why": "That uses 4 ATP for each glucose. Two were spent, so the gain is 2."
+      },
+      {
+       "value": 18,
+       "why": "That uses 30 ATP for each glucose. Without oxygen the gain is 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the muscles make lactate at all, since the step from pyruvate to lactate gives no ATP.",
+   "rubric": [
+    {
+     "point": "Without O<sub>2</sub>, NADH cannot unload at the electron transport chain, so NAD<sup>+</sup> runs short.",
+     "accept": [
+      "the chain backs up",
+      "NAD+ is needed for glycolysis"
+     ]
+    },
+    {
+     "point": "Making lactate turns NADH back into NAD<sup>+</sup>, and glycolysis can go on making ATP.",
+     "accept": [
+      "it regenerates NAD+"
+     ]
+    }
+   ],
+   "sample": "Glycolysis needs NAD<sup>+</sup>. Without oxygen the transport chain is backed up and NADH stays loaded. When pyruvate takes the electrons and becomes lactate, NAD<sup>+</sup> is free again, so glycolysis can keep making its two ATP for each glucose."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "After it surfaces, the seal breathes fast for many minutes, and the lactate in its blood slowly falls. Give two ways in which cells use the lactate now that there is oxygen.",
+   "rubric": [
+    {
+     "point": "Lactate is turned back into pyruvate, which goes on to acetyl CoA, the citric acid cycle and the transport chain to make ATP.",
+     "accept": [
+      "used as fuel in the heart or other tissues"
+     ]
+    },
+    {
+     "point": "Some of the lactate is used to rebuild glucose or glycogen, which costs ATP.",
+     "accept": [
+      "the liver turns it into glucose"
+     ]
+    }
+   ],
+   "sample": "Some lactate is turned back into pyruvate and broken down with oxygen, which gives plenty of ATP. The rest is used to rebuild glucose, mainly in the liver. That costs ATP, which is one reason why the seal needs extra oxygen after the dive."
+  }
+ ]
+}

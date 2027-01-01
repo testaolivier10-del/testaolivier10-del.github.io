@@ -1,0 +1,750 @@
+{
+ "stimuli": {
+  "density-dependence-s1": {
+   "kind": "quantitative",
+   "title": "Owls in a wood",
+   "text": "A wood has room for 24 owl territories. Each year, biologists count the adults in March and the young that leave the nests in summer. Owls without a territory do not breed.",
+   "invented": true,
+   "table": {
+    "caption": "Owls in three years (invented data for practice)",
+    "cols": [
+     "Year",
+     "Adults in March",
+     "Pairs with a territory",
+     "Young per pair with a territory"
+    ],
+    "rows": [
+     [
+      "A",
+      "30",
+      "15",
+      "2.0"
+     ],
+     [
+      "B",
+      "60",
+      "24",
+      "2.0"
+     ],
+     [
+      "C",
+      "96",
+      "24",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "density-dependence-s2": {
+   "kind": "quantitative",
+   "title": "Beets on a farm plot",
+   "text": "A farmer grows fodder beet at four densities on like plots with the same soil and water. All plants live until the harvest.",
+   "invented": true,
+   "table": {
+    "caption": "Beet harvest (invented data for practice)",
+    "cols": [
+     "Beets per m²",
+     "Harvest (kg per m²)"
+    ],
+    "rows": [
+     [
+      "2",
+      "3.0"
+     ],
+     [
+      "5",
+      "5.5"
+     ],
+     [
+      "10",
+      "7.0"
+     ],
+     [
+      "20",
+      "7.0"
+     ]
+    ]
+   }
+  },
+  "density-dependence-s3": {
+   "kind": "quantitative",
+   "title": "Two lines that cross",
+   "text": "For a rodent on an island, births and deaths per head per year depend on the number of animals, <i>N</i>.",
+   "invented": true,
+   "table": {
+    "caption": "Island rodent (invented data for practice)",
+    "cols": [
+     "Rate",
+     "Per head per year"
+    ],
+    "rows": [
+     [
+      "Births",
+      "0.90 − 0.0010 <i>N</i>"
+     ],
+     [
+      "Deaths",
+      "0.30 + 0.0005 <i>N</i>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-density-dependence-1",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A factor acts on a population in a density dependent way. What does that mean?",
+   "options": [
+    "It kills more individuals in a large population than it does in a small one",
+    "It acts in dense habitats, such as forests, and not in open ones",
+    "Its effect per head changes with how crowded the population is",
+    "It sets the number of individuals at one exact value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always compare rates per head, not totals.",
+    "options": [
+     "Almost any cause of death does that. What matters is the share killed.",
+     "The word refers to how crowded the population is, not to the plants around it.",
+     "Right: the rate per head, for births, deaths or movement, depends on density.",
+     "It pulls numbers toward a level. Weather still moves them about."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-2",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many young per adult are raised in year C?",
+   "stimulus": "density-dependence-s1",
+   "why": {
+    "correct": "$24 \\times 2.0 = 48$ young, and $\\frac{48}{96} = 0.50$ young per adult."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        24,
+        2
+       ]
+      },
+      96
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is per pair with a territory. Divide the 48 young by all 96 adults."
+     },
+     {
+      "value": 1,
+      "why": "That is what an owl with a territory raises. Half of the adults have none."
+     },
+     {
+      "value": 48,
+      "why": "That is the number of young. Divide it by the number of adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-3",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three years show?",
+   "stimulus": "density-dependence-s1",
+   "options": [
+    "There is no density dependence, since a pair raises 2.0 young in each year",
+    "Births per adult fall with density, since more and more owls have no territory",
+    "Births per adult rise with density, since more young are raised in year C than in year A",
+    "The owls are dying out, since the number of pairs has stopped growing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Births per head means young divided by all adults, breeders or not.",
+    "options": [
+     "Pairs with a territory do equally well. The owls that have none pull the rate per adult down.",
+     "Right: 1.0, then 0.80, then 0.50 young per adult as the wood fills.",
+     "The total goes from 30 to 48, but the adults go from 30 to 96.",
+     "The number of adults rises. The pairs stop at 24 because the wood is full."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-4",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What kind of competition for territories is this?",
+   "stimulus": "density-dependence-s1",
+   "options": [
+    "Contest: owners raise a full brood, and the others raise none",
+    "Scramble: all owls get an equal share of the wood",
+    "Scramble: the same number of pairs breeds in years B and C",
+    "Contest: the owls without a territory die at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask how the losses are shared. In a contest a few win all they need.",
+    "options": [
+     "Right: 2.0 young for each pair of owners, however many owls are in the wood.",
+     "Then all pairs would raise fewer young in a crowded year.",
+     "A steady number of breeders is the mark of a contest.",
+     "They live on without breeding, which is why 96 adults are counted."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-5",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In March of year C, 10 pairs of owners are killed by poison. Pairs without a territory move in before the nesting season and breed like the others. How many young does the wood raise that year?",
+   "stimulus": "density-dependence-s1",
+   "why": {
+    "correct": "All 24 territories are filled again: $24 \\times 2.0 = 48$ young. The waiting owls make up for the loss."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      24,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "young",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That leaves the 10 territories empty. There are 48 owls waiting for one."
+     },
+     {
+      "value": 20,
+      "why": "That counts just the 10 pairs that moved in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-6",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean mass of one beet at 5 beets per m², in kilograms?",
+   "stimulus": "density-dependence-s2",
+   "why": {
+    "correct": "$\\frac{5.5}{5} = 1.1$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5.5,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 27.5,
+      "why": "Divide the harvest by the number of beets."
+     },
+     {
+      "value": 1.5,
+      "why": "That is a beet at 2 per square meter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-7",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changes when the farmer goes from 10 to 20 beets per m²?",
+   "stimulus": "density-dependence-s2",
+   "options": [
+    "The harvest per m² doubles, because there are twice as many beets",
+    "Nothing changes, because the harvest per m² is the same",
+    "The harvest per m² halves, because the beets take light from one another",
+    "Each beet weighs half as much, and the harvest per m² stays the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Above a certain density the plot makes the same mass, however many plants share it. That is constant final yield.",
+    "options": [
+     "It is 7.0 kg at both densities.",
+     "The harvest is the same, but it is split among twice as many beets.",
+     "It is 7.0 kg at both densities. The mass of one beet is what halves.",
+     "Right: 7.0/10 = 0.70 kg and 7.0/20 = 0.35 kg."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-8",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A buyer takes beets with a mean mass of 0.50 kg. How many beets per m² should the farmer grow?",
+   "stimulus": "density-dependence-s2",
+   "why": {
+    "correct": "That lies between 10 and 20 beets, where the harvest stays at 7.0 kg per m². $\\frac{7.0}{0.50} = 14$ beets per m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "beets/m²",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "You took the middle of 10 and 20. Divide the steady harvest by the mass of one beet."
+     },
+     {
+      "value": 3.5,
+      "why": "Divide 7.0 kg by 0.50 kg. You multiplied."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-9",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the carrying capacity <i>K</i>. Then give the number.",
+   "stimulus": "density-dependence-s3",
+   "why": {
+    "correct": "At <i>K</i> births equal deaths: $0.90 - 0.0010N = 0.30 + 0.0005N$. So $0.60 = 0.0015N$ and $N = 400$."
+   },
+   "setup": {
+    "answer": "(0.90-0.30)/(0.0010+0.0005)",
+    "mistakes": [
+     {
+      "expr": "(0.90-0.30)/0.0010",
+      "why": "Deaths change with <i>N</i> too. Add the two slopes."
+     },
+     {
+      "expr": "(0.90+0.30)/(0.0010+0.0005)",
+      "why": "Subtract the death rate from the birth rate at low density."
+     },
+     {
+      "expr": "(0.90-0.30)/(0.0010-0.0005)",
+      "why": "Falling births and rising deaths work together, so the slopes add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         0.9,
+         0.3
+        ]
+       },
+       0.0015
+      ]
+     },
+     "prob": false,
+     "tol": 4
+    }
+   }
+  },
+  {
+   "id": "eco-density-dependence-10",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the per capita growth rate when <i>N</i> = 100, per year?",
+   "stimulus": "density-dependence-s3",
+   "why": {
+    "correct": "Births are 0.90 − 0.10 = 0.80 and deaths are 0.30 + 0.05 = 0.35. The difference is 0.45 per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.8,
+      0.35
+     ]
+    },
+    "prob": false,
+    "unit": "per year",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the rate with no crowding at all, at <i>N</i> = 0."
+     },
+     {
+      "value": 45,
+      "why": "That is the growth of the whole population. The question asks for one head."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-11",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cats arrive and add 0.15 deaths per head per year at every density. What is the new balance point, in rodents?",
+   "stimulus": "density-dependence-s3",
+   "why": {
+    "correct": "$0.90 - 0.0010N = 0.45 + 0.0005N$, so $N = \\frac{0.45}{0.0015} = 300$. A density independent loss can move the balance point, but it cannot create one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.45,
+      0.0015
+     ]
+    },
+    "prob": false,
+    "unit": "rodents",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That is the balance without cats."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        0.85
+       ]
+      },
+      "why": "The cats do not remove 15% of <i>K</i>. Solve for the new crossing point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-12",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight beetle larvae share a carcass with food for four. Each needs one full share to survive. Complete the statement.",
+   "why": {
+    "correct": "Contests waste little food on losers, so numbers stay steadier. Scrambles can end in a crash."
+   },
+   "specific": {
+    "frame": "If all feed equally, the kind of competition is ___ and ___ survive. If the largest feed first, it is ___ and ___ survive.",
+    "slots": {
+     "a": {
+      "label": "Equal feeding",
+      "options": [
+       "scramble",
+       "contest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a contest some win and others lose."
+      }
+     },
+     "b": {
+      "label": "Survivors, equal feeding",
+      "options": [
+       "0",
+       "4",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each larva gets half a share, which is not enough for any of them.",
+       "2": "There is food for four, so eight cannot all have a full share."
+      }
+     },
+     "c": {
+      "label": "Largest first",
+      "options": [
+       "contest",
+       "scramble"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A scramble has no winners by rank."
+      }
+     },
+     "d": {
+      "label": "Survivors, largest first",
+      "options": [
+       "4",
+       "0",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first four get a full share each.",
+       "2": "The food is gone after four shares."
+      }
+     }
+    },
+    "model": "If all feed equally, the kind of competition is scramble and 0 survive. If the largest feed first, it is contest and 4 survive."
+   }
+  },
+  {
+   "id": "eco-density-dependence-13",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On Mandarte Island, Canada, song sparrow pairs that were given extra food in the crowded year of 1985 raised about 3.8 young to independence. Pairs without it raised about 1.0 (Arcese and Smith, 1988). How many times as many young did the fed pairs raise?",
+   "why": {
+    "correct": "$3.8/1.0 = 3.8$ times as many. Lack of food, made worse by crowding, was holding breeding down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.8,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.8,
+      "why": "That is the difference. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-14",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a crowded pine stand, mean mass per tree rises as density falls, following mass = <i>c</i> × density<sup>−3/2</sup>. Density drops from 3,600 to 900 trees per hectare. By what factor does the mean mass rise?",
+   "why": {
+    "correct": "Density falls to a quarter. $\\left(\\frac{1}{4}\\right)^{-3/2} = 4^{3/2} = 8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      4,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That would keep the total mass the same. The exponent here is −3/2, not −1."
+     },
+     {
+      "value": 6,
+      "why": "4 × 3/2 multiplies by the exponent. Raise 4 to the power 3/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-15",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observations show a density dependent death rate? Select all that apply.",
+   "options": [
+    "A cold night kills 60 of 100 lizards on one islet and 600 of 1,000 on another",
+    "Mites kill 5% of bees in sparse colonies and 30% in crowded ones",
+    "Crabs eat 10% of the clams in a thin bed and 35% in a dense one",
+    "More trout die in a full lake than in a nearly empty lake"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Turn each number of deaths into a share before you decide.",
+    "options": [
+     "No: the share is 60% on both.",
+     "Right: the share that dies rises with crowding.",
+     "Right: the risk for one clam is higher in the dense bed.",
+     "Not shown: with more trout, more deaths are expected even at the same share."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-16",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You suspect that crowding lowers the number of eggs laid by a fish. Which study tests this best?",
+   "options": [
+    "Count eggs per female in one lake over ten years as the number of fish changes",
+    "Compare eggs per female in a large lake with eggs per female in a small lake",
+    "Raise fish at one density and measure their eggs with great care",
+    "Stock like ponds at four densities, by lot, and count eggs per female"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Change density itself, keep the rest alike, and measure per female.",
+    "options": [
+     "Weather and food change over the years as well.",
+     "The lakes differ in much more than crowding.",
+     "With one density there is nothing to compare.",
+     "Right: density is the only thing that differs on purpose, and chance assigns the ponds."
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-17",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one valley a lungworm killed 12 of 300 wild sheep. Years later, when there were 900 sheep, it killed 135. By what factor did the risk to one sheep rise?",
+   "why": {
+    "correct": "The risks are 135/900 = 15% and 12/300 = 4%. $15/4 = 3.75$ times. The deaths per head rose with crowding, so the worm acted in a density dependent way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        135,
+        900
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        12,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        135,
+        12
+       ]
+      },
+      "why": "That compares the numbers killed. Divide each by the size of the herd first."
+     },
+     {
+      "value": 3,
+      "why": "That is how much the herd grew, not the risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-density-dependence-18",
+   "unit": "population-growth",
+   "topic": "density-dependence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two bird populations lose half their members in a hard winter. In P, births per head rise when numbers are low. In Q, births and deaths per head do not depend on numbers. What do you expect?",
+   "options": [
+    "Both return to their old size, because the winter is over",
+    "P tends to return to its old level, and Q has no such pull",
+    "Q returns faster, because crowding does not hold it back",
+    "Neither can return, since half of the parents are dead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Regulation is about the way back. It needs rates that respond to density.",
+    "options": [
+     "Good weather does not pull numbers toward any one level.",
+     "Right: only P is regulated by density.",
+     "Q may grow or shrink, but nothing steers it to the old level.",
+     "With births above deaths the number climbs again."
+    ]
+   }
+  }
+ ]
+}

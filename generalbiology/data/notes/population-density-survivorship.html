@@ -1,0 +1,60 @@
+<p>Emperor penguins breed on sea ice in the Antarctic winter. Few people have ever seen most of their colonies. In 2012 Peter Fretwell and colleagues published a count made from satellite pictures: 46 colonies with about 595,000 birds, roughly twice as many as had been thought.</p>
+<p>Before you can explain why a population grows or shrinks, you need such numbers: how many there are, how they are spread, how old they are, and when they die.</p>
+
+<h2>How many? Density and how to measure it</h2>
+<p><b>Population density</b> is the number of individuals per unit of area or volume. It rises through births and immigration (animals that move in). It falls through deaths and emigration (animals that move out).</p>
+<p>Counting everything is seldom possible. For plants and slow animals, count in sample squares, called quadrats, and scale up. For animals that move, use <b>mark-recapture</b>.</p>
+<p>$$N = \frac{M \times C}{R}$$</p>
+<p><i>M</i> is the number marked at first, <i>C</i> the number caught the second time, and <i>R</i> how many of those carry a mark. The idea: the marked share in your second catch should equal the marked share in the whole population, $\frac{R}{C} = \frac{M}{N}$. Letters differ between books.</p>
+<div class="worked">
+<p><b>Worked problem: voles in a hayfield.</b> You mark 40 voles. A week later you catch 50, and 8 of them have a mark. How many voles are there?</p>
+<p><b>1. Marked share of the catch:</b> $\frac{8}{50} = 0.16$.</p>
+<p><b>2. The 40 marked voles are 16% of all:</b> $N = \frac{40}{0.16} = 250$.</p>
+<p><b>3. Check with the formula:</b> $\frac{40 \times 50}{8} = 250$.</p>
+<p><b>4. What could go wrong?</b> If voles that were caught once avoid traps, R is too small and N too large. If they come back for the bait, it is the other way round. Voles that are born, die or move in the week also spoil it.</p>
+</div>
+
+<h2>How are they spread?</h2>
+<figure id="fig-spacing" data-fig="population-density-survivorship-spacing"><figcaption>Same number, same area, three patterns.</figcaption></figure>
+<ul>
+<li><b>Clumped:</b> individuals in groups. This is the most common pattern, because food, water and shelter come in patches, and because groups are safer or warmer.</li>
+<li><b>Uniform:</b> even spacing. Neighbors keep each other away, by pecking, by territories, or by roots that take up the water around them.</li>
+<li><b>Random:</b> no pattern. This is rare. It needs even ground and individuals that neither attract nor repel each other, such as plants from seeds blown by the wind.</li>
+</ul>
+
+<h2>Who dies when? Life tables</h2>
+<p>A <b>cohort</b> is a group born at about the same time. Follow it until the last member has died, write down how many are left at each age, and you have a <b>life table</b>.</p>
+<div class="worked">
+<p><b>Worked problem: read a life table.</b> Of 600 newly hatched lapwings, 180 are alive at 1 year, 126 at 2 years and 88 at 3 years. Compare the risk of dying in each year.</p>
+<p><b>1. First year:</b> $\frac{600 - 180}{600} = 70\%$.</p>
+<p><b>2. Second year:</b> $\frac{180 - 126}{180} = 30\%$. Divide by those alive at the start of that year.</p>
+<p><b>3. Third year:</b> $\frac{126 - 88}{126} = 30\%$.</p>
+<p><b>4. Survivorship to age 3:</b> $\frac{88}{600} = 0.147$. Here you divide by the whole cohort.</p>
+<p><b>5. In words:</b> the first year is dangerous. After that the risk stays the same.</p>
+</div>
+<p>If the table also lists the young per female at each age, you can work out how many daughters a newborn female will have on average. Multiply the share alive by the daughters at each age and add up. A result above 1 means growth, below 1 decline. This is the <i>net reproductive rate</i>.</p>
+
+<h2>Survivorship curves</h2>
+<p>Plot the survivors against age, with the survivors on a log scale, and you get a <b>survivorship curve</b>. Three types serve as landmarks.</p>
+<figure id="fig-curves" data-fig="population-density-survivorship-curves"><figcaption>Model curves. Real species often lie between two types.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Type</th><th>Pattern</th><th>Typical for</th></tr></thead>
+<tbody>
+<tr><th>I</th><td>Low risk until old age</td><td>Large mammals, people in rich countries. Few young, much care</td></tr>
+<tr><th>II</th><td>The same risk at every age</td><td>Some rodents, lizards and adult songbirds</td></tr>
+<tr><th>III</th><td>Most die very young, survivors live long</td><td>Oysters, many fishes, many trees. Masses of young, no care</td></tr>
+</tbody>
+</table>
+<p>Why a log scale? If half of the birds die each year, the numbers go 800, 400, 200, 100. On a log scale these are equal steps, so the same risk gives a straight line.</p>
+
+<h2>Age structure: a look ahead</h2>
+<p>The <b>age structure</b> is the share of each age group in the population. Many young mean many future parents. If young ones are missing, the population will shrink even if the count looks steady today. Tortoises, whales and old trees can hide such a problem for decades.</p>
+<p>The share of females matters as well. One male can often father the young of many females, so in many species the number of females sets the number of births.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting the recaptured below or above at random.</b> The estimate has to be larger than the number of marked animals. If it is not, turn the fraction around.</li>
+<li><b>Dividing deaths by the whole cohort.</b> For the risk in one year, divide by those alive at its start.</li>
+<li><b>Reading a straight line on a log scale as “the same number dies”.</b> It is the same share.</li>
+<li><b>Mixing up density and dispersion.</b> One is how many per area, the other how they are spaced.</li>
+</ul>

@@ -1,0 +1,818 @@
+{
+ "stimuli": {
+  "random-variable-mean-variance-s1": {
+   "kind": "quantitative",
+   "title": "Ticks after a dog walk",
+   "text": "Let <i>X</i> be the number of ticks found on a dog after a walk in a certain meadow. One probability is left out.",
+   "invented": true,
+   "table": {
+    "caption": "Probability distribution of the number of ticks (invented data for practice)",
+    "cols": [
+     "Ticks, x",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "P(X = x)",
+      "0.50",
+      "0.25",
+      "0.15",
+      "?"
+     ]
+    ]
+   }
+  },
+  "random-variable-mean-variance-s2": {
+   "kind": "quantitative",
+   "title": "Time on a sequencing machine",
+   "text": "A run on a machine needs 15 minutes of setup and then 4 minutes for each sample. The number of samples in a run, <i>X</i>, has a mean of 12 and a standard deviation of 3. The time in minutes is <i>T</i> = 15 + 4<i>X</i>.",
+   "invented": true,
+   "table": {
+    "caption": "Samples and time (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Mean",
+     "Standard deviation"
+    ],
+    "rows": [
+     [
+      "Samples, X",
+      "12",
+      "3"
+     ],
+     [
+      "Time, T (min)",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "random-variable-mean-variance-s3": {
+   "kind": "quantitative",
+   "title": "Two fish for dinner",
+   "text": "An otter catches one trout and one perch, independently of each other. Their weights are random variables.",
+   "invented": true,
+   "table": {
+    "caption": "Weights of the fish (invented data for practice)",
+    "cols": [
+     "Fish",
+     "Mean weight (g)",
+     "Standard deviation (g)"
+    ],
+    "rows": [
+     [
+      "Trout",
+      "300",
+      "40"
+     ],
+     [
+      "Perch",
+      "180",
+      "30"
+     ]
+    ]
+   }
+  },
+  "random-variable-mean-variance-s4": {
+   "kind": "quantitative",
+   "title": "Mixing blood samples",
+   "text": "To save tests, a lab mixes 4 blood samples and tests the mixture. If it is negative, all 4 are clear after 1 test. If it is positive, each sample is tested alone, which makes 5 tests. Each sample is infected with probability 0.05, independently of the others.",
+   "invented": true,
+   "table": {
+    "caption": "Tests needed for 4 samples (invented data for practice)",
+    "cols": [
+     "Result of the mixture",
+     "Number of tests, X"
+    ],
+    "rows": [
+     [
+      "Negative",
+      "1"
+     ],
+     [
+      "Positive",
+      "5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-random-variable-mean-variance-1",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the expected value of a random variable?",
+   "options": [
+    "The value that is most likely to come up",
+    "The value halfway between the smallest and the largest",
+    "The average of its values over very many repeats",
+    "The value you will see in the next trial"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Expected\" is a technical word here. A family of 2.35 chicks can be the expected value, and nobody will ever see it.",
+    "options": [
+     "That is the mode. The expected value may be a number that can never come up at all.",
+     "That ignores how likely the values are.",
+     "Right: each value counts as often as its probability says.",
+     "A single trial depends on chance."
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-2",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the missing probability?",
+   "stimulus": "random-variable-mean-variance-s1",
+   "why": {
+    "correct": "The probabilities add up to 1: $1 - (0.50 + 0.25 + 0.15) = 0.10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        0.5,
+        {
+         "fn": "add",
+         "args": [
+          0.25,
+          0.15
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "Going on with the pattern is a guess. The four probabilities have to add up to 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-3",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the expected number of ticks?",
+   "stimulus": "random-variable-mean-variance-s1",
+   "why": {
+    "correct": "$0(0.50) + 1(0.25) + 2(0.15) + 3(0.10) = 0.85$ ticks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        0.25
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.15
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          0.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "You averaged 0, 1, 2 and 3 as if they were equally likely. Weight each value by its probability."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.85,
+        4
+       ]
+      },
+      "why": "Do not divide by the number of values. The probabilities already do the averaging."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-4",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the variance of <i>X</i>?",
+   "stimulus": "random-variable-mean-variance-s1",
+   "why": {
+    "correct": "The mean of the squares is $0.25 + 4(0.15) + 9(0.10) = 1.75$. Take away the square of the mean: $1.75 - 0.85^2 = 1.03$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.25,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            0.15
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            9,
+            0.1
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.85,
+        0.85
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.75,
+      "why": "That is the mean of the squares. Subtract 0.85 squared."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.75,
+        0.85
+       ]
+      },
+      "why": "Square the mean before you subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-5",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dog walker takes 200 walks in this meadow over the years. What does the expected value predict?",
+   "stimulus": "random-variable-mean-variance-s1",
+   "options": [
+    "One tick on most of the walks",
+    "About 170 ticks altogether",
+    "Exactly 0.85 ticks on each walk",
+    "At most 3 ticks altogether"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An expected value is a promise about the long run, not about one trial.",
+    "options": [
+     "On half of the walks there are no ticks.",
+     "Right: 200 × 0.85. The total will be near 170, not exactly 170.",
+     "No walk can give 0.85 ticks. It is an average.",
+     "Three is the largest number on one walk."
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-6",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean run time, in minutes?",
+   "stimulus": "random-variable-mean-variance-s2",
+   "why": {
+    "correct": "$15 + 4 \\times 12 = 63$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      15,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "add",
+         "args": [
+          15,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the samples by 4 first, then add 15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-7",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of the run time, in minutes?",
+   "stimulus": "random-variable-mean-variance-s2",
+   "why": {
+    "correct": "The setup time is the same for each run, so it adds no spread. The factor of 4 stretches it: $4 \\times 3 = 12$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        15,
+        12
+       ]
+      },
+      "why": "Adding a constant shifts all the values equally. The spread stays the same."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        16,
+        3
+       ]
+      },
+      "why": "The variance is multiplied by 16. The standard deviation is multiplied by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-8",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new model needs 10 minutes of setup and still 4 minutes a sample. What changes?",
+   "stimulus": "random-variable-mean-variance-s2",
+   "options": [
+    "The mean falls by 5 minutes, and the spread stays the same",
+    "The mean and the standard deviation both fall by 5 minutes",
+    "The standard deviation falls, and the mean stays the same",
+    "Neither changes, because the number of samples is the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Adding a constant moves a distribution. Multiplying stretches it.",
+    "options": [
+     "Right: each run gets 5 minutes shorter, whatever its size.",
+     "All values move together, so distances between them do not change.",
+     "The runs are shorter, so the mean has to fall.",
+     "The time also depends on the setup."
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-9",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mean total weight, in grams?",
+   "stimulus": "random-variable-mean-variance-s3",
+   "why": {
+    "correct": "Means add: $300 + 180 = 480$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      300,
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That is the mean weight of one fish. The question asks for both together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-10",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the standard deviation of the total weight. Then give its value in grams.",
+   "stimulus": "random-variable-mean-variance-s3",
+   "why": {
+    "correct": "For independent variables the variances add: $\\sqrt{40^2 + 30^2} = \\sqrt{2500} = 50$ g."
+   },
+   "setup": {
+    "answer": "sqrt(40^2 + 30^2)",
+    "mistakes": [
+     {
+      "expr": "sqrt(40 + 30)",
+      "why": "Square the standard deviations first. Variances add."
+     },
+     {
+      "expr": "sqrt(40^2 - 30^2)",
+      "why": "Add the variances. More sources of chance give more spread."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         1600,
+         900
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-11",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the standard deviation of the <i>difference</i>, trout minus perch, in grams?",
+   "stimulus": "random-variable-mean-variance-s3",
+   "why": {
+    "correct": "The variances add for a difference too: 50 g. Either fish can be off in either direction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1600,
+        900
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Standard deviations do not subtract."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        700
+       ]
+      },
+      "why": "You subtracted the variances. For a difference of independent variables they still add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-12",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability that the mixture is negative?",
+   "stimulus": "random-variable-mean-variance-s4",
+   "why": {
+    "correct": "All 4 samples have to be clear: $0.95^4 = 0.815$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.95,
+      4
+     ]
+    },
+    "prob": true,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        0.2
+       ]
+      },
+      "why": "Chances of independent events multiply. Use 0.95 four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-13",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the expected number of tests for 4 samples?",
+   "stimulus": "random-variable-mean-variance-s4",
+   "why": {
+    "correct": "$1(0.815) + 5(0.185) = 1.74$ tests, where testing one by one takes 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        0.95,
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            0.95,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You averaged 1 and 5 as if they were equally likely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-14",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When would mixing samples stop being worthwhile?",
+   "stimulus": "random-variable-mean-variance-s4",
+   "options": [
+    "When the lab has many more samples to test",
+    "When fewer of the samples are infected",
+    "When the test becomes faster to run",
+    "When infections become common"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At an infection rate of 50%, a mixture is negative just 6% of the time, and the expected number is 4.75 tests.",
+    "options": [
+     "The saving is a share of the tests, so more samples save more.",
+     "Then more mixtures are negative, and the saving grows.",
+     "That changes the time of a test, not the number of tests.",
+     "Right: most mixtures would then be positive and need 5 tests in place of 4."
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-15",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are discrete random variables? Select all that apply.",
+   "options": [
+    "The number of eggs in the next nest you open",
+    "The wingspan of the next bat you catch",
+    "The number of heartbeats in the next minute",
+    "The time until the next bee visits a flower"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "If you count, it is discrete. If you measure, it is continuous.",
+    "options": [
+     "Right: the values are 0, 1, 2 and so on.",
+     "A wingspan can be any value in a range, so it is continuous.",
+     "Right: it is a count, even if a large one.",
+     "Time can take any value above 0, so it is continuous."
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-16",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The weights of single apples have a standard deviation of 20 g. You put 4 random apples in a bag. What is the standard deviation of the weight of the bag?",
+   "options": [
+    "80 g",
+    "40 g",
+    "20 g",
+    "10 g"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Four different apples: √4 × 20. One apple counted four times: 4 × 20.",
+    "options": [
+     "That would be right for 4 copies of <i>one</i> apple. Light and heavy apples partly cancel.",
+     "Right: four variances of 400 make 1,600, and the square root is 40.",
+     "Four sources of chance spread more than one.",
+     "That is less than for one apple."
+    ]
+   }
+  },
+  {
+   "id": "bst-random-variable-mean-variance-17",
+   "unit": "distributions",
+   "topic": "random-variable-mean-variance",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trap catches nothing on 60% of nights and 5 beetles on the other 40%. Complete the statement about one night.",
+   "why": {
+    "correct": "Mean: 5 × 0.40 = 2. Mean of the squares: 25 × 0.40 = 10. Variance: 10 − 4 = 6."
+   },
+   "specific": {
+    "frame": "The expected value is ___ beetles. The variance is ___, so the standard deviation is ___ beetles.",
+    "slots": {
+     "a": {
+      "label": "Expected value",
+      "options": [
+       "2",
+       "2.5",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That treats 0 and 5 as equally likely.",
+       "2": "That is the most likely value, not the average."
+      }
+     },
+     "b": {
+      "label": "Variance",
+      "options": [
+       "6",
+       "10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the mean of the squares. Subtract 2 squared."
+      }
+     },
+     "c": {
+      "label": "Standard deviation",
+      "options": [
+       "2.45",
+       "6",
+       "36"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the variance. Take the square root.",
+       "2": "You squared the variance. Take its square root."
+      }
+     }
+    },
+    "model": "The expected value is 2 beetles. The variance is 6, so the standard deviation is 2.45 beetles."
+   }
+  }
+ ]
+}

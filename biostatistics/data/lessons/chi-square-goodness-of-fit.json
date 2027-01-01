@@ -1,0 +1,71 @@
+{
+ "topic": "chi-square-goodness-of-fit",
+ "hook": "Give 120 spiders four places to hide, and you will not count exactly 30 in each. You might get 41, 33, 19 and 27. Is that luck, or do spiders have a favorite?",
+ "prereq": [
+  {
+   "q": "What does a p-value tell you?",
+   "options": [
+    "How often data at least this extreme come up if the null hypothesis is true",
+    "How likely it is that the null hypothesis is true",
+    "How large the effect in the population is"
+   ],
+   "correct": 0,
+   "why": "It is worked out as if the null hypothesis were true.",
+   "review": "p-value-meaning"
+  },
+  {
+   "q": "Coat color of 50 foals: bay, black or chestnut. What kind of variable is it?",
+   "options": [
+    "Categorical",
+    "Continuous",
+    "Discrete numerical"
+   ],
+   "correct": 0,
+   "why": "Each foal falls into one category, and you count the foals.",
+   "review": "variable-types"
+  }
+ ],
+ "figure": {
+  "figure": "chi-square-spiders",
+  "caption": "Each gap between a bar and its line adds to chi-square."
+ },
+ "chain": [
+  {
+   "cause": "The null hypothesis states a proportion for each category",
+   "effect": "multiply by the total to get expected counts"
+  },
+  {
+   "cause": "Observed counts miss the expected ones",
+   "effect": "square each gap and divide by the expected count"
+  },
+  {
+   "cause": "You add the parts",
+   "effect": "one number says how far the whole set is from the null hypothesis"
+  },
+  {
+   "cause": "That number lies far out in the right tail",
+   "effect": "chance alone is a poor explanation"
+  }
+ ],
+ "ideas": [
+  "Expected count = total × stated proportion. It need not be whole.",
+  "$\\chi^2 = \\sum \\frac{(O - E)^2}{E}$, with counts, never percents.",
+  "df = categories − 1, if no value was estimated from the data.",
+  "Look at the contributions to see where the misfit is."
+ ],
+ "misconception": {
+  "wrong": "A large p-value proves that the stated proportions are right.",
+  "right": "It says that the counts are compatible with them. Other proportions would fit the same counts too, above all in a small sample."
+ },
+ "check": [
+  "bst-chi-square-goodness-of-fit-1",
+  "bst-chi-square-goodness-of-fit-2",
+  "bst-chi-square-goodness-of-fit-3",
+  "bst-chi-square-goodness-of-fit-5",
+  "bst-chi-square-goodness-of-fit-7",
+  "bst-chi-square-goodness-of-fit-8",
+  "bst-chi-square-goodness-of-fit-9",
+  "bst-chi-square-goodness-of-fit-15"
+ ],
+ "summary": "A goodness-of-fit test compares the counts of one categorical variable with proportions that were stated beforehand. Chi-square adds up (O − E)²/E. Its p-value is the area to the right under a chi-square curve with categories − 1 degrees of freedom. If you reject, look at the contributions."
+}

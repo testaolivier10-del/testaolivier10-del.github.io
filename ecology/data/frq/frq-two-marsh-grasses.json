@@ -1,0 +1,159 @@
+{
+ "id": "frq-two-marsh-grasses",
+ "type": "problem",
+ "title": "Two grasses in salty ground",
+ "units": [
+  "coping-environment"
+ ],
+ "topics": [
+  "plant-water-balance",
+  "c3-c4-cam",
+  "tolerance-acclimatization"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Rill grass and shore reed",
+  "invented": true,
+  "text": "Two grasses grow on a salt marsh. Rill grass covers the low, salty ground and shore reed the higher, less salty edge. The water potential of the soil is −2.2 MPa on the low ground and −0.6 MPa at the edge. Gas exchange was measured for one full summer day.",
+  "table": {
+   "caption": "Root cells and leaves of two grasses (invented data for practice)",
+   "cols": [
+    "Measure",
+    "Rill grass",
+    "Shore reed"
+   ],
+   "rows": [
+    [
+     "Solute potential of root cells (MPa)",
+     "−3.1",
+     "−1.5"
+    ],
+    [
+     "Pressure potential of root cells (MPa)",
+     "+0.5",
+     "+0.4"
+    ],
+    [
+     "CO<sub>2</sub> taken up (g per m² a day)",
+     "54",
+     "45"
+    ],
+    [
+     "Water lost (g per m² a day)",
+     "2,700",
+     "5,400"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the water potential of the root cells of shore reed. Can it take up water at the edge? On the low ground?",
+   "rubric": [
+    {
+     "point": "−1.5 + 0.4 = −1.1 MPa.",
+     "accept": [
+      "−1.1 MPa"
+     ]
+    },
+    {
+     "point": "At the edge yes, because −1.1 is lower than −0.6. On the low ground no, because −2.2 is lower than −1.1.",
+     "accept": [
+      "both answers with the comparison"
+     ]
+    }
+   ],
+   "sample": "$\\psi = -1.5 + 0.4 = -1.1$ MPa. At the edge the soil has −0.6 MPa, which is higher, so water moves into the root. On the low ground the soil has −2.2 MPa, which is lower, so water would leave the root.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       -1.5,
+       0.4
+      ]
+     },
+     "prob": false,
+     "unit": "MPa",
+     "askUnit": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": -1.9,
+       "why": "The pressure is positive. Add it to the solute potential."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Rill grass keeps its solute potential at −3.1 MPa. Name one benefit and one cost.",
+   "rubric": [
+    {
+     "point": "Benefit: its root cells are at −2.6 MPa, lower than the salty soil, so it can take up water there.",
+     "accept": [
+      "it can draw water from soil at −2.2 MPa"
+     ]
+    },
+    {
+     "point": "Cost: making or taking up so many solutes uses energy and materials that could go into growth.",
+     "accept": [
+      "less energy left for growth"
+     ]
+    }
+   ],
+   "sample": "Its root cells are at −3.1 + 0.5 = −2.6 MPa, which is lower than the soil of the low ground. So it can take up water where shore reed cannot. The solutes cost energy and materials that it could have used to grow."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How many grams of water does each grass lose per gram of CO<sub>2</sub>? One of the two is a C4 plant. Which one is it likely to be, and why?",
+   "rubric": [
+    {
+     "point": "Rill grass 2,700/54 = 50. Shore reed 5,400/45 = 120.",
+     "accept": [
+      "both numbers"
+     ]
+    },
+    {
+     "point": "Rill grass is likely the C4 plant: C4 plants gain more carbon for the water they lose, because they concentrate CO<sub>2</sub> around rubisco and can keep their stomata narrower.",
+     "accept": [
+      "the higher water use efficiency with a reason"
+     ]
+    }
+   ],
+   "sample": "Rill grass loses 2,700/54 = 50 g of water per gram of CO<sub>2</sub>, shore reed 5,400/45 = 120 g. Rill grass is likely the C4 plant. It binds CO<sub>2</sub> with an enzyme that ignores oxygen and concentrates it around rubisco, so it can take up much CO<sub>2</sub> with narrow stomata."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Rill grass from the low ground tolerates more salt than rill grass from the edge. Describe an experiment that shows whether this is acclimatization, and say what result would point to it.",
+   "rubric": [
+    {
+     "point": "Grow plants from both places under the same conditions for several weeks, with replicates, and then test their salt tolerance.",
+     "accept": [
+      "same soil and same salt for both groups before the test"
+     ]
+    },
+    {
+     "point": "If the difference disappears, it was acclimatization. If it stays, it is probably inherited.",
+     "accept": [
+      "a clear link between result and conclusion"
+     ]
+    }
+   ],
+   "sample": "Dig up ten plants from each place and grow them all in the same soil with the same low salt for two months. Then raise the salt step by step and record when growth stops. If both groups now do equally well, the difference was acclimatization. If plants from the low ground still tolerate more, the difference is probably inherited."
+  }
+ ],
+ "points": 8
+}

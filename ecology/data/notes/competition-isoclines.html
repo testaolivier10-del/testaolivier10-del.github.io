@@ -1,0 +1,55 @@
+<p>In the 1940s and 1950s Thomas Park kept two species of flour beetle in jars of flour. Alone, each did well. Together, one of them always died out. Which one it was depended on heat and moisture, and in some climates it was not the same one in every jar. The competition equations can produce all of these results. To see how, draw them.</p>
+
+<h2>A graph without time</h2>
+<p>Put the number of species 1 on the horizontal axis and the number of species 2 on the vertical axis. One point now stands for the state of both. As the numbers change, the point moves.</p>
+<p>When does species 1 stand still? When its room is just full:</p>
+<p>$$N_1 + \alpha_{12}N_2 = K_1$$</p>
+<p>That is a straight line, the <b>zero growth isocline</b> of species 1. To draw it you need two points:</p>
+<ul>
+<li>with no species 2, <i>N</i><sub>1</sub> = <i>K</i><sub>1</sub>, on its own axis;</li>
+<li>with no species 1, <i>N</i><sub>2</sub> = <i>K</i><sub>1</sub>/α<sub>12</sub>, on the other axis.</li>
+</ul>
+<p>Inside the line there is room, so species 1 grows and the point moves right. Outside it moves left. For species 2 the line runs from <i>K</i><sub>2</sub> on the vertical axis to <i>K</i><sub>2</sub>/α<sub>21</sub> on the horizontal one. Inside it the point moves up, outside it moves down.</p>
+<figure id="fig-one" data-fig="competition-isoclines-one-line"><figcaption>The two gobies of the last topic, with α<sub>12</sub> = 2 and α<sub>21</sub> = 0.25.</figcaption></figure>
+
+<h2>Two lines, four stories</h2>
+<p>Lay the two graphs on top of each other. There are four ways the lines can lie.</p>
+<figure id="fig-four" data-fig="competition-isoclines-four-outcomes"><figcaption>Paths computed from the equations. The start of each path is a small gray dot.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Where the lines lie</th><th>Same thing in numbers</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>Line 1 outside</td><td><i>K</i><sub>1</sub> &gt; <i>K</i><sub>2</sub>/α<sub>21</sub> and <i>K</i><sub>1</sub>/α<sub>12</sub> &gt; <i>K</i><sub>2</sub></td><td>Species 1 wins</td></tr>
+<tr><td>Line 2 outside</td><td>Both signs turned round</td><td>Species 2 wins</td></tr>
+<tr><td>They cross, each <i>K</i> is the inner end</td><td><i>K</i><sub>1</sub> &lt; <i>K</i><sub>2</sub>/α<sub>21</sub> and <i>K</i><sub>2</sub> &lt; <i>K</i><sub>1</sub>/α<sub>12</sub></td><td>Both stay</td></tr>
+<tr><td>They cross, each <i>K</i> is the outer end</td><td><i>K</i><sub>1</sub> &gt; <i>K</i><sub>2</sub>/α<sub>21</sub> and <i>K</i><sub>2</sub> &gt; <i>K</i><sub>1</sub>/α<sub>12</sub></td><td>The start decides</td></tr>
+</tbody>
+</table>
+<p>In the third case all paths lead to the crossing point. Push the numbers away and they come back. This is <b>stable coexistence</b>. Each species fills up with its own kind before it can push the other out.</p>
+<p>In the fourth case the crossing point is an <b>unstable equilibrium</b>. The smallest push sends the numbers off to one side. Whoever starts with more takes all. This is a <b>priority effect</b>.</p>
+<div class="worked">
+<p><b>Worked problem: two sunfish in a lake.</b> Sunfish 1 has <i>K</i><sub>1</sub> = 300 and α<sub>12</sub> = 0.6. Sunfish 2 has <i>K</i><sub>2</sub> = 250 and α<sub>21</sub> = 0.5. What happens, and at what numbers?</p>
+<p><b>1. Ends on the horizontal axis:</b> <i>K</i><sub>1</sub> = 300 and <i>K</i><sub>2</sub>/α<sub>21</sub> = 250/0.5 = 500. The <i>K</i> is the inner end.</p>
+<p><b>2. Ends on the vertical axis:</b> <i>K</i><sub>2</sub> = 250 and <i>K</i><sub>1</sub>/α<sub>12</sub> = 300/0.6 = 500. Again <i>K</i> is the inner end. Both stay.</p>
+<p><b>3. The crossing point:</b></p>
+<p>$$N_1 = \frac{K_1 - \alpha_{12}K_2}{1 - \alpha_{12}\alpha_{21}} = \frac{300 - 150}{1 - 0.30} = 214$$</p>
+<p><b>4. Species 2:</b> 250 − 0.5 × 214 = 143.</p>
+<p><b>5. Check line 1:</b> 214 + 0.6 × 143 = 300. Good.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: who gets the pond?</b> Newt 1 has <i>K</i><sub>1</sub> = 90 and α<sub>12</sub> = 1.5. Newt 2 has <i>K</i><sub>2</sub> = 80 and α<sub>21</sub> = 1.6. A pond holds 60 of newt 1 and 10 of newt 2.</p>
+<p><b>1. Ends:</b> horizontal 90 against 80/1.6 = 50, vertical 80 against 90/1.5 = 60. Each <i>K</i> is the outer end, so the start decides.</p>
+<p><b>2. At the start:</b> newt 1 has 60 + 15 = 75, below 90, so it grows. Newt 2 has 10 + 96 = 106, above 80, so it declines.</p>
+<p><b>3. Then:</b> as newt 1 rises, newt 2 is squeezed more. Newt 1 keeps the pond. Had newt 2 come first, it would have kept it.</p>
+</div>
+
+<h2>The rule in words</h2>
+<p>Look again at the case in which both stay. It says that each species must limit itself more than it limits the other. In terms of crowding, competition within species must be stronger than competition between them. When would that be so? When the two use different foods, places or times, at least in part. The next topics look for such differences in nature.</p>
+<p>Priority effects are found in nature too. In a 2020 study with flour beetles, the species that was given a start of two weeks had the larger population for the seven months of the test.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting <i>K</i><sub>1</sub>/α<sub>12</sub> on the wrong axis.</b> It is a number of species 2, so it goes on the axis of species 2.</li>
+<li><b>"Crossing lines mean that both stay."</b> Check the ends.</li>
+<li><b>Taking the isocline for a path.</b> The numbers do not travel along the line. They cross it.</li>
+<li><b>Reading speed from the graph.</b> It shows direction, not time.</li>
+</ul>

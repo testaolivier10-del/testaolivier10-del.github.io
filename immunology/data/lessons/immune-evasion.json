@@ -1,0 +1,72 @@
+{
+ "topic": "immune-evasion",
+ "hook": "Measles gives lifelong protection after one infection. Influenza can be caught in three winters out of five. Both are RNA viruses that infect the airway, and the difference is not in our memory. It is in how much the virus can change the part of itself that our antibody grips.",
+ "prereq": [
+  {
+   "q": "What does a neutralizing antibody bind?",
+   "options": [
+    "The part of the microbe that it uses to enter a cell",
+    "The ribosomes of the microbe",
+    "The nucleus of the infected cell"
+   ],
+   "correct": 0,
+   "why": "Neutralization is blocking by covering the key.",
+   "review": "antibody-effector-functions"
+  },
+  {
+   "q": "What makes an NK cell more likely to kill a target?",
+   "options": [
+    "Loss of MHC class I from the target",
+    "More MHC class I on the target",
+    "Antibody removed from the target"
+   ],
+   "correct": 0,
+   "why": "Missing self lifts the brake.",
+   "review": "natural-killer-missing-self"
+  }
+ ],
+ "figure": {
+  "figure": "immune-evasion-drift-shift",
+  "caption": "Two ways a surface protein can stop fitting the antibody we have."
+ },
+ "chain": [
+  {
+   "cause": "A microbe changes the surface that antibody grips",
+   "effect": "antibody raised against the earlier form fits poorly"
+  },
+  {
+   "cause": "Small changes build up season by season",
+   "effect": "drift lowers protection step by step and the vaccine is updated"
+  },
+  {
+   "cause": "Two influenza viruses meet in one cell and swap segments",
+   "effect": "a shift puts a surface protein in front of a population with no antibody"
+  },
+  {
+   "cause": "A virus keeps MHC class I off the infected cell",
+   "effect": "CD8 T cells find no target, and NK cells have to be blocked as well"
+  }
+ ],
+ "ideas": [
+  "Evasion comes in four kinds: hide, change, block, damp down.",
+  "Drift is slow change by mutation; shift is a sudden swap of whole segments.",
+  "Antigenic variation also works with gene banks, as in the coats of African trypanosomes.",
+  "Serotypes are the same idea seen from the outside: immunity to one may not cover another.",
+  "A trick usually costs the microbe something, and often forces a second trick to cover the first."
+ ],
+ "misconception": {
+  "wrong": "A microbe that evades the immune system is not recognized at all.",
+  "right": "Evasion is a matter of degree. Each wave of coated parasites is cleared, and each year of influenza is met with partial protection."
+ },
+ "check": [
+  "imm-immune-evasion-1",
+  "imm-immune-evasion-3",
+  "imm-immune-evasion-5",
+  "imm-immune-evasion-7",
+  "imm-immune-evasion-9",
+  "imm-immune-evasion-11",
+  "imm-immune-evasion-13",
+  "imm-immune-evasion-14"
+ ],
+ "summary": "Microbes evade the immune response by hiding, by changing what antibody grips, by blocking a step such as antigen presentation, and by damping the response down. Antigenic drift is slow change by mutation, which is why influenza vaccines are reviewed every year, while antigenic shift is a sudden swap of whole genome segments that can put an unfamiliar surface protein in front of a whole population. African trypanosomes do the same job with a bank of coat genes, and serotypes show the result at the level of whole populations."
+}

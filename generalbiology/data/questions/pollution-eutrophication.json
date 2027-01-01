@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "pollution-eutrophication-s1": {
+   "kind": "quantitative",
+   "title": "Three bottles in the dark",
+   "text": "A class fills three bottles with lake water, closes them without air and keeps them in the dark for five days. Bottle 2 also gets a spoonful of dead algae. Bottle 3 gets the same algae, but water and algae were first treated so that all bacteria in them were dead.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen in three bottles (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "Oxygen on day 0 (mg per liter)",
+     "Oxygen on day 5 (mg per liter)"
+    ],
+    "rows": [
+     [
+      "1: lake water",
+      "9.0",
+      "8.2"
+     ],
+     [
+      "2: lake water and dead algae",
+      "9.0",
+      "1.5"
+     ],
+     [
+      "3: the same, bacteria killed",
+      "9.0",
+      "8.9"
+     ]
+    ]
+   }
+  },
+  "pollution-eutrophication-s2": {
+   "kind": "quantitative",
+   "title": "Mercury behind a new dam",
+   "text": "A valley is flooded for a power plant. Bacteria in the flooded soil turn mercury into methylmercury, which binds to proteins and leaves the body very slowly.",
+   "invented": true,
+   "table": {
+    "caption": "Methylmercury in the reservoir (invented data for practice)",
+    "cols": [
+     "",
+     "Methylmercury (mg per kg)"
+    ],
+    "rows": [
+     [
+      "Plankton",
+      "0.01"
+     ],
+     [
+      "Minnows",
+      "0.06"
+     ],
+     [
+      "Perch",
+      "0.24"
+     ],
+     [
+      "Pike",
+      "0.90"
+     ]
+    ]
+   }
+  },
+  "pollution-eutrophication-s3": {
+   "kind": "quantitative",
+   "title": "Algae under three plates",
+   "text": "Ice algae from a cold sea are grown in sunlight for six days under three plates. Plate 1 lets all light through. Plate 2 blocks ultraviolet B (UVB), the part that ozone absorbs. Plate 3 blocks UVB and ultraviolet A (UVA).",
+   "invented": true,
+   "table": {
+    "caption": "Growth of ice algae (invented data for practice)",
+    "cols": [
+     "Plate",
+     "Light that reaches the algae",
+     "Growth (% of plate 3)"
+    ],
+    "rows": [
+     [
+      "1",
+      "visible, UVA, UVB",
+      "55"
+     ],
+     [
+      "2",
+      "visible, UVA",
+      "88"
+     ],
+     [
+      "3",
+      "visible",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-pollution-eutrophication-1",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does oxygen fall in bottle 2 on average, in mg per liter per day?",
+   "stimulus": "pollution-eutrophication-s1",
+   "why": {
+    "correct": "$\\frac{9.0 - 1.5}{5} = 1.5$ mg per liter per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9.0,
+        1.5
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L/day",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That is the fall in five days. Divide by 5."
+     },
+     {
+      "value": 0.3,
+      "why": "You divided the oxygen that is left. Find the fall first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-2",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do bottles 2 and 3 show when you compare them?",
+   "stimulus": "pollution-eutrophication-s1",
+   "options": [
+    "Dead algae soak up oxygen by themselves, like a sponge",
+    "Oxygen leaks out of bottles in the dark",
+    "Bacteria use up oxygen as they feed on algae",
+    "Dead algae go on making oxygen for some days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same thing happens in the deep water of a lake after a bloom has died.",
+    "options": [
+     "Then bottle 3 would lose as much.",
+     "Bottle 3 stood in the dark too and lost almost nothing.",
+     "Right: the food is the same in both. The bacteria make the difference.",
+     "Oxygen does not rise in any bottle."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-3",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is bottle 1 for?",
+   "stimulus": "pollution-eutrophication-s1",
+   "options": [
+    "It shows the loss without added algae",
+    "It shows how much oxygen algae make in bright light",
+    "It shows that lake water holds no bacteria",
+    "It shows how warm the other bottles are"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without this control you could not tell how much of the fall in bottle 2 is due to the algae.",
+    "options": [
+     "Right: 0.8 mg per liter in five days, against 7.5 with dead algae.",
+     "It stands in the dark.",
+     "It loses a little oxygen, so something in it respires.",
+     "No temperature was measured."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-4",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oxygen in the deep water of a green lake falls as in bottle 2. Which step treats the cause?",
+   "stimulus": "pollution-eutrophication-s1",
+   "options": [
+    "Bubbling air through the deep water",
+    "Putting in fish that stand low oxygen",
+    "Poisoning the algae in July",
+    "Keeping fertilizer and sewage out of the lake"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nutrients in the mud can keep the lake green for some more years.",
+    "options": [
+     "This helps the fish, but the nutrients stay.",
+     "The lake stays green.",
+     "Dead algae decay and use up oxygen, and new ones grow.",
+     "Right: fewer nutrients come in, so fewer algae grow."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-5",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the concentration in pike as in plankton?",
+   "stimulus": "pollution-eutrophication-s2",
+   "why": {
+    "correct": "$\\frac{0.90}{0.01} = 90$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.9,
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.9,
+        0.24
+       ]
+      },
+      "why": "That is the step from perch to pike. Go back to the plankton."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-6",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone eats 200 g of pike. How much methylmercury is in the meal, in mg?",
+   "stimulus": "pollution-eutrophication-s2",
+   "why": {
+    "correct": "200 g is 0.2 kg: $0.2 \\times 0.90 = 0.18$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "Change grams to kilograms first. The table is per kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-7",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the concentration rise at each trophic level?",
+   "stimulus": "pollution-eutrophication-s2",
+   "options": [
+    "Large fish make methylmercury in their own bodies",
+    "An animal eats a lot, and the mercury stays",
+    "Large fish live in deeper water, which has more mercury",
+    "Energy increases from one level to the next"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Biomass shrinks from level to level, while the amount of a poison that is not broken down shrinks far less.",
+    "options": [
+     "Bacteria in the flooded soil make it.",
+     "Right: the food is respired and leaves, but the mercury is kept.",
+     "The mercury comes mainly with the food.",
+     "Energy decreases."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-8",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does UVB lower growth?",
+   "stimulus": "pollution-eutrophication-s3",
+   "why": {
+    "correct": "Plates 1 and 2 differ in UVB alone: $88 - 55 = 33$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      88,
+      55
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "Plates 1 and 3 differ in UVA as well. Compare 1 with 2."
+     },
+     {
+      "value": 12,
+      "why": "That is the effect of UVA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-9",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is plate 1 needed at all, if it blocks nothing?",
+   "stimulus": "pollution-eutrophication-s3",
+   "options": [
+    "It warms the algae, which speeds up their growth in the cold sea",
+    "It keeps other algae out of the dish",
+    "It makes the three dishes alike but for the light",
+    "It adds UVB to the light that comes from the sun"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a control for the plate itself.",
+    "options": [
+     "Each plate would do this, and warmth is not what is tested.",
+     "This would be just as true of the others.",
+     "Right: a plate might change warmth or evaporation, so each dish gets one.",
+     "A plate adds no light."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-10",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ozone over this sea gets thinner each spring. What does the experiment suggest?",
+   "stimulus": "pollution-eutrophication-s3",
+   "options": [
+    "Algae grow less, so animals that eat them get less food",
+    "Algae grow more, since they get more light",
+    "Nothing, since sea water stops light at the surface",
+    "The sea warms, since ozone holds back its heat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the field the loss may be smaller. Algae can mix down to deeper water or make pigments that shield them.",
+    "options": [
+     "Right: more UVB comes through, and the base of the food web shrinks.",
+     "The extra light is UVB, and it harms them.",
+     "Light reaches the ice algae, or they could not grow.",
+     "The ozone hole is not the cause of the present warming."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-11",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the ozone layer do for life on Earth?",
+   "options": [
+    "It gives animals oxygen to breathe",
+    "It holds back heat and keeps the Earth from freezing",
+    "It keeps smoke and dust near the ground",
+    "It absorbs most of the harmful UV light"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ozone near the ground is a pollutant. High up it is a shield.",
+    "options": [
+     "We breathe O<sub>2</sub>. Ozone is O<sub>3</sub>, and it is harmful to breathe.",
+     "That is the greenhouse effect.",
+     "This has to do with weather.",
+     "Right: this light can damage DNA."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-12",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Clean rain has a pH of about 5.6. Rain in a region with coal power plants had a pH of 4.6. How many times as high was its H<sup>+</sup> concentration?",
+   "why": {
+    "correct": "One unit of pH is a factor of 10: $10^{5.6 - 4.6} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        5.6,
+        4.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the difference in pH. Each unit stands for a factor of 10."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.6,
+        4.6
+       ]
+      },
+      "why": "pH is a log scale, so you cannot divide the values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-13",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A river carries 1,200 kg of phosphorus into a lake each year. 45% comes from a town, and the rest from fields. A new plant removes 80% of the town’s share. How many kg reach the lake now?",
+   "why": {
+    "correct": "Town: $0.45 \\times 1{,}200 = 540$ kg. The plant removes $0.80 \\times 540 = 432$ kg. $1{,}200 - 432 = 768$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1200,
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        {
+         "fn": "mul",
+         "args": [
+          0.45,
+          1200
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "You took 80% off the whole load. The plant treats the share of the town."
+     },
+     {
+      "value": 108,
+      "why": "That is what is left of the town’s share. Add the 660 kg from the fields."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-14",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lake on granite has been made acid by rain. Crushed limestone is dropped into it from a helicopter, and the pH rises from 4.9 to 6.5. Six years later it is back at 5.2. Why?",
+   "options": [
+    "Limestone turns into an acid as it dissolves",
+    "The fish have eaten the limestone",
+    "The granite now takes up H<sup>+</sup> in its place",
+    "Acid kept coming in and used up the limestone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Adding lime helps for a time. Less sulfur in the air treats the cause.",
+    "options": [
+     "It is a base. That is why the pH rose.",
+     "Fish do not feed on rock.",
+     "Then the pH would stay up. Granite does little to neutralize acid.",
+     "Right: a buffer works until it is used up, and the rain went on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-15",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which traits make a substance likely to reach high levels in top predators? Select all that apply.",
+   "options": [
+    "It dissolves in fat and not in water",
+    "It breaks down very slowly",
+    "It is used up in respiration, as sugar is",
+    "It evaporates within hours of being sprayed on a field"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "DDT and PCBs have both traits.",
+    "options": [
+     "Right: it stays in the body and does not leave with urine.",
+     "Right: it lasts long enough to pass through several levels.",
+     "Not right: then it does not build up.",
+     "Not right: little of it enters the food chain."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-16",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Almost no CFCs have been made for many years, but the ozone hole still opens each spring. Why?",
+   "options": [
+    "CFCs were not the real cause",
+    "CFCs last for decades in the air",
+    "Ozone is unable to form again once it is destroyed",
+    "Carbon dioxide has taken the place of the CFCs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A long residence time means a long wait.",
+    "options": [
+     "Chlorine from CFCs was measured in the hole, and its amount is falling.",
+     "Right: the store shrinks slowly, so the ozone recovers slowly.",
+     "Sunlight makes new ozone from O<sub>2</sub> all the time.",
+     "Carbon dioxide does not carry chlorine."
+    ]
+   }
+  },
+  {
+   "id": "gbi-pollution-eutrophication-17",
+   "unit": "ecosystems-global-change",
+   "topic": "pollution-eutrophication",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of eutrophication together.",
+   "why": {
+    "correct": "It is the decay, not the algae as such, that takes most of the oxygen."
+   },
+   "specific": {
+    "frame": "Fertilizer washes into a bay, and ___ multiply. They die and sink. ___ break them down and use up the ___ in the deep water.",
+    "slots": {
+     "a": {
+      "label": "First to gain",
+      "options": [
+       "algae",
+       "fish"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fish feel the result later on."
+      }
+     },
+     "b": {
+      "label": "Who breaks them down",
+      "options": [
+       "bacteria",
+       "green plants"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They make food. They do not break down dead matter."
+      }
+     },
+     "c": {
+      "label": "Used up",
+      "options": [
+       "oxygen",
+       "nitrogen gas",
+       "salt"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Decomposers respire, and that takes oxygen.",
+       "2": "The salt stays."
+      }
+     }
+    },
+    "model": "Fertilizer washes into a bay, and algae multiply. They die and sink. Bacteria break them down and use up the oxygen in the deep water."
+   }
+  }
+ ]
+}

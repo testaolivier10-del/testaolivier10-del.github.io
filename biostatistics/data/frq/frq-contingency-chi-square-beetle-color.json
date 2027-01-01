@@ -1,0 +1,252 @@
+{
+ "id": "frq-contingency-chi-square-beetle-color",
+ "type": "problem",
+ "points": 10,
+ "title": "Dark beetles and burned forest",
+ "units": [
+  "categorical-tests"
+ ],
+ "topics": [
+  "contingency-chi-square",
+  "two-variable-graphs",
+  "confounding-cause"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Beetle color in three forests",
+  "invented": true,
+  "text": "One beetle species comes in a dark and a light form. Ecologists set traps in three kinds of forest and sort the beetles by color. Each trap night catches different beetles. They chose α = 0.05. For 2 degrees of freedom the critical value is 5.991.",
+  "table": {
+   "caption": "Beetles by forest and color (invented data for practice)",
+   "cols": [
+    "Forest",
+    "Dark",
+    "Light",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Burned last year",
+     "42",
+     "18",
+     "60"
+    ],
+    [
+     "Old",
+     "30",
+     "50",
+     "80"
+    ],
+    [
+     "Young",
+     "28",
+     "32",
+     "60"
+    ],
+    [
+     "Total",
+     "100",
+     "100",
+     "200"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "State the null and the alternative hypothesis in words. Say whether you would call this a test of independence or of homogeneity, and why.",
+   "rubric": [
+    {
+     "point": "Null: the proportion of dark beetles is the same in the three forests (color and forest are not associated). Alternative: at least one forest differs (they are associated).",
+     "accept": [
+      "the same in symbols with the proportions defined"
+     ]
+    },
+    {
+     "point": "Homogeneity, because the forests are three groups that were sampled separately.",
+     "accept": [
+      "independence, if the reason is that the size of each group was not fixed in advance and each beetle was sorted by two variables"
+     ]
+    }
+   ],
+   "sample": "Null hypothesis: the proportion of dark beetles is the same in burned, old and young forest. Alternative: it differs in at least one of them. The three forests were trapped separately, so this is a test of homogeneity. The calculation is the same as for independence."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the expected counts and check the condition for the test.",
+   "rubric": [
+    {
+     "point": "Expected: 30 and 30 (burned), 40 and 40 (old), 30 and 30 (young).",
+     "accept": [
+      "row total times 100 divided by 200"
+     ]
+    },
+    {
+     "point": "All expected counts are at least 5.",
+     "accept": [
+      "well above 5"
+     ]
+    }
+   ],
+   "sample": "Half of all beetles are dark, so half of each row is expected to be dark: $\\frac{60 \\times 100}{200} = 30$, $\\frac{80 \\times 100}{200} = 40$ and 30. The light beetles have the same expected counts. All are far above 5.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "chi2table",
+      "args": [
+       [
+        [
+         42,
+         18
+        ],
+        [
+         30,
+         50
+        ],
+        [
+         28,
+         32
+        ]
+       ]
+      ],
+      "pick": "expected.1.0"
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         200,
+         6
+        ]
+       },
+       "why": "The cells are not expected to be equal. Use the row and column totals."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find chi-square and its degrees of freedom, and decide.",
+   "rubric": [
+    {
+     "point": "Chi-square is about 14.9.",
+     "accept": [
+      "14.8 to 14.9"
+     ]
+    },
+    {
+     "point": "There are 2 degrees of freedom.",
+     "accept": [
+      "(3 − 1)(2 − 1)"
+     ]
+    },
+    {
+     "point": "Reject the null hypothesis, because 14.9 is above 5.991 (p is about 0.0006).",
+     "accept": [
+      "p below 0.001"
+     ]
+    }
+   ],
+   "sample": "$\\chi^2 = 2 \\times \\frac{12^2}{30} + 2 \\times \\frac{10^2}{40} + 2 \\times \\frac{2^2}{30} = 9.60 + 5.00 + 0.27 = 14.87$ with $(3 - 1)(2 - 1) = 2$ degrees of freedom. It is above 5.991, so reject.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "chi2table",
+      "args": [
+       [
+        [
+         42,
+         18
+        ],
+        [
+         30,
+         50
+        ],
+        [
+         28,
+         32
+        ]
+       ]
+      ],
+      "pick": "chi2"
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "chi2table",
+          "args": [
+           [
+            [
+             42,
+             18
+            ],
+            [
+             30,
+             50
+            ],
+            [
+             28,
+             32
+            ]
+           ]
+          ],
+          "pick": "chi2"
+         },
+         2
+        ]
+       },
+       "why": "That is one color only. Add the cells for the other color."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Describe the pattern with percents. Then explain why this study does not show that fire makes beetles dark or that birds eat the light ones.",
+   "rubric": [
+    {
+     "point": "Dark beetles: 70% in burned forest, 37.5% in old and about 47% in young.",
+     "accept": [
+      "at least two of these percents, correct"
+     ]
+    },
+    {
+     "point": "The burned forest has more dark beetles than expected (or the old forest has fewer).",
+     "accept": [
+      "the largest contributions come from the burned forest"
+     ]
+    },
+    {
+     "point": "The forests were not assigned, so they may differ in other ways, or the counts fit several explanations.",
+     "accept": [
+      "more dark beetles may have lived there before the fire",
+      "no one watched any birds"
+     ]
+    }
+   ],
+   "sample": "In burned forest 70% of the beetles are dark, against 47% in young and 37.5% in old forest. Burned forest stands out most. But the ecologists compared forests as they found them. The burned area may have held more dark beetles before the fire, dark beetles may move there, or they may be easier to trap on open ground. The test says that color and forest are linked. It does not choose between the reasons."
+  }
+ ]
+}

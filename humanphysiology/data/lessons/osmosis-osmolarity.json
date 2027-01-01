@@ -1,0 +1,72 @@
+{
+ "topic": "osmosis-osmolarity",
+ "hook": "Red cells live happily in salty water but burst in pure water. Nothing attacks them. Water simply flows in, and it does so because of a count: how many dissolved particles are on each side of the membrane.",
+ "prereq": [
+  {
+   "q": "A solute has a higher concentration on the left. Which way is its net diffusion?",
+   "options": [
+    "To the right",
+    "To the left",
+    "It has none"
+   ],
+   "correct": 0,
+   "why": "Net diffusion runs from higher to lower concentration. Water does the same.",
+   "review": "diffusion-ficks-law"
+  },
+  {
+   "q": "What do aquaporins do?",
+   "options": [
+    "Let water through quickly",
+    "Pump water uphill",
+    "Let ions through with water"
+   ],
+   "correct": 0,
+   "why": "They raise the permeability to water. The gradient decides the direction.",
+   "review": "channels-carriers"
+  }
+ ],
+ "figure": {
+  "figure": "osmosis-osmolarity-chambers",
+  "caption": "Solute that cannot cross holds water on its side."
+ },
+ "chain": [
+  {
+   "cause": "Solute is trapped on one side",
+   "effect": "water is less concentrated there"
+  },
+  {
+   "cause": "Water runs down its own gradient",
+   "effect": "it enters the side with more solute"
+  },
+  {
+   "cause": "That side gains volume or pressure",
+   "effect": "the push back grows"
+  },
+  {
+   "cause": "Pressure balances the osmotic pull",
+   "effect": "net flow of water stops"
+  }
+ ],
+ "ideas": [
+  "<b>Osmolarity = sum of (mM × particles).</b> Glucose 1, NaCl 2, CaCl<sub>2</sub> 3.",
+  "Body fluids are near 290 mOsm/L, inside and outside cells.",
+  "Plasma estimate: 2 × Na<sup>+</sup> + glucose + urea, in mmol/L.",
+  "Osmotic pressure at 37 °C: 19.3 mmHg for each mOsm/L that cannot cross.",
+  "A reflection coefficient of 1 means full pull on water. A coefficient of 0 means none."
+ ],
+ "misconception": {
+  "wrong": "Water moves toward the side with less solute, to dilute the other side evenly.",
+  "right": "Water moves toward the side with <b>more</b> solute. That is the side where water itself is less concentrated."
+ },
+ "check": [
+  "hph-osmosis-osmolarity-1",
+  "hph-osmosis-osmolarity-2",
+  "hph-osmosis-osmolarity-3",
+  "hph-osmosis-osmolarity-5",
+  "hph-osmosis-osmolarity-7",
+  "hph-osmosis-osmolarity-9",
+  "hph-osmosis-osmolarity-13",
+  "hph-osmosis-osmolarity-14"
+ ],
+ "summary": "Osmosis is water moving down its own gradient, toward more trapped solute. Osmolarity counts dissolved particles, so a salt counts once for each ion. The pull becomes a pressure of 19.3 mmHg for each mOsm/L, and it counts in full only if the membrane holds the solute back."
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 13 summary sheet — Biostatistics | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of blocks and two factors: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/chapter-sheets/anova-several-factors.html">
+<meta property="og:title" content="Chapter 13 summary sheet — Biostatistics | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of blocks and two factors: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/chapter-sheets/anova-several-factors.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/chapter-sheets/anova-several-factors.html#sheet",
+      "name": "Blocks and two factors summary sheet",
+      "url": "https://levlprep.com/biostatistics/chapter-sheets/anova-several-factors.html",
+      "description": "A one-page printable summary of blocks and two factors: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blocks and two factors",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-several-factors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/biostatistics/chapter-sheets/anova-several-factors.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="bst" data-unit="anova-several-factors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell bst-sheet">
+  <nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-several-factors.html">Blocks and two factors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="bst-sheet-head">
+    <p class="eyebrow">Chapter 13</p>
+    <h1>Blocks and two factors: the one-page sheet</h1>
+    <div class="bst-share bst-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="bst-share-btn" data-copy="https://levlprep.com/biostatistics/chapter-sheets/anova-several-factors.html">Copy link</button><button type="button" class="bst-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="bst-sheet-grid"><section class="bst-sheet-topic" aria-labelledby="s-randomized-block-anova"><h2 id="s-randomized-block-anova"><span>13.1</span> Randomized block ANOVA</h2>
+      <p>When each block gets every treatment, the differences between blocks can be taken out of the error. The treatments are then judged against a much smaller error. Plan the blocks before the start, assign the treatments at random inside each block, and keep the blocks in the analysis.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">SS_{total}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">= SS_{treatments}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>b</mi><mi>l</mi><mi>o</mi><mi>c</mi><mi>k</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+ SS_{blocks}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+ SS_{error}</annotation></semantics></math>.</li><li>With <i>k</i> treatments and <i>b</i> blocks, the error has <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k - 1)(b - 1)</annotation></semantics></math> degrees of freedom.</li><li><math class="bst-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi></mrow></msub></mrow><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>e</mi><mi>r</mi><mi>r</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{MS_{treatments}}{MS_{error}}</annotation></semantics></math>.</li><li>Two treatments: the same as the paired t-test, with <math class="bst-m"><semantics><mrow><mi>F</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">F = t^2</annotation></semantics></math>.</li></ul>
+      <p class="bst-sheet-chain">the values under each light are widely scattered <span aria-hidden="true">&rarr;</span> the colony differences can be measured and taken out <span aria-hidden="true">&rarr;</span> it is much smaller, while the treatment part stays the same <span aria-hidden="true">&rarr;</span> a real effect becomes visible</p>
+      <dl class="bst-sheet-terms"><div><dt>randomized block ANOVA</dt><dd>An ANOVA for a design in which each block gets every treatment. It takes the differences between blocks out of the error before it tests the treatments.</dd></div><div><dt>sum of squares for blocks</dt><dd>The squared distances of the block means from the grand mean, counted once for every value.</dd></div><div><dt>error (in a block design)</dt><dd>What is left of the variation after treatments and blocks are taken out. It shows how much the treatment gaps vary from block to block.</dd></div><div><dt>complete block</dt><dd>A block that contains every treatment. If blocks are too small for all treatments, the design has incomplete blocks and needs another analysis.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-two-way-anova"><h2 id="s-two-way-anova"><span>13.2</span> Two-way ANOVA</h2>
+      <p>A two-way ANOVA analyzes two factors at once. Marginal means show the main effect of each factor, and what is left between the cells is the interaction. All three are judged against the scatter within cells. Read the interaction first, because it tells you whether the averages in the margins make sense.</p>
+      <ul><li><math class="bst-m"><semantics><mrow><mi>S</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">SS_{total}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mi>S</mi><msub><mi>S</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">= SS_A</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mi>S</mi><msub><mi>S</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">+ SS_B</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>A</mi><mo>×</mo><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+ SS_{A \times B}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">+</mo><mi>S</mi><msub><mi>S</mi><mrow><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+ SS_{within}</annotation></semantics></math>.</li><li>Degrees of freedom: <math class="bst-m"><semantics><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a - 1</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b - 1</annotation></semantics></math>, <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a - 1)(b - 1)</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mi>a</mi><mi>b</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">ab(n - 1)</annotation></semantics></math>.</li><li>Each F divides its mean square by the mean square within cells.</li><li>Read the interaction first. If there is no sign of one, report the main effects.</li></ul>
+      <p class="bst-sheet-chain">the same data answer a question about each factor <span aria-hidden="true">&rarr;</span> the marginal means show the two main effects <span aria-hidden="true">&rarr;</span> that is the interaction <span aria-hidden="true">&rarr;</span> their scatter is the bottom of all three F ratios</p>
+      <dl class="bst-sheet-terms"><div><dt>two-way ANOVA</dt><dd>An ANOVA for a factorial design with two factors. It gives three F-tests: one for each factor and one for their interaction.</dd></div><div><dt>cell mean</dt><dd>The mean of the units that got one treatment combination.</dd></div><div><dt>marginal mean</dt><dd>The mean for one level of a factor, averaged over all levels of the other factor. It stands in the margin of the table of means.</dd></div><div><dt>main effect</dt><dd>The effect of one factor averaged over the levels of the other factor. It is judged by comparing marginal means.</dd></div><div><dt>interaction</dt><dd>Two factors interact when the effect of one depends on the level of the other.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-interaction-effects"><h2 id="s-interaction-effects"><span>13.3</span> Interaction and interaction plots</h2>
+      <p>Two factors interact when the effect of one depends on the other. In an interaction plot the lines are then not parallel. Measure the interaction with a difference of differences, test it with the two-way ANOVA, and if it is clear, describe the simple effects in place of the averages.</p>
+      <ul><li>Interaction = the effect of one factor depends on the level of the other.</li><li>Two by two: interaction = (effect of A with B) − (effect of A without B).</li><li>Clear interaction: report <b>simple effects</b>. Main effects are averages that may mislead.</li><li>It can depend on the scale: equal ratios are not equal differences.</li></ul>
+      <p class="bst-sheet-chain">&quot;the effect of cold&quot; is not one number <span aria-hidden="true">&rarr;</span> lines that are far from parallel suggest an interaction <span aria-hidden="true">&rarr;</span> that is the size of the interaction, and the F-test asks if chance could explain it <span aria-hidden="true">&rarr;</span> report the effect of cold separately, with and without mites</p>
+      <dl class="bst-sheet-terms"><div><dt>interaction plot</dt><dd>A graph of the cell means: one factor on the horizontal axis, one line for each level of the other factor. Lines that are far from parallel suggest an interaction.</dd></div><div><dt>simple effect</dt><dd>The effect of one factor at a single level of the other factor.</dd></div><div><dt>difference of differences</dt><dd>One simple effect minus the other. In a two-by-two design it is the size of the interaction, and 0 means none.</dd></div><div><dt>additive effects</dt><dd>Effects that just add up: the change from both factors together equals the sum of the two separate changes. Then there is no interaction.</dd></div><div><dt>crossing interaction</dt><dd>An interaction in which the order of the groups changes: the better choice at one level is the worse choice at the other.</dd></div><div><dt>synergy</dt><dd>Two factors together do more than the sum of their separate effects. If they do less, the interaction is called antagonistic.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-repeated-measures"><h2 id="s-repeated-measures"><span>13.4</span> Repeated measures and the Friedman test</h2>
+      <p>When the same subjects meet every condition, treat each subject as a block. Repeated measures ANOVA takes out the differences between people and tests the conditions against a smaller error. With three or more conditions, check sphericity or use the corrected p-value. The Friedman test does the same job with ranks.</p>
+      <ul><li>Same calculation as a block design: error df = <math class="bst-m"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mtext>subjects</mtext><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k - 1)(\text{subjects} - 1)</annotation></semantics></math>.</li><li>Sphericity: the differences between each pair of conditions have equal variances. If not, use the Greenhouse-Geisser line.</li><li>Friedman: rank within each subject, then compare the rank sums with chi-square, df = <math class="bst-m"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k - 1</annotation></semantics></math>.</li><li>Random order protects you from effects of practice, tiredness and time.</li></ul>
+      <p class="bst-sheet-chain">every person is a complete block <span aria-hidden="true">&rarr;</span> the error holds just how unevenly people react <span aria-hidden="true">&rarr;</span> sphericity fails, and the plain p-value is too small <span aria-hidden="true">&rarr;</span> rank inside each person and use the Friedman test</p>
+      <dl class="bst-sheet-terms"><div><dt>repeated measures ANOVA</dt><dd>An ANOVA for a study in which each person or animal is measured under every condition. Each subject acts as a block.</dd></div><div><dt>within-subjects factor</dt><dd>A factor whose levels are all met by each subject. A between-subjects factor gives each subject just one level.</dd></div><div><dt>sphericity</dt><dd>The condition that the differences between any two conditions vary by the same amount. Repeated measures ANOVA assumes it when there are three or more conditions.</dd></div><div><dt>Greenhouse-Geisser correction</dt><dd>A correction for missing sphericity. It multiplies both degrees of freedom by a number, epsilon, between 1/(k − 1) and 1, which makes the p-value larger.</dd></div><div><dt>Friedman test</dt><dd>The rank version of repeated measures ANOVA. Rank the conditions within each subject, then compare the rank sums of the conditions.</dd></div></dl>
+    </section>
+  <section class="bst-sheet-topic" aria-labelledby="s-nested-random-effects"><h2 id="s-nested-random-effects"><span>13.5</span> Random effects and nested designs</h2>
+      <p>Ask at which level the treatment was given. If whole tanks, clinics or schools got it, these are the units, and what you measure inside them are subsamples. A nested ANOVA divides by the right mean square. When the levels of a factor are a sample from many, treat it as a random effect and estimate how much it varies.</p>
+      <ul><li>Fixed effect: you want to compare exactly these levels. Random effect: the levels are a sample, and you want to know how much they vary.</li><li>Nested: each level of one factor sits inside one level of the other.</li><li><math class="bst-m"><semantics><mrow><msub><mi>F</mi><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F_{treatment}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>u</mi><mi>n</mi><mi>i</mi><mi>t</mi><mi>s</mi><mspace width="0.25em"></mspace><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>i</mi><mi>n</mi><mspace width="0.25em"></mspace><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{MS_{treatment}}{MS_{units\ within\ treatments}}</annotation></semantics></math>, not over the mean square of the subsamples.</li><li>Repeatability = variance between ÷ (variance between + variance within).</li></ul>
+      <p class="bst-sheet-chain">all fish in a tank share the same feed, water and luck <span aria-hidden="true">&rarr;</span> the tank means scatter, on top of the scatter among fish <span aria-hidden="true">&rarr;</span> F compares the feeds with the right kind of chance <span aria-hidden="true">&rarr;</span> the tank scatter stays, so the power hardly grows</p>
+      <dl class="bst-sheet-terms"><div><dt>fixed effect</dt><dd>The effect of a factor whose levels were chosen because you want to compare exactly those levels, such as three doses.</dd></div><div><dt>random effect</dt><dd>The effect of a factor whose levels are a sample from many possible ones, such as 8 hospitals out of 300. The question is how much the levels vary.</dd></div><div><dt>variance component</dt><dd>The part of the total variance that comes from one source, such as differences between tanks or differences between fish in a tank.</dd></div><div><dt>repeatability</dt><dd>The share of the variance that lies between individuals: variance between ÷ (variance between + variance within). It is also called the intraclass correlation, ICC.</dd></div><div><dt>nested design</dt><dd>A design in which each level of one factor occurs under just one level of another, as when each tank gets one feed.</dd></div><div><dt>subsample</dt><dd>One of several units measured inside the same experimental unit, such as six fish from one tank. Subsamples are not independent replicates.</dd></div><div><dt>mixed model</dt><dd>An analysis that has both fixed and random effects. Software can fit it to unbalanced data too.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="sheet:anova-several-factors">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

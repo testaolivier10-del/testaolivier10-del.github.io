@@ -1,0 +1,50 @@
+<p>A clinic tries out a throat swab for a bacterial infection. It gives an answer in ten minutes. A lab culture takes two days, but it is close to the truth. The clinic does both on 100 people and compares. In 20 people the culture finds the infection, and 18 of those had a positive swab. In the other 80, the swab was still positive for 8. (Invented data.) Is this a good swab?</p>
+
+<h2>Four kinds of result</h2>
+<p>A <b>screening test</b> is a quick test given to many people to find those who need a closer look. To judge any test, you need the truth from somewhere else. The best available method is called the <b>reference standard</b>, or gold standard. Here it is the culture.</p>
+<table class="compare">
+<thead><tr><th>Swab</th><th>Infected</th><th>Not infected</th></tr></thead>
+<tbody>
+<tr><th>Positive</th><td>true positive (TP): 18</td><td>false positive (FP): 8</td></tr>
+<tr><th>Negative</th><td>false negative (FN): 2</td><td>true negative (TN): 72</td></tr>
+<tr><th>Total</th><td>20</td><td>80</td></tr>
+</tbody>
+</table>
+<p>"Positive" and "negative" are what the test says. "True" and "false" tell you whether the test was right. A false negative is a missed case, and a false positive is a false alarm.</p>
+
+<h2>Two numbers, one for each true group</h2>
+<p><b>Sensitivity</b> looks only at people who have the condition. How many of them does the test find?</p>
+<p>$$\text{sensitivity} = \frac{TP}{TP + FN} = \frac{18}{20} = 0.90$$</p>
+<p><b>Specificity</b> looks only at people who do not have it. How many of them does the test clear?</p>
+<p>$$\text{specificity} = \frac{TN}{TN + FP} = \frac{72}{80} = 0.90$$</p>
+<figure id="fig-people" data-fig="sensitivity-specificity-people"><figcaption>The swab and its 100 people. Each number belongs to one box.</figcaption></figure>
+<p>In the language of conditional probability, sensitivity is $P(+ \mid \text{condition})$ and specificity is $P(- \mid \text{no condition})$. The condition comes <i>after</i> the bar. The mistakes have rates too. The <b>false negative rate</b> is 1 − sensitivity, and the <b>false positive rate</b> is 1 − specificity. Both are 0.10 here.</p>
+<div class="worked">
+<p><b>Worked problem: fill the table backward.</b> A hearing test for newborns has a sensitivity of 95% and a specificity of 92%. It is used on 2,000 babies, 40 of whom have a hearing loss. How many of each result do you expect?</p>
+<p><b>1. Split by the truth:</b> 40 babies with a hearing loss, 1,960 without.</p>
+<p><b>2. Use sensitivity on the 40:</b> 0.95 × 40 = 38 true positives. The other 2 are false negatives.</p>
+<p><b>3. Use specificity on the 1,960:</b> 0.92 × 1,960 = 1,803 true negatives. The other 157 are false positives.</p>
+<p><b>4. Look at it.</b> The test finds 38 of 40 babies, which is what a screening test is for. It also raises 157 false alarms, so a second, better test has to follow.</p>
+</div>
+
+<h2>Moving the line</h2>
+<p>Many tests measure a number, such as blood sugar, and call it positive above some line. That line is the <b>test cutoff</b>. People with the condition tend to have higher values, but the two groups overlap. So no cutoff sorts everyone correctly.</p>
+<div class="worked">
+<p><b>Worked problem: two cutoffs.</b> A breath test gives a score from 0 to 10. Among 50 people with a stomach infection, 47 score at least 3 and 38 score at least 5. Among 100 people without it, 30 score at least 3 and 6 score at least 5. Compare the cutoffs 3 and 5.</p>
+<p><b>1. Cutoff 3:</b> sensitivity 47/50 = 0.94. Specificity (100 − 30)/100 = 0.70.</p>
+<p><b>2. Cutoff 5:</b> sensitivity 38/50 = 0.76. Specificity (100 − 6)/100 = 0.94.</p>
+<p><b>3. Choose.</b> If a missed infection is the worse mistake, take 3. If a false alarm leads to a risky treatment, take 5. If both matter equally, compare the total number of mistakes you expect.</p>
+</div>
+<p>A lower cutoff catches more cases and more false alarms. (If low values signal the disease, as for iron in anemia, turn this around.) To improve both numbers at once, you need a better test, not a different line.</p>
+
+<h2>Ruling out and ruling in</h2>
+<p>If a test finds nearly everyone who is ill, a negative result is good news. If a test is almost never positive in people without the condition, a positive result is telling. Many classes teach this as SnNout and SpPin: with a high <b>s</b>e<b>n</b>sitivity a <b>n</b>egative rules <b>out</b>, and with a high <b>sp</b>ecificity a <b>p</b>ositive rules <b>in</b>. It is a rough guide. How sure you can be also depends on how common the condition is, and that is the next topic.</p>
+<p>Two tests can be combined. If both must be positive, specificity goes up and sensitivity goes down. If either one is enough, the reverse is true.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing across the table.</b> 18/26 is the share of positive swabs that are right. Sensitivity is 18/20.</li>
+<li><b>Mixing up the words.</b> Se<b>n</b>sitivity finds the ill. S<b>p</b>ecificity clears the healthy.</li>
+<li><b>Trusting "95% accurate".</b> Overall accuracy mixes both groups. If 1% of people are ill, a test that calls everyone healthy is 99% accurate and useless.</li>
+<li><b>Trusting an imperfect reference standard.</b> If the "truth" has mistakes, so do the numbers built on it.</li>
+</ul>

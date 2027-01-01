@@ -1,0 +1,53 @@
+/* Sugar Flow Lab (generalbiology/assets/tools/sugar-flow-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: gold sugar, blue water, violet pressure, green the stream of sap. */
+.sf-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .sf-stage{flex:1;}
+.sf-stage [hidden]{display:none !important;}
+.sf-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#C3D6DD;font-family:var(--font-ui);}
+.sf-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.sf-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* the picture keeps its colors in both themes, and so do its knobs */
+.sf-scene .tk2-drag{--cink:#8A5A00;--white:#fff;--card:#fff;--ink:#1B2A33;} :root[data-theme="dark"] .sf-scene .tk2-dot{background:#fff;}
+.sf-scene .is-sugar .tk2-groove{height:8px;margin-top:-4px;border:0;border-radius:9px;background:linear-gradient(90deg,#FFF6DC,#FFC22E 60%,#D98F06);box-shadow:0 0 0 2px rgba(60,38,0,.55);} .sf-scene .tk2-drag .tk2-tag{font-size:15px;white-space:nowrap;}
+.sf-row{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;} .sf-row .sf-pre{flex:1 1 auto;}
+.sf-pre{display:flex;flex-wrap:wrap;gap:8px;}
+.sf-p{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 15px/1 var(--font-ui);cursor:pointer;white-space:nowrap;} .sf-p:hover{background:var(--ctint);} .sf-p.is-on{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .sf-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .sf-short{display:none;}
+@keyframes sf-fade{from{opacity:.35;} to{opacity:1;}} .sf-scene.is-fade .sf-cv{animation:sf-fade .22s ease-out;}
+/* why */
+.sf-why{flex:none;min-height:58px;}
+.sf-why .tk2-cause{min-height:0;}
+.sf-why .is-sugar{--cz-ink:#805300;} .sf-why .is-wat{--cz-ink:#1F62A5;} .sf-why .is-pres{--cz-ink:#7A2F9E;} .sf-why .is-flow{--cz-ink:#0B6B45;}
+:root[data-theme="dark"] .sf-why .is-sugar{--cz-ink:#FFD97A;} :root[data-theme="dark"] .sf-why .is-wat{--cz-ink:#9CCBFF;} :root[data-theme="dark"] .sf-why .is-pres{--cz-ink:#E3B4FA;} :root[data-theme="dark"] .sf-why .is-flow{--cz-ink:#86E0B4;}
+/* Test yourself */
+.sf-num{display:flex;flex-direction:column;gap:5px;} .sf-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.sf-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.sf-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.sf-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .sf-num.is-no input{border-color:var(--bad);} .sf-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.sf-q,.sf-form,.sf-msg,.sf-act{display:flex;flex-direction:column;gap:12px;}
+.sf-msg:empty,.sf-act:empty,.sf-sol:empty,.sf-q:empty,.sf-below:empty{display:none;}
+.sf-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.sf-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.sf-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.sf-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.sf-op:hover{border-color:var(--cink);} .sf-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .sf-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.sf-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .sf-op input{color-scheme:dark;}
+.sf-op.is-no{border-color:var(--bad);} .sf-op.is-ok{border-color:var(--good);} .sf-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.sf-below .tk2-ok-t{margin-top:4px;} .sf-below .sf-msg:has(.tk2-ok-t) ~ .sf-form .sf-ops{display:none;}
+.sf-check{align-self:flex-start;min-width:130px;} .sf-check[hidden]{display:none;}
+.sf-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .sf-msg .tk2-ok-t{margin:0;}
+.sf-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.sf-act .tk2-btn{align-self:stretch;} .sf-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.sf-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.sf-ref p{margin:0 0 10px;} .sf-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .sf-scene{min-height:430px;} .sf-why{min-height:58px;} }
+@media (min-width:641px) and (max-width:900px),(min-width:1000px) and (max-width:1240px){ .sf-long{display:none;} .sf-short{display:inline;} }
+@media (max-width:640px){
+  .sf-why{min-height:88px;} .sf-pre{gap:5px;flex-wrap:nowrap;} .sf-p{flex:1 1 auto;padding:0 4px;font-size:12.5px;min-width:44px;} .sf-long{display:none;} .sf-short{display:inline;}
+  .sf-scene{border-radius:14px;min-height:0;} .sf-scene .tk2-drag .tk2-tag{font-size:13.5px;}
+}
+@media (max-width:379px){ .sf-p{font-size:11.5px;padding:0 2px;} }
+/* under 1000 px the question is never a scroll box of its own */
+@media (max-width:999.98px){ .ls-root.tk2.tk2-qs .ls-dock{max-height:none;overflow:visible;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .sf-stage > .tk2-head{display:none;} .sf-long{display:none;} .sf-short{display:inline;} .sf-p{padding:0 14px;} .sf-row{flex-wrap:nowrap;} .sf-row .sf-pre{gap:6px;flex-wrap:nowrap;} }

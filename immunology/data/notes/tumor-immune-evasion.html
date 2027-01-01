@@ -1,0 +1,62 @@
+<p>Doctors have seen a rare and sad event. A person receives a kidney from a donor who had a melanoma removed many years earlier and was thought to be cured. The recipient, on drugs that weaken T cells, develops a melanoma that comes from the donor. The tumor cells had been there all along. In the donor something had kept them quiet.</p>
+
+<h2>Three phases</h2>
+<p>That quiet state is one of three phases of <b>immunoediting</b>, a word from Robert Schreiber's group.</p>
+<ol>
+<li><b>Elimination phase.</b> NK cells and T cells find the abnormal cells and kill them. If all are killed, the story ends here, and nobody knows that it began.</li>
+<li><b>Equilibrium phase.</b> Some cells survive. T cells hold their number down, perhaps for decades. Meanwhile the survivors mutate.</li>
+<li><b>Escape phase.</b> A variant appears that T cells cannot see or cannot stop. It grows into a tumor that can be noticed.</li>
+</ol>
+<figure id="fig-phases" data-fig="tumor-immune-evasion-phases"><figcaption>The immune system protects and, at the same time, selects.</figcaption></figure>
+<p>So a tumor found in a clinic is a tumor that has already passed the immune system. Nothing in it planned to hide. Tumor cells differ by chance, and the ones that were seen are gone.</p>
+
+<h2>Hiding</h2>
+<p>A CD8 T cell needs a peptide on MHC class I. Each step on the way can fail.</p>
+<table class="compare">
+<thead><tr><th>Change in the tumor cell</th><th>Effect on CD8 T cells</th><th>Effect on NK cells</th></tr></thead>
+<tbody>
+<tr><th>Beta-2 microglobulin lost</th><td>no class I at all, blind</td><td>brake signal gone, can attack</td></tr>
+<tr><th>One HLA copy lost</th><td>blind for the peptides of that copy</td><td>often still braked by the rest</td></tr>
+<tr><th>Antigen no longer made</th><td>blind for this antigen</td><td>no change</td></tr>
+<tr><th>JAK1 or JAK2 broken</th><td>interferon gamma no longer raises class I or slows growth</td><td>little change</td></tr>
+<tr><th>MICA cut off the surface</th><td>little change</td><td>less activating signal through NKG2D</td></tr>
+</tbody>
+</table>
+<p>The second row is common. A study of lung cancers in 2017 found that 40% of non-small cell tumors had lost one copy of their HLA genes. The rest of class I may be enough to keep NK cells calm.</p>
+<div class="worked">
+<p><b>Worked problem: read a returned tumor.</b> A tumor comes back after a T cell treatment. Its cells carry a normal amount of class I. The gene of the target protein is unchanged and read. The T cells kill the cells in a dish at 58%, almost as before. In the body the tumor grows. Where is the fault?</p>
+<p><b>1. Can the target be seen?</b> Class I, gene and RNA are fine, and killing in the dish works. The tumor cells do not hide.</p>
+<p><b>2. Are the T cells able to kill?</b> In the dish, yes.</p>
+<p><b>3. So look at the place.</b> Something in the tumor holds the T cells back or keeps them out: brakes, suppressor cells, dense tissue.</p>
+<p><b>4. Next test.</b> Stain a slice of the tumor for CD8, PD-L1 and regulatory T cells.</p>
+</div>
+
+<h2>Holding T cells back</h2>
+<p>The <b>tumor microenvironment</b> is the neighborhood of the tumor cells. Much of it works against T cells.</p>
+<figure id="fig-tricks" data-fig="tumor-immune-evasion-tricks"><figcaption>MDSC stands for myeloid-derived suppressor cell, and Treg for regulatory T cell.</figcaption></figure>
+<ul>
+<li><b>PD-L1.</b> Some tumors make it because of a mutation. More often it is an answer to interferon gamma from T cells. T cells that meet antigen and PD-L1 for weeks become exhausted.</li>
+<li><b>Regulatory T cells</b> gather in many tumors. They carry CTLA-4, take up IL-2 and release cytokines that calm others.</li>
+<li><b>Myeloid-derived suppressor cells</b> are immature relatives of neutrophils and monocytes. Tumors call them from the bone marrow. They break down arginine, which T cells need, and release reactive oxygen species.</li>
+<li><b>Tumor-associated macrophages.</b> Many behave as in wound repair. They feed the growth of blood vessels and calm T cells. Older books call them M2.</li>
+<li><b>Substances.</b> TGF-β and IL-10 slow T cells. Some tumors make the enzyme IDO, which uses up tryptophan. Tumor cells burn much glucose and leave lactate behind.</li>
+</ul>
+
+<h2>Keeping T cells out</h2>
+<p>Under the microscope three patterns are common. In a <b>T cell-inflamed</b> or "hot" tumor, T cells lie among the tumor cells. In an excluded tumor they wait at the edge, often in dense connective tissue. In a "cold" tumor there are hardly any, perhaps since it has few antigens or no dendritic cells came. The pattern matters for treatment. Taking off a brake helps T cells that are there. It does not create them.</p>
+<div class="worked">
+<p><b>Worked problem: how fast can a hidden variant take over?</b> A tumor has 2 × 10<sup>9</sup> cells, and 1 in 10<sup>5</sup> has lost class I. T cells kill the rest within weeks. The survivors double every 20 days. When is the tumor back to its old size, if none of them die?</p>
+<p><b>1. Survivors:</b> 2 × 10<sup>9</sup> / 10<sup>5</sup> = 2 × 10<sup>4</sup>.</p>
+<p><b>2. Fold needed:</b> 10<sup>5</sup>.</p>
+<p><b>3. Doublings:</b> $n = \frac{\log 10^5}{\log 2} = \frac{5}{0.301} = 16.6$.</p>
+<p><b>4. Time:</b> 16.6 × 20 = 332 days, about 11 months.</p>
+<p>So a scan after two months can look perfect, and the tumor still returns within a year. Attacking two antigens at once lowers this risk, because a cell must then lose both.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing that a tumor "wants" to hide.</b> Variation and selection explain it.</li>
+<li><b>Forgetting NK cells.</b> Full loss of class I has a price. Partial loss has a smaller one.</li>
+<li><b>Reading PD-L1 as bad news in each case.</b> It can mean that T cells are inside and at work.</li>
+<li><b>Mixing up hidden and held back.</b> A blocked brake helps only if the T cell can still see its target.</li>
+</ul>

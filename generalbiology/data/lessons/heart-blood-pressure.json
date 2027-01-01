@@ -1,0 +1,71 @@
+{
+ "topic": "heart-blood-pressure",
+ "hook": "A giraffe’s head is about two meters above its heart. To get blood up there, the heart pumps at roughly twice your blood pressure. When the animal bends down to drink, that pressure should flood its brain. It does not. Pumps, valves and vessels that change width solve the problem.",
+ "prereq": [
+  {
+   "q": "In a double circulation, how often does blood pass the heart in one full trip?",
+   "options": [
+    "Twice",
+    "Once",
+    "Four times"
+   ],
+   "correct": 0,
+   "why": "Once on the way to the lungs and once on the way to the body.",
+   "review": "circulatory-systems"
+  },
+  {
+   "q": "What lets an electrical signal pass from one heart muscle cell to the next?",
+   "options": [
+    "Gap junctions",
+    "Tight junctions",
+    "Cell walls"
+   ],
+   "correct": 0,
+   "why": "Gap junctions are channels that join the cytoplasm of neighboring cells.",
+   "review": "cell-walls-junctions"
+  }
+ ],
+ "figure": {
+  "figure": "heart-blood-pressure-path",
+  "caption": "Follow the numbers 1 to 6. The lungs come between 3 and 4."
+ },
+ "chain": [
+  {
+   "cause": "The SA node fires",
+   "effect": "a signal spreads over both atria, and they contract"
+  },
+  {
+   "cause": "The signal waits about 0.1 second at the AV node",
+   "effect": "the ventricles have time to fill"
+  },
+  {
+   "cause": "The signal races through the ventricles",
+   "effect": "they contract from the tip upward, and pressure rises"
+  },
+  {
+   "cause": "Pressure shuts the valves to the atria and opens those to the arteries",
+   "effect": "blood leaves in one direction"
+  }
+ ],
+ "ideas": [
+  "Cardiac output = heart rate × stroke volume. About 5 L per minute in an adult at rest.",
+  "Total area sets speed: capillaries have the largest area and the slowest flow.",
+  "Narrow arterioles set most of the resistance. When they widen, more blood flows to that organ.",
+  "A blood pressure of 118/76 means 118 mmHg in systole and 76 mmHg in diastole."
+ ],
+ "misconception": {
+  "wrong": "Blood is slow in capillaries because each one is so narrow.",
+  "right": "A narrow pipe alone does not make a fluid slow. Capillaries are slow because there are billions of them, and their total area is hundreds of times that of the aorta."
+ },
+ "check": [
+  "gbi-heart-blood-pressure-1",
+  "gbi-heart-blood-pressure-2",
+  "gbi-heart-blood-pressure-5",
+  "gbi-heart-blood-pressure-7",
+  "gbi-heart-blood-pressure-9",
+  "gbi-heart-blood-pressure-10",
+  "gbi-heart-blood-pressure-12",
+  "gbi-heart-blood-pressure-14"
+ ],
+ "summary": "In each heartbeat, the SA node fires, the atria contract, and after a short delay the ventricles do too. Valves keep the blood going one way. Cardiac output is heart rate times stroke volume. Blood pressure is highest in the arteries, falls steeply in the arterioles and is low in the veins. In the capillaries, slow flow and thin walls allow exchange. Fluid that is lost there comes back through the lymphatic system."
+}

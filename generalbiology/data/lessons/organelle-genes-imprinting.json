@@ -1,0 +1,71 @@
+{
+ "topic": "organelle-genes-imprinting",
+ "hook": "Every cell in your body runs on power stations that came from one parent only. The DNA inside them came from your mother, who got it from her mother, and so on back through an unbroken line of women. Mendel’s rules say nothing about it.",
+ "prereq": [
+  {
+   "q": "What do mitochondria do?",
+   "options": [
+    "They make most of a cell’s ATP",
+    "They store the DNA of the nucleus",
+    "They build proteins for export"
+   ],
+   "correct": 0,
+   "why": "Cells that need much energy, such as muscle and nerve cells, have many of them.",
+   "review": "mitochondria-chloroplasts"
+  },
+  {
+   "q": "A cross gives different results when the parents are swapped. What could that mean?",
+   "options": [
+    "The gene is on a sex chromosome",
+    "The gene is on an autosome with full dominance",
+    "The parents are too closely related"
+   ],
+   "correct": 0,
+   "why": "For most genes on autosomes it makes no difference which parent gave the allele.",
+   "review": "sex-linked-traits"
+  }
+ ],
+ "figure": {
+  "figure": "organelle-genes-imprinting-egg",
+  "caption": "Nucleus: half and half. Mitochondria: all from the egg."
+ },
+ "chain": [
+  {
+   "cause": "The egg brings the cytoplasm",
+   "effect": "the zygote has the mother’s mitochondria"
+  },
+  {
+   "cause": "Mitochondria have their own DNA",
+   "effect": "a change in it passes from a mother to all her children"
+  },
+  {
+   "cause": "Mixed mitochondria are divided at random",
+   "effect": "brothers and sisters can be affected differently"
+  },
+  {
+   "cause": "A few genes in the nucleus are marked by parent",
+   "effect": "it matters whether an allele came from mother or father"
+  }
+ ],
+ "ideas": [
+  "Mitochondrial: every child of an affected mother can get it, and no child of an affected father.",
+  "Mitochondrial conditions hit energy-hungry organs first: muscle, nerves, eyes, heart.",
+  "Imprinted gene: one copy is used, and the parent of origin decides which.",
+  "Imprints are erased and reset in the gametes. The DNA letters do not change."
+ ],
+ "misconception": {
+  "wrong": "A trait that comes from the mother must be X-linked.",
+  "right": "A son’s X does come from his mother, but her daughters get an X from their father too. In mitochondrial inheritance all children, sons and daughters, get the mother’s copy."
+ },
+ "check": [
+  "gbi-organelle-genes-imprinting-1",
+  "gbi-organelle-genes-imprinting-2",
+  "gbi-organelle-genes-imprinting-3",
+  "gbi-organelle-genes-imprinting-4",
+  "gbi-organelle-genes-imprinting-5",
+  "gbi-organelle-genes-imprinting-9",
+  "gbi-organelle-genes-imprinting-10",
+  "gbi-organelle-genes-imprinting-13"
+ ],
+ "summary": "Not every gene follows Mendel. Mitochondria and chloroplasts have their own DNA, which usually passes through the egg, so traits follow the mother’s line. A cell can hold a mix of changed and unchanged copies. For a small number of genes in the nucleus, imprinting silences the copy from one parent, so the effect of an allele depends on who passed it on."
+}

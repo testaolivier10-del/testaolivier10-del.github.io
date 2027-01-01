@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random effects and nested designs — Biostatistics | LevlPrep</title>
+<meta name="description" content="Ask at which level the treatment was given. If whole tanks, clinics or schools got it, these are the units, and what you measure inside them are subsamples.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/nested-random-effects.html">
+<meta property="og:title" content="Random effects and nested designs — Biostatistics | LevlPrep">
+<meta property="og:description" content="Ask at which level the treatment was given. If whole tanks, clinics or schools got it, these are the units, and what you measure inside them are subsamples.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/nested-random-effects.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/nested-random-effects.html#lesson",
+      "name": "Random effects and nested designs",
+      "url": "https://levlprep.com/biostatistics/lessons/nested-random-effects.html",
+      "description": "Ask at which level the treatment was given. If whole tanks, clinics or schools got it, these are the units, and what you measure inside them are subsamples.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bst-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "fixed effect"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "random effect"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "variance component"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "repeatability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "nested design"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "subsample"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "mixed model"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blocks and two factors",
+          "item": "https://levlprep.com/biostatistics/chapters/anova-several-factors.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Random effects and nested designs",
+          "item": "https://levlprep.com/biostatistics/lessons/nested-random-effects.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="nested-random-effects" data-unit="anova-several-factors">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/anova-several-factors.html">Blocks and two factors</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Random effects and nested designs</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/randomized-block-anova.html" data-toc-t="randomized-block-anova"><span class="tb-toc-tick"></span>Randomized block ANOVA</a><a class="tb-toc-topic" href="../lessons/two-way-anova.html" data-toc-t="two-way-anova"><span class="tb-toc-tick"></span>Two-way ANOVA</a><a class="tb-toc-topic" href="../lessons/interaction-effects.html" data-toc-t="interaction-effects"><span class="tb-toc-tick"></span>Interaction and interaction plots</a><a class="tb-toc-topic" href="../lessons/repeated-measures.html" data-toc-t="repeated-measures"><span class="tb-toc-tick"></span>Repeated measures and the Friedman test</a><a class="tb-toc-topic on" href="../lessons/nested-random-effects.html" data-toc-t="nested-random-effects" aria-current="page"><span class="tb-toc-tick"></span>Random effects and nested designs</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="The correlation coefficient" data-next-unit="correlation">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 13 · Topic 13.5</div>
+    <h1>Random effects and nested designs</h1>
+    <p class="lede">Ask at which level the treatment was given.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Explain a concept</span><span class="bst-tag">Design a study</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 13 · Blocks and two factors</p>
+    <p class="bst-ls-links"><a href="../chapters/anova-several-factors.html">&larr; Back to the chapter</a><a href="../notes/nested-random-effects.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A lab weighs 48 trout and reports a <a class="gl" href="../notes/p-value-meaning.html" data-c="p-value">p-value</a> of one in a hundred thousand. Look closer: the fish live in eight tanks, and each tank gets one feed. How many independent pieces of evidence are there, 48 or 8?</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/sampling-methods.html">Random sampling and other sampling methods</a></li><li><a href="../notes/observational-experimental.html">Observational studies and experiments</a></li><li><a href="../notes/randomization-replication.html">Random assignment, replication and pseudoreplication</a></li><li><a href="../notes/anova-idea.html">Why ANOVA compares variances</a></li><li><a href="../notes/anova-table-f.html">The one-way ANOVA table and F-test</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="nested-random-effects-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What is an experimental unit?</p><ol class="bst-opts"><li>The thing that is assigned to a treatment on its own</li><li>The smallest thing that can be measured</li><li>A person who runs the experiment</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>If tanks get the feed, tanks are the units.</p><ul><li><b>Correct:</b> The thing that is assigned to a treatment on its own: </li><li>The smallest thing that can be measured: </li><li>A person who runs the experiment: </li></ul></details></div><div class="bst-q" data-qid="nested-random-effects-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What is pseudoreplication?</p><ol class="bst-opts"><li>Counting values that are not independent as separate units</li><li>Repeating a study in another lab</li><li>Using too many groups</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>It makes the sample look larger than it is.</p><ul><li><b>Correct:</b> Counting values that are not independent as separate units: </li><li>Repeating a study in another lab: </li><li>Using too many groups: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="nested-tanks"><img src="../figures/nested-tanks.svg" alt="Dots show six fish in each of eight tanks, with a bar at each tank mean. Tanks 1 to 4 on feed 1 have means 12, 15, 18 and 15. Tanks 5 to 8 on feed 2 have means 17, 21, 22 and 20. Dashed lines mark the feed means, 15 and 20 grams. Tank means vary within each feed." width="640" height="445" loading="lazy" decoding="async"></div><figcaption>Judge the gap between the dashed lines against the scatter of the bars, not of the dots. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">The feed is given to whole tanks</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">all fish in a tank share the same feed, water and luck</span></li><li><span class="bst-cause">Tanks differ even with the same feed</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the tank means scatter, on top of the scatter among fish</span></li><li><span class="bst-cause">You divide by the <a class="gl" href="../notes/anova-table-f.html" data-c="mean-square">mean square</a> for tanks</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">F compares the feeds with the right kind of chance</span></li><li><span class="bst-cause">You add more fish to the same tanks</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the tank scatter stays, so the power hardly grows</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li><span class="gl" tabindex="0" data-c="fixed-effect">Fixed effect</span>: you want to compare exactly these levels. <span class="gl" tabindex="0" data-c="random-effect">Random effect</span>: the levels are a <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>, and you want to know how much they vary.</li><li>Nested: each level of one factor sits inside one level of the other.</li><li><math class="bst-m"><semantics><mrow><msub><mi>F</mi><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F_{treatment}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><mrow><mi>M</mi><msub><mi>S</mi><mrow><mi>u</mi><mi>n</mi><mi>i</mi><mi>t</mi><mi>s</mi><mspace width="0.25em"></mspace><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>i</mi><mi>n</mi><mspace width="0.25em"></mspace><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{MS_{treatment}}{MS_{units\ within\ treatments}}</annotation></semantics></math>, not over the mean square of the <span class="gl" tabindex="0" data-c="subsample">subsamples</span>.</li><li><span class="gl" tabindex="0" data-c="repeatability">Repeatability</span> = <a class="gl" href="../notes/standard-deviation-variance.html" data-c="variance">variance</a> between ÷ (variance between + variance within).</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> More measurements in each tank are as good as more tanks.</p><p class="bst-right"><b>What actually happens:</b> More subsamples make each tank mean more exact. They do not add <b>units</b>. To compare treatments, add tanks.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-set"><section class="bst-stim" data-stim="nested-random-effects-s1" aria-labelledby="stim-nested-random-effects-s1"><p class="bst-stim-k">Data</p><h3 id="stim-nested-random-effects-s1">Two filters, six tanks</h3><div class="bst-stim-text">A fish farm tests two water filters. Lots decide which filter goes to which of six tanks, three tanks for each. After a month, 10 fish from each tank are weighed.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Nested ANOVA (invented data for practice)"><table class="bst-data"><caption>Nested ANOVA (invented data for practice)</caption><thead><tr><th scope="col">Source</th><th scope="col">Sum of squares</th><th scope="col">Degrees of freedom</th><th scope="col">Mean square</th></tr></thead><tbody><tr><th scope="row">Filters</th><td>735</td><td>1</td><td>735</td></tr><tr><th scope="row">Tanks within filters</th><td>640</td><td>?</td><td>160</td></tr><tr><th scope="row">Fish within tanks</th><td>864</td><td>54</td><td>16</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-nested-random-effects-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> How many degrees of freedom belong to tanks within filters?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>Each filter has 3 tanks, which gives <math class="bst-m"><semantics><mrow><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3 - 1 = 2</annotation></semantics></math>. Two filters: 4.</p><ul><li>Answer: 4</li></ul></details></div><div class="bst-q" data-qid="bst-nested-random-effects-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> Find the correct F for the filters.</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The filters were given to tanks, so tanks are the yardstick: <math class="bst-m"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mn>735</mn><mn>160</mn></mfrac><mo>=</mo><mn>4.59</mn></mrow><annotation encoding="application/x-tex">F = \frac{735}{160} = 4.59</annotation></semantics></math> with 1 and 4 degrees of freedom.</p><ul><li>Answer: 4.594</li></ul></details></div><div class="bst-q" data-qid="bst-nested-random-effects-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> The critical value for 1 and 4 degrees of freedom is 7.71 at α = 0.05. What is the conclusion?</p><ol class="bst-opts"><li>The filters differ, since fish weigh more in some tanks than in others</li><li>The filters have the same effect, since 4.59 is a small number</li><li>The study does not show a difference between the filters</li><li>The filters differ, since 60 fish are more than enough for a test</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Six tanks, not 60 fish, carry the information about filters.</p><ul><li>The filters differ, since fish weigh more in some tanks than in others: Tanks differ even under the same filter.</li><li>The filters have the same effect, since 4.59 is a small number: Failing to reject does not show equality.</li><li><b>Correct:</b> The study does not show a difference between the filters: Right: with three tanks each, a gap like this could be tank luck (p = 0.10).</li><li>The filters differ, since 60 fish are more than enough for a test: The number of tanks counts, and there are six.</li></ul></details></div><div class="bst-q" data-qid="bst-nested-random-effects-5"><p class="bst-q-stem"><span class="bst-q-n">4.</span> The farm can afford to weigh 120 fish next time. Which plan gives the most power to compare the filters?</p><ol class="bst-opts"><li>6 tanks with 20 fish each</li><li>12 tanks with 10 fish each</li><li>2 tanks with 60 fish each</li><li>1 tank with 120 fish, first with one filter and then the other</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Add replicates at the level where the treatment is given.</p><ul><li>6 tanks with 20 fish each: More fish per tank do little, since the tanks differ so much.</li><li><b>Correct:</b> 12 tanks with 10 fish each: Right: more tanks give more independent units for each filter.</li><li>2 tanks with 60 fish each: With one tank for each filter, filter and tank cannot be told apart.</li><li>1 tank with 120 fish, first with one filter and then the other: Time and filter would be confounded, and there would be one unit.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="nested-random-effects-s2" aria-labelledby="stim-nested-random-effects-s2"><p class="bst-stim-k">Data</p><h3 id="stim-nested-random-effects-s2">How steady is a bird's song?</h3><div class="bst-stim-text">Biologists pick 12 male wrens at random from a large wood and record 3 songs of each. The response is the lowest pitch of a song, in units of 100 Hz.</div><div class="table-wrap" tabindex="0" role="region" aria-label="One-way ANOVA with birds as groups (invented data for practice)"><table class="bst-data"><caption>One-way ANOVA with birds as groups (invented data for practice)</caption><thead><tr><th scope="col">Source</th><th scope="col">Degrees of freedom</th><th scope="col">Mean square</th></tr></thead><tbody><tr><th scope="row">Between birds</th><td>11</td><td>40</td></tr><tr><th scope="row">Within birds</th><td>24</td><td>4</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-nested-random-effects-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> Estimate the variance component <i>between</i> birds.</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The mean square between birds contains the variance within birds plus 3 times the variance between birds. So <math class="bst-m"><semantics><mrow><mfrac><mrow><mn>40</mn><mo>−</mo><mn>4</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\frac{40 - 4}{3} = 12</annotation></semantics></math>.</p><ul><li>Answer: 12</li></ul></details></div><div class="bst-q" data-qid="bst-nested-random-effects-7"><p class="bst-q-stem"><span class="bst-q-n">6.</span> What is the repeatability of song pitch?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mfrac><mn>12</mn><mrow><mn>12</mn><mo>+</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\frac{12}{12 + 4} = 0.75</annotation></semantics></math>.</p><ul><li>Answer: 3/4 (0.75)</li></ul></details></div></div><div class="bst-q" data-qid="bst-nested-random-effects-13"><p class="bst-q-stem"><span class="bst-q-n">7.</span> The variance between tanks is 12 and between fish in a tank 24. A treatment has 4 tanks with 6 fish each. The variance of its mean is <math class="bst-m"><semantics><mrow><mfrac><mn>12</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>24</mn><mrow><mn>4</mn><mo>×</mo><mn>6</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{12}{4} + \frac{24}{4 \times 6}</annotation></semantics></math>. What is it?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">3 + 1 = 4</annotation></semantics></math>, so the standard error is 2. Three quarters of the uncertainty comes from the tanks.</p><ul><li>Answer: 4</li></ul></details></div><div class="bst-q" data-qid="bst-nested-random-effects-16"><p class="bst-q-stem"><span class="bst-q-n">8.</span> Each of 5 mice gets drug X and each of 5 others gets drug Y. From each mouse, 40 nerve cells are measured. What is a simple and correct analysis?</p><ol class="bst-opts"><li>Average the 40 cells of each mouse, then compare 5 means with 5 means</li><li>Compare the 200 cells of drug X with the 200 cells of drug Y in a t-test</li><li>Pick the most typical cell of each mouse and leave out the other 39</li><li>Run a separate t-test for each cell number, from cell 1 to cell 40</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>With equal numbers per mouse, this gives the same F as the nested ANOVA.</p><ul><li><b>Correct:</b> Average the 40 cells of each mouse, then compare 5 means with 5 means: Right: one number per mouse, and a two-sample t-test with 8 degrees of freedom.</li><li>Compare the 200 cells of drug X with the 200 cells of drug Y in a t-test: That is pseudoreplication: cells in one mouse are alike.</li><li>Pick the most typical cell of each mouse and leave out the other 39: Picking by eye invites bias, and it wastes data.</li><li>Run a separate t-test for each cell number, from cell 1 to cell 40: Cell 1 of one mouse has nothing to do with cell 1 of another.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">Ask at which level the treatment was given. If whole tanks, clinics or schools got it, these are the units, and what you measure inside them are subsamples. A <span class="gl" tabindex="0" data-c="nested-design">nested ANOVA</span> divides by the right mean square. When the levels of a factor are a sample from many, treat it as a random effect and <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> how much it varies.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="correlation-coefficient-r.html">The correlation coefficient &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/anova-idea.html">Back: Why ANOVA compares variances (12.1)</a></li><li><a href="../notes/anova-table-f.html">Back: The one-way ANOVA table and F-test (12.2)</a></li><li><a href="correlation-coefficient-r.html">Next: The correlation coefficient (14.1)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="correlation-coefficient-r.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:nested-random-effects">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"nested-random-effects","unit":"anova-several-factors","free":false,"prereq":[{"id":"nested-random-effects-pre-1","type":"single","unit":"anova-several-factors","topic":"nested-random-effects","q":"What is an experimental unit?","options":["The thing that is assigned to a treatment on its own","The smallest thing that can be measured","A person who runs the experiment"],"correct":0,"why":{"correct":"If tanks get the feed, tanks are the units.","options":["","",""]},"reviewHref":"../notes/observational-experimental.html","reviewTitle":"Observational studies and experiments"},{"id":"nested-random-effects-pre-2","type":"single","unit":"anova-several-factors","topic":"nested-random-effects","q":"What is pseudoreplication?","options":["Counting values that are not independent as separate units","Repeating a study in another lab","Using too many groups"],"correct":0,"why":{"correct":"It makes the sample look larger than it is.","options":["","",""]},"reviewHref":"../notes/randomization-replication.html","reviewTitle":"Random assignment, replication and pseudoreplication"}],"check":[{"id":"bst-nested-random-effects-1","type":"numeric","unit":"anova-several-factors","topic":"nested-random-effects","practice":"2","level":"apply","diff":1,"stimulus":"nested-random-effects-s1","q":"How many degrees of freedom belong to tanks within filters?","numeric":{"from":{"fn":"mul","args":[2,2]},"prob":false,"tol":0.01,"mistakes":[{"value":5,"why":"Six tanks minus 1 also counts the difference between the filters. Take one off for each filter."},{"value":54,"why":"That belongs to the fish: 6 tanks × 9."}],"answer":4},"why":{"correct":"Each filter has 3 tanks, which gives \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>2\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">3 - 1 = 2\u003c/annotation>\u003c/semantics>\u003c/math>. Two filters: 4."}},{"id":"bst-nested-random-effects-2","type":"numeric","unit":"anova-several-factors","topic":"nested-random-effects","practice":"2","level":"apply","diff":2,"stimulus":"nested-random-effects-s1","q":"Find the correct F for the filters.","numeric":{"from":{"fn":"div","args":[735,160]},"prob":false,"tol":0.04,"mistakes":[{"from":{"fn":"div","args":[735,16]},"why":"That compares filters with single fish. Filters were not given to single fish.","value":45.9375},{"from":{"fn":"div","args":[160,16]},"why":"That is F for the tanks: it asks if tanks differ within a filter.","value":10}],"answer":4.59375},"why":{"correct":"The filters were given to tanks, so tanks are the yardstick: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>F\u003c/mi>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>735\u003c/mn>\u003cmn>160\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>4.59\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">F = \\frac{735}{160} = 4.59\u003c/annotation>\u003c/semantics>\u003c/math> with 1 and 4 degrees of freedom."}},{"id":"bst-nested-random-effects-3","type":"single","unit":"anova-several-factors","topic":"nested-random-effects","practice":"5","level":"apply","diff":2,"stimulus":"nested-random-effects-s1","q":"The critical value for 1 and 4 degrees of freedom is 7.71 at α = 0.05. What is the conclusion?","options":["The filters differ, since fish weigh more in some tanks than in others","The filters have the same effect, since 4.59 is a small number","The study does not show a difference between the filters","The filters differ, since 60 fish are more than enough for a test"],"correct":2,"why":{"correct":"Six tanks, not 60 fish, carry the information about filters.","options":["Tanks differ even under the same filter.","Failing to reject does not show equality.","Right: with three tanks each, a gap like this could be tank luck (p = 0.10).","The number of tanks counts, and there are six."]}},{"id":"bst-nested-random-effects-5","type":"single","unit":"anova-several-factors","topic":"nested-random-effects","practice":"3","level":"analyze","diff":2,"stimulus":"nested-random-effects-s1","q":"The farm can afford to weigh 120 fish next time. Which plan gives the most power to compare the filters?","options":["6 tanks with 20 fish each","12 tanks with 10 fish each","2 tanks with 60 fish each","1 tank with 120 fish, first with one filter and then the other"],"correct":1,"why":{"correct":"Add replicates at the level where the treatment is given.","options":["More fish per tank do little, since the tanks differ so much.","Right: more tanks give more independent units for each filter.","With one tank for each filter, filter and tank cannot be told apart.","Time and filter would be confounded, and there would be one unit."]}},{"id":"bst-nested-random-effects-6","type":"numeric","unit":"anova-several-factors","topic":"nested-random-effects","practice":"2","level":"apply","diff":2,"stimulus":"nested-random-effects-s2","q":"Estimate the variance component \u003ci>between\u003c/i> birds.","numeric":{"from":{"fn":"div","args":[36,3]},"prob":false,"tol":0.1,"mistakes":[{"value":36,"why":"Divide by the number of songs for each bird, 3."},{"from":{"fn":"div","args":[40,3]},"why":"Take off the mean square within birds first: 40 − 4.","value":13.3333333333}],"answer":12},"why":{"correct":"The mean square between birds contains the variance within birds plus 3 times the variance between birds. So \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>40\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{40 - 4}{3} = 12\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-nested-random-effects-7","type":"numeric","unit":"anova-several-factors","topic":"nested-random-effects","practice":"2","level":"apply","diff":2,"stimulus":"nested-random-effects-s2","q":"What is the repeatability of song pitch?","numeric":{"from":{"fn":"div","args":[12,16]},"prob":true,"tol":0.006,"mistakes":[{"from":{"fn":"div","args":[40,44]},"why":"Use the variance components, 12 and 4, not the mean squares.","value":0.909090909091},{"value":3,"why":"Divide by the total of both components, 12 + 4."}],"answer":0.75},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>12\u003c/mn>\u003cmrow>\u003cmn>12\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.75\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{12}{12 + 4} = 0.75\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-nested-random-effects-13","type":"numeric","unit":"anova-several-factors","topic":"nested-random-effects","practice":"6","level":"apply","diff":3,"q":"The variance between tanks is 12 and between fish in a tank 24. A treatment has 4 tanks with 6 fish each. The variance of its mean is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>12\u003c/mn>\u003cmn>4\u003c/mn>\u003c/mfrac>\u003cmo>+\u003c/mo>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>6\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{12}{4} + \\frac{24}{4 \\times 6}\u003c/annotation>\u003c/semantics>\u003c/math>. What is it?","numeric":{"from":{"fn":"add","args":[3,1]},"prob":false,"tol":0.02,"mistakes":[{"value":1.5,"why":"36 ÷ 24 treats all 24 fish as independent. The tank part shrinks with the number of tanks alone."},{"value":2,"why":"That is the standard error. The question asks for the variance."}],"answer":4},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">3 + 1 = 4\u003c/annotation>\u003c/semantics>\u003c/math>, so the standard error is 2. Three quarters of the uncertainty comes from the tanks."}},{"id":"bst-nested-random-effects-16","type":"single","unit":"anova-several-factors","topic":"nested-random-effects","practice":"4","level":"apply","diff":2,"q":"Each of 5 mice gets drug X and each of 5 others gets drug Y. From each mouse, 40 nerve cells are measured. What is a simple and correct analysis?","options":["Average the 40 cells of each mouse, then compare 5 means with 5 means","Compare the 200 cells of drug X with the 200 cells of drug Y in a t-test","Pick the most typical cell of each mouse and leave out the other 39","Run a separate t-test for each cell number, from cell 1 to cell 40"],"correct":0,"why":{"correct":"With equal numbers per mouse, this gives the same F as the nested ANOVA.","options":["Right: one number per mouse, and a two-sample t-test with 8 degrees of freedom.","That is pseudoreplication: cells in one mouse are alike.","Picking by eye invites bias, and it wastes data.","Cell 1 of one mouse has nothing to do with cell 1 of another."]}}],"stimuli":{"nested-random-effects-s1":{"kind":"quantitative","title":"Two filters, six tanks","html":"\u003cdiv class=\"bst-stim-text\">A fish farm tests two water filters. Lots decide which filter goes to which of six tanks, three tanks for each. After a month, 10 fish from each tank are weighed.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Nested ANOVA (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Nested ANOVA (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Source\u003c/th>\u003cth scope=\"col\">Sum of squares\u003c/th>\u003cth scope=\"col\">Degrees of freedom\u003c/th>\u003cth scope=\"col\">Mean square\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Filters\u003c/th>\u003ctd>735\u003c/td>\u003ctd>1\u003c/td>\u003ctd>735\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Tanks within filters\u003c/th>\u003ctd>640\u003c/td>\u003ctd>?\u003c/td>\u003ctd>160\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Fish within tanks\u003c/th>\u003ctd>864\u003c/td>\u003ctd>54\u003c/td>\u003ctd>16\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"nested-random-effects-s2":{"kind":"quantitative","title":"How steady is a bird's song?","html":"\u003cdiv class=\"bst-stim-text\">Biologists pick 12 male wrens at random from a large wood and record 3 songs of each. The response is the lowest pitch of a song, in units of 100 Hz.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"One-way ANOVA with birds as groups (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>One-way ANOVA with birds as groups (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Source\u003c/th>\u003cth scope=\"col\">Degrees of freedom\u003c/th>\u003cth scope=\"col\">Mean square\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Between birds\u003c/th>\u003ctd>11\u003c/td>\u003ctd>40\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Within birds\u003c/th>\u003ctd>24\u003c/td>\u003ctd>4\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+ "topic": "synaptic-transmission",
+ "hook": "An action potential that reaches the end of an axon meets a gap about 20 nanometers wide, and it cannot jump. For a moment the message stops being electrical. A tiny puff of chemical carries it over.",
+ "prereq": [
+  {
+   "q": "What opens voltage-gated channels in an axon terminal?",
+   "options": [
+    "Depolarization",
+    "A neurotransmitter",
+    "A rise in ATP"
+   ],
+   "correct": 0,
+   "why": "The arriving action potential depolarizes the terminal.",
+   "review": "voltage-gated-channels"
+  },
+  {
+   "q": "What is exocytosis?",
+   "options": [
+    "A vesicle fuses with the cell membrane and empties outside",
+    "A cell takes in a piece of its membrane",
+    "A carrier moves a solute across a cell layer"
+   ],
+   "correct": 0,
+   "why": "The vesicle membrane joins the cell membrane, and the contents leave.",
+   "review": "epithelial-transport"
+  }
+ ],
+ "figure": {
+  "figure": "synaptic-transmission-steps",
+  "caption": "Follow the numbers. The signal goes from electrical to chemical and back."
+ },
+ "chain": [
+  {
+   "cause": "An action potential reaches the terminal",
+   "effect": "voltage-gated Ca<sup>2+</sup> channels open"
+  },
+  {
+   "cause": "Ca<sup>2+</sup> enters and binds a sensor on the vesicles",
+   "effect": "SNARE proteins pull vesicles into the membrane, and they fuse"
+  },
+  {
+   "cause": "Transmitter crosses the cleft and binds receptors",
+   "effect": "channels open or close in the receiving cell"
+  },
+  {
+   "cause": "Transmitter is taken up, broken down or drifts away",
+   "effect": "the signal ends"
+  }
+ ],
+ "ideas": [
+  "Ca<sup>2+</sup> is the trigger: no Ca<sup>2+</sup>, no release.",
+  "Release comes in packets, one for each vesicle (quantal release).",
+  "Double the Ca<sup>2+</sup> that enters and release can grow up to 16 times.",
+  "Synaptic delay is about 0.5 to 1 ms. Most of it is Ca<sup>2+</sup> channels opening and fusion.",
+  "Three ways to end the signal: reuptake, breakdown by an enzyme, diffusion away."
+ ],
+ "misconception": {
+  "wrong": "The action potential jumps across the synaptic cleft.",
+  "right": "At a chemical synapse the action potential ends at the terminal. A transmitter crosses the gap and starts a new electrical change in the next cell."
+ },
+ "check": [
+  "hph-synaptic-transmission-1",
+  "hph-synaptic-transmission-2",
+  "hph-synaptic-transmission-4",
+  "hph-synaptic-transmission-5",
+  "hph-synaptic-transmission-8",
+  "hph-synaptic-transmission-9",
+  "hph-synaptic-transmission-11",
+  "hph-synaptic-transmission-13"
+ ],
+ "summary": "At a chemical synapse the action potential opens Ca<sup>2+</sup> channels in the terminal. Ca<sup>2+</sup> makes vesicles fuse, and transmitter crosses the cleft and binds receptors on the next cell. The signal ends when transmitter is removed. Drugs and toxins act on each of these steps. Electrical synapses pass current straight through gap junctions."
+}

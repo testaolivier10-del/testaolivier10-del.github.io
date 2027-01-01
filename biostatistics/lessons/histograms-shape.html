@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histograms and the shape… — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="A histogram cuts a number line into classes and shows how many values fall in each. Read its shape, center, spread and outliers.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/histograms-shape.html">
+<meta property="og:title" content="Histograms and the shape… — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="A histogram cuts a number line into classes and shows how many values fall in each. Read its shape, center, spread and outliers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/histograms-shape.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/histograms-shape.html#lesson",
+      "name": "Histograms and the shape of a distribution",
+      "url": "https://levlprep.com/biostatistics/lessons/histograms-shape.html",
+      "description": "A histogram cuts a number line into classes and shows how many values fall in each. Read its shape, center, spread and outliers.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "histogram"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "dot plot"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "stem-and-leaf plot"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "symmetric distribution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "skewed distribution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "bimodal distribution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "outlier"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Graphs and summaries",
+          "item": "https://levlprep.com/biostatistics/chapters/graphs-summaries.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Histograms and the shape of a distribution",
+          "item": "https://levlprep.com/biostatistics/lessons/histograms-shape.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="histograms-shape" data-unit="graphs-summaries">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graphs-summaries.html">Graphs and summaries</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Histograms and the shape of a distribution</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/frequency-tables-bar-graphs.html" data-toc-t="frequency-tables-bar-graphs"><span class="tb-toc-tick"></span>Frequency tables and bar graphs</a><a class="tb-toc-topic on" href="../lessons/histograms-shape.html" data-toc-t="histograms-shape" aria-current="page"><span class="tb-toc-tick"></span>Histograms and the shape of a distribution</a><a class="tb-toc-topic" href="../lessons/two-variable-graphs.html" data-toc-t="two-variable-graphs"><span class="tb-toc-tick"></span>Graphs for two variables</a><a class="tb-toc-topic" href="../lessons/misleading-graphs.html" data-toc-t="misleading-graphs"><span class="tb-toc-tick"></span>Clear graphs and misleading graphs</a><a class="tb-toc-topic" href="../lessons/mean-median-mode.html" data-toc-t="mean-median-mode"><span class="tb-toc-tick"></span>Mean, median and mode</a><a class="tb-toc-topic" href="../lessons/standard-deviation-variance.html" data-toc-t="standard-deviation-variance"><span class="tb-toc-tick"></span>Standard deviation, variance and coefficient of variation</a><a class="tb-toc-topic" href="../lessons/quartiles-box-plots.html" data-toc-t="quartiles-box-plots"><span class="tb-toc-tick"></span>Quartiles, percentiles and box plots</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Graphs for two variables" data-next-unit="graphs-summaries" data-next-free="1">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.2</div>
+    <h1>Histograms and the shape of a distribution</h1>
+    <p class="lede">A histogram cuts a number line into classes and shows how many values fall in each.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Interpret data and output</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 2 · Graphs and summaries</p>
+    <p class="bst-ls-links"><a href="../chapters/graphs-summaries.html">&larr; Back to the chapter</a><a href="../notes/histograms-shape.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">A hospital says that patients stay 5.6 days on average after a hip operation. A <span class="gl" tabindex="0" data-c="histogram">histogram</span> shows more: most go home after 2 to 6 days, and a few stay for two weeks. One number would never have told you about them.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/variable-types.html">Types of variables and data tables</a></li><li><a href="../notes/frequency-tables-bar-graphs.html">Frequency tables and bar graphs</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="histograms-shape-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> Days in the hospital is a...</p><ol class="bst-opts"><li>numerical variable</li><li>nominal variable</li><li>ordinal variable</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>It is an amount, and differences between values make sense.</p><ul><li><b>Correct:</b> numerical variable: </li><li>nominal variable: </li><li>ordinal variable: </li></ul></details></div><div class="bst-q" data-qid="histograms-shape-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> Out of 80 patients, 20 stayed one day. What is the relative frequency?</p><ol class="bst-opts"><li>0.25</li><li>20</li><li>0.20</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>20/80 = 0.25.</p><ul><li><b>Correct:</b> 0.25: </li><li>20: </li><li>0.20: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="four-distribution-shapes"><img src="../figures/four-distribution-shapes.svg" alt="Four small histograms. Symmetric, hemoglobin in women: a hill with equal sides. Skewed right, days in the hospital: a peak at the left and a long tail toward large values. Skewed left, age at death: a peak at the right and a long tail toward small values. Bimodal, jaws of two kinds of males: two hills with a dip between them." width="640" height="582" loading="lazy" decoding="async"></div><figcaption>Name a <span class="gl" tabindex="0" data-c="skewed-distribution">skewed</span> shape after its tail, not after its hill. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">The number line is cut into classes of equal width</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">each value falls into exactly one class</span></li><li><span class="bst-cause">The values in each class are counted</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">bars that touch show where values pile up</span></li><li><span class="bst-cause">The class width is changed</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">the picture changes, although the data do not</span></li><li><span class="bst-cause">The shape shows a tail, two peaks or a lonely value</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you know what to ask next about the data</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li>Describe a <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a> by its shape, its center, its spread and anything unusual.</li><li><b>Skewed right</b>: the long tail points to large values. <b>Skewed left</b>: it points to small values.</li><li>Two peaks often mean two groups in one data set. Split them.</li><li>Small data set: <span class="gl" tabindex="0" data-c="dot-plot">dot plot</span> or <span class="gl" tabindex="0" data-c="stem-and-leaf-plot">stem-and-leaf plot</span>. Large data set: histogram.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> Most of the patients are on the left side of the histogram, so it is skewed left.</p><p class="bst-right"><b>What actually happens:</b> Skew is named after the long tail. The tail points right, toward long stays, so the distribution is skewed right.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-histograms-shape-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> How does a histogram differ from a bar graph?</p><ol class="bst-opts"><li>A histogram shows percents, and a bar graph shows counts</li><li>A histogram has bars that lie flat, and a bar graph has upright bars</li><li>A histogram is for small data sets, and a bar graph is for large ones</li><li>A histogram has a number line below the bars, and a bar graph has separate groups</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A histogram is for a numerical variable. A bar graph is for a categorical one.</p><ul><li>A histogram shows percents, and a bar graph shows counts: Both can show either one.</li><li>A histogram has bars that lie flat, and a bar graph has upright bars: A bar graph can be drawn either way.</li><li>A histogram is for small data sets, and a bar graph is for large ones: Histograms work best with many values.</li><li><b>Correct:</b> A histogram has a number line below the bars, and a bar graph has separate groups: Right: that is why the bars of a histogram touch and cannot be put in another order.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="histograms-shape-s1" aria-labelledby="stim-histograms-shape-s1"><p class="bst-stim-k">Figure</p><h3 id="stim-histograms-shape-s1">Days in the hospital after a hip operation</h3><div class="bst-stim-text">The histogram shows how long 100 patients stayed. Each class includes its left edge and not its right edge, so the first bar holds stays from 0 up to but not including 2 days.</div><figure class="bst-figure"><div class="bst-figimg" data-fig="histogram-hospital-stay"><img src="../figures/histogram-hospital-stay.svg" alt="A histogram with classes 2 days wide from 0 to 18 days. The counts are 6, 34, 26, 14, 8, 5, 4, 2 and 1 patients. The tallest bar is from 2 to 4 days, and the bars get lower and lower toward long stays." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-histograms-shape-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What proportion of the patients stayed less than 4 days?</p><p class="bst-small">Type a fraction, a decimal or a percent.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The first two bars hold <math class="bst-m"><semantics><mrow><mn>6</mn><mo>+</mo><mn>34</mn><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">6 + 34 = 40</annotation></semantics></math> patients: <math class="bst-m"><semantics><mrow><mfrac><mn>40</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">\frac{40}{100} = 0.40</annotation></semantics></math>.</p><ul><li>Answer: 0.4</li></ul></details></div><div class="bst-q" data-qid="bst-histograms-shape-4"><p class="bst-q-stem"><span class="bst-q-n">3.</span> How would you describe the shape?</p><ol class="bst-opts"><li>Skewed left, because most of the bars that are tall lie on the left</li><li>Skewed right, with one peak</li><li>Symmetric, with one peak</li><li>Bimodal</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Times and costs are often skewed right. They cannot go below zero, but a few can be very long.</p><ul><li>Skewed left, because most of the bars that are tall lie on the left: The name goes with the long tail, not with the tall bars.</li><li><b>Correct:</b> Skewed right, with one peak: Right: the tail stretches toward long stays.</li><li>Symmetric, with one peak: The left side drops at once and the right side drops slowly.</li><li>Bimodal: There is one peak, from 2 to 4 days.</li></ul></details></div><div class="bst-q" data-qid="bst-histograms-shape-5"><p class="bst-q-stem"><span class="bst-q-n">4.</span> What can you <i>not</i> learn from this histogram?</p><ol class="bst-opts"><li>The exact length of the longest stay</li><li>Whether most stays were shorter than a week</li><li>Which class holds the most patients</li><li>How many patients stayed 8 days or longer</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A histogram trades detail for a clear picture.</p><ul><li><b>Correct:</b> The exact length of the longest stay: Right: it lies from 16 up to 18 days. The exact value is lost when values go into classes.</li><li>Whether most stays were shorter than a week: You can: the bars for 0 to 6 days already hold 66 of the 100.</li><li>Which class holds the most patients: You can: the tallest bar, from 2 to 4 days.</li><li>How many patients stayed 8 days or longer: You can: add the last five bars, 20 patients.</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="histograms-shape-s2" aria-labelledby="stim-histograms-shape-s2"><p class="bst-stim-k">Data</p><h3 id="stim-histograms-shape-s2">Jaw length in male beetles</h3><div class="bst-stim-text">A student measures the jaws of 60 male beetles of one species.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Jaw lengths of 60 beetles (invented data for practice)"><table class="bst-data"><caption>Jaw lengths of 60 beetles (invented data for practice)</caption><thead><tr><th scope="col">Jaw length (mm)</th><th scope="col">Beetles</th></tr></thead><tbody><tr><th scope="row">4 to under 6</th><td>3</td></tr><tr><th scope="row">6 to under 8</th><td>14</td></tr><tr><th scope="row">8 to under 10</th><td>9</td></tr><tr><th scope="row">10 to under 12</th><td>4</td></tr><tr><th scope="row">12 to under 14</th><td>8</td></tr><tr><th scope="row">14 to under 16</th><td>16</td></tr><tr><th scope="row">16 to under 18</th><td>6</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-histograms-shape-6"><p class="bst-q-stem"><span class="bst-q-n">5.</span> What is the most striking feature of this distribution?</p><ol class="bst-opts"><li>A long tail toward long jaws</li><li>One value that lies far away from the rest</li><li>Two peaks, one near 7 mm and one near 15 mm</li><li>One broad peak in the middle, near 11 mm</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Look along the counts: 3, 14, 9, 4, 8, 16, 6. Up, down, up, down.</p><ul><li>A long tail toward long jaws: The counts rise again after 12 mm. That is a second peak, not a tail.</li><li>One value that lies far away from the rest: Each class has at least three beetles, with no gaps.</li><li><b>Correct:</b> Two peaks, one near 7 mm and one near 15 mm: Right: 14 and 16 beetles, with a dip to 4 between them. It is bimodal.</li><li>One broad peak in the middle, near 11 mm: The middle class has the fewest beetles but one.</li></ul></details></div><div class="bst-q" data-qid="bst-histograms-shape-7"><p class="bst-q-stem"><span class="bst-q-n">6.</span> The student redraws it with two classes, 4 to under 12 and 12 to under 20. What does the new histogram show?</p><ol class="bst-opts"><li>Two bars of equal height, and the peaks are gone</li><li>Two bars, the first one much taller</li><li>The same two peaks, but wider</li><li>A distribution that is skewed right</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Classes that are too wide hide the shape. Classes that are too narrow leave a ragged row of tiny bars. Try a few widths.</p><ul><li><b>Correct:</b> Two bars of equal height, and the peaks are gone: Right: each class holds 30 beetles, so the picture looks flat.</li><li>Two bars, the first one much taller: <math class="bst-m"><semantics><mrow><mn>3</mn><mo>+</mo><mn>14</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">3 + 14 + 9 + 4 = 30</annotation></semantics></math> and <math class="bst-m"><semantics><mrow><mn>8</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">8 + 16 + 6 = 30</annotation></semantics></math>.</li><li>The same two peaks, but wider: With two bars there is no dip left to see between them.</li><li>A distribution that is skewed right: Two equal bars show no tail at all.</li></ul></details></div></div><div class="bst-q" data-qid="bst-histograms-shape-14"><p class="bst-q-stem"><span class="bst-q-n">7.</span> A lab has 9 enzyme readings from each of two strains of yeast. Which graph is best?</p><ol class="bst-opts"><li>A dot plot for each strain, on the same number line</li><li>A histogram for each strain with 10 classes</li><li>A pie chart for each strain</li><li>A bar for each strain that shows its total</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>With small samples, show each value. Classes need a few dozen values before a shape can be trusted.</p><ul><li><b>Correct:</b> A dot plot for each strain, on the same number line: Right: with 9 values you can show every one, and the shared line makes the strains easy to compare.</li><li>A histogram for each strain with 10 classes: Nine values in ten classes leave mostly empty space.</li><li>A pie chart for each strain: A pie shows parts of a whole, not measured values.</li><li>A bar for each strain that shows its total: A total hides how the readings differ within a strain.</li></ul></details></div><div class="bst-q" data-qid="bst-histograms-shape-15"><p class="bst-q-stem"><span class="bst-q-n">8.</span> Ages in a clinic are grouped into 0 to 10, 10 to 20, 20 to 30 and one wide class, 30 to 60, with 48 patients. When classes differ in width, the height should be patients per year of age. Write the setup for the height of the wide bar. Then give the number.</p><p class="bst-small">Type the setup, then the answer.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The class is 30 years wide: <math class="bst-m"><semantics><mrow><mfrac><mn>48</mn><mrow><mn>60</mn><mo>−</mo><mn>30</mn></mrow></mfrac><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">\frac{48}{60 - 30} = 1.6</annotation></semantics></math> patients per year of age.</p><ul><li>Setup: <math class="bst-m"><semantics><mrow><mfrac><mn>48</mn><mrow><mn>60</mn><mo>−</mo><mn>30</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{48}{60 - 30}</annotation></semantics></math>; answer 1.6</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">A histogram cuts a number line into classes and shows how many values fall in each. Read its shape, center, spread and outliers. The tail gives a skewed shape its name, and two peaks suggest two mixed groups. Try more than one class width, and show every value when the data set is small.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="two-variable-graphs.html">Graphs for two variables &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/variable-types.html">Back: Types of variables and data tables (1.2)</a></li><li><a href="../notes/frequency-tables-bar-graphs.html">Back: Frequency tables and bar graphs (2.1)</a></li><li><a href="two-variable-graphs.html">Next: Graphs for two variables (2.3)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="two-variable-graphs.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:histograms-shape">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"histograms-shape","unit":"graphs-summaries","free":true,"prereq":[{"id":"histograms-shape-pre-1","type":"single","unit":"graphs-summaries","topic":"histograms-shape","q":"Days in the hospital is a...","options":["numerical variable","nominal variable","ordinal variable"],"correct":0,"why":{"correct":"It is an amount, and differences between values make sense.","options":["","",""]},"reviewHref":"../notes/variable-types.html","reviewTitle":"Types of variables and data tables"},{"id":"histograms-shape-pre-2","type":"single","unit":"graphs-summaries","topic":"histograms-shape","q":"Out of 80 patients, 20 stayed one day. What is the relative frequency?","options":["0.25","20","0.20"],"correct":0,"why":{"correct":"20/80 = 0.25.","options":["","",""]},"reviewHref":"../notes/frequency-tables-bar-graphs.html","reviewTitle":"Frequency tables and bar graphs"}],"check":[{"id":"bst-histograms-shape-1","type":"single","unit":"graphs-summaries","topic":"histograms-shape","practice":"1","level":"recall","diff":1,"q":"How does a histogram differ from a bar graph?","options":["A histogram shows percents, and a bar graph shows counts","A histogram has bars that lie flat, and a bar graph has upright bars","A histogram is for small data sets, and a bar graph is for large ones","A histogram has a number line below the bars, and a bar graph has separate groups"],"correct":3,"why":{"correct":"A histogram is for a numerical variable. A bar graph is for a categorical one.","options":["Both can show either one.","A bar graph can be drawn either way.","Histograms work best with many values.","Right: that is why the bars of a histogram touch and cannot be put in another order."]}},{"id":"bst-histograms-shape-2","type":"numeric","unit":"graphs-summaries","topic":"histograms-shape","practice":"5","level":"apply","diff":2,"stimulus":"histograms-shape-s1","q":"What proportion of the patients stayed less than 4 days?","numeric":{"from":{"fn":"div","args":[40,100]},"prob":true,"mistakes":[{"value":0.34,"why":"That is the second bar alone. Stays under 2 days count as well."}],"answer":0.4},"why":{"correct":"The first two bars hold \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>6\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>34\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>40\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">6 + 34 = 40\u003c/annotation>\u003c/semantics>\u003c/math> patients: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>40\u003c/mn>\u003cmn>100\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>0.40\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{40}{100} = 0.40\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"bst-histograms-shape-4","type":"single","unit":"graphs-summaries","topic":"histograms-shape","practice":"5","level":"apply","diff":2,"stimulus":"histograms-shape-s1","q":"How would you describe the shape?","options":["Skewed left, because most of the bars that are tall lie on the left","Skewed right, with one peak","Symmetric, with one peak","Bimodal"],"correct":1,"why":{"correct":"Times and costs are often skewed right. They cannot go below zero, but a few can be very long.","options":["The name goes with the long tail, not with the tall bars.","Right: the tail stretches toward long stays.","The left side drops at once and the right side drops slowly.","There is one peak, from 2 to 4 days."]}},{"id":"bst-histograms-shape-5","type":"single","unit":"graphs-summaries","topic":"histograms-shape","practice":"5","level":"analyze","diff":2,"stimulus":"histograms-shape-s1","q":"What can you \u003ci>not\u003c/i> learn from this histogram?","options":["The exact length of the longest stay","Whether most stays were shorter than a week","Which class holds the most patients","How many patients stayed 8 days or longer"],"correct":0,"why":{"correct":"A histogram trades detail for a clear picture.","options":["Right: it lies from 16 up to 18 days. The exact value is lost when values go into classes.","You can: the bars for 0 to 6 days already hold 66 of the 100.","You can: the tallest bar, from 2 to 4 days.","You can: add the last five bars, 20 patients."]}},{"id":"bst-histograms-shape-6","type":"single","unit":"graphs-summaries","topic":"histograms-shape","practice":"5","level":"apply","diff":2,"stimulus":"histograms-shape-s2","q":"What is the most striking feature of this distribution?","options":["A long tail toward long jaws","One value that lies far away from the rest","Two peaks, one near 7 mm and one near 15 mm","One broad peak in the middle, near 11 mm"],"correct":2,"why":{"correct":"Look along the counts: 3, 14, 9, 4, 8, 16, 6. Up, down, up, down.","options":["The counts rise again after 12 mm. That is a second peak, not a tail.","Each class has at least three beetles, with no gaps.","Right: 14 and 16 beetles, with a dip to 4 between them. It is bimodal.","The middle class has the fewest beetles but one."]}},{"id":"bst-histograms-shape-7","type":"single","unit":"graphs-summaries","topic":"histograms-shape","practice":"6","level":"analyze","diff":2,"stimulus":"histograms-shape-s2","q":"The student redraws it with two classes, 4 to under 12 and 12 to under 20. What does the new histogram show?","options":["Two bars of equal height, and the peaks are gone","Two bars, the first one much taller","The same two peaks, but wider","A distribution that is skewed right"],"correct":0,"why":{"correct":"Classes that are too wide hide the shape. Classes that are too narrow leave a ragged row of tiny bars. Try a few widths.","options":["Right: each class holds 30 beetles, so the picture looks flat.","\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>14\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>9\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>4\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">3 + 14 + 9 + 4 = 30\u003c/annotation>\u003c/semantics>\u003c/math> and \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>8\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>16\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>6\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">8 + 16 + 6 = 30\u003c/annotation>\u003c/semantics>\u003c/math>.","With two bars there is no dip left to see between them.","Two equal bars show no tail at all."]}},{"id":"bst-histograms-shape-14","type":"single","unit":"graphs-summaries","topic":"histograms-shape","practice":"4","level":"apply","diff":2,"q":"A lab has 9 enzyme readings from each of two strains of yeast. Which graph is best?","options":["A dot plot for each strain, on the same number line","A histogram for each strain with 10 classes","A pie chart for each strain","A bar for each strain that shows its total"],"correct":0,"why":{"correct":"With small samples, show each value. Classes need a few dozen values before a shape can be trusted.","options":["Right: with 9 values you can show every one, and the shared line makes the strains easy to compare.","Nine values in ten classes leave mostly empty space.","A pie shows parts of a whole, not measured values.","A total hides how the readings differ within a strain."]}},{"id":"bst-histograms-shape-15","type":"setup","unit":"graphs-summaries","topic":"histograms-shape","practice":"2","level":"analyze","diff":3,"q":"Ages in a clinic are grouped into 0 to 10, 10 to 20, 20 to 30 and one wide class, 30 to 60, with 48 patients. When classes differ in width, the height should be patients per year of age. Write the setup for the height of the wide bar. Then give the number.","setup":{"answer":"48 / (60 - 30)","mistakes":[{"expr":"48 / (4 * 15)","why":"Divide by the width of the class, which is 60 minus 30 years."},{"expr":"48 / (20 - 10)","why":"That is the width of the other classes. This one runs from 30 to 60."}],"then":{"from":{"fn":"div","args":[48,30]},"prob":false,"tol":0.02,"answer":1.6},"answerHtml":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>48\u003c/mn>\u003cmrow>\u003cmn>60\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{48}{60 - 30}\u003c/annotation>\u003c/semantics>\u003c/math>"},"why":{"correct":"The class is 30 years wide: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>48\u003c/mn>\u003cmrow>\u003cmn>60\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>1.6\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{48}{60 - 30} = 1.6\u003c/annotation>\u003c/semantics>\u003c/math> patients per year of age."}}],"stimuli":{"histograms-shape-s1":{"kind":"visual","title":"Days in the hospital after a hip operation","html":"\u003cdiv class=\"bst-stim-text\">The histogram shows how long 100 patients stayed. Each class includes its left edge and not its right edge, so the first bar holds stays from 0 up to but not including 2 days.\u003c/div>\u003cfigure class=\"bst-figure\">\u003cdiv class=\"bst-figimg\" data-fig=\"histogram-hospital-stay\">\u003cimg src=\"figures/histogram-hospital-stay.svg\" alt=\"A histogram with classes 2 days wide from 0 to 18 days. The counts are 6, 34, 26, 14, 8, 5, 4, 2 and 1 patients. The tallest bar is from 2 to 4 days, and the bars get lower and lower toward long stays.\" width=\"640\" height=\"480\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"bst-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"histograms-shape-s2":{"kind":"quantitative","title":"Jaw length in male beetles","html":"\u003cdiv class=\"bst-stim-text\">A student measures the jaws of 60 male beetles of one species.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Jaw lengths of 60 beetles (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Jaw lengths of 60 beetles (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Jaw length (mm)\u003c/th>\u003cth scope=\"col\">Beetles\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">4 to under 6\u003c/th>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">6 to under 8\u003c/th>\u003ctd>14\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">8 to under 10\u003c/th>\u003ctd>9\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">10 to under 12\u003c/th>\u003ctd>4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">12 to under 14\u003c/th>\u003ctd>8\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">14 to under 16\u003c/th>\u003ctd>16\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">16 to under 18\u003c/th>\u003ctd>6\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

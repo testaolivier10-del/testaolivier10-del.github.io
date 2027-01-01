@@ -1,0 +1,229 @@
+{
+ "id": "frq-goats-and-seedlings",
+ "type": "problem",
+ "points": 9,
+ "title": "Goats and seedlings on an island",
+ "units": [
+  "ecology-science"
+ ],
+ "topics": [
+  "experiments-ecology",
+  "sampling-field-data",
+  "ecology-statistics"
+ ],
+ "practices": [
+  "4",
+  "2",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Six fences against goats",
+  "invented": true,
+  "text": "Wild goats live on a dry island. A team wants to know whether they reduce the number of tree seedlings. It marks 12 plots across the island, picks 6 of them by lot, and fences those against goats. After two years it counts seedlings in 4 quadrats of 1 m² in each plot and adds the 4 counts. For 10 degrees of freedom, the cutoff for <i>t</i> at the 0.05 level is 2.23.",
+  "table": {
+   "caption": "Seedlings per plot, all 4 quadrats together (invented data for practice)",
+   "cols": [
+    "Plots",
+    "Number of plots",
+    "Average",
+    "Standard deviation"
+   ],
+   "rows": [
+    [
+     "Fenced",
+     "6",
+     "14.0",
+     "3.0"
+    ],
+    [
+     "Open to goats",
+     "6",
+     "9.0",
+     "3.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "A student says that there are 24 replicates of the fenced treatment. Give the right number and explain.",
+   "rubric": [
+    {
+     "point": "6 replicates.",
+     "accept": [
+      "six"
+     ]
+    },
+    {
+     "point": "The fence was put around whole plots, so the 4 quadrats in a plot share one fence and are not independent.",
+     "accept": [
+      "the plot is the unit that got the treatment",
+      "treating quadrats as replicates is pseudoreplication"
+     ]
+    }
+   ],
+   "sample": "There are 6 replicates. Each plot got its own fence, and the 4 quadrats inside share it. They give a better count for that plot, but they are not separate tests of the fence."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Give the reason for picking the fenced plots by lot. Then name one thing, apart from goats, that a fence might change, and a control that would deal with it.",
+   "rubric": [
+    {
+     "point": "Picking by lot keeps other differences between plots, such as soil or slope, from lining up with the fence.",
+     "accept": [
+      "avoids confounding",
+      "avoids bias in choosing plots"
+     ]
+    },
+    {
+     "point": "A fence may also change wind, shade, blown sand or other animals; plots with a fence that has gaps for goats would share that effect.",
+     "accept": [
+      "any reasonable side effect together with a control that has the same side effect"
+     ]
+    }
+   ],
+   "sample": "Chance spreads good and poor plots over both groups, so soil or slope cannot explain the difference. A fence may also slow the wind. A third set of plots with fences that have gaps would slow the wind too but let goats in."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the standard error of the difference between the two averages and then <i>t</i>.",
+   "rubric": [
+    {
+     "point": "Standard error: $\\sqrt{\\frac{3.0^2}{6} + \\frac{3.0^2}{6}} = 1.73$.",
+     "accept": [
+      "1.7"
+     ]
+    },
+    {
+     "point": "$t = \\frac{14.0 - 9.0}{1.73} = 2.9$.",
+     "accept": [
+      "2.89",
+      "a t that follows from the standard error found"
+     ]
+    }
+   ],
+   "sample": "$SE = \\sqrt{\\frac{9}{6} + \\frac{9}{6}} = \\sqrt{3} = 1.73$ seedlings. The difference is 5.0, so $t = \\frac{5.0}{1.73} = 2.9$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       5,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             9,
+             6
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             9,
+             6
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         5,
+         3
+        ]
+       },
+       "why": "You divided by a standard deviation. Divide by the standard error of the difference, 1.73."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "State the conclusion of the test in the words of this study.",
+   "rubric": [
+    {
+     "point": "2.9 is beyond 2.23, so reject the null hypothesis of no difference at the 0.05 level.",
+     "accept": [
+      "P is below 0.05"
+     ]
+    },
+    {
+     "point": "Plots without goats had more seedlings, about 5 more in 4 m².",
+     "accept": [
+      "fencing out goats goes with more seedlings, with the size or direction stated"
+     ]
+    }
+   ],
+   "sample": "Since 2.9 is larger than 2.23, a difference this large would be rare if fences made no difference. Fenced plots had more seedlings, on average 14 and not 9 in 4 m²."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The fenced plots together cover 5,000 m². Estimate the number of seedlings in them.",
+   "rubric": [
+    {
+     "point": "$\\frac{14.0}{4} \\times 5{,}000 = 17{,}500$ seedlings.",
+     "accept": [
+      "about 17,500",
+      "3.5 per square meter times 5,000"
+     ]
+    }
+   ],
+   "sample": "Four quadrats cover 4 m², so there are $\\frac{14.0}{4} = 3.5$ seedlings per square meter. In 5,000 m² that is about 17,500.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         14,
+         4
+        ]
+       },
+       5000
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         14,
+         5000
+        ]
+       },
+       "why": "14 is the count in 4 m². Divide by 4 first."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

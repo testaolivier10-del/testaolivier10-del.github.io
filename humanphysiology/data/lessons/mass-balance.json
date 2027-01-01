@@ -1,0 +1,72 @@
+{
+ "topic": "mass-balance",
+ "hook": "You drink, eat, sweat and breathe out water all day, and tomorrow morning your body will hold about the same amount as today. The trick is bookkeeping, and you can do the sums.",
+ "prereq": [
+  {
+   "q": "What drives blood from the arteries to the veins?",
+   "options": [
+    "A difference in pressure",
+    "A high volume of blood",
+    "The oxygen in the blood"
+   ],
+   "correct": 0,
+   "why": "Flow runs down a gradient.",
+   "review": "gradients-flow-resistance"
+  },
+  {
+   "q": "What is needed to keep a gradient in place while something flows?",
+   "options": [
+    "A supply of energy",
+    "A higher resistance",
+    "A larger body"
+   ],
+   "correct": 0,
+   "why": "Flow evens out its own gradient.",
+   "review": "gradients-flow-resistance"
+  }
+ ],
+ "figure": {
+  "figure": "mass-balance-water-tank",
+  "caption": "A typical day of water. The widths of the arrows match the amounts."
+ },
+ "chain": [
+  {
+   "cause": "More comes in than goes out",
+   "effect": "the amount in the body rises"
+  },
+  {
+   "cause": "For many substances, a larger amount is removed faster",
+   "effect": "the loss grows"
+  },
+  {
+   "cause": "Loss catches up with gain",
+   "effect": "the amount stops changing: a steady state"
+  },
+  {
+   "cause": "Gain or removal changes",
+   "effect": "the amount moves to a new steady state"
+  }
+ ],
+ "ideas": [
+  "Change = (taken in + made) − (excreted + used up).",
+  "Steady state: gain = loss. Things still move all the time.",
+  "Mass flow = concentration × flow. Compare what enters an organ with what leaves it.",
+  "If a fixed fraction is removed each hour: steady amount = gain / fraction.",
+  "Turnover time = amount in the pool / flow through it."
+ ],
+ "misconception": {
+  "wrong": "If the amount of a substance in the body is steady, the body is not using or making it.",
+  "right": "A steady amount can hide a fast turnover. Your blood glucose is steady although all of it is replaced many times a day."
+ },
+ "check": [
+  "hph-mass-balance-1",
+  "hph-mass-balance-2",
+  "hph-mass-balance-3",
+  "hph-mass-balance-4",
+  "hph-mass-balance-9",
+  "hph-mass-balance-10",
+  "hph-mass-balance-11",
+  "hph-mass-balance-16"
+ ],
+ "summary": "What is gained minus what is lost is the change in the amount. When the two are equal, the amount is steady, although molecules come and go. Mass flow, concentration times flow, shows what an organ takes up or adds. If loss grows with the amount, the system settles at the point where loss equals gain."
+}

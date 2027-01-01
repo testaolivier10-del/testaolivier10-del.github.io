@@ -1,0 +1,778 @@
+{
+ "stimuli": {
+  "regression-slope-inference-s1": {
+   "kind": "quantitative",
+   "title": "Snails on a warm plate",
+   "text": "Five land snails crawl over a glass plate, each at another temperature that was given by lot. The least-squares line is: speed = 0.40 + 0.10 × temperature.",
+   "invented": true,
+   "table": {
+    "caption": "Crawling speed of five snails; squared residuals add up to 0.060, squared deviations of temperature to 160 (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "10",
+     "14",
+     "18",
+     "22",
+     "26"
+    ],
+    "rows": [
+     [
+      "Speed (mm/s)",
+      "1.4",
+      "1.9",
+      "2.0",
+      "2.7",
+      "3.0"
+     ]
+    ]
+   }
+  },
+  "regression-slope-inference-s2": {
+   "kind": "quantitative",
+   "title": "Boats and the songs of whales",
+   "text": "Researchers record the songs of 32 different humpback whales and the noise of boats at the same time.",
+   "invented": true,
+   "table": {
+    "caption": "Regression output; response: song length in minutes (invented data for practice)",
+    "cols": [
+     "Term",
+     "Estimate",
+     "Standard error"
+    ],
+    "rows": [
+     [
+      "Intercept",
+      "25.1",
+      "3.9"
+     ],
+     [
+      "Noise (per 10 dB)",
+      "−3.40",
+      "1.25"
+     ]
+    ]
+   }
+  },
+  "regression-slope-inference-s3": {
+   "kind": "quantitative",
+   "title": "Seagrass and depth",
+   "text": "Divers count seagrass shoots in 20 plots at different depths.",
+   "invented": true,
+   "table": {
+    "caption": "ANOVA table for the regression of shoots on depth (invented data for practice)",
+    "cols": [
+     "Source",
+     "Sum of squares",
+     "Degrees of freedom",
+     "Mean square"
+    ],
+    "rows": [
+     [
+      "Regression",
+      "84",
+      "1",
+      "84"
+     ],
+     [
+      "Residual",
+      "216",
+      "18",
+      "?"
+     ],
+     [
+      "Total",
+      "300",
+      "19",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-regression-slope-inference-1",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the residual standard deviation <i>s</i>.",
+   "stimulus": "regression-slope-inference-s1",
+   "why": {
+    "correct": "$s = \\sqrt{\\frac{0.060}{5 - 2}} = \\sqrt{0.020} = 0.14$ mm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "regress",
+     "args": [
+      [
+       10,
+       14,
+       18,
+       22,
+       26
+      ],
+      [
+       1.4,
+       1.9,
+       2.0,
+       2.7,
+       3.0
+      ]
+     ],
+     "pick": "s"
+    },
+    "prob": false,
+    "unit": "mm/s",
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.06,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "Divide by <i>n</i> − 2, since the line used two estimates."
+     },
+     {
+      "value": 0.02,
+      "why": "That is the variance of the residuals. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-2",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use <i>s</i> = 0.1414. Write the setup for the standard error of the slope, then give its value to at least three decimals.",
+   "stimulus": "regression-slope-inference-s1",
+   "why": {
+    "correct": "$SE_b = \\frac{s}{\\sqrt{\\sum (x - \\bar{x})^2}} = \\frac{0.1414}{12.65} = 0.011$ mm/s per °C."
+   },
+   "setup": {
+    "answer": "0.1414 / sqrt(160)",
+    "mistakes": [
+     {
+      "expr": "0.1414 / sqrt(5)",
+      "why": "Divide by the root of the squared deviations of <i>x</i>, not of <i>n</i>."
+     },
+     {
+      "expr": "0.1414 / sqrt(160 / 3)",
+      "why": "The 3 degrees of freedom are already inside <i>s</i>. Do not divide by them again."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "regress",
+      "args": [
+       [
+        10,
+        14,
+        18,
+        22,
+        26
+       ],
+       [
+        1.4,
+        1.9,
+        2.0,
+        2.7,
+        3.0
+       ]
+      ],
+      "pick": "seb"
+     },
+     "prob": false,
+     "tol": 0.0004
+    }
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-3",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the test statistic for the null hypothesis that the population slope is 0.",
+   "stimulus": "regression-slope-inference-s1",
+   "why": {
+    "correct": "$t = \\frac{b}{SE_b} = \\frac{0.10}{0.01118} = 8.9$ with 3 degrees of freedom, and p = 0.003."
+   },
+   "numeric": {
+    "from": {
+     "fn": "regress",
+     "args": [
+      [
+       10,
+       14,
+       18,
+       22,
+       26
+      ],
+      [
+       1.4,
+       1.9,
+       2.0,
+       2.7,
+       3.0
+      ]
+     ],
+     "pick": "t"
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.1,
+        0.1414
+       ]
+      },
+      "why": "Divide by the standard error of the slope, not by <i>s</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-4",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion fits at α = 0.05?",
+   "stimulus": "regression-slope-inference-s1",
+   "options": [
+    "Each snail crawls 0.10 mm/s faster for each degree",
+    "Mean speed rises with warmth, from 10 to 26 °C",
+    "There is a 0.3% chance that temperature has no effect",
+    "Warmth has no effect, since 0.10 is close to 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Name the direction, the range of <i>x</i> and what the design allows.",
+    "options": [
+     "The slope describes the mean. Each snail was measured at one temperature.",
+     "Right: p is small, and lots decided the temperature, so warmth is a fair cause.",
+     "p is worked out as if there were no effect. It is not the chance of that.",
+     "Compare the slope with its standard error, not with your feeling for small numbers."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-5",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find <i>t</i> for the slope.",
+   "stimulus": "regression-slope-inference-s2",
+   "why": {
+    "correct": "$t = \\frac{-3.40}{1.25} = -2.72$. With 30 degrees of freedom p = 0.011."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -3.4,
+      1.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.72,
+      "why": "Keep the sign: the slope is negative."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25.1,
+        3.9
+       ]
+      },
+      "why": "That tests the intercept, which is rarely of interest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-6",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 30 degrees of freedom the <i>t</i> multiplier for 95% is 2.042. Write the setup for the lower end of the confidence interval for the slope, then give its value.",
+   "stimulus": "regression-slope-inference-s2",
+   "why": {
+    "correct": "$-3.40 - 2.042 \\times 1.25 = -3.40 - 2.55 = -5.95$. The upper end is −0.85."
+   },
+   "setup": {
+    "answer": "-3.40 - 2.042 * 1.25",
+    "mistakes": [
+     {
+      "expr": "-3.40 - 1.25",
+      "why": "Multiply the standard error by 2.042 first."
+     },
+     {
+      "expr": "-3.40 - 2.042 * 1.25 / sqrt(32)",
+      "why": "1.25 is a standard error already. Do not divide by √<i>n</i> again."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       -3.4,
+       {
+        "fn": "mul",
+        "args": [
+         2.042,
+         1.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-7",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the interval from −5.95 to −0.85 say?",
+   "stimulus": "regression-slope-inference-s2",
+   "options": [
+    "95% of the whales sing between 0.85 and 5.95 minutes less in noise",
+    "Songs last between 0.85 and 5.95 minutes",
+    "Boat noise is proven to shorten the songs by 3.4 minutes",
+    "Per 10 dB, the mean falls by 0.85 to 5.95 minutes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "0 is not inside, which agrees with p = 0.011.",
+    "options": [
+     "The interval is about the slope of the mean, not about single whales.",
+     "It is a change per 10 dB, not a length.",
+     "The noise was not assigned, and 3.4 is just the estimate.",
+     "Right: these slopes are plausible for the population."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-8",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the F statistic for the regression.",
+   "stimulus": "regression-slope-inference-s3",
+   "why": {
+    "correct": "The residual mean square is $\\frac{216}{18} = 12$. So $F = \\frac{84}{12} = 7.0$ with 1 and 18 degrees of freedom, and p = 0.016."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      {
+       "fn": "div",
+       "args": [
+        216,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        216
+       ]
+      },
+      "why": "Divide by the mean square, 216 ÷ 18."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        {
+         "fn": "div",
+         "args": [
+          300,
+          19
+         ]
+        }
+       ]
+      },
+      "why": "Use the residual row, not the total row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-9",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The slope is negative. What is <i>t</i> for the slope?",
+   "stimulus": "regression-slope-inference-s3",
+   "why": {
+    "correct": "With one explanatory variable, $F = t^2$. So $t = -\\sqrt{7.0} = -2.65$. Its two-sided p-value is the same 0.016."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      {
+       "fn": "sqrt",
+       "args": [
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        7
+       ]
+      },
+      "why": "The size is right. The slope is negative, so <i>t</i> is too."
+     },
+     {
+      "value": -7,
+      "why": "F is the square of <i>t</i>. Take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-10",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the residual standard deviation, in shoots?",
+   "stimulus": "regression-slope-inference-s3",
+   "why": {
+    "correct": "It is the root of the residual mean square: $\\sqrt{12} = 3.5$ shoots. Counts typically lie about 3.5 shoots from the line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the variance around the line. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        216
+       ]
+      },
+      "why": "Divide 216 by its 18 degrees of freedom first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-11",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the null hypothesis β = 0 mean in words?",
+   "options": [
+    "The mean of <i>y</i> does not change with <i>x</i>",
+    "The mean of <i>y</i> is 0 at each value of <i>x</i>",
+    "The points of the sample lie on a flat line",
+    "<i>x</i> and <i>y</i> have the same mean"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the line is flat, knowing <i>x</i> does not help you to predict <i>y</i>.",
+    "options": [
+     "Right: a flat population line.",
+     "That would need an intercept of 0 as well.",
+     "The hypothesis is about the population, not about the sample.",
+     "Two variables with different units cannot be compared like that."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-12",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A paper on parrots reports a slope of 4.2 words per month and <i>t</i> = 3.0, but no standard error. What is the standard error of the slope?",
+   "why": {
+    "correct": "$t = \\frac{b}{SE_b}$, so $SE_b = \\frac{4.2}{3.0} = 1.4$ words per month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4.2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 12.6,
+      "why": "Divide the slope by <i>t</i>. A standard error three times the slope would give a <i>t</i> of one third."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4.2
+       ]
+      },
+      "why": "Turn the fraction around: slope divided by <i>t</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-13",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want a smaller standard error of the slope. Which changes help? Select all that apply.",
+   "options": [
+    "Spread the values of <i>x</i> over a wider range",
+    "Measure more units",
+    "Measure units with <i>x</i> as close to its mean as possible",
+    "Report <i>x</i> in smaller units, such as mm in place of cm"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "$SE_b = \\frac{s}{\\sqrt{\\sum (x - \\bar{x})^2}}$: less scatter, more units and more spread in <i>x</i> all help.",
+    "options": [
+     "Right: the bottom of the formula grows.",
+     "Right: more terms in the sum, so the bottom grows.",
+     "Then the bottom shrinks, and the slope becomes very uncertain.",
+     "The slope and its standard error change by the same factor. Nothing is gained."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-14",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the same 25 pairs, one student tests the slope and another tests the correlation. How do their p-values compare?",
+   "options": [
+    "The test for the slope gives a smaller p-value",
+    "They agree if <i>x</i> and <i>y</i> have the same units",
+    "They are equal, since both tests give the same <i>t</i>",
+    "They differ, since a slope has units and <i>r</i> does not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With one explanatory variable the two tests are the same test.",
+    "options": [
+     "Neither one has an advantage.",
+     "Units play no role for <i>t</i>.",
+     "Right: a flat line and a correlation of 0 are the same claim.",
+     "The units cancel when you divide by the standard error."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-15",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new blood test should give the same values as the old one, so the slope of new against old should be 1. For 40 patients the slope is 0.80 with a standard error of 0.10. Find <i>t</i> for the null hypothesis β = 1.",
+   "why": {
+    "correct": "$t = \\frac{0.80 - 1}{0.10} = -2.0$. The null value goes into the top. With 38 degrees of freedom p = 0.053."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.8,
+        1
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That tests a slope of 0. Everyone knows that the two tests are related. The question is about 1."
+     },
+     {
+      "value": -0.2,
+      "why": "Divide the distance by the standard error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-16",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student regresses leaf length on light for 60 leaves: 10 leaves from each of 6 plants, one light level per plant. What is the main problem?",
+   "options": [
+    "60 leaves are too few to fit a line",
+    "Leaves of one plant are not independent units",
+    "Light should be the response variable",
+    "The six light levels are not spread like a normal curve"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Average the leaves of each plant, or use a method for nested data.",
+    "options": [
+     "60 independent units would be plenty.",
+     "Right: light was given to 6 plants, so the standard error comes out too small.",
+     "Light is what was set, so it belongs on the <i>x</i>-axis.",
+     "Nothing is assumed about the shape of <i>x</i>."
+    ]
+   }
+  },
+  {
+   "id": "bst-regression-slope-inference-17",
+   "unit": "linear-regression",
+   "topic": "regression-slope-inference",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 24 reefs, the slope of coral species on depth (m) is 0.031 with p = 0.099 and a 95% interval from −0.006 to 0.068. Complete the report at α = 0.05.",
+   "why": {
+    "correct": "The interval tells more than the decision: it lists the slopes that fit the data."
+   },
+   "specific": {
+    "frame": "We ___ the null hypothesis. The data ___ a linear change with depth. A slope of 0.05 is ___.",
+    "slots": {
+     "a": {
+      "label": "Decision",
+      "options": [
+       "fail to reject",
+       "reject",
+       "accept"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.099 is above 0.05.",
+       "2": "A test never shows that the null hypothesis is true."
+      }
+     },
+     "b": {
+      "label": "Evidence",
+      "options": [
+       "do not clearly show",
+       "rule out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval holds several slopes other than 0."
+      }
+     },
+     "c": {
+      "label": "A slope of 0.05",
+      "options": [
+       "still plausible",
+       "impossible"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "0.05 lies inside the interval."
+      }
+     }
+    },
+    "model": "We fail to reject the null hypothesis. The data do not clearly show a linear change with depth. A slope of 0.05 is still plausible."
+   }
+  }
+ ]
+}

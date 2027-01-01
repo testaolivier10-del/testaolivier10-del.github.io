@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "acute-inflammation-s1": {
+   "kind": "quantitative",
+   "title": "Ten days in a sprained and scraped ankle",
+   "text": "The skin over one ankle is followed after an injury. Blood flow is given as a percentage of that in the other ankle, and cells are counted in fluid from the site.",
+   "invented": true,
+   "table": {
+    "caption": "Course of the inflammation (invented data for practice)",
+    "cols": [
+     "Time",
+     "Blood flow (%)",
+     "Extra fluid (mL)",
+     "Neutrophils (thousands per µL)",
+     "Macrophages (thousands per µL)"
+    ],
+    "rows": [
+     [
+      "10 minutes",
+      "310",
+      "3",
+      "0.1",
+      "1"
+     ],
+     [
+      "8 hours",
+      "270",
+      "14",
+      "45",
+      "3"
+     ],
+     [
+      "1 day",
+      "210",
+      "16",
+      "60",
+      "15"
+     ],
+     [
+      "3 days",
+      "130",
+      "7",
+      "6",
+      "48"
+     ],
+     [
+      "10 days",
+      "102",
+      "0.4",
+      "0.1",
+      "2"
+     ]
+    ]
+   }
+  },
+  "acute-inflammation-s2": {
+   "kind": "quantitative",
+   "title": "Leak and drain",
+   "text": "In a patch of skin, fluid leaks from small vessels and lymph vessels carry it off. The protein in the fluid is compared with that in blood plasma, 70 g/L.",
+   "invented": true,
+   "table": {
+    "caption": "Fluid in three patches of skin (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Leak (mL per hour)",
+     "Drained (mL per hour)",
+     "Protein in the fluid (g/L)"
+    ],
+    "rows": [
+     [
+      "Healthy skin",
+      "0.20",
+      "0.20",
+      "15"
+     ],
+     [
+      "Inflamed skin",
+      "1.70",
+      "0.90",
+      "49"
+     ],
+     [
+      "Skin of a swollen leg, weak heart",
+      "0.70",
+      "0.45",
+      "12"
+     ]
+    ]
+   }
+  },
+  "acute-inflammation-s3": {
+   "kind": "quantitative",
+   "title": "Two drugs, two effects",
+   "text": "Volunteers get a small standard skin injury. Some take ibuprofen, which blocks cyclooxygenase. Others take a glucocorticoid, a steroid that turns down NF-κB and blocks the release of the lipid that both kinds of signal are made from.",
+   "invented": true,
+   "table": {
+    "caption": "Values in the injured skin (% of no treatment) (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Prostaglandin E2",
+     "Leukotriene B4",
+     "Neutrophils after 8 hours"
+    ],
+    "rows": [
+     [
+      "none",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "ibuprofen",
+      "15",
+      "108",
+      "90"
+     ],
+     [
+      "glucocorticoid",
+      "25",
+      "30",
+      "35"
+     ]
+    ]
+   }
+  },
+  "acute-inflammation-s4": {
+   "kind": "quantitative",
+   "title": "Clearing the battlefield",
+   "text": "In mouse strain E, macrophages lack a receptor that grips dying cells. Both strains get the same harmless, short irritation of the belly lining.",
+   "invented": true,
+   "table": {
+    "caption": "Four days after a short irritation (invented data for practice)",
+    "cols": [
+     "Day 4",
+     "Usual mice",
+     "Strain E"
+    ],
+    "rows": [
+     [
+      "Dead neutrophils left (thousands)",
+      "20",
+      "340"
+     ],
+     [
+      "Macrophages (thousands)",
+      "900",
+      "880"
+     ],
+     [
+      "TNF (pg/mL)",
+      "15",
+      "160"
+     ],
+     [
+      "IL-10 (pg/mL)",
+      "210",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-acute-inflammation-1",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which change makes inflamed skin red and warm?",
+   "options": [
+    "Neutrophils burn sugar and heat the skin",
+    "Bacteria release a red pigment",
+    "Fluid collects between the cells",
+    "Small vessels widen and carry more blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Redness and heat come from blood flow. Swelling comes from leaks.",
+    "options": [
+     "Their heat is tiny, and redness starts before they arrive.",
+     "The signs appear in a sterile sprain too.",
+     "That explains the swelling, not the color.",
+     "Right: more warm blood close to the surface gives both signs."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-2",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After 10 minutes the ankle is red and swelling, with hardly any neutrophils. What is behind these signs?",
+   "stimulus": "acute-inflammation-s1",
+   "options": [
+    "Lymphocytes released antibodies",
+    "Mast cells released histamine",
+    "Macrophages from the blood arrived",
+    "Neutrophils released their enzymes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The vessels answer first and the cells follow.",
+    "options": [
+     "A first adaptive response takes days.",
+     "Right: histamine is stored and acts on vessels within minutes.",
+     "They rise after a day or more.",
+     "Hardly any have arrived."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-3",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many macrophages are there for each neutrophil after 3 days?",
+   "stimulus": "acute-inflammation-s1",
+   "why": {
+    "correct": "$\\frac{48}{6} = 8$. After 8 hours there were 15 neutrophils for each macrophage."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45,
+        3
+       ]
+      },
+      "why": "That is neutrophils for each macrophage after 8 hours. Use the row for 3 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-4",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the change from neutrophils to macrophages mean?",
+   "stimulus": "acute-inflammation-s1",
+   "options": [
+    "Neutrophils turn into macrophages after a day",
+    "Macrophages leave the bone marrow ready-made",
+    "Attack gives way to cleaning and repair",
+    "The injury has become chronic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "First neutrophils, then monocytes: this order is the same in most injuries.",
+    "options": [
+     "Monocytes become macrophages. Neutrophils die.",
+     "Monocytes leave the marrow and mature in the tissue.",
+     "Right: macrophages eat the dead neutrophils and help the tissue to grow back.",
+     "Everything is close to normal by day 10."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-5",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a second person the row for 10 days reads: flow 180%, fluid 9 mL, neutrophils 2, macrophages 40. What is the best reading?",
+   "stimulus": "acute-inflammation-s1",
+   "options": [
+    "The inflammation has not ended",
+    "The ankle has had no injury",
+    "The inflammation has not started",
+    "The ankle has healed with a scar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what keeps it going: a splinter, a microbe, or more strain.",
+    "options": [
+     "Right: flow, fluid and cells are still raised after ten days.",
+     "An uninjured ankle has a flow of 100% and no extra fluid.",
+     "It is well under way, with many macrophages.",
+     "Healed tissue does not hold extra fluid and many macrophages."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-6",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much extra fluid collects in the inflamed skin in 5 hours?",
+   "stimulus": "acute-inflammation-s2",
+   "why": {
+    "correct": "$(1.70 - 0.90) \\times 5 = 4.0$ mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.7,
+        0.9
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.7,
+        5
+       ]
+      },
+      "why": "You left out what the lymph vessels carry off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-7",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the protein level in the inflamed fluid as a percentage of that in plasma. Then give the number.",
+   "stimulus": "acute-inflammation-s2",
+   "why": {
+    "correct": "$\\frac{49}{70} \\times 100 = 70\\%$. In healthy skin it is about 21%."
+   },
+   "setup": {
+    "answer": "49 / 70 * 100",
+    "mistakes": [
+     {
+      "expr": "70 / 49 * 100",
+      "why": "That is upside down. The fluid goes on top and plasma below."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       49,
+       70
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-8",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How do you know that the walls leak protein in the inflamed skin but not in the swollen leg?",
+   "stimulus": "acute-inflammation-s2",
+   "options": [
+    "The leg drains less fluid than the inflamed skin does",
+    "The leg has the same protein level as plasma does",
+    "The leg leaks less fluid than the inflamed skin does",
+    "The leg holds extra fluid that is poor in protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Doctors use this. Fluid rich in protein points to inflammation, fluid poor in protein to pressure.",
+    "options": [
+     "Drainage depends on the lymph vessels, not on the vessel wall.",
+     "It has 12 g/L, far below 70.",
+     "That is true but does not tell you what kind of leak it is.",
+     "Right: raised pressure pushes water out through a tight wall. Leaky walls let proteins out as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-9",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What good does this leak do in an infected tissue?",
+   "stimulus": "acute-inflammation-s2",
+   "options": [
+    "It washes the neutrophils back into the blood",
+    "It brings antibodies and other defense proteins",
+    "It keeps antigen away from the lymph nodes",
+    "It cools the tissue and slows the microbes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Swelling is the price of a delivery.",
+    "options": [
+     "Fluid moves out of the vessel here, and so do the cells.",
+     "Right: large plasma proteins get to where the microbes are.",
+     "More lymph flows, so more antigen reaches the nodes.",
+     "Inflamed tissue is warmer."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-10",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does ibuprofen leave leukotriene B4 unchanged?",
+   "stimulus": "acute-inflammation-s3",
+   "options": [
+    "It is made from prostaglandin E2 in a later step",
+    "It is stored in granules and needs no enzyme",
+    "It is made by bacteria and not by human cells",
+    "Another enzyme makes it from the same lipid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One raw material, two branches. A drug can close one and leave the other open.",
+    "options": [
+     "Then it would fall when prostaglandin E2 falls.",
+     "Histamine is stored. Leukotrienes are made when needed.",
+     "No bacteria are part of this test, and human leukocytes make it.",
+     "Right: cyclooxygenase leads to prostaglandins, and lipoxygenase to leukotrienes."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-11",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effect of ibuprofen do you expect in these volunteers?",
+   "stimulus": "acute-inflammation-s3",
+   "options": [
+    "More pain, since leukotriene B4 is unchanged",
+    "Less pain, because the nerves have been cut",
+    "Less pain, with nearly as many neutrophils",
+    "The same pain, with far fewer neutrophils"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It eases the signs and leaves most of the defense in place.",
+    "options": [
+     "Prostaglandin E2 fell by 85%, and it is the one that raises pain.",
+     "The drug blocks an enzyme. Nerves are untouched.",
+     "Right: prostaglandins make pain nerves more sensitive, and the call for neutrophils goes on.",
+     "Neutrophils are at 90%, and pain falls with prostaglandins."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-12",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do long courses of a glucocorticoid raise the risk of infection more?",
+   "stimulus": "acute-inflammation-s3",
+   "options": [
+    "It raises the level of leukotriene B4",
+    "It blocks cyclooxygenase better than ibuprofen does",
+    "It adds bacteria to the injured skin",
+    "It cuts the number of neutrophils that arrive"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The nearer the drug acts to the start of the pathway, the more it turns off.",
+    "options": [
+     "It lowers it to 30%.",
+     "Prostaglandin E2 is lower with ibuprofen.",
+     "Drugs of this kind contain no bacteria.",
+     "Right: 35% against 90%. It also lowers many cytokines."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-13",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more dead neutrophils are left in strain E?",
+   "stimulus": "acute-inflammation-s4",
+   "why": {
+    "correct": "$\\frac{340}{20} = 17$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      340,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        15
+       ]
+      },
+      "why": "That compares TNF. Use the row with dead neutrophils."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-14",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the comparison suggest about how inflammation ends?",
+   "stimulus": "acute-inflammation-s4",
+   "options": [
+    "Dead neutrophils calm the tissue and should be left there",
+    "Eating dying cells switches macrophages to calming signals",
+    "Inflammation ends as soon as the irritant is gone",
+    "Inflammation ends when macrophages leave the tissue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Neutrophils that are not cleared burst and spill their contents, which feeds the fire.",
+    "options": [
+     "Strain E has the most of them and also the most TNF.",
+     "Right: where they cannot do this, IL-10 stays low and TNF stays high.",
+     "It was gone in both strains, and strain E is still inflamed.",
+     "Both strains have about the same number of macrophages."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-15",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the likely result in strain E over the following weeks?",
+   "stimulus": "acute-inflammation-s4",
+   "options": [
+    "A risk of chronic inflammation and scars",
+    "Immunity to the irritant",
+    "Complete loss of the macrophages",
+    "Faster healing, thanks to the high TNF"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ending is an active program. It can fail like any other.",
+    "options": [
+     "Right: inflammation that is not wound down goes on harming the tissue.",
+     "No antigen is described, and memory is another matter.",
+     "Nothing in the table points that way.",
+     "TNF calls more leukocytes. Repair needs calm."
+    ]
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-16",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the first minutes.",
+   "why": {
+    "correct": "Two effects on the vessel, four signs on the skin."
+   },
+   "specific": {
+    "frame": "Histamine makes the vessels ___, so the skin turns red. It also opens gaps in the vessel wall, so the tissue ___.",
+    "slots": {
+     "a": {
+      "label": "Vessels",
+      "options": [
+       "wider",
+       "narrower",
+       "longer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Narrow vessels carry less blood, and the skin turns pale.",
+       "2": "Length does not change within minutes."
+      }
+     },
+     "b": {
+      "label": "Tissue",
+      "options": [
+       "swells",
+       "dries out",
+       "cools down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fluid moves out of the vessel and into the tissue.",
+       "2": "More warm blood arrives, so it gets warmer."
+      }
+     }
+    },
+    "model": "Histamine makes the vessels wider, so the skin turns red. It also opens gaps in the vessel wall, so the tissue swells."
+   }
+  },
+  {
+   "id": "imm-acute-inflammation-17",
+   "unit": "cytokines-inflammation",
+   "topic": "acute-inflammation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings point to chronic rather than acute inflammation? Select all that apply.",
+   "options": [
+    "Macrophages and lymphocytes for months",
+    "Histamine released within minutes",
+    "Scar tissue next to active damage",
+    "Neutrophils in large numbers within hours"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Time, cell types and scars tell the two apart.",
+    "options": [
+     "These cells dominate when inflammation lasts.",
+     "That is the start of an acute response.",
+     "Damage and repair run side by side.",
+     "That is typical of acute inflammation."
+    ]
+   }
+  }
+ ]
+}

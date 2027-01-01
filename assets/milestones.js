@@ -110,6 +110,16 @@
     blurb: 'Both semesters of algebra based college physics in one course, each topic taught from scratch before it is used: Part 1 from motion to heat, Part 2 from charge to nuclei.' };
   COURSES.evolution = { name: 'Evolution', home: '/evolution/', dash: '/evolution/dashboard.html', path: '/assets/path/evolution.json',
     blurb: 'A full college evolution course, each topic taught from scratch before it is used, from natural selection and trees to population genetics, speciation and the history of life.' };
+  COURSES.ecology = { name: 'Ecology', home: '/ecology/', dash: '/ecology/dashboard.html', path: '/assets/path/ecology.json',
+    blurb: 'A full college ecology course, each topic taught from scratch before it is used, from climate and single organisms to populations, communities, ecosystems and the whole planet.' };
+  COURSES.humanphysiology = { name: 'Human Physiology', home: '/humanphysiology/', dash: '/humanphysiology/dashboard.html', path: '/assets/path/humanphysiology.json',
+    blurb: 'A full college human physiology course, each topic taught from scratch before it is used: how every system works, why it is controlled the way it is, and the numbers behind it.' };
+  COURSES.biostatistics = { name: 'Biostatistics', home: '/biostatistics/', dash: '/biostatistics/dashboard.html', path: '/assets/path/biostatistics.json',
+    blurb: 'A full college biostatistics course, each topic taught from scratch with biology and health data, from the first graph to choosing the right test.' };
+  COURSES.immunology = { name: 'Immunology', home: '/immunology/', dash: '/immunology/dashboard.html', path: '/assets/path/immunology.json',
+    blurb: 'A full college immunology course, each topic taught from scratch before it is used, from the first minutes of an infection to memory, vaccines and what happens when immunity goes wrong.' };
+  COURSES.generalbiology = { name: 'General Biology', home: '/generalbiology/', dash: '/generalbiology/dashboard.html', path: '/assets/path/generalbiology.json',
+    blurb: 'Both semesters of college general biology in one course, each topic taught from scratch before it is used: Part 1 from molecules to genes, Part 2 from evolution to ecosystems.' };
   var PATHS = {};
 
   function esc(s){

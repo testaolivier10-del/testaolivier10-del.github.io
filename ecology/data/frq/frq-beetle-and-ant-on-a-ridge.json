@@ -1,0 +1,238 @@
+{
+ "id": "frq-beetle-and-ant-on-a-ridge",
+ "type": "problem",
+ "points": 10,
+ "title": "A beetle, an ant and a warming ridge",
+ "units": [
+  "global-change"
+ ],
+ "topics": [
+  "species-climate-responses",
+  "greenhouse-climate-change",
+  "invasive-species-ecology"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two surveys of one ridge",
+  "invented": true,
+  "text": "A ground beetle without wings lives in the upper part of a forested ridge. The summit is at 1,900 m. An ant that came with garden soil is now common in the valley. In 1995 and again in 2025 a team walked the same path with the same traps. Over these 30 years the average temperature on the ridge rose by 0.90 °C. The air there is 6.0 °C cooler for each 1,000 m of height.",
+  "table": {
+   "caption": "Limits of two insects on a ridge (invented data for practice)",
+   "cols": [
+    "Limit",
+    "1995 (m)",
+    "2025 (m)"
+   ],
+   "rows": [
+    [
+     "Beetle, lower limit",
+     "1,400",
+     "1,600"
+    ],
+    [
+     "Beetle, upper limit",
+     "1,900",
+     "1,900"
+    ],
+    [
+     "Ant, upper limit",
+     "700",
+     "1,580"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How far uphill did the climate move in the 30 years, in m? Compare this with the shift of the beetle's lower limit. (The distance is checked here.)",
+   "rubric": [
+    {
+     "point": "0.90/6.0 × 1,000 = 150 m.",
+     "accept": [
+      "150 m"
+     ]
+    },
+    {
+     "point": "The lower limit moved 200 m, which is 50 m more than the climate.",
+     "accept": [
+      "the beetle moved further than expected",
+      "200 m against 150 m"
+     ]
+    }
+   ],
+   "sample": "The climate moved 0.90/6.0 × 1,000 = 150 m uphill. The lower limit of the beetle moved from 1,400 to 1,600 m, which is 200 m. That is 50 m more than warming alone would suggest.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.9,
+         6
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 2,
+     "mistakes": [
+      {
+       "value": 5.4,
+       "why": "You multiplied. Divide the warming by the drop per 1,000 m."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent did the height range of the beetle shrink? Why did its upper limit not move? (The percent is checked here.)",
+   "rubric": [
+    {
+     "point": "From 500 m to 300 m, a loss of 40%.",
+     "accept": [
+      "40%"
+     ]
+    },
+    {
+     "point": "It already reached the summit in 1995, so there is no higher ground to move to.",
+     "accept": [
+      "the top of the mountain",
+      "nowhere to go"
+     ]
+    }
+   ],
+   "sample": "The range was 1,900 − 1,400 = 500 m and is now 300 m, so it lost 200/500 = 40%. The beetle lived up to the summit already. Above it there is no more mountain.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       200,
+       500
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 60,
+       "why": "That is the share that is left."
+      },
+      {
+       "value": 66.7,
+       "why": "Divide by the range at the start, 500 m."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The lower limit of the beetle now lies just above the upper limit of the ant. Explain how the ant could be a cause of the shift. Then give one reason why the match of the two limits is not proof.",
+   "rubric": [
+    {
+     "point": "The ant may eat the beetle or its larvae, or take its food, and so push it out where both could live.",
+     "accept": [
+      "predation",
+      "competition",
+      "interference"
+     ]
+    },
+    {
+     "point": "A match in space is a correlation: both insects may respond to warmth on their own, and the ant may simply follow the climate.",
+     "accept": [
+      "both limits could depend on temperature",
+      "correlation is not cause",
+      "another factor could set both limits"
+     ]
+    }
+   ],
+   "sample": "The ant may kill larvae or take the prey of the beetle, so that the beetle is lost wherever the ant arrives. But both limits could also follow temperature independently. Then they would lie close together by coincidence."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "If the lower limit goes on rising at the same average rate, in how many years after 2025 does it reach the summit? State one assumption behind this number.",
+   "rubric": [
+    {
+     "point": "200/30 = 6.7 m per year, and 300/6.7 = 45 years.",
+     "accept": [
+      "45 years",
+      "about 2070"
+     ]
+    },
+    {
+     "point": "One assumption, for example: the warming goes on at the same rate, the beetle does not adapt, or the ant does not speed up or stop.",
+     "accept": [
+      "constant rate",
+      "no adaptation"
+     ]
+    }
+   ],
+   "sample": "The limit rises by 200/30 = 6.7 m per year. The remaining 300 m take 300/6.7 = 45 years, so about 2070. This assumes that warming and the spread of the ant go on as before, and that the beetle does not adapt.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       300,
+       {
+        "fn": "div",
+        "args": [
+         200,
+         30
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "value": 60,
+       "why": "You divided the 300 m by 5 m per year, the pace of the climate. Use the pace of the beetle's limit."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Describe a field experiment that could separate the effect of the ant from the effect of warmth.",
+   "rubric": [
+    {
+     "point": "Plots at one height, around the present limit, from which ants are kept out or removed, and control plots with ants.",
+     "accept": [
+      "ant exclosures and controls",
+      "remove the ant in some plots"
+     ]
+    },
+    {
+     "point": "Several plots of each kind, chosen by lot, and the survival or number of beetles compared. If beetles do well in warm plots without ants, the ant is the cause.",
+     "accept": [
+      "replicates and random assignment",
+      "measure beetle survival in both"
+     ]
+    }
+   ],
+   "sample": "Mark twenty plots at about 1,550 m, where the ant lives and the beetle no longer does. Pick ten by lot and keep ants out with barriers and baits. Place the same number of beetles in each plot and count the survivors after a season. The plots are equally warm, so a difference shows the effect of the ant. If the beetles also fail without ants, warmth or another factor is at work."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "roc-likelihood-ratios",
+ "hook": "A lab sells a blood marker with the words \"sensitivity 98%!\" A rival sells another one with \"specificity 98%!\" Each picked the cutoff that made its test look best. How do you compare the tests themselves?",
+ "prereq": [
+  {
+   "q": "What happens to sensitivity and specificity when the cutoff is raised, if high values mean disease?",
+   "options": [
+    "Sensitivity falls and specificity rises",
+    "Both rise",
+    "Sensitivity rises and specificity falls"
+   ],
+   "correct": 0,
+   "why": "A stricter line misses more ill people and raises fewer false alarms.",
+   "review": "sensitivity-specificity"
+  },
+  {
+   "q": "A probability is 0.20. What are the odds?",
+   "options": [
+    "0.25",
+    "0.20",
+    "5"
+   ],
+   "correct": 0,
+   "why": "0.20/0.80 = 0.25.",
+   "review": "odds-odds-ratio"
+  }
+ ],
+ "figure": {
+  "figure": "roc-curve-five-cutoffs",
+  "caption": "Each point is one cutoff of the same score. A better test bends closer to the top left corner."
+ },
+ "chain": [
+  {
+   "cause": "You try each possible cutoff",
+   "effect": "each gives a sensitivity and a false positive rate"
+  },
+  {
+   "cause": "You plot these pairs",
+   "effect": "the points form the ROC curve"
+  },
+  {
+   "cause": "The two groups overlap less",
+   "effect": "the curve bends toward the top left corner, and its area grows"
+  },
+  {
+   "cause": "You pick one cutoff and see a result",
+   "effect": "the likelihood ratio tells you how far to move the odds"
+  }
+ ],
+ "ideas": [
+  "ROC curve: sensitivity up, 1 − specificity across, one point for each cutoff.",
+  "AUC = chance that a random ill person scores higher than a random healthy one. Useless: 0.5. Perfect: 1.",
+  "LR+ = sensitivity/(1 − specificity). LR− = (1 − sensitivity)/specificity.",
+  "Post-test odds = pretest odds × likelihood ratio."
+ ],
+ "misconception": {
+  "wrong": "An area under the curve of 0.85 means that 85% of patients are diagnosed correctly.",
+  "right": "It means that in 85% of random pairs, the ill person has the higher score. No cutoff has been chosen yet."
+ },
+ "check": [
+  "bst-roc-likelihood-ratios-1",
+  "bst-roc-likelihood-ratios-2",
+  "bst-roc-likelihood-ratios-3",
+  "bst-roc-likelihood-ratios-5",
+  "bst-roc-likelihood-ratios-9",
+  "bst-roc-likelihood-ratios-10",
+  "bst-roc-likelihood-ratios-11",
+  "bst-roc-likelihood-ratios-14"
+ ],
+ "summary": "A ROC curve shows what a test can do at each cutoff, and its area sums that up in one number between 0.5 and 1. For one cutoff, likelihood ratios say how much a result should move you. Turn the pretest probability into odds, multiply by the likelihood ratio and turn the result back into a probability."
+}

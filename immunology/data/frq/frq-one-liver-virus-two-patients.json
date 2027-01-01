@@ -1,0 +1,194 @@
+{
+ "id": "frq-one-liver-virus-two-patients",
+ "type": "problem",
+ "points": 9,
+ "title": "One liver virus, two patients",
+ "units": [
+  "infection-evolution"
+ ],
+ "topics": [
+  "antiviral-immunity",
+  "immune-evasion",
+  "intracellular-bacteria-immunity"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two people with the same virus",
+  "invented": true,
+  "text": "A virus grows in liver cells without killing them. Two adults are infected on the same day at the same workplace and are followed for a year. The liver damage marker is normal up to 40 units per liter. T cells that recognize viral peptides are counted as spots per million blood cells.",
+  "table": {
+   "caption": "Virus, liver damage and T cells over one year (invented data for practice)",
+   "cols": [
+    "Week",
+    "Virus in blood, patient A (copies/mL)",
+    "Liver marker, patient A (U/L)",
+    "Virus in blood, patient B (copies/mL)",
+    "Liver marker, patient B (U/L)",
+    "T cells against the virus, A / B (spots per million)"
+   ],
+   "rows": [
+    [
+     "4",
+     "900,000,000",
+     "34",
+     "850,000,000",
+     "30",
+     "5 / 4"
+    ],
+    [
+     "12",
+     "40,000,000",
+     "620",
+     "1,100,000,000",
+     "38",
+     "410 / 9"
+    ],
+    [
+     "24",
+     "3,000",
+     "90",
+     "1,400,000,000",
+     "41",
+     "280 / 11"
+    ],
+    [
+     "52",
+     "under 100",
+     "24",
+     "1,600,000,000",
+     "36",
+     "150 / 8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Patient A is far more ill in week 12 than patient B, who carries more than twenty times as much virus. Explain why, naming the cells that do the damage.",
+   "rubric": [
+    {
+     "point": "The virus does not kill the cells it grows in, so the virus itself causes little damage.",
+     "accept": [
+      "it is noncytopathic"
+     ]
+    },
+    {
+     "point": "Cytotoxic T cells kill infected liver cells to clear the virus, and that killing raises the marker: immunopathology.",
+     "accept": [
+      "CD8 T cells cause the damage"
+     ]
+    }
+   ],
+   "sample": "The virus grows without killing liver cells, so the amount of virus does not set the amount of damage. Patient A has a strong T cell answer, 410 spots per million, and her cytotoxic T cells kill infected liver cells, which releases the marker. The damage is immunopathology, caused by the response that is clearing the infection."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "By what factor is the liver marker of patient A in week 12 above the upper usual value of 40 U/L?",
+   "rubric": [
+    {
+     "point": "620 / 40 = 15.5 times.",
+     "accept": [
+      "15.5-fold"
+     ]
+    }
+   ],
+   "sample": "620 divided by 40 is 15.5, so the marker is 15.5 times the upper usual value.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       620,
+       40
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 580,
+       "why": "That is the amount above 40 U/L. A factor is one number divided by the other."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe what happened to each patient by week 52, using the words you would use for the state each one is now in.",
+   "rubric": [
+    {
+     "point": "Patient A cleared the virus: it is below the limit of detection and her T cells are now memory.",
+     "accept": [
+      "patient A has cleared it"
+     ]
+    },
+    {
+     "point": "Patient B has a chronic viral infection: virus is made all the time and the T cell answer stayed weak.",
+     "accept": [
+      "patient B is chronically infected"
+     ]
+    }
+   ],
+   "sample": "Patient A cleared the virus. By week 52 there are fewer than 100 copies per milliliter, her liver marker is normal, and the 150 spots per million are memory T cells. Patient B has a chronic viral infection: the virus is still being made after a year, her liver marker never rose, and her T cell answer never passed about 11 spots per million."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A drug is given to patient B that lowers the amount of virus by 99% without changing her T cells. Predict what happens to her liver marker, and explain the prediction.",
+   "rubric": [
+    {
+     "point": "The marker stays near normal, or falls slightly.",
+     "accept": [
+      "little change, still around 30 to 40 U/L"
+     ]
+    },
+    {
+     "point": "There was little killing to begin with, because her T cell answer is weak; fewer infected cells cannot lower damage that was never there.",
+     "accept": [
+      "the damage depends on the response, which is weak in her"
+     ]
+    }
+   ],
+   "sample": "Her liver marker stays near normal. It was never raised, because her T cells hardly answer the virus, and almost all of the damage in this infection comes from T cells killing infected cells. Lowering the number of infected cells removes targets, but there was very little killing going on."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Patient B is found to carry a strain with a gene that lowers MHC class I on infected liver cells. Say how that gene helps the virus and name one cell type that it makes the infected cell more open to.",
+   "rubric": [
+    {
+     "point": "Less class I means fewer viral peptides shown, so cytotoxic T cells find no target; NK cells are the cell type that notices missing self.",
+     "accept": [
+      "CD8 T cells cannot see it; NK cells can"
+     ]
+    }
+   ],
+   "sample": "With less class I on the surface, viral peptides are not shown and cytotoxic T cells cannot recognize the infected cell. The cost is that a cell with little class I gives NK cells no inhibitory signal, so NK cells kill it more readily."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "A vaccine made against this virus ten years ago works less well now. Name the change in the virus that would explain this, and say how you would measure it in the laboratory.",
+   "rubric": [
+    {
+     "point": "Antigenic drift: mutations in the surface protein. Measure it by testing serum raised against the old strain against the new one and comparing the titers.",
+     "accept": [
+      "drift, measured as a fall in titer"
+     ]
+    }
+   ],
+   "sample": "Antigenic drift. Mutations have built up in the surface protein that antibody binds. I would take serum raised against the old strain and test how far it can be diluted and still block the old and the new strain. A lower titer against the new strain measures the drift."
+  }
+ ]
+}

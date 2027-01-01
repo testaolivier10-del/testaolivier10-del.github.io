@@ -250,6 +250,56 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/generalbiology-spec.md).
+    generalbiology: [
+      { min: 1, title: 'Seed Planter' },
+      { min: 3, title: 'Slide Looker' },
+      { min: 6, title: 'Cell Explorer' },
+      { min: 10, title: 'Gene Reader' },
+      { min: 15, title: 'Species Sorter' },
+      { min: 20, title: 'Ecosystem Mapper' },
+      { min: 30, title: 'General Biology Legend' },
+    ],
+    // Provisional (docs/immunology-spec.md).
+    immunology: [
+      { min: 1, title: 'Barrier Guard' },
+      { min: 3, title: 'Antigen Spotter' },
+      { min: 6, title: 'Complement Caller' },
+      { min: 10, title: 'Antibody Builder' },
+      { min: 15, title: 'T Cell Trainer' },
+      { min: 20, title: 'Memory Keeper' },
+      { min: 30, title: 'Immunology Legend' },
+    ],
+    // Provisional (docs/biostatistics-spec.md).
+    biostatistics: [
+      { min: 1, title: 'Data Collector' },
+      { min: 3, title: 'Graph Reader' },
+      { min: 6, title: 'Sample Taker' },
+      { min: 10, title: 'Interval Builder' },
+      { min: 15, title: 'Test Picker' },
+      { min: 20, title: 'Model Fitter' },
+      { min: 30, title: 'Biostatistics Legend' },
+    ],
+    // Provisional (docs/humanphysiology-spec.md).
+    humanphysiology: [
+      { min: 1, title: 'Pulse Taker' },
+      { min: 3, title: 'Gradient Follower' },
+      { min: 6, title: 'Reflex Tester' },
+      { min: 10, title: 'Pressure Reader' },
+      { min: 15, title: 'Loop Tracer' },
+      { min: 20, title: 'System Integrator' },
+      { min: 30, title: 'Human Physiology Legend' },
+    ],
+    // Provisional (docs/ecology-spec.md).
+    ecology: [
+      { min: 1, title: 'Quadrat Counter' },
+      { min: 3, title: 'Track Finder' },
+      { min: 6, title: 'Population Modeler' },
+      { min: 10, title: 'Food Web Mapper' },
+      { min: 15, title: 'Community Reader' },
+      { min: 20, title: 'Landscape Thinker' },
+      { min: 30, title: 'Ecology Legend' },
+    ],
     // Provisional (docs/evolution-spec.md).
     evolution: [
       { min: 1, title: 'Fossil Finder' },
@@ -338,6 +388,11 @@
     { key: 'generalchemistry', rankLabel: 'General Chemistry rank' },
     { key: 'collegephysics', rankLabel: 'College Physics rank' },
     { key: 'evolution', rankLabel: 'Evolution rank' },
+    { key: 'generalbiology', rankLabel: 'General Biology rank' },
+    { key: 'biostatistics', rankLabel: 'Biostatistics rank' },
+    { key: 'humanphysiology', rankLabel: 'Human Physiology rank' },
+    { key: 'ecology', rankLabel: 'Ecology rank' },
+    { key: 'immunology', rankLabel: 'Immunology rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };

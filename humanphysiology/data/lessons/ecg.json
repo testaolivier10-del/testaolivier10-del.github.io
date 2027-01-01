@@ -1,0 +1,72 @@
+{
+ "topic": "ecg",
+ "hook": "Stick a few electrodes on the skin and you can watch a signal cross the heart, wait a tenth of a second at a gate, and then race through the ventricles. The ECG is that journey drawn as a line.",
+ "prereq": [
+  {
+   "q": "Why does the SA node normally set the pace for the whole heart?",
+   "options": [
+    "It drifts to threshold faster than other pacemaker cells",
+    "It is the only part of the heart that can fire",
+    "It gets a command from the brain for each beat"
+   ],
+   "correct": 0,
+   "why": "Other cells could take over, but at a slower rate.",
+   "review": "cardiac-action-potentials"
+  },
+  {
+   "q": "How does the signal pass from one heart muscle cell to the next?",
+   "options": [
+    "Ions flow through gap junctions",
+    "A transmitter crosses a synapse",
+    "Each cell is touched by its own nerve"
+   ],
+   "correct": 0,
+   "why": "Intercalated discs hold many gap junctions.",
+   "review": "cardiac-action-potentials"
+  }
+ ],
+ "figure": {
+  "figure": "ecg-one-beat",
+  "caption": "Read it from left to right: atria fire, a pause, ventricles fire, ventricles recover."
+ },
+ "chain": [
+  {
+   "cause": "The SA node fires",
+   "effect": "the atria depolarize, and the ECG shows a P wave"
+  },
+  {
+   "cause": "The AV node conducts slowly",
+   "effect": "the line is flat while the ventricles finish filling"
+  },
+  {
+   "cause": "Purkinje fibers carry the signal fast",
+   "effect": "both ventricles fire almost together, and the QRS complex is narrow"
+  },
+  {
+   "cause": "The ventricles repolarize",
+   "effect": "the ECG shows a T wave"
+  }
+ ],
+ "ideas": [
+  "Rate = 60 / (R to R time in seconds). With evenly spaced large squares, rate = 300 / squares.",
+  "<b>Long PR interval:</b> slow AV node. <b>Wide QRS:</b> slow route through the ventricles. <b>Long QT:</b> long action potentials.",
+  "<b>Upright</b> in a lead: the wave moves toward its positive electrode. Lead I + lead III = lead II.",
+  "P with no QRS: the signal was blocked. QRS with no P, and wide: the beat began in the ventricles.",
+  "A circling wave lives when one lap takes longer than the refractory period."
+ ],
+ "misconception": {
+  "wrong": "The ECG shows how strongly the heart is pumping.",
+  "right": "The ECG shows when and along which route the heart fires. A heart can have a neat ECG and still pump poorly."
+ },
+ "check": [
+  "hph-ecg-1",
+  "hph-ecg-2",
+  "hph-ecg-3",
+  "hph-ecg-4",
+  "hph-ecg-7",
+  "hph-ecg-8",
+  "hph-ecg-9",
+  "hph-ecg-16"
+ ],
+ "summary": "The signal starts in the SA node, crosses the atria (P wave), waits in the AV node, then runs down the bundle of His and the Purkinje fibers so that both ventricles fire together (QRS complex). Recovery gives the T wave. Read rate, P waves, PR interval, QRS width and QT interval in that order, and most common arrhythmias name themselves."
+}

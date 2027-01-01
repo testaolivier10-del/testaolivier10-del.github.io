@@ -1,0 +1,194 @@
+{
+ "id": "frq-oyster-hatchery-phages",
+ "type": "problem",
+ "points": 10,
+ "title": "Phages in an oyster hatchery",
+ "units": [
+  "viruses-prokaryotes"
+ ],
+ "topics": [
+  "virus-structure-cycles",
+  "gene-transfer-resistance",
+  "bacterial-cells"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Sick oyster larvae",
+  "text": "A hatchery raises oyster larvae in tanks. A bacterium kills most of them. The staff try an antibiotic and two phages, L and T, that infect this bacterium. Each tank starts with 1,000,000 of the bacteria per mL. On day 4, bacteria from the tanks with phage T carry phage DNA in their chromosome. Bacteria from the other tanks do not.",
+  "table": {
+   "caption": "Tanks with four treatments (invented data for practice)",
+   "cols": [
+    "Treatment",
+    "Bacteria per mL, day 1",
+    "Bacteria per mL, day 4",
+    "Larvae alive on day 4 (%)"
+   ],
+   "rows": [
+    [
+     "None",
+     "2,000,000",
+     "5,000,000",
+     "8"
+    ],
+    [
+     "Antibiotic",
+     "2,000",
+     "900,000",
+     "45"
+    ],
+    [
+     "Phage L",
+     "4,000",
+     "6,000",
+     "78"
+    ],
+    [
+     "Phage T",
+     "50,000",
+     "1,800,000",
+     "12"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which phage is temperate? Name the two cycles it can follow, and give the evidence from the tanks.",
+   "rubric": [
+    {
+     "point": "Phage T is temperate: it can follow the lytic and the lysogenic cycle.",
+     "accept": [
+      "T: lytic and lysogenic"
+     ]
+    },
+    {
+     "point": "Its DNA was found in the chromosome of living bacteria (a prophage).",
+     "accept": [
+      "phage DNA in the chromosome",
+      "many bacteria survived with the phage DNA"
+     ]
+    }
+   ],
+   "sample": "Phage T is temperate. It can burst cells in the lytic cycle or stay in them in the lysogenic cycle. The evidence is the phage DNA in the chromosome of living bacteria, a prophage. Phage L left no such cells."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the starting bacteria were gone after one day with the antibiotic? Show your work.",
+   "rubric": [
+    {
+     "point": "Finds the number that are gone: 1,000,000 − 2,000 = 998,000.",
+     "accept": [
+      "998,000"
+     ]
+    },
+    {
+     "point": "Divides by the start: 99.8%.",
+     "accept": [
+      "99.8%",
+      "0.998"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1{,}000{,}000 - 2{,}000}{1{,}000{,}000} = 0.998$, so 99.8% were gone.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1000000.0,
+         2000
+        ]
+       },
+       1000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 0.2,
+       "why": "That is the percent that is left. Subtract it from 100%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "With the antibiotic, the bacteria went from 2,000 to 900,000 per mL between day 1 and day 4. Explain this with natural selection.",
+   "rubric": [
+    {
+     "point": "Some bacteria already had a trait that let them survive the antibiotic (from a mutation or a gained gene).",
+     "accept": [
+      "a few were resistant from the start"
+     ]
+    },
+    {
+     "point": "The antibiotic killed the sensitive ones, so mostly resistant cells were left.",
+     "accept": [
+      "the drug removed the others"
+     ]
+    },
+    {
+     "point": "The resistant cells multiplied and passed on the trait.",
+     "accept": [
+      "their offspring are resistant too"
+     ]
+    }
+   ],
+   "sample": "Before the treatment a few bacteria already carried a gene for resistance. The antibiotic killed nearly all of the sensitive cells. The resistant ones were left, divided, and passed the gene to their offspring, so the population on day 4 is mostly resistant."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Later, a second species of bacterium in the tank resists the same antibiotic. In the lab, the gene passes from the first species to the second even when loose DNA is destroyed and no phages are present, but not when a fine filter keeps the cells apart. Name the process, and say what the filter shows.",
+   "rubric": [
+    {
+     "point": "Conjugation.",
+     "accept": [
+      "bacterial conjugation",
+      "plasmid transfer by contact"
+     ]
+    },
+    {
+     "point": "The filter shows that the cells have to touch.",
+     "accept": [
+      "direct contact is needed"
+     ]
+    }
+   ],
+   "sample": "The process is conjugation. Transfer stops when a filter keeps the cells apart, so it needs direct contact between them. Loose DNA and phages are ruled out by the first two facts."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "People eat the oysters. Explain why phage L is not expected to infect them.",
+   "rubric": [
+    {
+     "point": "A phage enters only cells whose surface it fits, and its host range is this bacterium, not human cells.",
+     "accept": [
+      "it cannot attach to human cells",
+      "narrow host range"
+     ]
+    }
+   ],
+   "sample": "A phage can only infect cells that its tail proteins fit. The host range of phage L is certain bacteria. Human cells do not carry the surface molecule it binds."
+  }
+ ]
+}

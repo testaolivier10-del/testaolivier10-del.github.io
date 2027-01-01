@@ -1,0 +1,72 @@
+{
+ "topic": "tumor-immune-evasion",
+ "hook": "A person whose T cells attack a tumor can still lose the fight, months or years later. When doctors look at the cells that came back, they find something missing or something new. The tumor has changed. Who changed it?",
+ "prereq": [
+  {
+   "q": "What happens to a mutation that makes a tumor cell visible to T cells?",
+   "options": [
+    "The cell is likely to be killed",
+    "The cell is likely to grow faster",
+    "The cell becomes a T cell"
+   ],
+   "correct": 0,
+   "why": "A visible neoantigen is a target.",
+   "review": "tumor-antigens-surveillance"
+  },
+  {
+   "q": "What does PD-L1 do to a T cell with PD-1?",
+   "options": [
+    "It slows the T cell down",
+    "It gives signal 1",
+    "It brings it to the lymph node"
+   ],
+   "correct": 0,
+   "why": "PD-1 brings a phosphatase that removes phosphates.",
+   "review": "ctla4-pd1-anergy"
+  }
+ ],
+ "figure": {
+  "figure": "tumor-immune-evasion-phases",
+  "caption": "Immunity removes the pale cells. The dark ones are left."
+ },
+ "chain": [
+  {
+   "cause": "Tumor cells differ from each other, since they keep mutating",
+   "effect": "some are easy to see and some are hard to see"
+  },
+  {
+   "cause": "T cells kill the ones that are easy to see",
+   "effect": "the hidden ones make up more and more of the tumor"
+  },
+  {
+   "cause": "A variant loses class I, its antigen or its response to interferon gamma",
+   "effect": "T cells miss it or fail to stop it"
+  },
+  {
+   "cause": "The surroundings fill with PD-L1, TGF-β and suppressor cells",
+   "effect": "even T cells that see the tumor are held back"
+  }
+ ],
+ "ideas": [
+  "Immunoediting: elimination, equilibrium, escape.",
+  "Hide: lose class I, lose the antigen, cut off stress ligands.",
+  "Hold back: PD-L1, regulatory T cells, suppressor cells, TGF-β, lack of nutrients.",
+  "Keep out: T cells stay at the edge of the tumor.",
+  "Losing class I hides a cell from CD8 T cells and exposes it to NK cells."
+ ],
+ "misconception": {
+  "wrong": "A tumor decides to hide when T cells attack.",
+  "right": "Mutations happen by chance. T cells kill the visible cells, and the hidden variants are what is left. It is natural selection inside a body."
+ },
+ "check": [
+  "imm-tumor-immune-evasion-1",
+  "imm-tumor-immune-evasion-2",
+  "imm-tumor-immune-evasion-4",
+  "imm-tumor-immune-evasion-5",
+  "imm-tumor-immune-evasion-7",
+  "imm-tumor-immune-evasion-9",
+  "imm-tumor-immune-evasion-10",
+  "imm-tumor-immune-evasion-15"
+ ],
+ "summary": "Tumors that grow in a person with working immunity have been selected for it. In elimination and equilibrium T cells remove or restrain the cells they can see. In escape, variants grow that lack class I or the antigen, or that no longer answer interferon gamma. The tumor microenvironment adds brakes: PD-L1, regulatory T cells, suppressor cells and TGF-β."
+}

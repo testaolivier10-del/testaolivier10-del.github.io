@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "observational-experimental-s1": {
+   "kind": "quantitative",
+   "title": "Six studies of plants and their enemies",
+   "text": "Six teams study what harms or protects plants.",
+   "invented": true,
+   "table": {
+    "caption": "What each team does (invented data for practice)",
+    "cols": [
+     "Study",
+     "What the team does"
+    ],
+    "rows": [
+     [
+      "1",
+      "Counts aphids on roses in 40 gardens. Some gardeners also grow garlic, others do not."
+     ],
+     [
+      "2",
+      "Takes 40 potted roses and tosses a coin for each one to decide whether garlic is planted beside it. Counts aphids."
+     ],
+     [
+      "3",
+      "Measures leaf damage on 30 wild milkweeds in the sun and 30 in the shade."
+     ],
+     [
+      "4",
+      "Puts shade cloth over 15 of 30 milkweed plots, chosen at random. Measures leaf damage."
+     ],
+     [
+      "5",
+      "Follows 200 oak seedlings for three years and records which ones deer have eaten."
+     ],
+     [
+      "6",
+      "Builds fences around 10 of 20 oak plots, chosen at random. Compares the seedlings after three years."
+     ]
+    ]
+   }
+  },
+  "observational-experimental-s2": {
+   "kind": "quantitative",
+   "title": "Mangrove seedlings in salty water",
+   "text": "A team grows mangrove seedlings, one in each of 48 pots. Each pot is given water with one of three salt levels, decided by lot. After 8 weeks the team measures growth.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in 8 weeks (invented data for practice)",
+    "cols": [
+     "Salt (g per liter)",
+     "Pots",
+     "Mean growth (cm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "16",
+      "14.2"
+     ],
+     [
+      "15",
+      "16",
+      "11.8"
+     ],
+     [
+      "30",
+      "16",
+      "6.5"
+     ]
+    ]
+   }
+  },
+  "observational-experimental-s3": {
+   "kind": "quantitative",
+   "title": "Two water companies",
+   "text": "In 1854 cholera struck London. In part of the city, two companies sold water to houses on the same streets. Southwark and Vauxhall took its water from the Thames where sewage flowed in. Lambeth had moved its intake upstream. John Snow, a physician, counted the deaths by company.",
+   "source": "John Snow, On the Mode of Communication of Cholera, 2nd edition, 1855",
+   "table": {
+    "caption": "Cholera deaths by water company, 1854",
+    "cols": [
+     "Company",
+     "Houses",
+     "Cholera deaths"
+    ],
+    "rows": [
+     [
+      "Southwark and Vauxhall",
+      "40,046",
+      "1,263"
+     ],
+     [
+      "Lambeth",
+      "26,107",
+      "98"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-observational-experimental-1",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a study an experiment and not an observational study?",
+   "options": [
+    "It takes place in a laboratory under fixed conditions",
+    "The researchers decide who gets which condition",
+    "It measures something with instruments",
+    "It compares two or more groups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask one thing: did the researchers set the explanatory variable, or did they find it as it was?",
+    "options": [
+     "Experiments are also run in fields, lakes and clinics, and some lab studies just record.",
+     "Right: setting the explanatory variable is what makes it an experiment.",
+     "Both kinds of study use instruments.",
+     "Observational studies compare groups too. The question is who formed them."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-2",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the six studies are experiments?",
+   "stimulus": "observational-experimental-s1",
+   "why": {
+    "correct": "Studies 2, 4 and 6. In each of them the team sets the condition: garlic, shade cloth, fence. In the other three the team records conditions that were already there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        1
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Counting, measuring and comparing do not make a study an experiment. Look for a condition that the team set."
+     },
+     {
+      "value": 2,
+      "why": "Check each study once more. Garlic, shade cloth and fences are all put in place by the team."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-3",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In study 1, gardens with garlic turn out to have fewer aphids. Which conclusion fits this study?",
+   "stimulus": "observational-experimental-s1",
+   "options": [
+    "Garlic keeps aphids away from roses and other plants",
+    "Garlic has no effect on aphids",
+    "Garlic in a garden goes with fewer aphids",
+    "Aphids keep gardeners from growing garlic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Goes with\", \"is linked to\" and \"is associated with\" are the words for observational results.",
+    "options": [
+     "The gardeners chose to grow garlic. They may also weed more or spray more.",
+     "A difference was found. The study just cannot say what caused it.",
+     "Right: this states the link and leaves the cause open.",
+     "That claims a cause as well, in the other direction."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-4",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Studies 3 and 4 ask nearly the same question. Why is study 4 the stronger test of whether shade itself changes leaf damage?",
+   "stimulus": "observational-experimental-s1",
+   "options": [
+    "It uses plots, and plots are larger than plants",
+    "It has fewer units, so the results vary less",
+    "It measures damage more exactly than study 3",
+    "Its two groups of plots differ in little else"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wild milkweeds in the shade grow near trees, in damper soil, with other insects around. The cloth changes the light on plots that were alike.",
+    "options": [
+     "Size of the unit is not what separates them.",
+     "Fewer units make results vary more, not less.",
+     "Both measure leaf damage in the same way.",
+     "Right: chance picked the plots. Wild plants in the shade also differ in soil, water and insects."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-5",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the explanatory and response variables in study 6?",
+   "stimulus": "observational-experimental-s1",
+   "options": [
+    "Fence or no fence; the state of the seedlings",
+    "The state of the seedlings; fence or no fence",
+    "Fenced plots; plots without a fence",
+    "Number of plots; number of years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The explanatory variable is the one you think does the explaining. In an experiment it is the one that is set.",
+    "options": [
+     "Right: the fence is what the team sets, and the seedlings are what it measures.",
+     "The team does not pick fences because of the seedlings. Fences come first.",
+     "Those are the two levels of one variable.",
+     "Both are fixed parts of the plan. They do not vary from plot to plot."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-6",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much less, on average, did the seedlings at 30 g per liter grow than those with no salt, in cm?",
+   "stimulus": "observational-experimental-s2",
+   "why": {
+    "correct": "$14.2 - 6.5 = 7.7$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14.2,
+      6.5
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11.8,
+        6.5
+       ]
+      },
+      "why": "That compares 30 g per liter with 15 g per liter. The question asks about no salt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-7",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was mean growth lower at 30 g per liter than with no salt? Write the setup, then give the number.",
+   "stimulus": "observational-experimental-s2",
+   "why": {
+    "correct": "$\\frac{14.2 - 6.5}{14.2} \\times 100 = 54.2$ percent. The group without salt is the one you compare with, so it goes underneath."
+   },
+   "setup": {
+    "answer": "(14.2 - 6.5) / 14.2 * 100",
+    "mistakes": [
+     {
+      "expr": "(14.2 - 6.5) / 6.5 * 100",
+      "why": "You divided by the salty group. The comparison is with no salt, so divide by 14.2."
+     },
+     {
+      "expr": "6.5 / 14.2 * 100",
+      "why": "That is the growth that remains, as a percent. The question asks how much is lost."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           14.2,
+           6.5
+          ]
+         },
+         14.2
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "bst-observational-experimental-8",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a second run the team puts four seedlings in each of 48 pots and salts the water pot by pot. What is the experimental unit now?",
+   "stimulus": "observational-experimental-s2",
+   "options": [
+    "A seedling",
+    "A pot",
+    "A salt level",
+    "A leaf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what gets its treatment independently of the rest.",
+    "options": [
+     "Four seedlings share one pot of water. None of them gets a salt level on its own.",
+     "Right: the salt level is given to a whole pot, so there are 48 units and not 192.",
+     "That is a treatment. Units receive treatments.",
+     "Leaves may be measured, but salt is not given leaf by leaf."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-9",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conclusion does the first run support?",
+   "stimulus": "observational-experimental-s2",
+   "options": [
+    "Mangroves in the wild grow best far from the sea",
+    "Salt above 30 g per liter kills mangrove seedlings",
+    "In these pots, more salt lowered the growth",
+    "Slow seedlings happened to end up in salty water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An experiment lets you name the cause. It does so for the conditions that were tested, not for others.",
+    "options": [
+     "The pots left out tides, competitors and animals, which matter in the wild.",
+     "Neither deaths nor higher levels were studied.",
+     "Right: the team set the salt, and growth fell as it rose.",
+     "Lots decided the salt, so slow seedlings had no reason to gather there."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-10",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many deaths were there per 10,000 houses supplied by Southwark and Vauxhall?",
+   "stimulus": "observational-experimental-s3",
+   "why": {
+    "correct": "$\\frac{1263}{40046} \\times 10{,}000 = 315$ deaths per 10,000 houses."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1263,
+        40046
+       ]
+      },
+      10000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          98,
+          26107
+         ]
+        },
+        10000
+       ]
+      },
+      "why": "That is the figure for Lambeth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-11",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times as many deaths per house did Southwark and Vauxhall have as Lambeth? Write the setup, then give the number.",
+   "stimulus": "observational-experimental-s3",
+   "why": {
+    "correct": "$\\frac{1263}{40046} = 0.0315$ and $\\frac{98}{26107} = 0.00375$. The first is 8.4 times the second."
+   },
+   "setup": {
+    "answer": "(1263 / 40046) / (98 / 26107)",
+    "mistakes": [
+     {
+      "expr": "(1263 / 26107) / (98 / 40046)",
+      "why": "The numbers of houses are swapped. Divide each count of deaths by the houses of the same company."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         1263,
+         40046
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         98,
+         26107
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "bst-observational-experimental-12",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is this called a natural experiment?",
+   "stimulus": "observational-experimental-s3",
+   "options": [
+    "History sorted similar houses into two groups, and Snow recorded what followed",
+    "Snow chose at random which houses would get the cleaner water",
+    "Cholera is a natural disease and not one made in a laboratory",
+    "The water came from a river and not from a laboratory tank"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neighbors on one street, rich and poor, drank different water without choosing it on account of their health. That is much closer to an experiment than comparing two districts.",
+    "options": [
+     "Right: he set nothing, but the split was almost unrelated to how people lived.",
+     "He had no such power. The pipes had been laid years before.",
+     "The name is about how the groups formed, not about the disease.",
+     "The source of the water does not make it a natural experiment."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-13",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding would have weakened Snow's argument most?",
+   "stimulus": "observational-experimental-s3",
+   "options": [
+    "More houses bought from one company than from the other",
+    "Some people in the clean water houses died as well",
+    "The companies charged nearly the same price for water",
+    "Lambeth had served mostly rich homes with few people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A natural experiment is as good as the likeness of its groups.",
+    "options": [
+     "He compared deaths per house, so the number of houses does not matter.",
+     "98 did. People can catch cholera elsewhere, and the gap was still huge.",
+     "Equal prices make the two groups of houses more alike. That helps him.",
+     "Right: then the houses would differ in more than water, and the gap could come from that."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-14",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions would have to be studied by observation, because an experiment would be impossible or wrong? Select all that apply.",
+   "options": [
+    "Does living through a famine before birth affect adult health?",
+    "Does a warmer greenhouse make tomatoes ripen sooner?",
+    "Do large volcanic eruptions change bird migration?",
+    "Does reading aloud help students remember a list of words?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Observation is not a second-rate method. For many of the most important questions about health and nature it is the one we have.",
+    "options": [
+     "Right: no one may starve pregnant women for a study. Researchers follow people born during real famines.",
+     "A team can set the temperature, so an experiment is easy.",
+     "Right: no one can set off an eruption. You record what happens when one comes.",
+     "Students can be told to read aloud or in silence. That is harmless."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-15",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two variables are associated. What does that mean?",
+   "options": [
+    "One of them causes the other to rise or to fall",
+    "They are measured in the same units on the same people",
+    "Values of one tend to go with values of the other",
+    "Both were set by the researchers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Association is what the data show. Cause is a claim about why.",
+    "options": [
+     "It may, but association alone does not say so.",
+     "Height in cm and weight in kg can be associated.",
+     "Right: knowing one tells you something about the other.",
+     "Associations show up in observational data as well."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-16",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An observational study of 90,000 people and an experiment with 200 people disagree on whether a tea lowers blood pressure. What should you ask first?",
+   "options": [
+    "Which study has the larger sample",
+    "How people came to drink the tea",
+    "Which study was published more recently",
+    "Which study found the larger effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The answer to \"who decided?\" matters more than the number of people.",
+    "options": [
+     "Size makes an estimate precise. It does not remove differences between tea drinkers and others.",
+     "Right: 90,000 people who chose tea may differ from the rest in many ways.",
+     "A newer study is not a better one for that reason.",
+     "The size of a result does not tell you whether the study was sound."
+    ]
+   }
+  },
+  {
+   "id": "bst-observational-experimental-17",
+   "unit": "study-design",
+   "topic": "observational-experimental",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A zoo records which of its 30 flamingos stand near the fountain and how often each one preens. Complete the statement.",
+   "why": {
+    "correct": "Who decided where the birds stood? The birds did."
+   },
+   "specific": {
+    "frame": "This is ___, because the researchers ___. A link between place and preening would be ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of study",
+      "options": [
+       "an observational study",
+       "an experiment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No bird was put anywhere. The birds chose their places."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "did not set where the birds stand",
+       "did not use enough birds",
+       "did not work in a laboratory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number of birds does not decide what kind of study it is.",
+       "2": "Experiments can be done in a zoo as well."
+      }
+     },
+     "c": {
+      "label": "Meaning of a link",
+      "options": [
+       "an association",
+       "proof of a cause"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Birds that preen a lot may simply prefer the water."
+      }
+     }
+    },
+    "model": "This is an observational study, because the researchers did not set where the birds stand. A link between place and preening would be an association."
+   }
+  }
+ ]
+}

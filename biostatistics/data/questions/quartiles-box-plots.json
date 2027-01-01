@@ -1,0 +1,700 @@
+{
+ "stimuli": {
+  "quartiles-box-plots-s1": {
+   "kind": "quantitative",
+   "title": "How long the numbness lasts",
+   "text": "Ten people get the same injection at the dentist. The table gives the minutes until the feeling came back, in order. Any of the usual quartile rules is fine here.",
+   "invented": true,
+   "table": {
+    "caption": "Minutes of numbness (invented data for practice)",
+    "cols": [
+     "Person",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "rows": [
+     [
+      "Minutes",
+      "95",
+      "110",
+      "120",
+      "125",
+      "140",
+      "150",
+      "160",
+      "165",
+      "180",
+      "310"
+     ]
+    ]
+   }
+  },
+  "quartiles-box-plots-s2": {
+   "kind": "visual",
+   "title": "Mayflies in one river",
+   "text": "Young mayflies need clean water. A team counts them in stone samples at three sites: above an old mine, just below it, and 10 km downstream.",
+   "invented": true,
+   "figure": "box-plots-mayflies"
+  },
+  "quartiles-box-plots-s3": {
+   "kind": "quantitative",
+   "title": "Grip strength",
+   "text": "A clinic compares patients with a reference table for women aged 60 to 69.",
+   "invented": true,
+   "table": {
+    "caption": "Reference values for grip (invented data for practice)",
+    "cols": [
+     "Percentile",
+     "10th",
+     "25th",
+     "50th",
+     "75th",
+     "90th"
+    ],
+    "rows": [
+     [
+      "Grip strength (kg)",
+      "17",
+      "20",
+      "24",
+      "27",
+      "31"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-quartiles-box-plots-1",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the interquartile range measure?",
+   "options": [
+    "The distance from the smallest to the largest value",
+    "The distance from the mean to a typical value",
+    "The number of values between the quartiles",
+    "The width of the middle half of the data"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A quarter of the data lies below Q1 and a quarter above Q3. Neither quarter can stretch the interquartile range.",
+    "options": [
+     "That is the range.",
+     "That is close to the standard deviation.",
+     "It is a distance on the scale of the data, not a count.",
+     "Right: it runs from Q1 to Q3."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-2",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the first quartile, Q1, in minutes?",
+   "stimulus": "quartiles-box-plots-s1",
+   "why": {
+    "correct": "The lower half is 95, 110, 120, 125, 140. Its middle value is 120, so Q1 = 120 minutes. Programs that use other rules give 117.5 or 121.25, and those are right as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "summary",
+     "args": [
+      [
+       95,
+       110,
+       120,
+       125,
+       140,
+       150,
+       160,
+       165,
+       180,
+       310
+      ]
+     ],
+     "pick": "q1"
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 2.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          95,
+          310
+         ]
+        },
+        4
+       ]
+      },
+      "why": "Quartiles come from positions in the ordered list, not from the smallest and largest value."
+     },
+     {
+      "value": 145,
+      "why": "That is the median, the middle of the whole list."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-3",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the interquartile range, in minutes?",
+   "stimulus": "quartiles-box-plots-s1",
+   "why": {
+    "correct": "The upper half is 150, 160, 165, 180, 310, so Q3 = 165. Then IQR = $165 - 120 = 45$ minutes. (Other quartile rules give 42.5 or 51.25.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "summary",
+     "args": [
+      [
+       95,
+       110,
+       120,
+       125,
+       140,
+       150,
+       160,
+       165,
+       180,
+       310
+      ]
+     ],
+     "pick": "iqr"
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 6.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        310,
+        95
+       ]
+      },
+      "why": "That is the range. Use Q3 and Q1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-4",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Above how many minutes does the 1.5 × IQR rule call a value an outlier?",
+   "stimulus": "quartiles-box-plots-s1",
+   "why": {
+    "correct": "$Q_3 + 1.5 \\times IQR = 165 + 1.5 \\times 45 = 232.5$ minutes. The value 310 lies beyond it. (Other quartile rules put the limit at 227.5 or about 246, with the same result.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      165,
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 13.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        45
+       ]
+      },
+      "why": "That is the step. Add it to Q3."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        145,
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          45
+         ]
+        }
+       ]
+      },
+      "why": "You started from the median. The rule starts from Q3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-5",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the right whisker of the box plot end?",
+   "stimulus": "quartiles-box-plots-s1",
+   "options": [
+    "At 310 minutes, the largest value",
+    "At 232.5 minutes, the limit beyond which values are outliers",
+    "At 180 minutes, the largest value that is not an outlier",
+    "At 165 minutes, the third quartile"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some books draw whiskers to the smallest and largest value whatever they are. Check which kind you are looking at.",
+    "options": [
+     "310 is flagged as an outlier, so it gets its own point.",
+     "The limit is not drawn. Whiskers end at real values.",
+     "Right: the whisker stops there, and 310 is drawn as a point.",
+     "That is where the box ends and the whisker begins."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-6",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The value 310 was a slip for 210. Which summaries change?",
+   "stimulus": "quartiles-box-plots-s1",
+   "options": [
+    "The mean and the standard deviation, but not the median or the IQR",
+    "The median and the IQR, but not the mean",
+    "The mean, the standard deviation, the median and the IQR as well",
+    "Not one of the mean, the standard deviation, the median or the IQR"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The median and the IQR are resistant. The mean and the standard deviation are not.",
+    "options": [
+     "Right: 210 is still the largest value, so no position in the middle moves.",
+     "It is the other way around. The sum falls by 100.",
+     "The largest value has no say in the median or the quartiles, as long as it stays the largest.",
+     "The mean falls by $\\frac{100}{10} = 10$ minutes."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-7",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the interquartile range of the counts above the mine?",
+   "stimulus": "quartiles-box-plots-s2",
+   "why": {
+    "correct": "The box runs from 22 to 37, so IQR = $37 - 22 = 15$ mayflies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      37,
+      22
+     ]
+    },
+    "prob": false,
+    "unit": "mayflies",
+    "askUnit": false,
+    "tol": 1.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        48,
+        12
+       ]
+      },
+      "why": "Those are the ends of the whiskers. The IQR is the length of the box."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-8",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the point at 27 below the mine show?",
+   "stimulus": "quartiles-box-plots-s2",
+   "options": [
+    "The largest count of the three sites",
+    "One sample with far more mayflies than the others at that site",
+    "The mean number of mayflies in the samples taken just below the mine",
+    "A sample that was counted wrongly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look up a flagged point. That stone may have sat where a clean side stream comes in.",
+    "options": [
+     "Counts above the mine reach 48.",
+     "Right: it lies beyond the whisker, so the rule flags it.",
+     "Some programs mark the mean, but inside the box and with a cross.",
+     "It might be. The plot shows that it is unusual, not why."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-9",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison do the box plots support?",
+   "stimulus": "quartiles-box-plots-s2",
+   "options": [
+    "The river has fully recovered 10 km downstream",
+    "Below the mine the counts vary the most",
+    "Three quarters of the samples above the mine beat almost all of those just below it",
+    "The mine killed 25 mayflies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare medians for the center, boxes for the spread, and look at how far the boxes overlap.",
+    "options": [
+     "The median there is 21, against 30 above the mine.",
+     "That box is the shortest of the three.",
+     "Right: Q1 above the mine is 22, and the whisker below the mine ends at 15.",
+     "The medians differ by 25, but the plot shows samples from different places, not deaths."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-10",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About what part of the samples 10 km downstream had more than 14 mayflies?",
+   "stimulus": "quartiles-box-plots-s2",
+   "options": [
+    "One quarter",
+    "One half",
+    "It depends on how many samples there were",
+    "Three quarters"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each of the four parts of a box plot holds about a quarter of the data. A long part means spread out, not more data.",
+    "options": [
+     "14 is Q1, and one quarter lies <i>below</i> it.",
+     "Half lie above the median, 21.",
+     "The number of samples changes the count, not the fraction.",
+     "Right: 14 is the left end of the box, Q1."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-11",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A patient of 65 has a grip of 27 kg. What does the table say?",
+   "stimulus": "quartiles-box-plots-s3",
+   "options": [
+    "She is stronger than about 75% of women of her age",
+    "She has 75% of the strength that a woman of her age should have",
+    "She is among the strongest 10% of her age",
+    "She is stronger than about 27% of women of her age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A percentile is a place in line.",
+    "options": [
+     "Right: 27 kg is the 75th percentile.",
+     "A percentile compares her with other people. It is not a percent of a target.",
+     "That starts at 31 kg.",
+     "27 is her grip in kg."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-12",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About what percent of these women have a grip between 20 and 31 kg?",
+   "stimulus": "quartiles-box-plots-s3",
+   "why": {
+    "correct": "31 kg is the 90th percentile and 20 kg the 25th: $90 - 25 = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the difference in kilograms. Subtract the percentiles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-13",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town has 640 women of this age. About how many would you expect to have a grip below 17 kg?",
+   "stimulus": "quartiles-box-plots-s3",
+   "why": {
+    "correct": "17 kg is the 10th percentile, so about 10% lie below: $0.10 \\times 640 = 64$ women."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      640,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "women",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        640,
+        0.9
+       ]
+      },
+      "why": "That is the number above 17 kg."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        640,
+        0.17
+       ]
+      },
+      "why": "17 is the grip in kg. The percentile is 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-14",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of 40 calves, 34 weigh less than the calf Juno. What percent of the calves weigh less than Juno?",
+   "why": {
+    "correct": "$\\frac{34}{40} = 85\\%$, so Juno is at about the 85th percentile."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      34,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "That is the number of calves. Divide by 40."
+     },
+     {
+      "value": 15,
+      "why": "That is the percent that do not weigh less than Juno."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-15",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A histogram of 300 leaf lengths has two clear peaks. What would a box plot of the same data show?",
+   "options": [
+    "Two boxes, one for each peak",
+    "One box, with no sign of the two peaks",
+    "A box with two lines for two medians",
+    "A row of outliers between the peaks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at a histogram or a dot plot first. A box plot is a summary, and summaries hide things.",
+    "options": [
+     "One data set gives one box.",
+     "Right: a box plot shows quartiles, and quartiles do not show peaks.",
+     "A data set has one median.",
+     "The rule flags values far outside the box, not in the middle."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-16",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about a box plot are right? Select all that apply.",
+   "options": [
+    "A longer box means that more values lie in it",
+    "Its length is the interquartile range",
+    "The line in the box marks the mean",
+    "A median far to the left in the box, with a long right whisker, suggests a tail to the right"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Length shows how spread out a quarter of the data is.",
+    "options": [
+     "The box holds about half of the values, however long it is.",
+     "Right: it goes from Q1 to Q3.",
+     "It marks the median.",
+     "Right: the upper parts are stretched out, so the data are skewed right."
+    ]
+   }
+  },
+  {
+   "id": "bst-quartiles-box-plots-17",
+   "unit": "graphs-summaries",
+   "topic": "quartiles-box-plots",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Emergency room waits have a long tail toward many hours. Complete the statement for a report.",
+   "why": {
+    "correct": "Median goes with IQR. Mean goes with standard deviation."
+   },
+   "specific": {
+    "frame": "Give the ___ for the center and the ___ for the spread, because these are ___.",
+    "slots": {
+     "a": {
+      "label": "Center",
+      "options": [
+       "median",
+       "mean"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A few very long waits pull the mean up."
+      }
+     },
+     "b": {
+      "label": "Spread",
+      "options": [
+       "interquartile range",
+       "standard deviation",
+       "range"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It squares the distances, so the longest waits dominate it.",
+       "2": "The range is set by the single longest and the single shortest wait."
+      }
+     },
+     "c": {
+      "label": "Reason",
+      "options": [
+       "resistant to extreme values",
+       "easier to add up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neither of them is easier to add up. The reason is the long tail."
+      }
+     }
+    },
+    "model": "Give the median for the center and the interquartile range for the spread, because these are resistant to extreme values."
+   }
+  }
+ ]
+}

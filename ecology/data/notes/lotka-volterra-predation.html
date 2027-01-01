@@ -1,0 +1,64 @@
+<p>During the First World War there was little fishing in the northern Adriatic. In the records of the fish market at Fiume, the share of sharks and rays in the catch rose from 11.9% in 1914 to 36.4% in 1918. After the war it fell back. The zoologist Umberto D'Ancona wondered why a pause in fishing should help the hunters more than the hunted. The mathematician Vito Volterra wrote down two equations. In the United States, Alfred Lotka had arrived at the same ones.</p>
+
+<h2>Two equations</h2>
+<p>Let <i>N</i> be the number of prey and <i>P</i> the number of predators.</p>
+<p>$$\frac{dN}{dt} = rN - aNP \qquad \frac{dP}{dt} = caNP - mP$$</p>
+<table class="compare">
+<thead><tr><th>Symbol</th><th>Meaning</th><th>Example of a unit</th></tr></thead>
+<tbody>
+<tr><th><i>r</i></th><td>Growth rate per head of the prey without predators</td><td>per year</td></tr>
+<tr><th><i>a</i></th><td><b>Attack rate</b>: share of the prey that one predator catches per unit of time</td><td>per predator per year</td></tr>
+<tr><th><i>c</i></th><td><b>Conversion efficiency</b>: new predators per prey eaten</td><td>predators per prey</td></tr>
+<tr><th><i>m</i></th><td>Death rate per head of the predators without food</td><td>per year</td></tr>
+</tbody>
+</table>
+<p>The letters differ between classes. Some write <i>p</i> or <i>c</i> for the attack rate, <i>b</i> or <i>f</i> for the conversion, and <i>d</i> or <i>q</i> for the deaths. Look at where a symbol stands and you will know what it means.</p>
+<p>The key term is <i>aNP</i>, the number of prey eaten per unit of time by all predators. It is subtracted from the prey. A small part of it, multiplied by <i>c</i>, appears as new predators.</p>
+
+<h2>Where each population stands still</h2>
+<p>Set the first equation to zero: <i>rN</i> = <i>aNP</i>, so <i>P</i> = <i>r/a</i>. With just this many predators, prey are eaten as fast as they are born. Set the second to zero: <i>caNP</i> = <i>mP</i>, so <i>N</i> = <i>m/(ca)</i>. With this many prey, predators are born as fast as they die.</p>
+<p>Notice the twist. The steady number of <i>prey</i> depends on the traits of the <i>predator</i> (<i>m</i>, <i>c</i> and <i>a</i>). The steady number of predators depends on how fast the prey grow.</p>
+<div class="worked">
+<p><b>Worked problem: find both equilibria.</b> Lizards eat crickets on a dry slope. Crickets grow at <i>r</i> = 0.60 per month. A lizard has <i>a</i> = 0.03 per month and <i>c</i> = 0.005, and lizards die at <i>m</i> = 0.12 per month.</p>
+<p><b>1. Lizards that hold the crickets steady:</b> <i>r/a</i> = 0.60/0.03 = 20.</p>
+<p><b>2. Crickets that hold the lizards steady:</b> <i>m/(ca)</i> = 0.12/(0.005 × 0.03) = 0.12/0.00015 = 800.</p>
+<p><b>3. Test a point:</b> 1,000 crickets and 25 lizards. Crickets: 600 − 750 = −150 per month. Lizards: 3.75 − 3.0 = +0.75 per month.</p>
+<p><b>4. Read it:</b> above 20 lizards, crickets fall. Above 800 crickets, lizards rise. Both fit.</p>
+</div>
+
+<h2>Around and around</h2>
+<p>Plot <i>P</i> against <i>N</i>. The line <i>P</i> = <i>r/a</i> is the <b>prey isocline</b>, and <i>N</i> = <i>m/(ca)</i> is the <b>predator isocline</b>. An isocline here is a line along which one population does not change. The two lines cut the graph into four fields. In each field both directions are known, and together they make a loop.</p>
+<figure id="fig-phase" data-fig="lotka-volterra-phase-plane"><figcaption>Two runs with the same values and different starts. Each keeps to its own loop, and both run counterclockwise.</figcaption></figure>
+<p>Over time the loop becomes two waves. The predators peak about a quarter of a cycle after the prey, because they go on increasing until prey fall below <i>m/(ca)</i>.</p>
+<figure id="fig-time" data-fig="lotka-volterra-time"><figcaption>The larger loop of the previous figure, drawn against time.</figcaption></figure>
+<p>For small swings, one cycle takes about 2π/√(<i>rm</i>). Fast prey with short-lived predators cycle quickly.</p>
+<p>The loops have a weakness. Their size depends on where you start. If a storm kills half of both species, they move to another loop and stay there. This is a <b>neutral cycle</b>. It is different from the stable limit cycle of the topic on time lags, which pulls the numbers back.</p>
+
+<h2>Why fishing helped the prey</h2>
+<p>Suppose that fishing takes the same share <i>f</i> of prey and predators each year. Prey now grow at <i>r</i> − <i>f</i>, and predators die at <i>m</i> + <i>f</i>. The equilibria become</p>
+<p>$$N^* = \frac{m + f}{ca} \qquad P^* = \frac{r - f}{a}$$</p>
+<p>So prey rise and predators fall. This is the <b>Volterra principle</b>. Stop fishing, and the predators gain, as in the war years.</p>
+<div class="worked">
+<p><b>Worked problem: a spray that backfires.</b> On an orchard, mites have <i>r</i> = 0.30 per day. Their predators have <i>a</i> = 0.010 and <i>c</i> = 0.050, and die at 0.12 per day. A spray kills both at an extra 0.06 per day. What happens to the mites?</p>
+<p><b>1. Before:</b> <i>N*</i> = 0.12/(0.050 × 0.010) = 240 and <i>P*</i> = 0.30/0.010 = 30.</p>
+<p><b>2. With the spray:</b> <i>N*</i> = 0.18/0.00050 = 360 and <i>P*</i> = 0.24/0.010 = 24.</p>
+<p><b>3. Result:</b> 50% more mites. A spray that also kills the enemies of a pest can make the pest more common.</p>
+</div>
+<p>The principle is widely accepted for broad sprays. The story of the sharks is less certain. The data are shares of a catch, not counts in the sea, and D'Ancona himself came to doubt them.</p>
+
+<h2>What the model leaves out</h2>
+<ul>
+<li>Prey have no carrying capacity.</li>
+<li>Predators are never full.</li>
+<li>Prey cannot hide, and predators do not get in each other's way.</li>
+<li>Predators eat one kind of prey and starve without it.</li>
+</ul>
+<p>Its lesson still holds: predators and prey can cycle with no change in climate at all. The next topics put the missing parts back, starting with a predator that can be full.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping the equilibria.</b> The prey equation gives the number of predators, and the other way around.</li>
+<li><b>Leaving out <i>c</i>.</b> One prey eaten is not one predator born.</li>
+<li><b>Drawing the loop clockwise.</b> With prey on the horizontal axis it runs counterclockwise.</li>
+<li><b>Putting both peaks at the same time.</b> Predators are late.</li>
+</ul>

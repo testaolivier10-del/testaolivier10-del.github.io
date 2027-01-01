@@ -1,0 +1,71 @@
+{
+ "topic": "cohort-case-control",
+ "hook": "To learn whether something makes people ill, you can wait for illness, look back from illness, or take a snapshot. Each way answers a different question, and each one can fool you in its own way.",
+ "prereq": [
+  {
+   "q": "Can an observational study show an association?",
+   "options": [
+    "Yes, but not its cause by itself",
+    "No, it takes an experiment",
+    "Yes, and its cause as well"
+   ],
+   "correct": 0,
+   "why": "All three designs of this topic are observational.",
+   "review": "observational-experimental"
+  },
+  {
+   "q": "People with stomach trouble give up coffee. A survey then finds that coffee drinkers have healthier stomachs. What is this?",
+   "options": [
+    "Reverse causation",
+    "A dose-response pattern",
+    "A placebo effect"
+   ],
+   "correct": 0,
+   "why": "The illness changed the habit. Designs that record the order in time guard against this.",
+   "review": "confounding-cause"
+  }
+ ],
+ "figure": {
+  "figure": "three-observational-designs",
+  "caption": "The green frame marks where each study starts. The arrow shows the direction in which it looks."
+ },
+ "chain": [
+  {
+   "cause": "A study starts with healthy people and records exposure",
+   "effect": "the exposure clearly came first"
+  },
+  {
+   "cause": "The disease is rare",
+   "effect": "a cohort would need huge numbers and many years"
+  },
+  {
+   "cause": "A study starts with cases instead",
+   "effect": "it is quick, but the past has to be pieced together"
+  },
+  {
+   "cause": "The researchers decide how many cases to take",
+   "effect": "the share of exposed people who get sick cannot be read off"
+  }
+ ],
+ "ideas": [
+  "<b>Cohort:</b> exposure first, then outcome. Good for the order in time and for rare exposures.",
+  "<b>Case-control:</b> outcome first, then back to exposure. Good for rare diseases. Watch for recall bias and badly chosen controls.",
+  "<b>Cross-sectional:</b> both at once. Good for how common things are. Cannot tell what came first.",
+  "Prospective or retrospective says when the data were collected, not which way the study looks."
+ ],
+ "misconception": {
+  "wrong": "62% of the bird keepers in the case-control study were sick, so birds are very dangerous.",
+  "right": "The researchers chose how many sick people to include. Compare how many cases and how many controls kept birds."
+ },
+ "check": [
+  "bst-cohort-case-control-1",
+  "bst-cohort-case-control-2",
+  "bst-cohort-case-control-3",
+  "bst-cohort-case-control-6",
+  "bst-cohort-case-control-7",
+  "bst-cohort-case-control-8",
+  "bst-cohort-case-control-13",
+  "bst-cohort-case-control-16"
+ ],
+ "summary": "A cohort study goes from exposure to outcome, a case-control study from outcome back to exposure, and a cross-sectional study records both at once. Cohorts show the order in time but lose people and need many years for rare diseases. Case-control studies are quick for rare diseases but suffer from recall bias. Snapshots show how common things are. None of them removes confounding."
+}

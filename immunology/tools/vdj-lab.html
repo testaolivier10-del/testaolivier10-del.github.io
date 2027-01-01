@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V(D)J Lab: how one cell builds its… — Immunology | LevlPrep</title>
+<meta name="description" content="Build an antibody gene: join V, D and J segments by the 12/23 rule, watch P and N nucleotides fill the seam, and see if it stays in frame.">
+<link rel="canonical" href="https://levlprep.com/immunology/tools/vdj-lab.html">
+<meta property="og:title" content="V(D)J Lab: how one cell builds its… — Immunology | LevlPrep">
+<meta property="og:description" content="Build an antibody gene: join V, D and J segments by the 12/23 rule, watch P and N nucleotides fill the seam, and see if it stays in frame.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/immunology/tools/vdj-lab.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/immunology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/imm.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://levlprep.com/immunology/tools/vdj-lab.html#tool",
+      "name": "V(D)J Lab",
+      "url": "https://levlprep.com/immunology/tools/vdj-lab.html",
+      "description": "Build an antibody gene: join V, D and J segments by the 12/23 rule, watch P and N nucleotides fill the seam, and see if it stays in frame.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".imm-app-mount"
+      },
+      "isPartOf": {
+        "@id": "https://levlprep.com/immunology/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Immunology",
+          "item": "https://levlprep.com/immunology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tools",
+          "item": "https://levlprep.com/immunology/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "V(D)J Lab",
+          "item": "https://levlprep.com/immunology/tools/vdj-lab.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="imm" data-app="tool-vdj-lab">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- r3-toolband:start -->
+
+<!-- r3-toolband:end -->
+<main id="main" class="xshell imm-app">
+  <nav class="imm-crumb imm-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Immunology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">V(D)J Lab</span></nav>
+  <header class="hero imm-hero"><div class="eyebrow">Immunology trainer</div><h1>V(D)J Lab</h1><p class="lede">Tap two segments and watch RAG refuse the pair, or cut it and build the seam base by base.</p></header>
+  <div id="app" class="imm-app-mount" data-slug="vdj-lab" data-src="../assets/tool-data/vdj-lab.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>The locus you were born with, drawn along its chromosome: V segments, D segments, J segments, the constant exons, and beside each one its recombination signal, a block of 7, a spacer of 12 or 23 base pairs, a block of 9. Tap one segment, then another. RAG holds one signal of each length and nothing else, so some pairs simply will not go. The ones that do go are cut, opened, trimmed, added to and sealed, and the seam that is left is the one part of the receptor that no inherited segment spells out.</p><h2 class="tool-about-h">How the tool decides</h2><p><b>The 12/23 rule.</b> Every segment carries a signal, and its spacer is either 12 base pairs, about one turn of the helix, or 23, about two. RAG works on two signals at once and takes one of each. In the heavy chain locus V and J both carry a 23, so V to J is barred and the only legal route runs through a D, which carries a 12 on both sides. In the kappa locus V carries a 12 and J a 23, so V joins J directly.</p><p><b>The seam.</b> The cut leaves the coding ends as closed hairpins. Artemis opens each one a little off center, so the end gains a short palindrome of its own last bases: the P nucleotides. An end that was trimmed first shows none, because the palindrome was at the tip that was taken away. TdT then adds bases at random with no template, the N nucleotides, and ligase seals the joint. The DNA between the two segments leaves as a circle, carrying the signal joint, and a circle is never copied again.</p><p><b>Two in three fail.</b> Bases are read in threes, and the number at a seam is random, so it can leave 0, 1 or 2 over. Only a remainder of zero keeps the rest of the gene in frame. About one joint in three can be read through, and stop codons spoil some more, so one in three is an upper limit. A cell that fails can try its other chromosome, which is why about 5 in 9 get there in the end.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/rag-recombination.html">RAG and V(D)J recombination</a></p></details></div>
+</main>
+<footer class="imm-foot xshell">
+  <p class="imm-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="imm-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="immunology" data-report-question="tool:vdj-lab">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<link rel="stylesheet" href="../assets/tools/imm-tools.css">
+<link rel="stylesheet" href="../assets/tools/vdj-lab.css">
+<link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
+<link rel="stylesheet" href="../../assets/course/scene-fx.css">
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
+<script src="../../assets/course/scene-fx.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.ImmSection = 'tools'; window.ImmBase = '../';</script>
+<script src="../assets/imm-curriculum.js" defer></script>
+<script src="../assets/imm-core.js" defer></script>
+<script src="../assets/imm-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/imm-expr.js" defer></script>
+<script src="../assets/imm-math.js" defer></script>
+<script src="../assets/imm-calc.js" defer></script>
+<script src="../assets/imm-grade.js" defer></script>
+<script src="../assets/imm-questions.js" defer></script>
+<script src="../assets/tools/imm-tool-math.js" defer></script>
+<script src="../assets/tools/math/vdj-lab.js" defer></script>
+<script src="../assets/tools/imm-tools.js" defer></script>
+<script src="../assets/tools/imm-plot.js" defer></script>
+<script src="../assets/tools/vdj-lab.js" defer></script>
+</body>
+</html>

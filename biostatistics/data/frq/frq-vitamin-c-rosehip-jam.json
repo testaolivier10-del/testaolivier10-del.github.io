@@ -1,0 +1,235 @@
+{
+ "id": "frq-vitamin-c-rosehip-jam",
+ "type": "problem",
+ "points": 10,
+ "title": "Vitamin C in rosehip jam",
+ "units": [
+  "estimation"
+ ],
+ "topics": [
+  "t-distribution-interval",
+  "standard-error-bars",
+  "confidence-interval-meaning",
+  "sample-size-precision"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Nine jars of jam",
+  "invented": true,
+  "text": "A small company makes rosehip jam. A food lab draws 9 jars at random from a large batch and measures the vitamin C in each. For 8 degrees of freedom, the 95% multiplier is t* = 2.306.",
+  "table": {
+   "caption": "Vitamin C in nine jars, in order (invented data for practice)",
+   "cols": [
+    "Jar",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "rows": [
+    [
+     "Vitamin C (mg per 100 g)",
+     "41",
+     "44",
+     "46",
+     "47",
+     "50",
+     "51",
+     "53",
+     "56",
+     "62"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the mean, the standard deviation and the standard error of the mean. Number to check: the standard error.",
+   "rubric": [
+    {
+     "point": "The mean is 450/9 = 50 mg per 100 g.",
+     "accept": [
+      "50"
+     ]
+    },
+    {
+     "point": "The standard deviation is √(332/8) = 6.44 mg per 100 g.",
+     "accept": [
+      "6.4"
+     ]
+    },
+    {
+     "point": "The standard error is 6.44/√9 = 2.15 mg per 100 g.",
+     "accept": [
+      "2.1 to 2.2",
+      "the standard deviation from the line before, divided by 3"
+     ]
+    }
+   ],
+   "sample": "The nine values add to 450, so the mean is 50. The squared deviations add to 332, so s = √(332/8) = 6.44. The standard error is 6.44/3 = 2.15 mg per 100 g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "se",
+      "args": [
+       {
+        "fn": "sd",
+        "args": [
+         [
+          41,
+          44,
+          46,
+          47,
+          50,
+          51,
+          53,
+          56,
+          62
+         ]
+        ]
+       },
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sd",
+        "args": [
+         [
+          41,
+          44,
+          46,
+          47,
+          50,
+          51,
+          53,
+          56,
+          62
+         ]
+        ]
+       },
+       "why": "That is the standard deviation. Divide it by the square root of 9."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sd",
+          "args": [
+           [
+            41,
+            44,
+            46,
+            47,
+            50,
+            51,
+            53,
+            56,
+            62
+           ]
+          ]
+         },
+         9
+        ]
+       },
+       "why": "Divide by the square root of 9, which is 3."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the 95% confidence interval for the mean vitamin C content of the batch.",
+   "rubric": [
+    {
+     "point": "The margin of error is 2.306 × 2.15 = 4.95 mg per 100 g.",
+     "accept": [
+      "4.9 to 5.0",
+      "2.306 times the standard error from part a"
+     ]
+    },
+    {
+     "point": "The interval is 50 ± 4.95, or 45.0 to 55.0 mg per 100 g.",
+     "accept": [
+      "45.05 to 54.95",
+      "an interval that fits the margin in the line before"
+     ]
+    }
+   ],
+   "sample": "The margin is 2.306 × 2.15 = 4.95. The interval runs from 45.0 to 55.0 mg per 100 g."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Interpret the interval. The label says \"60 mg per 100 g on average\". Does the claim fit the data?",
+   "rubric": [
+    {
+     "point": "We are 95% confident that the mean vitamin C content of all jars in the batch is between 45.0 and 55.0 mg per 100 g.",
+     "accept": [
+      "names the mean, the batch, the range and the level"
+     ]
+    },
+    {
+     "point": "It does not fit: 60 lies outside the interval, above the plausible values for the mean.",
+     "accept": [
+      "no, because 60 is above 55"
+     ]
+    }
+   ],
+   "sample": "We are 95% confident that the mean of all jars in the batch is between 45.0 and 55.0 mg per 100 g. The claim of 60 lies above this range, so it does not fit the data."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Jar 9 has 62 mg per 100 g, outside the interval. A worker says that the interval must be wrong. Reply.",
+   "rubric": [
+    {
+     "point": "The interval is about the mean of the batch, not about single jars, which vary much more.",
+     "accept": [
+      "single jars differ with a standard deviation of 6.4, so many lie outside the interval"
+     ]
+    }
+   ],
+   "sample": "The interval gives plausible values for the mean. Single jars vary by about 6.4 mg per 100 g, so several of them lie outside. That is expected."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The company wants a margin of error of 2 mg per 100 g at 95% confidence. Use z* = 1.96 and the standard deviation from part a. How many jars should it test?",
+   "rubric": [
+    {
+     "point": "n = (1.96 × 6.44/2)² = 39.8 (39.9 without rounding).",
+     "accept": [
+      "39 to 41 before rounding"
+     ]
+    },
+    {
+     "point": "Round up to 40 jars.",
+     "accept": [
+      "the value from the line before, rounded up"
+     ]
+    }
+   ],
+   "sample": "n = (1.96 × 6.44/2)² = 39.8. Rounded up, that is 40 jars."
+  }
+ ]
+}

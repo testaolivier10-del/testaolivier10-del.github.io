@@ -1,0 +1,72 @@
+{
+ "topic": "th1-macrophage-activation",
+ "hook": "A macrophage has swallowed a bacterium, and the bacterium is doing well in there. It blocks the lysosomes and divides. The macrophage has better weapons, but it will not use them on its own. It needs permission from a T cell.",
+ "prereq": [
+  {
+   "q": "A macrophage shows peptides of swallowed bacteria on which molecule?",
+   "options": [
+    "MHC class II",
+    "MHC class I",
+    "CD8"
+   ],
+   "correct": 0,
+   "why": "Swallowed proteins go to class II, which helper T cells read.",
+   "review": "class-ii-presentation"
+  },
+  {
+   "q": "Which cytokine from phagocytes steers helper T cells toward Th1?",
+   "options": [
+    "IL-12",
+    "IL-4",
+    "IL-17"
+   ],
+   "correct": 0,
+   "why": "IL-12 acts through STAT4 and raises T-bet.",
+   "review": "t-helper-differentiation"
+  }
+ ],
+ "figure": {
+  "figure": "th1-macrophage-activation-contact",
+  "caption": "Two signals pass from the Th1 cell to the macrophage it touches."
+ },
+ "chain": [
+  {
+   "cause": "Bacteria live on inside a macrophage",
+   "effect": "it shows their peptides on class II and releases IL-12"
+  },
+  {
+   "cause": "A Th1 cell recognizes the peptide",
+   "effect": "it gives interferon gamma and CD40 ligand to this macrophage"
+  },
+  {
+   "cause": "The macrophage makes iNOS and fuses more lysosomes",
+   "effect": "many of the bacteria die"
+  },
+  {
+   "cause": "Some bacteria survive in spite of this",
+   "effect": "macrophages and T cells wall them off in a granuloma"
+  }
+ ],
+ "ideas": [
+  "The macrophage does the killing. The Th1 cell gives permission.",
+  "Two signals: interferon gamma and CD40 ligand.",
+  "IL-12 goes to the T cell, and interferon gamma comes back.",
+  "A granuloma contains what cannot be removed. TNF helps to hold it together.",
+  "The same weapons can damage healthy tissue."
+ ],
+ "misconception": {
+  "wrong": "Th1 cells kill the bacteria inside macrophages themselves.",
+  "right": "They activate the macrophage, and the macrophage kills what it holds."
+ },
+ "check": [
+  "imm-th1-macrophage-activation-1",
+  "imm-th1-macrophage-activation-2",
+  "imm-th1-macrophage-activation-3",
+  "imm-th1-macrophage-activation-5",
+  "imm-th1-macrophage-activation-8",
+  "imm-th1-macrophage-activation-10",
+  "imm-th1-macrophage-activation-12",
+  "imm-th1-macrophage-activation-15"
+ ],
+ "summary": "Some bacteria survive inside macrophages. The macrophage shows their peptides on MHC class II and releases IL-12. A Th1 cell that fits answers with interferon gamma and CD40 ligand. The activated macrophage makes nitric oxide and fuses more lysosomes, and many bacteria die. What cannot be killed is walled off in a granuloma, which TNF helps to hold together."
+}

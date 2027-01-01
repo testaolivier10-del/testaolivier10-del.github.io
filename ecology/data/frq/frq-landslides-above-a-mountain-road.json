@@ -1,0 +1,188 @@
+{
+ "id": "frq-landslides-above-a-mountain-road",
+ "type": "problem",
+ "points": 10,
+ "title": "Landslides above a mountain road",
+ "units": [
+  "disturbance-succession"
+ ],
+ "topics": [
+  "primary-secondary-succession",
+  "succession-mechanisms",
+  "disturbance-fire"
+ ],
+ "practices": [
+  "3",
+  "2",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four slides of known age",
+  "invented": true,
+  "text": "Landslides have stripped parts of a steep slope down to broken rock. Road records and tree rings give the year of each slide. A thorny shrub, whose roots carry bacteria that turn nitrogen gas into a usable form, covers the slides of middle age. Fir is the main tree of the old forest. The slope measures 900 hectares.",
+  "table": {
+   "caption": "Slides on one slope (invented data for practice)",
+   "cols": [
+    "Age of the slide (years)",
+    "Soil nitrogen (g per m²)",
+    "Shrub cover (%)",
+    "Fir seedlings and trees per 100 m²"
+   ],
+   "rows": [
+    [
+     "3",
+     "2",
+     "1",
+     "0"
+    ],
+    [
+     "30",
+     "56",
+     "85",
+     "2"
+    ],
+    [
+     "80",
+     "130",
+     "40",
+     "19"
+    ],
+    [
+     "200",
+     "190",
+     "5",
+     "24"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is this primary or secondary succession? Name the feature of the site that decides it, and explain why nitrogen is so low at first.",
+   "rubric": [
+    {
+     "point": "Primary succession, because the slides left broken rock without soil.",
+     "accept": [
+      "no soil, seeds or roots at the start"
+     ]
+    },
+    {
+     "point": "Rock holds almost no nitrogen, so it has to come from the air, by way of bacteria, dust and rain.",
+     "accept": [
+      "nitrogen is not supplied by weathering of the rock"
+     ]
+    }
+   ],
+   "sample": "It is primary succession. The slides took the soil with them and left broken rock. Rock supplies elements such as phosphorus, but almost no nitrogen. That has to be brought in from the air, and this takes time."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the average gain of soil nitrogen per year between ages 3 and 30, and between ages 80 and 200. Suggest a reason for the difference.",
+   "rubric": [
+    {
+     "point": "2.0 and 0.50 g per m² per year.",
+     "accept": [
+      "54/27 = 2 and 60/120 = 0.5"
+     ]
+    },
+    {
+     "point": "The shrub, with its nitrogen-supplying bacteria, covers most of the ground in the early period and little in the late one.",
+     "accept": [
+      "the nitrogen-adding shrub is shaded out by fir"
+     ]
+    }
+   ],
+   "sample": "From 3 to 30 years: (56 − 2)/27 = 2.0 g per m² per year. From 80 to 200 years: (190 − 130)/120 = 0.50. The shrub adds nitrogen, and its cover falls from 85% to 5%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         56,
+         2
+        ]
+       },
+       27
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 1.8667,
+       "why": "Divide by the years between the two slides, 27, and not by 30."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A hiker says: \"The shrub comes before the fir, so the shrub helps the fir.\" Explain why the table does not show this, and give another explanation that fits the same numbers.",
+   "rubric": [
+    {
+     "point": "The order alone does not show the cause. Late species come after early ones in all three models of succession.",
+     "accept": [
+      "the table shows a sequence, not an experiment"
+     ]
+    },
+    {
+     "point": "Another explanation: fir arrives late or grows slowly (tolerance), or the dense shrub holds fir back until it thins out (inhibition).",
+     "accept": [
+      "only 2 firs per 100 m² where shrub cover is 85%"
+     ]
+    }
+   ],
+   "sample": "The table gives an order. That fits help, no effect and harm alike. It is possible that the shrub holds fir back: there are only 2 firs per 100 m² under 85% cover, and 19 once the cover has dropped to 40%."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Design an experiment on the 30 year old slide that tells whether the shrub helps or hinders fir. Include the comparison and the result that would support each model.",
+   "rubric": [
+    {
+     "point": "Remove the shrub from several plots chosen by chance, leave it in others, and count and measure firs for some years.",
+     "accept": [
+      "controls for the disturbance caused by removal"
+     ]
+    },
+    {
+     "point": "Fewer or smaller firs after removal: facilitation. More or larger firs: inhibition. (No difference: tolerance.)",
+     "accept": [
+      "a clear prediction for each model"
+     ]
+    }
+   ],
+   "sample": "Choose twenty plots. Cut the shrub in ten of them, picked by lot, and leave the other ten. Sow the same number of fir seeds in all. Count and measure the firs each year for five years. If firs do worse without the shrub, it helps them. If they do better, it holds them back."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "In the last 60 years, slides have stripped 45 hectares of the 900 hectare slope. Find the rotation, the time in which slides would add up to the area of the whole slope. Then explain why the slope has more kinds of plants than any one slide.",
+   "rubric": [
+    {
+     "point": "60/(45/900) = 1,200 years.",
+     "accept": [
+      "1200 years"
+     ]
+    },
+    {
+     "point": "The slides happened at different times, so patches of many ages, each with its own species, lie side by side.",
+     "accept": [
+      "a mosaic of early, middle and late stages"
+     ]
+    }
+   ],
+   "sample": "The share stripped in 60 years is 45/900 = 0.05. The rotation is 60/0.05 = 1,200 years. Because the slides differ in age, open rock, shrub and fir forest are present at the same time, and each has species of its own."
+  }
+ ]
+}

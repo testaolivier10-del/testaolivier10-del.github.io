@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "resource-partitioning-s1": {
+   "kind": "quantitative",
+   "title": "Two herons on a mudflat",
+   "text": "The food of two herons was sorted by length. The table gives the share of each prey size in the diet.",
+   "invented": true,
+   "table": {
+    "caption": "Heron diets (invented data for practice)",
+    "cols": [
+     "Prey size",
+     "Heron S",
+     "Heron L"
+    ],
+    "rows": [
+     [
+      "Small",
+      "0.60",
+      "0.10"
+     ],
+     [
+      "Medium",
+      "0.30",
+      "0.30"
+     ],
+     [
+      "Large",
+      "0.10",
+      "0.60"
+     ]
+    ]
+   }
+  },
+  "resource-partitioning-s2": {
+   "kind": "quantitative",
+   "title": "Pond fish and a rival with strong jaws",
+   "text": "Six ponds are each split by a net. Each half gets 100 young roach with weak jaws, 100 with medium and 100 with strong ones. Strong jaws can crack snails. Weak jaws can take only soft insect larvae. One half of each pond, chosen by lot, also gets a rival fish that eats snails and never eats roach.",
+   "invented": true,
+   "table": {
+    "caption": "Mean number of roach alive after one summer (invented data for practice)",
+    "cols": [
+     "Jaws of the roach",
+     "Without the rival",
+     "With the rival"
+    ],
+    "rows": [
+     [
+      "Weak",
+      "40",
+      "38"
+     ],
+     [
+      "Medium",
+      "50",
+      "34"
+     ],
+     [
+      "Strong",
+      "60",
+      "15"
+     ]
+    ]
+   }
+  },
+  "resource-partitioning-s3": {
+   "kind": "quantitative",
+   "title": "Shrews from two kinds of valley",
+   "text": "Shrew M lives in some valleys alone and in others together with shrew N, which has short jaws. Shrews with long jaws take larger beetles. Researchers measured wild shrews. They also bred shrews from both kinds of valley in the lab and raised the young on one diet.",
+   "invented": true,
+   "table": {
+    "caption": "Mean jaw length of shrew M (invented data for practice)",
+    "cols": [
+     "Origin",
+     "Wild (mm)",
+     "Raised in the lab (mm)"
+    ],
+    "rows": [
+     [
+      "Valleys without N",
+      "8.6",
+      "8.6"
+     ],
+     [
+      "Valleys with N",
+      "9.6",
+      "9.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-resource-partitioning-1",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is an example of resource partitioning?",
+   "options": [
+    "Two owls hunt the same mice, one by day and one by night",
+    "Two crabs fight over each empty shell that washes up on the beach",
+    "Two mosses do equally well in the same spot",
+    "One duck is replaced by another on a lake"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for a difference in food, place or time that lowers competition.",
+    "options": [
+     "Right: they split the food supply by time.",
+     "That is interference over one resource.",
+     "Nothing here says how they divide anything.",
+     "That is competitive exclusion."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-2",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A common measure of niche overlap adds up the smaller of the two shares in each row. Write the setup for the overlap of the two herons. Then give the number.",
+   "stimulus": "resource-partitioning-s1",
+   "why": {
+    "correct": "Small: 0.10. Medium: 0.30. Large: 0.10. The sum is 0.50, so half of the use is shared."
+   },
+   "setup": {
+    "answer": "0.10+0.30+0.10",
+    "mistakes": [
+     {
+      "expr": "0.60+0.30+0.60",
+      "why": "Take the smaller share in each row, not the larger."
+     },
+     {
+      "expr": "(0.10+0.30+0.10)/3",
+      "why": "The shares are already parts of 1. Do not divide by the rows."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       0.1,
+       0.3,
+       0.1
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-3",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Niche breadth can be measured as $B = 1/\\sum p^2$. What is <i>B</i> for heron S?",
+   "stimulus": "resource-partitioning-s1",
+   "why": {
+    "correct": "$0.36 + 0.09 + 0.01 = 0.46$, and $1/0.46 = 2.2$. A heron that used all three sizes equally would have 3.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inverseSimpson",
+     "args": [
+      [
+       60,
+       30,
+       10
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.46,
+      "why": "Take 1 divided by this sum."
+     },
+     {
+      "value": 3,
+      "why": "That is for equal use of all three sizes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-4",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A third heron eats 0.20 small, 0.60 medium and 0.20 large prey. Medium prey gets scarce. Which heron loses the most?",
+   "stimulus": "resource-partitioning-s1",
+   "options": [
+    "Heron S, since small prey is next to medium prey",
+    "Heron L, since it is the largest",
+    "The third heron",
+    "Each loses the same, since they share the mudflat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Partitioning protects a species from its rivals, not from a change in its own food.",
+    "options": [
+     "30% of its food is medium prey.",
+     "30% of its food is medium prey.",
+     "Right: 60% of its food is medium prey.",
+     "Their shares of medium prey are 30%, 30% and 60%."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-5",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does a low overlap in diet prove that the two herons do not compete?",
+   "stimulus": "resource-partitioning-s1",
+   "options": [
+    "Yes, since the two birds eat different things most of the time",
+    "No, since each might widen its diet if the other left",
+    "Yes, since an overlap of 0.5 is below 1",
+    "No, since birds of one family tend to compete"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Overlap describes use today. Competition is about what would change.",
+    "options": [
+     "The difference may be the result of competition.",
+     "Right: a removal test would show it.",
+     "There is no such cutoff.",
+     "Being related does not show it either."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-6",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where the rival is present, in which direction does selection push the jaws of the roach?",
+   "stimulus": "resource-partitioning-s2",
+   "options": [
+    "In no direction, since fish of each type died",
+    "Toward strong jaws, since these can eat more kinds of food",
+    "Toward medium jaws, since these lie between the extremes",
+    "Toward weak jaws, since more fish of this type lived"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Selection compares the types with each other. Look down the column \"With the rival\".",
+    "options": [
+     "Some of each type died, but not the same share of each.",
+     "That holds without the rival, where 60 of 100 lived.",
+     "34 medium fish lived, and 38 weak ones.",
+     "Right: 38 against 34 and 15. If jaws are inherited, the next generation will have weaker ones."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-7",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the rival change which jaws are best?",
+   "stimulus": "resource-partitioning-s2",
+   "options": [
+    "It hunts the roach that have strong jaws",
+    "It takes the snails that strong jaws could crack",
+    "It takes the insect larvae that weak jaws need",
+    "It makes strong jaws grow weaker over the summer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The rival does most harm to those roach that are most like it.",
+    "options": [
+     "It never eats roach.",
+     "Right: the types that share its food lose the most. This is the first step of character displacement.",
+     "Then the weak-jawed fish would have lost the most. They lost 2 of 40.",
+     "The table counts survivors of each type. It does not follow the jaws of one fish."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-8",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the rival lower the number of strong-jawed roach that live through the summer?",
+   "stimulus": "resource-partitioning-s2",
+   "why": {
+    "correct": "From 60 to 15 is a drop of $\\frac{45}{60} = 75\\%$. For weak jaws the drop is $\\frac{2}{40} = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        45,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the drop in fish. Divide by 60."
+     },
+     {
+      "value": 25,
+      "why": "That is the part that still lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-9",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the difference between the two kinds of valley is still there when the young are raised alike?",
+   "stimulus": "resource-partitioning-s3",
+   "why": {
+    "correct": "In the wild the difference is $9.6 - 8.6 = 1.0$ mm. In the lab it is $9.3 - 8.6 = 0.7$ mm. $\\frac{0.7}{1.0} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.7,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the part that went away, caused by food or other conditions while growing."
+     },
+     {
+      "value": 0.7,
+      "why": "That is the difference in mm. Divide it by the 1.0 mm found in the wild."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-10",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The part that stays is inherited. If competition with N caused it, what is this pattern called?",
+   "stimulus": "resource-partitioning-s3",
+   "options": [
+    "Competitive release",
+    "Convergent evolution",
+    "Character displacement",
+    "A priority effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Jaws of M have shifted away from those of its rival where the two live together.",
+    "options": [
+     "That is a spread into more habitats or foods when a rival is missing.",
+     "There species grow more alike.",
+     "Right: more different where they meet.",
+     "That is about who came first."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-11",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which further findings would strengthen the case that competition caused the inherited difference? Select all that apply.",
+   "stimulus": "resource-partitioning-s3",
+   "options": [
+    "Among shrews M that live with N, those with short jaws catch less food",
+    "The valleys with N are also wetter and have larger beetles",
+    "There are more shrews in total in valleys with both",
+    "Beetles are alike in all valleys, and N takes the small ones"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The lab has shown that the difference is inherited. Now link it to the rival and rule out differences between the places.",
+    "options": [
+     "Right: that is the selection the idea needs.",
+     "That is another possible cause, so it weakens the case.",
+     "Numbers say nothing about why jaws differ.",
+     "Right: then the place is not the cause, and the rival takes what short jaws would eat."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-12",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about what lets two similar species live together.",
+   "why": {
+    "correct": "There is no single number for the limit. It depends on the species and the place."
+   },
+   "specific": {
+    "frame": "They can stay if their niches overlap ___ enough. The idea that there is a limit to how alike they can be is called ___. A species that uses a wide range of foods has a large ___.",
+    "slots": {
+     "a": {
+      "label": "Overlap",
+      "options": [
+       "little",
+       "much"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then one would replace the other."
+      }
+     },
+     "b": {
+      "label": "The limit",
+      "options": [
+       "limiting similarity",
+       "the limiting factor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the need farthest from being met."
+      }
+     },
+     "c": {
+      "label": "Wide range of foods",
+      "options": [
+       "niche breadth",
+       "niche overlap"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That compares two species."
+      }
+     }
+    },
+    "model": "They can stay if their niches overlap little enough. The idea that there is a limit to how alike they can be is called limiting similarity. A species that uses a wide range of foods has a large niche breadth."
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-13",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "After brown anoles arrived on small islands in Florida, green anoles moved up into the trees. Their toepads grew larger by about 0.091 standard deviations per generation, over about 20 generations (Stuart and others, 2014). How large was the total change, in standard deviations?",
+   "why": {
+    "correct": "$0.091 \\times 20 = 1.8$ standard deviations. Young raised alike in the lab kept the difference, so it was inherited at least in part."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.091,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "standard deviations",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.091,
+        20
+       ]
+      },
+      "why": "Changes in the same direction add up. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-14",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two warblers feed at different heights in the same trees. Removing one does not change where the other feeds. Which conclusion is sound?",
+   "options": [
+    "Competition between them has played no part in the past",
+    "They do not compete for feeding places now",
+    "Competition between them is strong",
+    "One of them will soon be excluded"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Past competition made them different\" may be true, but this test can neither show nor refute it. That is why it is called a ghost.",
+    "options": [
+     "It may have acted long ago and led to the difference.",
+     "Right: the test shows the present. It leaves the past open.",
+     "Then removal should let the other spread.",
+     "Nothing in the result points to that."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-15",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four bumblebees share a meadow. Their tongues are 7, 8, 10 and 13 mm long, and flowers differ in depth. A fifth bee with a tongue of 9 mm arrives. Which bees feel it most?",
+   "options": [
+    "Those with tongues of 8 and 10 mm",
+    "The one with the longest tongue",
+    "The one with the shortest tongue",
+    "Each of the four to the same degree"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Competition is strongest between neighbors on the axis of the resource.",
+    "options": [
+     "Right: they use the flowers most like the ones it uses.",
+     "Deep flowers are out of reach for the newcomer.",
+     "Its shallow flowers overlap less with those for 9 mm.",
+     "Overlap falls with the difference in tongue length."
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-16",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1959 G. Evelyn Hutchinson noticed that the bills or skulls of related species living together often differ in length by a factor of about 1.3. (Later studies found this ratio in chance sets of species too.) Three kingfishers that share a river have bills of 30, 39 and 50.7 mm. If the ratio goes on, how long would the bill of a fourth, larger one be, in mm?",
+   "why": {
+    "correct": "$50.7 \\times 1.3 = 65.9$ mm. Treat such ratios as a question to test and not as a law."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50.7,
+      1.3
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        50.7,
+        11.7
+       ]
+      },
+      "why": "The steps grow. Multiply by 1.3 each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-resource-partitioning-17",
+   "unit": "competition-species",
+   "topic": "resource-partitioning",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two ground beetles eat the same prey but hunt at different hours. The day beetle does 80% of its hunting by day and the night beetle 10%. The rest is by night. What is their overlap in time, by the measure that adds the smaller shares?",
+   "why": {
+    "correct": "By day the smaller share is 0.10. By night it is 0.20 (against 0.90). The sum is 0.30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.1,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "Add the night as well: 0.20 against 0.90."
+     },
+     {
+      "value": 0.7,
+      "why": "That is the share that is not shared."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "competition-isoclines-s1": {
+   "kind": "quantitative",
+   "title": "Two voles in a valley",
+   "text": "Vole 1 has <i>K</i><sub>1</sub> = 110 and α<sub>12</sub> = 0.50. Vole 2 has <i>K</i><sub>2</sub> = 80 and α<sub>21</sub> = 0.40. Numbers are per hectare. The number of vole 1 is on the horizontal axis.",
+   "invented": true,
+   "table": {
+    "caption": "Voles in one valley (invented data for practice)",
+    "cols": [
+     "Value",
+     "Vole 1",
+     "Vole 2"
+    ],
+    "rows": [
+     [
+      "Carrying capacity",
+      "110",
+      "80"
+     ],
+     [
+      "Effect of one of the other species",
+      "0.50",
+      "0.40"
+     ]
+    ]
+   }
+  },
+  "competition-isoclines-s2": {
+   "kind": "quantitative",
+   "title": "Where the lines end",
+   "text": "For three pairs of species the table gives the points where the isoclines meet the axes. Species 1 is on the horizontal axis.",
+   "invented": true,
+   "table": {
+    "caption": "Ends of the isoclines (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Horizontal axis: line 1, line 2",
+     "Vertical axis: line 1, line 2"
+    ],
+    "rows": [
+     [
+      "Crabs",
+      "100, 70",
+      "150, 90"
+     ],
+     [
+      "Fungi",
+      "100, 60",
+      "50, 90"
+     ],
+     [
+      "Finches",
+      "100, 180",
+      "120, 90"
+     ]
+    ]
+   }
+  },
+  "competition-isoclines-s3": {
+   "kind": "quantitative",
+   "title": "Two fungi on oak blocks",
+   "text": "Blocks of oak are given two wood fungi in different starting shares. After a year each block is held by one of them. There were 20 blocks for each start.",
+   "invented": true,
+   "table": {
+    "caption": "Which fungus holds the block? (invented data for practice)",
+    "cols": [
+     "Share of fungus A at the start",
+     "Blocks held by A",
+     "Blocks held by B"
+    ],
+    "rows": [
+     [
+      "10%",
+      "0",
+      "20"
+     ],
+     [
+      "30%",
+      "0",
+      "20"
+     ],
+     [
+      "50%",
+      "4",
+      "16"
+     ],
+     [
+      "70%",
+      "19",
+      "1"
+     ],
+     [
+      "90%",
+      "20",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-competition-isoclines-1",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is true at each point on the zero growth isocline of species 1?",
+   "options": [
+    "Neither species changes in number",
+    "Species 1 is not changing",
+    "Species 1 has died out",
+    "Species 1 grows at its fastest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each species has its own line.",
+    "options": [
+     "That holds where the two isoclines cross.",
+     "Right: its births and deaths balance there. Species 2 may still change.",
+     "It has died out on the axis of species 2, where its number is 0.",
+     "Its growth is zero there."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-2",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The isocline of vole 1 meets the horizontal axis at 110. Where does it meet the vertical axis, in number of vole 2?",
+   "stimulus": "competition-isoclines-s1",
+   "why": {
+    "correct": "With no vole 1, the room is full when $0.50N_2 = 110$, so $N_2 = 220$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      110,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "voles",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "Divide by α, do not multiply. It takes more than 110 of a rival that counts for half."
+     },
+     {
+      "value": 80,
+      "why": "That is where the line of vole 2 meets this axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-3",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There are 100 of vole 1 and 60 of vole 2 per hectare. Which way do the numbers move?",
+   "stimulus": "competition-isoclines-s1",
+   "options": [
+    "Both rise",
+    "Vole 1 rises and vole 2 falls",
+    "Vole 1 falls and vole 2 rises",
+    "Both fall"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Work out the sum for each species and compare it with that species' own <i>K</i>.",
+    "options": [
+     "Check the room: 100 + 30 = 130, more than 110.",
+     "Vole 1 has 100 + 30 = 130 against its 110, so it falls.",
+     "Vole 2 has 60 + 40 = 100 against its 80, so it falls too.",
+     "Right: the point lies outside both lines."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-4",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of vole 1 where the two isoclines cross. Then give the number.",
+   "stimulus": "competition-isoclines-s1",
+   "why": {
+    "correct": "Put $N_2 = 80 - 0.40N_1$ into $N_1 + 0.50N_2 = 110$. Then $N_1 = \\frac{110 - 40}{1 - 0.20} = \\frac{70}{0.80} = 87.5$ per hectare."
+   },
+   "setup": {
+    "answer": "(110-0.50*80)/(1-0.50*0.40)",
+    "mistakes": [
+     {
+      "expr": "110-0.50*80",
+      "why": "That is where vole 1 would settle if vole 2 stayed at 80. But vole 2 is held down as well."
+     },
+     {
+      "expr": "(110-0.50*80)/(1+0.50*0.40)",
+      "why": "The sign below the line is minus."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "lvCoexist1",
+      "args": [
+       110,
+       80,
+       0.5,
+       0.4
+      ]
+     },
+     "prob": false,
+     "unit": "voles",
+     "askUnit": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-5",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "And the number of vole 2 at that point, per hectare?",
+   "stimulus": "competition-isoclines-s1",
+   "why": {
+    "correct": "$N_2 = 80 - 0.40 \\times 87.5 = 45$. Together there are 132.5 voles, more than either species would reach alone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      80,
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        87.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "voles",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is with no vole 1."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        80,
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          87.5
+         ]
+        }
+       ]
+      },
+      "why": "Use the effect on vole 2, 0.40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-6",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the model predict for the crabs?",
+   "stimulus": "competition-isoclines-s2",
+   "options": [
+    "Crab 1 takes over",
+    "Crab 2 takes over",
+    "Both stay",
+    "The one that starts with more takes over"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the lines do not cross, the outer one wins.",
+    "options": [
+     "Right: line 1 lies outside line 2 on each axis, so crab 1 still grows where crab 2 must decline.",
+     "Its line lies inside the other: 70 against 100, and 90 against 150.",
+     "For that the lines have to cross.",
+     "That needs crossing lines, with each end outside at its own axis."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-7",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the model predict for the fungi?",
+   "stimulus": "competition-isoclines-s2",
+   "options": [
+    "Fungus 1 takes over from any start",
+    "Fungus 2 takes over from any start",
+    "The winner depends on the starting numbers",
+    "They settle at the point where the lines cross"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each species, when full, keeps the other out: 100 is above 60, and 90 is above 50.",
+    "options": [
+     "On the vertical axis its line lies inside, at 50 against 90.",
+     "On the horizontal axis its line lies inside, at 60 against 100.",
+     "Right: the lines cross, and each species harms the other more than itself.",
+     "That point is unstable. The smallest push leads away from it."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-8",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is α<sub>21</sub> for the fungi, the effect of one fungus 1 on fungus 2?",
+   "stimulus": "competition-isoclines-s2",
+   "why": {
+    "correct": "Line 2 meets the horizontal axis at $K_2/\\alpha_{21}$. With $K_2 = 90$, $\\alpha_{21} = 90/60 = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        90
+       ]
+      },
+      "why": "That is upside down. $60 = 90/\\alpha_{21}$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        50
+       ]
+      },
+      "why": "That is α<sub>12</sub>, the effect on fungus 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-9",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the finches stay together?",
+   "stimulus": "competition-isoclines-s2",
+   "options": [
+    "They have nearly the same carrying capacity",
+    "Each is held back more by its own kind than by the other",
+    "They do not compete, so neither harms the other",
+    "The better one is too slow to win"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "α<sub>12</sub> = 100/120 = 0.83 and α<sub>21</sub> = 90/180 = 0.50.",
+    "options": [
+     "100 and 90 alone do not decide. The other ends of the lines matter.",
+     "Right: each α is below 1, and each can grow when rare.",
+     "If they did not compete, the lines would never meet the other axis.",
+     "Speed is not in the graph."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-10",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new food plant raises <i>K</i><sub>2</sub> of the finches from 90 to 130. The α values stay the same. What does the model now predict?",
+   "stimulus": "competition-isoclines-s2",
+   "options": [
+    "Finch 2 takes over",
+    "Finch 1 takes over",
+    "Both stay, with more of finch 2",
+    "The start decides"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Shifting a carrying capacity moves the whole line, and that can turn coexistence into a loss.",
+    "options": [
+     "Right: its line now ends at 130 and at 260, outside the ends of line 1 at 120 and 100.",
+     "Its line is now the inner one on both axes.",
+     "On the vertical axis 130 is now above 120, so the lines no longer cross.",
+     "For that each species must have the outer end on its own axis. Finch 1 has 100 against 260."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-11",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which outcome of the model do the blocks match?",
+   "stimulus": "competition-isoclines-s3",
+   "options": [
+    "Fungus B wins wherever it is present",
+    "Stable coexistence",
+    "No competition",
+    "A priority effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the end depends on the start, look for an unstable balance point.",
+    "options": [
+     "A held 19 and 20 blocks when it began with more.",
+     "Each block ended with a single fungus.",
+     "Then both would fill the block.",
+     "Right: the one with the larger start holds the block."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-12",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the blocks with a start of 50% went to A?",
+   "stimulus": "competition-isoclines-s3",
+   "why": {
+    "correct": "$4/20 = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of blocks. Divide by 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-13",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where does the unstable balance point lie, and why are the results mixed near it?",
+   "stimulus": "competition-isoclines-s3",
+   "options": [
+    "Near 10%, since few blocks went to A there",
+    "At 50%, since it is the middle",
+    "Between 50% and 70%, since small bits of luck tip a near balance",
+    "Near 90%, since A won each block there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A tipping point shows up as the start at which each side wins about half of the time.",
+    "options": [
+     "A lost all blocks there. The switch comes later.",
+     "At 50% B still won most blocks. The switch lies above that.",
+     "Right: close to the tipping point, chance decides.",
+     "There the result is clear. The mixed results are the sign."
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-14",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about where two species settle.",
+   "why": {
+    "correct": "Crossing lines are needed for both cases. The order of the ends tells them apart."
+   },
+   "specific": {
+    "frame": "Two species last side by side if the lines ___ and each species is held back more by ___. If each is held back more by the ___, the first to fill the place wins.",
+    "slots": {
+     "a": {
+      "label": "The lines",
+      "options": [
+       "cross",
+       "stay apart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the species with the outer line takes over."
+      }
+     },
+     "b": {
+      "label": "More by",
+      "options": [
+       "its own kind",
+       "the other species"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That makes the balance point unstable."
+      }
+     },
+     "c": {
+      "label": "First one wins if more by",
+      "options": [
+       "other species",
+       "weather"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The model has constant conditions."
+      }
+     }
+    },
+    "model": "Two species last side by side if the lines cross and each species is held back more by its own kind. If each is held back more by the other species, the first to fill the place wins."
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-15",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An alga has an isocline that meets its own axis at 6,000 cells per mL and the axis of a rival at 4,000. What is α, the effect of one rival cell on it?",
+   "why": {
+    "correct": "4,000 rival cells fill the room of 6,000 of its own: $6{,}000/4{,}000 = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6000,
+      4000
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4000,
+        6000
+       ]
+      },
+      "why": "That is upside down. Fewer rivals fill the same room, so each counts for more than 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-16",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sand crab has <i>K</i><sub>1</sub> = 150 and α<sub>12</sub> = 2.2. There are 40 sand crabs on a beach. How many ghost crabs (species 2) would hold their number steady?",
+   "why": {
+    "correct": "The point must lie on the isocline: $40 + 2.2N_2 = 150$, so $N_2 = 110/2.2 = 50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      110,
+      2.2
+     ]
+    },
+    "prob": false,
+    "unit": "ghost crabs",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        150,
+        2.2
+       ]
+      },
+      "why": "Take away the 40 sand crabs first."
+     },
+     {
+      "value": 110,
+      "why": "That is the free room in sand crabs. Each ghost crab fills 2.2 places."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-competition-isoclines-17",
+   "unit": "competition-species",
+   "topic": "competition-isoclines",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Species 1 has <i>K</i><sub>1</sub> = 200 and species 2 has <i>K</i><sub>2</sub> = 150. Which pairs of values give stable coexistence? Select all that apply.",
+   "options": [
+    "α<sub>12</sub> = 0.9 and α<sub>21</sub> = 0.5",
+    "α<sub>12</sub> = 0.9 and α<sub>21</sub> = 0.9",
+    "α<sub>12</sub> = 1.6 and α<sub>21</sub> = 0.5",
+    "α<sub>12</sub> = 1.2 and α<sub>21</sub> = 0.6"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Test each species when rare. An α above 1 is possible if the <i>K</i> values differ enough.",
+    "options": [
+     "Right: 0.9 × 150 = 135 is below 200, and 0.5 × 200 = 100 is below 150.",
+     "0.9 × 200 = 180 is above 150, so species 2 cannot get in.",
+     "1.6 × 150 = 240 is above 200, so species 1 cannot get in.",
+     "Right: 1.2 × 150 = 180 is below 200, and 0.6 × 200 = 120 is below 150."
+    ]
+   }
+  }
+ ]
+}

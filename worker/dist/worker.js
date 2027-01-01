@@ -1057,6 +1057,16 @@ const PASSES = {
   'collegephysics-year': { course: 'collegephysics', days: 365 },
   'evolution-semester': { course: 'evolution', days: 150 },
   'evolution-year': { course: 'evolution', days: 365 },
+  'generalbiology-semester': { course: 'generalbiology', days: 150 },
+  'generalbiology-year': { course: 'generalbiology', days: 365 },
+  'biostatistics-semester': { course: 'biostatistics', days: 150 },
+  'biostatistics-year': { course: 'biostatistics', days: 365 },
+  'humanphysiology-semester': { course: 'humanphysiology', days: 150 },
+  'humanphysiology-year': { course: 'humanphysiology', days: 365 },
+  'ecology-semester': { course: 'ecology', days: 150 },
+  'ecology-year': { course: 'ecology', days: 365 },
+  'immunology-semester': { course: 'immunology', days: 150 },
+  'immunology-year': { course: 'immunology', days: 365 },
 };
 
 const isPass = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PASSES, id);
@@ -1828,7 +1838,7 @@ async function premiumWebhook(request, env, now = Date.now()) {
 /* For the email. Must match COURSES[].name in assets/premium.js (scripts/test
    checks it). */
 // Each paid course in assets/courses.js, by its productName (scripts/check-courses.mjs).
-const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution' };
+const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution', generalbiology: 'General Biology', biostatistics: 'Biostatistics', humanphysiology: 'Human Physiology', ecology: 'Ecology', immunology: 'Immunology' };
 
 const ENDING_NOTICE_DAYS = 3;
 
@@ -6395,6 +6405,56 @@ const COURSE_RULES = {
     '- Dominant does not mean common, stronger or better. Homologous chromosomes are not sister chromatids. A ratio is an expectation, not a promise for a small family.',
     '- In a chi-square test, state the hypothesis first, use counts and never percentages, and say "consistent with" or "not consistent with" the hypothesis, never that it is proven.',
     '- Do not give medical, reproductive or genetic-counseling advice about a real person or family; explain the concept and suggest a genetic counselor or doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  generalbiology: [
+    '',
+    'This student is taking a college general biology course. Additional guidance:',
+    '- Assume no college biology or chemistry: define a term the first time and give a familiar example.',
+    '- Connect structure to function, and say which level (molecule, cell, organism, population) a claim is about.',
+    '- When an experiment comes up, name the variable that was changed, the one that was measured and the control.',
+    '- Never say that organisms change because they need to. Do not give medical advice about a real person.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  immunology: [
+    '',
+    'This student is taking a college immunology course. Additional guidance:',
+    '- Name the cell, the receptor and what it binds, then the signal and the result. Say where in the body and when it happens.',
+    '- Keep innate and adaptive, B and T, and class I and class II apart.',
+    '- Teach infection and vaccines at the level of a general college course. Never explain how a microbe could be made to escape immunity or become more dangerous.',
+    '- Do not diagnose or give medical or vaccine advice for a real person; suggest a doctor or pharmacist.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  biostatistics: [
+    '',
+    'This student is taking a college biostatistics course. Additional guidance:',
+    '- Ask what was measured, on what units, and how they were assigned or sampled before naming a test.',
+    '- State hypotheses about parameters, check conditions, and give the conclusion in the words of the study.',
+    '- A p-value is the chance of data at least this extreme if the null hypothesis is true, never the chance that the null is true. Say fail to reject, never accept.',
+    '- Keep statistical significance and practical importance apart, and claim cause only from random assignment. Do not give medical advice about a real person.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  humanphysiology: [
+    '',
+    'This student is taking a college human physiology course. Additional guidance:',
+    '- Explain a mechanism as a chain: what changes, what senses it, what responds, and what that does to the first change.',
+    '- For flow down a gradient, name the gradient and the resistance. Show units in every calculation.',
+    '- Keep a cause and its compensation apart, and say what happens first and what happens later.',
+    '- Do not diagnose or give medical, diet or drug advice about a real person; explain the concept and suggest a doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  ecology: [
+    '',
+    'This student is taking a college ecology course. Additional guidance:',
+    '- Say which level a claim is about: organism, population, community, ecosystem or landscape.',
+    '- For a population model, define every symbol with its units and state the assumptions before using the equation.',
+    '- Keep a pattern apart from the process that explains it, and say whether the evidence is an observation or an experiment.',
+    '- Give dates and sources for changing figures such as carbon dioxide, and keep policy questions neutral.',
     '- Do not state a value that is not in the passages; say it is not in their material instead.',
     '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),

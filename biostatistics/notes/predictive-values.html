@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predictive values and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A town offers everyone a blood test for a gut disease. The test is a good one: its sensitivity is 88% and its specificity is 94%.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/predictive-values.html">
+<meta property="og:title" content="Predictive values and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A town offers everyone a blood test for a gut disease. The test is a good one: its sensitivity is 88% and its specificity is 94%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/predictive-values.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/predictive-values.html#reading",
+      "name": "Predictive values and prevalence",
+      "url": "https://levlprep.com/biostatistics/notes/predictive-values.html",
+      "description": "A town offers everyone a blood test for a gut disease. The test is a good one: its sensitivity is 88% and its specificity is 94%.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "predictive values and prevalence explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates, risk and screening tests",
+          "item": "https://levlprep.com/biostatistics/chapters/rates-risk-screening.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Predictive values and prevalence: notes",
+          "item": "https://levlprep.com/biostatistics/notes/predictive-values.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="predictive-values" data-unit="rates-risk-screening">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/rates-risk-screening.html">Rates, risk and screening tests</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Predictive values and prevalence: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.6</p>
+<h1 class="deck bk-title" id="r3Title">Predictive values <span>and prevalence</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=predictive-values">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/predictive-values.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="predictive-values">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/probability-rules.html"><span class="bk-toc-n">4</span>Probability</a>
+    <a class="bk-toc-chap" href="../chapters/rates-risk-screening.html"><span class="bk-toc-chap-n">5</span><span><b>Rates, risk and screening tests</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="rates-risk-screening"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="prevalence-incidence"><a href="prevalence-incidence.html"><span class="bk-toc-n">5.1</span>Prevalence and incidence</a></li><li data-toc-t="vital-statistics-adjusted-rates"><a href="vital-statistics-adjusted-rates.html"><span class="bk-toc-n">5.2</span>Vital statistics and adjusted rates</a></li><li data-toc-t="risk-ratio-difference"><a href="risk-ratio-difference.html"><span class="bk-toc-n">5.3</span>Risk ratio, risk difference and number needed to treat</a></li><li data-toc-t="odds-odds-ratio"><a href="odds-odds-ratio.html"><span class="bk-toc-n">5.4</span>Odds and the odds ratio</a></li><li data-toc-t="sensitivity-specificity"><a href="sensitivity-specificity.html"><span class="bk-toc-n">5.5</span>Sensitivity and specificity</a></li><li class="current" data-toc-t="predictive-values"><a href="#main" aria-current="page"><span class="bk-toc-n">5.6</span>Predictive values and prevalence</a><div class="bk-toc-onpage"><p>On this page</p><a href="#count-10-000-people">Count 10,000 people</a><a href="#two-predictive-values">Two predictive values</a><a href="#the-same-test-another-place">The same test, another place</a><a href="#what-to-do-with-a-weak">What to do with a weak positive</a><a href="#beware-of-the-predictive-value-in">Beware of the predictive value in a study</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="roc-likelihood-ratios"><a href="roc-likelihood-ratios.html"><span class="bk-toc-n">5.7</span>ROC curves and likelihood ratios for tests</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/distributions.html"><span class="bk-toc-n">6</span>Probability distributions</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A town offers everyone a blood test for a gut disease. The test is a good one: its <a class="gl" href="../notes/sensitivity-specificity.html" data-c="sensitivity">sensitivity</a> is 88% and its <a class="gl" href="../notes/sensitivity-specificity.html" data-c="specificity">specificity</a> is 94%. Rosa has no complaints, takes the test and is positive. She asks her doctor, "So do I have it?" The doctor needs one more number to answer. How common is the disease among people like Rosa?</p>
+
+<h2 id="count-10-000-people">Count 10,000 people</h2>
+<p>Suppose that 1.5% of the people in the town have the disease. Do not reach for a formula. Picture 10,000 people and count.</p>
+<figure id="fig-tree"  class="bst-figure"><div class="bst-figimg" data-fig="predictive-values-tree"><img src="../figures/predictive-values-tree.svg" alt="A tree. Of 10,000 people, 150 are ill and 9,850 are not. Of the ill, 132 test positive and 18 negative. Of the others, 591 test positive and 9,259 negative. Of the 723 positive tests, 132 are from ill people, which is 18 percent." width="640" height="461" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> First split by the truth, then by the test. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Of 723 people with a positive test, just 132 have the disease. So Rosa's chance is 132/723, about 18%. It is far more than the 1.5% before the test. It is also far less than 88%.</p>
+<p>Nothing is wrong with the test. There are about 66 healthy people for each ill one, so a small error rate among the healthy makes many false alarms.</p>
+
+<h2 id="two-predictive-values">Two predictive values</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="positive-predictive-value">positive predictive value</span></b> (PPV) is the proportion of positive tests that are right. The <b><span class="gl" tabindex="0" data-c="negative-predictive-value">negative predictive value</span></b> (NPV) is the proportion of negative tests that are right.</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>PPV</mtext><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mspace width="2em"></mspace><mtext>NPV</mtext><mo>=</mo><mfrac><mrow><mi>T</mi><mi>N</mi></mrow><mrow><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{PPV} = \frac{TP}{TP + FP} \qquad \text{NPV} = \frac{TN}{TN + FN}</annotation></semantics></math></p>
+<p>In the town, NPV = 9,259/9,277 = 0.998. A negative result is very good news here. It was likely to be good news before the test as well, since 98.5% of people do not have the disease.</p>
+<p>This is <a class="gl" href="../notes/bayes-rule-events.html" data-c="bayes-theorem">Bayes' theorem</a> (from the topic of that name) in the language of medicine. With <i>P</i> for the <a class="gl" href="../notes/prevalence-incidence.html" data-c="prevalence">prevalence</a>, it reads</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mtext>PPV</mtext><mo>=</mo><mfrac><mrow><mtext>sens</mtext><mo>×</mo><mi>P</mi></mrow><mrow><mtext>sens</mtext><mo>×</mo><mi>P</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mtext>spec</mtext><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{PPV} = \frac{\text{sens} \times P}{\text{sens} \times P + (1 - \text{spec}) \times (1 - P)}</annotation></semantics></math></p>
+<p>The top is the share of all people who are true positives. The bottom adds the false positives.</p>
+
+<h2 id="the-same-test-another-place">The same test, another place</h2>
+<div class="worked">
+<p><b>Worked problem: a family doctor.</b> A family doctor uses the test on people with stomach pain, and 10% of them have the disease. What are the PPV and the NPV there?</p>
+<p><b>1. Split 10,000 people:</b> 1,000 with the disease, 9,000 without.</p>
+<p><b>2. True positives:</b> 0.88 × 1,000 = 880. False negatives: 120.</p>
+<p><b>3. False positives:</b> 0.06 × 9,000 = 540. True negatives: 8,460.</p>
+<p><b>4. PPV:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>880</mn><mn>1420</mn></mfrac><mo>=</mo><mn>0.620</mn></mrow><annotation encoding="application/x-tex">\frac{880}{1420} = 0.620</annotation></semantics></math>. <b>NPV:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>8460</mn><mn>8580</mn></mfrac><mo>=</mo><mn>0.986</mn></mrow><annotation encoding="application/x-tex">\frac{8460}{8580} = 0.986</annotation></semantics></math>.</p>
+<p><b>5. Compare with the town.</b> A positive result is now right about six times in ten. A negative one is a little less safe than before.</p>
+</div>
+<figure id="fig-curve"  class="bst-figure"><div class="bst-figimg" data-fig="predictive-values-prevalence"><img src="../figures/predictive-values-prevalence.svg" alt="A graph for a test with 88 percent sensitivity and 94 percent specificity. The positive predictive value climbs steeply from 0, reaching 18 percent at a prevalence of 1.5 percent and 89 percent at 35 percent. The negative predictive value starts near 100 percent and drops steeply when prevalence passes about 80 percent." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> One test with fixed sensitivity (88%) and specificity (94%). Only the group changes. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Looks within</th><th>When the condition is more common</th></tr></thead>
+<tbody>
+<tr><th>Sensitivity</th><td>people with the condition</td><td>about the same</td></tr>
+<tr><th>Specificity</th><td>people without it</td><td>about the same</td></tr>
+<tr><th>PPV</th><td>positive tests</td><td>goes up</td></tr>
+<tr><th>NPV</th><td>negative tests</td><td>goes down</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="what-to-do-with-a-weak">What to do with a weak positive</h2>
+<p>A PPV of 18% does not make the screening useless. It has cut the search from 10,000 people to 723. The next step is a second test, best of a different kind, for those 723. For them the disease is no longer rare.</p>
+<div class="worked">
+<p><b>Worked problem: test again.</b> Rosa takes a second test that works in another way, so that its mistakes are independent of those of the first. It has a sensitivity of 80% and a specificity of 99%. It is positive. What is her chance now?</p>
+<p><b>1. New starting point.</b> Among people like Rosa, with one positive test, 18.3% have the disease. Use that as the prevalence.</p>
+<p><b>2. Count 10,000 such people:</b> 1,830 with the disease and 8,170 without.</p>
+<p><b>3. Positive on the second test:</b> 0.80 × 1,830 = 1,464 true and 0.01 × 8,170 = 82 false.</p>
+<p><b>4. PPV:</b> <math class="bst-m"><semantics><mrow><mfrac><mn>1464</mn><mn>1546</mn></mfrac><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">\frac{1464}{1546} = 0.95</annotation></semantics></math>. Two positives together are strong evidence.</p>
+</div>
+<p>If the same test is simply repeated, its mistakes are often not independent. Whatever fooled it the first time may fool it again.</p>
+
+<h2 id="beware-of-the-predictive-value-in">Beware of the predictive value in a study</h2>
+<p>To judge a new test, researchers often take 100 people with a condition and 100 without. Then half of the group is ill, by design. A PPV worked out from that table belongs to a world in which half of all people are ill. Take the sensitivity and the specificity from the study, and bring in the real prevalence yourself.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b><span class="gl" tabindex="0" data-c="base-rate-neglect">Base rate neglect</span>.</b> Reading 88% sensitivity as an 88% chance of illness leaves out how rare the condition is.</li>
+<li><b>Swapping the two conditionals.</b> <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mo>|</mo><mtext>ill</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(+ \mid \text{ill})</annotation></semantics></math> is not <math class="bst-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>ill</mtext><mo>|</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{ill} \mid +)</annotation></semantics></math>.</li>
+<li><b>Using the specificity for the false positives.</b> Healthy people test positive at the rate 1 − specificity.</li>
+<li><b>Forgetting symptoms.</b> A person with typical symptoms does not belong to the "1.5%" group. The starting chance is higher.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:predictive-values">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="sensitivity-specificity.html"><span>&larr; Previous topic</span><b>Sensitivity and specificity</b></a><a class="tb-chapter-link next" href="roc-likelihood-ratios.html"><span>Next topic &rarr;</span><b>ROC curves and likelihood ratios for tests</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/predictive-values.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:predictive-values">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

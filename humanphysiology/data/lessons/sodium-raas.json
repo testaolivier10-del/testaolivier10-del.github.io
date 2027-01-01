@@ -1,0 +1,72 @@
+{
+ "topic": "sodium-raas",
+ "hook": "Eat a bag of salty chips and the scale can show an extra pound or two the next day. That is not fat. It is water, held in your body by sodium until your kidneys catch up.",
+ "prereq": [
+  {
+   "q": "What decides plasma sodium concentration?",
+   "options": [
+    "The balance of water",
+    "The amount of salt eaten",
+    "The volume of blood"
+   ],
+   "correct": 0,
+   "why": "Osmoreceptors, thirst and ADH hold it near 140 mmol/L.",
+   "review": "water-balance-thirst"
+  },
+  {
+   "q": "Which cells taste the salt in the tubule at the end of the loop of Henle?",
+   "options": [
+    "The macula densa",
+    "The podocytes",
+    "The principal cells"
+   ],
+   "correct": 0,
+   "why": "They also talk to the afferent arteriole of their own glomerulus.",
+   "review": "gfr-autoregulation"
+  }
+ ],
+ "figure": {
+  "figure": "sodium-raas-chain",
+  "caption": "Read from the kidney to the right, then down."
+ },
+ "chain": [
+  {
+   "cause": "Volume or pressure falls",
+   "effect": "the arteriole is stretched less, renal nerves fire more and less salt reaches the macula densa"
+  },
+  {
+   "cause": "The kidney releases renin",
+   "effect": "angiotensin I and then angiotensin II are made in the blood"
+  },
+  {
+   "cause": "Angiotensin II narrows arterioles and calls for aldosterone",
+   "effect": "the tubules take back more sodium"
+  },
+  {
+   "cause": "Water follows the sodium",
+   "effect": "extracellular volume and blood pressure rise, and renin falls again"
+  }
+ ],
+ "ideas": [
+  "The <b>amount</b> of sodium sets the volume of extracellular fluid. Its <b>concentration</b> is set by water balance.",
+  "<b>Renin</b> is released by low stretch, sympathetic nerves (β1) and low NaCl at the macula densa.",
+  "<b>Angiotensin II:</b> narrows arterioles, saves sodium in the proximal tubule, releases aldosterone, causes thirst.",
+  "<b>Aldosterone:</b> principal cells take in more Na<sup>+</sup> and give out more K<sup>+</sup>. Takes an hour or more.",
+  "<b>ANP</b> from stretched atria does the opposite: more sodium leaves."
+ ],
+ "misconception": {
+  "wrong": "If you eat more salt, your blood gets saltier until the kidneys remove it.",
+  "right": "The concentration hardly moves, because you drink and hold water. What grows is the volume of the extracellular fluid."
+ },
+ "check": [
+  "hph-sodium-raas-1",
+  "hph-sodium-raas-3",
+  "hph-sodium-raas-4",
+  "hph-sodium-raas-5",
+  "hph-sodium-raas-10",
+  "hph-sodium-raas-11",
+  "hph-sodium-raas-12",
+  "hph-sodium-raas-16"
+ ],
+ "summary": "Sodium stays outside cells and holds water there, so the amount of sodium sets the volume of the extracellular fluid. When volume falls, renin starts a chain that ends in angiotensin II and aldosterone, and sodium is saved. When volume rises, the chain goes quiet and ANP helps sodium leave."
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The t distribution and an… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A diver measures how much eight kelp blades grow in a week: 16, 19, 20, 21, 22, 24, 26 and 28 cm (invented data).">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/t-distribution-interval.html">
+<meta property="og:title" content="The t distribution and an… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A diver measures how much eight kelp blades grow in a week: 16, 19, 20, 21, 22, 24, 26 and 28 cm (invented data).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/t-distribution-interval.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/t-distribution-interval.html#reading",
+      "name": "The t distribution and an interval for a mean",
+      "url": "https://levlprep.com/biostatistics/notes/t-distribution-interval.html",
+      "description": "A diver measures how much eight kelp blades grow in a week: 16, 19, 20, 21, 22, 24, 26 and 28 cm (invented data).",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the t distribution and an interval for a mean explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Estimating with uncertainty",
+          "item": "https://levlprep.com/biostatistics/chapters/estimation.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The t distribution and an interval for a mean: notes",
+          "item": "https://levlprep.com/biostatistics/notes/t-distribution-interval.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="t-distribution-interval" data-unit="estimation">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/estimation.html">Estimating with uncertainty</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The t distribution and an interval for a mean: notes</span></nav>
+<p class="issue">Chapter 7 <i></i> Topic 7.5</p>
+<h1 class="deck bk-title" id="r3Title">The t distribution <span>and an interval for a mean</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=t-distribution-interval">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/t-distribution-interval.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="t-distribution-interval">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 7 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/distributions.html"><span class="bk-toc-n">6</span>Probability distributions</a>
+    <a class="bk-toc-chap" href="../chapters/estimation.html"><span class="bk-toc-chap-n">7</span><span><b>Estimating with uncertainty</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="estimation"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sampling-distribution-idea"><a href="sampling-distribution-idea.html"><span class="bk-toc-n">7.1</span>Sampling distributions</a></li><li data-toc-t="standard-error-bars"><a href="standard-error-bars.html"><span class="bk-toc-n">7.2</span>Standard error and error bars</a></li><li data-toc-t="central-limit"><a href="central-limit.html"><span class="bk-toc-n">7.3</span>The central limit theorem</a></li><li data-toc-t="confidence-interval-meaning"><a href="confidence-interval-meaning.html"><span class="bk-toc-n">7.4</span>What a confidence interval means</a></li><li class="current" data-toc-t="t-distribution-interval"><a href="#main" aria-current="page"><span class="bk-toc-n">7.5</span>The t distribution and an interval for a mean</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-goes-wrong-with-1-96">What goes wrong with 1.96</a><a href="#the-t-distribution">The t distribution</a><a href="#the-interval">The interval</a><a href="#before-and-after">Before and after</a><a href="#when-can-you-use-it">When can you use it?</a><a href="#t-or-z">t or z?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="interval-for-proportion"><a href="interval-for-proportion.html"><span class="bk-toc-n">7.6</span>A confidence interval for a proportion</a></li><li data-toc-t="sample-size-precision"><a href="sample-size-precision.html"><span class="bk-toc-n">7.7</span>Sample size for a margin of error</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/hypothesis-tests.html"><span class="bk-toc-n">8</span>Hypothesis testing</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A diver measures how much eight kelp blades grow in a week: 16, 19, 20, 21, 22, 24, 26 and 28 cm (invented data). What is the mean growth of all the blades in this kelp bed? You know what to do: <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="point-estimate">point estimate</a>, <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard error</a>, multiplier. But σ is unknown. All you have is <i>s</i>, from eight blades.</p>
+
+<h2 id="what-goes-wrong-with-1-96">What goes wrong with 1.96</h2>
+<p>The <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a> <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> is an <a class="gl" href="../notes/populations-parameters.html" data-c="estimate">estimate</a> too. In some samples it comes out too small, just by luck. Then the interval is too short, and it misses more often than it should. With 1.96 and eight values, a "95%" interval captures the true mean just 91% of the time. With four values it is 86%.</p>
+<p>The cure is a larger multiplier. How much larger was worked out by William Gosset, who worked with small samples of barley and yeast for the Guinness brewery in Dublin. He published it in 1908 under the name "Student".</p>
+
+<h2 id="the-t-distribution">The t distribution</h2>
+<p>Ask how many estimated standard errors the sample mean lies from the true mean:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>−</mo><mi>μ</mi></mrow><mrow><mi>s</mi><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">t = \frac{\bar{x} - \mu}{s / \sqrt{n}}</annotation></semantics></math></p>
+<p>If the <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> is normal, this number follows the <b><span class="gl" tabindex="0" data-c="t-distribution">t distribution</span></b> with <math class="bst-m"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math> <a class="gl" href="../notes/standard-deviation-variance.html" data-c="degrees-of-freedom">degrees of freedom</a> (df). It is <a class="gl" href="../notes/histograms-shape.html" data-c="symmetric-distribution">symmetric</a> and bell-shaped, like the <a class="gl" href="../notes/normal-curve.html" data-c="normal-distribution">normal curve</a>, but its tails are heavier. Large distances are more common, because <i>s</i> is sometimes too small.</p>
+<figure id="fig-tails"  class="bst-figure"><div class="bst-figimg" data-fig="t-distribution-tails"><img src="../figures/t-distribution-tails.svg" alt="Three bell curves centered at 0. The normal curve is the tallest and has the thinnest tails. The t curve with 9 degrees of freedom is slightly lower. The t curve with 2 degrees of freedom is the lowest in the middle and clearly the highest in the tails." width="640" height="445" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The fewer degrees of freedom, the heavier the tails. With many degrees of freedom you could not tell the two curves apart. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>So the <b><span class="gl" tabindex="0" data-c="t-multiplier">t multiplier</span></b>, written <i>t</i>*, is larger than <i>z</i>*. It depends on the <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-level">confidence level</a> and on the degrees of freedom.</p>
+<figure id="fig-mult"  class="bst-figure"><div class="bst-figimg" data-fig="t-distribution-multiplier"><img src="../figures/t-distribution-multiplier.svg" alt="A curve of the 95% t multiplier falls steeply from near 4 at the left edge to 2.78 at 4 degrees of freedom, 2.26 at 9 and 2.05 at 29. It approaches a dashed line at 1.96, the normal multiplier." width="640" height="442" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> For 5 values you must reach 2.78 standard errors to each side. For 30 values, 2.05 is enough. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In a printed table, find the row for your df. If it is missing, take the next lower row, which makes the interval a little too wide and never too short. A program uses the exact value.</p>
+
+<h2 id="the-interval">The interval</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="t-interval-mean">t-interval for a mean</span></b> is</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>±</mo><msup><mi>t</mi><mo>∗</mo></msup><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac><mspace width="2em"></mspace><mtext>df</mtext><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\bar{x} \pm t^* \frac{s}{\sqrt{n}} \qquad \text{df} = n - 1</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: the kelp blades.</b> Find the 95% <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="confidence-interval">confidence interval</a> for the mean growth.</p>
+<p><b>1. Check.</b> The blades were drawn at random. The values are roughly symmetric, with no outliers.</p>
+<p><b>2. Summaries.</b> <math class="bst-m"><semantics><mrow><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><mo>=</mo><mfrac><mn>176</mn><mn>8</mn></mfrac><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">\bar{x} = \frac{176}{8} = 22</annotation></semantics></math> cm. The <a class="gl" href="../notes/standard-deviation-variance.html" data-c="sum-of-squares">sum of squares</a> is 106, so <math class="bst-m"><semantics><mrow><mi>s</mi><mo>=</mo><msqrt><mfrac><mn>106</mn><mn>7</mn></mfrac></msqrt><mo>=</mo><mn>3.89</mn></mrow><annotation encoding="application/x-tex">s = \sqrt{\frac{106}{7}} = 3.89</annotation></semantics></math> cm.</p>
+<p><b>3. Standard error.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>3.89</mn><msqrt><mn>8</mn></msqrt></mfrac><mo>=</mo><mn>1.38</mn></mrow><annotation encoding="application/x-tex">\frac{3.89}{\sqrt{8}} = 1.38</annotation></semantics></math> cm.</p>
+<p><b>4. Multiplier.</b> df = 7, so <math class="bst-m"><semantics><mrow><msup><mi>t</mi><mo>∗</mo></msup><mo>=</mo><mn>2.365</mn></mrow><annotation encoding="application/x-tex">t^* = 2.365</annotation></semantics></math>.</p>
+<p><b>5. Interval.</b> <math class="bst-m"><semantics><mrow><mn>22</mn><mo>±</mo><mn>2.365</mn><mo>×</mo><mn>1.38</mn></mrow><annotation encoding="application/x-tex">22 \pm 2.365 \times 1.38</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>22</mn><mo>±</mo><mn>3.3</mn></mrow><annotation encoding="application/x-tex">= 22 \pm 3.3</annotation></semantics></math>, or 18.7 to 25.3 cm.</p>
+<p><b>6. Interpret.</b> We are 95% confident that the mean weekly growth of all blades in this kelp bed is between 18.7 and 25.3 cm.</p>
+</div>
+<p>Three of the eight blades lie outside the interval. That is fine. The interval is for the mean.</p>
+
+<h2 id="before-and-after">Before and after</h2>
+<p>If each unit is measured twice, work with the <i>differences</i>. They are one sample, so the same formula applies.</p>
+<div class="worked">
+<p><b>Worked problem: read a program's output.</b> Ten patients rate their knee stiffness before and after a month of exercises. A program prints for the change (after minus before): N 10, mean −1.8, SD 2.0, SE 0.632, 95% CI −3.23 to −0.37. Check it and interpret it.</p>
+<p><b>1. Standard error.</b> <math class="bst-m"><semantics><mrow><mfrac><mn>2.0</mn><msqrt><mn>10</mn></msqrt></mfrac><mo>=</mo><mn>0.632</mn></mrow><annotation encoding="application/x-tex">\frac{2.0}{\sqrt{10}} = 0.632</annotation></semantics></math>. It agrees.</p>
+<p><b>2. Multiplier.</b> df = 9, so <math class="bst-m"><semantics><mrow><msup><mi>t</mi><mo>∗</mo></msup><mo>=</mo><mn>2.262</mn></mrow><annotation encoding="application/x-tex">t^* = 2.262</annotation></semantics></math>. The margin is <math class="bst-m"><semantics><mrow><mn>2.262</mn><mo>×</mo><mn>0.632</mn><mo>=</mo><mn>1.43</mn></mrow><annotation encoding="application/x-tex">2.262 \times 0.632 = 1.43</annotation></semantics></math>.</p>
+<p><b>3. Interval.</b> <math class="bst-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.8</mn><mo>±</mo><mn>1.43</mn></mrow><annotation encoding="application/x-tex">-1.8 \pm 1.43</annotation></semantics></math> gives −3.23 to −0.37. It agrees.</p>
+<p><b>4. Interpret.</b> We are 95% confident that stiffness falls by between 0.37 and 3.23 points on average.</p>
+<p><b>5. Limit.</b> There was no <a class="gl" href="../notes/controls-blinding.html" data-c="control-group">control group</a>, so the exercises are just one possible reason for the fall.</p>
+</div>
+
+<h2 id="when-can-you-use-it">When can you use it?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Condition</th><th>How to check</th><th>If it fails</th></tr></thead>
+<tbody>
+<tr><th>Random sample</th><td>how were the units drawn?</td><td>the interval may be centered on the wrong value</td></tr>
+<tr><th>Independent values</th><td>one value per unit?</td><td>average within units first</td></tr>
+<tr><th>Nearly normal population, or a large sample</th><td>plot the data</td><td>transform the data or use another method (chapter 10)</td></tr>
+</tbody>
+</table></div>
+<p>The last condition can be met roughly. The t-interval is a <b><span class="gl" tabindex="0" data-c="robust-method">robust method</span></b>: moderate departures from normal do little harm, and less as the sample grows. A common guide:</p>
+<ul>
+<li>Fewer than 15 values: the data should look close to normal, with no outliers.</li>
+<li>15 to 30 or 40 values: some <a class="gl" href="../notes/histograms-shape.html" data-c="skewed-distribution">skew</a> is fine, extreme outliers are not.</li>
+<li>More than that: even clear skew is usually fine.</li>
+</ul>
+<p>These cutoffs differ a little between books. With tiny samples no plot can show much, so ask what is known about such measurements from other studies.</p>
+
+<h2 id="t-or-z">t or z?</h2>
+<p>For a mean, use <i>t</i> whenever the standard deviation came from your sample. Some classes switch to 1.96 when <i>n</i> is above 30. The results are close: with 40 values, <i>t</i>* is 2.02. Programs use <i>t</i> at any size, and so can you.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using <i>n</i> for the degrees of freedom.</b> It is <math class="bst-m"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math>. The standard error uses <i>n</i>.</li>
+<li><b>Reading the wrong column of the table.</b> Some tables are labeled by the area in one tail. For 95% confidence, that is 0.025.</li>
+<li><b>Forgetting the root.</b> <math class="bst-m"><semantics><mrow><msup><mi>t</mi><mo>∗</mo></msup><mo>×</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">t^* \times s</annotation></semantics></math> is not a <a class="gl" href="../notes/confidence-interval-meaning.html" data-c="margin-of-error">margin of error</a>.</li>
+<li><b>Treating before and after values as separate samples.</b> Take the differences.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:t-distribution-interval">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="confidence-interval-meaning.html"><span>&larr; Previous topic</span><b>What a confidence interval means</b></a><a class="tb-chapter-link next" href="interval-for-proportion.html"><span>Next topic &rarr;</span><b>A confidence interval for a proportion</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/t-distribution-interval.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:t-distribution-interval">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

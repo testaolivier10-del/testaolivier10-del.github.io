@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "glycolysis-steps-s1": {
+   "kind": "quantitative",
+   "title": "Starting with almost no ATP",
+   "text": "A tube holds all the enzymes of glycolysis, 20 µmol of glucose, 3.0 µmol of ATP, and more than enough ADP, phosphate and NAD<sup>+</sup>. Nothing else in the tube uses ATP. The ATP is measured at three moments. A µmol is a millionth of a mole.",
+   "invented": true,
+   "table": {
+    "caption": "ATP in the tube (invented data for practice)",
+    "cols": [
+     "Moment",
+     "ATP in the tube (µmol)"
+    ],
+    "rows": [
+     [
+      "Start",
+      "3.0"
+     ],
+     [
+      "A few seconds later",
+      "Below 1"
+     ],
+     [
+      "When the glucose is used up",
+      "?"
+     ]
+    ]
+   }
+  },
+  "glycolysis-steps-s2": {
+   "kind": "quantitative",
+   "title": "Red blood cells with a weak last enzyme",
+   "text": "Mature red blood cells have no mitochondria. A person has an inherited condition in which pyruvate kinase, the enzyme of the last step of glycolysis, works poorly. That step turns PEP and ADP into pyruvate and ATP. Levels in this person's red blood cells are compared with those of unaffected people.",
+   "invented": true,
+   "table": {
+    "caption": "Red blood cells of one person (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Level (unaffected = 1.0)"
+    ],
+    "rows": [
+     [
+      "Glucose 6-phosphate (early)",
+      "1.2"
+     ],
+     [
+      "PEP (just before the last step)",
+      "3.1"
+     ],
+     [
+      "Pyruvate",
+      "0.5"
+     ],
+     [
+      "ATP",
+      "0.6"
+     ]
+    ]
+   }
+  },
+  "glycolysis-steps-s3": {
+   "kind": "quantitative",
+   "title": "What sets the pace",
+   "text": "Phosphofructokinase (PFK) adds the second phosphate to the sugar in glycolysis. A lab measures its speed in three mixtures. AMP is what builds up when a cell has used a lot of its ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of PFK (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "PFK speed (% of the fastest)"
+    ],
+    "rows": [
+     [
+      "Low ATP",
+      "88"
+     ],
+     [
+      "High ATP",
+      "20"
+     ],
+     [
+      "High ATP with AMP added",
+      "70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-glycolysis-steps-1",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does glycolysis leave at the end from one glucose?",
+   "options": [
+    "One pyruvate, six CO<sub>2</sub> and a net gain of two ATP",
+    "Two pyruvates, two NADH and a net gain of two ATP",
+    "Two pyruvates, two FADH<sub>2</sub> and a net gain of four ATP",
+    "Two G3P, two NADH and a net gain of four ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Spend two ATP, make four, keep two. Load two NADH on the way.",
+    "options": [
+     "No carbon is released in glycolysis.",
+     "Right: all six carbons are in the two pyruvates.",
+     "Four ATP are made, but two were spent. The carrier here is NAD<sup>+</sup>.",
+     "G3P is a halfway point, not the end."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-2",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the ATP fall before it rises?",
+   "stimulus": "glycolysis-steps-s1",
+   "options": [
+    "The early steps spend ATP, and the steps that make ATP come later",
+    "ATP breaks down by itself until enough NADH has formed",
+    "The enzymes use ATP as the material that pyruvate is made from",
+    "Oxygen in the tube has to be used up before any new ATP can form"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Investment first, payoff second. That order shows up as a dip.",
+    "options": [
+     "Right: the cell must pay first. The payoff follows a moment later.",
+     "ATP in water is slow to split without an enzyme.",
+     "Pyruvate is made from the carbon of glucose.",
+     "Glycolysis does not use oxygen."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-3",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many µmol of glucose can the 3.0 µmol of ATP get through the investment phase in the first round?",
+   "stimulus": "glycolysis-steps-s1",
+   "why": {
+    "correct": "Each glucose costs two ATP: $\\frac{3.0}{2} = 1.5$ µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Each glucose takes two phosphate groups from two ATP, not one."
+     },
+     {
+      "value": 6,
+      "why": "That is upside down. Divide the ATP by two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-4",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many µmol of ATP are in the tube when the glucose is used up?",
+   "stimulus": "glycolysis-steps-s1",
+   "why": {
+    "correct": "The net gain is 2 ATP for each glucose: 20 × 2 = 40 µmol. Add the 3.0 µmol from the start: 43 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 83,
+      "why": "You used four ATP for each glucose. Two of the four pay back what was spent."
+     },
+     {
+      "value": 40,
+      "why": "That is the gain. The tube already held 3.0 µmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-5",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second tube is the same but holds no ATP at all. What happens to its glucose?",
+   "stimulus": "glycolysis-steps-s1",
+   "options": [
+    "It is used up at the same speed, because the net result is a gain of ATP",
+    "It is used up slowly, because ADP can do the same job as ATP here",
+    "It stays as glucose, because the first step needs a phosphate from ATP",
+    "It turns into pyruvate, but without any ATP being made"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is like a business that will earn money but needs some cash to open its doors.",
+    "options": [
+     "A gain at the end is no help if the first step cannot start.",
+     "ADP is not used in place of ATP by the enzymes of the first steps.",
+     "Right: the pathway makes ATP, but it needs a little to begin.",
+     "Pyruvate cannot form if the first step does not run."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-6",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair of numbers points most directly to the last step?",
+   "stimulus": "glycolysis-steps-s2",
+   "options": [
+    "Glucose 6-phosphate up a little, ATP down",
+    "Glucose 6-phosphate up a little, pyruvate down",
+    "PEP up, glucose 6-phosphate up a little",
+    "PEP up, pyruvate down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the place where levels change from high to low. The slow step sits between them.",
+    "options": [
+     "Many problems could cause this pair.",
+     "These two are nine steps apart. The trouble could be anywhere between.",
+     "Both come before the weak step, so they do not show where it is.",
+     "Right: the molecule before the step piles up, and the one after it runs short."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-7",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP does the last step make for each glucose that passes through all of glycolysis?",
+   "stimulus": "glycolysis-steps-s2",
+   "why": {
+    "correct": "Each PEP gives one ATP, and one glucose gives two PEP. That makes two."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Glucose is split in half. Each half passes through this step."
+     },
+     {
+      "value": 4,
+      "why": "That is the total for the whole payoff phase. The other two come from an earlier step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-8",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The person's red blood cells suffer much more than their heart muscle cells would with the same weak enzyme. Why?",
+   "stimulus": "glycolysis-steps-s2",
+   "options": [
+    "Red blood cells need far more ATP than heart muscle cells do",
+    "Red blood cells have no mitochondria, so glycolysis is their whole supply of ATP",
+    "Red blood cells carry oxygen, and that oxygen stops several enzymes of glycolysis",
+    "Red blood cells store fat, which takes up the ATP that is made"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cell with one source of income is hurt most when that source shrinks.",
+    "options": [
+     "Heart muscle never rests and needs much more.",
+     "Right: heart cells make most of their ATP in mitochondria and can use other fuels.",
+     "Oxygen does not stop these enzymes.",
+     "Red blood cells do not store fat."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-9",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does high ATP slow PFK, compared with low ATP?",
+   "stimulus": "glycolysis-steps-s3",
+   "why": {
+    "correct": "$\\frac{88}{20} = 4.4$ times slower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      88,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 68,
+      "why": "That is the difference in percentage points. Divide to get a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-10",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "ATP is used by PFK, and yet a lot of ATP slows it. How can both be true?",
+   "stimulus": "glycolysis-steps-s3",
+   "options": [
+    "ATP also binds at a second site, which changes the shape of the enzyme",
+    "ATP uses up the sugar, so the enzyme has nothing left to work on",
+    "ATP breaks the peptide bonds of the enzyme when there is too much of it",
+    "ATP turns into AMP on the enzyme, and AMP is what blocks it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One molecule can have two roles at two sites: raw material at one, signal at the other.",
+    "options": [
+     "Right: this is allosteric control, from Enzyme activity, inhibitors and feedback.",
+     "That would be a lack of substrate, and AMP would not repair it.",
+     "A broken enzyme would not speed up again when AMP is added.",
+     "The table shows that AMP speeds it up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-11",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You start to sprint up a flight of stairs. What happens at PFK in your leg muscles?",
+   "stimulus": "glycolysis-steps-s3",
+   "options": [
+    "ATP rises and AMP falls, so PFK slows down",
+    "ATP and AMP stay out of it, because PFK responds to oxygen",
+    "ATP is used faster and AMP rises, so PFK speeds up",
+    "AMP is turned into glucose, so PFK has more sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The product of the pathway turns it down, and the sign of need turns it up. That is feedback.",
+    "options": [
+     "Hard work uses ATP faster, so the change goes the other way.",
+     "The table shows that ATP and AMP matter.",
+     "Right: the signs of low energy open the tap.",
+     "AMP is not made into glucose in this way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-12",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events of glycolysis in order.",
+   "options": [
+    "Two phosphate groups from ATP are added to the sugar",
+    "The six carbon sugar splits into two pieces of three carbons",
+    "Each G3P gives electrons to NAD<sup>+</sup>",
+    "Phosphate groups move to ADP, and pyruvate is left"
+   ],
+   "why": {
+    "correct": "Load the sugar, split it, take the electrons, then collect the ATP."
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-13",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A yeast cell sends 15 glucose molecules through glycolysis. How many carbon atoms are in the pyruvate it makes?",
+   "why": {
+    "correct": "15 glucose give 30 pyruvates, and each has 3 carbons: 90. That equals 15 × 6, so no carbon was lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "Each glucose gives two pyruvates, not one."
+     },
+     {
+      "value": 30,
+      "why": "That is the number of pyruvates. Each has three carbons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-14",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Set up the net number of ATP from 45 glucose molecules in glycolysis, using the ATP made and the ATP spent for each glucose.",
+   "why": {
+    "correct": "Each glucose makes 4 ATP and costs 2, so the net is 45 × (4 − 2) = 90."
+   },
+   "setup": {
+    "answer": "45*(4-2)",
+    "mistakes": [
+     {
+      "expr": "45*4",
+      "why": "That leaves out the two ATP spent on each glucose."
+     },
+     {
+      "expr": "45*(4+2)",
+      "why": "The ATP spent is taken away, not added."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       45,
+       {
+        "fn": "sub",
+        "args": [
+         4,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0
+    }
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-15",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are true of glycolysis? Select all that apply.",
+   "options": [
+    "It happens in the cytosol",
+    "It uses oxygen",
+    "It releases CO<sub>2</sub>",
+    "It is found in bacteria, plants and animals"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "No membrane, no oxygen, no lost carbon. That is why almost any cell can run it.",
+    "options": [
+     "Right: its enzymes are dissolved there.",
+     "Not true. No step uses O<sub>2</sub>, though cells with oxygen run it too.",
+     "Not true. All six carbons are still in the two pyruvates.",
+     "Right: nearly all organisms have it, which suggests that it is very old."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-16",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nurse draws blood to measure its glucose, but the tube sits for hours at room temperature. The reading comes out too low. Why?",
+   "options": [
+    "Oxygen in the tube reacts with the glucose in the blood plasma",
+    "Blood cells in the tube are alive and keep running glycolysis",
+    "Glucose sinks slowly to the bottom of the tube with the cells",
+    "Blood cells turn the glucose back into starch while they rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Taken out of the body, the cells still need ATP.",
+    "options": [
+     "Glucose does not react with oxygen on its own at this temperature.",
+     "Right: the cells go on taking up glucose. Some tubes hold fluoride, which blocks one enzyme of glycolysis.",
+     "Glucose is dissolved and does not settle.",
+     "Blood cells do not make starch."
+    ]
+   }
+  },
+  {
+   "id": "gbi-glycolysis-steps-17",
+   "unit": "cellular-respiration",
+   "topic": "glycolysis-steps",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell adds a phosphate group to glucose as soon as it enters. Besides getting glycolysis started, how does this help the cell?",
+   "options": [
+    "It makes the glucose nonpolar, so it can be stored inside the membrane until it is needed",
+    "It releases energy that the cell uses to make its first ATP",
+    "It gives the sugar a charge, so it cannot leak back out through the membrane",
+    "It removes the electrons from the sugar before NAD<sup>+</sup> is needed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It also keeps the level of plain glucose low inside the cell, so more keeps diffusing in.",
+    "options": [
+     "A phosphate group is charged, so the sugar becomes even more hydrophilic.",
+     "This step costs an ATP.",
+     "Right: the glucose transporter does not fit the new molecule, and charge keeps it from crossing the bilayer.",
+     "The electrons are taken later, from G3P."
+    ]
+   }
+  }
+ ]
+}

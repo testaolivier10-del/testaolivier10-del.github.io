@@ -957,6 +957,206 @@
         ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
       ],
     },
+    generalbiology: {
+      name: 'General Biology',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/generalbiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['science-of-life', 'atoms-water'],
+      passes: [
+        { id: 'generalbiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'generalbiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    biostatistics: {
+      name: 'Biostatistics',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/biostatistics-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['data-samples', 'graphs-summaries'],
+      passes: [
+        { id: 'biostatistics-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'biostatistics-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    humanphysiology: {
+      name: 'Human Physiology',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/humanphysiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['physiology-foundations', 'cells-molecules'],
+      passes: [
+        { id: 'humanphysiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'humanphysiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    ecology: {
+      name: 'Ecology',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/ecology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['ecology-science', 'climate-soils'],
+      passes: [
+        { id: 'ecology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'ecology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    immunology: {
+      name: 'Immunology',
+      // Live since 2027-01-01, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-courses-3.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/immunology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['immune-overview', 'innate-immune-recognition'],
+      passes: [
+        { id: 'immunology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'immunology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
   };
 
   // Which course a page belongs to, for returnCourse().
@@ -984,6 +1184,11 @@
     { key: 'generalchemistry', path: '/generalchemistry/' },
     { key: 'collegephysics', path: '/collegephysics/' },
     { key: 'evolution', path: '/evolution/' },
+    { key: 'generalbiology', path: '/generalbiology/' },
+    { key: 'biostatistics', path: '/biostatistics/' },
+    { key: 'humanphysiology', path: '/humanphysiology/' },
+    { key: 'ecology', path: '/ecology/' },
+    { key: 'immunology', path: '/immunology/' },
   ];
   // courses:end
 

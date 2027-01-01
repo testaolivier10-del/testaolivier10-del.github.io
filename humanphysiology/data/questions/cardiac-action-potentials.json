@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "cardiac-action-potentials-s1": {
+   "kind": "visual",
+   "title": "Two heart cells",
+   "text": "Both cells were recorded alone in a dish at 37 °C. No nerve was attached to either one.",
+   "invented": true,
+   "figure": "cardiac-action-potentials-plain"
+  },
+  "cardiac-action-potentials-s2": {
+   "kind": "quantitative",
+   "title": "What sets the time between beats",
+   "text": "Pacemaker cells were recorded under three conditions. The drift is close to a straight line from the most negative voltage to threshold. Each action potential itself lasts 200 ms.",
+   "invented": true,
+   "table": {
+    "caption": "Pacemaker cells under three conditions (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Most negative voltage (mV)",
+     "Threshold (mV)",
+     "Slope of the drift (mV per second)"
+    ],
+    "rows": [
+     [
+      "Control",
+      "−62",
+      "−40",
+      "40"
+     ],
+     [
+      "Condition 1",
+      "−62",
+      "−40",
+      "80"
+     ],
+     [
+      "Condition 2",
+      "−70",
+      "−40",
+      "30"
+     ]
+    ]
+   }
+  },
+  "cardiac-action-potentials-s3": {
+   "kind": "quantitative",
+   "title": "Where the calcium comes from",
+   "text": "Strips of two muscles were stimulated in three bath solutions. Force is given as a percent of each strip's own force in the normal bath. Ryanodine, at the dose used, stops the sarcoplasmic reticulum from releasing calcium.",
+   "invented": true,
+   "table": {
+    "caption": "Force in two muscle strips (invented data for practice)",
+    "cols": [
+     "Bath",
+     "Strip 1: force (%)",
+     "Strip 2: force (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "100",
+      "100"
+     ],
+     [
+      "No calcium in the bath, first few twitches",
+      "97",
+      "2"
+     ],
+     [
+      "Normal calcium plus ryanodine",
+      "4",
+      "22"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-cardiac-action-potentials-1",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which ion carries most of the upstroke in a cell of the sinoatrial node?",
+   "options": [
+    "Sodium, through fast voltage-gated channels",
+    "Calcium, through L-type channels",
+    "Potassium, through delayed channels",
+    "Chloride, through leak channels"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Node cells rest too far from −90 mV for fast sodium channels to recover, so calcium does the job.",
+    "options": [
+     "That is true of ventricular muscle. Fast sodium channels play little part in the node.",
+     "Right: they open more slowly than sodium channels, so the upstroke is slower too.",
+     "Potassium leaves the cell and brings the voltage down.",
+     "Chloride has only a small role here."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-2",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which feature shows that the cell on the right will fire again by itself?",
+   "stimulus": "cardiac-action-potentials-s1",
+   "options": [
+    "Its peak voltage is lower than that of the cell on the left",
+    "Its action potential is shorter than that of the cell on the left",
+    "It repolarizes fully before the next action potential starts",
+    "Its voltage climbs between beats until it reaches threshold"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look between the action potentials. A flat line waits for a signal, and a rising line makes its own.",
+    "options": [
+     "The height of the peak does not say what happens between beats.",
+     "A short action potential could still end in a steady rest.",
+     "Both cells repolarize fully.",
+     "Right: there is no flat resting level, so the next beat starts without help."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-3",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the ventricular cell, which ion movements hold the voltage nearly flat in phase 2?",
+   "stimulus": "cardiac-action-potentials-s1",
+   "options": [
+    "Sodium in, balanced by chloride in",
+    "Potassium in, balanced by calcium out",
+    "Calcium in, balanced by potassium out",
+    "No ions cross, because the channels are shut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A flat voltage means that inward and outward currents are equal, not that they are zero.",
+    "options": [
+     "Most sodium channels have inactivated by this time.",
+     "Both directions are reversed.",
+     "Right: the two currents nearly cancel, so the voltage hardly moves.",
+     "If no current flowed the cell could hold a voltage, but calcium is entering all through phase 2."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-4",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the potassium channels that open in phase 3. What happens to the trace on the left?",
+   "stimulus": "cardiac-action-potentials-s1",
+   "options": [
+    "The action potential lasts longer",
+    "The upstroke becomes much slower",
+    "The resting voltage turns positive",
+    "The plateau disappears altogether"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Phase 3 is potassium leaving. Slow it and the action potential stretches out.",
+    "options": [
+     "Right: with less potassium leaving, repolarization comes later.",
+     "The upstroke depends on fast sodium channels.",
+     "Other potassium channels, open at rest, still hold the cell near −90 mV.",
+     "The plateau ends when potassium wins. Weaker potassium current makes it longer."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-5",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the control, how many milliseconds does the drift take to reach threshold?",
+   "stimulus": "cardiac-action-potentials-s2",
+   "why": {
+    "correct": "The voltage has to climb from −62 to −40, which is 22 mV. At 40 mV per second that takes 22/40 = 0.55 s, or 550 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          -40,
+          -62
+         ]
+        },
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That uses 40 mV as the distance. The climb is from −62 to −40, only 22 mV."
+     },
+     {
+      "value": 0.55,
+      "why": "That is in seconds. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-6",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the heart rate in the control, in beats per minute?",
+   "stimulus": "cardiac-action-potentials-s2",
+   "why": {
+    "correct": "One full cycle is the drift plus the action potential: 550 + 200 = 750 ms. A minute has 60,000 ms, and 60,000/750 = 80 beats/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60000,
+      {
+       "fn": "add",
+       "args": [
+        550,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60000,
+        550
+       ]
+      },
+      "why": "That leaves out the 200 ms of the action potential itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-7",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the heart rate in condition 2, in beats per minute?",
+   "stimulus": "cardiac-action-potentials-s2",
+   "why": {
+    "correct": "The climb is 30 mV at 30 mV per second, so it takes 1000 ms. The cycle is 1200 ms, and 60,000/1200 = 50 beats/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60000,
+      {
+       "fn": "add",
+       "args": [
+        1000,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "beats/min",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60000,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            {
+             "fn": "div",
+             "args": [
+              22,
+              30
+             ]
+            }
+           ]
+          },
+          200
+         ]
+        }
+       ]
+      },
+      "why": "The start has moved too. The climb is now from −70 to −40, which is 30 mV."
+     },
+     {
+      "value": 60,
+      "why": "That leaves out the 200 ms of the action potential."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-8",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which signals fit the two conditions?",
+   "stimulus": "cardiac-action-potentials-s2",
+   "options": [
+    "Condition 1 is acetylcholine, condition 2 is norepinephrine",
+    "Condition 1 is norepinephrine, condition 2 is acetylcholine",
+    "Both are norepinephrine, at a low dose and then a high dose",
+    "Both are acetylcholine, at a low dose and then a high dose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From \"Autonomic neurotransmitters\": norepinephrine acts on β1 receptors and raises cAMP. Acetylcholine acts on M2 receptors, opens potassium channels and lowers cAMP.",
+    "options": [
+     "This is reversed. Acetylcholine slows the drift.",
+     "Right: a steeper drift comes from β1 receptors, and a lower start with a flatter drift from M2 receptors.",
+     "Norepinephrine makes the drift steeper. Condition 2 is flatter than the control.",
+     "Acetylcholine makes the drift flatter. Condition 1 is steeper than the control."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-9",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which strip is ventricular muscle?",
+   "stimulus": "cardiac-action-potentials-s3",
+   "options": [
+    "Strip 1, because it keeps its force without calcium in the bath",
+    "Strip 2, because it fails as soon as the bath has no calcium",
+    "Strip 1, because ryanodine removes 96% of its force",
+    "Strip 2, because it has no sarcoplasmic reticulum of its own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Heart muscle needs calcium from outside as the trigger. Skeletal muscle does not.",
+    "options": [
+     "That is skeletal muscle. Its voltage sensors pull the release channels open directly.",
+     "Right: without the calcium that enters, nothing triggers release from the store.",
+     "That shows a full reliance on the store, which is the pattern of skeletal muscle.",
+     "It has one: ryanodine cost it 78% of its force."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-10",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Strip 2 still makes 22% of its force with ryanodine. What supplies the calcium for that?",
+   "stimulus": "cardiac-action-potentials-s3",
+   "options": [
+    "Calcium released by the mitochondria in each twitch",
+    "Calcium left bound to troponin from the twitch before",
+    "Calcium that enters through L-type channels in the plateau",
+    "Calcium pumped in from the bath by the Na<sup>+</sup>/K<sup>+</sup> pump"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two sources feed the filaments: a small share from outside and a large share from the store.",
+    "options": [
+     "Mitochondria take up some calcium but are not the source for a twitch.",
+     "Troponin must let go of calcium for the strip to relax between twitches.",
+     "Right: the trigger calcium also reaches the filaments, just far less than the store gives.",
+     "That pump moves sodium and potassium, not calcium."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-11",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another strip, 25 of every 100 calcium ions that reach the cytosol in a beat came from outside. To stay in steady state the Na<sup>+</sup>/Ca<sup>2+</sup> exchanger must send those 25 back out. It moves 3 Na<sup>+</sup> in for each Ca<sup>2+</sup> out. How many Na<sup>+</sup> enter this way per 100 calcium ions?",
+   "stimulus": "cardiac-action-potentials-s3",
+   "why": {
+    "correct": "What came in must go out: 25 Ca<sup>2+</sup> leave, and each costs 3 Na<sup>+</sup>, so 75 Na<sup>+</sup> enter. The other 75 Ca<sup>2+</sup> go back into the store."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "Only the calcium that came from outside has to leave the cell. The rest goes back into the store."
+     },
+     {
+      "value": 8.333333333333334,
+      "why": "Three sodium ions move for each calcium ion, so multiply by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-12",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Skeletal muscle can hold a steady, fused contraction. Heart muscle cannot. Why?",
+   "options": [
+    "Its refractory period lasts almost as long as its twitch",
+    "Its filaments have too few cross-bridges to hold force",
+    "Its cells are too poorly connected to act together",
+    "Its calcium stores are emptied by a single contraction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The long plateau keeps sodium channels inactivated. That protects filling: a heart that stayed clenched could not refill.",
+    "options": [
+     "Right: by the time a new action potential can start, the muscle has mostly relaxed.",
+     "Heart muscle has plenty of cross-bridges.",
+     "They are joined by gap junctions, better than skeletal fibers are.",
+     "The stores refill within each beat."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-13",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Potassium in the fluid outside ventricular cells rises from 4 to 8 mM. Inside it stays at 140 mM. What is the new equilibrium potential for potassium at 37 °C, in mV?",
+   "why": {
+    "correct": "$E_K = 61.5 \\times \\log(\\frac{8}{140}) = -76$ mV. It was −95 mV at 4 mM, so the resting cell depolarizes toward the new value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "equilibriumMv",
+     "args": [
+      1,
+      8,
+      140
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        4,
+        140
+       ]
+      },
+      "why": "That is the value before the rise, with 4 mM outside."
+     },
+     {
+      "from": {
+       "fn": "equilibriumMv",
+       "args": [
+        1,
+        140,
+        8
+       ]
+      },
+      "why": "The ratio is outside over inside, so 8 goes on top. The sign should be negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-14",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "That rise in potassium leaves ventricular cells resting about 15 mV less negative. How does the next upstroke change?",
+   "options": [
+    "It is faster, because the cell is closer to threshold",
+    "It is the same, because sodium channels ignore the resting voltage",
+    "It is faster, because potassium also enters during the upstroke",
+    "It is slower, because more sodium channels stay inactivated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From \"Voltage-gated channels\": sodium channels recover from inactivation only when the membrane is negative enough.",
+    "options": [
+     "Being closer to threshold helps a cell fire, but the upstroke depends on how many sodium channels are ready.",
+     "Their inactivation gates depend strongly on it.",
+     "Potassium leaves the cell. It does not enter.",
+     "Right: a less negative rest leaves fewer channels ready to open, so the signal also spreads more slowly."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-15",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks HCN channels and nothing else. Which effects do you expect? Select all that apply.",
+   "options": [
+    "The drift between beats becomes flatter",
+    "The ventricular plateau becomes shorter",
+    "The heart rate falls",
+    "The force of each heartbeat drops sharply"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "HCN channels act between beats in pacemaker cells. Slowing the drift slows the rate.",
+    "options": [
+     "Right: the funny current starts the drift.",
+     "Not right: the plateau depends on calcium and potassium channels.",
+     "Right: it takes longer to reach threshold.",
+     "Not right: force depends on calcium, which this drug leaves alone."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-16",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What passes through the gap junctions of an intercalated disc and makes the next cell fire? Select all that apply.",
+   "options": [
+    "Acetylcholine released from the first cell",
+    "Calcium released from the T-tubules",
+    "Current carried by positive ions",
+    "Tension passed along the thin filaments"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Gap junctions are direct electrical links, so a whole chamber can act as one.",
+    "options": [
+     "Not right: no transmitter is needed between heart cells.",
+     "Not right: T-tubules bring the signal inward in the same cell. They are not a calcium store.",
+     "Right: positive charge flows into the resting neighbor and brings it to threshold.",
+     "Not right: force crosses the disc through its anchors, not through gap junctions."
+    ]
+   }
+  },
+  {
+   "id": "hph-cardiac-action-potentials-17",
+   "unit": "heart-physiology",
+   "topic": "cardiac-action-potentials",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain in a ventricular cell.",
+   "why": {
+    "correct": "This is calcium-induced calcium release, followed by the same filament steps as in skeletal muscle."
+   },
+   "specific": {
+    "frame": "The action potential opens ___ channels. The calcium that enters opens ___ on the store. Calcium then binds ___ and the cell contracts.",
+    "slots": {
+     "a": {
+      "label": "Channel in the surface membrane",
+      "options": [
+       "L-type calcium",
+       "HCN",
+       "chloride"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "HCN channels start the drift in pacemaker cells.",
+       "2": "Chloride channels do not carry the trigger."
+      }
+     },
+     "b": {
+      "label": "Protein on the store",
+      "options": [
+       "ryanodine receptors",
+       "calcium pumps",
+       "gap junctions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pumps put calcium back into the store.",
+       "2": "Gap junctions join neighboring cells."
+      }
+     },
+     "c": {
+      "label": "Filament protein",
+      "options": [
+       "troponin",
+       "myosin",
+       "titin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Calcium acts on the thin filament in heart and skeletal muscle.",
+       "2": "Titin is a spring, not a calcium switch."
+      }
+     }
+    },
+    "model": "The action potential opens L-type calcium channels. The calcium that enters opens ryanodine receptors on the store. Calcium then binds troponin and the cell contracts."
+   }
+  }
+ ]
+}

@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "carbon-dioxide-transport-s1": {
+   "kind": "quantitative",
+   "title": "Two samples, three forms",
+   "text": "Blood was taken from an artery and from the pulmonary artery of an invented volunteer at rest. All values are mL of CO<sub>2</sub> per dL of blood. The cardiac output is 5.0 L/min.",
+   "invented": true,
+   "table": {
+    "caption": "Carbon dioxide in blood (invented data for practice)",
+    "cols": [
+     "Form",
+     "Arterial",
+     "Mixed venous"
+    ],
+    "rows": [
+     [
+      "Dissolved",
+      "2.6",
+      "3.0"
+     ],
+     [
+      "Bicarbonate",
+      "43.4",
+      "45.9"
+     ],
+     [
+      "Carbamino",
+      "2.2",
+      "3.4"
+     ]
+    ]
+   }
+  },
+  "carbon-dioxide-transport-s2": {
+   "kind": "quantitative",
+   "title": "What does a red cell add?",
+   "text": "A researcher bubbled CO<sub>2</sub> through five tubes for two seconds and measured how much bicarbonate formed. Invented values, with whole blood set to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Five tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Bicarbonate formed in 2 s"
+    ],
+    "rows": [
+     [
+      "1. Whole blood",
+      "100"
+     ],
+     [
+      "2. Plasma alone",
+      "1"
+     ],
+     [
+      "3. Plasma with carbonic anhydrase added",
+      "30"
+     ],
+     [
+      "4. Whole blood, carbonic anhydrase blocked",
+      "3"
+     ],
+     [
+      "5. Whole blood, bicarbonate-chloride exchanger blocked",
+      "40"
+     ]
+    ]
+   }
+  },
+  "carbon-dioxide-transport-s3": {
+   "kind": "visual",
+   "title": "How much at each pressure?",
+   "text": "The graph shows the CO<sub>2</sub> content of blood against P<sub>CO2</sub> for blood full of oxygen and for blood with 75% saturation. Point a is arterial blood and point v is mixed venous blood.",
+   "invented": true,
+   "figure": "carbon-dioxide-transport-curve"
+  }
+ },
+ "items": [
+  {
+   "id": "hph-carbon-dioxide-transport-1",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which form accounts for most of the CO<sub>2</sub> in blood?",
+   "options": [
+    "CO<sub>2</sub> bound to the iron of hemoglobin",
+    "Bicarbonate, mostly in the plasma",
+    "CO<sub>2</sub> dissolved in plasma and red cells",
+    "Carbonic acid in the water of the plasma"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gas is turned into an ion, and the ion is very soluble.",
+    "options": [
+     "Iron binds oxygen. CO<sub>2</sub> binds to amino groups of the protein.",
+     "Right: about 90% of all the CO<sub>2</sub> in arterial blood is in this form.",
+     "That is about 5%.",
+     "It falls apart almost at once, so very little is there at any time."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-2",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much CO<sub>2</sub> does each dL of blood pick up in the tissues, in mL?",
+   "stimulus": "carbon-dioxide-transport-s1",
+   "why": {
+    "correct": "52.3 − 48.2 = 4.1 mL per dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        3,
+        45.9,
+        3.4
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        2.6,
+        43.4,
+        2.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "units": [
+     "mL",
+     "mL per dL"
+    ],
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        3,
+        45.9,
+        3.4
+       ]
+      },
+      "why": "That is the whole content of venous blood. Subtract what was there in the arteries."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-3",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the CO<sub>2</sub> that was picked up travels as bicarbonate?",
+   "stimulus": "carbon-dioxide-transport-s1",
+   "why": {
+    "correct": "(45.9 − 43.4)/4.1 = 2.5/4.1 = 61%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        45.9,
+        43.4
+       ]
+      },
+      4.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45.9,
+        52.3
+       ]
+      },
+      "why": "That is the share of all the carbon dioxide in venous blood. The question asks about what was added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-4",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the CO<sub>2</sub> that the lungs give off each minute. Then give the number, in mL/min.",
+   "stimulus": "carbon-dioxide-transport-s1",
+   "why": {
+    "correct": "5.0 L/min is 50 dL/min. 4.1 mL per dL × 50 dL/min = 205 mL/min."
+   },
+   "setup": {
+    "answer": "(52.3 - 48.2) * 50",
+    "mistakes": [
+     {
+      "expr": "(52.3 - 48.2) * 5",
+      "why": "The contents are per dL. 5.0 L is 50 dL."
+     },
+     {
+      "expr": "52.3 * 50",
+      "why": "Most of the carbon dioxide stays in the blood. Use the difference."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       4.1,
+       50
+      ]
+     },
+     "prob": false,
+     "unit": "mL/min",
+     "tol": 3
+    },
+    "units": [
+     "mL",
+     "dL",
+     "min"
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-5",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Carbamino CO<sub>2</sub> makes up 5% of the arterial total but 29% of what is picked up. Why?",
+   "stimulus": "carbon-dioxide-transport-s1",
+   "options": [
+    "It is the one form that can leave the blood in the lungs",
+    "It is made in the lungs and is used up in the tissues",
+    "Hemoglobin binds more CO<sub>2</sub> once it has lost some oxygen",
+    "Hemoglobin leaves the red cells and binds more in plasma"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A small stock can still have a large turnover. The change in hemoglobin itself makes this form grow.",
+    "options": [
+     "All three forms turn back into gas and leave.",
+     "It is made in the tissues and falls apart in the lungs.",
+     "Right: this happens in the tissues, just where CO<sub>2</sub> is loaded.",
+     "It stays inside the cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-6",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two tubes show best that the enzyme sets the speed inside whole blood?",
+   "stimulus": "carbon-dioxide-transport-s2",
+   "options": [
+    "Tubes 1 and 4, which differ in the enzyme",
+    "Tubes 1 and 2, with and without the red cells",
+    "Tubes 2 and 5, with the two lowest results",
+    "Tubes 3 and 5, which gave nearly equal results"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good comparison changes one thing at a time.",
+    "options": [
+     "Right: the same blood drops from 100 to 3 when the enzyme is blocked.",
+     "These differ in the enzyme, in hemoglobin and in the exchanger all at once.",
+     "Tube 4 is lower than tube 5, and these two differ in many ways.",
+     "They differ in more than one thing, so a match shows little."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-7",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Plasma with the enzyme (tube 3) still makes less than whole blood. What do red cells have that plasma lacks?",
+   "stimulus": "carbon-dioxide-transport-s2",
+   "options": [
+    "Chloride, which turns CO<sub>2</sub> into bicarbonate",
+    "Mitochondria, which supply ATP for the reaction",
+    "Water, which has to join with the CO<sub>2</sub> first",
+    "Hemoglobin, which takes up the protons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The reaction makes two products. Protons go onto hemoglobin, and bicarbonate goes out of the cell.",
+    "options": [
+     "Chloride is plentiful in plasma, and it takes no part in the reaction.",
+     "Red cells have none, and the reaction needs no ATP.",
+     "Plasma is over 90% water.",
+     "Right: removing a product keeps the reaction going to the right."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-8",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does blocking the exchanger slow the reaction (tube 5)?",
+   "stimulus": "carbon-dioxide-transport-s2",
+   "options": [
+    "Chloride can no longer leave the cell to make room",
+    "Bicarbonate piles up and holds the reaction back",
+    "The enzyme needs chloride as a partner for each round",
+    "Carbon dioxide can no longer get into the red cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bicarbonate out, chloride in, one for one. No charge builds up, and the reaction can go on.",
+    "options": [
+     "In the tissues chloride moves into the cell, not out.",
+     "Right: a product that stays holds the reaction near equilibrium.",
+     "It works on CO<sub>2</sub> and water. Chloride keeps the charges even.",
+     "It dissolves through the membrane and does not use the exchanger."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-9",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person has a drug that blocks most carbonic anhydrase. Blood spends less than a second in each capillary bed. What happens in the tissues at first?",
+   "stimulus": "carbon-dioxide-transport-s2",
+   "options": [
+    "CO<sub>2</sub> leaves the tissues faster, as less is turned into an ion",
+    "Nothing changes, because the reaction also runs by itself",
+    "Tissue P<sub>CO2</sub> rises, because blood takes up less in that time",
+    "Tissue P<sub>CO2</sub> falls, because the lungs clear it at a higher speed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Speed matters because blood is moving. An uncatalyzed reaction would be finished long after the blood had left.",
+    "options": [
+     "Less is carried as an ion, so less can be carried away.",
+     "By itself it takes many seconds, far longer than the blood has.",
+     "Right: dissolved gas fills the blood quickly and little of it turns into bicarbonate.",
+     "The lungs have the same problem in reverse."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-10",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mL per dL would the content rise from point a if P<sub>CO2</sub> went from 40 to 46 and the blood stayed full of oxygen?",
+   "stimulus": "carbon-dioxide-transport-s3",
+   "why": {
+    "correct": "Along the solid red curve, from 48 to about 50.4: about 2.4 mL per dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50.4,
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "mL/dL",
+    "units": [
+     "mL",
+     "mL per dL"
+    ],
+    "askUnit": false,
+    "tol": 0.55,
+    "mistakes": [
+     {
+      "value": 4.3,
+      "why": "That is the step from a to v, which also moves to the other curve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-11",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What accounts for the rest of the step from a to v?",
+   "stimulus": "carbon-dioxide-transport-s3",
+   "options": [
+    "The loss of oxygen, which lets blood hold more CO<sub>2</sub>",
+    "The gain of heat, which makes the gas more soluble",
+    "The gain of plasma, which adds more room for the gas",
+    "The loss of bicarbonate, which leaves room for the gas"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two moves: along one curve because of pressure, and up to the other because of lost oxygen.",
+    "options": [
+     "Right: the jump to the upper curve is the Haldane effect, close to half of the total.",
+     "Heat makes gases less soluble.",
+     "Blood does not gain plasma at rest in the tissues.",
+     "Bicarbonate rises in the tissues."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-12",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person hyperventilates and halves arterial P<sub>CO2</sub> from 40 to 20 mmHg. What does the graph say about the content?",
+   "stimulus": "carbon-dioxide-transport-s3",
+   "options": [
+    "It halves, because content is in step with pressure",
+    "It hardly changes, because the curve is flat there",
+    "It falls close to zero, because the gas is blown off",
+    "It falls by about a fifth, from 48 to 38 mL per dL"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No flat part here. That is why extra ventilation of some alveoli can make up for others with CO<sub>2</sub> but not with oxygen.",
+    "options": [
+     "That would be a straight line through zero.",
+     "That is true of the oxygen curve near 100 mmHg, not of this one.",
+     "Much bicarbonate stays in the blood.",
+     "Right: a large amount leaves, and no plateau holds it back."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-13",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much CO<sub>2</sub> is dissolved in 1 dL of mixed venous blood at 46 mmHg? The solubility is 0.067 mL per dL for each mmHg. Answer in mL.",
+   "why": {
+    "correct": "0.067 × 46 = 3.1 mL. Oxygen at the same pressure would give 0.14."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.067,
+      46
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.003,
+        46
+       ]
+      },
+      "why": "That is the solubility of oxygen. Use 0.067."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-14",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the events in a lung capillary.",
+   "why": {
+    "correct": "Every step in the tissues is turned around in the lungs."
+   },
+   "specific": {
+    "frame": "Oxygen binds to hemoglobin, which ___ protons. These join with bicarbonate that comes ___ the red cell, while chloride goes the other way. The reaction runs toward ___, which diffuses into the alveoli.",
+    "slots": {
+     "a": {
+      "label": "Protons",
+      "options": [
+       "lets go of",
+       "takes up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens in the tissues, when oxygen leaves."
+      }
+     },
+     "b": {
+      "label": "Bicarbonate",
+      "options": [
+       "into",
+       "out of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the direction in the tissues."
+      }
+     },
+     "c": {
+      "label": "Product",
+      "options": [
+       "CO<sub>2</sub> and water",
+       "bicarbonate and protons",
+       "carbonic acid that stays in the blood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the direction in the tissues.",
+       "2": "It is only a short-lived step on the way."
+      }
+     }
+    },
+    "model": "Hemoglobin lets go of protons. They join with bicarbonate that comes into the red cell while chloride goes out. The reaction runs toward carbon dioxide and water, and the gas diffuses into the alveoli."
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-15",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes increase the CO<sub>2</sub> content of blood? Select all that apply.",
+   "options": [
+    "A rise in oxygen saturation at the same P<sub>CO2</sub>",
+    "A rise in P<sub>CO2</sub> at the same saturation",
+    "A rise in alveolar ventilation at the same metabolism",
+    "A fall in oxygen saturation at the same P<sub>CO2</sub>"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Pressure moves you along a curve. Saturation moves you between curves.",
+    "options": [
+     "Not right: this lowers the content. It is the Haldane effect seen from the lungs.",
+     "Right: the content climbs along the curve.",
+     "Not right: this lowers P<sub>CO2</sub>.",
+     "Right: hemoglobin without oxygen takes up more protons and more CO<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-16",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A runner has 47 mL of CO<sub>2</sub> per dL in arterial blood and 60 in mixed venous blood. The lungs give off 2.6 L of CO<sub>2</sub> a minute. What is the cardiac output, in L/min?",
+   "why": {
+    "correct": "Each dL gives off 60 − 47 = 13 mL. 2600/13 = 200 dL/min = 20 L/min. This is the Fick principle with the other gas."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2600,
+        {
+         "fn": "sub",
+         "args": [
+          60,
+          47
+         ]
+        }
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is in dL per minute. Ten dL make a liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-carbon-dioxide-transport-17",
+   "unit": "gas-exchange-transport",
+   "topic": "carbon-dioxide-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statement links the Bohr effect and the Haldane effect correctly? Select all that apply.",
+   "options": [
+    "Both come from the same fact: oxygen and protons favor opposite shapes of hemoglobin",
+    "The Bohr effect acts in the tissues, and the Haldane effect acts just in the lungs",
+    "The Bohr effect is about oxygen pressure, and the Haldane effect is about temperature",
+    "The Bohr effect loads carbon dioxide, and the Haldane effect loads oxygen"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Bohr: acid and CO<sub>2</sub> change how blood holds oxygen. Haldane: oxygen changes how blood holds CO<sub>2</sub>.",
+    "options": [
+     "Right: so each one pushes the other off.",
+     "Not right: both act in both places, in opposite directions.",
+     "Not right: temperature has its own effect on the oxygen curve.",
+     "Not right: it is the other way round. Bohr is about oxygen and Haldane about carbon dioxide."
+    ]
+   }
+  }
+ ]
+}

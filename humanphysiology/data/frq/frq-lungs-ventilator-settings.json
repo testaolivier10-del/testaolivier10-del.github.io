@@ -1,0 +1,219 @@
+{
+ "id": "frq-lungs-ventilator-settings",
+ "type": "problem",
+ "points": 9,
+ "title": "Three settings on a breathing machine",
+ "units": [
+  "breathing-mechanics"
+ ],
+ "topics": [
+  "alveolar-ventilation",
+  "lung-compliance-surfactant",
+  "ventilation-pressures"
+ ],
+ "practices": [
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Choosing a breath",
+  "invented": true,
+  "text": "A machine pushes air into the lungs of an invented patient whose muscles are relaxed. The patient makes 210 mL of CO<sub>2</sub> a minute. The dead space, with the tubes, is 170 mL. The lungs and the chest wall together have a compliance of 35 mL/cmH<sub>2</sub>O. The team compares three settings.",
+  "table": {
+   "caption": "Three settings (invented data for practice)",
+   "cols": [
+    "Setting",
+    "Tidal volume (mL)",
+    "Breaths per minute"
+   ],
+   "rows": [
+    [
+     "1",
+     "300",
+     "30"
+    ],
+    [
+     "2",
+     "450",
+     "20"
+    ],
+    [
+     "3",
+     "900",
+     "10"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the minute ventilation and the alveolar ventilation for each setting.",
+   "rubric": [
+    {
+     "point": "Minute ventilation is 9.0 L/min for all three.",
+     "accept": [
+      "9000 mL/min each"
+     ]
+    },
+    {
+     "point": "Alveolar ventilation is 3.9, 5.6 and 7.3 L/min.",
+     "accept": [
+      "3900, 5600 and 7300 mL/min"
+     ]
+    }
+   ],
+   "sample": "Minute ventilation: 300 × 30 = 450 × 20 = 900 × 10 = 9000 mL/min. Alveolar ventilation: (300 − 170) × 30 = 3900, (450 − 170) × 20 = 5600 and (900 − 170) × 10 = 7300 mL/min.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "alveolarVent",
+        "args": [
+         450,
+         170,
+         20
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "L/min",
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 9,
+       "why": "That is the minute ventilation. Take 170 mL off each breath first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the steady level of CO<sub>2</sub> in the alveoli, in percent, for settings 1 and 2. Which one comes closest to the usual 5 to 5.5%?",
+   "rubric": [
+    {
+     "point": "Setting 1: 210/3900 = 5.4%.",
+     "accept": [
+      "5.4%"
+     ]
+    },
+    {
+     "point": "Setting 2: 210/5600 = 3.8%.",
+     "accept": [
+      "3.8% or 3.75%"
+     ]
+    },
+    {
+     "point": "Setting 1 is within the usual range, and setting 2 would be hyperventilation.",
+     "accept": [
+      "setting 1"
+     ]
+    }
+   ],
+   "sample": "At steady state all the CO<sub>2</sub> made leaves in the alveolar air. Setting 1: 210/3900 = 5.4%. Setting 2: 210/5600 = 3.8%. Setting 1 is in the usual range. Setting 2 gives more fresh air than is needed, which is hyperventilation.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       210,
+       3900
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         210,
+         9000
+        ]
+       },
+       "why": "Use the alveolar ventilation. Air that stays in the dead space carries out no CO₂."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much must the pressure rise at the end of a breath to stretch the lungs and the chest wall, with settings 1 and 3? Why might the team avoid setting 3?",
+   "rubric": [
+    {
+     "point": "Setting 1: 300/35 = 8.6 cmH<sub>2</sub>O. Setting 3: 900/35 = 26 cmH<sub>2</sub>O.",
+     "accept": [
+      "8.6 and 26"
+     ]
+    },
+    {
+     "point": "Setting 3 stretches the alveoli far more, and overstretching can injure them.",
+     "accept": [
+      "large breaths can damage the lung"
+     ]
+    }
+   ],
+   "sample": "Pressure = volume/compliance. Setting 1: 300/35 = 8.6 cmH<sub>2</sub>O. Setting 3: 900/35 = 26 cmH<sub>2</sub>O. These lungs are stiff, so a large breath needs a high pressure and stretches the alveoli that are open far beyond their usual size. That can injure them.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       900,
+       35
+      ]
+     },
+     "prob": false,
+     "unit": "cmH2O",
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         300,
+         35
+        ]
+       },
+       "why": "That is setting 1. Use 900 mL for setting 3."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A clot now cuts off the blood flow to part of the lungs. The setting stays the same. Predict what happens to the level of CO<sub>2</sub>, and say why.",
+   "rubric": [
+    {
+     "point": "Alveoli without blood flow become alveolar dead space, so less of each breath takes part in gas exchange.",
+     "accept": [
+      "more dead space, less useful ventilation"
+     ]
+    },
+    {
+     "point": "The CO<sub>2</sub> level in the working alveoli and the arteries climbs until the smaller ventilation carries out 210 mL a minute again.",
+     "accept": [
+      "it rises to a new steady level"
+     ]
+    }
+   ],
+   "sample": "The alveoli past the clot still get air but have no blood to exchange with. They are alveolar dead space, so the useful ventilation is smaller. The body makes the same 210 mL of CO<sub>2</sub> a minute. The level in the working alveoli and in arterial blood climbs until the smaller flow of fresh air carries out 210 mL a minute again."
+  }
+ ]
+}

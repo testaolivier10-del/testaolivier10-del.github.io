@@ -1,0 +1,840 @@
+{
+ "stimuli": {
+  "risk-ratio-difference-s1": {
+   "kind": "quantitative",
+   "title": "Blisters on a long hike",
+   "text": "In a trial, 600 hikers are assigned at random to wear either double-layer socks or ordinary socks for a three-day hike.",
+   "invented": true,
+   "table": {
+    "caption": "Blisters after three days (invented data for practice)",
+    "cols": [
+     "Group",
+     "Blister",
+     "No blister",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Double-layer socks",
+      "24",
+      "276",
+      "300"
+     ],
+     [
+      "Ordinary socks",
+      "60",
+      "240",
+      "300"
+     ]
+    ]
+   }
+  },
+  "risk-ratio-difference-s2": {
+   "kind": "quantitative",
+   "title": "Wood stoves and asthma",
+   "text": "A cohort study follows children without asthma for six years. Some live in homes heated with a wood stove.",
+   "invented": true,
+   "table": {
+    "caption": "Six years of follow-up (invented data for practice)",
+    "cols": [
+     "Home",
+     "New asthma",
+     "No asthma",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Wood stove",
+      "60",
+      "340",
+      "400"
+     ],
+     [
+      "No wood stove",
+      "50",
+      "950",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "risk-ratio-difference-s3": {
+   "kind": "quantitative",
+   "title": "One drug, three kinds of patients",
+   "text": "A drug is tested in three kinds of patients. Its risk ratio for a heart attack within five years is 0.75 in each of them.",
+   "invented": true,
+   "table": {
+    "caption": "Baseline risk (invented data for practice)",
+    "cols": [
+     "Patients",
+     "Five-year risk without the drug"
+    ],
+    "rows": [
+     [
+      "Low risk",
+      "2%"
+     ],
+     [
+      "Medium risk",
+      "10%"
+     ],
+     [
+      "High risk",
+      "40%"
+     ]
+    ]
+   }
+  },
+  "risk-ratio-difference-s4": {
+   "kind": "quantitative",
+   "title": "Benefit and harm of one pill",
+   "text": "In a large trial, half of the people take a pill for four years and half take a placebo.",
+   "invented": true,
+   "table": {
+    "caption": "Four-year risks (invented data for practice)",
+    "cols": [
+     "Outcome",
+     "Pill",
+     "Placebo"
+    ],
+    "rows": [
+     [
+      "Stroke",
+      "3.5%",
+      "5.0%"
+     ],
+     [
+      "Serious bleeding",
+      "1.8%",
+      "1.0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-risk-ratio-difference-1",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a risk ratio of 1 mean?",
+   "options": [
+    "One person in the study had the outcome",
+    "The two groups have the same risk",
+    "The outcome is certain in both groups",
+    "The treatment prevents the outcome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a ratio, \"no difference\" is 1. For a difference, it is 0.",
+    "options": [
+     "The ratio compares two risks. It does not count people.",
+     "Right: a number divided by itself is 1.",
+     "A risk of 1 means certain. A ratio of 1 means equal.",
+     "Prevention gives a ratio below 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-2",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the risk ratio for a blister, double-layer socks against ordinary socks?",
+   "stimulus": "risk-ratio-difference-s1",
+   "why": {
+    "correct": "The risks are $\\frac{24}{300} = 0.08$ and $\\frac{60}{300} = 0.20$. The ratio is $\\frac{0.08}{0.20} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      24,
+      276,
+      60,
+      240
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        60,
+        240,
+        24,
+        276
+       ]
+      },
+      "why": "The question puts double-layer socks on top. You compared the other way round."
+     },
+     {
+      "from": {
+       "fn": "oddsRatio",
+       "args": [
+        24,
+        276,
+        60,
+        240
+       ]
+      },
+      "why": "You divided by the hikers without a blister. A risk divides by the whole group, 300."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-3",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hikers must wear double-layer socks to prevent one blister, on average? Round up to a whole hiker.",
+   "stimulus": "risk-ratio-difference-s1",
+   "why": {
+    "correct": "The risk difference is $0.20 - 0.08 = 0.12$. Then $\\frac{1}{0.12} = 8.3$, so 9 hikers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "nnt",
+         "args": [
+          24,
+          276,
+          60,
+          240
+         ]
+        }
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.75,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.4
+       ]
+      },
+      "why": "You used the ratio. The number needed to treat comes from the risk difference, 0.12."
+     },
+     {
+      "value": 12,
+      "why": "That is how many blisters are prevented per 100 hikers. Take 1 divided by 0.12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-4",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence describes the result correctly?",
+   "stimulus": "risk-ratio-difference-s1",
+   "options": [
+    "Double-layer socks lowered the risk of a blister by 40%",
+    "Double-layer socks lowered the risk of a blister by 12%",
+    "Double-layer socks lowered the risk of a blister by 60%",
+    "Double-layer socks lowered the risk of a blister to 40%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say \"percentage points\" for a difference between two percents.",
+    "options": [
+     "The risk ratio is 0.40, so 40% of the risk is left. The drop is 60%.",
+     "The drop is 12 percentage points. As a percent of 20% it is 60%.",
+     "Right: 1 − 0.40 = 0.60. That is the relative risk reduction.",
+     "It was lowered to 8%."
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-5",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What lets us say that the socks <i>caused</i> the drop?",
+   "stimulus": "risk-ratio-difference-s1",
+   "options": [
+    "The hikers were assigned to the socks at random",
+    "The two groups have the same number of hikers",
+    "The risk ratio is far from 1",
+    "The outcome was easy to count"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The arithmetic is the same in a trial and in a cohort study. The design decides what it means.",
+    "options": [
+     "Right: other differences between hikers were left to chance.",
+     "Equal sizes are handy, but they do not remove confounding.",
+     "A large ratio in a badly designed study can still come from confounding.",
+     "That helps the measurement. It does not deal with other causes."
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-6",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the risk ratio, wood stove against no wood stove?",
+   "stimulus": "risk-ratio-difference-s2",
+   "why": {
+    "correct": "$\\frac{60/400}{50/1000} = \\frac{0.15}{0.05} = 3.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      60,
+      340,
+      50,
+      950
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        50
+       ]
+      },
+      "why": "You compared counts. The groups have different sizes, so work out each risk first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-7",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many extra cases per 100 children go with a wood stove over the six years?",
+   "stimulus": "risk-ratio-difference-s2",
+   "why": {
+    "correct": "$0.15 - 0.05 = 0.10$, or 10 more cases per 100 children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "riskDiff",
+       "args": [
+        60,
+        340,
+        50,
+        950
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the risk with a stove. Take away the 5 per 100 seen without one."
+     },
+     {
+      "value": 3,
+      "why": "That is the risk ratio. The question asks for a difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-8",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the stoves are the cause. How many of the 60 cases in homes with stoves would not have happened without them?",
+   "stimulus": "risk-ratio-difference-s2",
+   "why": {
+    "correct": "At the risk of the other homes, 400 children would have $400 \\times 0.05 = 20$ cases. There were 60, so 40 are extra."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      60,
+      {
+       "fn": "mul",
+       "args": [
+        400,
+        {
+         "fn": "div",
+         "args": [
+          50,
+          1000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the difference in counts, 60 − 50. Scale the risk to 400 children first."
+     },
+     {
+      "value": 20,
+      "why": "That is the number expected without stoves. Subtract it from 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-9",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main reason to be careful with the word \"cause\" here?",
+   "stimulus": "risk-ratio-difference-s2",
+   "options": [
+    "The study has more children without a stove than with one",
+    "The children were followed for six years, not one",
+    "A risk ratio of 3.0 is too small to matter",
+    "Homes with stoves may differ in other ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cohort study shows an association. Confounding has to be dealt with before talking about causes.",
+    "options": [
+     "Unequal groups are fine, since each risk uses its own total.",
+     "A longer follow-up gives more cases to learn from.",
+     "Three times the risk would matter a great deal if it were causal.",
+     "Right: for example, they may be older, damper or more crowded. That is confounding."
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-10",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the number needed to treat for high-risk patients?",
+   "stimulus": "risk-ratio-difference-s3",
+   "why": {
+    "correct": "With the drug the risk is $0.40 \\times 0.75 = 0.30$. The difference is 0.10, so $\\frac{1}{0.10} = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.25
+       ]
+      },
+      "why": "You used the relative reduction. Work out the two risks, then subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-11",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the number needed to treat for low-risk patients?",
+   "stimulus": "risk-ratio-difference-s3",
+   "why": {
+    "correct": "With the drug the risk is $0.02 \\times 0.75 = 0.015$. The difference is 0.005, so $\\frac{1}{0.005} = 200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.02,
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Percents have to become proportions first: 0.5% is 0.005, and 1/0.005 is 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-12",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drug is described as \"cutting the risk by a quarter\" in all three groups. What does that leave out?",
+   "stimulus": "risk-ratio-difference-s3",
+   "options": [
+    "That the drug works by a different route in each group",
+    "That low-risk patients gain far less from it",
+    "That the risk ratio is different from group to group",
+    "That high-risk patients end up with a lower risk than the others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same relative effect gives very different absolute effects. Ask \"a quarter of what?\"",
+    "options": [
+     "Nothing in the table speaks about how it works.",
+     "Right: 5 fewer heart attacks per 1,000 low-risk patients, against 100 per 1,000 high-risk patients.",
+     "It is 0.75 in each group.",
+     "They still have a risk of 30% with the drug."
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-13",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many people must take the pill for four years to cause one extra serious bleed, on average?",
+   "stimulus": "risk-ratio-difference-s4",
+   "why": {
+    "correct": "The difference is $0.018 - 0.010 = 0.008$, so $\\frac{1}{0.008} = 125$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        0.018,
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.018
+       ]
+      },
+      "why": "Some bleeds happen without the pill. Subtract the placebo risk first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-14",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among 1,000 people who take the pill, how many strokes are prevented over the four years?",
+   "stimulus": "risk-ratio-difference-s4",
+   "why": {
+    "correct": "$1000 \\times (0.050 - 0.035) = 15$ fewer strokes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        0.05,
+        0.035
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.3
+       ]
+      },
+      "why": "You used the relative reduction of 30%. It has to be applied to the 50 strokes expected on placebo."
+     },
+     {
+      "value": 35,
+      "why": "That is the number of strokes that still happen with the pill."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-15",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which summary lets a person weigh the benefit against the harm most easily?",
+   "stimulus": "risk-ratio-difference-s4",
+   "options": [
+    "Per 1,000 people: 15 fewer strokes, 8 more serious bleeds",
+    "Strokes fall by 30%, and serious bleeds rise by 0.8 points",
+    "The risk ratio is 0.70 for stroke and 1.80 for bleeding",
+    "Most people in the trial had neither a stroke nor a bleed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Give benefit and harm in the same form, with the same number of people and the same length of time.",
+    "options": [
+     "Right: both are absolute numbers on the same scale.",
+     "One is relative and the other absolute, so the benefit looks far larger.",
+     "Without the baseline risks, nobody can tell how many people are affected.",
+     "True, but it does not compare the pill with the placebo."
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-16",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a vaccine trial, 9 of 3,000 vaccinated people and 60 of 3,000 people on placebo become ill. What is the vaccine efficacy (the relative risk reduction)? Give a proportion or a percent.",
+   "why": {
+    "correct": "The risk ratio is $\\frac{9/3000}{60/3000} = 0.15$. The efficacy is $1 - 0.15 = 0.85$, or 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "riskRatio",
+       "args": [
+        9,
+        2991,
+        60,
+        2940
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        9,
+        2991,
+        60,
+        2940
+       ]
+      },
+      "why": "That is the risk that is left. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-17",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A risk ratio is 0.5. What do you know from this number alone? Select all that apply.",
+   "options": [
+    "Out of 100 people treated, 50 are helped",
+    "The risk in the first group is 50%",
+    "The risk in the first group is half of that in the second",
+    "The number needed to treat is 2"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A ratio needs a baseline to become a number of people.",
+    "options": [
+     "That depends on the baseline risk. If it is 2%, one person in 100 is helped.",
+     "It is half of the other risk, whatever that is.",
+     "Right: that is what a ratio of two risks says.",
+     "That needs the risk difference. A ratio does not give it."
+    ]
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-18",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new mask lowers the risk of a sore throat from 8% to 6%. Complete the statement.",
+   "why": {
+    "correct": "Divide for the ratio, subtract for the difference, and turn the difference over for the number needed to treat."
+   },
+   "specific": {
+    "frame": "The risk ratio is ___. The absolute risk reduction is ___. The number needed to treat is ___.",
+    "slots": {
+     "a": {
+      "label": "Risk ratio",
+      "options": [
+       "0.75",
+       "1.33",
+       "0.25"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The new mask goes on top: 6% divided by 8%.",
+       "2": "That is the relative risk reduction."
+      }
+     },
+     "b": {
+      "label": "Absolute reduction",
+      "options": [
+       "2 percentage points",
+       "25%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the relative reduction."
+      }
+     },
+     "c": {
+      "label": "Number needed to treat",
+      "options": [
+       "50",
+       "4",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 1 divided by the relative reduction, 0.25. Use 0.02.",
+       "2": "Write 2% as 0.02 before dividing 1 by it."
+      }
+     }
+    },
+    "model": "The risk ratio is 0.75. The absolute risk reduction is 2 percentage points. The number needed to treat is 50."
+   }
+  },
+  {
+   "id": "bst-risk-ratio-difference-19",
+   "unit": "rates-risk-screening",
+   "topic": "risk-ratio-difference",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report gives a risk ratio of 4 for smokers against nonsmokers. Another report uses the same data but puts nonsmokers on top. What does it print?",
+   "options": [
+    "4, because the data are the same",
+    "−4, because the direction is reversed",
+    "0.75, because the risk is 75% lower",
+    "0.25, because the ratio is turned over"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Always check which group is on top.",
+    "options": [
+     "The order of the groups matters in a ratio.",
+     "A ratio of two risks cannot be negative. The sign flips for a difference.",
+     "A risk that is 75% lower has a ratio of 0.25.",
+     "Right: 1 divided by 4."
+    ]
+   }
+  }
+ ]
+}

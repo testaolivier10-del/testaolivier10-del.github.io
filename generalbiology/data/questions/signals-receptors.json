@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "signals-receptors-s1": {
+   "kind": "quantitative",
+   "title": "A cut in the skin of a newt",
+   "text": "Cells at the edge of a small cut release a signal that tells skin cells to move and close the gap. A lab measured how much signal there is at different distances from the edge. A skin cell moves if it meets 5 nanomolar (nM) or more. Each skin cell is 10 µm wide.",
+   "invented": true,
+   "table": {
+    "caption": "Signal around a cut (invented data for practice)",
+    "cols": [
+     "Distance from the cut (µm)",
+     "Signal (nM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "40"
+     ],
+     [
+      "20",
+      "20"
+     ],
+     [
+      "40",
+      "10"
+     ],
+     [
+      "60",
+      "5"
+     ],
+     [
+      "80",
+      "2.5"
+     ]
+    ]
+   }
+  },
+  "signals-receptors-s2": {
+   "kind": "quantitative",
+   "title": "One hormone, four tissues",
+   "text": "A gland in a trout releases a protein hormone into the blood. The blood brings the same amount to every tissue. The last row is muscle from a trout that was given an extra working copy of the gene for the receptor.",
+   "invented": true,
+   "table": {
+    "caption": "Receptors and response in a trout (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "Receptors on each cell",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Liver",
+      "12,000",
+      "strong"
+     ],
+     [
+      "Gill",
+      "6,000",
+      "moderate"
+     ],
+     [
+      "Muscle",
+      "0",
+      "no response"
+     ],
+     [
+      "Muscle with the added gene",
+      "9,000",
+      "strong"
+     ]
+    ]
+   }
+  },
+  "signals-receptors-s3": {
+   "kind": "quantitative",
+   "title": "Three signals and a stopwatch",
+   "text": "A lab gives three signals to cells and measures how soon the first effect shows. Then it repeats the test with a drug that stops the cell from making new proteins.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of three signals (invented data for practice)",
+    "cols": [
+     "Signal",
+     "Mixes with oil?",
+     "First effect after",
+     "Does the drug block the effect?"
+    ],
+    "rows": [
+     [
+      "P, a small ion-like molecule",
+      "no",
+      "2 milliseconds",
+      "no"
+     ],
+     [
+      "Q, a small protein",
+      "no",
+      "4 seconds",
+      "no"
+     ],
+     [
+      "R, a steroid",
+      "yes",
+      "45 minutes",
+      "yes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-signals-receptors-1",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a ligand?",
+   "options": [
+    "A protein in the membrane that receives a signal",
+    "A channel that joins two neighboring cells",
+    "A molecule that binds to a receptor and carries a message",
+    "The change a cell makes after it gets a signal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The ligand is the message. The receptor is the part that reads it.",
+    "options": [
+     "That is a receptor.",
+     "That is a gap junction or a plasmodesma.",
+     "Right: a ligand fits its receptor as a substrate fits an enzyme.",
+     "That is the response."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-2",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of signaling is this?",
+   "stimulus": "signals-receptors-s1",
+   "options": [
+    "Endocrine, because the signal is made by cells",
+    "Paracrine, because the signal acts on cells close by",
+    "Synaptic, because the signal has a target",
+    "Direct contact, because skin cells touch each other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A signal that is released and acts nearby is paracrine.",
+    "options": [
+     "All signals are made by cells. This one does not travel in the blood.",
+     "Right: it fades out within a few cells of the cut.",
+     "Synaptic signaling needs a nerve cell and a tiny gap.",
+     "The signal is released and spreads through fluid. The cells at 40 µm do not touch the edge."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-3",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many cells deep is the layer that starts to move?",
+   "stimulus": "signals-receptors-s1",
+   "why": {
+    "correct": "The signal is at least 5 nM out to 60 µm. $\\frac{60}{10} = 6$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "At 80 µm the signal is 2.5 nM, which is below the 5 nM a cell needs."
+     },
+     {
+      "value": 4,
+      "why": "At 40 µm the signal is still 10 nM. Cells out to 60 µm respond."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-4",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pattern continues. What signal would you expect at 120 µm, in nM?",
+   "stimulus": "signals-receptors-s1",
+   "why": {
+    "correct": "The signal halves every 20 µm. From 80 to 120 µm it halves twice: 2.5, then 1.25, then 0.625 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "That is the value at 100 µm. Halve it once more."
+     },
+     {
+      "value": 0,
+      "why": "A value that keeps halving gets small, but it does not reach zero here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-5",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An enzyme in the fluid between the cells breaks this signal down. A drug blocks the enzyme. What happens?",
+   "stimulus": "signals-receptors-s1",
+   "options": [
+    "Fewer cells move, because the signal is used up faster",
+    "The same cells move, because each cell still needs 5 nM",
+    "The signal turns into a hormone",
+    "More cells move, because the signal reaches farther"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Local signals stay local partly because they are broken down or taken up quickly.",
+    "options": [
+     "Blocking the enzyme leaves more signal, not less.",
+     "The cells need the same amount, but that amount now reaches farther.",
+     "A signal is a hormone when it travels far through the body. This one still spreads through a small patch of fluid.",
+     "Right: with less breakdown, 5 nM is found farther from the cut."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-6",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does ordinary trout muscle not respond?",
+   "stimulus": "signals-receptors-s2",
+   "options": [
+    "It does not make the receptor",
+    "The hormone does not reach it",
+    "Muscle cells are too large to respond",
+    "It breaks the hormone down before it can bind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A cell without the receptor is not a target cell.",
+    "options": [
+     "Right: the hormone passes by, but nothing on the cell binds it.",
+     "The blood brings the same amount to every tissue.",
+     "The last row shows that muscle cells respond once they have the receptor.",
+     "Then the added receptor would not have helped."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-7",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add to the first three?",
+   "stimulus": "signals-receptors-s2",
+   "options": [
+    "It shows that muscle makes the hormone",
+    "It shows that receptors work better in muscle than in gill",
+    "It shows that the receptor was the missing part",
+    "It shows that the hormone enters muscle cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first three rows show a pattern. Adding the receptor tests the cause.",
+    "options": [
+     "The gland makes it. The added gene is for the receptor.",
+     "The muscle cells have more receptors than gill cells do here, so the comparison is not fair.",
+     "Right: one thing was added, and the response appeared.",
+     "A protein hormone binds outside. These data say nothing about entry."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-8",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At one moment 3,000 of the receptors on a liver cell hold a hormone molecule. What percent of its receptors is that?",
+   "stimulus": "signals-receptors-s2",
+   "why": {
+    "correct": "$\\frac{3{,}000}{12{,}000} = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3000,
+      12000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That divides by the 6,000 receptors of a gill cell."
+     },
+     {
+      "value": 4,
+      "why": "You divided the other way round. Occupied receptors go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-9",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a week of very high hormone, a liver cell has 4,500 receptors left. By what percent did the number fall?",
+   "stimulus": "signals-receptors-s2",
+   "why": {
+    "correct": "The cell lost $12{,}000 - 4{,}500 = 7{,}500$ receptors. $\\frac{7{,}500}{12{,}000} = 62.5\\%$. Now it responds less to the same amount of hormone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          12000,
+          4500
+         ]
+        },
+        12000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 37.5,
+      "why": "That is the share that is left. The question asks for the share that was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-10",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which signal most likely binds a receptor inside the cell?",
+   "stimulus": "signals-receptors-s3",
+   "options": [
+    "P, because it is small",
+    "Q, because proteins bind proteins",
+    "R, because it can cross the membrane by itself",
+    "P or Q, because their effects are fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To get inside without help, a signal has to pass through the nonpolar middle of the membrane.",
+    "options": [
+     "It is small, but it does not mix with oil, so the inner part of the membrane keeps it out.",
+     "A protein is too large and too polar to cross. It binds outside.",
+     "Right: a steroid is nonpolar, like the inside of the membrane.",
+     "Fast effects point to receptors in the plasma membrane."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-11",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Signal P makes ions rush into the cell within 2 milliseconds. Which receptor fits best?",
+   "stimulus": "signals-receptors-s3",
+   "options": [
+    "A receptor in the nucleus that turns on genes",
+    "A ligand-gated ion channel",
+    "A receptor tyrosine kinase",
+    "An enzyme that breaks down the signal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fastest receptors are channels, because the receptor itself makes the change.",
+    "options": [
+     "Making a new protein takes many minutes.",
+     "Right: binding opens the pore directly, with no steps in between.",
+     "Its message passes through several proteins, which takes longer. It does not let ions through.",
+     "That would end a signal, not start an ion flow."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-12",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as long does the first effect of R take as the first effect of Q?",
+   "stimulus": "signals-receptors-s3",
+   "why": {
+    "correct": "45 minutes is $45 \\times 60 = 2{,}700$ seconds. $\\frac{2{,}700}{4} = 675$ times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        45,
+        60
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 11.25,
+      "why": "Turn 45 minutes into seconds before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-13",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the drug block the effect of R but not of Q?",
+   "stimulus": "signals-receptors-s3",
+   "options": [
+    "R is a protein that the cell has to make first",
+    "Q binds more tightly to its receptor than R does",
+    "The drug destroys receptors that are inside the cell",
+    "R works by turning genes on, and Q changes proteins that are already there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "New proteins take time to make. Changing old ones is quick.",
+    "options": [
+     "R is a steroid, and the lab added it.",
+     "The table says nothing about how tightly they bind.",
+     "The drug stops new proteins. It was not said to harm the ones already there.",
+     "Right: that also explains why R is slow and Q is quick."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-14",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the comparison of signals by distance.",
+   "why": {
+    "correct": "The names tell you how far the signal goes, not what it is made of."
+   },
+   "specific": {
+    "frame": "A hormone travels ___. A paracrine signal travels ___. A nerve cell releases its signal ___.",
+    "slots": {
+     "a": {
+      "label": "Hormone",
+      "options": [
+       "through the blood to distant cells",
+       "through the fluid to the next few cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how a paracrine signal gets around."
+      }
+     },
+     "b": {
+      "label": "Paracrine signal",
+      "options": [
+       "through the fluid to nearby cells",
+       "through the blood to distant cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes a hormone."
+      }
+     },
+     "c": {
+      "label": "Nerve cell signal",
+      "options": [
+       "across a tiny gap to one target cell",
+       "into the blood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nerve cells that do this are releasing a hormone. Most release their signal at a synapse."
+      }
+     }
+    },
+    "model": "A hormone travels through the blood to distant cells. A paracrine signal travels through the fluid to nearby cells. A nerve cell releases its signal across a tiny gap to one target cell."
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-15",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child is much shorter than expected. Blood tests show a high level of growth hormone, and injections of more growth hormone do not help. What is the most likely cause?",
+   "options": [
+    "The receptors for growth hormone do not work",
+    "The gland does not release growth hormone",
+    "The blood does not carry the hormone to the bones",
+    "The child makes too many receptors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is what happens in Laron syndrome, a rare inherited condition. High signal with no response points to the receptor or a step after it.",
+    "options": [
+     "Right: the message is there in plenty, but the cells cannot read it.",
+     "Then the blood level would be low, and injections should help.",
+     "Growth hormone is measured in the blood, which reaches the bones.",
+     "More receptors would make cells more sensitive, not less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-16",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Insulin is a small protein. Which of these would you expect of its receptor? Select all that apply.",
+   "options": [
+    "It sits in the plasma membrane",
+    "It sits in the nucleus, attached to DNA",
+    "Part of it faces the outside of the cell",
+    "It binds steroids as well as it binds insulin"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A polar signal needs a receptor with a binding site outside and a working part inside.",
+    "options": [
+     "Right: insulin cannot cross the membrane.",
+     "Not expected: insulin does not get there.",
+     "Right: that part binds insulin.",
+     "Not expected: a receptor fits one kind of signal, or a few similar ones."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-17",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which event is the first step after a signal binds a G protein-coupled receptor? Select all that apply.",
+   "options": [
+    "Ions flow through the receptor",
+    "The receptor moves into the nucleus",
+    "Two receptors add phosphate groups to each other",
+    "A G protein lets go of GDP and picks up GTP"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The name says it: the receptor is coupled to a G protein, which it switches on.",
+    "options": [
+     "Not this one: that is a ligand-gated channel.",
+     "Not this one: that is what many intracellular receptors do.",
+     "Not this one: that is a receptor tyrosine kinase.",
+     "Right: GTP switches the G protein on."
+    ]
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-18",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gland releases 40 µg of a hormone into 5.0 L of blood. By the time it is well mixed, half has been broken down. Write the setup for the concentration that is left. Then give the number in µg/L.",
+   "why": {
+    "correct": "$\\frac{40}{5.0} \\times \\frac{1}{2} = 4.0$ µg/L."
+   },
+   "setup": {
+    "answer": "40/5 * 1/2",
+    "mistakes": [
+     {
+      "expr": "40/5 + 1/2",
+      "why": "Half is left, so multiply by 1/2. Adding it makes the amount larger."
+     },
+     {
+      "expr": "40*5/2",
+      "why": "To get a concentration, divide the amount by the volume."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       20,
+       5
+      ]
+     },
+     "prob": false,
+     "unit": "µg/L",
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "gbi-signals-receptors-19",
+   "unit": "signaling-division",
+   "topic": "signals-receptors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug fits the binding site of a receptor but does not change the shape of the receptor. What does the drug do?",
+   "options": [
+    "It acts like the natural signal",
+    "It blocks the natural signal",
+    "It makes the cell build more channels",
+    "It raises the amount of natural signal in the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many medicines work this way. Antihistamines sit in histamine receptors and keep them from turning on.",
+    "options": [
+     "The natural signal works because it changes the receptor’s shape.",
+     "Right: it fills the site, so the real signal cannot get in.",
+     "Nothing is passed on into the cell, so no such order is given.",
+     "It takes the place of the signal at the receptor. It does not make more of it."
+    ]
+   }
+  }
+ ]
+}

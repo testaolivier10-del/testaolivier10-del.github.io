@@ -1,0 +1,72 @@
+{
+ "topic": "class-i-presentation",
+ "hook": "A virus inside a cell is out of reach of antibodies. But it has a weakness. To multiply it must make proteins, and the cell sends a share of all its proteins through the shredder. The shreds end up on the outside.",
+ "prereq": [
+  {
+   "q": "Which length of peptide fits the groove of class I?",
+   "options": [
+    "About 8 to 10 amino acids",
+    "About 13 to 25 amino acids",
+    "About 45 amino acids"
+   ],
+   "correct": 0,
+   "why": "The ends of the groove are closed.",
+   "review": "mhc-class-i-ii-structure"
+  },
+  {
+   "q": "Which T cells read class I?",
+   "options": [
+    "CD8 T cells",
+    "CD4 T cells",
+    "B cells"
+   ],
+   "correct": 0,
+   "why": "CD8 binds class I.",
+   "review": "mhc-class-i-ii-structure"
+  }
+ ],
+ "figure": {
+  "figure": "class-i-presentation-route",
+  "caption": "Red: pieces of a viral protein on their way to the surface."
+ },
+ "chain": [
+  {
+   "cause": "The proteasome cuts proteins in the cytosol",
+   "effect": "short peptides are set free"
+  },
+  {
+   "cause": "TAP pumps peptides into the ER",
+   "effect": "they meet empty class I molecules held by the loading complex"
+  },
+  {
+   "cause": "A peptide with the right anchors binds",
+   "effect": "the molecule becomes stable and is let go"
+  },
+  {
+   "cause": "The complex travels through the Golgi to the surface",
+   "effect": "a cytotoxic T cell can find an infected cell"
+  }
+ ],
+ "ideas": [
+  "Source: proteins made in the cell, its own and viral.",
+  "Order: proteasome, TAP, ER, Golgi, surface.",
+  "No peptide, no stable class I. That is why cells without TAP show so little.",
+  "What counts is how fast a protein is destroyed, not how much there is.",
+  "Interferon gamma speeds up nearly every step."
+ ],
+ "misconception": {
+  "wrong": "Only infected cells load peptides on class I.",
+  "right": "Healthy cells do it all the time, with peptides of their own proteins. An infection changes what is in the sample."
+ },
+ "check": [
+  "imm-class-i-presentation-1",
+  "imm-class-i-presentation-2",
+  "imm-class-i-presentation-3",
+  "imm-class-i-presentation-6",
+  "imm-class-i-presentation-7",
+  "imm-class-i-presentation-10",
+  "imm-class-i-presentation-16",
+  "imm-class-i-presentation-19"
+ ],
+ "summary": "Class I shows what a cell is making. The proteasome cuts proteins in the cytosol, TAP pumps the peptides into the ER, and a loading complex helps each class I molecule to find a good fit. The loaded molecule goes to the surface for CD8 T cells to read. If any step fails, class I is unstable and few molecules reach the surface."
+}

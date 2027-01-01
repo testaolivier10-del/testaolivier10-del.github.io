@@ -1,0 +1,71 @@
+{
+ "topic": "least-squares-line",
+ "hook": "Road salt washes into ponds, and tadpoles stay smaller. How much smaller for each gram of salt? A correlation cannot tell you. A line can. But of all the lines you could draw through the points, which one?",
+ "prereq": [
+  {
+   "q": "What does <i>r</i> = −0.98 tell you?",
+   "options": [
+    "The points lie close to a falling line",
+    "<i>y</i> falls by 0.98 for each unit of <i>x</i>",
+    "98% of the points lie on a line"
+   ],
+   "correct": 0,
+   "why": "It gives direction and closeness, not steepness.",
+   "review": "correlation-coefficient-r"
+  },
+  {
+   "q": "Why are deviations squared before they are added up?",
+   "options": [
+    "Otherwise positive and negative ones cancel",
+    "Squares are easier to add",
+    "To change the units"
+   ],
+   "correct": 0,
+   "why": "The plain deviations from a mean always add up to 0.",
+   "review": "standard-deviation-variance"
+  }
+ ],
+ "figure": {
+  "figure": "least-squares-squares",
+  "caption": "The best line has the smallest total area of squares."
+ },
+ "chain": [
+  {
+   "cause": "A line predicts a value for each <i>x</i>",
+   "effect": "each point has a residual: observed minus predicted"
+  },
+  {
+   "cause": "Residuals above and below the line would cancel",
+   "effect": "square them and add them up"
+  },
+  {
+   "cause": "Tilt and shift the line until the sum is smallest",
+   "effect": "this gives one slope and one intercept"
+  },
+  {
+   "cause": "Put a new <i>x</i> into the line",
+   "effect": "you get the predicted mean response"
+  }
+ ],
+ "ideas": [
+  "$\\hat{y} = a + bx$ with $b = \\frac{\\sum (x - \\bar{x})(y - \\bar{y})}{\\sum (x - \\bar{x})^2} = r\\frac{s_y}{s_x}$ and $a = \\bar{y} - b\\bar{x}$.",
+  "Slope: change in the predicted <i>y</i> per unit of <i>x</i>, with units.",
+  "Residual = observed − predicted. Above the line is positive.",
+  "The line passes through the point of the two means."
+ ],
+ "misconception": {
+  "wrong": "It does not matter which variable goes on which axis.",
+  "right": "For <i>r</i> it does not matter. For the line it does: it predicts <i>y</i> from <i>x</i>, and the other direction is another line."
+ },
+ "check": [
+  "bst-least-squares-line-1",
+  "bst-least-squares-line-2",
+  "bst-least-squares-line-3",
+  "bst-least-squares-line-4",
+  "bst-least-squares-line-6",
+  "bst-least-squares-line-10",
+  "bst-least-squares-line-11",
+  "bst-least-squares-line-16"
+ ],
+ "summary": "The least-squares line makes the sum of squared vertical gaps as small as possible. Its slope is the change in the predicted response for one more unit of <i>x</i>. Its intercept is the prediction at <i>x</i> = 0, which often has no real meaning. A residual is observed minus predicted."
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Independence and the… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="A camera in a forest catches a lynx on a given night with probability 0.12.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/independence-multiplication-rule.html">
+<meta property="og:title" content="Independence and the… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="A camera in a forest catches a lynx on a given night with probability 0.12.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/independence-multiplication-rule.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/independence-multiplication-rule.html#reading",
+      "name": "Independence and the multiplication rule",
+      "url": "https://levlprep.com/biostatistics/notes/independence-multiplication-rule.html",
+      "description": "A camera in a forest catches a lynx on a given night with probability 0.12.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "independence and the multiplication rule explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Probability",
+          "item": "https://levlprep.com/biostatistics/chapters/probability-rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Independence and the multiplication rule: notes",
+          "item": "https://levlprep.com/biostatistics/notes/independence-multiplication-rule.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="independence-multiplication-rule" data-unit="probability-rules">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/probability-rules.html">Probability</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Independence and the multiplication rule: notes</span></nav>
+<p class="issue">Chapter 4 <i></i> Topic 4.2</p>
+<h1 class="deck bk-title" id="r3Title">Independence <span>and the multiplication rule</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=independence-multiplication-rule">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/independence-multiplication-rule.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="independence-multiplication-rule">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 4 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/study-design.html"><span class="bk-toc-n">3</span>Designing studies</a>
+    <a class="bk-toc-chap" href="../chapters/probability-rules.html"><span class="bk-toc-chap-n">4</span><span><b>Probability</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="probability-rules"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="probability-addition-rule"><a href="probability-addition-rule.html"><span class="bk-toc-n">4.1</span>Probability and the addition rule</a></li><li class="current" data-toc-t="independence-multiplication-rule"><a href="#main" aria-current="page"><span class="bk-toc-n">4.2</span>Independence and the multiplication rule</a><div class="bk-toc-onpage"><p>On this page</p><a href="#independent-events">Independent events</a><a href="#at-least-one">At least one</a><a href="#are-they-really-independent">Are they really independent?</a><a href="#two-ideas-that-get-mixed-up">Two ideas that get mixed up</a><a href="#chance-has-no-memory">Chance has no memory</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="conditional-probability-trees"><a href="conditional-probability-trees.html"><span class="bk-toc-n">4.3</span>Conditional probability and probability trees</a></li><li data-toc-t="bayes-rule-events"><a href="bayes-rule-events.html"><span class="bk-toc-n">4.4</span>Bayes' theorem</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/rates-risk-screening.html"><span class="bk-toc-n">5</span>Rates, risk and screening tests</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A camera in a forest catches a lynx on a given night with <a class="gl" href="../notes/probability-addition-rule.html" data-c="probability">probability</a> 0.12. A student plans to leave it for ten nights and writes, "10 × 0.12 = 1.2, so we will surely get one." A probability of 1.2 does not exist. The right answer is 0.72. To get it you need to know how to combine chances with "and".</p>
+
+<h2 id="independent-events">Independent events</h2>
+<p>Two events are <b><span class="gl" tabindex="0" data-c="independent-events">independent events</span></b> if knowing about one does not change the probability of the other. The sex of one child tells you next to nothing about the sex of the next. The color of a coin does not matter for how it lands.</p>
+<p>For independent events, multiply:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>A and B</mtext><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>A</mtext><mo stretchy="false">)</mo><mo>×</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>B</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{A and B}) = P(\text{A}) \times P(\text{B})</annotation></semantics></math></p>
+<p>Why? Suppose 25% of trees have a wound and 20% have a fungus, and the two have nothing to do with each other. Then 20% of the wounded trees have the fungus too, just as 20% of all trees do. And 20% of 25% is 5%. This is the <b><span class="gl" tabindex="0" data-c="multiplication-rule">multiplication rule</span></b>. It works for any number of independent events.</p>
+<div class="worked">
+<p><b>Worked problem: all, none, at least one.</b> A nurse draws blood on the first try with probability 0.9. Four patients come in, and the draws are independent. Find the probability that all four succeed on the first try, that none does, and that at least one does not.</p>
+<p><b>1. All four:</b> <math class="bst-m"><semantics><mrow><msup><mn>0.9</mn><mn>4</mn></msup><mo>=</mo><mn>0.656</mn></mrow><annotation encoding="application/x-tex">0.9^4 = 0.656</annotation></semantics></math>.</p>
+<p><b>2. None:</b> each fails with probability 0.1, so <math class="bst-m"><semantics><mrow><msup><mn>0.1</mn><mn>4</mn></msup><mo>=</mo><mn>0.0001</mn></mrow><annotation encoding="application/x-tex">0.1^4 = 0.0001</annotation></semantics></math>.</p>
+<p><b>3. At least one fails:</b> the complement is "all succeed", so <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.656</mn><mo>=</mo><mn>0.344</mn></mrow><annotation encoding="application/x-tex">1 - 0.656 = 0.344</annotation></semantics></math>.</p>
+<p><b>4. Reading:</b> a nurse who is right nine times in ten still has a miss in one such group out of three.</p>
+</div>
+
+<h2 id="at-least-one">At least one</h2>
+<p>Counting the ways to get one, two, three or more is slow. The complement is a single case: none. For <i>n</i> independent trials with probability <i>p</i> each,</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>at least one</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">P(\text{at least one}) = 1 - (1 - p)^n</annotation></semantics></math></p>
+<figure id="fig-lynx"  class="bst-figure"><div class="bst-figimg" data-fig="at-least-one-lynx"><img src="../figures/at-least-one-lynx.svg" alt="Bars of 1 minus 0.88 to the power n for 1 to 30 nights. The first bar is 0.12, ten nights give 0.72 and 24 nights pass 0.95. A dashed line for 0.12 times the nights rises straight and reaches 1 after a little more than 8 nights, which is wrong." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The bars bend and never reach 1. The dashed line shows what adding would claim. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how many samples?</b> A pond snail carries a parasite with probability 0.08, independently of the others. How many snails must you open to find at least one with probability 0.90 or more?</p>
+<p><b>1. Turn it around:</b> the chance of finding none must be 0.10 or less, so <math class="bst-m"><semantics><mrow><msup><mn>0.92</mn><mi>n</mi></msup><mo>≤</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">0.92^n \le 0.10</annotation></semantics></math>.</p>
+<p><b>2. Take logs:</b> <math class="bst-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>0.10</mn></mrow><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>0.92</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\ln 0.10}{\ln 0.92}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2.303</mn></mrow><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.0834</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{-2.303}{-0.0834}</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>27.6</mn></mrow><annotation encoding="application/x-tex">= 27.6</annotation></semantics></math>.</p>
+<p><b>3. Round up:</b> 28 snails.</p>
+<p><b>4. Check:</b> <math class="bst-m"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.92</mn><mn>28</mn></msup><mo>=</mo><mn>0.903</mn></mrow><annotation encoding="application/x-tex">1 - 0.92^{28} = 0.903</annotation></semantics></math>. With 27 it is 0.895, just short.</p>
+</div>
+<p>This is the arithmetic behind many plans in biology: how many traps, how many plates, how many colonies to pick.</p>
+
+<h2 id="are-they-really-independent">Are they really independent?</h2>
+<p>The rule is easy. Knowing when you may use it is the hard part. <b><span class="gl" tabindex="0" data-c="dependent-events">Dependent events</span></b> share something: seeds from one damp packet, patients from one family, two alarms on one power line. If one fails, the other is more likely to fail. Then multiplying gives a number that is far too small. Many "one in a million" accidents were of this kind.</p>
+<p>If you have data on both events, you can look. Compare the share with both to the product of the two shares.</p>
+<figure id="fig-mosaic"  class="bst-figure"><div class="bst-figimg" data-fig="wound-fungus-mosaic"><img src="../figures/wound-fungus-mosaic.svg" alt="Two squares, each split into a narrow column for wounded trees, one quarter of the width, and a wide column for the rest. If independent, the fungus fills 20 percent of both columns, and 5 percent of all trees have both. In the data the fungus fills 44 percent of the wounded column and 12 percent of the other, and 11 percent have both." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> On the left the fungus reaches the same height in both columns. That is what independence looks like. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Among 400 beech trees, 25% have a wound, 20% have the fungus and 11% have both. Independence would give 5%. So they are dependent, and a wounded tree is worth a closer look. That does not yet say why. In a <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>, a small gap between the two numbers may be luck.</p>
+
+<h2 id="two-ideas-that-get-mixed-up">Two ideas that get mixed up</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Mutually exclusive</th><th>Independent</th></tr></thead>
+<tbody>
+<tr><th>Means</th><td>both cannot happen</td><td>one says nothing about the other</td></tr>
+<tr><th>P(A and B)</th><td>0</td><td>P(A) × P(B)</td></tr>
+<tr><th>P(A or B)</th><td>P(A) + P(B)</td><td>P(A) + P(B) − P(A) × P(B)</td></tr>
+<tr><th>Example</th><td>one snail is left-handed and right-handed</td><td>two snails from different ponds are both left-handed</td></tr>
+</tbody>
+</table></div>
+<p>Events that exclude each other are never independent, unless one of them has probability 0. If the first one happens, you know for sure that the second did not.</p>
+
+<h2 id="chance-has-no-memory">Chance has no memory</h2>
+<p>After four daughters, a son is not due. After six dry pellets, the next one is not luckier. Believing otherwise is the <b><span class="gl" tabindex="0" data-c="gamblers-fallacy">gambler's fallacy</span></b>. The trials are independent, so the next one starts fresh. The <a class="gl" href="../notes/probability-addition-rule.html" data-c="law-of-large-numbers">law of large numbers</a> does not help either: it works by adding many new trials, not by correcting old ones.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Multiplying the probability by the number of trials.</b> <math class="bst-m"><semantics><mrow><mn>10</mn><mo>×</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">10 \times 0.12</annotation></semantics></math> is not the chance of at least one. It is the average number of successes in ten trials.</li>
+<li><b>The wrong complement.</b> "At least one sprouts" goes with "none sprouts", not with "all sprout".</li>
+<li><b>Forgetting the orders.</b> "Exactly two of three" can happen in three ways. The chapter on distributions has a formula for this.</li>
+<li><b>Assuming independence because it is handy.</b> Say it out loud and ask what the events might share.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:independence-multiplication-rule">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="probability-addition-rule.html"><span>&larr; Previous topic</span><b>Probability and the addition rule</b></a><a class="tb-chapter-link next" href="conditional-probability-trees.html"><span>Next topic &rarr;</span><b>Conditional probability and probability trees</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/independence-multiplication-rule.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:independence-multiplication-rule">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

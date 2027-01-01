@@ -1,0 +1,76 @@
+{
+ "topic": "diving-spaceflight",
+ "hook": "Take an empty plastic bottle, close it at the top of a mountain and drive to the sea: it arrives crushed. Your lungs are such a bottle in a dive. In orbit another force that you never notice is gone, and your blood goes to your head.",
+ "prereq": [
+  {
+   "q": "What happens to a gas volume when its pressure doubles at a steady temperature?",
+   "options": [
+    "It halves",
+    "It doubles",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "This is Boyle’s law.",
+   "review": "ventilation-pressures"
+  },
+  {
+   "q": "More pressure of a gas above a liquid means what?",
+   "options": [
+    "More of the gas dissolves",
+    "Less of the gas dissolves",
+    "The same amount dissolves"
+   ],
+   "correct": 0,
+   "why": "This is Henry’s law.",
+   "review": "gas-laws-partial-pressure"
+  }
+ ],
+ "figure": {
+  "figure": "diving-spaceflight-jar",
+  "caption": "The jar is the same each time. Where does the volume change fastest?"
+ },
+ "chain": [
+  {
+   "cause": "A diver goes down",
+   "effect": "the pressure rises 1 atm for every 10 m, gas spaces shrink, and more nitrogen dissolves in the tissues"
+  },
+  {
+   "cause": "The diver comes up slowly",
+   "effect": "dissolved nitrogen leaves through the lungs"
+  },
+  {
+   "cause": "The diver comes up too fast",
+   "effect": "nitrogen comes out of solution as bubbles"
+  },
+  {
+   "cause": "In orbit, blood no longer sinks into the legs",
+   "effect": "the chest and head fill, and blood volume settles at a lower level"
+  },
+  {
+   "cause": "Muscles, bones and reflexes carry no load",
+   "effect": "they weaken, and standing up is hard after landing"
+  }
+ ],
+ "ideas": [
+  "Pressure in the sea (atm) = 1 + depth in meters/10.",
+  "Volume follows Boyle’s law, dissolved gas follows Henry’s law, and both follow the pressure around the body.",
+  "<b>Dive response:</b> slow heart, narrow limb vessels, blood kept for heart and brain.",
+  "Fast breathing before a dive removes the carbon dioxide alarm without adding useful oxygen.",
+  "<b>Microgravity:</b> fluid moves up, plasma volume falls, load-bearing bone and muscle shrink."
+ ],
+ "misconception": {
+  "wrong": "Divers get the bends from the pressure at depth.",
+  "right": "The bubbles form on the way up, when the pressure falls faster than nitrogen can leave."
+ },
+ "check": [
+  "hph-diving-spaceflight-1",
+  "hph-diving-spaceflight-2",
+  "hph-diving-spaceflight-3",
+  "hph-diving-spaceflight-8",
+  "hph-diving-spaceflight-9",
+  "hph-diving-spaceflight-10",
+  "hph-diving-spaceflight-12",
+  "hph-diving-spaceflight-15"
+ ],
+ "summary": "Under water, pressure rises by one atmosphere every 10 meters. Gas spaces shrink, more nitrogen dissolves, and too fast a way up brings bubbles. In orbit the body loses the weight that pulls blood down and loads bones and muscles. It adapts to that within days to months, and the bill comes on landing."
+}

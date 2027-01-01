@@ -1,0 +1,64 @@
+<p>Eight seeds sprout after 12, 14, 15, 15, 16, 17, 18 and 45 days (invented data). The seed packet says that the mean is 20 days. A t-test gives t = −0.27: no sign of a difference. Now look at the numbers again. Seven of the eight seeds needed less than 19 days. What happened?</p>
+<p>One value, 45, pulled the mean up to 19.0 and blew the standard deviation up to 10.7. Without it the mean is 15.3 and t = −6.3. A test can give you a number in either case. It is your job to see whether the number means anything.</p>
+
+<h2>What a t-test takes for granted</h2>
+<table class="compare">
+<thead><tr><th>Assumption</th><th>How to check</th><th>If it fails</th></tr></thead>
+<tbody>
+<tr><th>Independent units</th><td>Read how the study was done</td><td>Serious at any sample size</td></tr>
+<tr><th>No strong outliers</th><td>Dot plot, box plot</td><td>Serious in small samples</td></tr>
+<tr><th>Equal spreads (pooled test)</th><td>Compare the standard deviations</td><td>Serious if the sizes differ too. Use Welch</td></tr>
+<tr><th>Normal shape</th><td>Histogram, normal quantile plot</td><td>Mild if n is not small</td></tr>
+</tbody>
+</table>
+<p>Check from the top. Many students start with the last row, which usually matters least.</p>
+<figure id="fig-hurts" data-fig="checking-what-hurts"><figcaption>Computer simulations with no true effect. A sound test rejects 5% of the time. The skewed data come from a very skewed population.</figcaption></figure>
+
+<h2>Independence comes from the design</h2>
+<p>Ten fish in one tank share water, light and neighbors. Two eyes share one person. These are <b>clustered data</b>: values from the same cluster are more alike than others. If you count each fish as a unit, the standard error comes out too small, and false alarms pile up. In the simulation they reached 33%.</p>
+<p>No plot shows this, and a larger sample does not cure it. Ask how the data were collected. The simplest repair is to use one value for each independent unit, such as the mean of each tank.</p>
+
+<h2>Shape: the normal quantile plot</h2>
+<p>A histogram of 10 values says little about shape. A <b>normal quantile plot</b> (also called a Q-Q plot or normal probability plot) is easier to judge. It asks: if these data were normal, where would each value lie?</p>
+<div class="worked">
+<p><b>Worked problem: a quantile plot by hand.</b> Five patches of lichen grew by 3.0, 4.2, 4.6, 5.1 and 9.8 mm. Do they look normal?</p>
+<p><b>1. Sort the values.</b> They are in order already.</p>
+<p><b>2. Give each one an area.</b> With $\frac{i - 0.5}{n}$ for i = 1 to 5, the areas are 0.1, 0.3, 0.5, 0.7 and 0.9.</p>
+<p><b>3. Find the z-scores with these areas below them.</b> −1.28, −0.52, 0, 0.52 and 1.28.</p>
+<p><b>4. Plot.</b> Put <i>z</i> on the horizontal axis and the data on the vertical one: (−1.28, 3.0), (−0.52, 4.2), (0, 4.6), (0.52, 5.1), (1.28, 9.8).</p>
+<p><b>5. Read it.</b> The three middle points rise by about 0.9 mm for each unit of <i>z</i>. On that line, the last point should be near 5.7. It is 9.8. That patch is an outlier.</p>
+</div>
+<figure id="fig-qq" data-fig="checking-quantile-plots"><figcaption>Three shapes to know. Some programs swap the two axes, and then the bend for right skew turns the other way.</figcaption></figure>
+<p>Do this for each group on its own. For paired data, plot the differences.</p>
+
+<h2>Normality tests</h2>
+<p>A <b>normality test</b>, such as the Shapiro-Wilk test, takes "the data are normal" as its null hypothesis. A small p-value speaks against normal data. Some classes require it. Know its weakness: it answers the wrong question. With 10 values from a strongly skewed population, it noticed the skew in fewer than half of our simulated samples. With 2,000 values it flags a bend that harms nothing. So it is silent when skew hurts, and loud when it does not.</p>
+
+<h2>How much does shape matter?</h2>
+<p>From the last chapters you know why means forgive a lot: the central limit theorem. The t-test is a robust method for mild skew, and two groups with the same shape do better than one sample, since the skew partly cancels in the difference. A rough guide:</p>
+<ul>
+<li><b>Fewer than about 15 values:</b> the plot should look close to normal, with no outliers.</li>
+<li><b>About 15 to 40:</b> some skew is fine, but not strong skew or outliers.</li>
+<li><b>More than about 40:</b> even clear skew does little harm. Outliers still can.</li>
+</ul>
+<p>Books give slightly different cutoffs. None of them is a law.</p>
+
+<h2>When you find an outlier</h2>
+<div class="worked">
+<p><b>Worked problem: the seed that took 45 days.</b> What should the student do?</p>
+<p><b>1. Look for an error.</b> The notebook says 45, not 15. The value stays.</p>
+<p><b>2. Do not delete it because it is odd.</b> Some seeds really do sprout late.</p>
+<p><b>3. Run the test both ways.</b> With it: t = −0.27. Without it: t = −6.3. The conclusions differ.</p>
+<p><b>4. Report that.</b> Say that the result hangs on one seed. Then use a method that outliers affect less, or collect more seeds.</p>
+</div>
+<p>Step 3 is a <b>sensitivity analysis</b>. It shows how much your conclusion depends on one choice.</p>
+
+<h2>What to do when the check fails</h2>
+<p>Unequal spreads: use Welch. Clusters: use one value for each cluster, or a model for clustered data. Strong skew: transform the data, the next topic. Outliers or skew that a transformation does not repair: use ranks or resampling, the rest of this chapter.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"The sample is large, so the data are normal."</b> The data keep their shape. The <i>sample mean</i> becomes well behaved.</li>
+<li><b>Checking both groups in one pile.</b> Two groups with different means make two humps.</li>
+<li><b>Trying test after test</b> until one gives a small p-value. Decide on the plan first.</li>
+</ul>

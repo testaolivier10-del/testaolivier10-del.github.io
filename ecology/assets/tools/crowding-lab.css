@@ -1,0 +1,46 @@
+/* Crowding Lab (ecology/assets/tools/crowding-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: blue births, orange deaths, violet K. The picture keeps its colors in both themes. */
+.cr-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .cr-stage{flex:1;}
+.cr-stage [hidden]{display:none !important;}
+.cr-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#BFE0E8;font-family:var(--font-ui);}
+.cr-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knob reads this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.cr-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.cr-scene .tk2-drag{--white:#fff;--card:#fff;--cink:#1B2A33;} :root[data-theme="dark"] .cr-scene .tk2-dot{background:#fff;} .cr-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,transparent 0 4px,transparent 4px 8px);}
+/* why: room for two lines at every width, so the picture never moves */
+.cr-why{flex:none;min-height:58px;} .cr-why .is-up{--cz-ink:#1560BD;} .cr-why .is-dn{--cz-ink:#B04300;} .cr-why .is-k,.cr-why .is-ok{--cz-ink:#5B3A8E;}
+:root[data-theme="dark"] .cr-why .is-up{--cz-ink:#9CC8FF;} :root[data-theme="dark"] .cr-why .is-dn{--cz-ink:#FFB68A;} :root[data-theme="dark"] .cr-why .is-k,:root[data-theme="dark"] .cr-why .is-ok{--cz-ink:#D3BDF7;}
+@media (max-width:999.98px){ .cr-scene{min-height:0;} }
+@media (max-width:350px){ .cr-why{min-height:96px;} }
+/* the switches on the picture */
+.cr-bar{position:absolute;left:12px;right:12px;top:10px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;} .cr-bar[hidden]{display:none;}
+.cr-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;padding:0 15px 0 12px;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1.1 var(--font-ui);cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;} .cr-chip[hidden]{display:none;}
+.cr-chip i{flex:none;width:30px;height:18px;border-radius:999px;background:#AEBAC2;position:relative;transition:background .15s;} .cr-chip i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s;}
+.cr-chip[aria-pressed="true"]{background:#1B2A33;border-color:#1B2A33;color:#fff;} .cr-chip[aria-pressed="true"] i{background:#4FC3A1;} .cr-chip[aria-pressed="true"] i::after{transform:translateX(12px);}
+.cr-chip:hover{background:#E6EEF3;} .cr-chip[aria-pressed="true"]:hover{background:#31454F;} .cr-chip.is-ev{padding:0 18px;} .cr-chip.is-on,.cr-chip.is-on:hover{background:#1B2A33;border-color:#1B2A33;color:#fff;}
+.cr-chip:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;} .cr-s{display:none;}
+.is-nar .cr-bar{left:6px;right:6px;top:6px;gap:6px;} .is-nar .cr-chip{flex:1 1 auto;padding:0 9px;gap:6px;font-size:13.5px;} .is-nar .cr-l{display:none;} .is-nar .cr-s{display:inline;} .is-nar .cr-chip i{width:24px;height:15px;} .is-nar .cr-chip i::after{width:11px;height:11px;} .is-nar .cr-chip[aria-pressed="true"] i::after{transform:translateX(9px);}
+.cr-num{display:flex;flex-direction:column;gap:5px;} .cr-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.cr-sg{min-height:46px;padding:0 11px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:900 15px var(--font-ui);cursor:pointer;} .cr-sg:hover{background:var(--ctint);} .cr-sg:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .cr-sg[hidden]{display:none;}
+.cr-ops.is-many{display:grid;grid-template-columns:1fr 1fr;} .cr-table table{width:100%;} .cr-table td,.cr-table th{padding:6px 8px;}
+/* the question */
+.cr-in{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.cr-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.cr-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .cr-num.is-no input{border-color:var(--bad);} .cr-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.cr-q,.cr-form,.cr-msg,.cr-act{display:flex;flex-direction:column;gap:12px;} .cr-form[hidden]{display:none;}
+.cr-msg:empty,.cr-act:empty,.cr-sol:empty,.cr-q:empty,.cr-below:empty{display:none;}
+.cr-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.cr-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.cr-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.cr-op:hover{border-color:var(--cink);} .cr-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .cr-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.cr-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);} :root[data-theme="dark"] .cr-op input{color-scheme:dark;}
+.cr-op.is-no{border-color:var(--bad);} .cr-op.is-ok{border-color:var(--good);} .cr-op.is-off{opacity:.55;cursor:default;}
+.cr-below .tk2-ok-t{margin-top:4px;} .cr-below .cr-msg:has(.tk2-ok-t) ~ .cr-form .cr-ops{display:none;}
+.cr-check{align-self:flex-start;min-width:130px;} .cr-check[hidden]{display:none;} .cr-msg .tk2-ok-t{margin:0;}
+.cr-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.cr-act .tk2-btn{align-self:stretch;} .cr-quiet{align-self:flex-start;background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);} .cr-quiet:disabled{opacity:.45;}
+.cr-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.cr-ref p{margin:0 0 10px;} .cr-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .cr-scene{min-height:430px;} }
+@media (max-width:640px){ .cr-scene{border-radius:14px;min-height:0;} .cr-why{min-height:78px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

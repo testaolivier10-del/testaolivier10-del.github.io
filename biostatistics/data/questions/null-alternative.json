@@ -1,0 +1,634 @@
+{
+ "stimuli": {
+  "null-alternative-s1": {
+   "kind": "quantitative",
+   "title": "Four studies being planned",
+   "text": "Each row is a study question and the value it will be compared with.",
+   "invented": true,
+   "table": {
+    "caption": "Four planned tests (invented data for practice)",
+    "cols": [
+     "Study",
+     "Question",
+     "Comparison value"
+    ],
+    "rows": [
+     [
+      "Cave beetles",
+      "Offered a damp and a dry side, do beetles pick the damp side more often than by chance?",
+      "Two sides, equally likely"
+     ],
+     [
+      "Clinic wait",
+      "Has the mean wait changed since the new booking system began?",
+      "42 minutes last year"
+     ],
+     [
+      "Stored seeds",
+      "Do seeds frozen for ten years sprout less often than fresh seeds?",
+      "80% of fresh seeds sprout"
+     ],
+     [
+      "Stream nitrate",
+      "Is the mean nitrate level above the limit for this stream?",
+      "10 mg/L"
+     ]
+    ]
+   }
+  },
+  "null-alternative-s2": {
+   "kind": "quantitative",
+   "title": "A vaccine trial, before the results",
+   "text": "In a trial, 500 people get a placebo and 650 get a new vaccine. By the end of winter, 90 people in the placebo group have had the illness, a risk of 18%. The vaccine group has not been counted yet.",
+   "invented": true,
+   "table": {
+    "caption": "Illness by group (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Ill",
+     "Risk"
+    ],
+    "rows": [
+     [
+      "Placebo",
+      "500",
+      "90",
+      "18%"
+     ],
+     [
+      "Vaccine",
+      "650",
+      "not yet known",
+      "not yet known"
+     ]
+    ]
+   }
+  },
+  "null-alternative-s3": {
+   "kind": "quantitative",
+   "title": "A direction chosen late",
+   "text": "A team studies whether a dim red bedtime lamp changes how long shift workers sleep. These are the entries in the project notebook.",
+   "invented": true,
+   "table": {
+    "caption": "Project notebook (invented data for practice)",
+    "cols": [
+     "Date",
+     "Entry"
+    ],
+    "rows": [
+     [
+      "March 3",
+      "Question: does the lamp change mean sleep time?"
+     ],
+     [
+      "March 4",
+      "Mean without the lamp, from years of records: 6.4 hours"
+     ],
+     [
+      "April 20",
+      "Results: 30 workers used the lamp and slept 6.9 hours on average"
+     ],
+     [
+      "April 21",
+      "Plan the test: the alternative is \"mean sleep is more than 6.4 hours\""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-null-alternative-1",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a null hypothesis say?",
+   "options": [
+    "What the researchers hope that the study will show in the end",
+    "That a parameter has one exact value, often no effect",
+    "That the sample was too small to show a pattern",
+    "That the sample statistic is exactly zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The null hypothesis is an exact claim about a population, so the data can be compared with it.",
+    "options": [
+     "That is usually the alternative hypothesis.",
+     "Right: it is specific enough to work out what samples should look like if it is true.",
+     "Sample size is part of the design. It is not a claim about the population.",
+     "A null hypothesis is about the population. Sample results vary."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-2",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the null value in the beetle study, as the proportion of beetles that pick the damp side?",
+   "stimulus": "null-alternative-s1",
+   "why": {
+    "correct": "With two equally likely sides, chance alone gives $\\frac{1}{2}$ = 0.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "A null value of 0 would mean that no beetle picks the damp side. Chance alone sends half of them there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-3",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which alternative hypothesis fits the clinic study?",
+   "stimulus": "null-alternative-s1",
+   "options": [
+    "The mean wait is now more than 42 minutes",
+    "The mean wait is still equal to 42 minutes",
+    "The mean wait is now different from 42 minutes",
+    "The mean wait in our own sample is not 42 minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The word \"changed\" gives no direction, so the alternative covers both.",
+    "options": [
+     "The question did not name a direction. It asks about any change.",
+     "That is the null hypothesis.",
+     "Right: \"changed\" could mean longer or shorter.",
+     "Hypotheses are about the population of all visits, not the sample."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-4",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $p$ be the proportion of all such frozen seeds that sprout. Which pair fits the seed study?",
+   "stimulus": "null-alternative-s1",
+   "options": [
+    "$H_0: p = 0.80$ and $H_A: p < 0.80$",
+    "$H_0: p < 0.80$ and $H_A: p = 0.80$",
+    "$H_0: p = 0.80$ and $H_A: p > 0.80$",
+    "$H_0: \\hat{p} = 0.80$ and $H_A: \\hat{p} < 0.80$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Put the comparison value in the null hypothesis with an equals sign, and the direction of the question in the alternative.",
+    "options": [
+     "Right: the null value is the rate for fresh seeds, and the question asks about \"less often\".",
+     "These are swapped. The null hypothesis is the one with the equals sign.",
+     "That asks whether frozen seeds sprout more often.",
+     "$\\hat{p}$ is the sample proportion. Hypotheses are about the population proportion $p$."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-5",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the four questions call for a two-sided test? Select all that apply.",
+   "stimulus": "null-alternative-s1",
+   "options": [
+    "Cave beetles",
+    "Clinic wait",
+    "Stored seeds",
+    "Stream nitrate"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Look for a direction in the question itself, before any data.",
+    "options": [
+     "\"More often\" names one direction.",
+     "Right: \"changed\" covers longer and shorter waits.",
+     "\"Less often\" names one direction.",
+     "\"Above the limit\" names one direction."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-6",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the null hypothesis \"the vaccine makes no difference\" is true, and take 18% as the risk without it. How many ill people would you expect in the vaccine group?",
+   "stimulus": "null-alternative-s2",
+   "why": {
+    "correct": "If the vaccine does nothing, its group has the same 18% risk: $0.18 \\times 650 = 117$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.18,
+      650
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the count for 500 people. The vaccine group has 650, so use the risk and not the count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-7",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The team will compare the groups with a risk ratio (vaccine risk divided by placebo risk). What is its null value?",
+   "stimulus": "null-alternative-s2",
+   "why": {
+    "correct": "Equal risks divide to 1: $\\frac{0.18}{0.18} = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.18,
+      0.18
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "0 is the null value of a difference. Two equal risks divided by each other give 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-8",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $p_V$ and $p_P$ for the population risks with vaccine and with placebo. Which is the two-sided pair?",
+   "stimulus": "null-alternative-s2",
+   "options": [
+    "$H_0: p_V - p_P = 1$ and $H_A: p_V - p_P \\ne 1$",
+    "$H_0: p_V \\ne p_P$ and $H_A: p_V = p_P$",
+    "$H_0: p_V = p_P$ and $H_A: p_V < p_P$",
+    "$H_0: p_V - p_P = 0$ and $H_A: p_V - p_P \\ne 0$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No difference means that the two risks subtract to 0.",
+    "options": [
+     "1 is the null value for a ratio. Equal risks have a difference of 0.",
+     "The null hypothesis carries the equals sign.",
+     "That alternative allows one direction, so the test would be one-sided.",
+     "Right: no difference against a difference in either direction."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-9",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When the count comes in, 104 of the 650 vaccinated people were ill, a risk of 16%. A student says, \"16% is not 18%, so the null hypothesis is false.\" What is the best reply?",
+   "stimulus": "null-alternative-s2",
+   "options": [
+    "The student is right, because the two risks should match",
+    "Samples differ by chance, so a gap alone does not settle it",
+    "The student is right, since 104 is more than 90",
+    "The null hypothesis is safe, since it says that the vaccine lowers the risk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sampling error alone makes sample risks differ. A test asks how surprising the gap is.",
+    "options": [
+     "Two samples from one population rarely match exactly.",
+     "Right: the question is whether a gap this size would be unusual if the vaccine did nothing.",
+     "The groups have different sizes, so raw counts cannot be compared.",
+     "The null hypothesis here says that the vaccine makes no difference."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-10",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which alternative hypothesis fits the question of March 3?",
+   "stimulus": "null-alternative-s3",
+   "options": [
+    "Mean sleep with the lamp is 6.4 hours",
+    "Mean sleep with the lamp is 6.9 hours",
+    "Mean sleep with the lamp is not 6.4 hours",
+    "Mean sleep with the lamp is under 6.4 hours"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The hypotheses follow from the question, which came before the data.",
+    "options": [
+     "That is the null hypothesis.",
+     "6.9 is the sample mean. A hypothesis is not copied from the results.",
+     "Right: the question was about a change in either direction.",
+     "The question of March 3 did not name a direction."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-11",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong with the entry of April 21?",
+   "stimulus": "null-alternative-s3",
+   "options": [
+    "It picked the direction after seeing the results",
+    "It should have used the sample mean, 6.9, as the null value",
+    "It should have said that the mean is equal to 6.4 hours",
+    "It needed more than 30 workers before any hypothesis could be written"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If sleep had come out shorter, they would have written \"less than\". So the honest test is two-sided.",
+    "options": [
+     "Right: a direction taken from the data makes the evidence look stronger than it is.",
+     "The null value comes from the records, 6.4 hours.",
+     "An alternative hypothesis does not carry the equals sign.",
+     "Hypotheses can be written before there is any sample."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-12",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far is the sample mean from the null value, in hours?",
+   "stimulus": "null-alternative-s3",
+   "why": {
+    "correct": "$6.9 - 6.4 = 0.5$ hours. A test asks whether a gap like this is unusual when the null hypothesis is true."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.9,
+      6.4
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6.9,
+      "why": "That is the sample mean itself. Subtract the null value, 6.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-13",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which would be a fair reason to plan a one-sided test? Select all that apply.",
+   "stimulus": "null-alternative-s3",
+   "options": [
+    "The first ten results came out above the null value",
+    "The rule to be applied asks whether a limit is exceeded, and only that",
+    "Before the study, the team wrote down why a change the other way would mean the same as no change",
+    "The team hopes for a stronger looking result from the same data"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A one-sided test needs a reason in the question itself, written down before the data.",
+    "options": [
+     "Those are data. A direction taken from the data is not a plan.",
+     "Right: a mean under the limit leads to the same action as a mean at the limit.",
+     "Right: the reason is about the question, and it came first.",
+     "A wish for a stronger result is not a reason about the question."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-14",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A species of moth normally rests with its wings closed 70% of the time. Biologists ask whether moths near street lights behave differently. Complete the plan.",
+   "why": {
+    "correct": "\"Behave differently\" names no direction, so both sides count."
+   },
+   "specific": {
+    "frame": "The null hypothesis is that the proportion near street lights ___. The alternative is that it ___. This is a ___ test.",
+    "slots": {
+     "a": {
+      "label": "Null hypothesis",
+      "options": [
+       "equals 0.70",
+       "is more than 0.70",
+       "equals 0.50"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That names a direction and has no exact value. The null hypothesis is exact.",
+       "2": "0.50 fits a choice between two equal sides. Here the usual rate is 70%."
+      }
+     },
+     "b": {
+      "label": "Alternative hypothesis",
+      "options": [
+       "differs from 0.70",
+       "is less than 0.70",
+       "equals 0.70"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "\"Differently\" gives no direction.",
+       "2": "That is the null hypothesis."
+      }
+     },
+     "c": {
+      "label": "Kind of test",
+      "options": [
+       "two-sided",
+       "one-sided"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The question allows a change either way."
+      }
+     }
+    },
+    "model": "The null hypothesis is that the proportion near street lights equals 0.70. The alternative is that it differs from 0.70. This is a two-sided test."
+   }
+  },
+  {
+   "id": "bst-null-alternative-15",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement could be a null hypothesis?",
+   "options": [
+    "The mean pulse in our sample was 71 beats per minute",
+    "Runners have a lower mean pulse than walkers do",
+    "Pulse is an important sign of health in runners",
+    "Runners and walkers have the same mean pulse"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A null hypothesis is exact, and it is about a population.",
+    "options": [
+     "That is a sample result, already known. A hypothesis is about a population.",
+     "This names a difference with a direction, so it fits an alternative.",
+     "This is an opinion, not a claim about the value of a parameter.",
+     "Right: it is an exact claim, a difference of 0, about two populations."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-16",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some classes write $H_0: p \\le 0.5$ beside $H_A: p > 0.5$. Others write $H_0: p = 0.5$. How does the test change?",
+   "options": [
+    "The first way makes the test two-sided",
+    "The first way has 0 as its null value",
+    "It does not change, since both compare the data with 0.5",
+    "The first way needs a sample twice as large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both ways are common. The calculation uses the value 0.5 either way, so follow your own class.",
+    "options": [
+     "The alternative decides that, and it is the same in both.",
+     "The null value is 0.5 in both.",
+     "Right: 0.5 is the value in the null hypothesis that is hardest to tell from \"more than 0.5\".",
+     "The calculation is the same, so the sample size has no reason to differ."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-17",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nurse suspects that a cuff reads blood pressure wrongly but does not know whether it reads high or low. The cuff is tried on a device set to exactly 120 mmHg. Which test fits?",
+   "options": [
+    "Two-sided, with a null value of 120 mmHg",
+    "One-sided, with a null value of 120 mmHg",
+    "Two-sided, with a null value of 0 mmHg",
+    "One-sided, with the first reading as the null value"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An error in either direction matters, so the test looks both ways.",
+    "options": [
+     "Right: the cuff could be off in either direction from 120.",
+     "A one-sided test would ignore errors in the other direction.",
+     "0 would fit the difference between reading and true value. For the reading itself it is 120.",
+     "The null value comes from the known setting, not from the data."
+    ]
+   }
+  },
+  {
+   "id": "bst-null-alternative-18",
+   "unit": "hypothesis-tests",
+   "topic": "null-alternative",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a test start from \"no effect\" and not from \"there is an effect\"?",
+   "options": [
+    "Most treatments that are studied turn out to have no effect",
+    "\"No effect\" is exact, so it predicts what samples look like",
+    "Starting from \"no effect\" keeps the study free of bias and confounding",
+    "Researchers should believe that their idea is wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"There is an effect\" could mean a tiny one or a huge one. \"No effect\" makes one clear prediction to compare with the data.",
+    "options": [
+     "Whether that is so does not matter to the method.",
+     "Right: \"there is an effect\" does not say how large, so it gives no single prediction.",
+     "Bias depends on how the data were collected.",
+     "A test does not depend on what anyone believes."
+    ]
+   }
+  }
+ ]
+}

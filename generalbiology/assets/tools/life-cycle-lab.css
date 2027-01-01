@@ -1,0 +1,65 @@
+/* Life Cycle Lab (generalbiology/assets/tools/life-cycle-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: gold one set, green two sets, violet three sets. */
+.lc-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .lc-stage{flex:1;}
+.lc-stage [hidden]{display:none !important;}
+.lc-scene{container-type:inline-size;position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#CFE3BE;font-family:var(--font-ui);}
+.lc-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.lc-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* the three choices on the picture. The picture keeps its colors in both themes, and so do they */
+.lc-choices{position:absolute;transform:translate(-50%,-50%);display:flex;gap:8px;z-index:3;}
+.lc-div{flex:1 1 0;min-width:0;min-height:52px;padding:0 6px;border:3px solid #1B2A33;border-radius:14px;background:#FFFCF1;color:#1B2A33;font:900 16.5px/1.1 var(--font-ui);cursor:pointer;box-shadow:0 4px 10px rgba(20,40,20,.35);} .lc-div:hover{background:#FFF1C4;} .lc-div:active{transform:translateY(2px);} .lc-div:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #1B2A33;}
+/* the round of stops */
+.lc-ring{position:absolute;left:10px;right:10px;bottom:10px;min-height:66px;display:flex;align-items:center;gap:0;padding:6px 10px;box-sizing:border-box;border-radius:14px;background:rgba(255,252,241,.96);box-shadow:0 3px 10px rgba(20,30,20,.3);color:#1B2A33;}
+.lc-stop{flex:0 1 auto;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 13px;border:2.5px solid #9A6500;border-radius:12px;background:#FFF3CF;color:#5E3E00;font:900 15px/1.1 var(--font-ui);cursor:pointer;} .lc-stop small{font:800 12px/1 var(--font-ui);} .lc-stop.is-2{border-color:#2F7A34;background:#E4F5DC;color:#174D1D;} .lc-stop:disabled{cursor:default;} .lc-stop:not(:disabled):hover{filter:brightness(.96);}
+.lc-stop.is-on{background:#F2C044;color:#2E1E00;box-shadow:0 0 0 3px #fff,0 0 0 6px #9A6500;} .lc-stop.is-2.is-on{background:#2F7A34;color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 6px #2F7A34;} .lc-stop:focus-visible{outline:3px solid #1B2A33;outline-offset:7px;}
+.lc-link{position:relative;flex:1 1 40px;min-width:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;} .lc-link i{position:absolute;left:8px;right:8px;top:50%;height:3px;margin-top:4px;background:#8A979F;} .lc-link i::after{content:"";position:absolute;right:-2px;top:-4.5px;border:6px solid transparent;border-left:9px solid #8A979F;border-right:0;} .lc-link em{font:900 13px/1 var(--font-ui);color:#4A5B66;margin-bottom:16px;white-space:nowrap;} .lc-link.is-known i{background:#1B2A33;} .lc-link.is-known i::after{border-left-color:#1B2A33;} .lc-link.is-known em{color:#1B2A33;} .lc-link u{position:absolute;top:50%;margin-top:14px;font:700 11.5px/1 var(--font-ui);text-decoration:none;color:#4A5B66;white-space:nowrap;}
+.lc-seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:100%;} .lc-seq-t{font:800 14.5px/1.2 var(--font-ui);} .lc-chip{padding:7px 11px;border-radius:999px;background:#1B2A33;color:#fff;font:800 14px/1 var(--font-ui);} .lc-undo{min-height:40px;margin-left:auto;padding:0 14px;border:2px solid #1B2A33;border-radius:999px;background:#fff;color:#1B2A33;font:800 14px/1 var(--font-ui);cursor:pointer;}
+.lc-row{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;} .lc-row .lc-pre{flex:1 1 auto;} .lc-watch{display:inline-flex;align-items:center;gap:8px;border-color:var(--cink);color:var(--cink);} .lc-watch svg{width:16px;height:16px;}
+.lc-pre{display:flex;flex-wrap:wrap;gap:8px;}
+.lc-p{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 15px/1 var(--font-ui);cursor:pointer;white-space:nowrap;} .lc-p:hover{background:var(--ctint);} .lc-p.is-on{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .lc-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .lc-short{display:none;}
+@keyframes lc-fade{from{opacity:.35;} to{opacity:1;}} .lc-scene.is-fade .lc-cv{animation:lc-fade .22s ease-out;}
+/* why */
+.lc-why{flex:none;min-height:43px;}
+.lc-why .tk2-cause{min-height:0;}
+.lc-why .is-one{--cz-ink:#805300;} .lc-why .is-two{--cz-ink:#1F6B2A;} .lc-why .is-three{--cz-ink:#6A2FA0;}
+:root[data-theme="dark"] .lc-why .is-one{--cz-ink:#FFD97A;} :root[data-theme="dark"] .lc-why .is-two{--cz-ink:#9BE0A0;} :root[data-theme="dark"] .lc-why .is-three{--cz-ink:#D6B4FA;}
+/* Test yourself */
+.lc-num{display:flex;flex-direction:column;gap:5px;} .lc-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.lc-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.lc-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.lc-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .lc-num.is-no input{border-color:var(--bad);} .lc-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.lc-q,.lc-form,.lc-msg,.lc-act{display:flex;flex-direction:column;gap:12px;}
+.lc-msg:empty,.lc-act:empty,.lc-sol:empty,.lc-q:empty,.lc-below:empty{display:none;}
+.lc-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.lc-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.lc-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.lc-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.lc-op:hover{border-color:var(--cink);} .lc-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .lc-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.lc-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .lc-op input{color-scheme:dark;}
+.lc-op.is-no{border-color:var(--bad);} .lc-op.is-ok{border-color:var(--good);} .lc-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.lc-below .tk2-ok-t{margin-top:4px;} .lc-below .lc-msg:has(.tk2-ok-t) ~ .lc-form .lc-ops{display:none;}
+.lc-check{align-self:flex-start;min-width:130px;} .lc-check[hidden]{display:none;}
+.lc-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .lc-msg .tk2-ok-t{margin:0;}
+.lc-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.lc-act .tk2-btn{align-self:stretch;} .lc-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.lc-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.lc-ref p{margin:0 0 10px;} .lc-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .lc-scene{min-height:430px;} .lc-why{min-height:50px;} }
+@media (min-width:641px) and (max-width:900px),(min-width:1000px) and (max-width:1240px){ .lc-long{display:none;} .lc-short{display:inline;} }
+/* the frame's full screen button sits in this corner in Test yourself */
+@media (min-width:1000px){ .ls-root.tk2-qs .lc-ring{right:56px;} } .ls-root.tk2-qs .lc-link u{display:none;}
+@container (max-width:1180px){ .lc-stop{font-size:13.5px;padding:4px 9px;} .lc-link em{font-size:11.5px;} .lc-div{font-size:15px;} .lc-link u{display:none;} }
+@container (max-width:900px){ .lc-stop{font-size:12.5px;padding:4px 6px;} .lc-link em{display:none;} .lc-link i{margin-top:-1px;} .lc-div{font-size:14px;} }
+@container (max-width:699px){ .lc-div{min-height:46px;font-size:14px;border-width:2.5px;} .lc-ring{left:6px;right:6px;bottom:6px;min-height:70px;padding:6px 5px;} .lc-stop{flex:1 1 0;font-size:11px;padding:4px 2px;min-height:54px;letter-spacing:-.01em;} .lc-stop small{font-size:10.5px;} .lc-link{flex:0 0 11px;min-width:11px;} .lc-link em{display:none;} .lc-link i{left:1px;right:3px;margin-top:-1px;} .lc-link i::after{border-width:4px;border-left-width:6px;top:-2.5px;} .lc-chip{padding:6px 9px;font-size:12.5px;} }
+@media (max-width:640px){
+  .lc-why{min-height:88px;} .lc-pre{gap:5px;flex-wrap:nowrap;} .lc-p{flex:1 1 auto;padding:0 4px;font-size:12.5px;min-width:44px;} .lc-long{display:none;} .lc-short{display:inline;}
+  .lc-scene{border-radius:14px;min-height:0;} .lc-scene .tk2-drag .tk2-tag{font-size:13.5px;}
+}
+@media (max-width:640px){ .lc-row{flex-wrap:nowrap;gap:5px;} .lc-row .lc-pre{min-width:0;} .lc-watch{flex:0 0 44px;justify-content:center;} .lc-watch span{display:none;} }
+@media (max-width:379px){ .lc-p{font-size:11.5px;padding:0 2px;} }
+/* under 1000 px the question is never a scroll box of its own */
+@media (max-width:999.98px){ .ls-root.tk2.tk2-qs .ls-dock{max-height:none;overflow:visible;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .lc-stage > .tk2-head{display:none;} .lc-long{display:none;} .lc-short{display:inline;} .lc-p{padding:0 14px;} .lc-row{flex-wrap:nowrap;} .lc-row .lc-pre{gap:6px;flex-wrap:nowrap;} }

@@ -1,0 +1,72 @@
+{
+ "topic": "body-fluid-compartments",
+ "hook": "Drink a glass of water and within an hour it has spread through your whole body, about 40 liters of fluid in three connected spaces. To treat burns, bleeding or dehydration, a clinician has to know which space lost the water. You cannot drain a person to find out, so physiologists use a trick with a dye.",
+ "prereq": [
+  {
+   "q": "A tub gains 2 L each hour and loses 2 L each hour. What happens to the water in it?",
+   "options": [
+    "It stays the same",
+    "It rises by 2 L each hour",
+    "It rises by 4 L each hour"
+   ],
+   "correct": 0,
+   "why": "Input equals output, so the amount holds steady. Body water works the same way.",
+   "review": "mass-balance"
+  },
+  {
+   "q": "You dissolve 10 g of sugar in 2 L of water. What is the concentration?",
+   "options": [
+    "5 g/L",
+    "20 g/L",
+    "0.2 g/L"
+   ],
+   "correct": 0,
+   "why": "Concentration is amount divided by volume: 10 ÷ 2.",
+   "review": "body-molecules-ph"
+  }
+ ],
+ "figure": {
+  "figure": "body-fluid-compartments-map",
+  "caption": "The widths are to scale. Plasma is the smallest space and the only one that we can sample easily."
+ },
+ "chain": [
+  {
+   "cause": "Cell membranes hold back ions",
+   "effect": "fluid inside cells keeps its own mix, rich in K<sup>+</sup>"
+  },
+  {
+   "cause": "Most capillary walls let small ions pass",
+   "effect": "plasma and interstitial fluid have nearly the same ions"
+  },
+  {
+   "cause": "Most capillary walls hold back protein",
+   "effect": "plasma has far more protein than interstitial fluid"
+  },
+  {
+   "cause": "A marker spreads through one space",
+   "effect": "its dilution gives the volume of that space"
+  }
+ ],
+ "ideas": [
+  "Total body water is about 60% of weight in young men and 50% in young women. More fat means a smaller share.",
+  "Two thirds is inside cells. One third is outside: three quarters interstitial fluid, one quarter plasma.",
+  "<b>Volume = (amount given − amount lost) ÷ concentration.</b>",
+  "Heavy water marks all the water, inulin marks the fluid outside cells, and a dye bound to albumin marks plasma.",
+  "The other two are differences: inside cells = total − outside; interstitial = outside − plasma."
+ ],
+ "misconception": {
+  "wrong": "Most of the body's water is in the blood.",
+  "right": "Plasma is only about 3.5 of 42 L, near 8%. About two thirds of the water is inside cells."
+ },
+ "check": [
+  "hph-body-fluid-compartments-1",
+  "hph-body-fluid-compartments-2",
+  "hph-body-fluid-compartments-3",
+  "hph-body-fluid-compartments-4",
+  "hph-body-fluid-compartments-6",
+  "hph-body-fluid-compartments-7",
+  "hph-body-fluid-compartments-13",
+  "hph-body-fluid-compartments-18"
+ ],
+ "summary": "Body water sits in three main spaces. Cells hold two thirds, interstitial fluid about a quarter and plasma under a tenth. Cell membranes separate ions, and most capillary walls separate protein. A marker that fills one space gives its volume: amount left in the body divided by concentration."
+}

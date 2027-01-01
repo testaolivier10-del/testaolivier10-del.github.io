@@ -1,0 +1,71 @@
+{
+ "topic": "sampling-bias-error",
+ "hook": "One survey hears from 22,000 people and gets the answer badly wrong. Another asks 400 and comes close. The size of a sample is easy to brag about. How it was chosen matters more.",
+ "prereq": [
+  {
+   "q": "What does a random sample need?",
+   "options": [
+    "A frame and a chance device",
+    "A large number of units",
+    "Units that look typical"
+   ],
+   "correct": 0,
+   "why": "Chance picks from a list or a map. Size and looks do not make a sample random.",
+   "review": "sampling-methods"
+  },
+  {
+   "q": "Ana and Ben each draw 25 fish at random from one pen. Their sample means differ. Why?",
+   "options": [
+    "They drew different fish",
+    "One of them miscounted",
+    "The mean of the pen changed"
+   ],
+   "correct": 0,
+   "why": "The parameter is fixed. The statistic changes with the sample.",
+   "review": "populations-parameters"
+  }
+ ],
+ "figure": {
+  "figure": "bias-and-precision",
+  "caption": "Each dot is the estimate from one whole sample. Bias moves the cloud, and poor precision widens it."
+ },
+ "chain": [
+  {
+   "cause": "A random sample is drawn",
+   "effect": "the estimate misses the truth by some luck, the sampling error"
+  },
+  {
+   "cause": "More units are drawn in the same way",
+   "effect": "the luck evens out, so estimates agree better"
+  },
+  {
+   "cause": "The method favors some units or answers",
+   "effect": "the estimates lean to one side each time"
+  },
+  {
+   "cause": "More units are drawn with that method",
+   "effect": "they agree with each other on the wrong value"
+  }
+ ],
+ "ideas": [
+  "<b>Sampling error</b> is luck. It goes both ways and shrinks as the sample grows.",
+  "<b>Bias</b> is a lean. It goes one way, and sample size does not touch it.",
+  "Precise means the results agree with each other. Accurate means they are close to the truth.",
+  "For any sample, ask: who could not be in it, who did not answer, and who chose to be in it?"
+ ],
+ "misconception": {
+  "wrong": "With 22,000 answers the survey has to be close to the truth.",
+  "right": "A large sample is precise. If people who sleep badly were more likely to answer, it is precisely wrong."
+ },
+ "check": [
+  "bst-sampling-bias-error-1",
+  "bst-sampling-bias-error-2",
+  "bst-sampling-bias-error-4",
+  "bst-sampling-bias-error-5",
+  "bst-sampling-bias-error-14",
+  "bst-sampling-bias-error-15",
+  "bst-sampling-bias-error-16",
+  "bst-sampling-bias-error-17"
+ ],
+ "summary": "Sampling error is the luck of the draw: it goes both ways and shrinks as samples grow. Bias is a lean in the method: it goes one way and stays however large the sample is. Undercoverage, nonresponse, volunteers and poor questions or instruments all cause bias. Fight sampling error with more units, and fight bias with a better method."
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "standard-deviation-variance",
+ "hook": "Two pills both contain 50 mg of a drug on average. In one brand each pill holds between 49 and 51 mg. In the other they run from 20 to 80 mg. Nobody would call them equal, and the mean cannot tell them apart.",
+ "prereq": [
+  {
+   "q": "The values 4, 6, 7, 9 and 14 have a sum of 40. What is their mean?",
+   "options": [
+    "8",
+    "7",
+    "10"
+   ],
+   "correct": 0,
+   "why": "40 divided by 5 is 8. The median is 7.",
+   "review": "mean-median-mode"
+  },
+  {
+   "q": "Which statistic hardly moves when one value is extreme?",
+   "options": [
+    "The median",
+    "The mean",
+    "The sum"
+   ],
+   "correct": 0,
+   "why": "The median asks just who is above and below.",
+   "review": "mean-median-mode"
+  }
+ ],
+ "figure": {
+  "figure": "deviations-as-squares",
+  "caption": "A far value counts more than its share: the square on 14 is larger than the other four together."
+ },
+ "chain": [
+  {
+   "cause": "Take each value minus the mean",
+   "effect": "you get deviations, which add to zero"
+  },
+  {
+   "cause": "Square them and add them up",
+   "effect": "you get the sum of squares, where far values count most"
+  },
+  {
+   "cause": "Divide by <i>n</i> − 1",
+   "effect": "you get the variance, in squared units"
+  },
+  {
+   "cause": "Take the square root",
+   "effect": "you get the standard deviation, back in the unit of the data"
+  }
+ ],
+ "ideas": [
+  "$s = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}$ for a sample. For a whole population the symbol is σ, and you divide by <i>N</i>.",
+  "Adding a constant moves the mean and leaves the standard deviation alone. Multiplying by a constant multiplies both.",
+  "CV = standard deviation / mean. Use it to compare spread across different sizes or units.",
+  "Bell-shaped data: about 68% within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3."
+ ],
+ "misconception": {
+  "wrong": "We measured 1,000 birds and not 100, so the standard deviation will be much smaller.",
+  "right": "The birds are as different from each other as before. A larger sample estimates that spread better, and does not shrink it."
+ },
+ "check": [
+  "bst-standard-deviation-variance-1",
+  "bst-standard-deviation-variance-2",
+  "bst-standard-deviation-variance-3",
+  "bst-standard-deviation-variance-4",
+  "bst-standard-deviation-variance-10",
+  "bst-standard-deviation-variance-13",
+  "bst-standard-deviation-variance-14",
+  "bst-standard-deviation-variance-15"
+ ],
+ "summary": "The standard deviation says how far a typical value lies from the mean. Square the deviations, add them, divide by <i>n</i> − 1 and take the root. The variance is the same without the root, in squared units. The coefficient of variation compares spread across sizes and units. In bell-shaped data about 68%, 95% and 99.7% of the values lie within 1, 2 and 3 standard deviations of the mean."
+}

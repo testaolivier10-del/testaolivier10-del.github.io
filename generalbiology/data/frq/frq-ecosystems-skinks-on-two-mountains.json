@@ -1,0 +1,203 @@
+{
+ "id": "frq-ecosystems-skinks-on-two-mountains",
+ "type": "problem",
+ "points": 9,
+ "title": "Skinks on two mountains",
+ "units": [
+  "ecosystems-global-change"
+ ],
+ "topics": [
+  "biodiversity-threats",
+  "conservation-restoration",
+  "climate-change-life"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A cool-loving lizard",
+  "text": "A small skink lives in cool grassland near the tops of two neighboring mountains. The valley between them is farmland, which it does not cross. Biologists compare 1985 with 2025.",
+  "table": {
+   "caption": "Skinks on two mountains (invented data for practice)",
+   "cols": [
+    "",
+    "North mountain",
+    "South mountain"
+   ],
+   "rows": [
+    [
+     "Height of the top (m)",
+     "2,300",
+     "1,800"
+    ],
+    [
+     "Lower limit of the skinks in 1985 (m)",
+     "1,450",
+     "1,450"
+    ],
+    [
+     "Lower limit in 2025 (m)",
+     "1,650",
+     "1,650"
+    ],
+    [
+     "Area of cool grassland in 1985 (km²)",
+     "40",
+     "15"
+    ],
+    [
+     "Area in 2025 (km²)",
+     "28",
+     "3"
+    ],
+    [
+     "Breeding males and females in 2025",
+     "400 and 400",
+     "6 and 24"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "By what percent did the cool grassland on the south mountain shrink? Explain why it shrank by a larger share than on the north mountain.",
+   "rubric": [
+    {
+     "point": "(15 − 3)/15 = 80%.",
+     "accept": [
+      "0.8"
+     ]
+    },
+    {
+     "point": "Its top is lower, so little land is left above the new limit.",
+     "accept": [
+      "a mountain gets narrower toward the top",
+      "the limit is only 150 m below the top"
+     ]
+    }
+   ],
+   "sample": "$\\frac{15 - 3}{15} = 0.80$, or 80%. The south mountain ends at 1,800 m, just 150 m above the new lower limit. Mountains get narrower toward the top, so little land is left. The north mountain rises 650 m above the limit.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       12,
+       15
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 20,
+       "why": "That is what is left. Ask how much was lost."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Calculate the effective population size on the south mountain, using $N_e = \\frac{4mf}{m + f}$. Explain why this population is in danger even if the climate stops changing.",
+   "rubric": [
+    {
+     "point": "4 × 6 × 24/30 = 19.2.",
+     "accept": [
+      "about 19"
+     ]
+    },
+    {
+     "point": "Inbreeding and drift: alleles are lost and harmful recessive alleles come together.",
+     "accept": [
+      "low genetic diversity",
+      "extinction vortex"
+     ]
+    },
+    {
+     "point": "Survival and births fall, so the population gets still smaller, or chance events can end it.",
+     "accept": [
+      "a spiral of falling numbers",
+      "one bad year could end it"
+     ]
+    }
+   ],
+   "sample": "$N_e = \\frac{4 \\times 6 \\times 24}{6 + 24} = \\frac{576}{30} = 19.2$. In so small a population relatives mate and alleles are lost by drift. More young get two copies of harmful alleles. Fewer survive, and the population gets still smaller. This is an extinction vortex.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "effectiveN",
+      "args": [
+       6,
+       24
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "That is the number of breeders. The formula lowers it, since the sexes are unequal."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A plan suggests moving 10 skinks from the north to the south mountain. Give one benefit and one limit of this plan.",
+   "rubric": [
+    {
+     "point": "Benefit: new alleles, so less inbreeding.",
+     "accept": [
+      "genetic rescue",
+      "gene flow"
+     ]
+    },
+    {
+     "point": "Limit: the grassland on the south mountain is still small and may vanish as it gets warmer.",
+     "accept": [
+      "it does not bring back habitat",
+      "disease could be carried over"
+     ]
+    }
+   ],
+   "sample": "The ten skinks bring new alleles, so fewer young are inbred. But the plan does not give the skinks more space. If it gets warmer, the last 3 km² of cool grassland may vanish."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Someone claims that warming is the cause of the loss of grassland. Name one other possible cause, and one piece of evidence that would help to decide.",
+   "rubric": [
+    {
+     "point": "For example: shrubs or trees spread because fewer sheep graze there.",
+     "accept": [
+      "farming moved uphill",
+      "fire was stopped",
+      "any reasonable cause"
+     ]
+    },
+    {
+     "point": "For example: compare fenced and grazed plots, or temperature records at the lower limit.",
+     "accept": [
+      "a mountain with the same grazing and no warming",
+      "old photos and climate records"
+     ]
+    }
+   ],
+   "sample": "Shrubs may have spread because fewer sheep graze there. To decide, one could compare plots at the same height with and without grazing. If the grassland shrinks in both, a change in grazing is not the reason."
+  }
+ ]
+}

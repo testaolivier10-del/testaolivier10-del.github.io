@@ -1,0 +1,71 @@
+{
+ "topic": "vision-eyes",
+ "hook": "Hold out your hand and look at your thumbnail. That is about the size of the area you see sharply. Everything around it is blurred, and one spot is missing. You do not notice, because your eyes jump about three times per second and your brain paints the rest.",
+ "prereq": [
+  {
+   "q": "What does a G protein-coupled receptor do when its signal arrives?",
+   "options": [
+    "It switches on a G protein inside the cell",
+    "It lets ions through its middle",
+    "It moves to the nucleus"
+   ],
+   "correct": 0,
+   "why": "The pigment of a rod is such a receptor, and light is its signal.",
+   "review": "signals-receptors"
+  },
+  {
+   "q": "What is a hyperpolarization?",
+   "options": [
+    "The inside gets more negative",
+    "The inside gets less negative",
+    "The voltage falls to zero"
+   ],
+   "correct": 0,
+   "why": "It moves the voltage away from threshold.",
+   "review": "action-potentials"
+  }
+ ],
+ "figure": {
+  "figure": "vision-eyes-eye",
+  "caption": "The lens throws the image upside down on the retina. The brain has no trouble with that."
+ },
+ "chain": [
+  {
+   "cause": "Light hits rhodopsin in a rod",
+   "effect": "retinal changes its shape and switches on a G protein"
+  },
+  {
+   "cause": "An enzyme breaks down cyclic GMP",
+   "effect": "Na<sup>+</sup> channels close"
+  },
+  {
+   "cause": "The rod is hyperpolarized",
+   "effect": "it releases less glutamate"
+  },
+  {
+   "cause": "Bipolar and ganglion cells notice the change",
+   "effect": "action potentials run along the optic nerve"
+  }
+ ],
+ "ideas": [
+  "Cornea and lens bend light. The iris sets the size of the pupil.",
+  "Rods: dim light, no color. Cones: bright light, color, detail.",
+  "Three kinds of cones: S (blue), M (green), L (red). The brain compares them.",
+  "Light turns vertebrate photoreceptors down, not up."
+ ],
+ "misconception": {
+  "wrong": "Light excites rods, and they fire action potentials.",
+  "right": "Light hyperpolarizes them. Rods do not fire action potentials at all: they release less neurotransmitter in the light. The first cells in the line that fire are the ganglion cells."
+ },
+ "check": [
+  "gbi-vision-eyes-1",
+  "gbi-vision-eyes-2",
+  "gbi-vision-eyes-4",
+  "gbi-vision-eyes-5",
+  "gbi-vision-eyes-6",
+  "gbi-vision-eyes-8",
+  "gbi-vision-eyes-11",
+  "gbi-vision-eyes-13"
+ ],
+ "summary": "Eyes range from simple cups to compound eyes and single-lens eyes. In the human eye, cornea and lens throw an image on the retina. Rods work in dim light, cones in bright light and color. Light changes the shape of retinal, cyclic GMP falls, Na<sup>+</sup> channels close, and less glutamate is released. Ganglion cells send the news through the optic nerve to the occipital lobe."
+}

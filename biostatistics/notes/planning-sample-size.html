@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planning a study: power… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="Some people stop breathing for short moments while they sleep. A dentist wants to test a mouthguard that may reduce these pauses.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/planning-sample-size.html">
+<meta property="og:title" content="Planning a study: power… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="Some people stop breathing for short moments while they sleep. A dentist wants to test a mouthguard that may reduce these pauses.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/planning-sample-size.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/planning-sample-size.html#reading",
+      "name": "Planning a study: power and sample size",
+      "url": "https://levlprep.com/biostatistics/notes/planning-sample-size.html",
+      "description": "Some people stop breathing for short moments while they sleep. A dentist wants to test a mouthguard that may reduce these pauses.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "planning a study power and sample size explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comparing means",
+          "item": "https://levlprep.com/biostatistics/chapters/comparing-means.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Planning a study: power and sample size: notes",
+          "item": "https://levlprep.com/biostatistics/notes/planning-sample-size.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="planning-sample-size" data-unit="comparing-means">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/comparing-means.html">Comparing means</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Planning a study: power and sample size: notes</span></nav>
+<p class="issue">Chapter 9 <i></i> Topic 9.7</p>
+<h1 class="deck bk-title" id="r3Title">Planning a study: power <span>and sample size</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=planning-sample-size">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/planning-sample-size.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="planning-sample-size">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 9 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/hypothesis-tests.html"><span class="bk-toc-n">8</span>Hypothesis testing</a>
+    <a class="bk-toc-chap" href="../chapters/comparing-means.html"><span class="bk-toc-chap-n">9</span><span><b>Comparing means</b><small>7 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="comparing-means"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="one-sample-t"><a href="one-sample-t.html"><span class="bk-toc-n">9.1</span>The one-sample t-test</a></li><li data-toc-t="paired-t"><a href="paired-t.html"><span class="bk-toc-n">9.2</span>The paired t-test</a></li><li data-toc-t="two-sample-t-pooled"><a href="two-sample-t-pooled.html"><span class="bk-toc-n">9.3</span>The two-sample t-test</a></li><li data-toc-t="welch-t"><a href="welch-t.html"><span class="bk-toc-n">9.4</span>Welch's t-test for unequal variances</a></li><li data-toc-t="comparing-variances"><a href="comparing-variances.html"><span class="bk-toc-n">9.5</span>Tests and intervals for variances</a></li><li data-toc-t="effect-size-practical"><a href="effect-size-practical.html"><span class="bk-toc-n">9.6</span>Effect size and practical significance</a></li><li class="current" data-toc-t="planning-sample-size"><a href="#main" aria-current="page"><span class="bk-toc-n">9.7</span>Planning a study: power and sample size</a><div class="bk-toc-onpage"><p>On this page</p><a href="#four-numbers-tied-together">Four numbers, tied together</a><a href="#the-formula-for-two-groups">The formula for two groups</a><a href="#what-drives-the-number">What drives the number</a><a href="#one-sample-or-pairs">One sample or pairs</a><a href="#when-n-is-fixed">When n is fixed</a><a href="#why-committees-ask-for-it">Why committees ask for it</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/assumptions-nonparametric.html"><span class="bk-toc-n">10</span>Assumptions, ranks and resampling</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>Some people stop breathing for short moments while they sleep. A dentist wants to test a mouthguard that may reduce these pauses. Patients will be <a class="gl" href="../notes/randomization-replication.html" data-c="random-assignment">assigned at random</a> to the mouthguard or to a dummy. How many are needed? "As many as possible" is not an answer, because patients, time and money run out. "Thirty, as usual" is not one either.</p>
+
+<h2 id="four-numbers-tied-together">Four numbers, tied together</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="power-analysis">power analysis</span></b> links four quantities. Fix three, and the fourth follows.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Quantity</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><th>δ, the difference to find</th><td>The smallest one that would matter, from people who know the field</td></tr>
+<tr><th>σ, the standard deviation</th><td>Earlier studies, or a small <a class="gl" href="../notes/sample-size-precision.html" data-c="pilot-study">pilot study</a></td></tr>
+<tr><th>α and the power</th><td>Your choice. Common ones: 0.05, two-sided, with 0.80 or 0.90</td></tr>
+<tr><th>n, the size of each group</th><td>The formula below</td></tr>
+</tbody>
+</table></div>
+<p>δ is the Greek letter delta. The dentist's plan: δ = 5 pauses an hour, σ = 12, α = 0.05 and a power of 0.80 (invented numbers).</p>
+
+<h2 id="the-formula-for-two-groups">The formula for two groups</h2>
+<p>From <a class="gl" href="../notes/statistical-power.html" data-c="statistical-power">Statistical power</a> you know the picture. The cutoff lies 1.96 <a class="gl" href="../notes/standard-error-bars.html" data-c="standard-error">standard errors</a> from 0. For a power of 0.80, the true difference must lie another 0.842 standard errors beyond the cutoff, because 80% of a <a class="gl" href="../notes/normal-curve.html" data-c="normal-distribution">normal curve</a> lies above the point 0.842 standard deviations below its mean. So δ must be <math class="bst-m"><semantics><mrow><mn>1.96</mn><mo>+</mo><mn>0.842</mn><mo>=</mo><mn>2.80</mn></mrow><annotation encoding="application/x-tex">1.96 + 0.842 = 2.80</annotation></semantics></math> standard errors. The standard error of the difference is <math class="bst-m"><semantics><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mo>/</mo><mi>n</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sigma\sqrt{2/n}</annotation></semantics></math>. Solve for n:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mo>/</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>σ</mi></mrow><mi>δ</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup><mtext> in each group</mtext></mrow><annotation encoding="application/x-tex">n = 2 \left(\frac{(z_{\alpha/2} + z_{\beta}) \, \sigma}{\delta}\right)^2 \text{ in each group}</annotation></semantics></math></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Two-sided α = 0.05 and power</th><th><math class="bst-m"><semantics><mrow><msub><mi>z</mi><mrow><mi>α</mi><mo>/</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub></mrow><annotation encoding="application/x-tex">z_{\alpha/2} + z_{\beta}</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><th>0.80</th><td>1.960 + 0.842 = 2.80</td></tr>
+<tr><th>0.90</th><td>1.960 + 1.282 = 3.24</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: the mouthguard trial.</b> Find the group size, and allow for 15% of the patients to leave.</p>
+<p><b>1. Put in the numbers.</b> <math class="bst-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mn>2.80</mn><mo>×</mo><mn>12</mn></mrow><mn>5</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 2 \left(\frac{2.80 \times 12}{5}\right)^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mo>×</mo><msup><mn>6.72</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 2 \times 6.72^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>90.3</mn></mrow><annotation encoding="application/x-tex">= 90.3</annotation></semantics></math>.</p>
+<p><b>2. Round up.</b> 91 patients per group. Rounding down would leave the power just below 0.80.</p>
+<p><b>3. Dropouts.</b> 85% of those enrolled must be 91, so enroll <math class="bst-m"><semantics><mrow><mfrac><mn>91</mn><mn>0.85</mn></mfrac><mo>=</mo><mn>107.1</mn></mrow><annotation encoding="application/x-tex">\frac{91}{0.85} = 107.1</annotation></semantics></math>, or 108 per group.</p>
+<p><b>4. Total.</b> 216 patients.</p>
+</div>
+<p>Software uses the <a class="gl" href="../notes/t-distribution-interval.html" data-c="t-distribution">t distribution</a> in place of <i>z</i> and says 92 in place of 91. A difference of one or two is normal, and both answers are fine.</p>
+<figure id="fig-curves"  class="bst-figure"><div class="bst-figimg" data-fig="planning-power-curves"><img src="../figures/planning-power-curves.svg" alt="Three curves rise toward 1 as the groups grow from 0 to 208 people. The standard deviation is 12. For a true difference of 8 the curve passes 0.80 at 36 people per group, for 5 at 91. For 3 it is still near 0.70 at 200 people." width="640" height="435" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Power of the mouthguard trial for three true differences, in pauses an hour. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="what-drives-the-number">What drives the number</h2>
+<ul>
+<li><b>The difference.</b> It is squared. Half the difference needs 4 times the patients.</li>
+<li><b>The scatter.</b> Also squared. If you cut σ by a third, you need less than half the patients. Better instruments and more uniform units pay off.</li>
+<li><b>The power.</b> Going from 0.80 to 0.90 costs about a third more.</li>
+</ul>
+<p>A quick check: with <math class="bst-m"><semantics><mrow><mi>d</mi><mo>=</mo><mfrac><mi>δ</mi><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">d = \frac{\delta}{\sigma}</annotation></semantics></math>, you need about <math class="bst-m"><semantics><mrow><mfrac><mn>16</mn><msup><mi>d</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{16}{d^2}</annotation></semantics></math> units per group for a power of 0.80. For d = 0.5 that is 64.</p>
+
+<h2 id="one-sample-or-pairs">One sample or pairs</h2>
+<p>With one <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>, or with one difference per pair, there is no second group. The factor 2 drops out: <math class="bst-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mo>/</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>σ</mi></mrow><mi>δ</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \left(\frac{(z_{\alpha/2} + z_{\beta}) \, \sigma}{\delta}\right)^2</annotation></semantics></math>. For pairs, σ is the <a class="gl" href="../notes/standard-deviation-variance.html" data-c="standard-deviation">standard deviation</a> of the <i>differences</i>, and n counts pairs.</p>
+<div class="worked">
+<p><b>Worked problem: sun and shade on the same tree.</b> A botanist will compare one sun leaf and one shade leaf on each tree. Differences in thickness should have a standard deviation of 5 µm, and a mean difference of 2 µm matters. How many trees give a power of 0.80?</p>
+<p><b>1. Put in the numbers.</b> <math class="bst-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mn>2.80</mn><mo>×</mo><mn>5</mn></mrow><mn>2</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= \left(\frac{2.80 \times 5}{2}\right)^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msup><mn>7.0</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 7.0^2</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">= 49</annotation></semantics></math>.</p>
+<p><b>2. Add a margin.</b> With 2.802 in place of 2.80 the answer is 49.06, so 50 trees. Software, with the t <a class="gl" href="../notes/frequency-tables-bar-graphs.html" data-c="distribution">distribution</a>, says 52.</p>
+<p><b>3. Read it.</b> 50 trees give 100 leaves, but the sample size is 50.</p>
+</div>
+
+<h2 id="when-n-is-fixed">When n is fixed</h2>
+<p>Often the budget decides. Then turn the formula around and find the <b><span class="gl" tabindex="0" data-c="minimum-detectable-difference">minimum detectable difference</span></b>:</p>
+<p><math class="bst-m" display="block"><semantics><mrow><mi>δ</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>z</mi><mrow><mi>α</mi><mo>/</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>σ</mi><msqrt><mfrac><mn>2</mn><mi>n</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\delta = (z_{\alpha/2} + z_{\beta}) \, \sigma \sqrt{\frac{2}{n}}</annotation></semantics></math></p>
+<p>With 30 patients per group, the dentist could detect <math class="bst-m"><semantics><mrow><mn>2.80</mn><mo>×</mo><mn>12</mn><mo>×</mo><msqrt><mfrac><mn>2</mn><mn>30</mn></mfrac></msqrt><mo>=</mo><mn>8.7</mn></mrow><annotation encoding="application/x-tex">2.80 \times 12 \times \sqrt{\frac{2}{30}} = 8.7</annotation></semantics></math> pauses an hour. If 5 pauses matter, a study of this size will probably miss them. It is better to know that now. The dentist can find a partner clinic, measure each patient with both devices in a <a class="gl" href="../notes/blocking-factorial-designs.html" data-c="crossover-design">crossover trial</a>, or not start.</p>
+
+<h2 id="why-committees-ask-for-it">Why committees ask for it</h2>
+<p>A study that is too small puts people or animals to trouble for an answer that it cannot give. A study that is far too large exposes more of them than the question needs. For other designs the idea is the same with another formula. For a comparison of proportions, for example, the scatter comes from the proportions themselves.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading n as the total.</b> The formula gives the size of <i>each</i> group.</li>
+<li><b>Adding 15% for 15% dropouts.</b> Divide by 0.85.</li>
+<li><b>Planning for the effect you hope for.</b> Plan for the smallest one that matters.</li>
+<li><b>Trusting a tiny pilot study.</b> With 8 people, <i>s</i> can be far off. Plan with a value on the high side.</li>
+<li><b>Mixing this up with a <a class="gl" href="../notes/sample-size-precision.html" data-c="required-sample-size">sample size for a margin of error</a>.</b> That one, from an earlier chapter, has no power in it.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:planning-sample-size">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="effect-size-practical.html"><span>&larr; Previous topic</span><b>Effect size and practical significance</b></a><a class="tb-chapter-link next" href="checking-assumptions.html"><span>Next topic &rarr;</span><b>Checking assumptions: normality, spread and independence</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/planning-sample-size.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:planning-sample-size">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "climate-land-biomes-s1": {
+   "kind": "quantitative",
+   "title": "Two cities south of the equator",
+   "text": "Darwin lies at 12° S on the north coast of Australia, Santiago at 33° S in central Chile. The table gives averages for five months and the total for the year. (For Darwin, the mean temperature is the average of the daily high and low.)",
+   "source": "Australian Bureau of Meteorology, station 014015 (1941 to 2026); Japan Meteorological Agency climate normals, station 85577",
+   "table": {
+    "caption": "Averages in two cities",
+    "cols": [
+     "Month",
+     "Darwin: mean °C",
+     "Darwin: rain (mm)",
+     "Santiago: mean °C",
+     "Santiago: rain (mm)"
+    ],
+    "rows": [
+     [
+      "January",
+      "28.4",
+      "432",
+      "21.5",
+      "2"
+     ],
+     [
+      "April",
+      "28.5",
+      "102",
+      "14.5",
+      "16"
+     ],
+     [
+      "July",
+      "25.0",
+      "1",
+      "8.4",
+      "48"
+     ],
+     [
+      "October",
+      "29.2",
+      "69",
+      "15.1",
+      "36"
+     ],
+     [
+      "December",
+      "29.1",
+      "256",
+      "20.2",
+      "2"
+     ],
+     [
+      "Whole year",
+      "27.7",
+      "1,732",
+      "14.4",
+      "339"
+     ]
+    ]
+   }
+  },
+  "climate-land-biomes-s2": {
+   "kind": "quantitative",
+   "title": "Four stations without a name",
+   "text": "Four weather stations lie at low altitude. The table gives averages.",
+   "invented": true,
+   "table": {
+    "caption": "Four climates (invented data for practice)",
+    "cols": [
+     "Station",
+     "Coldest month (°C)",
+     "Warmest month (°C)",
+     "Rain and snow per year (mm)",
+     "Driest season"
+    ],
+    "rows": [
+     [
+      "W",
+      "−24",
+      "15",
+      "420",
+      "winter, mostly snow"
+     ],
+     [
+      "X",
+      "26",
+      "28",
+      "2,600",
+      "none"
+     ],
+     [
+      "Y",
+      "−2",
+      "23",
+      "1,000",
+      "none"
+     ],
+     [
+      "Z",
+      "−4",
+      "24",
+      "430",
+      "late summer to winter"
+     ]
+    ]
+   }
+  },
+  "climate-land-biomes-s3": {
+   "kind": "quantitative",
+   "title": "Across the range",
+   "text": "Wind blows from the sea over a mountain range. A team measures along a line from the coast to the land behind it.",
+   "invented": true,
+   "table": {
+    "caption": "One line over the mountains (invented data for practice)",
+    "cols": [
+     "Site",
+     "Height (m)",
+     "Rain per year (mm)",
+     "Vegetation"
+    ],
+    "rows": [
+     [
+      "1, coast",
+      "20",
+      "1,900",
+      "tall forest"
+     ],
+     [
+      "2, slope facing the sea",
+      "900",
+      "3,800",
+      "wet forest with mosses"
+     ],
+     [
+      "3, ridge",
+      "2,400",
+      "2,900",
+      "low plants, no trees"
+     ],
+     [
+      "4, slope behind",
+      "900",
+      "700",
+      "open woodland"
+     ],
+     [
+      "5, basin behind",
+      "300",
+      "280",
+      "dry shrubs"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-climate-land-biomes-1",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are land biomes mainly named for?",
+   "options": [
+    "Their main vegetation",
+    "The continent on which they lie",
+    "Their largest animals",
+    "The age of their rocks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plants cannot walk away from a bad season, so their form shows the climate.",
+    "options": [
+     "Right: rainforest, grassland, conifer forest and so on.",
+     "The same biome occurs on several continents.",
+     "Large animals differ between continents while the vegetation looks alike.",
+     "Rock influences the soil but does not name a biome."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-2",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many °C does the mean temperature change between January and July in Santiago?",
+   "stimulus": "climate-land-biomes-s1",
+   "why": {
+    "correct": "$21.5 - 8.4 = 13.1$ °C. In Darwin it is just 3.4 °C, because Darwin lies much closer to the equator."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      21.5,
+      8.4
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28.4,
+        25.0
+       ]
+      },
+      "why": "That is Darwin. Use the columns for Santiago."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-3",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "When does each city get its rain?",
+   "stimulus": "climate-land-biomes-s1",
+   "options": [
+    "Both get it in their warm season",
+    "Both get it in their cool season",
+    "Darwin when warm, Santiago when cool",
+    "Darwin when cool, Santiago when warm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "South of the equator, January is summer and July is winter.",
+    "options": [
+     "January is warm in Santiago too, and it gets 2 mm.",
+     "Darwin gets 1 mm in July.",
+     "Right: 432 mm in January in Darwin, 48 mm in July in Santiago.",
+     "That is the reverse."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-4",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which natural vegetation fits each city?",
+   "stimulus": "climate-land-biomes-s1",
+   "options": [
+    "Darwin rainforest, Santiago desert",
+    "Darwin savanna, Santiago chaparral",
+    "Darwin desert, Santiago conifer forest",
+    "Darwin chaparral, Santiago savanna"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The total is not enough. The season in which the rain falls decides as well.",
+    "options": [
+     "Darwin has months with almost no rain. Santiago has a rainy winter.",
+     "Right: warm with a long dry season, and mild with a wet winter and a dry summer.",
+     "Darwin gets over 1,700 mm a year.",
+     "Compare the season of the rain once more."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-5",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many shrubs around Santiago have small, leathery leaves that stay on all year. Which condition makes such leaves useful?",
+   "stimulus": "climate-land-biomes-s1",
+   "options": [
+    "Deep snow in winter",
+    "Too little light under tall trees",
+    "Floods in the rainy season",
+    "Heat and drought together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shrubs with such leaves also grow in California, around the Mediterranean, in South Africa and in Australia: convergent evolution.",
+    "options": [
+     "July averages 8.4 °C, so snow in the city is rare.",
+     "There is no tall, closed forest.",
+     "339 mm a year brings no long floods.",
+     "Right: tough, small leaves lose little water in the dry summer and can work again when rain comes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-6",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which station would you expect tropical rainforest?",
+   "stimulus": "climate-land-biomes-s2",
+   "options": [
+    "W",
+    "X",
+    "Y",
+    "Z"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for two things: no cold month and no dry season.",
+    "options": [
+     "It has a coldest month of −24 °C.",
+     "Right: warm all year, with much rain and no dry season.",
+     "It freezes in winter, so broad-leaved trees there drop their leaves.",
+     "It is too dry and too cold in winter."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-7",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "W and Z get about the same amount of water. Why is W forest and Z grassland?",
+   "stimulus": "climate-land-biomes-s2",
+   "options": [
+    "Less evaporates in the cold",
+    "Snow holds more water than rain does",
+    "Conifers can do without water",
+    "Grass grows where there is more rain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare rain with warmth. The same rain is plenty in a cold place and too little in a hot one.",
+    "options": [
+     "Right: at W 420 mm keeps the soil moist through a short summer. At Z hot summers dry it out.",
+     "420 mm is already counted as water.",
+     "They do need it, but lose little through their needles.",
+     "Then W and Z would have the same plants."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-8",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which vegetation fits station Y best?",
+   "stimulus": "climate-land-biomes-s2",
+   "options": [
+    "Tundra",
+    "Desert",
+    "Savanna",
+    "Broad-leaved forest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Temperate broadleaf forest covers, or once covered, much of eastern North America, Europe and eastern Asia.",
+    "options": [
+     "Its summers average 23 °C, warm enough for trees.",
+     "1,000 mm a year is far too much.",
+     "Its winters are too cold for a tropical grassland.",
+     "Right: warm, moist summers and cold winters fit trees that drop their leaves."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-9",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A farmer at Z plows the grassland. What do the deep, dark soils there come from?",
+   "stimulus": "climate-land-biomes-s2",
+   "options": [
+    "Thick layers of leaves from trees",
+    "Mud from floods each spring",
+    "Roots that rot in the ground",
+    "Minerals that rise with the snow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many of the world’s grain fields lie on former temperate grassland.",
+    "options": [
+     "There are few trees.",
+     "Nothing in the data points to floods.",
+     "Right: grasses keep most of their mass below ground, and in a dry climate little is washed out.",
+     "Snow brings hardly any minerals."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-10",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as much rain falls at site 2 as at site 4, which lies at the same height?",
+   "stimulus": "climate-land-biomes-s3",
+   "why": {
+    "correct": "$\\frac{3800}{700} = 5.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3800,
+      700
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3800,
+        700
+       ]
+      },
+      "why": "That is the difference in mm. “How many times” asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-11",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the difference between sites 2 and 4?",
+   "stimulus": "climate-land-biomes-s3",
+   "options": [
+    "Air rises, cools and rains at 2, sinks and warms at 4",
+    "Site 4 is colder because it lies higher than site 2 does",
+    "Trees at site 2 pull the rain out of the passing clouds",
+    "Site 4 is nearer to the sea, where the wind is still dry"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cool air holds less water vapor than warm air. Rising cools it, so the vapor becomes rain.",
+    "options": [
+     "Right: this is a rain shadow.",
+     "Both lie at 900 m.",
+     "The forest is there because of the rain. The range makes the rain.",
+     "It lies behind the range, farther from the sea."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-12",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mean temperature at site 1 is 13 °C. It falls by 6.5 °C for each 1,000 m of height. What do you expect at the ridge, in °C? Use the difference in height of 2,380 m.",
+   "stimulus": "climate-land-biomes-s3",
+   "why": {
+    "correct": "$6.5 \\times 2.38 = 15.5$ °C colder, so $13 - 15.5 = -2.5$ °C. That is why there are no trees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      13,
+      {
+       "fn": "mul",
+       "args": [
+        6.5,
+        2.38
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.5,
+        2.38
+       ]
+      },
+      "why": "That is how much colder it is. Subtract it from 13."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        13,
+        {
+         "fn": "mul",
+         "args": [
+          6.5,
+          2.38
+         ]
+        }
+       ]
+      },
+      "why": "It gets colder with height, not warmer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-13",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Earth have seasons?",
+   "options": [
+    "Earth is closer to the sun in summer",
+    "Earth’s axis is tilted",
+    "Clouds cover the sky in winter",
+    "The sun gives off less light in winter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When it is summer in Canada it is winter in Chile. Distance to the sun cannot explain that.",
+    "options": [
+     "It is closest in early January, in the northern winter.",
+     "Right: each half leans toward the sun for part of the year. It gets steeper sunlight and longer days then.",
+     "Clouds change the weather of a day.",
+     "Its output hardly changes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-14",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about permafrost and the arctic tundra are right? Select all that apply.",
+   "options": [
+    "Summer thaws just the top layer of soil",
+    "The land is wet because it rains so much",
+    "Deep-rooted plants cannot grow there",
+    "Seeds fail because the summer days are too short"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Permafrost also stores a lot of dead plant matter. When it thaws, microbes turn part of it into carbon dioxide and methane.",
+    "options": [
+     "Right: below it the ground stays frozen.",
+     "Not right: the arctic tundra gets little rain and snow. Water stays because it cannot drain down or evaporate much.",
+     "Right: roots stop at the frozen layer.",
+     "Not right: arctic summer days are very long. The season is short and cool."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-15",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A park keeps fire out of a dry grassland for 60 years. Young trees and shrubs spread and the grass gives way. What does this show about biomes?",
+   "options": [
+    "The climate of the park has become much wetter",
+    "Grassland is just a stage on the way to forest",
+    "Climate alone does not decide the vegetation",
+    "Fires had been destroying the soil of the park"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Grasses regrow from buds at or below the ground. Young trees lose their buds in a fire.",
+    "options": [
+     "Nothing says so. The change came with the end of fires.",
+     "With regular fires and grazing it can stay grassland for thousands of years.",
+     "Right: fire, grazing, soil and people matter too.",
+     "The grass had thrived in spite of the fires."
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-16",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A savanna gets 1,150 mm of rain a year, and 92% of it falls in five months. How many mm fall in the other seven months together?",
+   "why": {
+    "correct": "$100 - 92 = 8\\%$ is left: $1150 \\times 0.08 = 92$ mm. That is about 13 mm a month, so the grass dries up and fires spread easily."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1150,
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1150,
+        0.92
+       ]
+      },
+      "why": "That is the rain of the five wet months."
+     },
+     {
+      "value": 8,
+      "why": "That is the percent. Take 8% of 1,150 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-climate-land-biomes-17",
+   "unit": "population-ecology",
+   "topic": "climate-land-biomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two towns lie at the same latitude and height. One is on the coast, with wind from the sea. The other is 1,500 km inland. What do you expect?",
+   "options": [
+    "The coastal town has hotter summers",
+    "The coastal town has colder winters",
+    "Both have the same yearly range",
+    "The inland town has the larger yearly range"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From Hydrogen bonds and water: water has a high specific heat.",
+    "options": [
+     "Water warms slowly, so sea wind keeps summers cooler.",
+     "Water cools slowly, so sea wind keeps winters milder.",
+     "Same latitude means the same sunlight, but land and water store heat differently.",
+     "Right: land heats up and cools down much faster than water."
+    ]
+   }
+  }
+ ]
+}

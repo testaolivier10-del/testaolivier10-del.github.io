@@ -1,0 +1,72 @@
+{
+ "topic": "affinity-avidity",
+ "hook": "One loop of a hook and loop strip is easy to pull off. A whole strip can hold a shoe on your foot. Antibodies use the same trick, and the first ones you make depend on it.",
+ "prereq": [
+  {
+   "q": "How many binding sites does a whole IgG have?",
+   "options": [
+    "Two identical ones",
+    "One",
+    "Six different ones"
+   ],
+   "correct": 0,
+   "why": "One at the tip of each arm. Each is built from six loops.",
+   "review": "antibody-structure"
+  },
+  {
+   "q": "Which part of an antigen does a binding site touch?",
+   "options": [
+    "An epitope",
+    "The carrier protein as a whole",
+    "The Fc region"
+   ],
+   "correct": 0,
+   "why": "One small patch on the surface.",
+   "review": "antigens-epitopes"
+  }
+ ],
+ "figure": {
+  "figure": "affinity-avidity-curves",
+  "caption": "Read across at 50%, then down: that is the <i>K</i><sub>d</sub>."
+ },
+ "chain": [
+  {
+   "cause": "A binding site fits its epitope well",
+   "effect": "it lets go rarely, so its <i>K</i><sub>d</sub> is low: high affinity"
+  },
+  {
+   "cause": "A molecule has several sites, and the target repeats its epitope",
+   "effect": "several contacts form at once"
+  },
+  {
+   "cause": "One contact opens",
+   "effect": "the others hold, and it closes again: high avidity"
+  },
+  {
+   "cause": "Another antigen has a similar epitope",
+   "effect": "the antibody binds it too: cross-reactivity"
+  }
+ ],
+ "ideas": [
+  "<b>Affinity:</b> one site, one epitope. <b>Avidity:</b> all contacts together.",
+  "Share of sites filled = [free antigen]/([free antigen] + <i>K</i><sub>d</sub>).",
+  "<i>K</i><sub>d</sub> is the free concentration that fills half. Lower means tighter.",
+  "<i>K</i><sub>d</sub> = <i>k</i><sub>off</sub>/<i>k</i><sub>on</sub>.",
+  "<b>Cross-reactivity</b> comes from shared or similar epitopes."
+ ],
+ "misconception": {
+  "wrong": "A higher <i>K</i><sub>d</sub> means a stronger antibody.",
+  "right": "It is the reverse. A high <i>K</i><sub>d</sub> means that a lot of antigen is needed to fill half of the sites, so the grip is weak."
+ },
+ "check": [
+  "imm-affinity-avidity-1",
+  "imm-affinity-avidity-2",
+  "imm-affinity-avidity-3",
+  "imm-affinity-avidity-9",
+  "imm-affinity-avidity-10",
+  "imm-affinity-avidity-12",
+  "imm-affinity-avidity-13",
+  "imm-affinity-avidity-17"
+ ],
+ "summary": "Affinity is the grip of one site on one epitope, measured by the <i>K</i><sub>d</sub>: the free antigen that fills half of the sites. Avidity is the hold of a whole molecule with several sites on a target with several epitopes. An antibody can cross-react with another antigen that has the same or a similar epitope."
+}

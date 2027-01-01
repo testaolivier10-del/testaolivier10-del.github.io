@@ -1,0 +1,72 @@
+{
+ "topic": "lung-compliance-surfactant",
+ "hook": "Blowing up a new party balloon is hardest at the very start, and it can shrink back the moment you stop. A baby born too early faces that problem in every part of the lung, with every breath.",
+ "prereq": [
+  {
+   "q": "What is the transpulmonary pressure?",
+   "options": [
+    "Alveolar pressure minus pleural pressure",
+    "Atmospheric pressure minus alveolar pressure",
+    "Pleural pressure minus atmospheric pressure"
+   ],
+   "correct": 0,
+   "why": "It is the pressure across the wall of the lung, the one that stretches it.",
+   "review": "ventilation-pressures"
+  },
+  {
+   "q": "An artery takes in 6 mL more blood when its pressure rises by 3 mmHg. What is its compliance?",
+   "options": [
+    "2 mL/mmHg",
+    "18 mL/mmHg",
+    "0.5 mL/mmHg"
+   ],
+   "correct": 0,
+   "why": "Compliance is the change in volume over the change in pressure: 6/3.",
+   "review": "arteries-pulse-pressure"
+  }
+ ],
+ "figure": {
+  "figure": "lung-compliance-surfactant-molecules",
+  "caption": "Tension falls as the alveolus shrinks, so small alveoli do not empty into large ones."
+ },
+ "chain": [
+  {
+   "cause": "Water molecules on the lining pull on each other",
+   "effect": "the wet surface tries to shrink"
+  },
+  {
+   "cause": "Surfactant sits between them",
+   "effect": "the pull gets weaker, most of all in a small alveolus"
+  },
+  {
+   "cause": "Less pressure is needed to stretch the lung",
+   "effect": "compliance is higher and breathing is easy"
+  },
+  {
+   "cause": "Small alveoli stay open between breaths",
+   "effect": "the next breath starts from an open lung"
+  }
+ ],
+ "ideas": [
+  "Lung compliance = ΔV/Δ(transpulmonary pressure), about 200 mL/cmH<sub>2</sub>O.",
+  "High compliance goes with low recoil, and the other way round.",
+  "Recoil has two parts: elastic fibers and surface tension.",
+  "<b>Laplace for a wet sphere:</b> P = 2T/r. A small radius needs a high pressure unless T falls.",
+  "Fibrosis: low compliance. Emphysema: high compliance."
+ ],
+ "misconception": {
+  "wrong": "The higher the compliance, the better the lung.",
+  "right": "A lung needs both stretch and recoil. With emphysema it fills easily but has too little spring to empty and to hold its airways open."
+ },
+ "check": [
+  "hph-lung-compliance-surfactant-1",
+  "hph-lung-compliance-surfactant-2",
+  "hph-lung-compliance-surfactant-4",
+  "hph-lung-compliance-surfactant-7",
+  "hph-lung-compliance-surfactant-9",
+  "hph-lung-compliance-surfactant-10",
+  "hph-lung-compliance-surfactant-14",
+  "hph-lung-compliance-surfactant-18"
+ ],
+ "summary": "Compliance is volume gained per unit of transpulmonary pressure. Elastic fibers and surface tension pull the lung closed. Surfactant from type II cells weakens the surface pull, most in small alveoli. Scarring or a lack of surfactant makes the lung stiff. Loss of elastic tissue makes it floppy."
+}

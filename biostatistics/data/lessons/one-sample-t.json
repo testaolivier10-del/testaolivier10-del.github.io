@@ -1,0 +1,71 @@
+{
+ "topic": "one-sample-t",
+ "hook": "A supplier says that its zebrafish eggs hatch after a mean of 60 hours. In your lab ten eggs take 62.5 hours on average. Is your lab really slower, or is that just the luck of ten eggs? You do not know σ. Almost no one ever does.",
+ "prereq": [
+  {
+   "q": "What does the standard error of a mean, s/√n, describe?",
+   "options": [
+    "How much sample means vary from sample to sample",
+    "How much single values vary",
+    "How far the sample mean is from the median"
+   ],
+   "correct": 0,
+   "why": "The standard error is the typical distance of a sample mean from the population mean.",
+   "review": "standard-error-bars"
+  },
+  {
+   "q": "A test gives p = 0.02 at α = 0.05. What is the decision?",
+   "options": [
+    "Reject the null hypothesis",
+    "Fail to reject the null hypothesis",
+    "Accept the alternative as proven"
+   ],
+   "correct": 0,
+   "why": "0.02 is at or below 0.05, so you reject.",
+   "review": "significance-critical-values"
+  }
+ ],
+ "figure": {
+  "figure": "one-sample-t-hatching",
+  "caption": "The test measures the gap between the two means, with the standard error as the ruler."
+ },
+ "chain": [
+  {
+   "cause": "σ is unknown",
+   "effect": "s from the sample takes its place in the standard error"
+  },
+  {
+   "cause": "s is itself a guess, and a rough one in small samples",
+   "effect": "the statistic varies more than z does"
+  },
+  {
+   "cause": "The t distribution has thicker tails to allow for that",
+   "effect": "you need a larger t than 1.96 to reject"
+  },
+  {
+   "cause": "More data make s a better guess",
+   "effect": "the t distribution comes close to the normal curve"
+  }
+ ],
+ "ideas": [
+  "$t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}$: the gap, counted in standard errors.",
+  "Degrees of freedom: n − 1.",
+  "The two-sided test at 0.05 rejects a value just when the 95% t interval leaves it out.",
+  "The n values must be independent and stand for the population. Small samples also need data without strong skew or outliers."
+ ],
+ "misconception": {
+  "wrong": "A small sample is too small to test, so use z to be safe.",
+  "right": "z is the less careful choice, since its critical value of 1.96 is too small when s is a guess. Use t whenever σ is unknown."
+ },
+ "check": [
+  "bst-one-sample-t-1",
+  "bst-one-sample-t-2",
+  "bst-one-sample-t-3",
+  "bst-one-sample-t-4",
+  "bst-one-sample-t-5",
+  "bst-one-sample-t-7",
+  "bst-one-sample-t-8",
+  "bst-one-sample-t-13"
+ ],
+ "summary": "A one-sample t-test asks whether a population mean equals a stated value. Compute $t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}$, compare it with a t distribution with n − 1 degrees of freedom, and report the mean and its interval with the p-value."
+}

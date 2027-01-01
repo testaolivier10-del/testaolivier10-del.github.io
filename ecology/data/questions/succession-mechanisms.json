@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "succession-mechanisms-s1": {
+   "kind": "quantitative",
+   "title": "Take the first plants away",
+   "text": "At three sites, ecologists clear the early plants from half of the plots, chosen by chance. Two years later they count the seedlings of the late species.",
+   "invented": true,
+   "table": {
+    "caption": "Late seedlings per 10 m² (invented data for practice)",
+    "cols": [
+     "Site",
+     "Early plants left in place",
+     "Early plants removed"
+    ],
+    "rows": [
+     [
+      "Sand dune with beach grass",
+      "14",
+      "3"
+     ],
+     [
+      "Old field with goldenrod",
+      "12",
+      "13"
+     ],
+     [
+      "Hillside with dense shrubs",
+      "2",
+      "11"
+     ]
+    ]
+   }
+  },
+  "succession-mechanisms-s2": {
+   "kind": "quantitative",
+   "title": "Dead or alive?",
+   "text": "On the pumice of Mount St. Helens, David Wood and Roger del Moral looked at small mounds left by dead lupines and at living lupines. They noted which ones had seedlings of pearly everlasting, a white-flowered herb.",
+   "source": "D. M. Wood and R. del Moral, Journal of Vegetation Science, 1993",
+   "table": {
+    "caption": "Pearly everlasting on lupine spots",
+    "cols": [
+     "Spot",
+     "Share with seedlings"
+    ],
+    "rows": [
+     [
+      "Mound of a dead lupine",
+      "52%"
+     ],
+     [
+      "Living lupine",
+      "4.3%"
+     ]
+    ]
+   }
+  },
+  "succession-mechanisms-s3": {
+   "kind": "quantitative",
+   "title": "Alder: friend or rival?",
+   "text": "Seeds of spruce are sown on bare gravel and under alder. The table follows them.",
+   "invented": true,
+   "table": {
+    "caption": "Spruce from seed (invented data for practice)",
+    "cols": [
+     "",
+     "Bare gravel",
+     "Under alder"
+    ],
+    "rows": [
+     [
+      "Seedlings per 1,000 seeds",
+      "30",
+      "12"
+     ],
+     [
+      "Share alive after 5 years",
+      "60%",
+      "40%"
+     ],
+     [
+      "Mass of a living plant at 5 years (g)",
+      "2.0",
+      "9.0"
+     ]
+    ]
+   }
+  },
+  "succession-mechanisms-s4": {
+   "kind": "quantitative",
+   "title": "Holding the ground",
+   "text": "Clumps of a tough early grass cover a hillside. Each year 5% of the clumps die. A gap goes to a late shrub with a chance of 0.30 and otherwise back to the grass. Shrubs, once in, stay.",
+   "invented": true,
+   "table": {
+    "caption": "Rules on the hillside (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Clumps that die in a year",
+      "5%"
+     ],
+     [
+      "Chance that a gap goes to a shrub",
+      "0.30"
+     ],
+     [
+      "Shrubs that die in a year",
+      "0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-succession-mechanisms-1",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the inhibition model, when do later species take over?",
+   "options": [
+    "When early species have made the soil rich enough",
+    "When early plants die or are damaged",
+    "As soon as their seeds arrive",
+    "When the climate becomes warmer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Later species gain ground because they live longer once they are in, not because they push the others out.",
+    "options": [
+     "That is the facilitation model.",
+     "Right: until then the early plants hold the space.",
+     "In this model arriving is not enough, since the space is taken.",
+     "The model is about the plants at the place, not the climate."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-2",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which model fits the sand dune?",
+   "stimulus": "succession-mechanisms-s1",
+   "options": [
+    "Facilitation",
+    "Tolerance",
+    "Inhibition",
+    "Competitive exclusion of the grass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Beach grass holds the sand in place and gives shelter from wind and salt.",
+    "options": [
+     "Right: with the grass there are 14 seedlings, without it 3.",
+     "Then removal would make little difference.",
+     "Then removal would raise the number.",
+     "The table shows the seedlings, and they do better with the grass."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-3",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which model fits the old field?",
+   "stimulus": "succession-mechanisms-s1",
+   "options": [
+    "Facilitation, since both numbers are above ten",
+    "Inhibition, since 13 is more than 12",
+    "Tolerance, since removal changed next to nothing",
+    "No model, since there are early plants in the field"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The late seedlings come up at their own pace, with or without the goldenrod.",
+    "options": [
+     "Compare the two numbers with each other, not with ten.",
+     "A difference of one seedling is well within chance.",
+     "Right: 12 and 13 are alike.",
+     "Each site has early plants."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-4",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On the hillside, how many times as many seedlings come up when the shrubs are removed?",
+   "stimulus": "succession-mechanisms-s1",
+   "why": {
+    "correct": "$\\frac{11}{2} = 5.5$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the difference. The question asks how many times as many."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        11
+       ]
+      },
+      "why": "You divided the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-5",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pulling out plants also stirs the soil. Which extra plots would show whether stirring alone brings up seedlings?",
+   "stimulus": "succession-mechanisms-s1",
+   "options": [
+    "Plots where the late seedlings are pulled out",
+    "Plots where early plants are removed twice as often",
+    "Plots at a fourth site that has no early plants",
+    "Plots with stirred soil and early plants put back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such plots are a control for the method itself.",
+    "options": [
+     "That removes what is being counted.",
+     "That stirs the soil even more and still mixes the two effects.",
+     "A different site differs in many ways.",
+     "Right: they have the stirring but not the removal."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-6",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as often did a dead mound have seedlings, compared with a living lupine?",
+   "stimulus": "succession-mechanisms-s2",
+   "why": {
+    "correct": "$\\frac{52}{4.3} = 12$ times as often."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      52,
+      4.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52,
+        4.3
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-7",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the pattern best?",
+   "stimulus": "succession-mechanisms-s2",
+   "options": [
+    "Living lupines add no nitrogen to the soil",
+    "Living lupines compete, and dead ones leave rich soil",
+    "Pearly everlasting feeds on living lupines",
+    "Seeds of the herb do not reach the spots where lupines are alive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The authors concluded that lupines help others mostly after death, and that on this plain their overall role was small.",
+    "options": [
+     "They do. The nitrogen reaches others mostly when leaves or plants die.",
+     "Right: help and competition come from the same plant.",
+     "It is a green plant that makes its own food.",
+     "The spots lie on the same plain, and wind carries the light seeds."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-8",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would weaken the claim that dead lupines help the seedlings?",
+   "stimulus": "succession-mechanisms-s2",
+   "options": [
+    "Seedlings are as common on sand heaps of the same shape",
+    "Seedlings on the mounds hold more nitrogen in their leaves",
+    "Mounds hold more water than the open pumice",
+    "Few seedlings grow on open pumice between the lupines"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The comparison came from what grew by itself. A mound differs from open ground in several ways at once.",
+    "options": [
+     "Right: then shelter from the shape alone could explain it.",
+     "That would support the claim.",
+     "That is one way in which they may help.",
+     "That fits the claim."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-9",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many living plants per 1,000 seeds are there under alder after 5 years?",
+   "stimulus": "succession-mechanisms-s3",
+   "why": {
+    "correct": "$12 \\times 0.40 = 4.8$. On gravel it is $30 \\times 0.60 = 18$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of seedlings at the start. 40% of them survive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-10",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the total mass of living spruce per 1,000 seeds under alder, divided by the same total on gravel. Write the setup, then give the number.",
+   "stimulus": "succession-mechanisms-s3",
+   "why": {
+    "correct": "Under alder: $12 \\times 0.40 \\times 9.0 = 43.2$ g. On gravel: $30 \\times 0.60 \\times 2.0 = 36$ g. $\\frac{43.2}{36} = 1.2$."
+   },
+   "setup": {
+    "answer": "(12 * 0.40 * 9.0) / (30 * 0.60 * 2.0)",
+    "mistakes": [
+     {
+      "expr": "(12 * 9.0) / (30 * 2.0)",
+      "why": "Not all seedlings live. Multiply by the share that survives."
+     },
+     {
+      "expr": "(0.40 * 9.0) / (0.60 * 2.0)",
+      "why": "The number of seedlings at the start differs too: 12 against 30."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         12,
+         0.4,
+         9
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         0.6,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-11",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does alder help or hinder spruce here?",
+   "stimulus": "succession-mechanisms-s3",
+   "options": [
+    "It hinders, since fewer plants survive",
+    "It helps, since the plants are heavier",
+    "Both: it hinders the start, then helps",
+    "Neither, since the two totals are close"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Field work at Glacier Bay by Stuart Chapin and others (1994) found this kind of mixture. One pair of species can fit two models at once.",
+    "options": [
+     "True for number, but each survivor is 4.5 times as heavy.",
+     "True for growth, but it cuts germination and survival.",
+     "Right: the sign depends on the stage you look at.",
+     "Each step differs strongly between the two places."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-12",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the hillside is shrub after 40 years?",
+   "stimulus": "succession-mechanisms-s4",
+   "why": {
+    "correct": "Each year $0.05 \\times 0.30 = 0.015$ of the grass spots turn to shrub. Grass left after 40 years: $(1 - 0.015)^{40} = 0.55$. Shrub: 0.45."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            0.05,
+            0.3
+           ]
+          }
+         ]
+        },
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "You multiplied 0.015 by 40. The grass shrinks, so each year fewer spots are left to change."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.985,
+        40
+       ]
+      },
+      "why": "That is the share still held by grass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-13",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Goats arrive that eat the grass but not the shrub. Now 10% of the clumps die each year. What share is shrub after 40 years?",
+   "stimulus": "succession-mechanisms-s4",
+   "why": {
+    "correct": "$0.10 \\times 0.30 = 0.03$ a year. $1 - 0.97^{40} = 0.70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.97,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.985,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "That is the share without goats. The yearly loss is now 0.10."
+     },
+     {
+      "value": 0.9,
+      "why": "The share does not double when the loss doubles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-14",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What general lesson about the inhibition model does this show?",
+   "stimulus": "succession-mechanisms-s4",
+   "options": [
+    "Grazers slow succession down",
+    "Late species win by growing over the early ones",
+    "Succession stops as long as early plants live long",
+    "What kills early species speeds up succession"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the goats ate the shrubs, the same reasoning would predict slower change.",
+    "options": [
+     "Here they speed it up, since they damage the early species.",
+     "In these rules they enter through gaps that death opens.",
+     "It slows down. 5% of the clumps still die each year.",
+     "Right: gaps are the way in for the late ones."
+    ]
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-15",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A field is plowed for the last time. Complete the statement.",
+   "why": {
+    "correct": "The order in which plants become visible need not be the order in which they arrived."
+   },
+   "specific": {
+    "frame": "Oak roots and pine seeds are already in the soil. The weeds are seen first because they ___. The oaks were there ___ and are seen late because they grow slowly. This idea is called ___.",
+    "slots": {
+     "a": {
+      "label": "Weeds",
+      "options": [
+       "grow fast",
+       "arrive first"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In this case all of them are there from the start."
+      }
+     },
+     "b": {
+      "label": "Oaks",
+      "options": [
+       "from the start",
+       "after the pines had improved the soil"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The roots were in the soil when plowing ended."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "initial floristic composition",
+       "the facilitation model"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No species has to prepare the ground here."
+      }
+     }
+    },
+    "model": "Oak roots and pine seeds are already in the soil. The weeds are seen first because they grow fast. The oaks were there from the start and are seen late because they grow slowly. This idea is called initial floristic composition."
+   }
+  },
+  {
+   "id": "eco-succession-mechanisms-16",
+   "unit": "disturbance-succession",
+   "topic": "succession-mechanisms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 3,
+   "q": "A late species becomes common after an early one at a site. Which conclusions does this order alone allow? Select all that apply.",
+   "options": [
+    "The early species made the soil better for the late one",
+    "The late species does well under the conditions found later",
+    "The late species arrived after the early one",
+    "The early species held the late one back"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "All three models give the same order. To tell them apart, change something and compare.",
+    "options": [
+     "The same order appears without any help.",
+     "Right: it is common then, so it can live there.",
+     "It may have been there from the start, small and unseen.",
+     "Slow growth gives the same order."
+    ]
+   }
+  }
+ ]
+}

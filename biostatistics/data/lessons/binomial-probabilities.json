@@ -1,0 +1,71 @@
+{
+ "topic": "binomial-probabilities",
+ "hook": "A side effect strikes 15% of patients. You treat 12. How likely is it that two or more of them have it? You could simulate it a thousand times. Or you could count the ways and multiply.",
+ "prereq": [
+  {
+   "q": "Events A and B are independent. How do you find the chance that both happen?",
+   "options": [
+    "Multiply their chances",
+    "Add their chances",
+    "Take the larger chance"
+   ],
+   "correct": 0,
+   "why": "We multiply once for each trial.",
+   "review": "independence-multiplication-rule"
+  },
+  {
+   "q": "What is the mean of a random variable?",
+   "options": [
+    "Each value times its probability, added up",
+    "The most likely value",
+    "The sum of the values"
+   ],
+   "correct": 0,
+   "why": "For a binomial variable this sum has a very short form.",
+   "review": "random-variable-mean-variance"
+  }
+ ],
+ "figure": {
+  "figure": "binomial-ten-arrangements",
+  "caption": "Every row has the same probability. Count the rows, then multiply."
+ },
+ "chain": [
+  {
+   "cause": "Each trial ends in success or failure, independently",
+   "effect": "one particular order has the probability $p^k(1 - p)^{n - k}$"
+  },
+  {
+   "cause": "The successes can fall in many orders",
+   "effect": "you multiply by the number of orders, \"n choose k\""
+  },
+  {
+   "cause": "You do this for each count from 0 to n",
+   "effect": "you have the binomial distribution"
+  },
+  {
+   "cause": "You add up the bars you want",
+   "effect": "you have the chance of \"at least\" or \"at most\""
+  }
+ ],
+ "ideas": [
+  "$P(X = k) = \\frac{n!}{k!(n - k)!}\\,p^k(1 - p)^{n - k}$",
+  "Mean $np$, standard deviation $\\sqrt{np(1 - p)}$.",
+  "At least one: $1 - (1 - p)^n$.",
+  "Conditions: fixed <i>n</i>, two outcomes, same <i>p</i>, independent trials."
+ ],
+ "misconception": {
+  "wrong": "The chance of 2 crabs in 5 burrows is 0.3² × 0.7³.",
+  "right": "That is the chance of 2 crabs in two <i>named</i> burrows. There are 10 such pairs, so multiply by 10."
+ },
+ "check": [
+  "bst-binomial-probabilities-1",
+  "bst-binomial-probabilities-2",
+  "bst-binomial-probabilities-3",
+  "bst-binomial-probabilities-4",
+  "bst-binomial-probabilities-6",
+  "bst-binomial-probabilities-8",
+  "bst-binomial-probabilities-14",
+  "bst-binomial-probabilities-15"
+ ],
+ "summary": "A binomial variable counts the successes in a fixed number of independent trials with the same chance of success. Its probabilities multiply the chance of one order by the number of orders. The mean is np and the standard deviation is the square root of np(1 − p). For \"at least one\", take 1 minus the chance of none."
+}

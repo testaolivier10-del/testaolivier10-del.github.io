@@ -1,0 +1,60 @@
+<p>A team catches perch in two lakes and measures the mercury in their muscle. In Lake A, 9 fish have a mean of 0.62 µg per gram and a standard deviation of 0.31. In Lake B, 16 fish have a mean of 0.35 and a standard deviation of just 0.08 (invented data). The pooled t-test wants one shared spread. Which one would that be?</p>
+<figure id="fig-perch" data-fig="welch-t-perch"><figcaption>The fish of Lake A are scattered, and there are few of them. They bring 96% of the uncertainty about the difference.</figcaption></figure>
+
+<h2>Do not blend what differs</h2>
+<p>The two lakes show <b>unequal variances</b>. A pooled standard deviation would be 0.19: too small for Lake A, too large for Lake B. <b>Welch's t-test</b> lets each group keep its own variance:</p>
+<p>$$t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}$$</p>
+<p>Under the root are the squared standard errors of the two means, added up. The hypotheses, the interval and the conclusion work just as in The two-sample t-test. Two things change: the standard error and the degrees of freedom.</p>
+
+<h2>The degrees of freedom</h2>
+<p>If most of the doubt comes from a group of 9 fish, you know little more about the spread than 9 fish can tell you. The <b>Welch degrees of freedom</b> show that. With $a = \frac{s_1^2}{n_1}$ and $b = \frac{s_2^2}{n_2}$:</p>
+<p>$$df = \frac{(a + b)^2}{\frac{a^2}{n_1 - 1} + \frac{b^2}{n_2 - 1}}$$</p>
+<p>The result is usually not a whole number, and that is fine. It lies between the smaller of $n_1 - 1$ and $n_2 - 1$ and the pooled value, $n_1 + n_2 - 2$. Software does this step. Many classes use a shortcut by hand, the <b>conservative degrees of freedom</b>: just take the smaller of $n_1 - 1$ and $n_2 - 1$. "Conservative" means that the p-value comes out a little too large, not too small.</p>
+<div class="worked">
+<p><b>Worked problem: two lakes.</b> Test at α = 0.05 whether mean mercury differs between the perch of the two lakes.</p>
+<p><b>1. Hypotheses.</b> <i>H</i><sub>0</sub>: $\mu_A = \mu_B$. <i>H</i><sub>A</sub>: $\mu_A \neq \mu_B$.</p>
+<p><b>2. Two parts.</b> $a = \frac{0.31^2}{9} = 0.01068$ and $b = \frac{0.08^2}{16} = 0.00040$.</p>
+<p><b>3. Standard error.</b> $\sqrt{0.01068 + 0.00040} = 0.105$ µg/g.</p>
+<p><b>4. Statistic.</b> $t = \frac{0.62 - 0.35}{0.105} = 2.57$.</p>
+<p><b>5. Degrees of freedom.</b> $\frac{0.01108^2}{\frac{0.01068^2}{8} + \frac{0.00040^2}{15}} = 8.6$.</p>
+<p><b>6. Decision.</b> The critical value is 2.278, and p = 0.031. Reject.</p>
+<p><b>7. Conclusion.</b> Perch in Lake A hold more mercury on average, by 0.27 µg/g (95% interval 0.03 to 0.51). The study does not say why.</p>
+</div>
+<p>The pooled test would have given t = 3.34 and p = 0.003. That looks ten times as strong, and it is not earned.</p>
+<div class="worked">
+<p><b>Worked problem: by hand with the shortcut.</b> An injection numbs the lip for a mean of 48 minutes in 8 patients (<i>s</i> = 21). A gel numbs it for 29 minutes in 20 patients (<i>s</i> = 6). Compare the means.</p>
+<p><b>1. Standard error.</b> $\sqrt{\frac{21^2}{8} + \frac{6^2}{20}} = \sqrt{55.1 + 1.8} = 7.54$ minutes.</p>
+<p><b>2. Statistic.</b> $t = \frac{48 - 29}{7.54} = 2.52$.</p>
+<p><b>3. Degrees of freedom.</b> The smaller of 7 and 19 is 7. The critical value is 2.365.</p>
+<p><b>4. Decision.</b> 2.52 is larger, so reject at 0.05. Software uses df = 7.5 and gives p = 0.038.</p>
+<p><b>5. Interval.</b> $19 \pm 2.365 \times 7.54$ gives 1.2 to 36.8 minutes.</p>
+<p><b>6. Conclusion.</b> The injection numbs the lip longer on average, but how much longer is very uncertain.</p>
+</div>
+
+<h2>What goes wrong if you pool anyway</h2>
+<p>We let a computer draw samples from two populations with the same mean, so that each rejection is a false alarm.</p>
+<figure id="fig-alarms" data-fig="welch-t-false-alarms"><figcaption>200,000 simulated studies per row. The spreads differ by a factor of 3, and the unequal sizes are 10 and 30.</figcaption></figure>
+<ul>
+<li><b>Small group with the large spread:</b> the pooled test gives false alarms 21% of the time.</li>
+<li><b>Small group with the small spread:</b> it hardly ever rejects, so it also misses true differences.</li>
+<li><b>Equal sizes:</b> it does almost as well as Welch. Equal groups protect you.</li>
+</ul>
+
+<h2>Which one should you use?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Pooled</th><th>Welch</th></tr></thead>
+<tbody>
+<tr><th>Assumes equal spreads</th><td>Yes</td><td>No</td></tr>
+<tr><th>Degrees of freedom</th><td>$n_1 + n_2 - 2$</td><td>From the formula, or the shortcut</td></tr>
+<tr><th>Name in software</th><td>"Equal variances assumed"</td><td>"Equal variances not assumed"</td></tr>
+</tbody>
+</table>
+<p>Many statisticians use Welch every time, because it loses almost nothing when the spreads are equal. Some classes pool when the larger standard deviation is less than twice the smaller. Either way, decide before you see the p-value, and say which test you used.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to square.</b> The formula has $s^2$. Many tables print <i>s</i>.</li>
+<li><b>Mixing versions.</b> The Welch standard error does not go with $n_1 + n_2 - 2$.</li>
+<li><b>Rounding df up.</b> If your table has whole numbers, round down.</li>
+<li><b>Thinking that Welch repairs everything.</b> It still needs independent units and, in small groups, data without strong skew or outliers.</li>
+</ul>

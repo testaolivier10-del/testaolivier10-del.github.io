@@ -1,0 +1,76 @@
+{
+ "topic": "b-cell-selection-subsets",
+ "hook": "Joining genes at random has a price. Test the receptors of newly made human B cells and more than half of them stick to something in the human body. Yet most of us are not attacked by our own antibodies. Something happens between the marrow and the blood.",
+ "prereq": [
+  {
+   "q": "What is new on the surface of an immature B cell?",
+   "options": [
+    "IgM",
+    "IgG",
+    "The surrogate light chain"
+   ],
+   "correct": 0,
+   "why": "The first whole receptor is IgM.",
+   "review": "b-cell-development-stages"
+  },
+  {
+   "q": "Why can a pre-B cell join a second kappa gene after the first failed?",
+   "options": [
+    "V segments farther out can still join J segments farther in",
+    "RAG repairs the failed joint",
+    "The heavy chain makes a copy of it"
+   ],
+   "correct": 0,
+   "why": "The light chain locus gives several chances on one chromosome.",
+   "review": "allelic-exclusion"
+  }
+ ],
+ "figure": {
+  "figure": "b-cell-selection-subsets-fates",
+  "caption": "Three fates, set by how strongly the receptor is pulled together."
+ },
+ "chain": [
+  {
+   "cause": "An immature B cell meets molecules of the marrow",
+   "effect": "its receptor is tested against self"
+  },
+  {
+   "cause": "Strong contact",
+   "effect": "development halts and RAG stays on: the light chain is replaced"
+  },
+  {
+   "cause": "The new receptor still binds self",
+   "effect": "the cell dies: clonal deletion"
+  },
+  {
+   "cause": "Little or no contact",
+   "effect": "the cell leaves for the spleen"
+  },
+  {
+   "cause": "Enough BAFF and a place to live",
+   "effect": "it becomes a follicular or a marginal zone B cell"
+  }
+ ],
+ "ideas": [
+  "Self is tested by strength: strong contact means edit or die, weak contact means silenced, none means go.",
+  "Editing changes the light chain and keeps the heavy chain.",
+  "Central tolerance is leaky. About 1 in 5 mature naive B cells in people still binds self weakly.",
+  "Follicular B cells work with T cells. Marginal zone B cells answer microbes in the blood fast.",
+  "B-1 cells make natural antibody. They are clear in mice and debated in people."
+ ],
+ "misconception": {
+  "wrong": "A B cell that binds self is killed at once.",
+  "right": "It first gets another chance. Receptor editing swaps the light chain, and only if that fails does the cell die."
+ },
+ "check": [
+  "imm-b-cell-selection-subsets-1",
+  "imm-b-cell-selection-subsets-2",
+  "imm-b-cell-selection-subsets-3",
+  "imm-b-cell-selection-subsets-6",
+  "imm-b-cell-selection-subsets-8",
+  "imm-b-cell-selection-subsets-9",
+  "imm-b-cell-selection-subsets-10",
+  "imm-b-cell-selection-subsets-16"
+ ],
+ "summary": "An immature B cell is tested against the molecules of the bone marrow. If its receptor is pulled together strongly, it edits its light chain, and dies if that does not help. Weak contact leaves it silenced. The others move to the spleen and need BAFF to live. Most become follicular B cells. A few become marginal zone B cells, which guard the blood. B-1 cells, best known from mice, renew themselves and release natural antibody."
+}

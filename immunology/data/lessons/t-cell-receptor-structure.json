@@ -1,0 +1,72 @@
+{
+ "topic": "t-cell-receptor-structure",
+ "hook": "For decades immunologists knew that T cells recognize antigen, and could not find the receptor. They had been looking for something like a released antibody. T cells never release theirs. The genes turned up in 1984, and they were built like antibody genes.",
+ "prereq": [
+  {
+   "q": "Which loop of a variable region is coded at the seam between segments?",
+   "options": [
+    "CDR3",
+    "CDR1",
+    "CDR2"
+   ],
+   "correct": 0,
+   "why": "V codes for the first two loops.",
+   "review": "receptor-diversity"
+  },
+  {
+   "q": "What does a B cell receptor bind?",
+   "options": [
+    "Antigen in its natural shape",
+    "Peptides held by another cell",
+    "The CD marker of a T cell"
+   ],
+   "correct": 0,
+   "why": "An antibody or B cell receptor can bind a whole, folded antigen.",
+   "review": "antibody-structure"
+  }
+ ],
+ "figure": {
+  "figure": "t-cell-receptor-complex",
+  "caption": "Alpha and beta recognize. CD3 and zeta signal."
+ },
+ "chain": [
+  {
+   "cause": "A developing T cell joins V, D and J for beta, then V and J for alpha",
+   "effect": "it has one kind of receptor"
+  },
+  {
+   "cause": "Alpha and beta join up with CD3 and zeta",
+   "effect": "the whole complex can travel to the surface"
+  },
+  {
+   "cause": "The CDR loops touch a peptide held by an MHC molecule",
+   "effect": "the T cell tests what another cell shows"
+  },
+  {
+   "cause": "The match is good enough",
+   "effect": "the tails of CD3 and zeta start a signal inside"
+  }
+ ],
+ "ideas": [
+  "One alpha beta receptor has one binding site. It looks like one arm of an antibody.",
+  "Beta uses V, D and J, like a heavy chain. Alpha uses V and J, like a light chain.",
+  "T cell receptors are not secreted and do not mutate after activation.",
+  "One receptor binds weakly, with a K<sub>d</sub> near 1 to 100 µM.",
+  "A small share of T cells uses gamma and delta chains instead."
+ ],
+ "misconception": {
+  "wrong": "T cells recognize a virus by grabbing the virus.",
+  "right": "They recognize a peptide from the virus, held by an MHC molecule on a cell."
+ },
+ "check": [
+  "imm-t-cell-receptor-structure-1",
+  "imm-t-cell-receptor-structure-2",
+  "imm-t-cell-receptor-structure-5",
+  "imm-t-cell-receptor-structure-6",
+  "imm-t-cell-receptor-structure-7",
+  "imm-t-cell-receptor-structure-9",
+  "imm-t-cell-receptor-structure-10",
+  "imm-t-cell-receptor-structure-18"
+ ],
+ "summary": "The T cell receptor is an alpha and a beta chain, built by V(D)J recombination and shaped like one arm of an antibody. It binds a peptide held by an MHC molecule, weakly, and it cannot bind free antigen. Alpha and beta cannot signal alone, so they travel with CD3 and zeta. A second type, gamma delta, follows other rules."
+}

@@ -1,0 +1,52 @@
+{
+ "slug": "crowding-lab",
+ "kind": "simulator",
+ "topic": "density-dependence",
+ "intro": "<p>An island of sparrows beside its two lines: births per bird and deaths per bird. Put any number of birds on it and let go. The number walks to the place where the lines cross. Then change the island and see the crossing, K, move.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Two straight lines.</b> Births per bird fall as the island fills, and deaths per bird rise. More food lifts births everywhere. Fewer bushes make births fall faster. A sickness makes deaths rise faster. Cold winters add the same risk for every bird.</p><p><b>The walk.</b> In each moment the number changes by births minus deaths per bird, times the number of birds. Below K it rises, above K it falls.</p>",
+ "contexts": [
+  {
+   "id": "k",
+   "types": [
+    "k"
+   ],
+   "topic": "density-dependence"
+  },
+  {
+   "id": "shift",
+   "types": [
+    "shift"
+   ],
+   "topic": "density-dependence"
+  },
+  {
+   "id": "next",
+   "types": [
+    "next"
+   ],
+   "topic": "density-dependence"
+  },
+  {
+   "id": "which",
+   "types": [
+    "which"
+   ],
+   "topic": "density-dependence"
+  },
+  {
+   "id": "gain",
+   "types": [
+    "gain"
+   ],
+   "topic": "logistic-growth"
+  },
+  {
+   "id": "fast",
+   "types": [
+    "fast"
+   ],
+   "topic": "logistic-growth"
+  }
+ ]
+}

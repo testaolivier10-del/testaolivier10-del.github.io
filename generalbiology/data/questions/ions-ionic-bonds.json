@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "ions-ionic-bonds-s1": {
+   "kind": "quantitative",
+   "title": "Five atoms and their shells",
+   "text": "The shells are listed from the inside out, so 2, 8, 1 means two electrons in the first shell, eight in the second and one in the third.",
+   "source": "Standard electron arrangements",
+   "table": {
+    "caption": "Shells of five neutral atoms",
+    "cols": [
+     "Element",
+     "Protons",
+     "Electrons in each shell"
+    ],
+    "rows": [
+     [
+      "Sodium",
+      "11",
+      "2, 8, 1"
+     ],
+     [
+      "Magnesium",
+      "12",
+      "2, 8, 2"
+     ],
+     [
+      "Chlorine",
+      "17",
+      "2, 8, 7"
+     ],
+     [
+      "Argon",
+      "18",
+      "2, 8, 8"
+     ],
+     [
+      "Potassium",
+      "19",
+      "2, 8, 8, 1"
+     ]
+    ]
+   }
+  },
+  "ions-ionic-bonds-s2": {
+   "kind": "quantitative",
+   "title": "Ions in one tiny droplet",
+   "text": "A very small droplet of tears is modeled by counting ions. Like all fluids in the body it has no overall charge.",
+   "invented": true,
+   "table": {
+    "caption": "Ions in a model droplet (invented data for practice)",
+    "cols": [
+     "Ion",
+     "Number in the droplet"
+    ],
+    "rows": [
+     [
+      "Sodium, Na<sup>+</sup>",
+      "500"
+     ],
+     [
+      "Potassium, K<sup>+</sup>",
+      "40"
+     ],
+     [
+      "Calcium, Ca<sup>2+</sup>",
+      "30"
+     ],
+     [
+      "Chloride, Cl<sup>−</sup>",
+      "560"
+     ],
+     [
+      "Other ions with a charge of −1",
+      "Not counted"
+     ]
+    ]
+   }
+  },
+  "ions-ionic-bonds-s3": {
+   "kind": "quantitative",
+   "title": "Building salts",
+   "text": "Four ions are available. An ionic compound has no overall charge.",
+   "source": "Usual charges of these ions",
+   "table": {
+    "caption": "Four ions",
+    "cols": [
+     "Ion",
+     "Charge"
+    ],
+    "rows": [
+     [
+      "Potassium",
+      "+1"
+     ],
+     [
+      "Calcium",
+      "+2"
+     ],
+     [
+      "Chloride",
+      "−1"
+     ],
+     [
+      "Oxide",
+      "−2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-ions-ionic-bonds-1",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the octet rule say?",
+   "options": [
+    "Each atom has eight electrons in total around its center",
+    "Atoms tend to react until the outer shell holds eight electrons",
+    "Atoms can form up to eight bonds with other atoms",
+    "Atoms with eight protons are the least likely to react"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Eight in the outer shell is a stable arrangement. For hydrogen and helium, whose first shell is the outer one, the full number is two.",
+    "options": [
+     "Hydrogen has one electron and iron has 26. The rule is about the outer shell.",
+     "Right: they get there by gaining, losing or sharing electrons.",
+     "Carbon forms four and hydrogen forms one.",
+     "That is oxygen, which reacts with a great many substances."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-2",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these atoms is the least likely to react?",
+   "stimulus": "ions-ionic-bonds-s1",
+   "options": [
+    "Sodium",
+    "Chlorine",
+    "Potassium",
+    "Argon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count the outer electrons. Eight means there is little to gain from reacting.",
+    "options": [
+     "It gives away its single outer electron very easily.",
+     "It is one electron short of eight and takes one readily.",
+     "Like sodium, it has a single outer electron that it loses easily.",
+     "Right: its outer shell already holds eight. Such gases are called noble or inert."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-3",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sodium and potassium behave very much alike in chemistry. Which fact in the table explains this?",
+   "stimulus": "ions-ionic-bonds-s1",
+   "options": [
+    "Both have one electron in the outer shell",
+    "Both have an odd number of protons",
+    "Both have more than ten electrons in total",
+    "Both have two electrons in the first shell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Atoms in the same column of the periodic table have the same number of outer electrons. That is why they are in one column.",
+    "options": [
+     "Right: the outer electrons are the ones that react, so atoms with the same number act alike.",
+     "Chlorine has an odd number too, and it behaves in the opposite way.",
+     "So do all five atoms in the table.",
+     "All five atoms have that."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-4",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A magnesium atom reacts and loses its outer shell. What is the charge of the ion?",
+   "stimulus": "ions-ionic-bonds-s1",
+   "why": {
+    "correct": "It keeps 12 protons and has 10 electrons left: 12 − 10 = +2. It is written Mg<sup>2+</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      12,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "Losing negative electrons leaves the atom positive."
+     },
+     {
+      "value": 10,
+      "why": "That is the number of electrons left. The charge is protons minus electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-5",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chlorine atom takes in one electron and becomes a chloride ion. How many electrons does the ion have?",
+   "stimulus": "ions-ionic-bonds-s1",
+   "why": {
+    "correct": "The neutral atom has 17 electrons, matching its 17 protons. One more makes 18, the arrangement 2, 8, 8 of argon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      17,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "electrons",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That would be losing one. Chlorine is one short of eight, so it takes one in."
+     },
+     {
+      "value": 8,
+      "why": "That is the outer shell. Count the inner shells as well: 2 + 8 + 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-6",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total positive charge in the droplet?",
+   "stimulus": "ions-ionic-bonds-s2",
+   "why": {
+    "correct": "500 × 1 + 40 × 1 + 30 × 2 = 600. Each calcium ion counts twice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      500,
+      40,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 570,
+      "why": "That counts the ions. Each Ca2+ carries two charges, so it counts twice."
+     },
+     {
+      "value": 500,
+      "why": "That is sodium alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-7",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many of the uncounted −1 ions must there be?",
+   "stimulus": "ions-ionic-bonds-s2",
+   "why": {
+    "correct": "The charges have to cancel: 600 positive needs 600 negative. Chloride gives 560, so 40 more are needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        500,
+        40,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          30
+         ]
+        }
+       ]
+      },
+      560
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "ions",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That compares numbers of ions, 570 and 560. Balance the charges, not the counts."
+     },
+     {
+      "value": 600,
+      "why": "That is the total negative charge. Chloride already supplies 560 of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-8",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which ion in the table is an anion?",
+   "stimulus": "ions-ionic-bonds-s2",
+   "options": [
+    "Sodium",
+    "Potassium",
+    "Chloride",
+    "Calcium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cations are positive and anions are negative. One way to remember: the t in cation looks like a plus sign.",
+    "options": [
+     "It has a positive charge, so it is a cation.",
+     "It has a positive charge, so it is a cation.",
+     "Right: a negative ion is an anion.",
+     "Its charge is +2, so it is a cation."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-9",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Calcium ions and chloride ions form a white salt that is used to melt ice on roads. What is its formula?",
+   "stimulus": "ions-ionic-bonds-s3",
+   "options": [
+    "CaCl",
+    "CaCl<sub>2</sub>",
+    "Ca<sub>2</sub>Cl",
+    "Ca<sub>2</sub>Cl<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add up the charges until they reach zero, using the smallest whole numbers.",
+    "options": [
+     "One Ca<sup>2+</sup> and one Cl<sup>−</sup> leave a charge of +1.",
+     "Right: +2 is balanced by two ions of −1.",
+     "Two Ca<sup>2+</sup> bring +4, and one Cl<sup>−</sup> brings −1.",
+     "That gives +4 and −2, which do not cancel."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-10",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many potassium ions balance 12 oxide ions?",
+   "stimulus": "ions-ionic-bonds-s3",
+   "why": {
+    "correct": "Twelve oxide ions carry 12 × (−2) = −24. Each potassium ion carries +1, so 24 are needed. The formula is K<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "ions",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Equal numbers would leave −12. Each oxide has a charge of −2."
+     },
+     {
+      "value": 6,
+      "why": "That is upside down. One oxide needs two potassium ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-11",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that the ions in each pair are the same distance apart in a dry crystal. Which pair attracts the most strongly?",
+   "stimulus": "ions-ionic-bonds-s3",
+   "options": [
+    "Potassium and chloride",
+    "Potassium and oxide",
+    "Calcium and chloride",
+    "Calcium and oxide"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Larger charges attract more strongly, and so do ions that are closer together.",
+    "options": [
+     "+1 with −1 is the weakest attraction of the four.",
+     "+1 with −2 is stronger than +1 with −1, but another pair is stronger still.",
+     "+2 with −1 is as strong as +1 with −2 at the same distance.",
+     "Right: both charges are doubled, so the attraction is about four times that of potassium and chloride."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-12",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "An ion has 34 protons and 36 electrons. What is its charge?",
+   "why": {
+    "correct": "34 positive charges and 36 negative ones: 34 − 36 = −2. (This is selenium, a trace element.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      34,
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "There are more electrons than protons, so the charge is negative."
+     },
+     {
+      "value": 70,
+      "why": "Do not add the counts. Subtract electrons from protons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-13",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sodium is a metal that bursts into flame in water, and chlorine is a poisonous gas. Table salt, NaCl, is safe to eat. What explains the difference?",
+   "options": [
+    "The ions have full outer shells, unlike the neutral atoms",
+    "The two poisons are mixed in equal parts and cancel out",
+    "There is too little of each element in a pinch of salt",
+    "Cooking removes the harmful parts of the two elements"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A change in the outer electrons changes how a substance behaves. When a label lists sodium, it means sodium ions.",
+    "options": [
+     "Right: Na<sup>+</sup> and Cl<sup>−</sup> have already traded an electron, so neither one reacts in the way that its element does.",
+     "Mixing two harmful things does not make them safe. A chemical change took place.",
+     "Salt is about 39% sodium and 61% chlorine by mass. It is made of nothing else.",
+     "Salt is as safe raw as it is cooked."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-14",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dry crystal of salt is hard and melts at about 800 °C. The same salt falls apart in a glass of water within a minute. What does this say about ionic bonds?",
+   "options": [
+    "Ionic bonds are weak in dry crystals and strong in water",
+    "Ionic bonds break when a crystal becomes warmer than water",
+    "Ionic bonds are strong when dry and much weaker in water",
+    "Ionic bonds turn into bonds of another kind inside water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cells are full of water, so ionic bonds there are weaker than in a dry crystal. They still matter, for example in holding large molecules in shape.",
+    "options": [
+     "This is the wrong way around.",
+     "The water is at room temperature, far below 800 °C.",
+     "Right: water molecules get between the ions and surround them.",
+     "The ions simply separate. You get the salt back when the water dries up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-15",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sulfur atom has the atomic number 16 and takes in 2 electrons. Write the setup for the charge of the ion, protons minus electrons, then give the number.",
+   "why": {
+    "correct": "The atom starts with 16 protons and 16 electrons. After it takes in 2, it has 18: 16 − 18 = −2."
+   },
+   "setup": {
+    "answer": "16 - (16 + 2)",
+    "mistakes": [
+     {
+      "expr": "16 - (16 - 2)",
+      "why": "Taking in electrons adds to their number, so use 16 + 2."
+     },
+     {
+      "expr": "(16 + 2) - 16",
+      "why": "That is electrons minus protons, so the sign is wrong."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       16,
+       18
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-16",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens when an atom absorbs just the right amount of energy from light?",
+   "options": [
+    "A proton moves out to a shell farther from the center",
+    "An electron moves to a shell farther from the center",
+    "A neutron becomes an electron and joins the outer shell",
+    "An electron moves to a shell nearer to the center"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a ball on stairs: it takes energy to move up a step, and energy comes out when it drops. Plants use this to capture sunlight.",
+    "options": [
+     "Protons stay in the atomic nucleus.",
+     "Right: electrons in outer shells have more energy. When it falls back, the energy is released.",
+     "Light of this kind does not change the atomic nucleus.",
+     "Moving inward releases energy. It does not use it up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-17",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the sodium ion, Na<sup>+</sup>, are right? Select all that apply.",
+   "options": [
+    "It has the same number of protons as a sodium atom",
+    "It has gained a proton, and this makes it positive",
+    "It has the same number of electrons as a neon atom",
+    "It is larger than a sodium atom because of its charge"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ions form by moving electrons. The atomic nucleus is not touched.",
+    "options": [
+     "Right: both have 11. Otherwise it would be another element.",
+     "Not right: it lost an electron. Protons do not come and go in chemistry.",
+     "Right: both have 10, arranged 2, 8.",
+     "Not right: it lost its outer shell, so it is smaller."
+    ]
+   }
+  },
+  {
+   "id": "gbi-ions-ionic-bonds-18",
+   "unit": "atoms-water",
+   "topic": "ions-ionic-bonds",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these holds a crystal of table salt together? Select all that apply.",
+   "options": [
+    "Electrons that sodium and chloride share equally",
+    "A layer of water between the ions",
+    "The attraction of each ion to others of the same charge",
+    "The attraction between positive and negative ions"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "An ionic bond is the pull between opposite charges. In a crystal each ion feels it from every side.",
+    "options": [
+     "Not right: the electron has moved over to chlorine.",
+     "Not right: water pulls the ions apart.",
+     "Not right: like charges push each other away.",
+     "Right: each ion is surrounded by ions of the opposite charge."
+    ]
+   }
+  }
+ ]
+}

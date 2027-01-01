@@ -1,0 +1,72 @@
+{
+ "topic": "allelic-exclusion",
+ "hook": "You have two copies of nearly every gene, and most cells read both. A B cell that did so with its antibody genes would be a guard with two different wanted posters. It might respond to a microbe and release antibodies against something else.",
+ "prereq": [
+  {
+   "q": "What is the chance that a random seam keeps J in frame?",
+   "options": [
+    "About 1 in 3",
+    "About 1 in 2",
+    "About 9 in 10"
+   ],
+   "correct": 0,
+   "why": "Three frames, one of them right.",
+   "review": "receptor-diversity"
+  },
+  {
+   "q": "What must be true for clonal selection to work?",
+   "options": [
+    "One lymphocyte carries one kind of receptor",
+    "One lymphocyte carries many kinds of receptor",
+    "Receptors are made after antigen arrives"
+   ],
+   "correct": 0,
+   "why": "The selected cell must make what selected it.",
+   "review": "clonal-selection"
+  }
+ ],
+ "figure": {
+  "figure": "allelic-exclusion-tries",
+  "caption": "Green: a gene that works. Red: a failed joint. A success stops the search."
+ },
+ "chain": [
+  {
+   "cause": "A V joins DJ on one chromosome",
+   "effect": "the joint works about one time in three"
+  },
+  {
+   "cause": "A heavy chain is made and reaches the membrane",
+   "effect": "it signals that the search can stop"
+  },
+  {
+   "cause": "RAG is turned down, and the other copy is closed off",
+   "effect": "the second chromosome stays unused"
+  },
+  {
+   "cause": "The cell joins a light chain gene in the same careful way",
+   "effect": "all receptors on the cell are alike"
+  }
+ ],
+ "ideas": [
+  "One B cell: one heavy chain allele, one light chain allele.",
+  "Isotypic exclusion: kappa or lambda, not both.",
+  "The stop signal comes from a heavy chain <i>protein</i> in the membrane, not from the gene.",
+  "Alternative splicing gives IgM and IgD with the same binding site.",
+  "It also picks the tail: membrane form for a receptor, secreted form for a plasma cell."
+ ],
+ "misconception": {
+  "wrong": "IgM and IgD on one B cell bind different antigens, because they are different classes.",
+  "right": "They share one VDJ exon and one light chain, so they bind the same antigen. Only the constant region differs."
+ },
+ "check": [
+  "imm-allelic-exclusion-1",
+  "imm-allelic-exclusion-3",
+  "imm-allelic-exclusion-4",
+  "imm-allelic-exclusion-8",
+  "imm-allelic-exclusion-9",
+  "imm-allelic-exclusion-11",
+  "imm-allelic-exclusion-13",
+  "imm-allelic-exclusion-18"
+ ],
+ "summary": "A B cell tries its heavy chain genes one chromosome at a time and stops when a chain works. That is allelic exclusion, and it gives the cell one specificity. Light chains follow the same rule, and kappa and lambda exclude each other. The finished gene is then read in several ways: alternative splicing gives IgM or IgD, and a membrane or a secreted form, all with one binding site."
+}

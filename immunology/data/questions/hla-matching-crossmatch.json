@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "hla-matching-crossmatch-s1": {
+   "kind": "quantitative",
+   "title": "Three possible donors",
+   "text": "A woman needs a kidney. The table gives HLA types at three genes. All donors have a blood group that fits.",
+   "invented": true,
+   "table": {
+    "caption": "HLA types of a recipient and three donors (invented data for practice)",
+    "cols": [
+     "Person",
+     "HLA-A",
+     "HLA-B",
+     "HLA-DR"
+    ],
+    "rows": [
+     [
+      "Recipient",
+      "2, 24",
+      "7, 44",
+      "4, 15"
+     ],
+     [
+      "Donor 1, her brother",
+      "2, 3",
+      "7, 8",
+      "15, 17"
+     ],
+     [
+      "Donor 2, a friend",
+      "1, 11",
+      "35, 44",
+      "1, 4"
+     ],
+     [
+      "Donor 3, a cousin",
+      "2, 2",
+      "7, 7",
+      "15, 15"
+     ]
+    ]
+   }
+  },
+  "hla-matching-crossmatch-s2": {
+   "kind": "quantitative",
+   "title": "Serum meets cells",
+   "text": "Serum of three patients is mixed with living lymphocytes of four donors. Then complement is added. The share of dead cells is counted. The lab calls a result positive when it is 20% or more. Dead cells without serum: 3 to 5%.",
+   "invented": true,
+   "table": {
+    "caption": "Dead cells in a crossmatch (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Donor A (%)",
+     "Donor B (%)",
+     "Donor C (%)",
+     "Donor D (%)"
+    ],
+    "rows": [
+     [
+      "T",
+      "4",
+      "88",
+      "5",
+      "91"
+     ],
+     [
+      "U",
+      "3",
+      "4",
+      "4",
+      "5"
+     ],
+     [
+      "V",
+      "76",
+      "82",
+      "94",
+      "79"
+     ]
+    ]
+   }
+  },
+  "hla-matching-crossmatch-s3": {
+   "kind": "quantitative",
+   "title": "One patient, many possible donors",
+   "text": "A man has antibodies against several HLA types. His serum is tested against cells of 150 people who represent the donors of his region.",
+   "invented": true,
+   "table": {
+    "caption": "Panel test (invented data for practice)",
+    "cols": [
+     "Result",
+     "People"
+    ],
+    "rows": [
+     [
+      "serum binds their cells",
+      "120"
+     ],
+     [
+      "serum does not bind their cells",
+      "30"
+     ]
+    ]
+   }
+  },
+  "hla-matching-crossmatch-s4": {
+   "kind": "quantitative",
+   "title": "Pairs that do not fit",
+   "text": "Four people each have a partner who would like to give a kidney but cannot give it to them.",
+   "invented": true,
+   "table": {
+    "caption": "Four pairs (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Patient: blood group",
+     "Patient has antibodies against",
+     "Donor: blood group",
+     "Donor: HLA of interest"
+    ],
+    "rows": [
+     [
+      "1",
+      "A",
+      "HLA-A2",
+      "A",
+      "A2"
+     ],
+     [
+      "2",
+      "B",
+      "none",
+      "A",
+      "A3"
+     ],
+     [
+      "3",
+      "O",
+      "none",
+      "B",
+      "A1"
+     ],
+     [
+      "4",
+      "A",
+      "HLA-B8",
+      "B",
+      "B8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-hla-matching-crossmatch-1",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is mixed in a crossmatch before a kidney transplant?",
+   "options": [
+    "Recipient serum and donor cells",
+    "Red blood cells of both people without serum",
+    "Urine of the recipient and serum of the donor",
+    "Serum of the donor and cells of the recipient"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Copy the operation in a tube: the blood of the recipient will meet the cells of the donor.",
+    "options": [
+     "Right: the question is whether the recipient has antibodies that bind the donor.",
+     "Without serum there are no antibodies to find.",
+     "Urine normally holds no antibodies against HLA.",
+     "The donor's antibodies matter little for a kidney. The recipient's blood will flow through it."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-2",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many HLA mismatches does donor 2 have with the recipient at these three genes?",
+   "stimulus": "hla-matching-crossmatch-s1",
+   "why": {
+    "correct": "The donor carries A1, A11, B35 and DR1, which she lacks. B44 and DR4 are shared. That makes 4 mismatches."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "These are the types they share. Count those the donor has and she lacks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-3",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Donor 3 has two equal copies of each gene. How many mismatches are there?",
+   "stimulus": "hla-matching-crossmatch-s1",
+   "options": [
+    "Three, since he lacks A24, B44 and DR4",
+    "None, since each type he carries is one of hers",
+    "One at each gene, since he shares half of the types",
+    "Six, since two equal copies count twice"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a kidney, count in one direction: what does the graft carry that the recipient lacks? For stem cells the other direction matters as well.",
+    "options": [
+     "Those are types that she has and he lacks. They do not make the kidney foreign to her.",
+     "Right: her T cells will find no foreign HLA at these genes.",
+     "Sharing is not the question. Ask whether he carries something new.",
+     "Equal copies make the same molecule, and it is one of hers."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-4",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result is most likely for the brother and sister, judging from the table?",
+   "stimulus": "hla-matching-crossmatch-s1",
+   "options": [
+    "They have different parents",
+    "They share one haplotype",
+    "They share both haplotypes",
+    "They share no haplotype"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A haplotype holds the alleles that lie on one chromosome.",
+    "options": [
+     "Half of all brothers and sisters share exactly one haplotype.",
+     "Right: A2, B7 and DR15 travel together, and his other three types are new to her.",
+     "Then all six types would be equal.",
+     "They share A2, B7 and DR15."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-5",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before donor 3 is accepted, the lab finds that the recipient has antibodies against HLA-A2. What follows?",
+   "stimulus": "hla-matching-crossmatch-s1",
+   "options": [
+    "Donor 3 has to be refused, since he carries HLA-A2",
+    "The kidney of the brother is safe, since he lacks HLA-A2",
+    "Her own cells have lost HLA-A2 through the illness",
+    "The result must be checked, since A2 is her own type"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare each lab result with what you know about tolerance.",
+    "options": [
+     "He does carry it, but so does she. The finding itself is doubtful.",
+     "The brother carries A2 as well.",
+     "Cells of a kidney patient keep their HLA types.",
+     "Right: a person does not normally make antibody against own HLA. A mix-up of samples or an odd test bead is more likely."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-6",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which donors could give a kidney to patient T, as far as this test shows?",
+   "stimulus": "hla-matching-crossmatch-s2",
+   "options": [
+    "No donor of the four",
+    "A and C",
+    "A, B, C and D",
+    "B and D"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A negative crossmatch is what you want.",
+    "options": [
+     "Two of the results are negative.",
+     "Right: 4% and 5% are the same as without serum.",
+     "Two of the four results are strongly positive.",
+     "Here most cells die, so T has antibodies that bind them."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-7",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do T cells have to do with this test, in which cells of the donor die?",
+   "stimulus": "hla-matching-crossmatch-s2",
+   "options": [
+    "Little: the cells die because they are out of the body",
+    "Little: antibody and complement do the killing",
+    "Much: T cells of the donor attack each other",
+    "Much: T cells of the patient release perforin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IgG binds HLA, C1q binds IgG, and the attack complex opens the membrane.",
+    "options": [
+     "Without serum just 3 to 5% die.",
+     "Right: the lymphocytes of the donor are just targets that carry HLA.",
+     "They die when antibody and complement are added, and not before.",
+     "The test uses serum of the patient, not cells."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-8",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient V had two pregnancies and an earlier transplant. What do her results mean for the search?",
+   "stimulus": "hla-matching-crossmatch-s2",
+   "options": [
+    "She needs a donor with a different blood group",
+    "Her T cells are too weak to reject a kidney",
+    "She has no antibodies, so the first donor will do",
+    "Most donors are ruled out, so search widely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each pregnancy, transfusion or transplant can add antibodies.",
+    "options": [
+     "Blood group is a separate matter and is not tested here.",
+     "The test says nothing about weak T cells, and she has rejected one before.",
+     "All four results are strongly positive.",
+     "Right: she has antibodies against many HLA types. A national list or an exchange gives more chances."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-9",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient U is negative here. A more sensitive test with flow cytometry finds a little IgG on the cells of donor D. How can both results be right?",
+   "stimulus": "hla-matching-crossmatch-s2",
+   "options": [
+    "The little antibody there binds but does not kill",
+    "Donor D has changed the HLA types between the two tests",
+    "The antibody is IgE, which kills cells without complement",
+    "Flow cytometry makes new antibodies while it runs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A more sensitive test finds more. Then doctors must judge how much it matters.",
+    "options": [
+     "Right: binding can be seen at levels that do not kill cells. The risk is raised, though less than in a strongly positive test.",
+     "HLA types stay the same for life.",
+     "The test found IgG, and IgE does not kill cells in this way.",
+     "It detects what is bound. It makes nothing."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-10",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is his panel reactive antibody value, in percent?",
+   "stimulus": "hla-matching-crossmatch-s3",
+   "why": {
+    "correct": "$\\frac{120}{150} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      120,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share of donors who would fit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-11",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Donors come up one after another, and each fits with a chance of 20%. What is the chance that none of the first 10 fits? Give a percentage.",
+   "stimulus": "hla-matching-crossmatch-s3",
+   "why": {
+    "correct": "Each fails with a chance of 0.80. $0.80^{10} = 0.107$, about 11%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.2,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that all 10 fit."
+     },
+     {
+      "value": 80,
+      "why": "That is for one donor. Ten in a row must fail."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-12",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many offers would you expect him to need on average until one fits, if his value were 98%?",
+   "stimulus": "hla-matching-crossmatch-s3",
+   "why": {
+    "correct": "Then 2% fit: $\\frac{1}{0.02} = 50$ offers on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.98
+       ]
+      },
+      "why": "That uses the share that does not fit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-13",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the donor of pair 1 not give to the own partner?",
+   "stimulus": "hla-matching-crossmatch-s4",
+   "options": [
+    "The patient has antibodies against HLA-A2",
+    "The patient has antibodies against blood group A",
+    "The donor has too few HLA types",
+    "The blood groups of the two do not fit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two hurdles: blood group, then antibodies against HLA.",
+    "options": [
+     "Right: the blood groups fit, but the crossmatch would be positive.",
+     "A person of group A does not make them.",
+     "All people carry the same number of HLA genes.",
+     "Both are group A."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-14",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which exchange works?",
+   "stimulus": "hla-matching-crossmatch-s4",
+   "options": [
+    "Donor 1 gives to patient 2, donor 2 gives to patient 1",
+    "Donor 3 gives to patient 4, donor 4 gives to patient 3",
+    "Donor 2 gives to patient 1, donor 4 to patient 2",
+    "Donor 1 gives to patient 3, donor 3 gives to patient 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check each arrow alone. This is the start of a chain: donor 1 can now give to patient 4, who is group A and has antibodies against B8, not A2.",
+    "options": [
+     "A cannot give to B, so the first half fails.",
+     "B cannot give to A, and B cannot give to O.",
+     "Right: A to A without A2, and B to B with no antibodies in the way.",
+     "A cannot give to O, and B cannot give to A."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-15",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Patient 3 is hardest to place. Why?",
+   "stimulus": "hla-matching-crossmatch-s4",
+   "options": [
+    "A patient of group O has antibodies against most HLA types",
+    "A patient of group O can give kidneys but not receive any",
+    "The donor of this pair has a rare HLA type",
+    "Group O patients need a group O donor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For this reason O patients wait longer. O donors are in demand for everyone.",
+    "options": [
+     "The table says that this patient has none.",
+     "Group O patients receive kidneys from group O donors.",
+     "HLA-A1 is common, and the obstacle is the blood group.",
+     "Right: people of group O have antibodies against both other sugars. None of these donors is O."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-16",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the mixed lymphocyte reaction is right? Select all that apply.",
+   "options": [
+    "It finds antibodies in the serum of the recipient",
+    "It shows how strongly T cells answer to the HLA of another person",
+    "It reads the DNA of the HLA genes",
+    "It gives an answer within an hour of the offer of an organ"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "One kind of cell is treated so that it cannot divide. Then any division comes from the other. Today it is mostly a research tool.",
+    "options": [
+     "A crossmatch does that.",
+     "T cells that see foreign class II or class I divide.",
+     "HLA typing does that.",
+     "It takes several days, too long for an organ on ice."
+    ]
+   }
+  },
+  {
+   "id": "imm-hla-matching-crossmatch-17",
+   "unit": "transplant-immunology",
+   "topic": "hla-matching-crossmatch",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A kidney from a deceased donor is on the way. Which checks have to be done before the operation? Select all that apply.",
+   "options": [
+    "Does the patient have antibodies against the donor's HLA?",
+    "Do the blood groups fit?",
+    "Are the donor and the patient of the same sex?",
+    "Is each of the HLA genes matched?"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Antibodies can stop a transplant. Mismatches lower the chances in the long run.",
+    "options": [
+     "A crossmatch in the tube or on paper answers this.",
+     "A wrong blood group can cause hyperacute rejection.",
+     "Organs are given across sexes.",
+     "A full match is rare. Fewer mismatches are better, but none at all is not required."
+    ]
+   }
+  }
+ ]
+}

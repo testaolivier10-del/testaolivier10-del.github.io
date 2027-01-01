@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>…coefficient of variation — Biostatistics Lesson | LevlPrep</title>
+<meta name="description" content="The standard deviation says how far a typical value lies from the mean. Square the deviations, add them, divide by n − 1 and take the root.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/lessons/standard-deviation-variance.html">
+<meta property="og:title" content="…coefficient of variation — Biostatistics Lesson | LevlPrep">
+<meta property="og:description" content="The standard deviation says how far a typical value lies from the mean. Square the deviations, add them, divide by n − 1 and take the root.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/lessons/standard-deviation-variance.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/lessons/standard-deviation-variance.html#lesson",
+      "name": "Standard deviation, variance and coefficient of variation",
+      "url": "https://levlprep.com/biostatistics/lessons/standard-deviation-variance.html",
+      "description": "The standard deviation says how far a typical value lies from the mean. Square the deviations, add them, divide by n − 1 and take the root.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "range (largest minus smallest)"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "deviation from the mean"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sum of squares"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "variance"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "degrees of freedom"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "standard deviation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "coefficient of variation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "68-95-99.7 rule"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Graphs and summaries",
+          "item": "https://levlprep.com/biostatistics/chapters/graphs-summaries.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Standard deviation, variance and coefficient of variation",
+          "item": "https://levlprep.com/biostatistics/lessons/standard-deviation-variance.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="standard-deviation-variance" data-unit="graphs-summaries">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biostatistics">
+<section class="band short r3-lband" aria-label="Biostatistics: Learn"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graphs-summaries.html">Graphs and summaries</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Standard deviation, variance and coefficient of variation</span></nav>
+<p class="issue">Biostatistics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biostatistics">
+<button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bst-nav-ref" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bst-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 110 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#data-samples"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Data and samples</span><span class="tb-toc-count" data-toc-ch="data-samples">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#graphs-summaries"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Graphs and summaries</span><span class="tb-toc-count" data-toc-ch="graphs-summaries">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/frequency-tables-bar-graphs.html" data-toc-t="frequency-tables-bar-graphs"><span class="tb-toc-tick"></span>Frequency tables and bar graphs</a><a class="tb-toc-topic" href="../lessons/histograms-shape.html" data-toc-t="histograms-shape"><span class="tb-toc-tick"></span>Histograms and the shape of a distribution</a><a class="tb-toc-topic" href="../lessons/two-variable-graphs.html" data-toc-t="two-variable-graphs"><span class="tb-toc-tick"></span>Graphs for two variables</a><a class="tb-toc-topic" href="../lessons/misleading-graphs.html" data-toc-t="misleading-graphs"><span class="tb-toc-tick"></span>Clear graphs and misleading graphs</a><a class="tb-toc-topic" href="../lessons/mean-median-mode.html" data-toc-t="mean-median-mode"><span class="tb-toc-tick"></span>Mean, median and mode</a><a class="tb-toc-topic on" href="../lessons/standard-deviation-variance.html" data-toc-t="standard-deviation-variance" aria-current="page"><span class="tb-toc-tick"></span>Standard deviation, variance and coefficient of variation</a><a class="tb-toc-topic" href="../lessons/quartiles-box-plots.html" data-toc-t="quartiles-box-plots"><span class="tb-toc-tick"></span>Quartiles, percentiles and box plots</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#study-design"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Designing studies</span><span class="tb-toc-count" data-toc-ch="study-design">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#probability-rules"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Probability</span><span class="tb-toc-count" data-toc-ch="probability-rules">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#rates-risk-screening"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Rates, risk and screening tests</span><span class="tb-toc-count" data-toc-ch="rates-risk-screening">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#distributions"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Probability distributions</span><span class="tb-toc-count" data-toc-ch="distributions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#estimation"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Estimating with uncertainty</span><span class="tb-toc-count" data-toc-ch="estimation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hypothesis-tests"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Hypothesis testing</span><span class="tb-toc-count" data-toc-ch="hypothesis-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#comparing-means"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Comparing means</span><span class="tb-toc-count" data-toc-ch="comparing-means">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#assumptions-nonparametric"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Assumptions, ranks and resampling</span><span class="tb-toc-count" data-toc-ch="assumptions-nonparametric">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#categorical-tests"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Counts and categories</span><span class="tb-toc-count" data-toc-ch="categorical-tests">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-one-way"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Analysis of variance</span><span class="tb-toc-count" data-toc-ch="anova-one-way">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#anova-several-factors"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Blocks and two factors</span><span class="tb-toc-count" data-toc-ch="anova-several-factors">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#correlation"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Correlation</span><span class="tb-toc-count" data-toc-ch="correlation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linear-regression"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Linear regression</span><span class="tb-toc-count" data-toc-ch="linear-regression">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#many-variables"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Models with several variables</span><span class="tb-toc-count" data-toc-ch="many-variables">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#survival-analysis"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Survival analysis</span><span class="tb-toc-count" data-toc-ch="survival-analysis">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-practice"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Using statistics well</span><span class="tb-toc-count" data-toc-ch="evidence-practice">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bst-ls cx-ls bst-stepped" data-course="biostatistics" data-next-title="Quartiles, percentiles and box plots" data-next-unit="graphs-summaries" data-next-free="1">
+  <main id="main" class="bst-ls-main bst-lesson ls-main">
+  <header class="bst-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.6</div>
+    <h1>Standard deviation, variance and coefficient of variation</h1>
+    <p class="lede">The standard deviation says how far a typical value lies from the mean.</p>
+    <p class="bst-tags bst-nav-ref"><span class="bst-tag">Calculate</span><span class="bst-tag">Interpret data and output</span></p>
+  </header>
+  <aside class="bst-ls-rail bst-nav-ref" aria-label="Lesson parts">
+    <p class="bst-ls-k cx-ls-k">Chapter 2 · Graphs and summaries</p>
+    <p class="bst-ls-links"><a href="../chapters/graphs-summaries.html">&larr; Back to the chapter</a><a href="../notes/standard-deviation-variance.html">Read the notes</a></p>
+    <div class="bst-ls-prog cx-ls-prog"><div class="bst-ls-track"><div class="bst-ls-fill"></div></div><span class="bst-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bst-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bst-ls-card">
+  <section class="bst-part bst-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bst-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bst-step-body bst-hook">Two pills both contain 50 mg of a drug on average. In one brand each pill holds between 49 and 51 mg. In the other they run from 20 to 80 mg. Nobody would call them equal, and the mean cannot tell them apart.</div>
+  </section>
+  <section class="bst-part bst-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bst-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Earlier topics"><ul class="bst-links"><li><a href="../notes/variable-types.html">Types of variables and data tables</a></li><li><a href="../notes/histograms-shape.html">Histograms and the shape of a distribution</a></li><li><a href="../notes/mean-median-mode.html">Mean, median and mode</a></li></ul></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bst-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bst-step-body"><div class="bst-qs" data-set="prereq"><div class="bst-q" data-qid="standard-deviation-variance-pre-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> The values 4, 6, 7, 9 and 14 have a sum of 40. What is their mean?</p><ol class="bst-opts"><li>8</li><li>7</li><li>10</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>40 divided by 5 is 8. The median is 7.</p><ul><li><b>Correct:</b> 8: </li><li>7: </li><li>10: </li></ul></details></div><div class="bst-q" data-qid="standard-deviation-variance-pre-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> Which statistic hardly moves when one value is extreme?</p><ol class="bst-opts"><li>The median</li><li>The mean</li><li>The sum</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>The median asks just who is above and below.</p><ul><li><b>Correct:</b> The median: </li><li>The mean: </li><li>The sum: </li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="figure" aria-labelledby="h-figure">
+    <p class="bst-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bst-step-body"><figure class="bst-figure bst-lesson-fig"><div class="bst-figimg" data-fig="deviations-as-squares"><img src="../figures/deviations-as-squares.svg" alt="A number line with the values 4, 6, 7, 9 and 14 and a dashed line at the mean, 8. A square is drawn on the distance from each value to the mean. The square for 14 has side 6 and area 36, the one for 4 has side 4 and area 16, and the others have areas 4, 1 and 1. The areas add to 58. Divided by 4 this is 14.5, and the square root is 3.8." width="640" height="541" loading="lazy" decoding="async"></div><figcaption>A far value counts more than its share: the square on 14 is larger than the other four together. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bst-part bst-step" id="chain" aria-labelledby="h-chain">
+    <p class="bst-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bst-step-body"><ol class="bst-chain"><li><span class="bst-cause">Take each value minus the mean</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you get deviations, which add to zero</span></li><li><span class="bst-cause">Square them and add them up</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you get the <span class="gl" tabindex="0" data-c="sum-of-squares">sum of squares</span>, where far values count most</span></li><li><span class="bst-cause">Divide by <i>n</i> − 1</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you get the <span class="gl" tabindex="0" data-c="variance">variance</span>, in squared units</span></li><li><span class="bst-cause">Take the square root</span><span class="bst-arrow" aria-hidden="true">→</span><span class="bst-effect">you get the <span class="gl" tabindex="0" data-c="standard-deviation">standard deviation</span>, back in the unit of the data</span></li></ol></div>
+  </section>
+  <section class="bst-part bst-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bst-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bst-step-body"><ul class="bst-ideas"><li><math class="bst-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math><wbr><math class="bst-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mfrac><mrow><mo largeop="true" movablelimits="false">∑</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="true">&#x00AF;</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{\frac{\sum (x - \bar{x})^2}{n - 1}}</annotation></semantics></math> for a <a class="gl" href="../notes/populations-parameters.html" data-c="sample">sample</a>. For a whole <a class="gl" href="../notes/populations-parameters.html" data-c="population">population</a> the symbol is σ, and you divide by <i>N</i>.</li><li>Adding a constant moves the mean and leaves the standard deviation alone. Multiplying by a constant multiplies both.</li><li><span class="gl" tabindex="0" data-c="coefficient-of-variation">CV</span> = standard deviation / mean. Use it to compare spread across different sizes or units.</li><li>Bell-shaped data: about 68% within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3.</li></ul></div>
+  </section>
+  <section class="bst-part bst-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bst-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bst-step-body bst-misconception"><p class="bst-wrong"><b>The wrong idea:</b> We measured 1,000 birds and not 100, so the standard deviation will be much smaller.</p><p class="bst-right"><b>What actually happens:</b> The birds are as different from each other as before. A larger sample estimates that spread better, and does not shrink it.</p></div>
+  </section>
+  <section class="bst-part bst-step" id="check" aria-labelledby="h-check">
+    <p class="bst-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bst-step-body"><p class="bst-hint">Anything you miss goes into your review queue.</p><div class="bst-qs" data-set="check"><div class="bst-q" data-qid="bst-standard-deviation-variance-1"><p class="bst-q-stem"><span class="bst-q-n">1.</span> What does the standard deviation describe?</p><ol class="bst-opts"><li>The distance between the largest and the smallest value</li><li>How far a typical value lies from the mean</li><li>How far the sample mean lies from the population mean</li><li>How many values lie above the mean</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>A small standard deviation means that the values huddle around the mean.</p><ul><li>The distance between the largest and the smallest value: That is the range.</li><li><b>Correct:</b> How far a typical value lies from the mean: Right: roughly speaking, in the unit of the data.</li><li>How far the sample mean lies from the population mean: That is the sampling error of the mean. The standard deviation is about single values.</li><li>How many values lie above the mean: It is a distance, not a count.</li></ul></details></div><div class="bst-set"><section class="bst-stim" data-stim="standard-deviation-variance-s1" aria-labelledby="stim-standard-deviation-variance-s1"><p class="bst-stim-k">Data</p><h3 id="stim-standard-deviation-variance-s1">Nectar in five flowers</h3><div class="bst-stim-text">A student measures the nectar in five trumpet flowers.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Nectar per flower (invented data for practice)"><table class="bst-data"><caption>Nectar per flower (invented data for practice)</caption><thead><tr><th scope="col">Flower</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><th scope="row">Nectar (μL)</th><td>6</td><td>14</td><td>4</td><td>9</td><td>7</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-standard-deviation-variance-2"><p class="bst-q-stem"><span class="bst-q-n">2.</span> What is the sum of squares (the squared deviations from the mean, added up)?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p>The mean is <math class="bst-m"><semantics><mrow><mfrac><mn>40</mn><mn>5</mn></mfrac><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\frac{40}{5} = 8</annotation></semantics></math>. The deviations are −2, 6, −4, 1 and −1. Their squares are 4, 36, 16, 1 and 1, which add to 58.</p><ul><li>Answer: 58</li></ul></details></div><div class="bst-q" data-qid="bst-standard-deviation-variance-3"><p class="bst-q-stem"><span class="bst-q-n">3.</span> What is the sample variance, in μL<sup>2</sup>?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>58</mn><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>14.5</mn></mrow><annotation encoding="application/x-tex">s^2 = \frac{58}{5 - 1} = 14.5</annotation></semantics></math> μL<sup>2</sup>.</p><ul><li>Answer: 14.5</li></ul></details></div><div class="bst-q" data-qid="bst-standard-deviation-variance-4"><p class="bst-q-stem"><span class="bst-q-n">4.</span> What is the sample standard deviation, in μL?</p><p class="bst-small">Type a number.</p><details class="bst-q-key"><summary>Show the answer</summary><p><math class="bst-m"><semantics><mrow><mi>s</mi><mo>=</mo><msqrt><mn>14.5</mn></msqrt><mo>=</mo><mn>3.81</mn></mrow><annotation encoding="application/x-tex">s = \sqrt{14.5} = 3.81</annotation></semantics></math> μL. A typical flower holds about 4 μL more or less than the mean of 8.</p><ul><li>Answer: 3.808</li></ul></details></div></div><div class="bst-set"><section class="bst-stim" data-stim="standard-deviation-variance-s3" aria-labelledby="stim-standard-deviation-variance-s3"><p class="bst-stim-k">Data</p><h3 id="stim-standard-deviation-variance-s3">Wings of 1,000 finches</h3><div class="bst-stim-text">A bird station has measured 1,000 adult finches. The wing lengths form a bell-shaped histogram.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Wing length (invented data for practice)"><table class="bst-data"><caption>Wing length (invented data for practice)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Birds</th><td>1,000</td></tr><tr><th scope="row">Mean wing length</th><td>72 mm</td></tr><tr><th scope="row">Standard deviation</th><td>2 mm</td></tr></tbody></table></div><p class="bst-small bst-stim-src">Data made up for practice.</p></section><div class="bst-q" data-qid="bst-standard-deviation-variance-10"><p class="bst-q-stem"><span class="bst-q-n">5.</span> About what percent of the birds have wings between 70 and 74 mm?</p><p class="bst-small">Type a number, then its unit (%).</p><details class="bst-q-key"><summary>Show the answer</summary><p>70 and 74 mm are 1 standard deviation below and above the mean, so about 68% of the birds.</p><ul><li>Answer: 68%</li></ul></details></div></div><div class="bst-q" data-qid="bst-standard-deviation-variance-13"><p class="bst-q-stem"><span class="bst-q-n">6.</span> The body temperatures of a group of dogs have a standard deviation of 0.50 °C. What is it in °F? (°F = 1.8 × °C + 32)</p><p class="bst-small">Type a number, then its unit (°F).</p><details class="bst-q-key"><summary>Show the answer</summary><p>Multiplying each value by 1.8 multiplies the spread by 1.8: <math class="bst-m"><semantics><mrow><mn>0.50</mn><mo>×</mo><mn>1.8</mn><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">0.50 \times 1.8 = 0.90</annotation></semantics></math> °F. Adding 32 moves all values together and leaves the spread alone.</p><ul><li>Answer: 0.9 °F</li></ul></details></div><div class="bst-q" data-qid="bst-standard-deviation-variance-14"><p class="bst-q-stem"><span class="bst-q-n">7.</span> A scale reads 3 g too heavy for each of 40 mice. How does this affect the mean and the standard deviation?</p><ol class="bst-opts"><li>Both are 3 g too large</li><li>The mean is right, and the standard deviation is 3 g too large</li><li>The mean is 3 g too large, and the standard deviation is right</li><li>Both are right, because the error is the same each time</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Bias moves the center. A small standard deviation is no proof that the values are right.</p><ul><li>Both are 3 g too large: The distances between the mice do not change, so the spread is right.</li><li>The mean is right, and the standard deviation is 3 g too large: It is the other way around.</li><li><b>Correct:</b> The mean is 3 g too large, and the standard deviation is right: Right: all values slide together.</li><li>Both are right, because the error is the same each time: A steady error is still an error. It moves the mean.</li></ul></details></div><div class="bst-q" data-qid="bst-standard-deviation-variance-15"><p class="bst-q-stem"><span class="bst-q-n">8.</span> Without a calculator: which data set has the largest standard deviation?</p><ol class="bst-opts"><li>2, 2, 10, 10</li><li>5, 6, 6, 7</li><li>102, 103, 104, 105</li><li>2, 6, 6, 10</li></ol><details class="bst-q-key"><summary>Show the answer</summary><p>Look at distances from the mean, not at the size of the numbers.</p><ul><li><b>Correct:</b> 2, 2, 10, 10: Right: each value is 4 away from the mean of 6.</li><li>5, 6, 6, 7: The values lie within 1 of the mean, 6.</li><li>102, 103, 104, 105: The numbers are large, but they lie close together.</li><li>2, 6, 6, 10: The mean is 6, and two of the values sit right on it.</li></ul></details></div></div></div>
+  </section>
+  <section class="bst-part bst-step" id="summary" aria-labelledby="h-summary">
+    <p class="bst-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bst-step-body">The standard deviation says how far a typical value lies from the mean. Square the deviations, add them, divide by <i>n</i> − 1 and take the root. The variance is the same without the root, in squared units. The coefficient of variation compares spread across sizes and units. In bell-shaped data about 68%, 95% and 99.7% of the values lie within 1, 2 and 3 standard deviations of the mean.</div>
+  </section>
+  <section class="bst-part bst-step" id="next" aria-labelledby="h-next">
+    <p class="bst-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bst-step-body"><nav class="bst-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="quartiles-box-plots.html">Quartiles, percentiles and box plots &rarr;</a></p></nav></div>
+  </section>
+  <section class="bst-part bst-step" id="connections" aria-labelledby="h-connections">
+    <p class="bst-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bst-step-body"><ul class="bst-links bst-nav-ref"><li><a href="../notes/histograms-shape.html">Back: Histograms and the shape of a distribution (2.2)</a></li><li><a href="../notes/mean-median-mode.html">Back: Mean, median and mode (2.5)</a></li><li><a href="quartiles-box-plots.html">Next: Quartiles, percentiles and box plots (2.7)</a></li></ul></div>
+  </section>
+    <div class="bst-ls-actions bst-nav-ref"><button type="button" class="bst-ls-back">&larr; Previous</button><button type="button" class="bst-ls-go">Continue &rarr;</button><a class="bst-ls-go" hidden href="quartiles-box-plots.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bst-ls'),p=s&&s.querySelectorAll('.bst-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bst-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biostatistics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="lesson:standard-deviation-variance">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bst-page-data">{"topic":"standard-deviation-variance","unit":"graphs-summaries","free":true,"prereq":[{"id":"standard-deviation-variance-pre-1","type":"single","unit":"graphs-summaries","topic":"standard-deviation-variance","q":"The values 4, 6, 7, 9 and 14 have a sum of 40. What is their mean?","options":["8","7","10"],"correct":0,"why":{"correct":"40 divided by 5 is 8. The median is 7.","options":["","",""]},"reviewHref":"../notes/mean-median-mode.html","reviewTitle":"Mean, median and mode"},{"id":"standard-deviation-variance-pre-2","type":"single","unit":"graphs-summaries","topic":"standard-deviation-variance","q":"Which statistic hardly moves when one value is extreme?","options":["The median","The mean","The sum"],"correct":0,"why":{"correct":"The median asks just who is above and below.","options":["","",""]},"reviewHref":"../notes/mean-median-mode.html","reviewTitle":"Mean, median and mode"}],"check":[{"id":"bst-standard-deviation-variance-1","type":"single","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"1","level":"recall","diff":1,"q":"What does the standard deviation describe?","options":["The distance between the largest and the smallest value","How far a typical value lies from the mean","How far the sample mean lies from the population mean","How many values lie above the mean"],"correct":1,"why":{"correct":"A small standard deviation means that the values huddle around the mean.","options":["That is the range.","Right: roughly speaking, in the unit of the data.","That is the sampling error of the mean. The standard deviation is about single values.","It is a distance, not a count."]}},{"id":"bst-standard-deviation-variance-2","type":"numeric","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"2","level":"apply","diff":2,"stimulus":"standard-deviation-variance-s1","q":"What is the sum of squares (the squared deviations from the mean, added up)?","numeric":{"from":{"fn":"mul","args":[{"fn":"variance","args":[[6,14,4,9,7]]},4]},"prob":false,"askUnit":false,"tol":0.1,"mistakes":[{"value":0,"why":"You added the deviations without squaring them. They cancel, as they do for any data."},{"value":1600,"why":"You squared the sum of the values. Subtract the mean first, then square, then add."}],"answer":58},"why":{"correct":"The mean is \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>40\u003c/mn>\u003cmn>5\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>8\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{40}{5} = 8\u003c/annotation>\u003c/semantics>\u003c/math>. The deviations are −2, 6, −4, 1 and −1. Their squares are 4, 36, 16, 1 and 1, which add to 58."}},{"id":"bst-standard-deviation-variance-3","type":"numeric","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"2","level":"apply","diff":2,"stimulus":"standard-deviation-variance-s1","q":"What is the sample variance, in μL\u003csup>2\u003c/sup>?","numeric":{"from":{"fn":"variance","args":[[6,14,4,9,7]]},"prob":false,"askUnit":false,"tol":0.1,"mistakes":[{"from":{"fn":"div","args":[58,5]},"why":"You divided by \u003ci>n\u003c/i>. For a sample, divide by \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">n - 1 = 4\u003c/annotation>\u003c/semantics>\u003c/math>.","value":11.6}],"answer":14.5},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmi>s\u003c/mi>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>58\u003c/mn>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>14.5\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">s^2 = \\frac{58}{5 - 1} = 14.5\u003c/annotation>\u003c/semantics>\u003c/math> μL\u003csup>2\u003c/sup>."}},{"id":"bst-standard-deviation-variance-4","type":"numeric","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"2","level":"apply","diff":2,"stimulus":"standard-deviation-variance-s1","q":"What is the sample standard deviation, in μL?","numeric":{"from":{"fn":"sd","args":[[6,14,4,9,7]]},"prob":false,"askUnit":false,"tol":0.03,"mistakes":[{"value":14.5,"why":"That is the variance. Take its square root to get back to μL."},{"from":{"fn":"sqrt","args":[{"fn":"div","args":[58,5]}]},"why":"You divided by \u003ci>n\u003c/i>. For a sample, divide by \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">n - 1\u003c/annotation>\u003c/semantics>\u003c/math> before taking the root.","value":3.40587727319}],"answer":3.80788655293},"why":{"correct":"\u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmi>s\u003c/mi>\u003cmo>=\u003c/mo>\u003cmsqrt>\u003cmn>14.5\u003c/mn>\u003c/msqrt>\u003cmo>=\u003c/mo>\u003cmn>3.81\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">s = \\sqrt{14.5} = 3.81\u003c/annotation>\u003c/semantics>\u003c/math> μL. A typical flower holds about 4 μL more or less than the mean of 8."}},{"id":"bst-standard-deviation-variance-10","type":"numeric","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"5","level":"apply","diff":1,"stimulus":"standard-deviation-variance-s3","q":"About what percent of the birds have wings between 70 and 74 mm?","numeric":{"from":{"fn":"add","args":[68,0]},"prob":false,"unit":"%","tol":0.6,"mistakes":[{"value":95,"why":"That is for 2 standard deviations on each side, 68 to 76 mm."},{"value":34,"why":"That is one side alone. The question covers both sides of the mean."}],"answer":68},"why":{"correct":"70 and 74 mm are 1 standard deviation below and above the mean, so about 68% of the birds."}},{"id":"bst-standard-deviation-variance-13","type":"numeric","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"6","level":"apply","diff":2,"q":"The body temperatures of a group of dogs have a standard deviation of 0.50 °C. What is it in °F? (°F = 1.8 × °C + 32)","numeric":{"from":{"fn":"mul","args":[0.5,1.8]},"prob":false,"unit":"°F","askUnit":false,"tol":0.01,"mistakes":[{"value":32.9,"why":"You added 32. A shift moves the mean and does not change the distances between values."}],"answer":0.9},"why":{"correct":"Multiplying each value by 1.8 multiplies the spread by 1.8: \u003cmath class=\"bst-m\">\u003csemantics>\u003cmrow>\u003cmn>0.50\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>1.8\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>0.90\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">0.50 \\times 1.8 = 0.90\u003c/annotation>\u003c/semantics>\u003c/math> °F. Adding 32 moves all values together and leaves the spread alone."}},{"id":"bst-standard-deviation-variance-14","type":"single","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"6","level":"analyze","diff":2,"q":"A scale reads 3 g too heavy for each of 40 mice. How does this affect the mean and the standard deviation?","options":["Both are 3 g too large","The mean is right, and the standard deviation is 3 g too large","The mean is 3 g too large, and the standard deviation is right","Both are right, because the error is the same each time"],"correct":2,"why":{"correct":"Bias moves the center. A small standard deviation is no proof that the values are right.","options":["The distances between the mice do not change, so the spread is right.","It is the other way around.","Right: all values slide together.","A steady error is still an error. It moves the mean."]}},{"id":"bst-standard-deviation-variance-15","type":"single","unit":"graphs-summaries","topic":"standard-deviation-variance","practice":"5","level":"apply","diff":2,"q":"Without a calculator: which data set has the largest standard deviation?","options":["2, 2, 10, 10","5, 6, 6, 7","102, 103, 104, 105","2, 6, 6, 10"],"correct":0,"why":{"correct":"Look at distances from the mean, not at the size of the numbers.","options":["Right: each value is 4 away from the mean of 6.","The values lie within 1 of the mean, 6.","The numbers are large, but they lie close together.","The mean is 6, and two of the values sit right on it."]}}],"stimuli":{"standard-deviation-variance-s1":{"kind":"quantitative","title":"Nectar in five flowers","html":"\u003cdiv class=\"bst-stim-text\">A student measures the nectar in five trumpet flowers.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Nectar per flower (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Nectar per flower (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Flower\u003c/th>\u003cth scope=\"col\">1\u003c/th>\u003cth scope=\"col\">2\u003c/th>\u003cth scope=\"col\">3\u003c/th>\u003cth scope=\"col\">4\u003c/th>\u003cth scope=\"col\">5\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Nectar (μL)\u003c/th>\u003ctd>6\u003c/td>\u003ctd>14\u003c/td>\u003ctd>4\u003c/td>\u003ctd>9\u003c/td>\u003ctd>7\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"},"standard-deviation-variance-s3":{"kind":"quantitative","title":"Wings of 1,000 finches","html":"\u003cdiv class=\"bst-stim-text\">A bird station has measured 1,000 adult finches. The wing lengths form a bell-shaped histogram.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Wing length (invented data for practice)\">\u003ctable class=\"bst-data\">\u003ccaption>Wing length (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Quantity\u003c/th>\u003cth scope=\"col\">Value\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Birds\u003c/th>\u003ctd>1,000\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Mean wing length\u003c/th>\u003ctd>72 mm\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Standard deviation\u003c/th>\u003ctd>2 mm\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bst-small bst-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-expr.js" defer></script>
+<script src="../assets/bst-math.js" defer></script>
+<script src="../assets/bst-calc.js" defer></script>
+<script src="../assets/bst-grade.js" defer></script>
+<script src="../assets/bst-questions.js" defer></script>
+<script src="../assets/bst-lesson.js" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+</body>
+</html>

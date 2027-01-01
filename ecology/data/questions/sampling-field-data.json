@@ -1,0 +1,797 @@
+{
+ "stimuli": {
+  "sampling-field-data-s1": {
+   "kind": "quantitative",
+   "title": "Cushion plants on a mountain pass",
+   "text": "Eight quadrats, each 0.5 m by 0.5 m, are placed at spots picked with random numbers. The flat part of the pass has an area of 1,500 m².",
+   "invented": true,
+   "table": {
+    "caption": "Cushion plants in eight quadrats (invented data for practice)",
+    "cols": [
+     "Quadrat",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "rows": [
+     [
+      "Plants counted",
+      "3",
+      "0",
+      "5",
+      "2",
+      "7",
+      "1",
+      "4",
+      "2"
+     ]
+    ]
+   }
+  },
+  "sampling-field-data-s2": {
+   "kind": "quantitative",
+   "title": "Snails around a pond",
+   "text": "A pond has a narrow reed belt and a large area of open mud. Quadrats of 1 m² are placed by chance in each part.",
+   "invented": true,
+   "table": {
+    "caption": "Pond snails in two zones (invented data for practice)",
+    "cols": [
+     "Part",
+     "Area (m²)",
+     "Quadrats",
+     "Snails per m² (average)"
+    ],
+    "rows": [
+     [
+      "Reeds",
+      "200",
+      "5",
+      "15"
+     ],
+     [
+      "Open mud",
+      "800",
+      "5",
+      "2"
+     ]
+    ]
+   }
+  },
+  "sampling-field-data-s3": {
+   "kind": "quantitative",
+   "title": "A bird count along the road",
+   "text": "Each June, volunteers of the North American Breeding Bird Survey drive fixed routes. They record every bird they see or hear at each stop.",
+   "source": "Method: North American Breeding Bird Survey, U.S. Geological Survey, begun in 1966",
+   "table": {
+    "caption": "How one route is run",
+    "cols": [
+     "Feature of one route",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Length",
+      "24.5 miles (39.4 km)"
+     ],
+     [
+      "Stops",
+      "50, about 0.5 mile apart"
+     ],
+     [
+      "Time at each stop",
+      "3 minutes"
+     ],
+     [
+      "Radius of each count",
+      "0.25 mile (0.4 km)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-sampling-field-data-1",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a quadrat used for?",
+   "options": [
+    "Marking animals so that they can be known again",
+    "Keeping animals out of a piece of ground",
+    "Counting organisms in a known area",
+    "Measuring the slope of a hillside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The frame matters because its area is known.",
+    "options": [
+     "That is done with tags, bands or paint.",
+     "That is a fence or a cage.",
+     "Right: a known area turns a count into a number per square meter.",
+     "That takes a level and a tape."
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-2",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average number of plants per quadrat?",
+   "stimulus": "sampling-field-data-s1",
+   "why": {
+    "correct": "The counts add to 24, and $\\frac{24}{8} = 3$ plants per quadrat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       3,
+       0,
+       5,
+       2,
+       7,
+       1,
+       4,
+       2
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        7
+       ]
+      },
+      "why": "You left out the empty quadrat. A zero is a real result and counts as one of the eight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-3",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many plants is that per square meter?",
+   "stimulus": "sampling-field-data-s1",
+   "why": {
+    "correct": "One quadrat covers $0.5 \\times 0.5 = 0.25$ m². So $\\frac{3}{0.25} = 12$ plants per square meter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mean",
+       "args": [
+        [
+         3,
+         0,
+         5,
+         2,
+         7,
+         1,
+         4,
+         2
+        ]
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        0.5
+       ]
+      },
+      "why": "You divided by the side of the frame. Divide by its area, 0.25 m²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.25
+       ]
+      },
+      "why": "You multiplied by the area. A square meter holds 4 such frames, so the number has to go up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-4",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the estimated number of plants on the flat part of the pass, starting from the total count of 24 plants. Then give the number.",
+   "stimulus": "sampling-field-data-s1",
+   "why": {
+    "correct": "The eight quadrats cover $8 \\times 0.25 = 2$ m² and hold 24 plants. So $\\frac{24}{2} \\times 1{,}500 = 18{,}000$ plants."
+   },
+   "setup": {
+    "answer": "24 / (8 * 0.25) * 1500",
+    "mistakes": [
+     {
+      "expr": "24 / 8 * 1500",
+      "why": "That treats each quadrat as 1 m². Each one covers 0.25 m²."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         24,
+         {
+          "fn": "mul",
+          "args": [
+           8,
+           0.25
+          ]
+         }
+        ]
+       },
+       1500
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-5",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student wants to skip quadrat 2 because \"nothing grew there, so it must be a bad spot\". What would that do?",
+   "stimulus": "sampling-field-data-s1",
+   "options": [
+    "It would make the estimate too high",
+    "It would make the estimate too low",
+    "It would leave the estimate unchanged",
+    "It would make the estimate more precise"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rules for spots are made before you look. Then every spot counts, even an empty one.",
+    "options": [
+     "Right: empty ground is part of the pass, and dropping it raises the average from 3 to 3.4.",
+     "Leaving out a zero raises an average.",
+     "The total stays at 24, but it would be divided by 7 and not by 8.",
+     "Fewer quadrats and a chosen one left out make it worse."
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-6",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the total number of snails in the pond.",
+   "stimulus": "sampling-field-data-s2",
+   "why": {
+    "correct": "Reeds: $200 \\times 15 = 3{,}000$. Mud: $800 \\times 2 = 1{,}600$. Together 4,600 snails."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        15
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        800,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        8.5
+       ]
+      },
+      "why": "You used the plain average of 15 and 2. The mud covers four times the area of the reeds, so it must count four times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-7",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average number of snails per square meter over the whole pond?",
+   "stimulus": "sampling-field-data-s2",
+   "why": {
+    "correct": "$\\frac{4{,}600}{1{,}000} = 4.6$ snails per square meter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          15
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          800,
+          2
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8.5,
+      "why": "That is the average of the two zones as if they were equal in size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-8",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was the pond split into two parts before sampling?",
+   "stimulus": "sampling-field-data-s2",
+   "options": [
+    "Snails are hard to count where the reeds and the mud meet",
+    "Two parts need half as many quadrats as one part",
+    "It makes sure that the two averages come out equal in the end",
+    "The two parts differ, so each gets its own sample"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is stratified sampling. It pays when a site has zones that clearly differ.",
+    "options": [
+     "Snails can be counted anywhere. The border is not the reason.",
+     "The number of quadrats is a separate choice.",
+     "They came out very different, and that is the point.",
+     "Right: sampling by chance over the whole pond could miss the small reed belt where most snails live."
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-9",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many minutes of counting does one route include?",
+   "stimulus": "sampling-field-data-s3",
+   "why": {
+    "correct": "$50 \\times 3 = 150$ minutes. With the driving, a route takes a whole morning."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50,
+        3
+       ]
+      },
+      "why": "You divided. Each of the 50 stops adds 3 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-10",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "What area, in square kilometers, do the 50 count circles of one route cover? Use π = 3.14.",
+   "stimulus": "sampling-field-data-s3",
+   "why": {
+    "correct": "One circle: $3.14 \\times 0.4^2 = 0.502$ km². Fifty circles: about 25 km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      3.14,
+      {
+       "fn": "pow",
+       "args": [
+        0.4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "km²",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        3.14,
+        0.8,
+        0.8
+       ]
+      },
+      "why": "You used the diameter. The radius is 0.4 km."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        2,
+        3.14,
+        0.4
+       ]
+      },
+      "why": "That is the distance around the circles. Area needs the radius squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-11",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the same routes, months and minutes used year after year?",
+   "stimulus": "sampling-field-data-s3",
+   "options": [
+    "It lets observers find the birds that hide from others",
+    "Then a change in counts more likely means a change in birds",
+    "It makes the routes a fair sample of the forests, farms and towns",
+    "It turns the counts into exact population sizes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Constant effort makes counts comparable, even though each count is incomplete.",
+    "options": [
+     "Three minutes will always miss some birds.",
+     "Right: if the effort changed too, nobody could tell the two apart.",
+     "Fixed roads can miss some habitats. Repeating a route does not cure that.",
+     "They remain counts of the birds that were noticed."
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-12",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which birds is this survey most likely to miss?",
+   "stimulus": "sampling-field-data-s3",
+   "options": [
+    "Birds that sing loudly at dawn in June",
+    "Birds that nest in hedges beside farm roads",
+    "Quiet birds of large roadless forests",
+    "Common birds that live near towns"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Stops lie on roads, and counts depend on noticing the bird. Both leave gaps.",
+    "options": [
+     "Those are the easiest to record with this method.",
+     "The routes pass right by them.",
+     "Right: they are far from the stops and hard to hear, so few would be recorded.",
+     "Roads and common birds go together."
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-13",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these choices would bias an estimate of the number of daisies per square meter in a field? Select all that apply.",
+   "options": [
+    "Throwing the frame toward patches that look good",
+    "Placing frames with random numbers on a grid",
+    "Staying near the path because the rest is muddy",
+    "Counting a plant on the edge if it lies on the top or left side of the frame"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Bias comes from choosing spots by eye, by ease, or by a rule that favors one outcome.",
+    "options": [
+     "Right: that picks spots with many daisies.",
+     "Not a source of bias: every spot has the same chance.",
+     "Right: if daisies like or avoid the trodden edge, the sample does not stand for the field.",
+     "Not a source of bias: using two of the four sides counts edge plants fairly."
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-14",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You want to show how plants change from the top of a dune down to a wet hollow. Which method fits best?",
+   "options": [
+    "A transect from the top to the hollow",
+    "Ten frames placed by chance on the top",
+    "One large frame in the hollow",
+    "A count of the plants along the nearest road"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Run the line along the gradient, the direction in which conditions change.",
+    "options": [
+     "Right: a line along the change shows where each species begins and ends.",
+     "They would describe the top and tell you nothing about the change.",
+     "That describes one end of the change.",
+     "The road may not run from dry to wet ground."
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-15",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 20 m tape is laid through a shrubland. Shrub branches cross it from 2.0 to 3.5 m, from 8.0 to 9.0 m and from 14.0 to 16.5 m. What percent cover do shrubs have along the line?",
+   "why": {
+    "correct": "The covered lengths are 1.5, 1.0 and 2.5 m, together 5.0 m. $\\frac{5.0}{20} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1.5,
+        1,
+        2.5
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        20
+       ]
+      },
+      "why": "You counted 3 shrubs. Cover needs the length of tape under each one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-16",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "An observer walks a strip 500 m long and 40 m wide and sees 12 hares. Tests show that 60% of the hares in the strip are seen. How many hares are there per hectare? (1 hectare = 10,000 m²)",
+   "why": {
+    "correct": "Hares present: $\\frac{12}{0.60} = 20$. Area: $500 \\times 40 = 20{,}000$ m² = 2 hectares. So 10 hares per hectare."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12,
+        0.6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        2
+       ]
+      },
+      "why": "That uses only the hares that were seen. Four in ten were missed."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          0.6
+         ]
+        },
+        2
+       ]
+      },
+      "why": "You multiplied by 0.60. Missed animals make the true number larger, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-sampling-field-data-17",
+   "unit": "ecology-science",
+   "topic": "sampling-field-data",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two teams estimate the number of anemones per square meter on the same rock shelf. The true value is 20. Team 1 gets 14, 15, 14 and 15. Team 2 gets 12, 27, 23 and 18. Complete the statement.",
+   "why": {
+    "correct": "Precise means that repeats agree. Accurate means close to the truth. More of the same samples cure poor precision, never bias."
+   },
+   "specific": {
+    "frame": "Team 1 is more ___, but its results are ___. Team 2 is on average ___.",
+    "slots": {
+     "a": {
+      "label": "Team 1 is more",
+      "options": [
+       "precise",
+       "accurate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its values lie about 5 below the truth. They agree with each other, which is precision."
+      }
+     },
+     "b": {
+      "label": "Its results are",
+      "options": [
+       "biased low",
+       "spread widely"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The four values differ by only 1."
+      }
+     },
+     "c": {
+      "label": "Team 2 on average is",
+      "options": [
+       "close to the truth",
+       "far below the truth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$12 + 27 + 23 + 18 = 80$, and 80 divided by 4 is 20."
+      }
+     }
+    },
+    "model": "Team 1 is more precise, but its results are biased low. Team 2 is on average close to the truth, with an average of 20."
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "resilience-stable-states",
+ "hook": "For years a shallow lake takes in more and more fertilizer, and its water stays clear. Then, in a single summer, it turns green. The farmers cut the fertilizer back to the old level. The lake stays green. Why is there no simple way back?",
+ "prereq": [
+  {
+   "q": "What does a positive feedback do to a change?",
+   "options": [
+    "It makes the change larger",
+    "It brings the system back",
+    "It keeps the change small"
+   ],
+   "correct": 0,
+   "why": "More leads to more, or less leads to less.",
+   "review": "ecological-models"
+  },
+  {
+   "q": "What happens at an unstable equilibrium after a small push?",
+   "options": [
+    "The system moves away from it",
+    "The system returns to it",
+    "Nothing changes"
+   ],
+   "correct": 0,
+   "why": "Such a point is a divide between two outcomes.",
+   "review": "competition-isoclines"
+  }
+ ],
+ "figure": {
+  "figure": "lake-hysteresis-curve",
+  "caption": "Read the curve twice: from left to right for the collapse, from right to left for the return."
+ },
+ "chain": [
+  {
+   "cause": "Phosphorus rises",
+   "effect": "algae have more food, but plants still keep the water clear"
+  },
+  {
+   "cause": "A limit is passed",
+   "effect": "algae shade the plants, and the plants die"
+  },
+  {
+   "cause": "Bare mud is stirred up",
+   "effect": "the water stays cloudy and plants cannot return"
+  },
+  {
+   "cause": "Phosphorus falls back to the old limit",
+   "effect": "the lake stays cloudy, because the feedback holds it there"
+  }
+ ],
+ "ideas": [
+  "Resistance: changes little. Resilience: comes back, or takes a large push and still comes back.",
+  "Alternative stable states: same conditions, two possible communities.",
+  "Hysteresis: the way back starts at a lower pressure than the way down.",
+  "A slower return from small pushes can warn of a shift."
+ ],
+ "misconception": {
+  "wrong": "Undo the cause and the ecosystem goes back to what it was.",
+  "right": "Often it does. Where feedbacks hold a new state in place, removing the cause is not enough."
+ },
+ "check": [
+  "eco-resilience-stable-states-1",
+  "eco-resilience-stable-states-2",
+  "eco-resilience-stable-states-3",
+  "eco-resilience-stable-states-6",
+  "eco-resilience-stable-states-7",
+  "eco-resilience-stable-states-8",
+  "eco-resilience-stable-states-11",
+  "eco-resilience-stable-states-14"
+ ],
+ "summary": "After a disturbance some systems hardly change, some change and come back, and some do not come back. Resistance and resilience describe the first two. The third happens when a place has alternative stable states, each held by its own feedbacks. Then slow pressure can end in a regime shift, and the way back is longer than the way there. A slower return from small disturbances can be a warning."
+}

@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "toxins-ozone-s1": {
+   "kind": "quantitative",
+   "title": "PCBs in a cold lake",
+   "text": "PCBs are oily industrial chemicals that hardly break down. The table shows concentrations in nanograms per gram of body mass (ng/g).",
+   "invented": true,
+   "table": {
+    "caption": "PCBs along a food chain (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Trophic position",
+     "PCBs (ng/g)"
+    ],
+    "rows": [
+     [
+      "Water fleas",
+      "2.0",
+      "6"
+     ],
+     [
+      "Smelt",
+      "3.0",
+      "21"
+     ],
+     [
+      "Lake trout",
+      "4.0",
+      "74"
+     ]
+    ]
+   }
+  },
+  "toxins-ozone-s2": {
+   "kind": "quantitative",
+   "title": "How much is too much?",
+   "text": "Mayfly larvae live for 96 hours in water with different concentrations of an insecticide. Each group has 100 larvae.",
+   "invented": true,
+   "table": {
+    "caption": "A toxicity test with mayflies (invented data for practice)",
+    "cols": [
+     "Concentration (µg per liter)",
+     "Dead larvae"
+    ],
+    "rows": [
+     [
+      "0",
+      "2"
+     ],
+     [
+      "1",
+      "8"
+     ],
+     [
+      "2",
+      "22"
+     ],
+     [
+      "4",
+      "50"
+     ],
+     [
+      "8",
+      "82"
+     ],
+     [
+      "16",
+      "98"
+     ]
+    ]
+   }
+  },
+  "toxins-ozone-s3": {
+   "kind": "quantitative",
+   "title": "The ozone hole of 2026",
+   "text": "Ozone overhead is measured in Dobson units. For comparison, take 300 as a round value for Antarctica in spring before the hole. The \"hole\" is the area below 220.",
+   "source": "US National Oceanic and Atmospheric Administration and NASA, November 2026",
+   "table": {
+    "caption": "Measurements of 2026",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Average size, September 7 to October 13, 2026",
+      "25 million km²"
+     ],
+     [
+      "Largest size on a day, September 18",
+      "27.1 million km²"
+     ],
+     [
+      "Lowest value over the South Pole region, October 17",
+      "105 Dobson units"
+     ],
+     [
+      "Chlorine from old gases, compared with its peak",
+      "about a third less"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-toxins-ozone-1",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A substance has a trophic magnification factor of 0.4 in a lake. What does this mean?",
+   "options": [
+    "It is harmless to all animals of the lake",
+    "It kills 40% of the animals at each level",
+    "Its concentration falls from level to level",
+    "Its concentration rises by 40% with each level"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A factor above 1 means biomagnification. A factor below 1 means that animals break the substance down or get rid of it.",
+    "options": [
+     "It can still harm the animals low in the web, or those that meet a lot of it.",
+     "The factor is about concentrations, not about deaths.",
+     "Right: each level holds about 0.4 times as much as the one below.",
+     "That would be a factor of 1.4."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-2",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the concentration rise from smelt to lake trout?",
+   "stimulus": "toxins-ozone-s1",
+   "why": {
+    "correct": "$\\frac{74}{21} = 3.5$. From water fleas to smelt it is also 3.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      74,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 53,
+      "why": "That is the difference. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-3",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "An otter at trophic position 4.5 lives by the lake. Write the setup for its PCB concentration, if each level multiplies by 3.5, starting from the smelt. Then give the number in ng/g.",
+   "stimulus": "toxins-ozone-s1",
+   "why": {
+    "correct": "It is 1.5 levels above smelt: $21 \\times 3.5^{1.5} = 21 \\times 6.55 = 138$ ng/g."
+   },
+   "setup": {
+    "answer": "21 * 3.5^(4.5 - 3)",
+    "mistakes": [
+     {
+      "expr": "21 * 3.5 * 1.5",
+      "why": "The factor acts as a power, once per level."
+     },
+     {
+      "expr": "21 * 3.5^4.5",
+      "why": "Count the levels from the smelt, not from zero."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       21,
+       {
+        "fn": "pow",
+        "args": [
+         3.5,
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-4",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Seals eat such fish too. Old female seals often hold much less PCB per gram of fat than old males with the same diet. What explains this best?",
+   "stimulus": "toxins-ozone-s1",
+   "options": [
+    "Mothers pass much of it to their pups in fatty milk",
+    "Females can break PCBs down, and males are unable to",
+    "Females take PCBs up from the water, males from food",
+    "Mothers dilute it, since a pregnant seal drinks more water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the first pup of a young mother may start its life with a heavy load.",
+    "options": [
+     "Right: seal milk is very rich in fat, and the PCBs go along with it.",
+     "Neither can break most of them down.",
+     "Both get most of it from their food.",
+     "PCBs hardly dissolve in water, so drinking does not remove them."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-5",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new pesticide dissolves well in water and leaves the body in urine within a day. What do you expect along this food chain?",
+   "stimulus": "toxins-ozone-s1",
+   "options": [
+    "The same rise by 3.5 at each level",
+    "A larger rise, since fish live in water",
+    "A rise in fat, but not in muscle",
+    "Hardly any rise from level to level"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three traits together lead to biomagnification: it lasts, it dissolves in fat, and it is taken up with food.",
+    "options": [
+     "That needs a substance that stays in the body.",
+     "What dissolves in water also leaves the body with water.",
+     "It does not collect in fat.",
+     "Right: it can still be toxic, but it does not biomagnify."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-6",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the LC<sub>50</sub> for 96 hours, in µg per liter?",
+   "stimulus": "toxins-ozone-s2",
+   "why": {
+    "correct": "Half of the larvae, 50 of 100, die at 4 µg per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the number of dead larvae. Read off the concentration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-7",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the test include larvae in clean water?",
+   "stimulus": "toxins-ozone-s2",
+   "options": [
+    "To give the larvae in the other tanks some rest",
+    "To see how many die from handling or by chance",
+    "To find the lowest concentration that kills",
+    "To keep the total number of larvae even"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Corrections for deaths in the control matter most at low concentrations.",
+    "options": [
+     "Each group stays in its own tank.",
+     "Right: 2 of 100 died without any poison. Without this control you might blame the poison.",
+     "Zero cannot show that.",
+     "The number has no such role."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-8",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For species that were not tested, an agency divides the LC<sub>50</sub> by a safety factor of 100. A stream has 0.10 µg per liter. How many times is it above this limit?",
+   "stimulus": "toxins-ozone-s2",
+   "why": {
+    "correct": "Limit: $\\frac{4}{100} = 0.04$ µg per liter. $\\frac{0.10}{0.04} = 2.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.1,
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "You divided the limit by the measured value."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.1,
+        4
+       ]
+      },
+      "why": "You left out the safety factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-9",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 1 µg per liter just 8 of 100 larvae die, but the survivors stop feeding. What does this say about LC<sub>50</sub>?",
+   "stimulus": "toxins-ozone-s2",
+   "options": [
+    "It is a good measure of the total harm to a population",
+    "It is wrong, since the larvae should have been dead",
+    "It misses harm that does not kill at once",
+    "It is of use for fish but not for insects"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ecologists care about populations: survival, growth and reproduction all count.",
+    "options": [
+     "It counts deaths within a few days.",
+     "The count is right. The measure has limits.",
+     "Right: larvae that do not feed may never become adults. Tests of growth and offspring are needed too.",
+     "It is used for both."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-10",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the lowest value of 2026 below the 220 units that mark the edge of the hole?",
+   "stimulus": "toxins-ozone-s3",
+   "why": {
+    "correct": "$\\frac{220 - 105}{220} = 52\\%$. Compared with 300, about two thirds of the ozone was missing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      115,
+      220
+     ]
+    },
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        105,
+        220
+       ]
+      },
+      "why": "That is the share that was left."
+     },
+     {
+      "value": 65,
+      "why": "You compared with 300, the usual value. The question asks about 220."
+     }
+    ],
+    "prob": false
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-11",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The hole of 2026 was the largest in about ten years, though chlorine has gone down. How can both be true?",
+   "stimulus": "toxins-ozone-s3",
+   "options": [
+    "The treaty against these gases has failed",
+    "A cold, stable polar vortex made the loss stronger",
+    "The satellites have become more sensitive to small holes",
+    "Chlorine has no effect on ozone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One year is weather, the long-term record is the trend. You have seen the same with temperature and with dead zones.",
+    "options": [
+     "Chlorine is down by about a third, as the treaty intended.",
+     "Right: weather high up changes from year to year. The trend shows over decades.",
+     "A change of instrument would not make one single year stand out.",
+     "It is the main cause. Its amount and the cold decide together."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-12",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some algae of the Antarctic sea make a sunscreen pigment when ultraviolet light is strong. What would you expect of them if the ozone layer were whole again?",
+   "stimulus": "toxins-ozone-s3",
+   "options": [
+    "Less pigment, and more energy left for growth",
+    "More pigment, as more ultraviolet light comes through",
+    "No growth, since algae need ultraviolet light to live",
+    "No change, since ozone has no effect on light"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without a sunscreen, ultraviolet light damages DNA. With one, the algae pay in energy.",
+    "options": [
+     "Right: the shield would be above them again, and the pigment costs energy to make.",
+     "A whole ozone layer lets less of it through.",
+     "Photosynthesis runs on visible light.",
+     "Ozone absorbs much of the ultraviolet light."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-13",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gas CFC-12 is removed from the air with a residence time of about 100 years. If none is released any more, what percent is left after 50 years?",
+   "stimulus": "toxins-ozone-s3",
+   "why": {
+    "correct": "$e^{-50/100} = e^{-0.5} = 0.61$, so 61%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "exp",
+       "args": [
+        -0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The gas is lost as a share of what is left, not in a straight line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-14",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "In 1963 there were 417 breeding pairs of bald eagles in the 48 states south of Canada. DDT was banned in 1972, and nests were protected. The count published in 2007 was 9,789 pairs (US Fish and Wildlife Service). It came from surveys of about 2004 to 2006, so take 43 years. What was the average growth rate <i>r</i> per year?",
+   "why": {
+    "correct": "$r = \\frac{\\ln(9789/417)}{43} = \\frac{3.156}{43} = 0.073$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rFromCounts",
+     "args": [
+      417,
+      9789,
+      43
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          9789,
+          417
+         ]
+        },
+        43
+       ]
+      },
+      "why": "That is pairs per year. For <i>r</i>, take the logarithm of the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-15",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small shrimp is set free in a lake. It eats plankton, and small fish now eat the shrimp instead of the plankton. Lake trout eat the small fish as before. What do you expect for the mercury in the trout?",
+   "options": [
+    "It falls, since the trout have more kinds of food in the lake",
+    "It rises, since the food chain has one more step",
+    "It stays the same, since the water holds the same mercury",
+    "It falls to zero, since shrimp do not take up mercury"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lakes with longer food chains tend to have more mercury in their top fish.",
+    "options": [
+     "The trout eat what they ate before.",
+     "Right: the small fish now feed one level higher, and so do the trout.",
+     "The same water can lead to very different top predators.",
+     "Shrimp get methylmercury from the plankton that they eat."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-16",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Killer whales that hunt seals carry far more PCBs than those that eat salmon, though both swim along the same coast. Which facts help to explain this? Select all that apply.",
+   "options": [
+    "Seals feed at a higher trophic position than salmon do, on average",
+    "Seals make PCBs in their skin when the water is cold",
+    "Seal blubber is rich in the fat in which PCBs collect",
+    "Salmon break PCBs down before a whale can eat them"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Such whales belong to the most polluted mammals in the sea.",
+    "options": [
+     "Right: one more step multiplies the concentration once more.",
+     "Not right: people made PCBs in factories.",
+     "Right: PCBs dissolve in fat, and the whales eat the blubber.",
+     "Not right: PCBs hardly break down in any animal."
+    ]
+   }
+  },
+  {
+   "id": "eco-toxins-ozone-17",
+   "unit": "global-change",
+   "topic": "toxins-ozone",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For three years a trace of a synthetic estrogen was added to a whole lake in Canada, and its minnows nearly died out (Kidd and colleagues, 2007). What do you need most before you blame the estrogen?",
+   "options": [
+    "The depth and the area of the lake",
+    "The amount of estrogen that a town uses per year",
+    "The number of minnows ten years after the study",
+    "The minnows of similar lakes without added estrogen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The team had such lakes, and counts from the years before. The minnows came back after the additions ended.",
+    "options": [
+     "They do not show what the minnows would have done without the estrogen.",
+     "That tells how likely such pollution is, not what it does.",
+     "A recovery supports the case, but a control is needed first.",
+     "Right: if minnows there did well in the same years, weather or disease in the region is not the cause."
+    ]
+   }
+  }
+ ]
+}

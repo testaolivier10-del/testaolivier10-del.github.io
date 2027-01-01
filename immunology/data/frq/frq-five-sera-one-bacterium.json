@@ -1,0 +1,188 @@
+{
+ "id": "frq-five-sera-one-bacterium",
+ "type": "problem",
+ "points": 9,
+ "title": "Five sera and one bacterium",
+ "units": [
+  "antibodies-complement"
+ ],
+ "topics": [
+  "complement-pathways",
+  "complement-functions",
+  "complement-control"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Which part of complement is needed?",
+  "invented": true,
+  "text": "A gram-negative bacterium is mixed for 30 minutes with serum that contains no antibody against it. MBL does not bind it. Four of the sera lack one protein. The serum without factor I comes from a person born without it.",
+  "table": {
+   "caption": "Complement on one kind of bacterium (invented data for practice)",
+   "cols": [
+    "Serum",
+    "C3 at the start (% of normal)",
+    "C3b per bacterium",
+    "C5a released (%)",
+    "Bacteria killed (%)"
+   ],
+   "rows": [
+    [
+     "complete",
+     "100",
+     "60,000",
+     "100",
+     "95"
+    ],
+    [
+     "no C4",
+     "99",
+     "59,000",
+     "98",
+     "94"
+    ],
+    [
+     "no factor B",
+     "101",
+     "800",
+     "2",
+     "1"
+    ],
+    [
+     "no C6",
+     "98",
+     "61,000",
+     "101",
+     "2"
+    ],
+    [
+     "no factor I",
+     "9",
+     "3,000",
+     "5",
+     "4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which complement pathway acts on this bacterium? Use two rows of the table.",
+   "rubric": [
+    {
+     "point": "The alternative pathway: without factor B hardly any C3b is fixed.",
+     "accept": [
+      "factor B is needed"
+     ]
+    },
+    {
+     "point": "The classical and lectin pathways are not needed: without C4 the result is nearly the same.",
+     "accept": [
+      "C4 is not needed"
+     ]
+    }
+   ],
+   "sample": "The alternative pathway. Without factor B the C3b falls from 60,000 to 800. Without C4, which the classical and lectin pathways need, it stays at 59,000."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "By what factor does the lack of factor B lower the C3b on each bacterium?",
+   "rubric": [
+    {
+     "point": "60,000/800 = 75 times.",
+     "accept": [
+      "75"
+     ]
+    }
+   ],
+   "sample": "60,000/800 = 75, so 75 times less.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fold",
+      "args": [
+       60000,
+       800
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 59200,
+       "why": "That is the difference. A factor is a ratio."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Without C6 the bacteria carry plenty of C3b but survive. Explain. Would these bacteria also survive in the body of the person?",
+   "rubric": [
+    {
+     "point": "C6 is part of the membrane attack complex, so no pore forms, although C3 and C5 are cut as usual.",
+     "accept": [
+      "the last stage is missing"
+     ]
+    },
+    {
+     "point": "Many would be killed in the body, because phagocytes take up bacteria coated with C3b (and C5a calls neutrophils).",
+     "accept": [
+      "opsonization still works; <i>Neisseria</i> is the main exception"
+     ]
+    }
+   ],
+   "sample": "C6 is needed to build the pore, so the bacteria are not burst. In the body phagocytes are present as well. They hold the C3b with complement receptors and eat the bacteria, and C5a brings in neutrophils. Only a few kinds, above all Neisseria, are a problem without the pore."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Factor I does not attack bacteria. Why does its absence protect this bacterium?",
+   "rubric": [
+    {
+     "point": "Without factor I, C3b is not cut, so the alternative pathway keeps running in the blood.",
+     "accept": [
+      "the brake on the C3 convertase is missing"
+     ]
+    },
+    {
+     "point": "This uses up C3: just 9% is left, so little C3b can be fixed.",
+     "accept": [
+      "C3 is consumed before the bacterium arrives"
+     ]
+    }
+   ],
+   "sample": "Factor I cuts C3b and so stops the loop of the alternative pathway. Without it the loop runs all the time in the blood and uses up C3. When the bacterium comes, 9% of the usual C3 is left, so little C3b, C5a and pore can be made."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "IgM that binds this bacterium is added to the serum without factor B. Predict what happens to the C3b, and explain how.",
+   "rubric": [
+    {
+     "point": "C3b rises above 800.",
+     "accept": [
+      "more C3b is fixed"
+     ]
+    },
+    {
+     "point": "Bound IgM holds C1q and starts the classical pathway, which builds its C3 convertase from C4 and C2 and does not need factor B.",
+     "accept": [
+      "the classical pathway takes over; it may stay below 60,000 without the alternative loop"
+     ]
+    }
+   ],
+   "sample": "The C3b rises. IgM on the surface holds C1q, C1 cuts C4 and C2, and they form a C3 convertase that needs no factor B. The amount may stay below 60,000, because the loop of the alternative pathway, which amplifies the start, is missing."
+  }
+ ]
+}

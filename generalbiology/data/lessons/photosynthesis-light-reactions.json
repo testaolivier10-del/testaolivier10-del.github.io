@@ -1,0 +1,71 @@
+{
+ "topic": "photosynthesis-light-reactions",
+ "hook": "Switch on a strong lamp over a planted fish tank and, within a few minutes, strings of silver bubbles rise from the leaves. Fish keepers call it pearling. The gas is mostly oxygen, and every atom of it was part of a water molecule a moment ago. The plant did not want the oxygen. It wanted the electrons.",
+ "prereq": [
+  {
+   "q": "Which part of the chloroplast holds the chlorophyll?",
+   "options": [
+    "The thylakoid membranes",
+    "The stroma",
+    "The outer envelope"
+   ],
+   "correct": 0,
+   "why": "All of the light reactions take place in and around these membranes.",
+   "review": "light-pigments"
+  },
+  {
+   "q": "What drives ATP synthase in a mitochondrion?",
+   "options": [
+    "H<sup>+</sup> flowing back across the membrane",
+    "Electrons flowing through it",
+    "Oxygen binding to it"
+   ],
+   "correct": 0,
+   "why": "Chloroplasts use the same idea, with light as the source of energy.",
+   "review": "electron-transport-chemiosmosis"
+  }
+ ],
+ "figure": {
+  "figure": "photosynthesis-light-reactions-membrane",
+  "caption": "From water to NADPH, with ATP on the side."
+ },
+ "chain": [
+  {
+   "cause": "Light excites an electron at photosystem II",
+   "effect": "the electron leaves, and water replaces it, releasing O<sub>2</sub>"
+  },
+  {
+   "cause": "The electron moves down the transport chain",
+   "effect": "H<sup>+</sup> is moved into the thylakoid"
+  },
+  {
+   "cause": "Light lifts the electron again at photosystem I",
+   "effect": "it is passed to NADP<sup>+</sup>, and NADPH forms"
+  },
+  {
+   "cause": "H<sup>+</sup> flows out through ATP synthase",
+   "effect": "ATP forms in the stroma"
+  }
+ ],
+ "ideas": [
+  "<b>In:</b> light, water, ADP, phosphate, NADP<sup>+</sup>. <b>Out:</b> O<sub>2</sub>, ATP, NADPH.",
+  "The O<sub>2</sub> comes from <b>water</b>, not from CO<sub>2</sub>.",
+  "Photosystem II comes first. The numbers follow the order of discovery.",
+  "<b>Cyclic flow:</b> photosystem I only. ATP, but no NADPH and no O<sub>2</sub>."
+ ],
+ "misconception": {
+  "wrong": "The oxygen that plants release comes from carbon dioxide.",
+  "right": "It comes from water. Photosystem II takes electrons from water, and O<sub>2</sub> is what is left over."
+ },
+ "check": [
+  "gbi-photosynthesis-light-reactions-1",
+  "gbi-photosynthesis-light-reactions-2",
+  "gbi-photosynthesis-light-reactions-3",
+  "gbi-photosynthesis-light-reactions-4",
+  "gbi-photosynthesis-light-reactions-7",
+  "gbi-photosynthesis-light-reactions-8",
+  "gbi-photosynthesis-light-reactions-9",
+  "gbi-photosynthesis-light-reactions-13"
+ ],
+ "summary": "In the thylakoids, light lifts electrons twice, at photosystem II and at photosystem I. The electrons come from water, which leaves O<sub>2</sub>, and end in NADPH. On the way they build an H<sup>+</sup> difference that ATP synthase uses to make ATP."
+}

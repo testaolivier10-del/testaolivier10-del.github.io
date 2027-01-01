@@ -1,0 +1,71 @@
+{
+ "topic": "interaction-effects",
+ "hook": "A cold spell kills some bees. Mites kill a few more. A beekeeper who knows both numbers adds them up, and is shocked by the winter: with cold and mites together, far more bees die than the sum. The two dangers do not simply add.",
+ "prereq": [
+  {
+   "q": "What is a main effect?",
+   "options": [
+    "The effect of one factor, averaged over the levels of the other",
+    "The largest effect in the study",
+    "The effect of both factors together"
+   ],
+   "correct": 0,
+   "why": "You read it from the marginal means.",
+   "review": "two-way-anova"
+  },
+  {
+   "q": "In a two-way ANOVA with two levels of each factor, how many cells are there?",
+   "options": [
+    "4",
+    "2",
+    "3"
+   ],
+   "correct": 0,
+   "why": "Each level of one factor meets each level of the other.",
+   "review": "two-way-anova"
+  }
+ ],
+ "figure": {
+  "figure": "interaction-bees",
+  "caption": "Without an interaction, the red line would end at the open circle."
+ },
+ "chain": [
+  {
+   "cause": "Cold raises deaths by 12 points without mites and by 36 with mites",
+   "effect": "\"the effect of cold\" is not one number"
+  },
+  {
+   "cause": "In a plot, the two lines have different slopes",
+   "effect": "lines that are far from parallel suggest an interaction"
+  },
+  {
+   "cause": "The difference between the two effects is 24 points",
+   "effect": "that is the size of the interaction, and the F-test asks if chance could explain it"
+  },
+  {
+   "cause": "The interaction is clear",
+   "effect": "report the effect of cold separately, with and without mites"
+  }
+ ],
+ "ideas": [
+  "Interaction = the effect of one factor depends on the level of the other.",
+  "Two by two: interaction = (effect of A with B) − (effect of A without B).",
+  "Clear interaction: report <b>simple effects</b>. Main effects are averages that may mislead.",
+  "It can depend on the scale: equal ratios are not equal differences."
+ ],
+ "misconception": {
+  "wrong": "An interaction means that the two factors are related to each other.",
+  "right": "The factors may be completely unrelated, as when lots assign both. An interaction is about how they <b>act on the response</b> together."
+ },
+ "check": [
+  "bst-interaction-effects-1",
+  "bst-interaction-effects-2",
+  "bst-interaction-effects-3",
+  "bst-interaction-effects-4",
+  "bst-interaction-effects-6",
+  "bst-interaction-effects-7",
+  "bst-interaction-effects-14",
+  "bst-interaction-effects-15"
+ ],
+ "summary": "Two factors interact when the effect of one depends on the other. In an interaction plot the lines are then not parallel. Measure the interaction with a difference of differences, test it with the two-way ANOVA, and if it is clear, describe the simple effects in place of the averages."
+}

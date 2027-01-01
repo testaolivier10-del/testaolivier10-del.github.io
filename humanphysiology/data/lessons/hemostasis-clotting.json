@@ -1,0 +1,76 @@
+{
+ "topic": "hemostasis-clotting",
+ "hook": "You cut a finger while slicing an onion. In a few minutes the bleeding stops, and yet the blood in the rest of your body stays liquid. Both halves of that sentence take work.",
+ "prereq": [
+  {
+   "q": "What does positive feedback do?",
+   "options": [
+    "It makes a change grow faster",
+    "It returns a variable to its set point",
+    "It keeps a variable steady"
+   ],
+   "correct": 0,
+   "why": "The response adds to the change that started it, until something ends the loop.",
+   "review": "feedback-loops"
+  },
+  {
+   "q": "What does an enzyme do?",
+   "options": [
+    "It speeds up a reaction and can be used again",
+    "It is used up in one reaction",
+    "It supplies the energy of a reaction"
+   ],
+   "correct": 0,
+   "why": "One enzyme molecule can work on many targets, one after another.",
+   "review": "protein-binding-enzymes"
+  }
+ ],
+ "figure": {
+  "figure": "hemostasis-clotting-stages",
+  "caption": "Platelets are quick. Fibrin makes the plug last."
+ },
+ "chain": [
+  {
+   "cause": "A vessel is cut",
+   "effect": "its muscle tightens, and collagen and tissue factor touch the blood"
+  },
+  {
+   "cause": "Von Willebrand factor ties platelets to collagen",
+   "effect": "they change shape, release signals and gather more platelets"
+  },
+  {
+   "cause": "Tissue factor starts the chain of clotting factors",
+   "effect": "a little thrombin forms and speeds up its own production"
+  },
+  {
+   "cause": "Thrombin cuts fibrinogen",
+   "effect": "fibrin threads hold the plug together"
+  },
+  {
+   "cause": "The wall heals",
+   "effect": "plasmin takes the clot apart"
+  }
+ ],
+ "ideas": [
+  "Three steps: the vessel narrows, platelets plug, fibrin holds.",
+  "<b>Thrombin</b> is the center: it makes fibrin, activates platelets and feeds back on the chain.",
+  "<b>PT</b> tests factor VII and the shared path. <b>aPTT</b> tests XII, XI, IX, VIII and the shared path.",
+  "The liver needs <b>vitamin K</b> to finish factors II, VII, IX and X.",
+  "Brakes: antithrombin, protein C, and the healthy lining. Clean up: <b>plasmin</b>."
+ ],
+ "misconception": {
+  "wrong": "People with hemophilia bleed faster than others from a cut.",
+  "right": "They bleed for longer, not faster. The platelet plug forms, but it is not made firm, so bleeding starts again, often deep inside a joint."
+ },
+ "check": [
+  "hph-hemostasis-clotting-1",
+  "hph-hemostasis-clotting-2",
+  "hph-hemostasis-clotting-3",
+  "hph-hemostasis-clotting-5",
+  "hph-hemostasis-clotting-7",
+  "hph-hemostasis-clotting-8",
+  "hph-hemostasis-clotting-11",
+  "hph-hemostasis-clotting-17"
+ ],
+ "summary": "Hemostasis stops bleeding in three steps: the vessel narrows, platelets form a plug, and fibrin makes it firm. A chain of factors, started by tissue factor, leads to thrombin, which makes fibrin and speeds up its own production. Antithrombin and the healthy lining keep the clot local, and plasmin removes it."
+}

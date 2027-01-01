@@ -1,0 +1,279 @@
+{
+ "id": "frq-metabolism-sealed-suit",
+ "type": "problem",
+ "points": 10,
+ "title": "Working in a sealed suit",
+ "units": [
+  "metabolism-temperature"
+ ],
+ "topics": [
+  "metabolic-rate",
+  "temperature-regulation"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Heat in a suit",
+  "invented": true,
+  "text": "An invented worker of 80 kg cleans a tank in a sealed protective suit. The air in the room is at 24 °C. The same task was also done in light clothes on another day. Of the energy used, 10% leaves the body as work on the surroundings. Take 20 kJ for each liter of oxygen and 3.5 kJ to warm 1 kg of the body by 1 °C.",
+  "table": {
+   "caption": "The same task with and without the suit (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Light clothes",
+    "Sealed suit"
+   ],
+   "rows": [
+    [
+     "Oxygen used (L/min)",
+     "1.50",
+     "1.50"
+    ],
+    [
+     "Dry heat loss (W)",
+     "170",
+     "90"
+    ],
+    [
+     "Heat lost by evaporation (W)",
+     "280",
+     "110"
+    ],
+    [
+     "Sweat produced (L/h)",
+     "0.5",
+     "1.3"
+    ],
+    [
+     "Core temperature at the start (°C)",
+     "37.2",
+     "37.2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find how much heat the body makes, in watts.",
+   "rubric": [
+    {
+     "point": "Energy used: 1.50 × 20 = 30 kJ/min = 500 W.",
+     "accept": [
+      "30,000 J in 60 s"
+     ]
+    },
+    {
+     "point": "90% of it is heat: 450 W.",
+     "accept": [
+      "450 W"
+     ]
+    }
+   ],
+   "sample": "1.50 L/min × 20 kJ/L = 30 kJ/min. 30,000 J/60 s = 500 W. Of this, 10% leaves as work, so 450 W is heat.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.9,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1.5,
+           20000
+          ]
+         },
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "tol": 4,
+     "mistakes": [
+      {
+       "value": 500,
+       "why": "That is all of the energy. Take off the 10% that leaves as work."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Show that the core temperature holds steady in light clothes, and find how much heat is stored each second in the suit.",
+   "rubric": [
+    {
+     "point": "Light clothes: 170 + 280 = 450 W lost, equal to the heat made.",
+     "accept": [
+      "gain equals loss"
+     ]
+    },
+    {
+     "point": "Suit: 450 − 90 − 110 = 250 W stored.",
+     "accept": [
+      "250 J each second"
+     ]
+    }
+   ],
+   "sample": "In light clothes the losses are 170 + 280 = 450 W, the same as the heat made. Nothing is stored. In the suit the losses are 90 + 110 = 200 W, so 250 W stays in the body.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       450,
+       {
+        "fn": "add",
+        "args": [
+         90,
+         110
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "tol": 2,
+     "mistakes": [
+      {
+       "value": 200,
+       "why": "That is the loss. Subtract it from the 450 W that is made."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How many minutes does it take in the suit until the core reaches 38.6 °C?",
+   "rubric": [
+    {
+     "point": "Heat needed: 80 × 3.5 × 1.4 = 392 kJ.",
+     "accept": [
+      "392 kJ"
+     ]
+    },
+    {
+     "point": "392,000 J/250 W = 1570 s, about 26 minutes.",
+     "accept": [
+      "26 min"
+     ]
+    }
+   ],
+   "sample": "The rise is 38.6 − 37.2 = 1.4 °C. That takes 80 × 3.5 × 1.4 = 392 kJ. At 250 J/s this is 1570 s, or 26 minutes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           80,
+           3500,
+           {
+            "fn": "sub",
+            "args": [
+             38.6,
+             37.2
+            ]
+           }
+          ]
+         },
+         250
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "unit": "min",
+     "tol": 0.7,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             80,
+             3500
+            ]
+           },
+           250
+          ]
+         },
+         60
+        ]
+       },
+       "why": "That is the time for 1 °C. The core has to climb 1.4 °C."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the suit the worker sweats more but loses less heat by evaporation. Explain both.",
+   "rubric": [
+    {
+     "point": "The core is warmer, so the preoptic area drives the sweat glands harder.",
+     "accept": [
+      "a larger error signal gives more sweat"
+     ]
+    },
+    {
+     "point": "The air inside the suit fills with water vapor, so sweat drips and does not evaporate.",
+     "accept": [
+      "no water vapor gradient"
+     ]
+    }
+   ],
+   "sample": "The core climbs above the set point, so the preoptic area turns up the sympathetic drive to the sweat glands. But the suit traps the vapor. The air at the skin is soon saturated, and the water has no gradient to follow. It runs off as liquid and takes almost no heat with it."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A coworker suggests a drug that blocks prostaglandin production, since it \"brings a temperature down\". Explain why it would not help.",
+   "rubric": [
+    {
+     "point": "Overheating is not a fever: the set point is still 37 °C and prostaglandin has not raised it.",
+     "accept": [
+      "the set point is normal"
+     ]
+    },
+    {
+     "point": "The worker stores heat because it cannot leave. The heat has to be able to get out, or less must be made.",
+     "accept": [
+      "cooling or rest is what changes the balance"
+     ]
+    }
+   ],
+   "sample": "Such a drug lowers a set point that prostaglandin has raised, as in an infection. Here the set point is where it always is, and all cooling responses are already on. The trouble is that heat cannot leave the suit. Only taking off the suit, cooling it or resting changes the balance."
+  }
+ ]
+}

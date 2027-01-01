@@ -1,0 +1,211 @@
+{
+ "id": "frq-recorders-in-a-marsh",
+ "type": "problem",
+ "points": 10,
+ "title": "Sound recorders in a marsh",
+ "units": [
+  "distributions"
+ ],
+ "topics": [
+  "binomial-probabilities",
+  "geometric-hypergeometric",
+  "random-variable-mean-variance"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "Listening for a rare bird",
+  "text": "A biologist listens for a rare marsh bird with sound recorders. She leaves 5 recorders at each site and comes back after a month. Her model says that each recorder is still running with probability 0.6, independently of the others.",
+  "table": {
+   "caption": "The survey (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Recorders at each site",
+     "5"
+    ],
+    [
+     "Chance that a recorder is still running after a month",
+     "0.6"
+    ],
+    [
+     "Cost of a visit to a site",
+     "40 dollars"
+    ],
+    [
+     "Cost to repair one stopped recorder",
+     "25 dollars"
+    ],
+    [
+     "Batteries in her box",
+     "14, of which 4 are weak"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is the probability that exactly 3 of the 5 recorders at a site are still running?",
+   "rubric": [
+    {
+     "point": "Use C(5, 3) = 10 ways, times $0.6^3 \\times 0.4^2$.",
+     "accept": [
+      "10 × 0.216 × 0.16"
+     ]
+    },
+    {
+     "point": "The probability is 0.346.",
+     "accept": [
+      "0.35",
+      "0.3456"
+     ]
+    }
+   ],
+   "sample": "There are 10 ways to choose the 3 that run. The probability is $10 \\times 0.6^3 \\times 0.4^2 = 0.346$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "binomial",
+      "args": [
+       5,
+       3,
+       0.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           0.6,
+           3
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           0.4,
+           2
+          ]
+         }
+        ]
+       },
+       "why": "That is the chance of one particular set of 3. Multiply by the number of ways."
+      },
+      {
+       "from": {
+        "fn": "binomial",
+        "args": [
+         5,
+         2,
+         0.6
+        ]
+       },
+       "why": "That is the chance that exactly 2 run."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "She wants a chance of at least 99% that one or more recorders at a site are still running. What is the smallest number of recorders that is enough? Show that one fewer is not.",
+   "rubric": [
+    {
+     "point": "The chance that all <i>n</i> stop is $0.4^n$, and it must be at most 0.01.",
+     "accept": [
+      "1 − 0.4^n is at least 0.99"
+     ]
+    },
+    {
+     "point": "$0.4^5$ = 0.0102 is just too large and $0.4^6$ = 0.0041 is small enough, so 6 recorders.",
+     "accept": [
+      "6",
+      "5 recorders give 98.98%, 6 give 99.6%"
+     ]
+    }
+   ],
+   "sample": "All <i>n</i> recorders stop with probability $0.4^n$. With 5 recorders this is 0.0102, so the chance that at least one runs is 98.98%, just short of 99%. With 6 it is 0.0041, which gives 99.6%. She needs 6."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "She takes 3 batteries at random from her box, all at once. What is the probability that none of them is weak? Why would a binomial calculation be wrong here?",
+   "rubric": [
+    {
+     "point": "$\\frac{C(10, 3)}{C(14, 3)} = \\frac{120}{364}$ = 0.330.",
+     "accept": [
+      "(10/14)(9/13)(8/12)",
+      "0.33"
+     ]
+    },
+    {
+     "point": "No battery is put back, and 3 of 14 is more than 10% of the box, so the chance changes from one draw to the next.",
+     "accept": [
+      "the draws are not independent"
+     ]
+    }
+   ],
+   "sample": "All 3 must come from the 10 good batteries: $\\frac{C(10, 3)}{C(14, 3)} = \\frac{120}{364} = 0.330$. A binomial calculation needs the same chance for each draw. Here each battery taken changes what is left in a small box."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A visit to a site has a fixed cost of 40 dollars, plus 25 dollars for each of the 5 recorders that has stopped. Find the mean and the standard deviation of the cost of one visit.",
+   "rubric": [
+    {
+     "point": "On average 5 × 0.4 = 2 recorders stop, so the mean cost is 40 + 25 × 2 = 90 dollars.",
+     "accept": [
+      "90"
+     ]
+    },
+    {
+     "point": "The standard deviation of the number that stop is √(5 × 0.4 × 0.6) = 1.095, so that of the cost is 25 × 1.095 = 27.4 dollars. The fixed 40 dollars add nothing to it.",
+     "accept": [
+      "27",
+      "27.4"
+     ]
+    }
+   ],
+   "sample": "The number of recorders that stop has mean 5 × 0.4 = 2 and standard deviation √1.2 = 1.095. The mean cost is 40 + 25 × 2 = 90 dollars. The standard deviation is 25 × 1.095 = 27.4 dollars, because a fixed cost shifts all costs by the same amount and does not spread them."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "She visits 20 sites. At 3 of them all 5 recorders have stopped, and at each of the 3 the whole site was flooded. Compare this with what the model predicts. Which assumption has failed, and what does that mean for your answer to part b?",
+   "rubric": [
+    {
+     "point": "The model gives $20 \\times 0.4^5$ = 0.2 such sites, so 3 is far more than expected.",
+     "accept": [
+      "the chance is only about 1% for each site"
+     ]
+    },
+    {
+     "point": "The recorders at one site are not independent, since one flood stops them all. So 6 recorders at a site would give less than 99%.",
+     "accept": [
+      "adding recorders at the same spot helps little",
+      "hang them at different heights or places"
+     ]
+    }
+   ],
+   "sample": "The model gives each site a chance of $0.4^5 = 0.0102$, so we expect about 0.2 such sites in 20. Three is far more. Recorders at one site are not independent, because one flood stops them all. So the 99% in part b is too hopeful. It would help more to hang some recorders higher than to add a sixth one at the same height."
+  }
+ ]
+}

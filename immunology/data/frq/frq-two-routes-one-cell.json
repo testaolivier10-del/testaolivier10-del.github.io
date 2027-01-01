@@ -1,0 +1,151 @@
+{
+ "id": "frq-two-routes-one-cell",
+ "type": "problem",
+ "points": 8,
+ "title": "Two routes in one dendritic cell",
+ "units": [
+  "mhc-antigen-presentation"
+ ],
+ "topics": [
+  "class-i-presentation",
+  "class-ii-presentation",
+  "dendritic-cells-cross-presentation"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Blocking one step at a time",
+  "invented": true,
+  "text": "Dendritic cells are given a protein in one of two ways. In way 1 the cells make the protein themselves from an added gene. In way 2 they swallow dead cells that contain it. CD4 and CD8 T cells that recognize peptides of the protein are added, and their responses are measured.",
+  "table": {
+   "caption": "T cell responses, as a percentage of the response without a change (invented data for practice)",
+   "cols": [
+    "Change to the dendritic cells",
+    "Way 1, CD8",
+    "Way 2, CD8",
+    "Way 2, CD4"
+   ],
+   "rows": [
+    [
+     "None",
+     "100",
+     "100",
+     "100"
+    ],
+    [
+     "TAP missing",
+     "8",
+     "13",
+     "97"
+    ],
+    [
+     "Change X",
+     "95",
+     "90",
+     "6"
+    ],
+    [
+     "Beta-2 microglobulin missing",
+     "1",
+     "2",
+     "99"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the process that lets dendritic cells stimulate CD8 T cells in way 2, and say why it is unusual.",
+   "rubric": [
+    {
+     "point": "Cross-presentation.",
+     "accept": [
+      "cross-priming"
+     ]
+    },
+    {
+     "point": "Protein from outside is shown on class I, although swallowed proteins usually go to class II.",
+     "accept": [
+      "the source is outside but the molecule is class I"
+     ]
+    }
+   ],
+   "sample": "It is cross-presentation. Proteins that a cell has swallowed usually end up on class II. Here their peptides are shown on class I, where CD8 T cells can read them."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Do the swallowed proteins reach class I mainly by the cytosolic or by the vacuolar route? Use a number.",
+   "rubric": [
+    {
+     "point": "The cytosolic route.",
+     "accept": [
+      "through the cytosol, proteasome and TAP"
+     ]
+    },
+    {
+     "point": "Without TAP the response falls to 13%, and the vacuolar route does not need TAP.",
+     "accept": [
+      "TAP is needed"
+     ]
+    }
+   ],
+   "sample": "The cytosolic route. Without TAP the CD8 response in way 2 drops to 13%. TAP is needed for peptides that were cut in the cytosol. The vacuolar route loads class I in the endosome and would hardly change."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Suggest one protein that could be missing in change X, and explain how its loss fits all three columns.",
+   "rubric": [
+    {
+     "point": "A protein of the class II pathway: HLA-DM (H-2M in mice), the invariant chain, a class II chain or CIITA.",
+     "accept": [
+      "cathepsins, if the answer explains that cutting for class II fails"
+     ]
+    },
+    {
+     "point": "The CD4 response falls to 6%, while both CD8 responses, which use class I, stay near 100%.",
+     "accept": [
+      "class II is affected and class I is not"
+     ]
+    }
+   ],
+   "sample": "HLA-DM could be missing. Class II would then keep CLIP in its groove, so CD4 T cells see little of the protein: 6%. The class I pathway does not use HLA-DM, so both CD8 responses stay high, at 95% and 90%."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Why does the loss of beta-2 microglobulin leave the CD4 response at 99%?",
+   "rubric": [
+    {
+     "point": "Class II is made of an alpha and a beta chain and does not contain beta-2 microglobulin.",
+     "accept": [
+      "it is a part of class I"
+     ]
+    }
+   ],
+   "sample": "Beta-2 microglobulin is part of class I. Class II has an alpha and a beta chain, so CD4 T cells still see their peptide."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The dead cells in way 2 are given without any danger signal. Predict one result in a living animal.",
+   "rubric": [
+    {
+     "point": "The dendritic cells stay immature, so few reach the lymph node and the T cell response is weak.",
+     "accept": [
+      "T cells may be calmed instead of activated",
+      "less CCR7"
+     ]
+    }
+   ],
+   "sample": "Without a danger signal few dendritic cells mature. They show less, make little CCR7 and seldom reach the lymph node, so the T cell response would be weak or T cells might even be calmed."
+  }
+ ]
+}

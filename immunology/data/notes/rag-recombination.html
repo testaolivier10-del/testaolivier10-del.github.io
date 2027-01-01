@@ -1,0 +1,62 @@
+<p>Most cells treat a broken chromosome as an emergency. A developing lymphocyte breaks its own, on purpose, at a few chosen places. The reward is a new antigen receptor. The risk is a cancer, if the wrong ends are joined. So the cutting is tightly controlled.</p>
+<p>The whole process is called <b>V(D)J recombination</b>. The D is in brackets because only some loci have D segments.</p>
+
+<h2>Signals beside the segments</h2>
+<p>Every V, D and J segment has a short sequence next to it called a <b>recombination signal sequence</b> (RSS). It has three parts.</p>
+<ul>
+<li>A block of 7 bases (the heptamer), right against the segment.</li>
+<li>A spacer. Its length is either 12 or 23 base pairs. Its sequence matters little.</li>
+<li>A block of 9 bases (the nonamer).</li>
+</ul>
+<p>One turn of the DNA helix is about 10.5 base pairs. So the two blocks lie about one turn apart in a 12 signal and about two turns apart in a 23 signal. The enzyme feels the difference.</p>
+
+<h2>The 12/23 rule</h2>
+<p>The <b>RAG recombinase</b> is built from the proteins RAG1 and RAG2, and only developing lymphocytes make it. It works on two signals at once, and it accepts one of each length. This is the <b>12/23 rule</b>.</p>
+<table class="compare">
+<thead><tr><th>Locus</th><th>Signal at V</th><th>Signals at D</th><th>Signal at J</th></tr></thead>
+<tbody>
+<tr><th>Heavy chain</th><td>23</td><td>12 on both sides</td><td>23</td></tr>
+<tr><th>Kappa</th><td>12</td><td>no D</td><td>23</td></tr>
+<tr><th>Lambda</th><td>23</td><td>no D</td><td>12</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: why does a heavy chain always get a D?</b></p>
+<p><b>1. Try V to J.</b> The heavy chain V has a 23 signal, and so does J. Two long spacers: not allowed.</p>
+<p><b>2. Try D to J.</b> D has a 12 signal on its J side. J has a 23. Allowed.</p>
+<p><b>3. Try V to DJ.</b> The D still has its other 12 signal, on the V side. V has a 23. Allowed.</p>
+<p><b>4. Conclude.</b> The only legal route from V to J runs through D. The same table shows why kappa can join V to J directly: 12 with 23.</p>
+</div>
+
+<h2>Cut, open, seal</h2>
+<figure id="fig-steps" data-fig="rag-recombination-steps"><figcaption>The segments stay in the chromosome. The signals leave on a circle.</figcaption></figure>
+<ol>
+<li><b>Pair.</b> RAG binds a 12 signal and a 23 signal, and the DNA between them loops out.</li>
+<li><b>Cut.</b> RAG nicks one strand exactly between the segment and its block of 7. The free end then attacks the other strand. The result is a break with two kinds of ends. The <b>coding ends</b>, on the segments, are closed hairpins. The <b>signal ends</b> are blunt.</li>
+<li><b>Open.</b> The protein Artemis opens the hairpins, often a little off center. Enzymes may trim bases or add some.</li>
+<li><b>Seal.</b> DNA ligase IV and its partners join the coding ends into a <b>coding joint</b>. The signal ends are joined exactly, block of 7 to block of 7, into a <b>signal joint</b>.</li>
+</ol>
+<p>Steps 3 and 4 use <b>nonhomologous end joining</b>, the pathway that every cell uses to mend broken DNA when no matching copy is at hand. The protein Ku, which grips broken ends, also belongs to it.</p>
+<p>If the two segments point the same way, the DNA between them leaves as a circle. If they point in opposite ways, as with some kappa V segments, the DNA between them is flipped and stays.</p>
+
+<h2>When a step is missing</h2>
+<p>Without RAG no receptor gene can be built, so neither B cells nor T cells develop. Natural killer cells do not use rearranged receptors, and they are present. Children with this condition have a form of severe combined immunodeficiency (SCID).</p>
+<p>Without Artemis or ligase IV, RAG still cuts, but the ends are not joined. B and T cells are missing again. This time other tissues suffer too, because their DNA breaks are repaired poorly. Such patients are very sensitive to X-rays.</p>
+
+<h2>Reading the circles</h2>
+<p>A circle has no way to be copied. When its cell divides, one daughter gets it and the other does not. So circles become rarer with each division, while the joined gene, which is part of a chromosome, is copied every time.</p>
+<div class="worked">
+<p><b>Worked problem: how often have these cells divided?</b> A sample of T cells has 1 circle for every 32 cells. Suppose that each founding cell had one circle and that no cell died. How many divisions have there been?</p>
+<p><b>1. One division</b> gives 2 cells for each circle. Two divisions give 4.</p>
+<p><b>2. After <i>n</i> divisions</b> there are 2<sup><i>n</i></sup> cells for each circle.</p>
+<p><b>3. Solve.</b> 2<sup><i>n</i></sup> = 32, so <i>n</i> = 5.</p>
+</div>
+<p>Newborn screening uses this idea. T cell circles (called TRECs) are counted in a dried blood spot. Hardly any circles means hardly any new T cells, so SCID can be found and treated before the first serious infection. By the end of 2018 all 50 US states had added the test.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the joints.</b> Coding joint: segments, ragged, kept. Signal joint: signals, exact, usually lost.</li>
+<li><b>Reading 12/23 as "12 or 23".</b> It means one of each.</li>
+<li><b>Thinking RAG is a repair enzyme.</b> It makes the breaks.</li>
+<li><b>Confusing this with crossing over in meiosis.</b> That needs long matching sequences and happens in germ cells. This happens in lymphocytes, at short signals.</li>
+</ul>

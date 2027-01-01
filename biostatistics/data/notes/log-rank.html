@@ -1,0 +1,66 @@
+<p>Twelve people with migraine are randomly assigned to a new or an old drug, six to each. The event is the next attack. These are the weeks until then, with + for censored (invented data):</p>
+<ul>
+<li>New drug: 6, 9+, 13, 16, 20+, 20+</li>
+<li>Old drug: 3, 5, 8, 8+, 11, 14</li>
+</ul>
+<figure id="fig-migraine" data-fig="log-rank-migraine"><figcaption>The curve of the new drug lies above the other one the whole time. Could that be luck?</figcaption></figure>
+<p>A <i>t</i>-test on the times fails, because some times are censored. Comparing the two curves at one week wastes the rest, and tempts you to pick the week that looks best. You need a test for whole curves.</p>
+
+<h2>The idea: share out each event</h2>
+<p>The <b>log-rank test</b> has this null hypothesis: the two groups have the same survival function. In other words, at any moment everyone still at risk has the same chance of an event, whatever the group.</p>
+<p>So stop at each event time and ask: given who is at risk now, how many of these events should fall in group 1? If group 1 has 6 of the 10 people at risk, it should get 6/10 of the events. In general,</p>
+<p>$$E_1 = d \times \frac{n_1}{n_1 + n_2}$$</p>
+<p>where <i>d</i> is the number of events at that time in both groups together. Add this up over all event times, and you have the <b>expected number of events</b> of the group.</p>
+<div class="worked">
+<p><b>Worked problem: expected attacks.</b></p>
+<table>
+<thead><tr><th>Week</th><th>New: attacks / at risk</th><th>Old: attacks / at risk</th><th>Expected with the new drug</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>0 / 6</td><td>1 / 6</td><td>6/12 = 0.500</td></tr>
+<tr><td>5</td><td>0 / 6</td><td>1 / 5</td><td>6/11 = 0.545</td></tr>
+<tr><td>6</td><td>1 / 6</td><td>0 / 4</td><td>6/10 = 0.600</td></tr>
+<tr><td>8</td><td>0 / 5</td><td>1 / 4</td><td>5/9 = 0.556</td></tr>
+<tr><td>11</td><td>0 / 4</td><td>1 / 2</td><td>4/6 = 0.667</td></tr>
+<tr><td>13</td><td>1 / 4</td><td>0 / 1</td><td>4/5 = 0.800</td></tr>
+<tr><td>14</td><td>0 / 3</td><td>1 / 1</td><td>3/4 = 0.750</td></tr>
+<tr><td>16</td><td>1 / 3</td><td>0 / 0</td><td>3/3 = 1.000</td></tr>
+</tbody>
+</table>
+<p><b>1. Numbers at risk.</b> At week 11 the new group has 4 people: one had an attack at week 6, and one was censored at week 9.</p>
+<p><b>2. Totals, new drug.</b> Observed 3, expected 5.42.</p>
+<p><b>3. Totals, old drug.</b> Observed 5. Expected $8 - 5.42 = 2.58$, since all expected values add up to all 8 attacks.</p>
+</div>
+
+<h2>From the gap to a p-value</h2>
+<p>The gap $O_1 - E_1$ is judged against its variance <i>V</i>:</p>
+<p>$$\chi^2 = \frac{(O_1 - E_1)^2}{V}$$</p>
+<p>At each event time the variance gets the term $\frac{d \, n_1 n_2 (n - d)}{n^2 (n - 1)}$, where $n = n_1 + n_2$. For a single event this is just $\frac{n_1 n_2}{n^2}$. Software does this part. If you know the Mantel-Haenszel test, you will recognize it: each event time is a stratum with its own two-by-two table. With <i>k</i> groups there are $k - 1$ degrees of freedom.</p>
+<div class="worked">
+<p><b>Worked problem: the decision.</b> For the migraine data, $V = 1.55$. Test at α = 0.05.</p>
+<p><b>1. Statistic.</b> $\frac{(3 - 5.42)^2}{1.55} = \frac{5.86}{1.55} = 3.8$ (3.76 without rounding).</p>
+<p><b>2. Decision.</b> With 1 degree of freedom the critical value is 3.841, and p = 0.053. Fail to reject, by a hair.</p>
+<p><b>3. Conclusion.</b> People on the new drug had fewer attacks than expected, 3 against 5.4. The evidence falls just short of the 5% level. Twelve patients with 8 attacks are few, so this is no proof that the drugs are equal.</p>
+</div>
+<p>Some books teach a shortcut, $\sum \frac{(O - E)^2}{E}$ over the groups. Here it gives $\frac{2.42^2}{5.42} + \frac{2.42^2}{2.58} = 3.35$. It is always a little too small, so it errs on the side of caution. Both are chi-square with $k - 1$ degrees of freedom. Use the version of your class, and say which.</p>
+
+<h2>What the test sees, and what it misses</h2>
+<table class="compare">
+<thead><tr><th>Pattern of the curves</th><th>What the log-rank test does</th></tr></thead>
+<tbody>
+<tr><th>One group has the higher risk throughout, by about the same factor</th><td>works at its best</td></tr>
+<tr><th>The curves part early and then run side by side</th><td>loses some power. A <b>weighted log-rank test</b>, such as the Gehan or Breslow test, gives early events more weight.</td></tr>
+<tr><th>The curves cross</th><td>early and late gaps cancel, so p can be large although the groups differ</td></tr>
+</tbody>
+</table>
+<p>For <b>crossing curves</b>, one p-value cannot tell the story. Describe the early and the late part. Choose the test before you see the curves, not after.</p>
+<p>The test gives no size of the difference. Report the medians, the estimates at a fixed time with intervals, or the ratio that the next topic introduces. It also adjusts for nothing. In a randomized trial that is fine. In an observational study, the groups may differ in age or in how ill they are.</p>
+<p>The conditions are those of Kaplan-Meier: censoring that is not linked to the outlook, a clear start and event, and independent units. The chi-square distribution also needs a fair number of events. With as few as here, a permutation test is safer.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Splitting the events evenly.</b> Split them by the numbers at risk, which change over time.</li>
+<li><b>Skipping event times at which a group has no event.</b> Its expected number still counts.</li>
+<li><b>Keeping censored people at risk.</b></li>
+<li><b>Reading "p above 0.05" as "same survival".</b> Look at the number of events, not the number of patients.</li>
+<li><b>Testing at the week with the widest gap.</b></li>
+</ul>

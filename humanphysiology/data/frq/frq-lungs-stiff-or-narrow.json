@@ -1,0 +1,243 @@
+{
+ "id": "frq-lungs-stiff-or-narrow",
+ "type": "problem",
+ "points": 10,
+ "title": "Two people short of breath: stiff lungs or narrow airways?",
+ "units": [
+  "breathing-mechanics"
+ ],
+ "topics": [
+  "spirometry-airway-resistance",
+  "lung-compliance-surfactant",
+  "ventilation-pressures"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Lung tests in two adults",
+  "invented": true,
+  "text": "Two invented adults of the same age, sex and height get short of breath on stairs. Functional residual capacity was found by breathing from a bag with 4.0 L of gas and 10.0% helium until the helium was mixed. For the last rows, each person breathed in slowly and held the breath with no air moving.",
+  "table": {
+   "caption": "Tests in two adults (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Vera",
+    "Wes"
+   ],
+   "rows": [
+    [
+     "FEV<sub>1</sub> (L)",
+     "1.8",
+     "1.3"
+    ],
+    [
+     "FVC (L)",
+     "2.1",
+     "3.1"
+    ],
+    [
+     "Helium after mixing (%)",
+     "7.2",
+     "5.0"
+    ],
+    [
+     "Volume added by the slow breath (mL)",
+     "450",
+     "660"
+    ],
+    [
+     "Transpulmonary pressure before and after (cmH<sub>2</sub>O)",
+     "7.0 to 13.0",
+     "3.0 to 5.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find FEV<sub>1</sub>/FVC for both. Who has an obstructive pattern?",
+   "rubric": [
+    {
+     "point": "Vera: 1.8/2.1 = 86%. Wes: 1.3/3.1 = 42%.",
+     "accept": [
+      "86% and 42%"
+     ]
+    },
+    {
+     "point": "Wes, because the ratio is far below about 70%.",
+     "accept": [
+      "Wes"
+     ]
+    }
+   ],
+   "sample": "Vera: 1.8/2.1 = 0.86, or 86%. Wes: 1.3/3.1 = 0.42, or 42%. Wes has the obstructive pattern: the air leaves slowly. The ratio of Vera is not low, so narrow airways are not the reason for the low FEV<sub>1</sub>.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1.3,
+       3.1
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.7,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1.8,
+         2.1
+        ]
+       },
+       "why": "That is the ratio of Vera. Use 1.3 and 3.1 for Wes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the functional residual capacity of both from the helium.",
+   "rubric": [
+    {
+     "point": "The amount of helium is conserved: 4.0 × 10.0 = final percent × (4.0 + FRC).",
+     "accept": [
+      "the helium is only spread out, not lost"
+     ]
+    },
+    {
+     "point": "Vera: 40/7.2 − 4.0 = 1.6 L.",
+     "accept": [
+      "1.6 L",
+      "1.56"
+     ]
+    },
+    {
+     "point": "Wes: 40/5.0 − 4.0 = 4.0 L.",
+     "accept": [
+      "4.0 L"
+     ]
+    }
+   ],
+   "sample": "The helium is all still there: 4.0 × 10.0 = final percent × (4.0 + FRC). Vera: 40/7.2 = 5.56 L in all, minus the 4.0 L of the bag gives 1.6 L. Wes: 40/5.0 = 8.0 L, minus 4.0 gives 4.0 L.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         40,
+         7.2
+        ]
+       },
+       4
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         40,
+         7.2
+        ]
+       },
+       "why": "That is the lungs and the bag together. Subtract the 4.0 L of the bag."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the lung compliance of both and use it to explain why their functional residual capacities differ.",
+   "rubric": [
+    {
+     "point": "Vera: 450/6.0 = 75 mL/cmH<sub>2</sub>O. Wes: 660/2.0 = 330 mL/cmH<sub>2</sub>O.",
+     "accept": [
+      "75 and 330"
+     ]
+    },
+    {
+     "point": "The resting volume is where the inward pull of the lung equals the outward pull of the chest wall.",
+     "accept": [
+      "balance of two springs"
+     ]
+    },
+    {
+     "point": "The stiff lungs of Vera pull harder, so the balance is at a small volume. The lungs of Wes pull weakly, so it is at a large one.",
+     "accept": [
+      "high recoil gives a low FRC, low recoil a high FRC"
+     ]
+    }
+   ],
+   "sample": "Vera: 450/(13.0 − 7.0) = 75 mL/cmH<sub>2</sub>O, stiff. Wes: 660/(5.0 − 3.0) = 330, floppy. With the muscles relaxed, the volume settles where lung recoil equals the outward pull of the chest wall. The lungs of Vera recoil strongly, so the balance lies at a small volume, 1.6 L. The lungs of Wes recoil weakly, so the chest wall pulls them out to 4.0 L.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "compliance",
+      "args": [
+       450,
+       6
+      ]
+     },
+     "prob": false,
+     "unit": "mL/cmH2O",
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         450,
+         13
+        ]
+       },
+       "why": "Divide by the change in pressure, 13.0 − 7.0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Wes blows out with more and more force, but the flow in the middle of the breath does not rise. Explain why.",
+   "rubric": [
+    {
+     "point": "Extra effort raises the pleural pressure, which presses on the airways as well as on the alveoli.",
+     "accept": [
+      "the push acts on both"
+     ]
+    },
+    {
+     "point": "With little recoil, the pressure inside the airway soon drops below the pressure around it, and the airway is squeezed.",
+     "accept": [
+      "dynamic airway compression",
+      "airways collapse early because recoil is low"
+     ]
+    }
+   ],
+   "sample": "Pushing harder raises the pleural pressure around the alveoli and also around the airways. Alveolar pressure is higher than pleural pressure only by the recoil, and Wes has little. As air moves toward the mouth, its pressure soon falls below the pressure outside, and the airway is squeezed. More effort squeezes it more, so the flow does not rise."
+  }
+ ]
+}

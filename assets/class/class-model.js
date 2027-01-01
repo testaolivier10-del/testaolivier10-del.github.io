@@ -64,9 +64,14 @@
     cellbiology: { dir: 'cellbiology', name: 'Cell and Molecular Biology', cur: 'cellbiology/assets/cel-curriculum.js', g: 'CelCurriculum', ap: false, unitWord: 'Chapter' },
     generalchemistry: { dir: 'generalchemistry', name: 'General Chemistry', cur: 'generalchemistry/assets/gch-curriculum.js', g: 'GchCurriculum', ap: false, unitWord: 'Chapter' },
     collegephysics: { dir: 'collegephysics', name: 'College Physics', cur: 'collegephysics/assets/cph-curriculum.js', g: 'CphCurriculum', ap: false, unitWord: 'Chapter' },
-    evolution: { dir: 'evolution', name: 'Evolution', cur: 'evolution/assets/evo-curriculum.js', g: 'EvoCurriculum', ap: false, unitWord: 'Chapter' }
+    evolution: { dir: 'evolution', name: 'Evolution', cur: 'evolution/assets/evo-curriculum.js', g: 'EvoCurriculum', ap: false, unitWord: 'Chapter' },
+    generalbiology: { dir: 'generalbiology', name: 'General Biology', cur: 'generalbiology/assets/gbi-curriculum.js', g: 'GbiCurriculum', ap: false, unitWord: 'Chapter' },
+    biostatistics: { dir: 'biostatistics', name: 'Biostatistics', cur: 'biostatistics/assets/bst-curriculum.js', g: 'BstCurriculum', ap: false, unitWord: 'Chapter' },
+    humanphysiology: { dir: 'humanphysiology', name: 'Human Physiology', cur: 'humanphysiology/assets/hph-curriculum.js', g: 'HphCurriculum', ap: false, unitWord: 'Chapter' },
+    ecology: { dir: 'ecology', name: 'Ecology', cur: 'ecology/assets/eco-curriculum.js', g: 'EcoCurriculum', ap: false, unitWord: 'Chapter' },
+    immunology: { dir: 'immunology', name: 'Immunology', cur: 'immunology/assets/imm-curriculum.js', g: 'ImmCurriculum', ap: false, unitWord: 'Chapter' }
   };
-  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution'];
+  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution', 'generalbiology', 'biostatistics', 'humanphysiology', 'ecology', 'immunology'];
 
   function readJson(get, k){ try{ var v = JSON.parse(get(k) || 'null'); return v && typeof v === 'object' ? v : null; }catch(e){ return null; } }
   function isAp(course){ var C = COURSES[course]; return !!C && C.ap !== false; }

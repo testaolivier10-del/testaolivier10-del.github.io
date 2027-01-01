@@ -115,7 +115,7 @@ test('A&P: built topics only, read from anp_progress_v1, first sighting recorded
 test('AP®: a unit is complete when every topic with a lesson is finished; units come from the path file', () => {
   const { b, M } = load();
   assert.ok(M.COURSES.apbio && M.COURSES.apmacro && M.COURSES.apmicro && M.COURSES.aphug && M.COURSES.apcalcbc, 'every AP course issues certificates');
-  assert.equal(Object.keys(M.COURSES).length, 22);
+  assert.equal(Object.keys(M.COURSES).length, 27);
   // Genetics reads a path file too, but its units are chapters.
   M.setPath('genetics', { progress: 'genetics_progress_v1', units: [{ id: 'mendel-probability', label: 'Chapter 2', title: 'Mendel' }], topics: [{ id: 'g', u: 0, l: 'lessons/g.html' }] });
   b.localStorage.setItem('genetics_progress_v1', JSON.stringify({ v: 1, q: {}, lessons: { g: 5 } }));

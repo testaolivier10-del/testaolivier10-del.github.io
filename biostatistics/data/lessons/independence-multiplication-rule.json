@@ -1,0 +1,71 @@
+{
+ "topic": "independence-multiplication-rule",
+ "hook": "A camera catches a lynx on 12 nights out of 100. Leave it for ten nights. Is a lynx almost certain? Adding up says 120%, which cannot be. Multiplying gives the real answer.",
+ "prereq": [
+  {
+   "q": "P(rain) = 0.3. What is P(no rain)?",
+   "options": [
+    "0.7",
+    "0.3",
+    "−0.3"
+   ],
+   "correct": 0,
+   "why": "The complement: 1 − 0.3.",
+   "review": "probability-addition-rule"
+  },
+  {
+   "q": "A flower is red with probability 0.2 or white with probability 0.5, never both. What is P(red or white)?",
+   "options": [
+    "0.7",
+    "0.1",
+    "0.3"
+   ],
+   "correct": 0,
+   "why": "Mutually exclusive events with \"or\": add.",
+   "review": "probability-addition-rule"
+  }
+ ],
+ "figure": {
+  "figure": "at-least-one-lynx",
+  "caption": "Each night adds less than the one before, since some cameras have seen a lynx already."
+ },
+ "chain": [
+  {
+   "cause": "Two events do not affect each other",
+   "effect": "the second keeps its probability whatever the first did"
+  },
+  {
+   "cause": "The second happens in that share of the cases with the first",
+   "effect": "the probability of both is the product"
+  },
+  {
+   "cause": "Many trials must all fail",
+   "effect": "multiply the chances of failing, and get a small number"
+  },
+  {
+   "cause": "Subtract that number from 1",
+   "effect": "you have the chance of at least one success"
+  }
+ ],
+ "ideas": [
+  "<b>Multiplication rule:</b> for independent events, P(A and B) = P(A) × P(B).",
+  "<b>At least one:</b> 1 − (1 − <i>p</i>)<sup><i>n</i></sup>.",
+  "To test independence in a table, compare P(A and B) with the product P(A) × P(B).",
+  "Before you multiply, look for a shared cause: the same packet, family, day or power line."
+ ],
+ "misconception": {
+  "wrong": "Two events that cannot both happen are independent of each other.",
+  "right": "If one happens, the other cannot. So one tells you all about the other. They are dependent."
+ },
+ "check": [
+  "bst-independence-multiplication-rule-1",
+  "bst-independence-multiplication-rule-2",
+  "bst-independence-multiplication-rule-3",
+  "bst-independence-multiplication-rule-6",
+  "bst-independence-multiplication-rule-7",
+  "bst-independence-multiplication-rule-10",
+  "bst-independence-multiplication-rule-12",
+  "bst-independence-multiplication-rule-14"
+ ],
+ "summary": "Independent events do not change each other's probabilities, so the probability that both happen is the product. For at least one success in several independent trials, find the chance of none and subtract it from 1. In a table, compare the observed share with the product. Shared causes make events dependent, and then the simple product is wrong. A run of one outcome does not make the other one due."
+}

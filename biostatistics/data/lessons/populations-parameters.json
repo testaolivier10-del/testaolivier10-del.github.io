@@ -1,0 +1,48 @@
+{
+ "topic": "populations-parameters",
+ "hook": "A hatchery holds 40,000 young trout. A worker nets 50, weighs them and tells the manager how heavy the fish in the whole hatchery are. That jump, from 50 fish to 40,000, is what statistics is about.",
+ "prereq": [],
+ "figure": {
+  "figure": "population-sample-parameter-statistic",
+  "caption": "Each gray fish stands for many. The sample is drawn from the pen, and its mean is used to estimate the mean of the pen."
+ },
+ "chain": [
+  {
+   "cause": "A question is asked about a whole group",
+   "effect": "that group is the population, and its true value is the parameter"
+  },
+  {
+   "cause": "The whole group is too large, costly or fragile to measure",
+   "effect": "a part of it, the sample, is measured"
+  },
+  {
+   "cause": "The sample gives a number",
+   "effect": "that statistic estimates the parameter"
+  },
+  {
+   "cause": "Another sample would hold other individuals",
+   "effect": "the statistic would come out a little different"
+  }
+ ],
+ "ideas": [
+  "<b>P</b>arameter goes with <b>p</b>opulation. <b>S</b>tatistic goes with <b>s</b>ample.",
+  "Greek letters are for parameters (μ for a mean). Letters with a bar or a hat are for statistics ($\\bar{x}$, $\\hat{p}$). A population proportion is <i>p</i>.",
+  "A sample speaks for the group it was drawn from, which may be smaller than the group you care about.",
+  "Descriptive statistics summarize the data in hand. Inference uses them to say something about the population."
+ ],
+ "misconception": {
+  "wrong": "The sample mean was 2.4 lice, so the mean of the pen is 2.4 lice.",
+  "right": "The sample mean of 2.4 estimates the mean of the pen. The true value is probably near it, and another sample would give another estimate."
+ },
+ "check": [
+  "bst-populations-parameters-1",
+  "bst-populations-parameters-2",
+  "bst-populations-parameters-3",
+  "bst-populations-parameters-4",
+  "bst-populations-parameters-6",
+  "bst-populations-parameters-9",
+  "bst-populations-parameters-10",
+  "bst-populations-parameters-16"
+ ],
+ "summary": "A population is the whole group a question is about, and a sample is the part that is measured. A parameter describes the population and is fixed but usually unknown. A statistic describes the sample, is known, and changes from sample to sample. We use the statistic to estimate the parameter."
+}

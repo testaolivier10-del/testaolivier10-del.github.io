@@ -1,0 +1,765 @@
+{
+ "stimuli": {
+  "cell-theory-size-s1": {
+   "kind": "quantitative",
+   "title": "Four pictures in a lab folder",
+   "text": "Each picture was measured with a ruler. The magnification is written on the back. (1 mm = 1000 µm, and 1 µm = 1000 nm.)",
+   "invented": true,
+   "table": {
+    "caption": "Four pictures and their magnification (invented data for practice)",
+    "cols": [
+     "Picture",
+     "Length in the picture (mm)",
+     "Magnification"
+    ],
+    "rows": [
+     [
+      "Yeast cell",
+      "24",
+      "×4,000"
+     ],
+     [
+      "Pollen grain",
+      "45",
+      "×1,500"
+     ],
+     [
+      "Bacterium",
+      "36",
+      "×18,000"
+     ],
+     [
+      "Virus particle",
+      "20",
+      "×200,000"
+     ]
+    ]
+   }
+  },
+  "cell-theory-size-s2": {
+   "kind": "quantitative",
+   "title": "Three model cells",
+   "text": "Three boxes stand for cells. Box 3 is thin and flat.",
+   "source": "Worked from the sides of each box",
+   "table": {
+    "caption": "Three model cells",
+    "cols": [
+     "Box",
+     "Sides (µm)",
+     "Volume (µm³)"
+    ],
+    "rows": [
+     [
+      "1",
+      "4 × 4 × 4",
+      "64"
+     ],
+     [
+      "2",
+      "8 × 8 × 8",
+      "512"
+     ],
+     [
+      "3",
+      "2 × 8 × 32",
+      "512"
+     ]
+    ]
+   }
+  },
+  "cell-theory-size-s3": {
+   "kind": "quantitative",
+   "title": "What can you see?",
+   "text": "The unaided eye can tell two points apart if they are about 0.1 mm apart. For a good light microscope the limit is about 0.2 µm, and for an electron microscope it is about 0.2 nm.",
+   "source": "Typical textbook sizes, rounded",
+   "table": {
+    "caption": "Four objects and their sizes",
+    "cols": [
+     "Object",
+     "Typical size"
+    ],
+    "rows": [
+     [
+      "Frog egg",
+      "1 mm"
+     ],
+     [
+      "Human cheek cell",
+      "60 µm"
+     ],
+     [
+      "Bacterium",
+      "2 µm"
+     ],
+     [
+      "Hemoglobin molecule",
+      "6 nm"
+     ]
+    ]
+   }
+  },
+  "cell-theory-size-s4": {
+   "kind": "quantitative",
+   "title": "Drifting algae",
+   "text": "A lab grows three kinds of round algae in the same water. For a sphere, the surface area to volume ratio is 6 divided by the diameter.",
+   "invented": true,
+   "table": {
+    "caption": "Size and growth of three round algae (invented data for practice)",
+    "cols": [
+     "Alga",
+     "Diameter (µm)",
+     "Divisions per day"
+    ],
+    "rows": [
+     [
+      "1",
+      "5",
+      "2.8"
+     ],
+     [
+      "2",
+      "20",
+      "1.0"
+     ],
+     [
+      "3",
+      "60",
+      "0.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-cell-theory-size-1",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement is part of cell theory?",
+   "options": [
+    "Living things are made of at least two cells",
+    "New cells come from cells that already exist",
+    "Cells can be seen with the unaided eye",
+    "The cells of living things contain a nucleus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Living things are made of cells, the cell is the unit of life, and cells come from cells.",
+    "options": [
+     "A single cell can be a whole living thing, such as a bacterium.",
+     "Right: cells are not put together from scratch in soil or broth.",
+     "A few can, but this is not part of the theory, and most cannot.",
+     "Bacteria are cells and have no nucleus."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-2",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is the real yeast cell, in µm?",
+   "stimulus": "cell-theory-size-s1",
+   "why": {
+    "correct": "Real size = picture size ÷ magnification = 24 mm ÷ 4000 = 0.006 mm. That is 6 µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "realSize",
+       "args": [
+        24,
+        4000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.006,
+      "why": "That is in mm. Multiply by 1000 for µm."
+     },
+     {
+      "value": 96000,
+      "why": "Divide by the magnification. The real cell is smaller than its picture."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-3",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the real virus particle, in nm?",
+   "stimulus": "cell-theory-size-s1",
+   "why": {
+    "correct": "20 mm ÷ 200,000 = 0.0001 mm. That is 0.1 µm, or 100 nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "realSize",
+       "args": [
+        20,
+        200000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is in µm. Multiply by 1000 for nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-4",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want to draw a scale bar for 10 µm on the picture of the pollen grain. How long should the bar be, in mm?",
+   "stimulus": "cell-theory-size-s1",
+   "why": {
+    "correct": "10 µm is 0.010 mm. In the picture it is 1500 times longer: 0.010 × 1500 = 15 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10,
+        1000
+       ]
+      },
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the length of the whole grain in the picture."
+     },
+     {
+      "value": 150,
+      "why": "Check the change of units: 10 µm is 0.010 mm, not 0.10 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-5",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which picture must have been taken with an electron microscope?",
+   "stimulus": "cell-theory-size-s1",
+   "options": [
+    "The yeast cell, because its real length is a few micrometers",
+    "The pollen grain, because it has the lowest magnification",
+    "The bacterium, because it lives as a single cell",
+    "The virus particle, because it is smaller than 0.2 µm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Work out the real size first, then compare it with the limit of about 0.2 µm.",
+    "options": [
+     "Six micrometers is easy to see with a light microscope.",
+     "Low magnification suits a light microscope well.",
+     "At 2 µm it shows up as a small rod with light.",
+     "Right: 0.1 µm is below what visible light can resolve."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-6",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the surface area of box 2, in µm²?",
+   "stimulus": "cell-theory-size-s2",
+   "why": {
+    "correct": "A cube has 6 faces. Each is 8 × 8 = 64 µm², so the area is 384 µm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µm²",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That is one face. A cube has six."
+     },
+     {
+      "value": 512,
+      "why": "That is the volume, 8 × 8 × 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-7",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the surface area to volume ratio of box 3, per µm?",
+   "stimulus": "cell-theory-size-s2",
+   "why": {
+    "correct": "Three pairs of faces: 2 × (2 × 8 + 8 × 32 + 2 × 32) = 2 × 336 = 672 µm². $\\frac{672}{512} = 1.31$ per µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              8
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              8,
+              32
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            32
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      512
+     ]
+    },
+    "prob": false,
+    "unit": "1/µm",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.65625,
+      "why": "That counts three faces. A box has three pairs, so double it."
+     },
+     {
+      "value": 0.75,
+      "why": "That is box 2, which has the same volume in a cube."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-8",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Boxes 2 and 3 hold the same volume. Which statement follows from their ratios?",
+   "stimulus": "cell-theory-size-s2",
+   "options": [
+    "A flat shape gives a large cell more surface for its contents",
+    "A flat shape gives a large cell more contents for its surface",
+    "A flat shape helps because it makes the cell weigh less",
+    "A cube is the best shape for taking in materials"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cells that take in or give off a lot are often flat, thin or folded.",
+    "options": [
+     "Right: 1.31 against 0.75 per µm, at the same volume.",
+     "The volumes are equal, and box 3 has more surface, not less.",
+     "Equal volumes of the same material weigh the same.",
+     "Of these shapes at one volume, the cube has less surface."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-9",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Box 2 divides into cubes like box 1, with no loss of volume. How many times larger is their total surface area than that of box 2?",
+   "stimulus": "cell-theory-size-s2",
+   "why": {
+    "correct": "512 ÷ 64 = 8 small cubes. Each has 6 × 16 = 96 µm², so together they have 768 µm². $\\frac{768}{384} = 2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          512,
+          64
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          16
+         ]
+        }
+       ]
+      },
+      384
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number of small cubes, not the change in area."
+     },
+     {
+      "value": 0.25,
+      "why": "That compares one small cube with the large one. There are eight of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-10",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which objects need a microscope, but can be seen with a light microscope?",
+   "stimulus": "cell-theory-size-s3",
+   "options": [
+    "The frog egg and the cheek cell",
+    "The bacterium and the hemoglobin",
+    "The cheek cell and the bacterium",
+    "The frog egg and the hemoglobin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Put sizes in the same unit first: 0.1 mm is 100 µm, and 6 nm is 0.006 µm.",
+    "options": [
+     "At 1 mm the egg can be seen with no microscope.",
+     "Hemoglobin is 0.006 µm across, below the limit for light.",
+     "Right: both are smaller than 0.1 mm and larger than 0.2 µm.",
+     "One needs no microscope, and the other needs electrons."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-11",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many bacteria would fit end to end across one cheek cell?",
+   "stimulus": "cell-theory-size-s3",
+   "why": {
+    "correct": "$\\frac{60}{2} = 30$. Both sizes are already in µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "Divide the large size by the small one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-12",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student enlarges a light microscope photo of a cell ten times on a screen. Why do its single protein molecules still not appear?",
+   "stimulus": "cell-theory-size-s3",
+   "options": [
+    "The screen makes them too bright for the eye to pick out",
+    "Enlarging raises magnification but leaves resolution as it was",
+    "Proteins move out of view as soon as light hits them",
+    "Enlarging lowers the magnification of the parts near the edge"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Magnification is size. Resolution is detail. Only the second brings out new structures.",
+    "options": [
+     "Brightness is not the limit here.",
+     "Right: a blur made larger is still a blur.",
+     "Light does not drive them off. They are simply too small for visible light.",
+     "A larger picture has more magnification, not less."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-13",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the surface area to volume ratio of alga 2, per µm?",
+   "stimulus": "cell-theory-size-s4",
+   "why": {
+    "correct": "$\\frac{6}{20} = 0.30$ per µm. For alga 1 it is 1.2, and for alga 3 it is 0.10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "1/µm",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "Divide 6 by the diameter."
+     },
+     {
+      "value": 3.33,
+      "why": "That is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-14",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the pattern in the table best?",
+   "stimulus": "cell-theory-size-s4",
+   "options": [
+    "Large algae get more light, so they have no need to divide",
+    "Small algae have more volume to fill, so they divide faster",
+    "Small algae have more surface for each bit of volume",
+    "Large algae have thicker water around them, which stops them from dividing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Surface sets how fast materials can come in. Volume sets how much is needed.",
+    "options": [
+     "Nothing in the data is about light, and need does not set the rate.",
+     "Small cells have less volume.",
+     "Right: supply comes through the surface, and demand comes from the volume.",
+     "All three grow in the same water."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-15",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A fourth alga is 60 µm long but only 4 µm wide, like a needle. What growth would you predict?",
+   "stimulus": "cell-theory-size-s4",
+   "options": [
+    "Faster than alga 3, because more of it lies near the surface",
+    "About the same as alga 3, because both are 60 µm long",
+    "Slower than alga 3, because a needle has less surface in total",
+    "No growth, because cells that are not round do not divide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Length alone does not tell you the ratio. Look for the shortest way in.",
+    "options": [
+     "Right: a thin cell has far more surface for its volume, so length alone does not slow it.",
+     "Shape matters too. The needle holds far less volume for its surface.",
+     "The rate depends on surface compared with volume, not on surface alone.",
+     "Many cells are long or flat, and they divide."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-16",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher wants to film white blood cells crawling after bacteria. Which tool fits?",
+   "options": [
+    "A transmission electron microscope",
+    "A scanning electron microscope",
+    "A magnifying glass that enlarges ten times",
+    "A light microscope with a camera"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Living and moving means light. Finest detail means electrons.",
+    "options": [
+     "It needs thin, dead slices in a vacuum.",
+     "It shows surfaces in fine detail, but the sample is dead and coated.",
+     "It could not show cells of about 10 µm in useful detail.",
+     "Right: the cells can stay alive in liquid, and they are far larger than 0.2 µm."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-17",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations support the idea that cells come from cells? Select all that apply.",
+   "options": [
+    "Broth boiled in a sealed flask stays clear for months",
+    "Cells from a leaf are larger than cells from a root",
+    "A film of a growing root tip shows one cell becoming two",
+    "An electron microscope shows more detail than a light microscope"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for evidence about where new cells start.",
+    "options": [
+     "Right: with no cells to start from, none appear.",
+     "Not support. This is about size, not about where cells come from.",
+     "Right: that is the idea seen directly.",
+     "Not support. This is about the tools."
+    ]
+   }
+  },
+  {
+   "id": "gbi-cell-theory-size-18",
+   "unit": "cell-structure",
+   "topic": "cell-theory-size",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cube-shaped cell doubles the length of each side. Which of these happens? Select all that apply.",
+   "options": [
+    "Its surface area doubles",
+    "Its volume goes up four times",
+    "Its surface area to volume ratio doubles",
+    "Its surface area to volume ratio is cut in half"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Area follows the square of the length, and volume follows the cube.",
+    "options": [
+     "Not true. Area goes up 2 × 2 = 4 times.",
+     "Not true. Volume goes up 2 × 2 × 2 = 8 times.",
+     "Not true. Area grew less than volume, so the ratio fell.",
+     "Right: 4 times the area over 8 times the volume."
+    ]
+   }
+  }
+ ]
+}

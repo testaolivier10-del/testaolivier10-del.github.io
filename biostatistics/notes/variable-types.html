@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Types of variables and… — Biostatistics Notes | LevlPrep</title>
+<meta name="description" content="For each plant they wrote the flower color, the leaf damage (none, light or heavy), the number of seeds in the top pod and the height of the stem.">
+<link rel="canonical" href="https://levlprep.com/biostatistics/notes/variable-types.html">
+<meta property="og:title" content="Types of variables and… — Biostatistics Notes | LevlPrep">
+<meta property="og:description" content="For each plant they wrote the flower color, the leaf damage (none, light or heavy), the number of seeds in the top pod and the height of the stem.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biostatistics/notes/variable-types.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biostatistics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bst.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biostatistics/notes/variable-types.html#reading",
+      "name": "Types of variables and data tables",
+      "url": "https://levlprep.com/biostatistics/notes/variable-types.html",
+      "description": "For each plant they wrote the flower color, the leaf damage (none, light or heavy), the number of seeds in the top pod and the height of the stem.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "types of variables and data tables explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biostatistics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biostatistics",
+          "item": "https://levlprep.com/biostatistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Data and samples",
+          "item": "https://levlprep.com/biostatistics/chapters/data-samples.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Types of variables and data tables: notes",
+          "item": "https://levlprep.com/biostatistics/notes/variable-types.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bst" data-topic="variable-types" data-unit="data-samples">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biostatistics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bst-crumb bst-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biostatistics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/data-samples.html">Data and samples</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Types of variables and data tables: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.2</p>
+<h1 class="deck bk-title" id="r3Title">Types of variables <span>and data tables</span></h1>
+<p class="hand bst-nav-ref">what does the data say?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=variable-types">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biostatistics/notes/variable-types.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bst-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="variable-types">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biostatistics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biostatistics">
+  <button type="button" class="tb-toc-btn" aria-controls="bst-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail bst-nav-ref bk-rail" id="bst-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/data-samples.html"><span class="bk-toc-chap-n">1</span><span><b>Data and samples</b><small>4 topics</small></span></a>
+    <div class="bst-toc-prog" data-toc-prog="data-samples"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="populations-parameters"><a href="populations-parameters.html"><span class="bk-toc-n">1.1</span>Populations, samples, parameters and statistics</a></li><li class="current" data-toc-t="variable-types"><a href="#main" aria-current="page"><span class="bk-toc-n">1.2</span>Types of variables and data tables</a><div class="bk-toc-onpage"><p>On this page</p><a href="#units-and-variables">Units and variables</a><a href="#four-kinds-of-variable">Four kinds of variable</a><a href="#numbers-that-are-not-amounts">Numbers that are not amounts</a><a href="#explanatory-and-response-variables">Explanatory and response variables</a><a href="#a-table-that-a-computer-can">A table that a computer can read</a><a href="#keep-the-detail">Keep the detail</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="sampling-methods"><a href="sampling-methods.html"><span class="bk-toc-n">1.3</span>Random sampling and other sampling methods</a></li><li data-toc-t="sampling-bias-error"><a href="sampling-bias-error.html"><span class="bk-toc-n">1.4</span>Sampling bias, sampling error and precision</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/graphs-summaries.html"><span class="bk-toc-n">2</span>Graphs and summaries</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bst-prose bk-prose">
+<p>A field crew comes back with notes on 40 bean plants. For each plant they wrote the flower color, the leaf damage (none, light or heavy), the number of seeds in the top pod and the height of the stem. That is four pieces of information, and they do not behave the same way. You can average the heights. You cannot average the colors.</p>
+
+<h2 id="units-and-variables">Units and variables</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="observational-unit">observational unit</span></b> is the thing you describe, here one plant. A <b>variable</b> is anything you record that can differ from unit to unit. Forty plants with four variables give a table of 40 rows and 4 columns, plus a column that names the plant.</p>
+<p>Always ask what one row stands for. If each plant is visited twice, a row is one <i>visit to a plant</i>, and 80 rows are still only 40 plants. Forgetting this makes a study look larger than it is.</p>
+
+<h2 id="four-kinds-of-variable">Four kinds of variable</h2>
+<p>First ask whether the values are groups or amounts. A <b><span class="gl" tabindex="0" data-c="categorical-variable">categorical variable</span></b> puts each unit into a group. A <b><span class="gl" tabindex="0" data-c="numerical-variable">numerical variable</span></b> is an amount. Then ask one more question about each.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Kind</th><th>Values</th><th>Examples</th><th>What makes sense</th></tr></thead>
+<tbody>
+<tr><th>Nominal</th><td>groups with no order</td><td>species, blood type, clinic</td><td>counting each group</td></tr>
+<tr><th>Ordinal</th><td>groups in order</td><td>mild, moderate, severe</td><td>counting, ranking</td></tr>
+<tr><th>Discrete</th><td>separate numbers, usually counts</td><td>eggs in a nest, seizures in a week</td><td>counting, adding, averaging</td></tr>
+<tr><th>Continuous</th><td>any value in a range</td><td>mass, time, glucose level</td><td>adding, averaging, measuring more finely</td></tr>
+</tbody>
+</table></div>
+<figure id="fig-types"  class="bst-figure"><div class="bst-figimg" data-fig="variable-types-one-plant"><img src="../figures/variable-types-one-plant.svg" alt="Four rows. Nominal, flower color: purple, white and red flowers, with no order. Ordinal, leaf damage: a leaf with no holes, one with light damage and one with heavy damage. Discrete, seeds in a pod: pods with 2, 3, 4 and 5 seeds. Continuous, stem height: a stem along a ruler, ending at 7.35 cm, between the marks." width="640" height="563" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Four things you could record about one plant. The stem ends between two marks of the ruler, and a finer ruler would give another digit. A pod never holds 3.5 seeds. <span class="bst-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Other names are common. Categorical is also called <b>qualitative</b>, and numerical is also called <b>quantitative</b>. A variable with just two groups, such as infected or not infected, is called <b>binary</b> or dichotomous.</p>
+
+<h2 id="numbers-that-are-not-amounts">Numbers that are not amounts</h2>
+<p>Files often store groups as digits: 1 for female and 2 for male, or 1, 2 and 3 for three clinics. The digits are names. Here is a quick test: <i>does the difference between two values mean something?</i> Clinic 3 minus clinic 1 means nothing, so clinic is <span class="gl" tabindex="0" data-c="nominal-variable">nominal</span>. Pain scored 1, 2 or 3 has an order, but nobody can say that the step from 1 to 2 equals the step from 2 to 3. It is <span class="gl" tabindex="0" data-c="ordinal-variable">ordinal</span>.</p>
+<p>Some books split amounts in one more way. On an <b>interval scale</b> the zero is just a chosen point, such as 0 °C, so differences make sense and ratios do not: 20 °C is not twice as warm as 10 °C. On a <b>ratio scale</b> zero means none, so 20 g is twice 10 g. The full list is then nominal, ordinal, interval and ratio.</p>
+<div class="worked">
+<p><b>Worked problem: classify five columns.</b> A hospital file has these columns: ward number, days in hospital (whole days), hemoglobin (g/dL), burn degree (first, second, third) and number of earlier visits. Classify each.</p>
+<p><b>1. Groups or amounts?</b> Ward number and burn degree are groups. The other three are amounts.</p>
+<p><b>2. Do the groups have an order?</b> Wards do not: nominal. Burn degrees do: ordinal.</p>
+<p><b>3. Counted or measured?</b> Earlier visits are counted: <span class="gl" tabindex="0" data-c="discrete-variable">discrete</span>. Hemoglobin is measured: <span class="gl" tabindex="0" data-c="continuous-variable">continuous</span>.</p>
+<p><b>4. The tricky one.</b> Time is continuous, but here it was recorded in whole days. Most people call it continuous with rounding. A class that treats a count of days as discrete is not wrong either. Say which way you read it.</p>
+</div>
+
+<h2 id="explanatory-and-response-variables">Explanatory and response variables</h2>
+<p>Many questions link two variables. "Do ponds with fish have fewer tadpoles?" uses fish to explain tadpoles. Fish is the <b><span class="gl" tabindex="0" data-c="explanatory-variable">explanatory variable</span></b> and the number of tadpoles is the <b><span class="gl" tabindex="0" data-c="response-variable">response variable</span></b>. You will also meet the names independent and dependent variable, or predictor and outcome.</p>
+<p>The question sets the roles, not the variable. Body mass is the response in "does diet affect mass?" and explanatory in "does mass help to predict blood pressure?" Calling a variable explanatory does not prove that it causes anything.</p>
+
+<h2 id="a-table-that-a-computer-can">A table that a computer can read</h2>
+<p>Two rules cover most of it: <b>one row for each observation, one column for each variable</b>. Give each column a short name with its unit, put one value in each cell, and keep a note that explains every code.</p>
+<div class="worked">
+<p><b>Worked problem: fix a table.</b> A notebook has one row for each of 8 mice and three columns: "Mon", "Wed" and "Fri", each holding the grams of food eaten. How should it look for analysis?</p>
+<p><b>1. Name the variables.</b> There are three: mouse, day and food eaten. "Mon" is a <i>value</i> of the variable day.</p>
+<p><b>2. Decide on the row.</b> One observation is one mouse on one day.</p>
+<p><b>3. Count the rows.</b> <math class="bst-m"><semantics><mrow><mn>8</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">8 \times 3 = 24</annotation></semantics></math> rows with 3 columns.</p>
+<p><b>4. Handle gaps.</b> If mouse 5 was not measured on Friday, keep that row and leave the food cell empty or marked NA. Do not type 0. Zero means that the mouse ate nothing.</p>
+</div>
+<p>Old files sometimes use 99 or 999 for "missing". Find these codes before you average anything. Also write down <i>why</i> values are missing. If the sickest patients skipped the last visit, the values you have no longer describe the whole group.</p>
+
+<h2 id="keep-the-detail">Keep the detail</h2>
+<p>Record amounts as amounts. "Blood pressure 138" can become "high" or "not high" later. "High" can never become 138 again, and cutting a number into two groups throws away much of what it could tell you.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Trusting digits.</b> Codes, room numbers and phone numbers are labels.</li>
+<li><b>Calling a rounded measurement discrete.</b> Age in years is still a measured time, even if some classes call the rounded column discrete.</li>
+<li><b>Mixing up the unit and the variable.</b> The plant is the unit. Its height is a variable.</li>
+<li><b>Counting rows as individuals</b> when the same individual has several rows.</li>
+</ul>
+
+    </article>
+    <p class="bst-report-page bst-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:variable-types">Report a problem</button></p>
+    <nav class="tb-chapter-nav bst-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="populations-parameters.html"><span>&larr; Previous topic</span><b>Populations, samples, parameters and statistics</b></a><a class="tb-chapter-link next" href="sampling-methods.html"><span>Next topic &rarr;</span><b>Random sampling and other sampling methods</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/variable-types.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="bst-foot xshell">
+  <p class="bst-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bst-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biostatistics" data-report-question="notes:variable-types">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BstSection = 'learn'; window.BstBase = '../';</script>
+<script src="../assets/bst-curriculum.js" defer></script>
+<script src="../assets/bst-core.js" defer></script>
+<script src="../assets/bst-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bst-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

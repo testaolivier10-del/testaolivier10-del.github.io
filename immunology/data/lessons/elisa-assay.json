@@ -1,0 +1,76 @@
+{
+ "topic": "elisa-assay",
+ "hook": "A plastic plate with 96 small wells, some clear liquids, and an hour of adding and washing. At the end some wells are yellow. From how yellow they are, you can tell how much of a hormone is in a drop of blood, down to a trillionth of a gram.",
+ "prereq": [
+  {
+   "q": "What do two monoclonal antibodies need in order to hold one protein at the same time?",
+   "options": [
+    "Epitopes at different places",
+    "The same epitope",
+    "The same mouse"
+   ],
+   "correct": 0,
+   "why": "If they share a place, one blocks the other.",
+   "review": "monoclonal-polyclonal-antibodies"
+  },
+  {
+   "q": "What is a hapten?",
+   "options": [
+    "A small molecule that an antibody can bind",
+    "A large network of antigen",
+    "A cell that makes antibody"
+   ],
+   "correct": 0,
+   "why": "It is too small to start a response by itself.",
+   "review": "antigens-epitopes"
+  }
+ ],
+ "figure": {
+  "figure": "elisa-three-formats",
+  "caption": "Gold circles are the enzyme. Whatever is not held is washed away."
+ },
+ "chain": [
+  {
+   "cause": "One partner is stuck to the plastic and the rest is blocked",
+   "effect": "just the right molecules can stay"
+  },
+  {
+   "cause": "The sample is added and the well is washed",
+   "effect": "what fits is held, and what does not is gone"
+  },
+  {
+   "cause": "An antibody linked to an enzyme is added and washed",
+   "effect": "enzyme stays where binding took place"
+  },
+  {
+   "cause": "A colorless substrate is added",
+   "effect": "the enzyme turns it into color"
+  },
+  {
+   "cause": "The color is compared with standards",
+   "effect": "you know the concentration"
+  }
+ ],
+ "ideas": [
+  "Indirect: coat with antigen, find antibody.",
+  "Sandwich: coat with antibody, measure antigen. It needs two places to hold.",
+  "Competitive: for small antigens. More antigen, less color.",
+  "Subtract the blank, read within the standards, multiply by the dilution.",
+  "Sensitivity: positives among the infected. Specificity: negatives among the not infected."
+ ],
+ "misconception": {
+  "wrong": "If a test is 98% accurate, a positive person has a 98% chance of being infected.",
+  "right": "It depends on how common the infection is. At 1%, two of three positives are false."
+ },
+ "check": [
+  "imm-elisa-assay-1",
+  "imm-elisa-assay-2",
+  "imm-elisa-assay-3",
+  "imm-elisa-assay-6",
+  "imm-elisa-assay-7",
+  "imm-elisa-assay-9",
+  "imm-elisa-assay-13",
+  "imm-elisa-assay-14"
+ ],
+ "summary": "An ELISA shows binding as color. Something is fixed to a well, the sample is added, and an antibody linked to an enzyme marks what stayed. The indirect form finds antibody, the sandwich form measures antigens with room for two antibodies, and the competitive form handles small ones. Controls, washing and a standard curve make the color mean something. How far to trust a positive result depends on how common the condition is."
+}

@@ -37,6 +37,11 @@
     { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', dir: 'generalchemistry' },
     { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', dir: 'collegephysics' },
     { key: 'evolution', name: 'Evolution', path: '/evolution/', dir: 'evolution' },
+    { key: 'generalbiology', name: 'General Biology', path: '/generalbiology/', dir: 'generalbiology' },
+    { key: 'biostatistics', name: 'Biostatistics', path: '/biostatistics/', dir: 'biostatistics' },
+    { key: 'humanphysiology', name: 'Human Physiology', path: '/humanphysiology/', dir: 'humanphysiology' },
+    { key: 'ecology', name: 'Ecology', path: '/ecology/', dir: 'ecology' },
+    { key: 'immunology', name: 'Immunology', path: '/immunology/', dir: 'immunology' },
   ];
   // courses:end
   var root = document.getElementById('pfRoot');

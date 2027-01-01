@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "algae-photosynthetic-protists-s1": {
+   "kind": "quantitative",
+   "title": "Four jars from a bay",
+   "text": "A student studies four kinds of algae from one bay.",
+   "invented": true,
+   "table": {
+    "caption": "Algae from the bay (invented data for practice)",
+    "cols": [
+     "Jar",
+     "Body",
+     "Main pigments",
+     "Wall or case"
+    ],
+    "rows": [
+     [
+      "1",
+      "one cell",
+      "chlorophyll <i>a</i>, brown pigment",
+      "two halves of silica"
+     ],
+     [
+      "2",
+      "one cell, two flagella in grooves",
+      "chlorophyll <i>a</i>, brown-red pigment",
+      "plates of cellulose"
+     ],
+     [
+      "3",
+      "blades 2 m long",
+      "chlorophyll <i>a</i>, brown pigment",
+      "cellulose and a jelly-like sugar"
+     ],
+     [
+      "4",
+      "thin green sheets",
+      "chlorophyll <i>a</i> and <i>b</i>",
+      "cellulose"
+     ]
+    ]
+   }
+  },
+  "algae-photosynthetic-protists-s2": {
+   "kind": "quantitative",
+   "title": "A shrinking glass box",
+   "text": "When a diatom divides, each new cell keeps one half of the case and builds a new, smaller half that fits inside. So one of the two cells is as large as before, and the other is a little smaller. A line of cells is followed in which each cell is the smaller one.",
+   "invented": true,
+   "table": {
+    "caption": "The smaller cell each time (invented data for practice)",
+    "cols": [
+     "Division",
+     "Length of the cell (µm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "60.0"
+     ],
+     [
+      "1",
+      "58.8"
+     ],
+     [
+      "2",
+      "57.6"
+     ],
+     [
+      "3",
+      "56.4"
+     ]
+    ]
+   }
+  },
+  "algae-photosynthetic-protists-s3": {
+   "kind": "quantitative",
+   "title": "Color and depth",
+   "text": "Three seaweeds are grown under lamps that copy the light at two depths. At 30 m, mostly blue-green light is left. The table shows the oxygen that each gives off per gram in an hour.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen from three seaweeds (mg per gram per hour) (invented data for practice)",
+    "cols": [
+     "Seaweed",
+     "Light as at 2 m",
+     "Light as at 30 m"
+    ],
+    "rows": [
+     [
+      "Green alga",
+      "9.0",
+      "0.6"
+     ],
+     [
+      "Brown alga",
+      "8.0",
+      "2.0"
+     ],
+     [
+      "Red alga",
+      "5.0",
+      "2.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-algae-photosynthetic-protists-1",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is in jar 1?",
+   "stimulus": "algae-photosynthetic-protists-s1",
+   "options": [
+    "A dinoflagellate",
+    "A green alga",
+    "A diatom",
+    "A small kelp"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The glass case is the mark of a diatom.",
+    "options": [
+     "That has two flagella and plates of cellulose.",
+     "Green algae have chlorophyll <i>b</i> and no silica case.",
+     "Right: a single cell in a two-part case of silica.",
+     "Kelp has many cells."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-2",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jar holds the closest relative of plants, and what shows it?",
+   "stimulus": "algae-photosynthetic-protists-s1",
+   "options": [
+    "Jar 3, because it has blades like leaves",
+    "Jar 2, because it has cellulose",
+    "Jar 1, because it makes its own food",
+    "Jar 4, because it has chlorophyll <i>b</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pigments, starch and DNA all point the same way.",
+    "options": [
+     "Shape can evolve many times. Its pigments are those of brown algae.",
+     "Cellulose is found in several branches.",
+     "All four do.",
+     "Right: green algae and plants have both <i>a</i> and <i>b</i>, and starch stored in the chloroplast as well."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-3",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student writes four notes about the jars. Which are right? Select all that apply.",
+   "stimulus": "algae-photosynthetic-protists-s1",
+   "options": [
+    "The algae in jars 1 and 3 are both in the supergroup SAR",
+    "Size shows that jars 1 and 2 are the most ancient groups",
+    "All four jars have chlorophyll <i>a</i>",
+    "Jar 3 is a plant, because it has many cells"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Use the table for what it shows, and the tree for the rest.",
+    "options": [
+     "Right: diatoms and brown algae are both stramenopiles.",
+     "Not right: living groups are equally old as lines, whatever their size.",
+     "Right: it is in the table for each of them.",
+     "Not right: many cells evolved in several lines."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-4",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cells lose the same length each time. Write the setup for the length after 20 divisions. Then give the number in µm.",
+   "stimulus": "algae-photosynthetic-protists-s2",
+   "why": {
+    "correct": "Each division takes away 1.2 µm: $60 - 20 \\times 1.2 = 36$ µm."
+   },
+   "setup": {
+    "answer": "60 - 20*1.2",
+    "mistakes": [
+     {
+      "expr": "60 - 20*2.4",
+      "why": "That is the loss over two divisions. One division takes away 1.2 µm."
+     },
+     {
+      "expr": "60 - 1.2/20",
+      "why": "Multiply the loss per division by the number of divisions."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       60,
+       {
+        "fn": "mul",
+        "args": [
+         20,
+         1.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "µm",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-5",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells of this species shorter than 24 µm have to make a new large cell by sexual reproduction. After how many divisions does the line reach 24 µm?",
+   "stimulus": "algae-photosynthetic-protists-s2",
+   "why": {
+    "correct": "It can lose $60 - 24 = 36$ µm: $\\frac{36}{1.2} = 30$ divisions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        60,
+        24
+       ]
+      },
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        1.2
+       ]
+      },
+      "why": "That is the number until the length is zero. Stop at 24 µm."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        1.2
+       ]
+      },
+      "why": "Use the length that is lost, 60 − 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-6",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a diatom not simply grow out of its case?",
+   "stimulus": "algae-photosynthetic-protists-s2",
+   "options": [
+    "Its cell has no DNA for growth",
+    "A finished half of silica is stiff",
+    "It gets too little light",
+    "Its chloroplast fills the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After sex the new cell swells to full size without a case, and then builds a new one.",
+    "options": [
+     "It has the genes. The new large cells after sex show it.",
+     "Right: a glass-like shell cannot be stretched.",
+     "Light affects the speed of growth, not the size of the shell.",
+     "The limit is the case and not what is inside."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-7",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its rate at 2 m does the red alga keep at 30 m?",
+   "stimulus": "algae-photosynthetic-protists-s3",
+   "why": {
+    "correct": "$\\frac{2.5}{5.0} = 0.50$, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.5,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.6,
+        9
+       ]
+      },
+      "why": "That is the green alga."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.5,
+        9
+       ]
+      },
+      "why": "Compare the red alga with itself, not with the green one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-8",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement fits the data?",
+   "stimulus": "algae-photosynthetic-protists-s3",
+   "options": [
+    "The green alga does best in shallow light and worst in deep light",
+    "The red alga does better in deep light than in shallow light",
+    "The brown alga does best in both kinds of light",
+    "The three seaweeds do equally well at 30 m"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read each column from top to bottom, then compare the columns.",
+    "options": [
+     "Right: 9.0 is the highest value in its column, and 0.6 the lowest.",
+     "Its rate falls from 5.0 to 2.5.",
+     "It is second in both columns.",
+     "They range from 0.6 to 2.5."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-9",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the result of the red alga at 30 m?",
+   "stimulus": "algae-photosynthetic-protists-s3",
+   "options": [
+    "It has no chlorophyll and so needs no light",
+    "Its red color gives off light of its own",
+    "Its red pigment absorbs blue-green light",
+    "It takes its food from the water at that depth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From Light, pigments and the chloroplast: a pigment has the color it does not absorb.",
+    "options": [
+     "It has chlorophyll <i>a</i>, and it needs light.",
+     "Pigments absorb and reflect light. They make none.",
+     "Right: that is the light that is left. The pigment passes the energy on to chlorophyll <i>a</i>.",
+     "It gives off oxygen, so it does photosynthesis."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-10",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bay holds 400 algal cells per mL. In warm, nutrient-rich water their number doubles every day. How many cells per mL are there after 6 days?",
+   "why": {
+    "correct": "$400 \\times 2^6 = 400 \\times 64 = 25{,}600$ cells per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        12
+       ]
+      },
+      "why": "You multiplied by 2 × 6. Double six times instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-11",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a bloom the algae die and sink. A week later fish near the bottom are dead, and no toxin is found. What happened?",
+   "options": [
+    "The dead algae blocked the sunlight that fish need",
+    "Bacteria that fed on the algae used up the oxygen",
+    "The dead algae went on making oxygen until it was poisonous",
+    "The fish ate too many algae"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A bloom gives oxygen by day while it lives, and costs oxygen when it dies.",
+    "options": [
+     "Fish do not live on light.",
+     "Right: decomposers respire, and little oxygen gets down to deep water.",
+     "Dead algae make none.",
+     "Most fish near the bottom do not feed on drifting algae."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-12",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does phytoplankton mean?",
+   "options": [
+    "Seaweeds fixed to rocks",
+    "Small animals that drift in the sea",
+    "Fungi that live on algae",
+    "Drifting organisms that do photosynthesis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Phyto means plant, and plankton means drifter.",
+    "options": [
+     "Those do not drift.",
+     "Those are zooplankton.",
+     "The word is about photosynthesis.",
+     "Right: algae and cyanobacteria, most of them tiny."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-13",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these come from algae? Select all that apply.",
+   "options": [
+    "Agar, the jelly in lab plates",
+    "The sheets around sushi",
+    "Penicillin",
+    "Yogurt",
+    "A powder of tiny silica shells used in filters"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Thickeners from red and brown algae are in ice cream and toothpaste as well.",
+    "options": [
+     "Right: it comes from red algae.",
+     "Right: nori is a red alga.",
+     "Not right: it comes from a mold, which is a fungus.",
+     "Not right: bacteria make it from milk.",
+     "Right: it is dug from deposits of old diatoms."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-14",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A kelp has blades, a stem-like stipe and a root-like holdfast. Why are these not called leaves, stem and root?",
+   "options": [
+    "They evolved apart and are built differently",
+    "They are too small to be called by those names",
+    "They have no cells",
+    "They do no photosynthesis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Similar jobs and similar shapes, but separate origins.",
+    "options": [
+     "Right: a holdfast, for example, only grips and does not take up water.",
+     "A kelp can be over 30 m long.",
+     "Kelp is made of many cells.",
+     "The blades do a great deal of it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-15",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Corals are animals. In their cells live dinoflagellates that give them sugar. In very warm water the corals lose these partners and turn white. What happens to a coral that stays white for months?",
+   "options": [
+    "It grows faster, with more room in its cells",
+    "It turns into a green alga",
+    "It starves, since most of its sugar is gone",
+    "Nothing, because the partners were parasites"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the water cools soon, new partners can move in and the color returns.",
+    "options": [
+     "It has lost its main source of food.",
+     "An animal cannot do that.",
+     "Right: it can catch some food, but often not enough.",
+     "They fed the coral. Parasites harm their host."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-16",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do kelp, sea lettuce (a green alga) and a red seaweed have in common? Select all that apply.",
+   "options": [
+    "A recent shared ancestor that was a seaweed",
+    "Many cells and photosynthesis",
+    "Chlorophyll <i>b</i>",
+    "A place in Archaeplastida"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "“Seaweed” is a way of life, not a clade.",
+    "options": [
+     "Not right: large bodies evolved separately in the three lines.",
+     "Right: this is why all three are called seaweeds.",
+     "Not right: of the three, the green alga has it.",
+     "Not right: kelp is in SAR."
+    ]
+   }
+  },
+  {
+   "id": "gbi-algae-photosynthetic-protists-17",
+   "unit": "protists-fungi",
+   "topic": "algae-photosynthetic-protists",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Name the group.",
+   "why": {
+    "correct": "Do not mix up red tides and red algae."
+   },
+   "specific": {
+    "frame": "Glass-like cases of silica: ___. Two flagella, and sometimes red tides: ___. The giant seaweeds of cold coasts: ___.",
+    "slots": {
+     "a": {
+      "label": "Silica",
+      "options": [
+       "diatoms",
+       "dinoflagellates"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their plates are cellulose."
+      }
+     },
+     "b": {
+      "label": "Two flagella",
+      "options": [
+       "dinoflagellates",
+       "diatoms",
+       "red algae"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most diatom cells have no flagella.",
+       "2": "Red tides are named for the color of the water. Red algae do not cause them."
+      }
+     },
+     "c": {
+      "label": "Giant seaweeds",
+      "options": [
+       "brown algae",
+       "green algae"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are mostly small."
+      }
+     }
+    },
+    "model": "Diatoms have cases of silica. Dinoflagellates have two flagella and can cause red tides. The giant seaweeds are brown algae."
+   }
+  }
+ ]
+}

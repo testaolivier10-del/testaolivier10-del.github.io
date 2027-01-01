@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "lymphocyte-types-s1": {
+   "kind": "quantitative",
+   "title": "Sorting blood lymphocytes",
+   "text": "Invented data. A laboratory labels the lymphocytes of a healthy adult with colored tags for CD markers. CD3 is on all T cells, CD19 on B cells, and CD56 without CD3 on natural killer cells. The person has 2,200 lymphocytes per µL.",
+   "invented": true,
+   "table": {
+    "caption": "Markers on lymphocytes (invented data for practice)",
+    "cols": [
+     "Marker",
+     "Share of lymphocytes"
+    ],
+    "rows": [
+     [
+      "CD3",
+      "72%"
+     ],
+     [
+      "CD3 and CD4",
+      "46%"
+     ],
+     [
+      "CD3 and CD8",
+      "24%"
+     ],
+     [
+      "CD19",
+      "13%"
+     ],
+     [
+      "CD56, no CD3",
+      "14%"
+     ]
+    ]
+   }
+  },
+  "lymphocyte-types-s2": {
+   "kind": "quantitative",
+   "title": "Three ways to be recognized",
+   "text": "Invented data. Lymphocytes with a receptor that fits one viral protein are mixed with different materials. The share of cells that respond is recorded.",
+   "invented": true,
+   "table": {
+    "caption": "Response of matching lymphocytes (invented data for practice)",
+    "cols": [
+     "Material",
+     "B cells that respond",
+     "T cells that respond"
+    ],
+    "rows": [
+     [
+      "Whole viral protein, free in fluid",
+      "82%",
+      "1%"
+     ],
+     [
+      "Whole viral protein, unfolded",
+      "4%",
+      "1%"
+     ],
+     [
+      "Skin cells that made the viral protein inside",
+      "3%",
+      "79%"
+     ],
+     [
+      "Skin cells without the virus",
+      "2%",
+      "1%"
+     ]
+    ]
+   }
+  },
+  "lymphocyte-types-s3": {
+   "kind": "quantitative",
+   "title": "Killers in the first days",
+   "text": "Invented data. Mice are infected with a virus. The number of infected cells in the liver is counted, as a percent of the peak in ordinary mice.",
+   "invented": true,
+   "table": {
+    "caption": "Infected cells (percent of the ordinary peak) (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Day 2",
+     "Day 8"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "60",
+      "2"
+     ],
+     [
+      "No natural killer cells",
+      "190",
+      "6"
+     ],
+     [
+      "No CD8 T cells",
+      "62",
+      "85"
+     ],
+     [
+      "Neither",
+      "195",
+      "240"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-lymphocyte-types-1",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do T cells mature?",
+   "options": [
+    "In the bone marrow",
+    "In the blood",
+    "In the thymus",
+    "In the skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "B for bone marrow and T for thymus is an easy way to remember it.",
+    "options": [
+     "T cells start there but leave early. B cells mature there.",
+     "Blood carries them but does not train them.",
+     "Right: the T stands for thymus.",
+     "Some T cells live in the skin later, but they do not mature there."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-2",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which T cells carry CD8, and what do they do?",
+   "options": [
+    "Cytotoxic T cells, which kill infected cells",
+    "Helper T cells, which direct other cells",
+    "B cells, which release their receptors",
+    "Natural killer cells, which lack T cell receptors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CD4 goes with help and CD8 with killing.",
+    "options": [
+     "Right: CD8 marks the killers.",
+     "Helper T cells carry CD4.",
+     "B cells are not T cells and carry other markers, such as CD19.",
+     "They are not T cells. Their usual marker is CD56."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-3",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many helper T cells per µL does this person have?",
+   "stimulus": "lymphocyte-types-s1",
+   "why": {
+    "correct": "Helper T cells carry CD3 and CD4: 0.46 × 2,200 = 1,012 per µL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2200,
+      0.46
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2200,
+        0.72
+       ]
+      },
+      "why": "That is all T cells. Helpers are the ones with CD4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-4",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio of CD4 T cells to CD8 T cells?",
+   "stimulus": "lymphocyte-types-s1",
+   "why": {
+    "correct": "46/24 = 1.9. In healthy adults it is usually between about 1 and 3 or 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      46,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24,
+        46
+       ]
+      },
+      "why": "That is CD8 to CD4. Put CD4 on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-5",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "CD4 and CD8 add up to 70%, but CD3 is 72%. What is the most likely reason?",
+   "stimulus": "lymphocyte-types-s1",
+   "options": [
+    "Some T cells were counted as B cells",
+    "A few T cells lack both markers",
+    "Natural killer cells carry CD3",
+    "The percentages have to add up to 100"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "CD3 is part of the T cell receptor complex, so it marks every T cell.",
+    "options": [
+     "B cells lack CD3 and were counted on their own.",
+     "Right: a small share of T cells has CD3 without either marker.",
+     "The table separates them because they lack CD3.",
+     "CD4 and CD8 are parts of the CD3 share, not of the whole."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-6",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a second person CD19 is 0% and the other shares are higher. Which function is lost?",
+   "stimulus": "lymphocyte-types-s1",
+   "options": [
+    "Killing of infected cells by T cells",
+    "Help from CD4 T cells",
+    "Early killing by natural killer cells",
+    "Release of receptors into the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the marker, name the cell, then name the job.",
+    "options": [
+     "CD8 T cells are present.",
+     "CD4 T cells are present.",
+     "Cells with CD56 are present.",
+     "Right: CD19 marks B cells, and they carry out humoral immunity."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-7",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a B cell receptor recognize in this test?",
+   "stimulus": "lymphocyte-types-s2",
+   "options": [
+    "Short pieces shown by another cell",
+    "The shape of a free protein",
+    "The order of amino acids, whatever the shape",
+    "A signal that skin cells release"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many targets of B cells are shapes on a surface. Some B cells do bind short, straight stretches as well.",
+    "options": [
+     "Infected skin cells drew almost no response from B cells.",
+     "Right: unfolding it drops the response from 82% to 4%.",
+     "The unfolded protein has the same order but almost no effect.",
+     "Skin cells of either kind gave 2 to 3%."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-8",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did T cells respond to the infected cells but not to the free protein?",
+   "stimulus": "lymphocyte-types-s2",
+   "options": [
+    "They see pieces of protein held on a cell surface",
+    "They respond to any cell that touches them",
+    "They respond to proteins that are unfolded",
+    "They are stuck to skin cells before the test starts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why T cells suit microbes that hide inside cells.",
+    "options": [
+     "Right: a T cell receptor needs its target cut up and displayed by a cell.",
+     "Skin cells without the virus gave 1%.",
+     "Free unfolded protein gave 1%.",
+     "Then healthy skin cells would give a response as well."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-9",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times stronger was the T cell response to infected cells than to healthy cells?",
+   "stimulus": "lymphocyte-types-s2",
+   "why": {
+    "correct": "79% / 1% = 79 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      79,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        79,
+        1
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-10",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cells matter most on day 2, and which on day 8?",
+   "stimulus": "lymphocyte-types-s3",
+   "options": [
+    "CD8 T cells on day 2, natural killer cells on day 8",
+    "CD8 T cells on both days",
+    "Natural killer cells on day 2, CD8 T cells on day 8",
+    "Natural killer cells on both days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Natural killer cells are ready at once. CD8 T cells must first multiply.",
+    "options": [
+     "Removing CD8 T cells changes day 2 hardly at all: 62 against 60.",
+     "Day 2 changes when natural killer cells are missing.",
+     "Right: each loss shows up mainly at its own time.",
+     "By day 8 mice without them have nearly caught up."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-11",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more infected cells are there on day 2 without natural killer cells than in ordinary mice? Give one decimal place.",
+   "stimulus": "lymphocyte-types-s3",
+   "why": {
+    "correct": "190/60 = 3.2 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      190,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        190,
+        60
+       ]
+      },
+      "why": "That is the difference. Divide for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-12",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do mice without natural killer cells almost catch up by day 8?",
+   "stimulus": "lymphocyte-types-s3",
+   "options": [
+    "The virus dies by itself after a week",
+    "Natural killer cells grow back by day 8",
+    "B cells turn into natural killer cells",
+    "Their CD8 T cells have multiplied"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Layers of defense overlap. Losing one delays control, and losing both removes it.",
+    "options": [
+     "In mice without both kinds of killer the number keeps rising.",
+     "The mice have none, and the day 8 result has a simpler cause.",
+     "B cells do not change into natural killer cells.",
+     "Right: the late defense works even though the early one was missing."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-13",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about lymphocytes are right? Select all that apply.",
+   "options": [
+    "Any lymphocyte belongs to adaptive immunity",
+    "All the B cell receptors on one cell fit the same target",
+    "T cells and B cells look alike under an ordinary microscope",
+    "Helper T cells kill bacteria by swallowing them"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Looks say little about lymphocytes, so CD markers matter.",
+    "options": [
+     "Natural killer cells are lymphocytes of innate immunity.",
+     "Right: one cell, one kind of receptor.",
+     "Right: markers or function are needed to tell them apart.",
+     "They send signals. Phagocytes do the swallowing."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-14",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A blood lymphocyte is tested. Which result would point to a natural killer cell and not to a T cell? Select all that apply.",
+   "options": [
+    "It has a large round nucleus",
+    "It kills cells infected with a virus",
+    "It has CD56 but no CD3",
+    "It came from the bone marrow in the first place"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A marker that is missing can say as much as one that is present.",
+    "options": [
+     "Most lymphocytes do.",
+     "Cytotoxic T cells do that as well.",
+     "Right: CD3 is on T cells, so its absence rules them out.",
+     "All blood cells do."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-15",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In some infections helper T cells are lost first. Why do both humoral and cell-mediated immunity then weaken?",
+   "options": [
+    "Helpers send signals that B cells and killers need",
+    "Helpers turn into B cells and killers when needed",
+    "Helpers carry oxygen to the other lymphocytes",
+    "Helpers are the cells that swallow most microbes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why losing CD4 T cells, as in untreated HIV infection, opens the door to so many kinds of infection.",
+    "options": [
+     "Right: helpers direct both branches, so both lose strength.",
+     "The kinds are set during development. Helpers do not change into B cells.",
+     "Red blood cells do that.",
+     "Phagocytes do that."
+    ]
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-16",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each cell with its partner.",
+   "why": {
+    "correct": "Marker, cell, job."
+   },
+   "specific": {
+    "frame": "A helper T cell shows ___ on its surface. A cytotoxic T cell shows ___. A B cell can release its receptor and so protects ___.",
+    "slots": {
+     "a": {
+      "label": "Helper",
+      "options": [
+       "CD4",
+       "CD8",
+       "CD19"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD8 marks cytotoxic T cells.",
+       "2": "CD19 marks B cells."
+      }
+     },
+     "b": {
+      "label": "Cytotoxic",
+      "options": [
+       "CD8",
+       "CD4",
+       "CD56"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD4 marks helper T cells.",
+       "2": "CD56 is the usual marker of natural killer cells."
+      }
+     },
+     "c": {
+      "label": "Where",
+      "options": [
+       "body fluids",
+       "the inside of infected cells",
+       "the outer layer of skin only"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Released receptors stay outside living cells. T cells deal with infected cells.",
+       "2": "They travel in blood and other fluids."
+      }
+     }
+    },
+    "model": "Helper T cells show CD4, cytotoxic T cells show CD8, and B cells protect the body fluids."
+   }
+  },
+  {
+   "id": "imm-lymphocyte-types-17",
+   "unit": "immune-overview",
+   "topic": "lymphocyte-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus is multiplying inside lung cells. Which cell can remove this source of new virus?",
+   "options": [
+    "A helper T cell acting on its own",
+    "A matching cytotoxic T cell",
+    "A B cell that fits the virus",
+    "A red blood cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Outside cells, think B cells. Inside cells, think T cells and natural killer cells.",
+    "options": [
+     "It sends signals and does not usually kill the infected cell.",
+     "Right: it kills the infected cell, so no more virus is made there.",
+     "What B cells release can block free virus but does not reach the inside of a cell.",
+     "It carries oxygen and has no such role."
+    ]
+   }
+  }
+ ]
+}

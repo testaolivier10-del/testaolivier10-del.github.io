@@ -1,0 +1,71 @@
+{
+ "topic": "controls-blinding",
+ "hook": "People with headaches put on a patch, and a month later they have three fewer bad days. It sounds like a success. But a plain patch saves two of those days, and doing nothing saves almost one.",
+ "prereq": [
+  {
+   "q": "In an experiment on roses and garlic, what is a treatment?",
+   "options": [
+    "A condition that the researchers give",
+    "A rose that recovers",
+    "The number of aphids"
+   ],
+   "correct": 0,
+   "why": "Garlic and no garlic are the two treatments.",
+   "review": "observational-experimental"
+  },
+  {
+   "q": "A question or a scale pushes all answers one way. What is that called?",
+   "options": [
+    "Measurement bias",
+    "Sampling error",
+    "Undercoverage"
+   ],
+   "correct": 0,
+   "why": "Expectations can push measurements too. That is what blinding prevents.",
+   "review": "sampling-bias-error"
+  }
+ ],
+ "figure": {
+  "figure": "three-groups-patch",
+  "caption": "Each group adds one more ingredient. The difference between neighbors shows what the ingredient does."
+ },
+ "chain": [
+  {
+   "cause": "A group gets better during a study",
+   "effect": "time, attention, hope and the drug may all have helped"
+  },
+  {
+   "cause": "A placebo group gets all of these except the drug",
+   "effect": "the difference between the groups is due to the drug"
+  },
+  {
+   "cause": "People know who got what",
+   "effect": "hopes and judgments differ between the groups"
+  },
+  {
+   "cause": "No one knows until the end",
+   "effect": "expectations are the same in both groups"
+  }
+ ],
+ "ideas": [
+  "The <b>control group</b> matches the treated group in each detail but the one being tested.",
+  "A <b>negative control</b> should show nothing. A <b>positive control</b> should show the effect. Both check the method.",
+  "A <b>placebo</b> equalizes the act of being treated. A <b>sham</b> does so for surgery.",
+  "<b>Blinding</b> patients, carers and assessors keeps expectations equal."
+ ],
+ "misconception": {
+  "wrong": "The patients improved after the treatment, so the treatment works.",
+  "right": "Compare with a control group. Part of the improvement comes from time and from being treated."
+ },
+ "check": [
+  "bst-controls-blinding-1",
+  "bst-controls-blinding-2",
+  "bst-controls-blinding-3",
+  "bst-controls-blinding-5",
+  "bst-controls-blinding-7",
+  "bst-controls-blinding-8",
+  "bst-controls-blinding-14",
+  "bst-controls-blinding-15"
+ ],
+ "summary": "A control group shows what would have happened anyway, so the effect is a difference and not a change. Negative controls catch false alarms, and positive controls make a \"nothing found\" believable. Placebos and shams equalize the act of being treated. Blinding keeps the expectations of patients, carers and assessors out of the results."
+}

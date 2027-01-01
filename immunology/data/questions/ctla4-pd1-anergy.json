@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "ctla4-pd1-anergy-s1": {
+   "kind": "quantitative",
+   "title": "Taking the brake away",
+   "text": "Mice are bred without one or two receptors. One group also gets CTLA4-Ig, a soluble form of CTLA-4, from birth. The pattern follows published experiments.",
+   "invented": true,
+   "table": {
+    "caption": "Mice without brake receptors (invented data for practice)",
+    "cols": [
+     "Mice",
+     "T cells in the lymph nodes (millions)",
+     "Alive at 6 weeks (%)"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "30",
+      "100"
+     ],
+     [
+      "CTLA-4 missing",
+      "310",
+      "0"
+     ],
+     [
+      "CTLA-4 missing, given CTLA4-Ig",
+      "34",
+      "100"
+     ],
+     [
+      "CTLA-4 and CD28 missing",
+      "27",
+      "98"
+     ],
+     [
+      "PD-1 missing",
+      "36",
+      "100"
+     ]
+    ]
+   }
+  },
+  "ctla4-pd1-anergy-s2": {
+   "kind": "quantitative",
+   "title": "Two receptors, one partner",
+   "text": "Researchers at Oxford measured how tightly the two receptors bind human CD80 at 37 °C. K<sub>d</sub> is the level at which half of the receptors are filled.",
+   "source": "van der Merwe and colleagues, 1997, Journal of Experimental Medicine",
+   "table": {
+    "caption": "Binding to CD80",
+    "cols": [
+     "Receptor",
+     "K<sub>d</sub> for CD80 (µM)"
+    ],
+    "rows": [
+     [
+      "CTLA-4",
+      "0.42"
+     ],
+     [
+      "CD28",
+      "4"
+     ]
+    ]
+   }
+  },
+  "ctla4-pd1-anergy-s3": {
+   "kind": "quantitative",
+   "title": "Silent, but why?",
+   "text": "Four groups of T cells with the same receptor get mature dendritic cells with their peptide. Some groups get an addition.",
+   "invented": true,
+   "table": {
+    "caption": "Response to the peptide (invented data for practice)",
+    "cols": [
+     "T cells",
+     "Addition",
+     "IL-2 made (%)",
+     "Cells that divide (%)"
+    ],
+    "rows": [
+     [
+      "Naive",
+      "none",
+      "100",
+      "85"
+     ],
+     [
+      "Group S",
+      "none",
+      "4",
+      "6"
+     ],
+     [
+      "Group S",
+      "IL-2",
+      "5",
+      "71"
+     ],
+     [
+      "Group E",
+      "none",
+      "8",
+      "15"
+     ],
+     [
+      "Group E",
+      "antibody that blocks PD-1",
+      "41",
+      "58"
+     ]
+    ]
+   }
+  },
+  "ctla4-pd1-anergy-s4": {
+   "kind": "quantitative",
+   "title": "A short and a long infection",
+   "text": "Mice get one of two related viruses. One is cleared in 8 days. The other stays in the body. T cells for the same viral peptide are followed.",
+   "invented": true,
+   "table": {
+    "caption": "T cells against one viral peptide (invented data for practice)",
+    "cols": [
+     "Infection",
+     "Day",
+     "PD-1 on the T cells (relative)",
+     "Cells that make two or more cytokines (%)"
+    ],
+    "rows": [
+     [
+      "Cleared",
+      "8",
+      "60",
+      "55"
+     ],
+     [
+      "Cleared",
+      "40",
+      "4",
+      "78"
+     ],
+     [
+      "Lasting",
+      "8",
+      "64",
+      "49"
+     ],
+     [
+      "Lasting",
+      "40",
+      "95",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "imm-ctla4-pd1-anergy-1",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is anergy?",
+   "options": [
+    "A live T cell that ignores its peptide",
+    "A dead T cell that has been eaten by a macrophage",
+    "A T cell that has not met its peptide so far",
+    "A T cell that has lost its receptor genes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The word comes from Greek for \"without work\".",
+    "options": [
+     "Right: it first met the peptide without costimulation and has been silenced.",
+     "An anergic cell is alive and circulates.",
+     "Such a cell is naive, and it can respond.",
+     "The genes and the receptor are still there."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-2",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the number of lymph node T cells rise when CTLA-4 is missing?",
+   "stimulus": "ctla4-pd1-anergy-s1",
+   "why": {
+    "correct": "$\\frac{310}{30} = 10.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      310,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 280,
+      "why": "That is the difference in millions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-3",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does CTLA4-Ig rescue the mice without CTLA-4?",
+   "stimulus": "ctla4-pd1-anergy-s1",
+   "options": [
+    "It blocks the T cell receptor on each T cell",
+    "It kills the T cells that have divided too often",
+    "It enters the T cells and works as their CTLA-4",
+    "It covers CD80 and CD86, so CD28 gets no signal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The disease needs CD80 and CD86. Hide them, and it does not start.",
+    "options": [
+     "It binds CD80 and CD86, on other cells.",
+     "The counts are normal because the cells never started to multiply.",
+     "It is a soluble protein that stays outside the cells.",
+     "Right: the drug does from outside what the missing receptor did."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-4",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the mice without CTLA-4 and CD28 show?",
+   "stimulus": "ctla4-pd1-anergy-s1",
+   "options": [
+    "CD28 is what normally holds T cells back",
+    "The harm in the first came through CD28",
+    "The harm in the first came through PD-1",
+    "CTLA-4 is needed for T cells to develop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Removing two parts at once can show which one acts through the other.",
+    "options": [
+     "CD28 pushes them forward.",
+     "Right: take away the gas pedal, and the missing brake no longer matters.",
+     "PD-1 is present in both strains.",
+     "T cell numbers are close to normal without it."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-5",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times tighter does CTLA-4 bind CD80?",
+   "stimulus": "ctla4-pd1-anergy-s2",
+   "why": {
+    "correct": "$\\frac{4}{0.42} = 9.5$ times. A smaller K<sub>d</sub> means tighter binding."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      0.42
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.42,
+        4
+       ]
+      },
+      "why": "Turn the ratio round. The smaller number belongs to the tighter binder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-6",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that CD80 is present at an effective level of 2 µM. What percentage of CD28 is filled, if CTLA-4 is absent?",
+   "stimulus": "ctla4-pd1-anergy-s2",
+   "why": {
+    "correct": "$\\frac{2}{2 + 4} = 33\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Half would be filled at 4 µM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-7",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the share of CTLA-4 that is filled at the same 2 µM. Then give the number.",
+   "stimulus": "ctla4-pd1-anergy-s2",
+   "why": {
+    "correct": "$\\frac{2}{2 + 0.42} = 0.83$."
+   },
+   "setup": {
+    "answer": "2 / (2 + 0.42)",
+    "mistakes": [
+     {
+      "expr": "(2 + 0.42) / 2",
+      "why": "You turned the fraction round. A share cannot be above 1."
+     },
+     {
+      "expr": "0.42 / (2 + 0.42)",
+      "why": "That is the empty share."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "bound",
+      "args": [
+       2,
+       0.42
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-8",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dendritic cells calm down and CD80 drops from 2 µM to 0.4 µM. Which receptor loses more of its signal, as a share of what it had?",
+   "stimulus": "ctla4-pd1-anergy-s2",
+   "options": [
+    "Neither of them",
+    "CTLA-4",
+    "Both the same",
+    "CD28"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When CD80 is scarce, the brake wins. CTLA-4 even makes it scarcer, since it pulls CD80 and CD86 off the other cell.",
+    "options": [
+     "Both fall when there is less ligand.",
+     "It still has about half of its sites filled.",
+     "The tighter binder keeps more of its ligand.",
+     "Right: it falls from 33% to 9% filled. CTLA-4 falls from 83% to 49%."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-9",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Group S met its peptide on resting cells two weeks ago. Which term fits it?",
+   "stimulus": "ctla4-pd1-anergy-s3",
+   "options": [
+    "Exhausted",
+    "Anergic",
+    "Deleted",
+    "Naive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "History matters: ask how the cell first met its antigen.",
+    "options": [
+     "That follows weeks of strong stimulation, and these cells had one weak meeting.",
+     "Right: signal 1 came without signal 2, and the cells now fail to make IL-2.",
+     "Deleted cells are dead. These can still divide with IL-2.",
+     "Naive cells have not met their peptide, and they respond."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-10",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the row with added IL-2 show about group S?",
+   "stimulus": "ctla4-pd1-anergy-s3",
+   "options": [
+    "The cells can divide but make little IL-2",
+    "The cells have lost the receptor for the peptide",
+    "The cells turned naive again after they got IL-2",
+    "The cells have lost the machinery to copy their DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a classic sign of anergy, first seen in cell culture.",
+    "options": [
+     "Right: given IL-2 from outside, 71% divide.",
+     "The block lies after the receptor. IL-2 gets round it.",
+     "They still make hardly any IL-2 themselves: 5%.",
+     "Then no addition would make them divide."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-11",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Group E comes from mice with an infection that has lasted for two months. What does the antibody do?",
+   "stimulus": "ctla4-pd1-anergy-s3",
+   "options": [
+    "It supplies IL-2 to cells that make too little",
+    "It turns the cells back into naive cells",
+    "It keeps PD-1 from meeting its partner",
+    "It gives the cells a new T cell receptor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some function returns, and not all of it. Long exhausted cells recover poorly.",
+    "options": [
+     "It raises their own IL-2 from 8% to 41%.",
+     "They recover in part and stay experienced cells.",
+     "Right: with the brake off, part of the function comes back.",
+     "The receptor is the same before and after."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-12",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does PD-1 on day 8 tell you?",
+   "stimulus": "ctla4-pd1-anergy-s4",
+   "options": [
+    "That the T cells are exhausted by then",
+    "That the infection is going to last",
+    "That the T cells have become anergic",
+    "That the T cells have been activated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "PD-1 is a normal part of activation. It becomes a sign of exhaustion if it stays high while function falls.",
+    "options": [
+     "About half of them make several cytokines, in both groups.",
+     "Day 8 looks alike in both.",
+     "They work well on day 8.",
+     "Right: it is about the same in both infections at that time."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-13",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What keeps PD-1 high on day 40 in the lasting infection?",
+   "stimulus": "ctla4-pd1-anergy-s4",
+   "options": [
+    "The virus makes PD-1 itself",
+    "The thymus releases PD-1",
+    "The antigen is still there",
+    "The T cells were made anew"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where the antigen was removed, PD-1 fell to 4.",
+    "options": [
+     "PD-1 is made by the T cell from its own gene.",
+     "It is a membrane protein of the T cells.",
+     "Right: the T cell receptor goes on signaling, and PD-1 stays up.",
+     "New naive cells carry little PD-1."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-14",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Exhaustion looks like a failure. What could be its benefit in a lasting infection?",
+   "stimulus": "ctla4-pd1-anergy-s4",
+   "options": [
+    "It lets the virus activate more naive T cells",
+    "It limits the damage T cells do to the tissue",
+    "It gives the T cells a stronger grip on the peptide",
+    "It helps the T cells to clear the virus sooner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The brake trades control of the microbe for less harm to the body.",
+    "options": [
+     "Nothing in the table suggests this, and it would not help the host.",
+     "Right: in mice without PD-1 or its partner, such an infection can kill through the immune response itself.",
+     "The receptor does not change.",
+     "The virus stays. Function has fallen."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-15",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements fit CTLA-4 better than PD-1? Select all that apply.",
+   "options": [
+    "It can be triggered by cells of an inflamed tissue without CD80",
+    "It acts mostly while T cells are being started in lymph nodes",
+    "It competes with CD28 for the same partners",
+    "It appears on exhausted T cells and on no others"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Two brakes: one at the start, one at the work site. The division is not strict.",
+    "options": [
+     "Such cells show PD-L1, the partner of PD-1.",
+     "PD-1 is known above all for its work in the tissue.",
+     "PD-1 has partners of its own, PD-L1 and PD-L2.",
+     "CTLA-4 is found on T cells soon after activation."
+    ]
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-16",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell the two quiet states apart.",
+   "why": {
+    "correct": "Ask for the history of the cell."
+   },
+   "specific": {
+    "frame": "A T cell that met its peptide without costimulation becomes ___. A T cell that has seen its antigen for months becomes ___ and carries much ___. Adding ___ can make many cells of the first kind divide again.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "anergic",
+       "exhausted"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Exhaustion follows a long, strong stimulation."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "exhausted",
+       "naive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A naive cell has not met its antigen."
+      }
+     },
+     "c": {
+      "label": "Receptor",
+      "options": [
+       "PD-1",
+       "CD28"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CD28 is the gas pedal. The brake is PD-1."
+      }
+     },
+     "d": {
+      "label": "Cytokine",
+      "options": [
+       "IL-2",
+       "interferon gamma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It raises PD-L1. It does not end anergy."
+      }
+     }
+    },
+    "model": "No second signal: anergy. Antigen for too long: exhaustion, with much PD-1. IL-2 can restore division in anergic cells."
+   }
+  },
+  {
+   "id": "imm-ctla4-pd1-anergy-17",
+   "unit": "t-cell-activation",
+   "topic": "ctla4-pd1-anergy",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Abatacept covers CD80 and CD86. It is given to people with rheumatoid arthritis. Which effect do you expect? Select all that apply.",
+   "options": [
+    "Effector T cells lose their T cell receptor",
+    "PD-L1 can no longer be bound by PD-1",
+    "Fewer naive T cells are activated",
+    "Dendritic cells stop showing peptides on MHC"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The price is a weaker response to new infections and vaccines.",
+    "options": [
+     "The drug does not touch it.",
+     "That is another pair.",
+     "They get no second signal.",
+     "Signal 1 goes on as before."
+    ]
+   }
+  }
+ ]
+}

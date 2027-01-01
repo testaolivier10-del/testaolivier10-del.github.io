@@ -59,6 +59,11 @@
     { key: 'generalchemistry', dir: 'generalchemistry' },
     { key: 'collegephysics', dir: 'collegephysics' },
     { key: 'evolution', dir: 'evolution' },
+    { key: 'generalbiology', dir: 'generalbiology' },
+    { key: 'biostatistics', dir: 'biostatistics' },
+    { key: 'humanphysiology', dir: 'humanphysiology' },
+    { key: 'ecology', dir: 'ecology' },
+    { key: 'immunology', dir: 'immunology' },
   ];
   // courses:end
 

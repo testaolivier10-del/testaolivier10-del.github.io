@@ -334,6 +334,51 @@ jobs:
         run: node scripts/build-evolution.mjs --check
       - name: the Evolution content follows its rules
         run: node scripts/check-evolution-content.mjs --check
+      # General Biology, the same three checks (docs/college-courses-3.md): the
+      # ordering rule, the generated pages against generalbiology/data, and the
+      # authored data against its rules (keys recomputed by GbiCalc). Only published chapters fail.
+      - name: the General Biology course uses no concept before it is taught
+        run: node scripts/check-generalbiology-map.mjs --check
+      - name: the General Biology pages match their data
+        run: node scripts/build-generalbiology.mjs --check
+      - name: the General Biology content follows its rules
+        run: node scripts/check-generalbiology-content.mjs --check
+      # Biostatistics, the same three checks (docs/college-courses-3.md): the
+      # ordering rule, the generated pages against biostatistics/data, and the
+      # authored data against its rules (keys recomputed by BstCalc). Only published chapters fail.
+      - name: the Biostatistics course uses no concept before it is taught
+        run: node scripts/check-biostatistics-map.mjs --check
+      - name: the Biostatistics pages match their data
+        run: node scripts/build-biostatistics.mjs --check
+      - name: the Biostatistics content follows its rules
+        run: node scripts/check-biostatistics-content.mjs --check
+      # Human Physiology, the same three checks (docs/college-courses-3.md): the
+      # ordering rule, the generated pages against humanphysiology/data, and the
+      # authored data against its rules (keys recomputed by HphCalc). Only published chapters fail.
+      - name: the Human Physiology course uses no concept before it is taught
+        run: node scripts/check-humanphysiology-map.mjs --check
+      - name: the Human Physiology pages match their data
+        run: node scripts/build-humanphysiology.mjs --check
+      - name: the Human Physiology content follows its rules
+        run: node scripts/check-humanphysiology-content.mjs --check
+      # Ecology, the same three checks (docs/college-courses-3.md): the
+      # ordering rule, the generated pages against ecology/data, and the
+      # authored data against its rules (keys recomputed by EcoCalc). Only published chapters fail.
+      - name: the Ecology course uses no concept before it is taught
+        run: node scripts/check-ecology-map.mjs --check
+      - name: the Ecology pages match their data
+        run: node scripts/build-ecology.mjs --check
+      - name: the Ecology content follows its rules
+        run: node scripts/check-ecology-content.mjs --check
+      # Immunology, the same three checks (docs/college-courses-3.md): the
+      # ordering rule, the generated pages against immunology/data, and the
+      # authored data against its rules (keys recomputed by ImmCalc). Only published chapters fail.
+      - name: the Immunology course uses no concept before it is taught
+        run: node scripts/check-immunology-map.mjs --check
+      - name: the Immunology pages match their data
+        run: node scripts/build-immunology.mjs --check
+      - name: the Immunology content follows its rules
+        run: node scripts/check-immunology-content.mjs --check
       # The ochem homepage lists the chapters twice (the path of nodes and the
       # JSON-LD syllabus). Both are generated from curriculum.js; a stale copy
       # would show a reader, and a search engine, the wrong course.

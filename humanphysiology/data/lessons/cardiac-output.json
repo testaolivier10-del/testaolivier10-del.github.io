@@ -1,0 +1,68 @@
+{
+ "topic": "cardiac-output",
+ "hook": "A trained rower and a person with a failing heart can lie side by side, each pumping 5 L of blood a minute. Ask them to climb the stairs and the difference shows at once.",
+ "prereq": [
+  {
+   "q": "What is the end-diastolic volume?",
+   "options": [
+    "The blood in a ventricle when filling ends",
+    "The blood left in a ventricle after ejection",
+    "The blood ejected in one beat"
+   ],
+   "correct": 0,
+   "why": "Filling ends just before the ventricle contracts, so this is its largest volume.",
+   "review": "cardiac-cycle"
+  },
+  {
+   "q": "A tank at steady state gains 6 g of salt a minute, and 2 g leaves in each liter that flows out. What is the flow out?",
+   "options": [
+    "3 L/min",
+    "12 L/min",
+    "8 L/min"
+   ],
+   "correct": 0,
+   "why": "In equals out: 6 = flow × 2, so the flow is 3 L/min.",
+   "review": "mass-balance"
+  }
+ ],
+ "figure": {
+  "figure": "cardiac-output-fick",
+  "caption": "The method needs only mass balance: oxygen gained per minute, divided by oxygen gained per liter."
+ },
+ "chain": [
+  {
+   "cause": "EDV minus ESV",
+   "effect": "gives stroke volume, the blood ejected in a beat"
+  },
+  {
+   "cause": "Stroke volume times heart rate",
+   "effect": "gives cardiac output, the blood pumped in a minute"
+  },
+  {
+   "cause": "Cardiac output times oxygen taken from each liter",
+   "effect": "gives the oxygen the body uses"
+  }
+ ],
+ "ideas": [
+  "CO = HR × SV. Divide by 1000 to go from mL to L.",
+  "SV = EDV − ESV. Ejection fraction = SV / EDV.",
+  "<b>Fick:</b> CO = oxygen uptake / (arterial − mixed venous oxygen content).",
+  "Cardiac index = CO / body surface area. Cardiac reserve = highest CO − resting CO.",
+  "Raising the rate alone shortens filling, so stroke volume falls."
+ ],
+ "misconception": {
+  "wrong": "A faster heart always pumps more blood.",
+  "right": "Output rises with rate only if stroke volume holds up. If filling time runs short and no extra blood comes back, output stays flat or falls."
+ },
+ "check": [
+  "hph-cardiac-output-1",
+  "hph-cardiac-output-2",
+  "hph-cardiac-output-3",
+  "hph-cardiac-output-4",
+  "hph-cardiac-output-6",
+  "hph-cardiac-output-7",
+  "hph-cardiac-output-11",
+  "hph-cardiac-output-15"
+ ],
+ "summary": "Cardiac output is heart rate times stroke volume, about 5 L/min at rest. Stroke volume is end-diastolic minus end-systolic volume, and ejection fraction is its share of the end-diastolic volume. The Fick principle finds the output from oxygen: uptake per minute divided by the gain per liter. Reserve, not the resting value, tells you what a heart can do."
+}

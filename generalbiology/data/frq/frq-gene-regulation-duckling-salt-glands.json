@@ -1,0 +1,186 @@
+{
+ "id": "frq-gene-regulation-duckling-salt-glands",
+ "type": "problem",
+ "points": 10,
+ "title": "Ducklings at the seashore",
+ "units": [
+  "gene-regulation"
+ ],
+ "topics": [
+  "chromatin-epigenetics",
+  "transcription-factors-rna-control",
+  "differentiation-stem-cells",
+  "cancer-genes"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A gene that answers to salt",
+  "invented": true,
+  "text": "Ducks that live by the sea get rid of extra salt through glands above the eyes. Enzyme S helps to pump the salt out. Its enhancer needs activator 1 and activator 2. Ducklings drink fresh water or salt water for a week, and a lab examines two organs.",
+  "table": {
+   "caption": "Enzyme S in ducklings (invented data for practice)",
+   "cols": [
+    "",
+    "Salt gland, fresh water",
+    "Salt gland, salt water",
+    "Liver, salt water"
+   ],
+   "rows": [
+    [
+     "Activators present",
+     "1 and 2",
+     "1 and 2",
+     "1"
+    ],
+    [
+     "Acetyl groups on histones at the gene",
+     "some",
+     "many",
+     "few"
+    ],
+    [
+     "mRNA (units)",
+     "15",
+     "90",
+     "1"
+    ],
+    [
+     "Protein (units)",
+     "20",
+     "480",
+     "1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Enzyme S is made in the salt glands and hardly at all in the liver. Use the table to explain why, although both have the gene.",
+   "rubric": [
+    {
+     "point": "The liver lacks activator 2, so the enhancer does not have both activators.",
+     "accept": [
+      "the enhancer needs activators 1 and 2"
+     ]
+    },
+    {
+     "point": "In the liver the gene lies in closed chromatin (few acetyl groups), so RNA polymerase can hardly reach it.",
+     "accept": [
+      "few acetyl groups on histones",
+      "heterochromatin"
+     ]
+    }
+   ],
+   "sample": "The enhancer of the gene needs activators 1 and 2. Salt gland cells have both, but liver cells have activator 1 alone. In the liver the histones at the gene also have few acetyl groups, so the chromatin is closed and RNA polymerase can hardly get to the promoter."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "By what factor does the mRNA in the salt glands rise when ducklings start to drink salt water? By what factor does the protein rise? Suggest one reason why the two factors differ.",
+   "rubric": [
+    {
+     "point": "mRNA: 90 ÷ 15 = 6 times.",
+     "accept": [
+      "6-fold"
+     ]
+    },
+    {
+     "point": "Protein: 480 ÷ 20 = 24 times.",
+     "accept": [
+      "24-fold"
+     ]
+    },
+    {
+     "point": "Control after transcription: more translation of each mRNA, or slower breakdown of the protein.",
+     "accept": [
+      "a microRNA is lost",
+      "the protein lasts longer",
+      "ribosomes start more often"
+     ]
+    }
+   ],
+   "sample": "The mRNA rises 90 ÷ 15 = 6 times, and the protein rises 480 ÷ 20 = 24 times. The extra factor of 4 must come from steps after transcription. Each mRNA may be translated more often, or the protein may be broken down more slowly.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       480,
+       20
+      ]
+     },
+     "prob": false,
+     "mistakes": [
+      {
+       "value": 6,
+       "why": "That is the factor for the mRNA. The box checks the protein."
+      },
+      {
+       "value": 460,
+       "why": "That is the difference. Divide to get a factor."
+      }
+     ],
+     "unit": "times",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "A small double-stranded RNA that matches the mRNA of enzyme S is put into salt gland cells. Predict what happens to the gene, to its mRNA and to the protein over the next days.",
+   "rubric": [
+    {
+     "point": "The gene does not change, and transcription goes on.",
+     "accept": [
+      "the DNA stays the same"
+     ]
+    },
+    {
+     "point": "The mRNA is cut, so its amount falls.",
+     "accept": [
+      "RNA interference",
+      "siRNA"
+     ]
+    },
+    {
+     "point": "The protein falls too, but later, because the protein that is already there has to break down first.",
+     "accept": [
+      "no new protein is made"
+     ]
+    }
+   ],
+   "sample": "This is RNA interference. The gene stays as it is and is still copied. The mRNA is cut, so its amount falls within hours. No new protein is made, and the protein that is already there breaks down slowly, so its amount falls later."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In a culture of these cells, a few begin to divide without limit. In them one copy of a gene for a growth factor receptor has a missense mutation, and the receptor is active without its growth factor. Name the kind of gene this has become, and explain why one changed copy is enough.",
+   "rubric": [
+    {
+     "point": "An oncogene (from a proto-oncogene).",
+     "accept": [
+      "oncogene"
+     ]
+    },
+    {
+     "point": "The changed receptor sends its signal whatever the product of the other copy does. It is a gain of function.",
+     "accept": [
+      "gain of function",
+      "the normal copy cannot switch it off"
+     ]
+    }
+   ],
+   "sample": "It has become an oncogene. The changed receptor tells the cell to divide all the time. The product of the healthy copy cannot stop that signal, so one changed copy is enough. For a tumor suppressor gene both copies would usually have to be lost."
+  }
+ ]
+}

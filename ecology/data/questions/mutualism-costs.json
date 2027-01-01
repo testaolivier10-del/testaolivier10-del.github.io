@@ -1,0 +1,718 @@
+{
+ "stimuli": {
+  "mutualism-costs-s1": {
+   "kind": "quantitative",
+   "title": "Two partners and their limits",
+   "text": "A plant (1) and its pollinating fly (2) follow the Lotka-Volterra mutualism model:<br>$\\frac{dN_1}{dt} = r_1 N_1\\left(1 - \\frac{N_1 - \\alpha_{12}N_2}{K_1}\\right)$, and the same for species 2 with the numbers swapped.",
+   "invented": true,
+   "table": {
+    "caption": "Values per hectare (invented data for practice)",
+    "cols": [
+     "Symbol",
+     "Meaning",
+     "Value"
+    ],
+    "rows": [
+     [
+      "<i>K</i><sub>1</sub>",
+      "plants without flies",
+      "200"
+     ],
+     [
+      "<i>K</i><sub>2</sub>",
+      "flies without plants",
+      "100"
+     ],
+     [
+      "<i>α</i><sub>12</sub>",
+      "extra plants per fly",
+      "0.5"
+     ],
+     [
+      "<i>α</i><sub>21</sub>",
+      "extra flies per plant",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "mutualism-costs-s2": {
+   "kind": "quantitative",
+   "title": "Paying the fungus",
+   "text": "Seedlings of a prairie grass grow with different amounts of mycorrhizal fungus on their roots. All pots have the same soil and light.",
+   "invented": true,
+   "table": {
+    "caption": "Gain and cost for the grass (invented data for practice)",
+    "cols": [
+     "Root length with fungus",
+     "Extra growth from minerals (g)",
+     "Growth lost as sugar for the fungus (g)"
+    ],
+    "rows": [
+     [
+      "0%",
+      "0",
+      "0"
+     ],
+     [
+      "20%",
+      "4.0",
+      "1.0"
+     ],
+     [
+      "40%",
+      "6.0",
+      "2.0"
+     ],
+     [
+      "60%",
+      "6.8",
+      "3.0"
+     ],
+     [
+      "80%",
+      "7.0",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "mutualism-costs-s3": {
+   "kind": "quantitative",
+   "title": "Lazy bacteria",
+   "text": "On the roots of a bean plant, some nodules sit in normal air. Others are kept in a gas without nitrogen, so that the bacteria in them cannot fix any. After four weeks the bacteria are counted.",
+   "invented": true,
+   "table": {
+    "caption": "What the plant does to its partners (invented data for practice)",
+    "cols": [
+     "Nodules",
+     "Oxygen let into the nodule",
+     "Bacteria per nodule"
+    ],
+    "rows": [
+     [
+      "Bacteria fix nitrogen",
+      "normal",
+      "800 million"
+     ],
+     [
+      "Bacteria fix none",
+      "lower",
+      "320 million"
+     ]
+    ]
+   }
+  },
+  "mutualism-costs-s4": {
+   "kind": "quantitative",
+   "title": "Holes in the flowers",
+   "text": "Bumblebees with short tongues bite holes into the long tubes of a mountain flower and drink the nectar. They do not touch the pollen. Hummingbirds, which pollinate the flower, tend to avoid empty flowers.",
+   "invented": true,
+   "table": {
+    "caption": "Robbed plants and their seeds (invented data for practice)",
+    "cols": [
+     "Plants",
+     "Hummingbird visits per flower per day",
+     "Seeds per plant"
+    ],
+    "rows": [
+     [
+      "Few flowers robbed",
+      "1.6",
+      "420"
+     ],
+     [
+      "Most flowers robbed",
+      "0.9",
+      "231"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-mutualism-costs-1",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a cheater in a mutualism?",
+   "options": [
+    "A partner that dies long before the other one",
+    "One that takes and gives little back",
+    "A species that competes with both partners",
+    "A predator that eats one of the partners"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word describes an effect. No bad intention is needed.",
+    "options": [
+     "Death is not cheating.",
+     "Right: it saves the cost and keeps the gain.",
+     "A competitor does not have to use the trade.",
+     "That is an enemy, not a cheat."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-2",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many plants can the hectare hold when there are 100 flies, and stay at 100?",
+   "stimulus": "mutualism-costs-s1",
+   "why": {
+    "correct": "Each fly adds 0.5 plants to the limit: $200 + 0.5 \\times 100 = 250$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      200,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "plants",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "You subtracted. In a mutualism the partner raises the limit."
+     },
+     {
+      "value": 300,
+      "why": "One fly makes room for half a plant, not a whole one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-3",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Both species now settle together. Write the setup for the number of plants at equilibrium. Then give the number.",
+   "stimulus": "mutualism-costs-s1",
+   "why": {
+    "correct": "Set both brackets to zero: $N_1 = 200 + 0.5N_2$ and $N_2 = 100 + 0.4N_1$. Together $N_1 = \\frac{K_1 + \\alpha_{12}K_2}{1 - \\alpha_{12}\\alpha_{21}} = \\frac{250}{0.80} = 312.5$ plants."
+   },
+   "setup": {
+    "answer": "(200 + 0.5 * 100) / (1 - 0.5 * 0.4)",
+    "mistakes": [
+     {
+      "expr": "(200 + 0.5 * 100) / (1 + 0.5 * 0.4)",
+      "why": "The product of the two α values is subtracted from 1."
+     },
+     {
+      "expr": "(200 - 0.5 * 100) / (1 - 0.5 * 0.4)",
+      "why": "That sign belongs to competition. Here the partner adds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "lvCoexist1",
+      "args": [
+       200,
+       100,
+       -0.5,
+       -0.4
+      ]
+     },
+     "prob": false,
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-4",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many flies are there at that equilibrium?",
+   "stimulus": "mutualism-costs-s1",
+   "why": {
+    "correct": "$N_2 = 100 + 0.4 \\times 312.5 = 225$ flies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lvCoexist1",
+     "args": [
+      100,
+      200,
+      -0.4,
+      -0.5
+     ]
+    },
+    "prob": false,
+    "unit": "flies",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "You used 200 plants. With flies there are 312.5."
+     },
+     {
+      "value": 125,
+      "why": "That is what the plants add. The first 100 flies need no plants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-5",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that <i>α</i><sub>12</sub> were 1.5 and <i>α</i><sub>21</sub> were 0.8. What would the model do?",
+   "stimulus": "mutualism-costs-s1",
+   "options": [
+    "Both species would die out",
+    "The flies would drive out the plants",
+    "It would settle at higher numbers than before",
+    "Both numbers would grow without limit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No real pair does this. It shows that the model lacks something: the benefit from a partner has to level off.",
+    "options": [
+     "Each helps the other. Nothing pushes them down.",
+     "That can happen in competition, not with plus signs.",
+     "For that the product of the two values has to be below 1.",
+     "Right: the product is 1.2. Each round of help adds more than the last."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-6",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net gain for the grass at 60%, in grams?",
+   "stimulus": "mutualism-costs-s2",
+   "why": {
+    "correct": "$6.8 - 3.0 = 3.8$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.8,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6.8,
+      "why": "That is the gain before the cost."
+     },
+     {
+      "value": 9.8,
+      "why": "You added the cost. It has to be subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-7",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which level is the partnership best for the grass?",
+   "stimulus": "mutualism-costs-s2",
+   "options": [
+    "At 20%, where the cost is lowest among pots with fungus",
+    "At 40%, where the net gain is largest",
+    "At 60%, where gain and cost are both high",
+    "At 80%, where the gain is largest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From 40% to 60% the fungus adds 0.8 g and costs 1.0 g. The last step does not pay.",
+    "options": [
+     "The net gain is 3.0 g there.",
+     "Right: 4.0 g, against 3.0, 3.8 and 3.0 g at the other levels.",
+     "The net gain is 3.8 g.",
+     "The net gain is just 3.0 g."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-8",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "More fungus than 40% would be good for the fungus. What does this say about the pair?",
+   "stimulus": "mutualism-costs-s2",
+   "options": [
+    "Each partner has its own best level",
+    "The fungus is a parasite at each of these levels",
+    "The grass and the fungus compete for light",
+    "The partners have no conflict, since both gain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A conflict of interest is normal in a mutualism. It is one more reason to expect cheating.",
+    "options": [
+     "Right: the fungus gains from more sugar even where the grass would do better with less.",
+     "The net gain of the grass is positive at each level in the table.",
+     "The fungus lives in the soil and does not use light.",
+     "They agree to trade but not on the price."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-9",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the number of bacteria lower in nodules that fix no nitrogen?",
+   "stimulus": "mutualism-costs-s3",
+   "why": {
+    "correct": "$\\frac{800 - 320}{800} = 0.60$, or 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        800,
+        320
+       ]
+      },
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-10",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this keep the mutualism going?",
+   "stimulus": "mutualism-costs-s3",
+   "options": [
+    "The plant teaches the bacteria to work harder",
+    "The plant kills the bacteria in each nodule",
+    "Lazy bacteria leave fewer descendants",
+    "Bacteria that fix nitrogen get no sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "These are sanctions. Toby Kiers and colleagues (2003) found them in soybeans in a test of this kind.",
+    "options": [
+     "The bacteria do not learn. Those that fix nitrogen multiply more.",
+     "Even poor nodules still hold hundreds of millions.",
+     "Right: cheating no longer pays.",
+     "They get more supplies, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-11",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the team change the gas and not use two strains of bacteria, one good and one poor at fixing nitrogen?",
+   "stimulus": "mutualism-costs-s3",
+   "options": [
+    "Strains that are poor at fixing nitrogen do not exist",
+    "Two strains might differ in other ways as well",
+    "A gas is cheaper than bacteria",
+    "Bacteria of two strains would fight on the same plant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same genes, one change. That is what makes the comparison fair.",
+    "options": [
+     "They do exist, and they are common in some soils.",
+     "Right: with one strain in two gases, the nitrogen fixed is the main difference.",
+     "Price is not the reason that makes the test sound.",
+     "They can share a plant and often do."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-12",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of its seeds does a heavily robbed plant lose, compared with one that is robbed little?",
+   "stimulus": "mutualism-costs-s4",
+   "why": {
+    "correct": "$\\frac{420 - 231}{420} = 0.45$, or 45%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        420,
+        231
+       ]
+      },
+      420
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-13",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Divide seeds by daily visits for both kinds of plants. What is the value for robbed plants as a percent of the value for the others?",
+   "stimulus": "mutualism-costs-s4",
+   "why": {
+    "correct": "Robbed: $\\frac{231}{0.9} = 257$. Others: $\\frac{420}{1.6} = 263$. The ratio is 98%, so each visit is worth about the same. The loss comes from fewer visits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          231,
+          0.9
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          420,
+          1.6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That compares the seeds alone. Divide each by its visits first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-14",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By which path does the robber harm the plant most, according to the table?",
+   "stimulus": "mutualism-costs-s4",
+   "options": [
+    "It drives away the pollinators",
+    "It eats the seeds of the plant",
+    "It carries pollen to the wrong species",
+    "It makes the plant produce more flowers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cheater harms both partners: the plant gets less pollen, and the hummingbird finds less nectar.",
+    "options": [
+     "Right: visits by hummingbirds fall by nearly half, and so do the seeds.",
+     "The robber takes nectar.",
+     "It does not touch the pollen.",
+     "That is not in the table, and it would not lower the seeds."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-15",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In Kenya, elephants and giraffes were fenced out of plots with ant trees for ten years. The trees then made less nectar and fewer hollow thorns for their ants. Why would this change pay for a tree?",
+   "options": [
+    "The ants had begun to eat the leaves",
+    "Trees need fewer ants when other trees shade them",
+    "The trees had run out of water",
+    "The guards had less to guard against"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Todd Palmer and colleagues (2008) also found a sting in the tail: a less helpful ant species spread, more beetles bored into the wood, and trees grew more slowly.",
+    "options": [
+     "The ants guard the tree. They did not become leaf eaters.",
+     "Nothing suggests more shade.",
+     "Trees inside and outside the fence get the same rain.",
+     "Right: without large browsers much of the benefit was gone, but the cost stayed."
+    ]
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-16",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about mutualism in a changing setting.",
+   "why": {
+    "correct": "The sign of an interaction is not fixed by the names of the species."
+   },
+   "specific": {
+    "frame": "A cleaner fish takes parasites, but also some healthy skin. Where parasites are many, the client ___. Where there are hardly any, it ___. The result shows ___.",
+    "slots": {
+     "a": {
+      "label": "Many parasites",
+      "options": [
+       "gains",
+       "loses"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The loss of parasites outweighs the loss of skin."
+      }
+     },
+     "b": {
+      "label": "Few parasites",
+      "options": [
+       "loses",
+       "gains"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is little to remove, and the bites still cost skin."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "context dependence",
+       "an obligate mutualism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about whether a species can live without its partner."
+      }
+     }
+    },
+    "model": "Where parasites are many, the client gains. Where there are hardly any, it loses. The result shows context dependence."
+   }
+  },
+  {
+   "id": "eco-mutualism-costs-17",
+   "unit": "parasites-mutualists",
+   "topic": "mutualism-costs",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which can keep a mutualism from breaking down through cheating? Select all that apply.",
+   "options": [
+    "Cutting off supplies to partners that give little",
+    "Partners that each have many others to cheat",
+    "Partners that are passed on from parent to offspring",
+    "A partner that gives more when it gets less"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Rewards for good partners, or a shared future.",
+    "options": [
+     "Right: these are sanctions.",
+     "Many short meetings make cheating easier.",
+     "Right: the partner then depends on the success of its host's family.",
+     "That would reward cheating."
+    ]
+   }
+  }
+ ]
+}

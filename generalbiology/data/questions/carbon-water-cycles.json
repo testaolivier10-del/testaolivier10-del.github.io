@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "carbon-water-cycles-s1": {
+   "kind": "quantitative",
+   "title": "A garden in a sealed jar",
+   "text": "Moss and ferns grow on soil in a sealed glass jar by a window. After some months the jar is in balance. The table gives milligrams (mg) of carbon.",
+   "invented": true,
+   "table": {
+    "caption": "Carbon in the jar (invented data for practice)",
+    "cols": [
+     "Reservoir or flow",
+     "Amount"
+    ],
+    "rows": [
+     [
+      "Air in the jar",
+      "6 mg"
+     ],
+     [
+      "Living plants",
+      "900 mg"
+     ],
+     [
+      "Soil and dead leaves",
+      "2,400 mg"
+     ],
+     [
+      "Photosynthesis",
+      "24 mg per day"
+     ],
+     [
+      "Respiration of the plants",
+      "14 mg per day"
+     ],
+     [
+      "Respiration of decomposers",
+      "10 mg per day"
+     ]
+    ]
+   }
+  },
+  "carbon-water-cycles-s2": {
+   "kind": "quantitative",
+   "title": "A lake with no way out",
+   "text": "Two rivers and rain feed a lake in a dry basin. No river leaves it. Water leaves by evaporation. The lake holds 7,500 million m³.",
+   "invented": true,
+   "table": {
+    "caption": "Water in and out of the lake (invented data for practice)",
+    "cols": [
+     "Flow",
+     "Million m³ per year"
+    ],
+    "rows": [
+     [
+      "Rivers",
+      "420"
+     ],
+     [
+      "Rain on the lake",
+      "80"
+     ],
+     [
+      "Evaporation",
+      "500"
+     ]
+    ]
+   }
+  },
+  "carbon-water-cycles-s3": {
+   "kind": "quantitative",
+   "title": "Cotton in the ground",
+   "text": "Strips of the same cotton cloth, which is nearly pure cellulose, are buried in three soils for 60 days and then weighed.",
+   "invented": true,
+   "table": {
+    "caption": "Cotton after 60 days (invented data for practice)",
+    "cols": [
+     "Soil",
+     "Temperature (°C)",
+     "Condition",
+     "Cellulose left (%)"
+    ],
+    "rows": [
+     [
+      "garden",
+      "19",
+      "moist, with air",
+      "12"
+     ],
+     [
+      "bog",
+      "18",
+      "under water, no oxygen",
+      "81"
+     ],
+     [
+      "cold mountain meadow",
+      "5",
+      "moist, with air",
+      "70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-carbon-water-cycles-1",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mg does the carbon in the air change per day?",
+   "stimulus": "carbon-water-cycles-s1",
+   "why": {
+    "correct": "In: $14 + 10 = 24$. Out: 24. The change is 0. The jar is in balance, although carbon moves all the time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        14,
+        10
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "mg/day",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "You left out the decomposers. They breathe out carbon dioxide too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-2",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does a carbon atom stay in the air of the jar on average, in hours?",
+   "stimulus": "carbon-water-cycles-s1",
+   "why": {
+    "correct": "$\\frac{6}{24} = 0.25$ day, which is 6 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        24
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is in days. Multiply by 24 hours."
+     },
+     {
+      "value": 4,
+      "why": "You divided the flow by the amount. It is the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-3",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A poison kills the decomposers but not the plants. What happens first?",
+   "stimulus": "carbon-water-cycles-s1",
+   "options": [
+    "The carbon in the air rises, since dead leaves pile up",
+    "The soil runs out of carbon within a few days",
+    "The carbon in the air falls, and photosynthesis slows",
+    "Nothing, since plants feed the jar by themselves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A small reservoir with a large flow through it reacts quickly.",
+    "options": [
+     "Leaves that do not decay give off no carbon dioxide.",
+     "Less carbon leaves the soil now, so it gains.",
+     "Right: 24 mg go out and 14 come in, but the air holds just 6 mg.",
+     "The plants use carbon that decomposers set free."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-4",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The jar is put into a dark cupboard. How fast does the carbon in the air rise at first?",
+   "stimulus": "carbon-water-cycles-s1",
+   "options": [
+    "By 0 mg per day",
+    "By 10 mg per day",
+    "By 14 mg per day",
+    "By 24 mg per day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Outdoors this happens each night.",
+    "options": [
+     "In the light it was in balance. Photosynthesis has now stopped.",
+     "That is the decomposers alone. The plants respire in the dark as well.",
+     "That is the plants alone.",
+     "Right: 14 from the plants and 10 from the decomposers, and nothing goes out."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-5",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the residence time of water in the lake, in years?",
+   "stimulus": "carbon-water-cycles-s2",
+   "why": {
+    "correct": "$\\frac{7{,}500}{500} = 15$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7500,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7500,
+        420
+       ]
+      },
+      "why": "Rain on the lake flows in as well. Use the whole flow of 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-6",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Farms begin to take 150 million m³ a year from the rivers. Evaporation is the same at first. After how many years would the lake hold 20% less water, if nothing else changed?",
+   "stimulus": "carbon-water-cycles-s2",
+   "why": {
+    "correct": "20% of 7,500 is 1,500 million m³. The lake now loses 150 a year: $\\frac{1{,}500}{150} = 10$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        7500
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the time to lose all of it. Take 20% of the lake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-7",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the water of such a lake salty, although its rivers are fresh?",
+   "stimulus": "carbon-water-cycles-s2",
+   "options": [
+    "Rivers bring a little salt, and evaporation leaves it behind",
+    "Rain brings salt from the clouds down to the lake",
+    "Evaporation turns some of the fresh water into salt",
+    "Fish and algae in the lake give off salt as a waste product"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The ocean is salty for a similar reason.",
+    "options": [
+     "Right: water leaves as vapor, and the salt stays and adds up year by year.",
+     "Rain is nearly pure water.",
+     "Evaporation is a change of state. It makes no salt.",
+     "They pass on salt that they took in. They make none."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-8",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows the effect of oxygen best?",
+   "stimulus": "carbon-water-cycles-s3",
+   "options": [
+    "Garden and mountain meadow",
+    "Garden and bog",
+    "Bog and mountain meadow",
+    "Garden with the mean of the other two"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fair comparison changes one thing.",
+    "options": [
+     "They differ in temperature. Both have air.",
+     "Right: nearly the same temperature, but one has no oxygen.",
+     "They differ in temperature and in oxygen.",
+     "That mixes two causes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-9",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much cellulose was broken down in the garden as in the bog?",
+   "stimulus": "carbon-water-cycles-s3",
+   "why": {
+    "correct": "Garden: $100 - 12 = 88\\%$. Bog: $100 - 81 = 19\\%$. $\\frac{88}{19} = 4.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        12
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        81
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        81,
+        12
+       ]
+      },
+      "why": "That compares what is left. Find what was broken down first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-10",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bogs hold a great deal of carbon, although plants grow slowly there. Why?",
+   "stimulus": "carbon-water-cycles-s3",
+   "options": [
+    "Bog plants take in more carbon than other plants",
+    "Cold keeps bog plants from respiring",
+    "Water in the bog dissolves the dead plants",
+    "Dead matter decays even more slowly than it forms"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A store grows when more goes in than comes out. The speed of the inflow alone does not tell.",
+    "options": [
+     "The question says that they grow slowly.",
+     "This bog was as warm as the garden.",
+     "Then the carbon would not stay.",
+     "Right: without oxygen, decomposers work slowly, and peat builds up."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-11",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the largest reservoir of water on Earth, and of the carbon that moves between air, land and sea?",
+   "options": [
+    "the ocean, for both",
+    "ice for water, forests for carbon",
+    "the ocean for water, the air for carbon",
+    "groundwater for water, soils for carbon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rocks hold even more carbon, but it moves over millions of years.",
+    "options": [
+     "Right: about 97% of all water and most of the moving carbon.",
+     "Ice holds most of the <i>fresh</i> water. Forests hold much less carbon than the ocean.",
+     "The air holds about 900 Gt of carbon, and the ocean about 38,000.",
+     "Both are large, but far smaller than the ocean."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-12",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A forest is cleared, and the land lies bare. What is the most likely effect on the local water cycle?",
+   "options": [
+    "Less water runs off, since no trees guide the rain",
+    "More water goes back to the air, since the soil lies in the sun",
+    "Less water returns to the air, and more runs off",
+    "No change, since the same amount of rain falls"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More runoff also means more soil in the rivers and higher floods.",
+    "options": [
+     "Without plants, more rain runs off.",
+     "Roots no longer bring up deep water, so in all less goes back.",
+     "Right: transpiration stops, and bare soil takes up less rain.",
+     "The rain is only the start. Its path changes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-13",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Radioactive carbon-14 has a half-life of about 5,700 years. The CO<sub>2</sub> added to the air since 1800 contains hardly any of it. What does this tell about its source?",
+   "options": [
+    "It comes from living forests, because they hold a lot of carbon",
+    "It comes from carbon that was buried for a very long time",
+    "It comes from the breathing of people and animals",
+    "It comes from the surface of the ocean"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The half-life idea from Atoms, elements and isotopes helps to trace the source.",
+    "options": [
+     "Living trees contain fresh carbon-14 from the air.",
+     "Right: in coal and oil, millions of years old, the carbon-14 has decayed.",
+     "They breathe out carbon that plants took from the air not long ago.",
+     "That water exchanges carbon with the air and holds carbon-14."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-14",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A liter of gasoline contains 0.64 kg of carbon. How many kg of CO<sub>2</sub> does burning 45 L give? Molar masses: C 12 g/mol, CO<sub>2</sub> 44 g/mol.",
+   "why": {
+    "correct": "Carbon: $0.64 \\times 45 = 28.8$ kg. Each 12 g of C gives 44 g of CO<sub>2</sub>: $28.8 \\times \\frac{44}{12} = 106$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.64,
+        45
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        44,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 28.8,
+      "why": "That is the carbon. The two oxygen atoms add mass."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.8,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          44
+         ]
+        }
+       ]
+      },
+      "why": "You turned the ratio around. CO<sub>2</sub> has more mass than its carbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-15",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A town pumps 40 million m³ of groundwater a year. Rain adds 25 million m³ to the aquifer. Which sign would you see first?",
+   "options": [
+    "Water stands deeper in the wells each year",
+    "The wells turn dry within the first weeks",
+    "Less rain falls on the town in the next years",
+    "Rivers near the town carry more water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The store tells you about the balance: it falls when the outflow is larger.",
+    "options": [
+     "Right: 15 million m³ more go out than come in, so the store shrinks.",
+     "An aquifer is a large store. It takes time to empty.",
+     "Rain comes from vapor that is mostly blown in from far away.",
+     "They carry less, since groundwater feeds them."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-16",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these move carbon from the air into living things or the sea? Select all that apply.",
+   "options": [
+    "Photosynthesis in a wheat field",
+    "Decay of fallen leaves",
+    "Burning of dry grass",
+    "Carbon dioxide dissolving at the surface of a cold ocean"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Photosynthesis and dissolving take carbon out of the air. Respiration, decay and burning put it back.",
+    "options": [
+     "Right: carbon dioxide becomes sugar.",
+     "Not right: decomposers give off carbon dioxide.",
+     "Not right: burning gives off carbon dioxide.",
+     "Right: cold water holds more of the gas."
+    ]
+   }
+  },
+  {
+   "id": "gbi-carbon-water-cycles-17",
+   "unit": "ecosystems-global-change",
+   "topic": "carbon-water-cycles",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow a carbon atom through a meadow.",
+   "why": {
+    "correct": "The same atom can go around many times."
+   },
+   "specific": {
+    "frame": "A blade of grass takes the atom from the air by ___. A hare eats the grass. If the hare uses the sugar for energy, the atom goes back to the air by ___. If it stays in the hare until it dies, ___ set it free.",
+    "slots": {
+     "a": {
+      "label": "Into the grass",
+      "options": [
+       "photosynthesis",
+       "respiration"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Respiration gives off carbon dioxide."
+      }
+     },
+     "b": {
+      "label": "Out of the hare",
+      "options": [
+       "respiration",
+       "transpiration"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the loss of water vapor from plants."
+      }
+     },
+     "c": {
+      "label": "After death",
+      "options": [
+       "decomposers",
+       "producers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Producers take up carbon dioxide. They do not break down dead bodies."
+      }
+     }
+    },
+    "model": "A blade of grass takes the atom from the air by photosynthesis. If the hare uses the sugar for energy, the atom goes back to the air by respiration. If it stays in the hare until it dies, decomposers set it free."
+   }
+  }
+ ]
+}

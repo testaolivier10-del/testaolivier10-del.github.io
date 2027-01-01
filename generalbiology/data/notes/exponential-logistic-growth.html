@@ -1,0 +1,54 @@
+<p>In the middle of the 1950s about 450 humpback whales were left in the western South Atlantic (the estimate could be as low as 200 or as high as 1,400). Before whaling there had been about 27,000. Once they were left alone, their number rose slowly at first, then fast. A study in 2019 put them at about 93% of the old number, and expected the rise to level off.</p>
+<p>Slow, fast, slow again: nearly every population that enters an empty place follows this course for a while. Two simple models explain it.</p>
+
+<h2>Growth without limits</h2>
+<p>In a population of 500, 60 are born in a year and 10 die. The population gains 50. Per head that is $\frac{60 - 10}{500} = 0.10$ per year. This is the <b>per capita growth rate</b>, <i>r</i>: births minus deaths per individual. (Latin <i>per capita</i> means “per head”.)</p>
+<p>If <i>r</i> stays the same, growth in a short time is</p>
+<p>$$\frac{dN}{dt} = rN$$</p>
+<p>Read $\frac{dN}{dt}$ as “change of N per unit of time”. No calculus is needed to use it. The larger N is, the more is added. That is <b>exponential growth</b>, and its graph is J-shaped. The number after a time <i>t</i> is $N_t = N_0 e^{rt}$, with $e = 2.718$.</p>
+<p>The <b>doubling time</b> is $\frac{0.693}{r}$, because $\ln 2 = 0.693$. It is the same from 100 to 200 as from 1,000 to 2,000.</p>
+<div class="worked">
+<p><b>Worked problem: the whales.</b> How fast did the humpbacks grow on average from about 450 in 1955 to about 25,000 in 2019, and how long did a doubling take?</p>
+<p><b>1. How many times larger?</b> $\frac{25{,}000}{450} = 55.6$.</p>
+<p><b>2. Logarithm:</b> $\ln 55.6 = 4.02$.</p>
+<p><b>3. Divide by the years:</b> $r = \frac{4.02}{64} = 0.063$ per year, about 6% a year.</p>
+<p><b>4. Doubling time:</b> $\frac{0.693}{0.063} = 11$ years.</p>
+<p>This is an average. The real rate was higher in the middle years and lower toward the end.</p>
+</div>
+<p>Some classes count in steps, one breeding season at a time, and write $N_{t+1} = \lambda N_t$. Lambda (λ) is the factor per step. With λ = 1.10 the population grows by 10% each season. Above 1 it grows, below 1 it shrinks.</p>
+<p>The highest <i>r</i> that a species can reach, with plenty of everything, is its intrinsic rate of increase, often written <i>r</i><sub>max</sub> or <i>r</i><sub>inst</sub>. It is large for mice and small for whales.</p>
+
+<h2>The brake: carrying capacity</h2>
+<p>No place feeds an endless number. The <b>carrying capacity</b>, <i>K</i>, is the largest population that a place can support for a long time. It is set by whatever runs short first: food, water, nest sites, light. It belongs to the species <i>and</i> to the place, and it changes from year to year.</p>
+<p>The <b>logistic model</b> multiplies exponential growth by the share of room that is left:</p>
+<p>$$\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right)$$</p>
+<figure id="fig-curves" data-fig="exponential-logistic-growth-curves"><figcaption>Calculated with r = 0.16 and a start at 2% of K.</figcaption></figure>
+<p>Look at the bracket. If N is small, it is close to 1, and growth is nearly exponential. If N = K, it is 0, and growth stops. If N is larger than K, it is negative, and the population shrinks.</p>
+<figure id="fig-brake" data-fig="exponential-logistic-growth-brake"><figcaption>Growth needs both parents and room.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: moving toward K.</b> A lake can support 2,000 perch, and <i>r</i> is 0.40 per year. Find the growth at 100, 1,000 and 1,900 perch.</p>
+<p><b>1. N = 100:</b> $0.40 \times 100 \times (1 - 0.05) = 38$ per year.</p>
+<p><b>2. N = 1,000:</b> $0.40 \times 1000 \times (1 - 0.50) = 200$ per year.</p>
+<p><b>3. N = 1,900:</b> $0.40 \times 1900 \times (1 - 0.95) = 38$ per year.</p>
+<p><b>4. Per head:</b> 0.38, 0.20 and 0.02 per year. Growth per head falls all the way. Growth in total rises, peaks at half of K, and falls.</p>
+</div>
+
+<h2>How real populations behave</h2>
+<table class="compare">
+<thead><tr><th>What you may see</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>A smooth S</th><td>Small organisms in the lab, or a species that returns to an empty place</td></tr>
+<tr><th>An <b>overshoot</b> and a drop</th><td>Crowding is felt late. The young of a good year are born before the food runs short</td></tr>
+<tr><th>Ups and downs around K</th><td>Good and bad years, delays, predators</td></tr>
+<tr><th>Decline of a very small population</th><td>Mates are hard to find, or a group is too small to defend itself (the Allee effect)</td></tr>
+</tbody>
+</table>
+<p>The logistic model treats all individuals alike and lets crowding act at once. It is a first sketch, not a law. It still tells you what to measure: <i>r</i>, <i>K</i>, and how growth per head changes with number.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up growth per head and growth in total.</b> The first is <i>r</i>, or <i>r</i> times the bracket. The second is multiplied by N.</li>
+<li><b>Calling any fast growth exponential.</b> Test it: is the doubling time constant?</li>
+<li><b>Thinking that nothing is born at K.</b> Births equal deaths there.</li>
+<li><b>Taking K as fixed.</b> Drought, new species and people change it.</li>
+</ul>

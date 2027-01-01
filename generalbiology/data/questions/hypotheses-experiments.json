@@ -1,0 +1,760 @@
+{
+ "stimuli": {
+  "hypotheses-experiments-s1": {
+   "kind": "quantitative",
+   "title": "Earthworms and fallen leaves",
+   "text": "Twelve boxes hold the same soil, the same amount of water and 20.0 g of dry maple leaves, and stand in one room. Six boxes, chosen by drawing lots, get ten earthworms each. The other six get none. After eight weeks the leaves that are left are dried and weighed.",
+   "invented": true,
+   "table": {
+    "caption": "Leaves left after eight weeks (invented data for practice)",
+    "cols": [
+     "Group",
+     "Boxes",
+     "Average mass of leaves left (g)"
+    ],
+    "rows": [
+     [
+      "With earthworms",
+      "6",
+      "8.0"
+     ],
+     [
+      "Without earthworms",
+      "6",
+      "15.0"
+     ]
+    ]
+   }
+  },
+  "hypotheses-experiments-s2": {
+   "kind": "quantitative",
+   "title": "Peppermint capsules for seasickness",
+   "text": "On a rough ferry crossing, 360 volunteers are put into three groups at random. Neither the passengers who get a capsule nor the staff who hand it out know which kind it is.",
+   "invented": true,
+   "table": {
+    "caption": "Seasickness in three groups (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Felt sick"
+    ],
+    "rows": [
+     [
+      "Capsule with peppermint oil",
+      "120",
+      "54"
+     ],
+     [
+      "Capsule with plain oil",
+      "120",
+      "66"
+     ],
+     [
+      "No capsule",
+      "120",
+      "90"
+     ]
+    ]
+   }
+  },
+  "hypotheses-experiments-s3": {
+   "kind": "quantitative",
+   "title": "Songbirds and streetlights",
+   "text": "A student visits 20 streets with lights and 20 streets without, and notes when the first robin sings. The student changes nothing.",
+   "invented": true,
+   "table": {
+    "caption": "Averages for two kinds of street (invented data for practice)",
+    "cols": [
+     "Streets",
+     "First song (minutes before sunrise)",
+     "Cars per hour at dawn"
+    ],
+    "rows": [
+     [
+      "With streetlights",
+      "62",
+      "240"
+     ],
+     [
+      "Without streetlights",
+      "41",
+      "35"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-hypotheses-experiments-1",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a hypothesis differ from a prediction?",
+   "options": [
+    "A hypothesis is a guess, and a prediction is a proven fact",
+    "A hypothesis explains, and a prediction names an expected result",
+    "A hypothesis comes after the experiment, and a prediction before it",
+    "A hypothesis is about nature, and a prediction is about the lab"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Link them with \"if\" and \"then\": if this explanation is right, then we should see this result.",
+    "options": [
+     "A prediction is not proven. It is what you expect to see if the hypothesis is right.",
+     "Right: \"Bats avoid the light\" explains. \"Fewer bats will pass the lit pole\" predicts.",
+     "Both come before the results are collected.",
+     "Both can be about field work, and both can be about the lab."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-2",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the dependent variable?",
+   "stimulus": "hypotheses-experiments-s1",
+   "options": [
+    "Whether the box has earthworms",
+    "The amount of water in each box",
+    "The number of weeks the boxes stood",
+    "The mass of leaves that are left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Independent: what you change. Dependent: what you measure. It depends on the other.",
+    "options": [
+     "That is what the researchers changed on purpose, so it is the independent variable.",
+     "It was the same in all boxes, so it is a controlled variable.",
+     "All boxes stood for eight weeks. It did not differ and was not the result.",
+     "Right: this is what was measured to see the effect."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-3",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the leaf mass disappeared in the boxes with earthworms?",
+   "stimulus": "hypotheses-experiments-s1",
+   "why": {
+    "correct": "20.0 − 8.0 = 12.0 g disappeared. 12.0 ÷ 20.0 = 0.60, which is 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        8
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        20
+       ]
+      },
+      "why": "That is the percent left. The question asks for the percent that disappeared."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          20,
+          15
+         ]
+        },
+        20
+       ]
+      },
+      "why": "That is the group without earthworms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-4",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams of leaf loss can be put down to the earthworms?",
+   "stimulus": "hypotheses-experiments-s1",
+   "why": {
+    "correct": "Without earthworms 5.0 g disappeared, and with them 12.0 g did. The difference, 7.0 g, is the part that the earthworms explain. (15.0 − 8.0 gives the same.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      15,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        20,
+        8
+       ]
+      },
+      "why": "That is all of the loss. Some leaves disappear without earthworms too, because bacteria and molds are at work."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        20,
+        15
+       ]
+      },
+      "why": "That is the loss in the control group, which had no earthworms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-5",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did all twelve boxes get leaves from the same kind of tree?",
+   "stimulus": "hypotheses-experiments-s1",
+   "options": [
+    "So that a difference in leaves cannot explain the result",
+    "So that the earthworms in each box have food they like",
+    "So that the leaves in the twelve boxes disappear at one speed",
+    "So that the result is true for each kind of tree on Earth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If maple went into one group and oak into the other, you could not tell the effect of leaves from the effect of earthworms.",
+    "options": [
+     "Right: the kind of leaf is a controlled variable. Some leaves break down much faster than others.",
+     "That may be a side effect. The point of keeping it the same is a fair comparison.",
+     "The researchers expect different speeds. They want one cause for the difference.",
+     "It is the other way around. Testing one kind limits what the result covers."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-6",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is gained by drawing lots to choose which boxes get earthworms?",
+   "stimulus": "hypotheses-experiments-s1",
+   "options": [
+    "It gives each of the two groups the same average result",
+    "It makes the number of boxes in the study larger",
+    "It spreads unknown differences over both groups",
+    "It makes a control group unnecessary in the study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You can hold constant what you know about. Random assignment takes care of what you do not know about.",
+    "options": [
+     "Then there would be nothing to find. Chance is used before the experiment, not on the results.",
+     "The number stays at twelve.",
+     "Right: a box near a warm pipe is equally likely to land in either group.",
+     "The boxes without earthworms are still needed for comparison."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-7",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the plain oil group felt sick?",
+   "stimulus": "hypotheses-experiments-s2",
+   "why": {
+    "correct": "66 ÷ 120 = 0.55, which is 55%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      66,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 66,
+      "why": "That is the number of people. Divide it by the 120 people in the group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        66,
+        360
+       ]
+      },
+      "why": "Divide by the size of this group, 120, not by all 360 volunteers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-8",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows the effect of the peppermint oil itself?",
+   "stimulus": "hypotheses-experiments-s2",
+   "options": [
+    "Peppermint capsule against no capsule",
+    "Peppermint capsule against plain oil capsule",
+    "Plain oil capsule against no capsule",
+    "Peppermint capsule against the other two groups together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the pair of groups that differ in one thing.",
+    "options": [
+     "These groups differ in two ways: the oil, and the act of taking a capsule.",
+     "Right: the peppermint is the one thing that differs. That gives 45% against 55%.",
+     "That shows the effect of taking a capsule, with no peppermint at all.",
+     "That mixes two groups that were treated differently."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-9",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Taking a capsule can help some people even when it has no peppermint in it. By how many percentage points did the plain oil capsule lower seasickness, compared with no capsule?",
+   "stimulus": "hypotheses-experiments-s2",
+   "why": {
+    "correct": "No capsule: 90 ÷ 120 = 75%. Plain oil: 55%. The difference is 75 − 55 = 20 percentage points. This is a placebo effect."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        90,
+        120
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        66,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the difference in people, 90 − 66. Turn both into percents first."
+     },
+     {
+      "value": 30,
+      "why": "That compares the peppermint group with no capsule. The question is about plain oil."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-10",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the staff also not told which capsule was which?",
+   "stimulus": "hypotheses-experiments-s2",
+   "options": [
+    "Because the staff would have felt seasick themselves",
+    "Because the capsules had to be handed out in a set order",
+    "Because the law on ships does not allow a staff member to know",
+    "Because their words or looks could change what people report"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blinding keeps hopes and hints out of the results. Double-blind means that neither side knows.",
+    "options": [
+     "The staff were not being tested.",
+     "Order could be handled with a list. It is not the reason for keeping quiet.",
+     "This is about fair results, not about a law.",
+     "Right: hints from the staff could affect the answers. A study with both sides kept unaware is double-blind."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-11",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of study is this?",
+   "stimulus": "hypotheses-experiments-s3",
+   "options": [
+    "A controlled experiment with one control group",
+    "A double-blind trial with two kinds of treatment",
+    "An observational study of streets as they are",
+    "A model that calculates how birds should behave"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask who decided which group gets what. If nobody in the study did, it is observational.",
+    "options": [
+     "The student did not decide which streets have lights, so no variable was changed on purpose.",
+     "No treatment was given.",
+     "Right: the student measured what was there and changed nothing.",
+     "The numbers were measured, not calculated from a model."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-12",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the confounding variable that the table reveals?",
+   "stimulus": "hypotheses-experiments-s3",
+   "options": [
+    "Traffic: the streets with lights also have more cars",
+    "Sunrise: the sun comes up at a different time each day",
+    "Species: the student listened for robins and no other birds",
+    "Number: there are 20 streets in one group and 20 in the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things differ between the groups, light and traffic. The data cannot tell them apart.",
+    "options": [
+     "Right: noise from cars could be the reason why robins sing early there.",
+     "Song is measured from sunrise, so this has been dealt with.",
+     "That limits what the study covers. It does not differ between the two groups.",
+     "Equal numbers are fine."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-13",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which plan would best test whether the light itself causes earlier singing?",
+   "stimulus": "hypotheses-experiments-s3",
+   "options": [
+    "Visit 200 more streets of both kinds and compare the averages again",
+    "Put lamps on half of 20 quiet, dark streets, chosen at random",
+    "Record the songs with a better microphone at each street",
+    "Ask people on lit streets whether birds wake them earlier"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To show a cause, change that one thing, choose the groups at random, and keep the rest alike.",
+    "options": [
+     "More streets of the same kind bring the same problem along: lit streets would still be busier.",
+     "Right: now the light is changed on purpose, and traffic is alike in both groups.",
+     "Better measuring does not remove the difference in traffic.",
+     "That adds opinions and leaves the traffic problem in place."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-14",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What may the student fairly conclude from the table?",
+   "stimulus": "hypotheses-experiments-s3",
+   "options": [
+    "Streetlights make robins sing earlier in the morning",
+    "Cars make robins sing earlier in the morning",
+    "Light has no effect on when robins start to sing",
+    "Song starts earlier on lit streets, for an unknown reason"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two things that go together are correlated. That alone does not tell you which one, if either, is the cause.",
+    "options": [
+     "That claims a cause. Traffic could be the reason instead.",
+     "That is also a cause, and light could be the reason instead.",
+     "The data do not rule out an effect of light.",
+     "Right: the link is there, and the cause is open."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-15",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a testable hypothesis?",
+   "options": [
+    "Snails cross the path at night because it is damper then",
+    "Snails are the most interesting animals in the garden",
+    "Snails cross the path because nature wanted them to cross it",
+    "Where do the snails in the garden go during the day?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask yourself: what result would show that this is wrong? If there is none, it is not a scientific hypothesis.",
+    "options": [
+     "Right: you can measure dampness and count snails, and the result could show it to be wrong.",
+     "That is an opinion. No measurement could settle it.",
+     "No result could count against this, so it cannot be tested.",
+     "That is a question. A hypothesis is a possible answer to one."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-16",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A greenhouse has 6 trays. Three trays, chosen at random, are watered with salty water and three with plain water. Each tray holds 25 bean seedlings that share the same water. How many independent replicates does each treatment have?",
+   "why": {
+    "correct": "The treatment was given to whole trays, so the tray is the unit: 3 replicates in each group. The 25 seedlings of one tray share its water, its light and its luck."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "replicates",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That counts seedlings. Plants in one tray are not independent, because anything odd about the tray affects all 25."
+     },
+     {
+      "value": 25,
+      "why": "That is the number of seedlings in one tray, not the number of trays that got the treatment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-17",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student tests one houseplant with music and one without, and the plant with music grows more. Which changes would make this a stronger experiment? Select all that apply.",
+   "options": [
+    "Measure the same two plants with a more exact ruler",
+    "Use 30 plants in each group instead of one",
+    "Keep light, water and pot size the same for both groups",
+    "Choose the plants that like music for the music group"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Three habits make an experiment strong: replication, controlled variables and random assignment.",
+    "options": [
+     "Better measuring does not fix it. Two plants can differ for many reasons.",
+     "Right: with many plants, one unusual plant does not decide the result.",
+     "Right: then these cannot explain a difference.",
+     "That builds a difference in before the test starts. Choose at random."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-18",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In daily speech, \"it is just a theory\" means \"it is a guess\". What does a theory mean in science?",
+   "options": [
+    "A hypothesis that has not been tested so far",
+    "A hypothesis that has passed one good experiment",
+    "A broad explanation supported by many lines of evidence",
+    "A rule that has been voted on by a group of scientists"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A theory does not \"grow up\" into a law. A law describes a pattern, and a theory explains why.",
+    "options": [
+     "An untested idea is a hypothesis.",
+     "One result is a start. A theory rests on many kinds of evidence.",
+     "Right: the idea that germs cause many diseases is an example.",
+     "Evidence decides, not votes."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-19",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A technician checks tap water for a harmful bacterium with a test strip that turns blue if it is present. Which strip is the positive control? Select all that apply.",
+   "options": [
+    "A strip dipped in water known to contain the bacterium",
+    "A strip dipped in the tap water that is being checked",
+    "A strip dipped in pure water with no bacteria in it",
+    "A strip dipped in tap water from a second kitchen"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A positive control should give a yes, and a negative control should give a no. If either fails, the test cannot be trusted.",
+    "options": [
+     "Right: it shows that the strips can turn blue when they should.",
+     "That is the sample.",
+     "That is the negative control. It shows that the strip stays pale when it should.",
+     "That is a second sample with an unknown answer."
+    ]
+   }
+  },
+  {
+   "id": "gbi-hypotheses-experiments-20",
+   "unit": "science-of-life",
+   "topic": "hypotheses-experiments",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farmer wonders whether playing a hawk's call keeps starlings out of a cherry orchard. Complete the design.",
+   "why": {
+    "correct": "Match the control to the test group in every way except the one being tested."
+   },
+   "specific": {
+    "frame": "The independent variable is ___. The dependent variable is ___. The control plots should have ___.",
+    "slots": {
+     "a": {
+      "label": "Independent variable",
+      "options": [
+       "whether the hawk call is played",
+       "the number of starlings",
+       "the kind of cherry tree"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is counted as the result, so it is the dependent variable.",
+       "2": "That should be the same in all plots, so it is a controlled variable."
+      }
+     },
+     "b": {
+      "label": "Dependent variable",
+      "options": [
+       "the number of starlings per hour",
+       "the loudness of the hawk call",
+       "the hours of daylight"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The farmer sets the loudness. It is not a result.",
+       "2": "Daylight is the same for all plots. It is not the result."
+      }
+     },
+     "c": {
+      "label": "Control plots",
+      "options": [
+       "a speaker that plays no hawk call",
+       "no speaker and no cherry trees",
+       "a speaker with a louder hawk call"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then two things would differ. Birds may avoid a speaker even when it is silent, and they need the cherries.",
+       "2": "That is a second treatment, not a comparison without the call."
+      }
+     }
+    },
+    "model": "The independent variable is whether the hawk call is played. The dependent variable is the number of starlings per hour. The control plots should have a speaker that plays no hawk call."
+   }
+  }
+ ]
+}

@@ -1,0 +1,739 @@
+{
+ "stimuli": {
+  "heart-blood-pressure-s1": {
+   "kind": "quantitative",
+   "title": "A horse at three speeds",
+   "text": "A sensor on a horse records its heart rate. An ultrasound scan gives the volume that the left ventricle pumps per beat.",
+   "invented": true,
+   "table": {
+    "caption": "Heart of one horse (invented data for practice)",
+    "cols": [
+     "Activity",
+     "Heart rate (beats per minute)",
+     "Stroke volume (mL)"
+    ],
+    "rows": [
+     [
+      "Standing",
+      "35",
+      "900"
+     ],
+     [
+      "Trotting",
+      "120",
+      "1,050"
+     ],
+     [
+      "Galloping",
+      "210",
+      "1,200"
+     ]
+    ]
+   }
+  },
+  "heart-blood-pressure-s2": {
+   "kind": "quantitative",
+   "title": "From the aorta to the veins of a goat",
+   "text": "At rest, the same volume of blood flows through each level of vessels per second. Volume per second equals total area times speed.",
+   "invented": true,
+   "table": {
+    "caption": "Area and speed in a resting goat (invented data for practice)",
+    "cols": [
+     "Vessels",
+     "Total cross-sectional area (cm²)",
+     "Speed of blood (cm per second)"
+    ],
+    "rows": [
+     [
+      "Aorta",
+      "2.5",
+      "32"
+     ],
+     [
+      "All capillaries",
+      "1,600",
+      "?"
+     ],
+     [
+      "Large veins",
+      "8",
+      "10"
+     ]
+    ]
+   },
+   "figure": "heart-blood-pressure-vessels"
+  },
+  "heart-blood-pressure-s3": {
+   "kind": "quantitative",
+   "title": "A valve that leaks",
+   "text": "A vet scans the hearts of two dogs of equal size. In dog B, the valve between the left atrium and left ventricle does not close well.",
+   "invented": true,
+   "table": {
+    "caption": "Left ventricle of two dogs (invented data for practice)",
+    "cols": [
+     "Per beat",
+     "Dog A",
+     "Dog B"
+    ],
+    "rows": [
+     [
+      "Volume that leaves the left ventricle (mL)",
+      "24",
+      "36"
+     ],
+     [
+      "Part that flows back into the atrium (mL)",
+      "0",
+      "15"
+     ],
+     [
+      "Beats per minute",
+      "90",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gbi-heart-blood-pressure-1",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the cardiac output of the standing horse, in liters per minute?",
+   "stimulus": "heart-blood-pressure-s1",
+   "why": {
+    "correct": "$35 \\times 900 = 31{,}500$ mL per minute, which is 31.5 L per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cardiacOutput",
+     "args": [
+      35,
+      900
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 31500,
+      "why": "That is in mL per minute. Divide by 1,000 for liters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        900,
+        35
+       ]
+      },
+      "why": "You divided. Beats per minute times volume per beat gives volume per minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-2",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does cardiac output rise from standing to galloping?",
+   "stimulus": "heart-blood-pressure-s1",
+   "why": {
+    "correct": "Galloping: $210 \\times 1{,}200 = 252{,}000$ mL per minute. $\\frac{252{,}000}{31{,}500} = 8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        210,
+        1200
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        35,
+        900
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the rise in heart rate alone. The stroke volume goes up as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1200,
+        900
+       ]
+      },
+      "why": "That is the rise in stroke volume alone. Multiply it by the rise in heart rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-3",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the change does most of the work?",
+   "stimulus": "heart-blood-pressure-s1",
+   "options": [
+    "Stroke volume, since it is the larger number",
+    "Heart rate, which grows 6 times",
+    "Both contribute the same factor",
+    "Neither, since the volume of blood in the horse stays the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Output is a product, so compare factors: $6 \\times 1.33 = 8$.",
+    "options": [
+     "Size in mL says nothing. Compare how many times each one grew.",
+     "Right: stroke volume grows only 1.33 times.",
+     "The factors are 6 and 1.33.",
+     "The same blood goes round faster. That is what cardiac output measures."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-4",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At a very high heart rate, stroke volume can start to fall. Why?",
+   "stimulus": "heart-blood-pressure-s1",
+   "options": [
+    "The blood gets used up",
+    "The valves close and stay closed",
+    "Diastole gets so short that the ventricles do not fill",
+    "The atria take over the pumping from the ventricles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A faster beat shortens the pause more than the squeeze.",
+    "options": [
+     "Blood is not used up. It returns to the heart.",
+     "They still open and close with each beat.",
+     "Right: a heart can pump only what has flowed in.",
+     "Atria add a little to the filling. They do not pump blood into the arteries."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-5",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the speed in the capillaries, in cm per second?",
+   "stimulus": "heart-blood-pressure-s2",
+   "why": {
+    "correct": "Flow in the aorta: $2.5 \\times 32 = 80$ cm³ per second. The same flow spreads over 1,600 cm²: $\\frac{80}{1{,}600} = 0.05$ cm per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.5,
+        32
+       ]
+      },
+      1600
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "askUnit": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        32,
+        1600
+       ]
+      },
+      "why": "You left out the area of the aorta. The flow is 2.5 times 32."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1600,
+        80
+       ]
+      },
+      "why": "That is upside down. Divide the flow by the area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-6",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A capillary is 0.1 cm long. At this speed, how many seconds does blood spend in it?",
+   "stimulus": "heart-blood-pressure-s2",
+   "why": {
+    "correct": "Time is distance divided by speed: $\\frac{0.1}{0.05} = 2$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.1,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        0.05
+       ]
+      },
+      "why": "You multiplied. Distance divided by speed gives time."
+     },
+     {
+      "value": 0.5,
+      "why": "You divided speed by distance. Turn it round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-7",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One capillary is far thinner than the aorta. Why is blood slowest in the capillaries?",
+   "stimulus": "heart-blood-pressure-s2",
+   "options": [
+    "Their walls are soaked with blood, which holds it back",
+    "Red blood cells stick to the walls to unload oxygen",
+    "Blood has run out of oxygen by then",
+    "There are so many that their total area is huge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A river slows where it widens. Add up all the capillaries, and the river is very wide.",
+    "options": [
+     "A small part of the fluid leaves. That is not what sets the speed.",
+     "They squeeze past without sticking.",
+     "Oxygen does not set the speed of flow.",
+     "Right: 640 times the area of the aorta, so the same flow moves slowly."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-8",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the gain from slow flow in the capillaries?",
+   "stimulus": "heart-blood-pressure-s2",
+   "options": [
+    "There is time for exchange by diffusion",
+    "The heart can rest between beats",
+    "Pressure rises again before the blood reaches the veins",
+    "Blood cells can divide there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slow flow, thin walls and a large area all serve exchange.",
+    "options": [
+     "Right: two seconds are enough when the wall is one cell thick.",
+     "The heart rests in diastole, whatever the speed in the capillaries.",
+     "Pressure keeps falling all the way to the veins.",
+     "Blood cells are not made in the capillaries."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-9",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Set up the volume of blood per minute, in mL, that dog B sends into the aorta.",
+   "stimulus": "heart-blood-pressure-s3",
+   "why": {
+    "correct": "Per beat, $36 - 15 = 21$ mL go forward. Times 100 beats: 2,100 mL per minute."
+   },
+   "setup": {
+    "answer": "(36-15)*100",
+    "mistakes": [
+     {
+      "expr": "36*100",
+      "why": "That counts the blood that leaks back. Take away the 15 mL first."
+     },
+     {
+      "expr": "36-15*100",
+      "why": "Multiplication comes first. Put the subtraction in parentheses."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         36,
+         15
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "unit": "mL/min",
+     "askUnit": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-10",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which phase does blood leak through this valve, and in what direction?",
+   "stimulus": "heart-blood-pressure-s3",
+   "options": [
+    "In diastole, from the atrium to the ventricle",
+    "In systole, from the ventricle to the atrium",
+    "In diastole, from the aorta to the atrium",
+    "In systole, from the atrium to the ventricle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Valves open and shut because of pressure on their two sides.",
+    "options": [
+     "That is the normal way for the ventricle to fill.",
+     "Right: the squeeze should shut this valve. Here it pushes blood back as well as out.",
+     "The aorta leaves from the ventricle. It has its own valve.",
+     "In systole the pressure in the ventricle is higher, so blood would not go that way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-11",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dog B sends about as much blood forward per minute as dog A. Which price does its heart pay?",
+   "stimulus": "heart-blood-pressure-s3",
+   "options": [
+    "Its right ventricle stops pumping",
+    "It beats without a signal from the SA node",
+    "It pumps far more than the body receives",
+    "Its blood picks up less oxygen in the lungs than that of dog A"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Over years, extra work can weaken heart muscle.",
+    "options": [
+     "Both sides of a heart beat together.",
+     "Nothing in the table points to a problem with the signal.",
+     "Right: 3,600 mL leave the ventricle and only 2,100 mL go forward.",
+     "No oxygen was measured, and a leak on the left does not change the blood in this way."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-12",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ECG shows a normal wave for the atria each second. Waves for the ventricles come at their own, slower pace. Where is the fault?",
+   "options": [
+    "In the link between atria and ventricles",
+    "In the SA node, which has stopped firing",
+    "In the valve between right atrium and right ventricle",
+    "In the aorta"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "SA node, atria, AV node, ventricles: find the first step that is missing.",
+    "options": [
+     "Right: the atria are fired in time, but the signal does not get through.",
+     "The atria follow a steady rhythm, so the SA node works.",
+     "An ECG shows electrical signals. It does not show valves.",
+     "The aorta has no part in the signal."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-13",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the sounds and signals of a heart are right? Select all that apply.",
+   "options": [
+    "The heart needs a signal from the brain for each beat",
+    "The two sounds of a beat come from valves that close",
+    "Atria and ventricles contract at the same moment",
+    "The heart muscle feeds on the blood inside its chambers"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A heart taken out of the body can beat for a while, because its rhythm is built in.",
+    "options": [
+     "Not right: the SA node fires on its own. Nerves just speed it up or slow it down.",
+     "Right: first the valves behind the atria, then those to the arteries.",
+     "Not right: the signal is delayed by about 0.1 second, so the ventricles can fill.",
+     "Not right: the coronary arteries, which branch off the aorta, supply it."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-14",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person’s blood pressure is 126/81 mmHg. The pulse you feel at the wrist comes from the difference between the two numbers. How large is it, in mmHg?",
+   "why": {
+    "correct": "$126 - 81 = 45$ mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      126,
+      81
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 207,
+      "why": "You added. The difference is what makes the wall of the artery jump."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-15",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A doctor finds a swollen arm after lymph vessels in the armpit were removed. What explains the swelling?",
+   "options": [
+    "Blood can no longer reach the arm",
+    "The heart pumps harder to make up for the loss",
+    "The arm makes new blood to replace the lymph",
+    "Fluid that leaks from capillaries is not drained"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A few liters of fluid a day take this side road back to the blood.",
+    "options": [
+     "Arteries bring blood. Those are intact.",
+     "The heart does not push fluid through lymphatic vessels.",
+     "Blood cells are made in bone marrow, and this would not swell the arm.",
+     "Right: normally lymphatic vessels bring it back to the veins."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-16",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a given pressure, the flow through a vessel grows with the fourth power of its radius. A plaque cuts the radius of an artery to half. What percent of the earlier flow is left?",
+   "why": {
+    "correct": "$0.5^4 = 0.0625$, so about 6% of the flow is left. A small change in width has a large effect."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Flow does not shrink in step with the radius. Raise 0.5 to the fourth power."
+     },
+     {
+      "value": 25,
+      "why": "That is the change in the area. For flow, use the fourth power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-17",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A soldier stands still for an hour and faints. Which facts help to explain it? Select all that apply.",
+   "options": [
+    "Still leg muscles do not squeeze the veins",
+    "The valves in the veins open downward",
+    "Less blood returns, so the heart pumps less per beat",
+    "Veins have the thickest walls of all the vessels"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Less return, less output, lower pressure in the brain. Lying down ends it.",
+    "options": [
+     "Right: without that squeeze, blood collects in the legs.",
+     "Not right: they open toward the heart and stop blood from falling back.",
+     "Right: a heart can pump only what comes back to it.",
+     "Not right: arteries have thicker walls. Veins are thin and stretch easily."
+    ]
+   }
+  },
+  {
+   "id": "gbi-heart-blood-pressure-18",
+   "unit": "circulation-gas-exchange",
+   "topic": "heart-blood-pressure",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow the blood on the left side of the heart.",
+   "why": {
+    "correct": "The left ventricle supplies the whole body except the lungs."
+   },
+   "specific": {
+    "frame": "Blood enters the left atrium from the ___. It passes a valve into the left ventricle, whose wall is ___ than that of the right one. In ___ it is pushed into the aorta.",
+    "slots": {
+     "a": {
+      "label": "Source",
+      "options": [
+       "lungs",
+       "body",
+       "aorta"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blood from the body enters the right atrium.",
+       "2": "The aorta leads away from the heart."
+      }
+     },
+     "b": {
+      "label": "Wall",
+      "options": [
+       "thicker",
+       "thinner"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The left ventricle pumps at high pressure, so it needs more muscle."
+      }
+     },
+     "c": {
+      "label": "Phase",
+      "options": [
+       "systole",
+       "diastole"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In diastole the ventricle relaxes and fills."
+      }
+     }
+    },
+    "model": "Blood comes from the lungs into the left atrium, then to the thick left ventricle, which pushes it into the aorta in systole."
+   }
+  }
+ ]
+}

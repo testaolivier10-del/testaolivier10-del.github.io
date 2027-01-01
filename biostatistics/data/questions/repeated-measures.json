@@ -1,0 +1,868 @@
+{
+ "stimuli": {
+  "repeated-measures-s1": {
+   "kind": "quantitative",
+   "title": "Breathing on a slope",
+   "text": "Four volunteers walk on a treadmill at three slopes, in random order with long breaks. The response is breaths per minute. The total sum of squares is 274.",
+   "invented": true,
+   "table": {
+    "caption": "Breaths per minute (invented data for practice)",
+    "cols": [
+     "Person",
+     "Flat",
+     "Gentle",
+     "Steep",
+     "Mean"
+    ],
+    "rows": [
+     [
+      "1",
+      "12",
+      "15",
+      "18",
+      "15"
+     ],
+     [
+      "2",
+      "20",
+      "22",
+      "27",
+      "23"
+     ],
+     [
+      "3",
+      "9",
+      "13",
+      "14",
+      "12"
+     ],
+     [
+      "4",
+      "15",
+      "18",
+      "21",
+      "18"
+     ],
+     [
+      "Mean",
+      "14",
+      "17",
+      "20",
+      "17"
+     ]
+    ]
+   }
+  },
+  "repeated-measures-s2": {
+   "kind": "quantitative",
+   "title": "Twenty sleepers, three pillows",
+   "text": "Twenty people each try three pillows for a week, in random order. The response is minutes awake at night. Software prints two lines for the pillows.",
+   "invented": true,
+   "table": {
+    "caption": "Repeated measures ANOVA (invented data for practice)",
+    "cols": [
+     "Method",
+     "Epsilon",
+     "df pillow",
+     "df error",
+     "F",
+     "p"
+    ],
+    "rows": [
+     [
+      "Sphericity assumed",
+      "1",
+      "2",
+      "38",
+      "3.90",
+      "0.029"
+     ],
+     [
+      "Greenhouse-Geisser",
+      "0.62",
+      "?",
+      "23.6",
+      "3.90",
+      "0.052"
+     ]
+    ]
+   }
+  },
+  "repeated-measures-s3": {
+   "kind": "quantitative",
+   "title": "Five dogs and three smells",
+   "text": "Each of five dogs gets three boxes with different smells, in random order. An observer records the seconds of sniffing. One dog sniffs for ages at everything, so the data are strongly skewed. The table shows the ranks <i>within</i> each dog (3 = longest).",
+   "invented": true,
+   "table": {
+    "caption": "Ranks of sniffing time within each dog (invented data for practice)",
+    "cols": [
+     "Dog",
+     "Lavender",
+     "Mouse",
+     "Tea"
+    ],
+    "rows": [
+     [
+      "Ajax",
+      "2",
+      "3",
+      "1"
+     ],
+     [
+      "Bella",
+      "1",
+      "3",
+      "2"
+     ],
+     [
+      "Cosmo",
+      "2",
+      "3",
+      "1"
+     ],
+     [
+      "Dot",
+      "1",
+      "3",
+      "2"
+     ],
+     [
+      "Echo",
+      "1",
+      "2",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-repeated-measures-1",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the sum of squares for <i>slope</i>.",
+   "stimulus": "repeated-measures-s1",
+   "why": {
+    "correct": "Each slope mean stands for 4 people: $4[(14 - 17)^2 + (17 - 17)^2 + (20 - 17)^2] = 4 \\times 18 = 72$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "blocks",
+     "args": [
+      [
+       [
+        12,
+        15,
+        18
+       ],
+       [
+        20,
+        22,
+        27
+       ],
+       [
+        9,
+        13,
+        14
+       ],
+       [
+        15,
+        18,
+        21
+       ]
+      ]
+     ],
+     "pick": "sstr"
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "Multiply by the 4 people behind each slope mean."
+     },
+     {
+      "value": 54,
+      "why": "Multiply by the number of people, 4, not by the number of slopes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-2",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the sum of squares for <i>people</i>. Then give its value.",
+   "stimulus": "repeated-measures-s1",
+   "why": {
+    "correct": "Each person mean stands for 3 slopes: $3(4 + 36 + 25 + 1) = 198$. People differ far more than slopes do."
+   },
+   "setup": {
+    "answer": "3 * ((15 - 17)^2 + (23 - 17)^2 + (12 - 17)^2 + (18 - 17)^2)",
+    "mistakes": [
+     {
+      "expr": "4 * ((15 - 17)^2 + (23 - 17)^2 + (12 - 17)^2 + (18 - 17)^2)",
+      "why": "Each person was measured 3 times, so multiply by 3."
+     },
+     {
+      "expr": "(15 - 17)^2 + (23 - 17)^2 + (12 - 17)^2 + (18 - 17)^2",
+      "why": "Multiply by the 3 measurements behind each person mean."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "blocks",
+      "args": [
+       [
+        [
+         12,
+         15,
+         18
+        ],
+        [
+         20,
+         22,
+         27
+        ],
+        [
+         9,
+         13,
+         14
+        ],
+        [
+         15,
+         18,
+         21
+        ]
+       ]
+      ],
+      "pick": "ssblock"
+     },
+     "prob": false,
+     "tol": 0.8
+    }
+   }
+  },
+  {
+   "id": "bst-repeated-measures-3",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the error mean square?",
+   "stimulus": "repeated-measures-s1",
+   "why": {
+    "correct": "Error: $274 - 72 - 198 = 4$, with $(3 - 1)(4 - 1) = 6$ degrees of freedom. $\\frac{4}{6} = 0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "blocks",
+       "args": [
+        [
+         [
+          12,
+          15,
+          18
+         ],
+         [
+          20,
+          22,
+          27
+         ],
+         [
+          9,
+          13,
+          14
+         ],
+         [
+          15,
+          18,
+          21
+         ]
+        ]
+       ],
+       "pick": "sse"
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the sum of squares. Divide by 6 degrees of freedom."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        202,
+        9
+       ]
+      },
+      "why": "That leaves the people inside the error. Take them out first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-4",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is F for slope?",
+   "stimulus": "repeated-measures-s1",
+   "why": {
+    "correct": "$F = \\frac{72/2}{4/6} = \\frac{36}{0.667} = 54$, with 2 and 6 degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "blocks",
+     "args": [
+      [
+       [
+        12,
+        15,
+        18
+       ],
+       [
+        20,
+        22,
+        27
+       ],
+       [
+        9,
+        13,
+        14
+       ],
+       [
+        15,
+        18,
+        21
+       ]
+      ]
+     ],
+     "pick": "f"
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        {
+         "fn": "div",
+         "args": [
+          202,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "That is F with the people left in the scatter, as in a one-way ANOVA."
+     },
+     {
+      "value": 18,
+      "why": "Divide mean squares, not sums of squares: 36 ÷ 0.667."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-5",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The p-value is 0.0001. Which conclusion is best?",
+   "stimulus": "repeated-measures-s1",
+   "options": [
+    "Steeper slopes raise the breathing rate of any person by 3 breaths at each step",
+    "Mean breathing rate depends on slope, and it was highest on the steep slope",
+    "The four volunteers breathe at the same mean rate, whatever the slope is",
+    "Breathing rate does not depend on slope, since people differ even more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test compares each person with themselves.",
+    "options": [
+     "Four volunteers do not stand for all people, and 3 is a sample average.",
+     "Right: reject equal means, and describe the pattern in the sample.",
+     "The means of the four people range from 12 to 23.",
+     "The differences between people were taken out before the test."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-6",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do the 38 degrees of freedom come from? Work them out from 3 pillows and 20 people.",
+   "stimulus": "repeated-measures-s2",
+   "why": {
+    "correct": "$(3 - 1)(20 - 1) = 2 \\times 19 = 38$, as in a block design."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      19
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 57,
+      "why": "That is the value for three separate groups of 20: 60 − 3. Here the people are taken out."
+     },
+     {
+      "value": 19,
+      "why": "Multiply by the degrees of freedom for pillows, 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-7",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What stands in place of the question mark?",
+   "stimulus": "repeated-measures-s2",
+   "why": {
+    "correct": "The correction multiplies both numbers by epsilon: $0.62 \\times 2 = 1.24$. For the error it gives $0.62 \\times 38 = 23.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.62,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the value before the correction. Multiply it by epsilon."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        0.62
+       ]
+      },
+      "why": "Multiply by epsilon. The degrees of freedom get smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-8",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Epsilon is far below 1. Which p-value should the report use, and why?",
+   "stimulus": "repeated-measures-s2",
+   "options": [
+    "0.029, because the F statistic is the same in both lines",
+    "0.029, because the smaller p-value has more power",
+    "0.052, because the larger p-value is safer in any study",
+    "0.052, because the differences do not vary by equal amounts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With epsilon well below 1, use the corrected line. Many researchers use it every time.",
+    "options": [
+     "F is the same, but it has to be judged with fewer degrees of freedom.",
+     "Pick the method that fits the data, not the smaller p-value.",
+     "With epsilon near 1 both lines agree. The reason is the lack of sphericity.",
+     "Right: the first line assumes sphericity, and epsilon says that it does not hold."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-9",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does sphericity mean for the three pillows A, B and C?",
+   "stimulus": "repeated-measures-s2",
+   "options": [
+    "The three means are equal",
+    "The three pillows were tried in random order",
+    "The differences A − B, A − C and B − C vary equally",
+    "The minutes awake follow a normal curve for each pillow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With just two conditions there is one set of differences, so the question does not come up.",
+    "options": [
+     "That is the null hypothesis.",
+     "That is a matter of design.",
+     "Right: the variance of the differences is the same for each pair.",
+     "That is another condition, about shape."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-10",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the rank sum for mouse?",
+   "stimulus": "repeated-measures-s3",
+   "why": {
+    "correct": "$3 + 3 + 3 + 3 + 2 = 14$. The rank sums for lavender and tea are 7 and 9, and all three add up to 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        5
+       ]
+      },
+      "why": "That is the mean rank. The question asks for the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-11",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With <i>b</i> dogs and <i>k</i> smells, the Friedman statistic is $\\frac{12}{bk(k + 1)} \\sum R_j^2 - 3b(k + 1)$. Write the setup, then give its value.",
+   "stimulus": "repeated-measures-s3",
+   "why": {
+    "correct": "$\\frac{12}{60}(49 + 196 + 81) - 60 = 65.2 - 60 = 5.2$."
+   },
+   "setup": {
+    "answer": "12 / (5 * 3 * 4) * (7^2 + 14^2 + 9^2) - 3 * 5 * 4",
+    "mistakes": [
+     {
+      "expr": "12 / (5 * 3 * 4) * (7 + 14 + 9)^2 - 3 * 5 * 4",
+      "why": "Square each rank sum first, then add."
+     },
+     {
+      "expr": "12 / (15 * 16) * (7^2 + 14^2 + 9^2) - 3 * 16",
+      "why": "That mixes in the Kruskal-Wallis formula, which ranks all 15 values together."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           12,
+           60
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           49,
+           {
+            "fn": "add",
+            "args": [
+             196,
+             81
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bst-repeated-measures-12",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The chi-square critical value for 2 degrees of freedom is 5.99 at α = 0.05. What is the conclusion?",
+   "stimulus": "repeated-measures-s3",
+   "options": [
+    "The data do not show a clear preference, and five dogs are few",
+    "Dogs sniff longest at the smell of mouse, since its rank sum is highest",
+    "Dogs like the three smells equally, since the result is not significant",
+    "The test does not fit here, since the times are strongly skewed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Four of five dogs put mouse first. More dogs could settle it.",
+    "options": [
+     "Right: 5.2 is below 5.99 (p = 0.074), so fail to reject.",
+     "That is the pattern in the sample. The test says that chance could give it.",
+     "Failing to reject does not show equality.",
+     "Skew is a good reason to use this test."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-13",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the times ranked within each dog and not in one list of 15?",
+   "stimulus": "repeated-measures-s3",
+   "options": [
+    "Fifteen values are too many to put in order without a lot of ties",
+    "Dogs differ in how long they sniff at anything at all",
+    "The smells were offered in random order to each dog",
+    "A list of 15 values would need a normal distribution"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ranking within subjects takes the subjects out, as blocks do.",
+    "options": [
+     "Any number of values can be ranked.",
+     "Right: one list would mostly show which dog is slow. Ranks within a dog compare the smells.",
+     "That is good design, but it is not the reason for the ranking.",
+     "Ranks need no normal distribution."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-14",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A study needs 12 measurements under each of 3 conditions. How many fewer people does it need if each person goes through all three conditions, compared with separate groups?",
+   "why": {
+    "correct": "Separate groups need $3 \\times 12 = 36$ people. With repeated measures 12 people give all 36 measurements, so 24 fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of people needed. The question asks how many are saved."
+     },
+     {
+      "value": 36,
+      "why": "That is the number for separate groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-15",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which questions is a repeated measures design a <i>poor</i> choice? Select all that apply.",
+   "options": [
+    "Which of three keyboards is most comfortable for typing?",
+    "Which of three operations heals a torn tendon best?",
+    "Does heart rate differ between three kinds of music?",
+    "Which of three lessons teaches first aid best?"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It fails when one condition leaves a lasting mark on the next.",
+    "options": [
+     "Each person can try all three, with the order set by lot.",
+     "Right: after the first operation the tendon is no longer torn.",
+     "Heart rate settles quickly, so each person can hear all three.",
+     "Right: what is learned in the first lesson stays for the second."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-16",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ten athletes try three drinks. All of them get water first, then juice, then a sports drink. Results are best with the sports drink. What is the main problem?",
+   "options": [
+    "Ten athletes are too few to give 30 measurements",
+    "The athletes were not split into three separate groups",
+    "The drink and the order of the trials are confounded",
+    "Water is not a proper control for the other drinks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Give the drinks in random or balanced order.",
+    "options": [
+     "They can: three each.",
+     "That is allowed in a repeated measures design.",
+     "Right: warm-up, practice or tiredness could explain the pattern.",
+     "Water is a reasonable comparison."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-17",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sixteen people take a memory test at 8, 12, 16 and 20 o'clock. Scores are roughly normal. Which analysis fits?",
+   "options": [
+    "One-way ANOVA with four groups of 16",
+    "Repeated measures ANOVA with 16 subjects",
+    "Six paired t-tests, one for each pair of times",
+    "The Kruskal-Wallis test on the 64 scores"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count the people, not the scores: 16 subjects, 4 scores each.",
+    "options": [
+     "The groups are not independent: they are the same 16 people.",
+     "Right: time of day is a within-subjects factor with four levels.",
+     "Six tests with no correction give too many false alarms.",
+     "It needs independent groups too."
+    ]
+   }
+  },
+  {
+   "id": "bst-repeated-measures-18",
+   "unit": "anova-several-factors",
+   "topic": "repeated-measures",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight patients rate their pain on a scale from none to severe after each of three creams. A Friedman test gives p = 0.004. Complete the report.",
+   "why": {
+    "correct": "After a Friedman test, use signed-rank or sign tests on the pairs with a correction such as Holm."
+   },
+   "specific": {
+    "frame": "Ratings {a}. To find out which creams differ, {b}.",
+    "slots": {
+     "a": {
+      "label": "The conclusion",
+      "options": [
+       "tend to be lower with some creams than with others",
+       "have different means for the three creams",
+       "are the same for the three creams"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ordered categories are ranked. The test does not compare means.",
+       "2": "p = 0.004 speaks against that."
+      }
+     },
+     "b": {
+      "label": "The next step",
+      "options": [
+       "compare pairs within patients, with a correction",
+       "compare pairs as separate groups of eight",
+       "look for the cream with the smallest p-value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ratings come from the same patients, so keep them paired.",
+       "2": "A single cream has no p-value. Pairs of creams do."
+      }
+     }
+    },
+    "model": "Ratings tend to be lower with some creams than with others. To find out which creams differ, compare pairs within patients, with a correction."
+   }
+  }
+ ]
+}

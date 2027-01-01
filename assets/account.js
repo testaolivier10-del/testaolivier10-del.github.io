@@ -1102,6 +1102,11 @@
     { storagePrefix: 'generalchemistry_' },
     { storagePrefix: 'collegephysics_' },
     { storagePrefix: 'evolution_' },
+    { storagePrefix: 'generalbiology_' },
+    { storagePrefix: 'biostatistics_' },
+    { storagePrefix: 'humanphysiology_' },
+    { storagePrefix: 'ecology_' },
+    { storagePrefix: 'immunology_' },
   ];
   // courses:end
   var CLEAR_PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }), ['levlprep_']);
@@ -2040,6 +2045,11 @@
     { key: 'generalchemistry', path: '/generalchemistry/' },
     { key: 'collegephysics', path: '/collegephysics/' },
     { key: 'evolution', path: '/evolution/' },
+    { key: 'generalbiology', path: '/generalbiology/' },
+    { key: 'biostatistics', path: '/biostatistics/' },
+    { key: 'humanphysiology', path: '/humanphysiology/' },
+    { key: 'ecology', path: '/ecology/' },
+    { key: 'immunology', path: '/immunology/' },
   ];
   // courses:end
   function inviteJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }

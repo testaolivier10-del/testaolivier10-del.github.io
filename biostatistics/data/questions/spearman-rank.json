@@ -1,0 +1,801 @@
+{
+ "stimuli": {
+  "spearman-rank-s1": {
+   "kind": "quantitative",
+   "title": "Who wins among eight crabs?",
+   "text": "A student lets eight shore crabs meet in pairs and orders them by the number of fights they win. Rank 1 is the crab that wins most. She also measures the right claw of each crab.",
+   "invented": true,
+   "table": {
+    "caption": "Dominance and claw length (invented data for practice)",
+    "cols": [
+     "Crab",
+     "P",
+     "Q",
+     "R",
+     "S",
+     "T",
+     "U",
+     "V",
+     "W"
+    ],
+    "rows": [
+     [
+      "Dominance rank",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     [
+      "Claw length (mm)",
+      "31",
+      "29",
+      "30",
+      "24",
+      "26",
+      "20",
+      "22",
+      "15"
+     ]
+    ]
+   }
+  },
+  "spearman-rank-s2": {
+   "kind": "quantitative",
+   "title": "Earthworms and copper",
+   "text": "Copper from old sprays stays in vineyard soil. A team measures copper and counts earthworms in nine vineyards. One of them has far more copper than the others, and the value was checked twice.",
+   "invented": true,
+   "table": {
+    "caption": "Copper and earthworms, two correlations (invented data for practice)",
+    "cols": [
+     "Measure",
+     "All nine vineyards",
+     "Without the vineyard at 310 mg/kg"
+    ],
+    "rows": [
+     [
+      "Pearson <i>r</i>",
+      "−0.86",
+      "−0.98"
+     ],
+     [
+      "Spearman <i>r</i><sub>s</sub>",
+      "−0.95",
+      "−0.93"
+     ],
+     [
+      "Copper, range (mg/kg)",
+      "12 to 310",
+      "12 to 40"
+     ]
+    ]
+   }
+  },
+  "spearman-rank-s3": {
+   "kind": "quantitative",
+   "title": "Stiff knees and stairs",
+   "text": "Sixty-four patients with knee arthritis grade their morning stiffness as none, mild, moderate or severe. A nurse times how long each takes to climb ten stairs.",
+   "invented": true,
+   "table": {
+    "caption": "Output of a rank correlation (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Patients",
+      "64"
+     ],
+     [
+      "Spearman <i>r</i><sub>s</sub>",
+      "0.38"
+     ],
+     [
+      "p, two-sided",
+      "0.002"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-spearman-rank-1",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rank the claws from shortest (1) to longest (8). What is the sum of the squared rank differences, Σ<i>d</i>²?",
+   "stimulus": "spearman-rank-s1",
+   "why": {
+    "correct": "The claw ranks are 8, 6, 7, 4, 5, 2, 3 and 1. The differences are −7, −4, −4, 0, 0, 4, 4 and 7. Their squares add up to $49 + 16 + 16 + 0 + 0 + 16 + 16 + 49 = 162$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        -7.0,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        -4.0,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        -4.0,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        0.0,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        0.0,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        4.0,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        4.0,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        7.0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The plain differences add up to 0. Square them first."
+     },
+     {
+      "value": 6,
+      "why": "Here the longest claw got rank 1. The question ranks the shortest claw as 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-2",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "There are no ties. Write the setup for <i>r</i><sub>s</sub>, then give its value.",
+   "stimulus": "spearman-rank-s1",
+   "why": {
+    "correct": "$r_s = 1 - \\frac{6 \\times 162}{8 \\times 63} = 1 - 1.929 = -0.93$."
+   },
+   "setup": {
+    "answer": "1 - 6 * 162 / (8 * (8^2 - 1))",
+    "mistakes": [
+     {
+      "expr": "6 * 162 / (8 * (8^2 - 1))",
+      "why": "Subtract this fraction from 1."
+     },
+     {
+      "expr": "1 - 6 * 162 / 8^2",
+      "why": "The bottom is <i>n</i>(<i>n</i>² − 1), which is 8 × 63."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "spearman",
+      "args": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       [
+        31,
+        29,
+        30,
+        24,
+        26,
+        20,
+        22,
+        15
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "bst-spearman-rank-3",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the negative sign mean here?",
+   "stimulus": "spearman-rank-s1",
+   "options": [
+    "Crabs with long claws lose most of their fights",
+    "Long claws go with low rank numbers, that is, with more wins",
+    "Claw length and dominance are not related",
+    "The calculation went wrong, since the relationship is positive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before you read the sign, ask what rank 1 stands for.",
+    "options": [
+     "Look at the first crab: the longest claw and the most wins.",
+     "Right: rank 1 is the top crab, so the sign comes from the way of ranking.",
+     "A value near −1 is a strong relationship.",
+     "The number is right. The sign depends on which end gets rank 1."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-4",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a rank correlation fit these data better than Pearson’s <i>r</i>?",
+   "stimulus": "spearman-rank-s1",
+   "options": [
+    "There are fewer than 30 crabs",
+    "The claw length was measured in millimeters",
+    "Dominance is an order, without distances",
+    "Each crab was measured on two variables"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An ordinal variable has an order. It does not have equal steps.",
+    "options": [
+     "A small sample alone does not rule out Pearson’s <i>r</i>.",
+     "Millimeters are fine for either method.",
+     "Right: the gap from rank 1 to 2 may be much larger than from 5 to 6.",
+     "That is true of every correlation."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-5",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measure is less affected by the one vineyard, and why?",
+   "stimulus": "spearman-rank-s2",
+   "options": [
+    "Spearman, because 310 just becomes rank 9",
+    "Spearman, because it leaves out the largest value",
+    "Pearson, because it uses the exact copper values",
+    "Pearson, because it moves closer to −1 without it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ranks keep the order and throw away the distance.",
+    "options": [
+     "Right: as a rank it is one step above the next vineyard.",
+     "No value is dropped. Each one gets a rank.",
+     "That is why it is pulled: 310 is very far from the mean.",
+     "A jump from −0.86 to −0.98 is a large effect."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-6",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The nine vineyards have no ties, and Σ<i>d</i>² is 234. Work out <i>r</i><sub>s</sub> to at least two decimals.",
+   "stimulus": "spearman-rank-s2",
+   "why": {
+    "correct": "$r_s = 1 - \\frac{6 \\times 234}{9 \\times 80} = 1 - 1.95 = -0.95$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "spearman",
+     "args": [
+      [
+       12,
+       15,
+       18,
+       22,
+       25,
+       30,
+       34,
+       40,
+       310
+      ],
+      [
+       60,
+       58,
+       61,
+       50,
+       47,
+       41,
+       38,
+       30,
+       4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1.95,
+      "why": "Subtract this from 1. A correlation cannot be above 1."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            6,
+            234
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            9,
+            81
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The bottom is 9 × (81 − 1), not 9 × 81."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-7",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A teammate wants to delete the vineyard with 310 mg/kg, since it is an outlier. What is the best plan?",
+   "stimulus": "spearman-rank-s2",
+   "options": [
+    "Delete it, because the Pearson value then comes closer to −1",
+    "Delete it, because 310 lies more than 1.5 × IQR above the others",
+    "Replace it by 40, the next largest value",
+    "Keep it, and report a rank correlation or both numbers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A checked value stays in. Choose a method that does not lean on it.",
+    "options": [
+     "Never pick the data by the result.",
+     "That rule flags values to look at. It does not say to remove them.",
+     "That invents a measurement.",
+     "Right: the value is real, and ranks can handle it."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-8",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which null hypothesis is tested?",
+   "stimulus": "spearman-rank-s3",
+   "options": [
+    "The four grades of stiffness are equally common",
+    "The mean time is the same for the 64 patients",
+    "The orders of stiffness and time are unrelated",
+    "The sample rank correlation is 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In symbols: the population rank correlation is 0.",
+    "options": [
+     "That would be a goodness-of-fit test.",
+     "Each patient has one time. No such claim is tested.",
+     "Right: the rank correlation in the population is 0.",
+     "It is 0.38. The hypothesis is about the population."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-9",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For samples of more than about 10, $t = r_s\\sqrt{\\frac{n - 2}{1 - r_s^2}}$ works well. Find <i>t</i>.",
+   "stimulus": "spearman-rank-s3",
+   "why": {
+    "correct": "$t = 0.38\\sqrt{\\frac{62}{1 - 0.1444}} = 0.38 \\times 8.51 = 3.23$ with 62 degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rTest",
+     "args": [
+      0.38,
+      64
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.38,
+        {
+         "fn": "sqrt",
+         "args": [
+          62
+         ]
+        }
+       ]
+      },
+      "why": "Divide 62 by 1 − 0.38² before you take the root."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.38,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            62,
+            0.62
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Square 0.38 before you subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-10",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion at α = 0.05?",
+   "stimulus": "spearman-rank-s3",
+   "options": [
+    "Patients with more stiffness tend to need longer, but not closely so",
+    "Each grade of stiffness adds 0.38 seconds on the stairs",
+    "Stiffness explains why 38% of the patients are slow",
+    "Stiffness is unrelated to the time, since 0.38 is below 0.5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Direction, strength, evidence: name all three.",
+    "options": [
+     "Right: p is small, and 0.38 is far from 1.",
+     "A rank correlation has no unit and is not a rate.",
+     "It is not a percent of patients.",
+     "p = 0.002 speaks against no relationship. There is no cutoff at 0.5."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-11",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Five otters score 3, 7, 7, 9 and 12 points in a puzzle. Which rank does each otter with 7 points get?",
+   "why": {
+    "correct": "They share ranks 2 and 3, so each gets $\\frac{2 + 3}{2} = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two otters share places 2 and 3. Give both the average of those places."
+     },
+     {
+      "value": 7,
+      "why": "That is the score, not the rank."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-12",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The points of a scatter plot lie exactly on a curve that keeps rising, but more and more slowly. What are the two correlations?",
+   "options": [
+    "Pearson is 1 and Spearman is below 1",
+    "Spearman is 1 and Pearson is below 1",
+    "Both are 1, since no point is off the curve",
+    "Both are below 1, since a curve is not a line"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A perfect order gives a rank correlation of 1.",
+    "options": [
+     "It is the other way around. The curve is not a line.",
+     "Right: the order fits perfectly, the straight line does not.",
+     "Pearson needs a straight line to reach 1.",
+     "Spearman does not look for a line, just for the same order."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-13",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which data sets call for Spearman rather than Pearson? Select all that apply.",
+   "options": [
+    "A pain grade from 1 to 5, and the number of days in the hospital",
+    "Wing length and body length of 80 swifts, in an even oval cloud",
+    "Two variables that rise together along a clear curve",
+    "The number of flowers at 9 heights, highest in the middle"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Think of order, curves in one direction, skew and outliers.",
+    "options": [
+     "Right: a grade has an order but no equal steps.",
+     "A linear cloud without outliers is the home ground of Pearson.",
+     "Right: the pattern goes in one direction, but it is not a line.",
+     "The pattern turns back. Neither correlation describes it."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-14",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A biologist replaces all 30 values of <i>y</i> by their logarithms. All values are above 0. Which number stays exactly the same? Select all that apply.",
+   "options": [
+    "The mean of <i>y</i>",
+    "Pearson’s <i>r</i>",
+    "The standard deviation of <i>y</i>",
+    "Spearman’s <i>r</i><sub>s</sub>"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Any change of scale that keeps the order leaves the ranks alone.",
+    "options": [
+     "Logarithms are other numbers, so the mean changes.",
+     "The distances between values change, and so does the closeness to a line.",
+     "The spread changes with the scale.",
+     "Right: a logarithm keeps the order, so the ranks do not move."
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-15",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two chefs order six cheeses by taste. The rank differences are 1, −1, 0, 2, −1 and −1. Write the setup for <i>r</i><sub>s</sub>, then give its value.",
+   "why": {
+    "correct": "$\\sum d^2 = 8$, so $r_s = 1 - \\frac{6 \\times 8}{6 \\times 35} = 1 - 0.229 = 0.77$."
+   },
+   "setup": {
+    "answer": "1 - 6 * (1 + 1 + 0 + 4 + 1 + 1) / (6 * (6^2 - 1))",
+    "mistakes": [
+     {
+      "expr": "1 - 6 * (1 - 1 + 0 + 2 - 1 - 1) / (6 * (6^2 - 1))",
+      "why": "Square each difference. The plain differences always add up to 0."
+     },
+     {
+      "expr": "1 - (1 + 1 + 0 + 4 + 1 + 1) / (6 * (6^2 - 1))",
+      "why": "The formula has a 6 in the top as well."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           6,
+           8
+          ]
+         },
+         210
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "bst-spearman-rank-16",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Five finches are ordered by boldness and by age. They make 10 pairs of birds. In 8 pairs the bolder bird is also the older one, and in 2 pairs it is the younger one. What is Kendall’s tau?",
+   "why": {
+    "correct": "Tau is the share of pairs in the same order minus the share in opposite order: $\\frac{8}{10} - \\frac{2}{10} = 0.60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        2
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "Subtract the share of pairs in opposite order, 0.2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        5
+       ]
+      },
+      "why": "There are 10 pairs, not 5. Divide by the number of pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-spearman-rank-17",
+   "unit": "correlation",
+   "topic": "spearman-rank",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With five units, even a perfect order (<i>r</i><sub>s</sub> = 1) has a two-sided p-value of 0.017. With four units the smallest possible p-value is 0.083. What follows?",
+   "options": [
+    "With four units, a perfect order proves a relationship",
+    "With five units, the test has high statistical power",
+    "Rank methods need a sample of 30 units or more",
+    "With four units, no result can be significant at 0.05"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There are 24 orders of four units, and 2 of them are perfect: $\\frac{2}{24} = 0.083$.",
+    "options": [
+     "A perfect order of four comes up by luck in 2 of 24 cases, counting both directions.",
+     "Only a perfect order is significant there, so power is low.",
+     "They work with small samples, down to a limit.",
+     "Right: the smallest p-value is above 0.05."
+    ]
+   }
+  }
+ ]
+}

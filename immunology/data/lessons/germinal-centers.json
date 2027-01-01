@@ -1,0 +1,76 @@
+{
+ "topic": "germinal-centers",
+ "hook": "Two weeks after a vaccine in the arm, a small lump in the armpit can be the sign of one of the fastest breeding grounds in the body. B cells there divide several times a day. Most of them die within hours, and that is the point.",
+ "prereq": [
+  {
+   "q": "Which T cells help B cells inside the follicle?",
+   "options": [
+    "Tfh cells",
+    "Th1 cells",
+    "Cytotoxic T cells"
+   ],
+   "correct": 0,
+   "why": "Their switch is BCL6, and CXCR5 brings them to the follicle.",
+   "review": "t-helper-differentiation"
+  },
+  {
+   "q": "Where do B cells and helper T cells first meet?",
+   "options": [
+    "At the T-B border",
+    "In the bone marrow",
+    "In the red pulp"
+   ],
+   "correct": 0,
+   "why": "Each moves toward the zone of the other.",
+   "review": "t-cell-help-b-cells"
+  }
+ ],
+ "figure": {
+  "figure": "germinal-centers-zones",
+  "caption": "B cells cycle between the zones. Follow the arrows."
+ },
+ "chain": [
+  {
+   "cause": "Helped B cells return to the follicle with Tfh cells",
+   "effect": "a germinal center forms"
+  },
+  {
+   "cause": "B cells divide in the dark zone",
+   "effect": "many copies arise, and some have a slightly changed receptor"
+  },
+  {
+   "cause": "They move to the light zone",
+   "effect": "each tests its receptor on antigen held by follicular dendritic cells"
+  },
+  {
+   "cause": "Cells that gather antigen and get T cell help live on",
+   "effect": "the others die and are eaten"
+  },
+  {
+   "cause": "Winners go back or leave",
+   "effect": "those that leave become plasma cells or memory B cells"
+  }
+ ],
+ "ideas": [
+  "Dark zone: divide. Light zone: test and compete.",
+  "T cell help is needed throughout, not just at the start.",
+  "Follicular dendritic cells hold whole antigen. They are not the dendritic cells that wake T cells.",
+  "Blimp-1 turns a B cell into a plasma cell, an antibody factory full of ER.",
+  "Some plasma cells live in the marrow for years and keep antibody levels up."
+ ],
+ "misconception": {
+  "wrong": "Memory B cells in the blood keep antibody levels up for years.",
+  "right": "Plasma cells do, mostly from the bone marrow. Memory B cells rest and release nothing until they meet the antigen again."
+ },
+ "check": [
+  "imm-germinal-centers-1",
+  "imm-germinal-centers-2",
+  "imm-germinal-centers-3",
+  "imm-germinal-centers-5",
+  "imm-germinal-centers-8",
+  "imm-germinal-centers-9",
+  "imm-germinal-centers-11",
+  "imm-germinal-centers-14"
+ ],
+ "summary": "A germinal center forms in a follicle when helped B cells and Tfh cells move in. B cells divide in the dark zone and are tested in the light zone, where follicular dendritic cells hold antigen and Tfh cells give help. Most cells die, and the best go around again. Some leave as memory B cells. Others switch on Blimp-1 and become plasma cells, and the long-lived ones settle in the bone marrow."
+}

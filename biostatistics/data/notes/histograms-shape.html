@@ -1,0 +1,60 @@
+<p>A hospital measures how many days each of 100 patients stays after a hip operation. The list starts 3.5, 2.1, 9.0, 4.8. You could work out an average. But first look at all the values together, because the shape of the data decides which numbers describe it well.</p>
+
+<h2>From values to a histogram</h2>
+<p>To draw a <b>histogram</b>, cut the number line into classes of equal width, count the values in each class, and draw a bar over each class. The bars touch, because one class starts where the last one ends.</p>
+<figure id="fig-stay" data-fig="histogram-hospital-stay"><figcaption>Classes 2 days wide. The tallest bar holds the 34 patients who stayed from 2 up to 4 days.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: sort values into classes.</b> Twelve crabs have shells of 41, 47, 50, 52, 53, 55, 58, 60, 61, 64, 69 and 83 mm. Use classes 10 mm wide that start at 40, and include the left edge.</p>
+<p><b>1. Classes:</b> 40 to under 50, 50 to under 60, 60 to under 70, 70 to under 80, 80 to under 90.</p>
+<p><b>2. Count:</b> 2, 5, 4, 0 and 1. The crab of 50 mm goes into the second class and the crab of 60 mm into the third.</p>
+<p><b>3. Check:</b> $2 + 5 + 4 + 0 + 1 = 12$.</p>
+<p><b>4. Describe:</b> one peak from 50 to 60 mm, and one crab of 83 mm that stands apart. Keep the empty class in the graph. The gap is part of the picture.</p>
+</div>
+
+<h2>Reading the shape</h2>
+<figure id="fig-shapes" data-fig="four-distribution-shapes"><figcaption>Common shapes, with variables that often look like this.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Shape</th><th>What you see</th><th>Common reason</th></tr></thead>
+<tbody>
+<tr><th>Symmetric</th><td>two halves that mirror each other</td><td>many small influences push both ways</td></tr>
+<tr><th>Skewed right</th><td>long tail toward large values</td><td>a floor, such as zero, and no ceiling</td></tr>
+<tr><th>Skewed left</th><td>long tail toward small values</td><td>a ceiling that most values come close to</td></tr>
+<tr><th>Bimodal</th><td>two peaks</td><td>two groups mixed together</td></tr>
+<tr><th>Uniform</th><td>all bars about equal</td><td>each value is about equally likely</td></tr>
+</tbody>
+</table>
+<p>A symmetric hill with one peak and thin tails is often called <b>bell-shaped</b>. A distribution with one peak is <b>unimodal</b>.</p>
+<p>The name of a <b>skewed distribution</b> follows its tail. In the hospital data most patients are on the left, but the tail points right, so it is skewed right. Some books say positively skewed for right and negatively skewed for left.</p>
+<p>When you describe a distribution, cover four things: its <b>shape</b>, its <b>center</b> (where is the middle?), its <b>spread</b> (how far do the values reach?) and anything <b>unusual</b>, such as a gap or an <b>outlier</b>, a value far from the rest.</p>
+
+<h2>The class width changes the picture</h2>
+<figure id="fig-width" data-fig="histogram-class-width"><figcaption>The same 60 beetles three times. Just the class width differs.</figcaption></figure>
+<p>There is no single right width. Classes that are too wide hide the shape. Classes that are too narrow show noise. Between 5 and 20 classes usually works, with more classes for more data. Some books suggest about $\sqrt{n}$ classes, and others use Sturges' rule. Your program picks a width for you, so change it once or twice and see whether the shape holds.</p>
+<p>Keep the widths equal. If one class has to be wider, its bar must show the count <i>per unit of width</i>, so that the area of the bar, not its height, shows the count.</p>
+
+<h2>Graphs that show every value</h2>
+<p>A histogram loses the exact values. With small data sets you can keep them.</p>
+<ul>
+<li>A <b>dot plot</b>, also called a strip chart, puts one dot over the number line for each value.</li>
+<li>A <b>stem-and-leaf plot</b> splits each number. The last digit is the leaf and the rest is the stem.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: build a stem-and-leaf plot.</b> Nine newborn seals weigh 8.7, 9.2, 9.5, 9.5, 10.1, 10.4, 10.8, 11.0 and 13.6 kg. Draw the plot and describe it.</p>
+<p><b>1. Stems:</b> the whole kilograms, 8 to 13, one row each, with none left out.</p>
+<p><b>2. Leaves:</b> the tenths, in order.</p>
+<p>8 | 7<br>9 | 2 5 5<br>10 | 1 4 8<br>11 | 0<br>12 |<br>13 | 6</p>
+<p><b>3. Key:</b> 9 | 2 means 9.2 kg. Without a key the plot cannot be read.</p>
+<p><b>4. Describe:</b> one peak from 9 to 11 kg, and one heavy pup of 13.6 kg. Check that record.</p>
+</div>
+<p>A line that joins the tops of the bars at their middles is a <b>frequency polygon</b>. It is handy when two groups must share one graph.</p>
+
+<h2>What to do about an outlier</h2>
+<p>First ask whether it is a slip: a wrong unit, a swapped digit, a broken sensor. A slip that you can prove is corrected or removed, and you say so. A real value stays. The patient who stayed 17 days is exactly the one the hospital needs to know about.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Naming the skew after the hill.</b> Follow the tail.</li>
+<li><b>Leaving gaps between bars.</b> In a histogram, a gap means that no values fell there.</li>
+<li><b>Trusting the shape of 10 values.</b> A small sample from a perfect hill can look like almost anything.</li>
+<li><b>Skipping an empty stem or class.</b> That hides the very gap that makes a value an outlier.</li>
+</ul>

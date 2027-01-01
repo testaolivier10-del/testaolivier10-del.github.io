@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "landscape-patterns-s1": {
+   "kind": "quantitative",
+   "title": "Two maps with 28 forest cells",
+   "text": "Each map shows 100 square cells with sides of 100 m. Forest is dark, farmland is light. Cells that share a side belong to the same patch.",
+   "invented": true,
+   "table": {
+    "caption": "Two landscapes (invented data for practice)",
+    "cols": [
+     "",
+     "Map 1",
+     "Map 2"
+    ],
+    "rows": [
+     [
+      "Forest cells",
+      "28",
+      "28"
+     ],
+     [
+      "Forest patches",
+      "1",
+      "23"
+     ],
+     [
+      "Border between forest and farmland (m)",
+      "2,200",
+      "8,800"
+     ]
+    ]
+   },
+   "figure": "landscape-same-amount"
+  },
+  "landscape-patterns-s2": {
+   "kind": "quantitative",
+   "title": "Green from above",
+   "text": "A satellite measures how much light of two colors the ground reflects. Leaves absorb red light and reflect near infrared light. The vegetation index NDVI is (near infrared − red) / (near infrared + red).",
+   "invented": true,
+   "table": {
+    "caption": "Share of light reflected (invented data for practice)",
+    "cols": [
+     "Pixel",
+     "Red",
+     "Near infrared"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.04",
+      "0.44"
+     ],
+     [
+      "2",
+      "0.22",
+      "0.30"
+     ],
+     [
+      "3",
+      "0.05",
+      "0.02"
+     ],
+     [
+      "4",
+      "0.06",
+      "0.38"
+     ]
+    ]
+   }
+  },
+  "landscape-patterns-s3": {
+   "kind": "quantitative",
+   "title": "One valley, three maps",
+   "text": "The same valley of 100 km² is mapped with three pixel sizes.",
+   "invented": true,
+   "table": {
+    "caption": "What each map shows (invented data for practice)",
+    "cols": [
+     "Side of a pixel",
+     "Forest (% of the valley)",
+     "Ponds found",
+     "Hedges found (km)"
+    ],
+    "rows": [
+     [
+      "10 m",
+      "31",
+      "48",
+      "62"
+     ],
+     [
+      "30 m",
+      "30",
+      "21",
+      "5"
+     ],
+     [
+      "250 m",
+      "28",
+      "2",
+      "0"
+     ]
+    ]
+   }
+  },
+  "landscape-patterns-s4": {
+   "kind": "quantitative",
+   "title": "How far does a species look?",
+   "text": "For two species, researchers noted at 80 points whether the species was there, and measured the forest cover within circles of different size around each point. The table gives the correlation between the two.",
+   "invented": true,
+   "table": {
+    "caption": "Correlation of presence with forest cover (invented data for practice)",
+    "cols": [
+     "Radius of the circle",
+     "Ground beetle",
+     "Hawk"
+    ],
+    "rows": [
+     [
+      "100 m",
+      "0.58",
+      "0.12"
+     ],
+     [
+      "500 m",
+      "0.24",
+      "0.31"
+     ],
+     [
+      "2 km",
+      "0.10",
+      "0.64"
+     ],
+     [
+      "5 km",
+      "0.06",
+      "0.45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-landscape-patterns-1",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the matrix of a landscape?",
+   "options": [
+    "The largest single patch of forest",
+    "The most widespread type of land, around the patches",
+    "A table of the species that live in the landscape",
+    "The strips that link two patches"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a region that is mostly forest, the forest is the matrix and the clearings are patches.",
+    "options": [
+     "The matrix is a type of land, and it need not be forest.",
+     "Right: farmland, for example, with woods and ponds in it.",
+     "That is a list of species.",
+     "Such strips are pieces of habitat, not the background."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-2",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hectares of forest does each map have? (1 ha = 10,000 m²)",
+   "stimulus": "landscape-patterns-s1",
+   "why": {
+    "correct": "One cell is $100 \\times 100 = 10{,}000$ m², which is 1 ha. 28 cells are 28 ha, or 28% of the map."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        28,
+        10000
+       ]
+      },
+      10000
+     ]
+    },
+    "prob": false,
+    "unit": "ha",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.28,
+      "why": "That is the share of the map. Multiply it by the 100 ha."
+     },
+     {
+      "value": 2800,
+      "why": "One cell is 1 ha, not 100 ha."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-3",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two maps share, and in what do they differ?",
+   "stimulus": "landscape-patterns-s1",
+   "options": [
+    "Same configuration, but different composition",
+    "Same composition and same configuration",
+    "Different composition and configuration",
+    "Same composition, different configuration"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Composition: what and how much. Configuration: where and in which shapes.",
+    "options": [
+     "Swap the two words.",
+     "The pieces are arranged in quite different ways.",
+     "Both have 28% forest and 72% farmland.",
+     "Right: equal amounts, arranged in one block or in many pieces."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-4",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many meters of border does map 2 have per hectare of forest, compared with map 1?",
+   "stimulus": "landscape-patterns-s1",
+   "why": {
+    "correct": "The forest area is equal, so compare the borders: $\\frac{8800}{2200} = 4.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      88,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That compares the number of patches. Divide the lengths of the borders."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-5",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bird nests only deep inside forest, at least 100 m from farmland. Where can it live?",
+   "stimulus": "landscape-patterns-s1",
+   "options": [
+    "On map 1",
+    "On map 2",
+    "On both maps alike, since the forest area is equal",
+    "On neither map"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A species can respond to configuration even if the amount of habitat stays the same.",
+    "options": [
+     "Right: the block has cells that are surrounded by forest on all sides.",
+     "Its patches are so small that each cell touches farmland.",
+     "The amount is equal, but the inside is not.",
+     "The middle of the block on map 1 is far enough from its border."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-6",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the NDVI of pixel 1. Write the setup, then give the number.",
+   "stimulus": "landscape-patterns-s2",
+   "why": {
+    "correct": "$\\frac{0.44 - 0.04}{0.44 + 0.04} = \\frac{0.40}{0.48} = 0.83$."
+   },
+   "setup": {
+    "answer": "(0.44 - 0.04) / (0.44 + 0.04)",
+    "mistakes": [
+     {
+      "expr": "(0.04 - 0.44) / (0.44 + 0.04)",
+      "why": "Take near infrared minus red. A dense canopy has a high positive value."
+     },
+     {
+      "expr": "0.44 - 0.04",
+      "why": "Divide the difference by the sum."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.4,
+       0.48
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-7",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pixel is most likely open water?",
+   "stimulus": "landscape-patterns-s2",
+   "options": [
+    "Pixel 1",
+    "Pixel 2, since it reflects the most red light",
+    "Pixel 3",
+    "Pixel 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The values are 0.83, 0.15, −0.43 and 0.73.",
+    "options": [
+     "Its index is 0.83, which means dense leaves.",
+     "Its index is 0.15, which fits bare soil or straw.",
+     "Right: water absorbs near infrared light, so the index is below zero.",
+     "Its index is 0.73, which means green plants."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-8",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pixel 1 is an old forest and pixel 4 is a corn field in July. Both look green. How could you tell them apart from space?",
+   "stimulus": "landscape-patterns-s2",
+   "options": [
+    "Take the same image a second time on that day",
+    "Compare images of different months",
+    "Use larger pixels",
+    "Look at the red light alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Time is a further source of information. Land cover maps use whole years of images and are checked on the ground.",
+    "options": [
+     "The two would still look alike.",
+     "Right: the corn is gone in winter and spring, and the forest follows another rhythm.",
+     "That mixes each field with its surroundings.",
+     "Both reflect little of it, 0.04 and 0.06."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-9",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many 10 m pixels fit into one 250 m pixel?",
+   "stimulus": "landscape-patterns-s3",
+   "why": {
+    "correct": "$\\left(\\frac{250}{10}\\right)^2 = 25^2 = 625$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      25,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the ratio of the sides. Areas grow with the square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-10",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the maps as the grain gets coarser?",
+   "stimulus": "landscape-patterns-s3",
+   "options": [
+    "Small and narrow things vanish first",
+    "The forest share changes most",
+    "The extent of the map shrinks",
+    "Ponds merge into larger lakes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pixel gets one label, usually the type that fills most of it.",
+    "options": [
+     "Right: 48 ponds become 2, and the hedges are gone.",
+     "It moves just from 31 to 28%.",
+     "All three cover 100 km².",
+     "They drop out, since most of each pixel is something else."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-11",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You study a newt that lives in ponds and walks along hedges. Which map do you need?",
+   "stimulus": "landscape-patterns-s3",
+   "options": [
+    "The 250 m map, since the newt walks far",
+    "Any of the three, since the forest share is alike",
+    "The 30 m map, since it is the middle one of the three",
+    "The 10 m map, since it shows ponds and hedges"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The price is more data: 625 times as many pixels as on the coarsest map.",
+    "options": [
+     "The features it uses are missing there.",
+     "The newt depends on ponds and hedges, not on the forest share.",
+     "It has lost most of the hedges and over half of the ponds.",
+     "Right: the grain has to match what matters to the animal."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-12",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which radius does forest cover tell most about the hawk?",
+   "stimulus": "landscape-patterns-s4",
+   "options": [
+    "100 m",
+    "500 m",
+    "2 km",
+    "5 km"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some authors call this radius the scale of effect.",
+    "options": [
+     "The correlation there is 0.12.",
+     "It is 0.31, about half of the highest value.",
+     "Right: 0.64 is the highest value.",
+     "It is 0.45, lower than at 2 km."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-13",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the beetle respond at a smaller scale?",
+   "stimulus": "landscape-patterns-s4",
+   "options": [
+    "Beetles need less forest cover than hawks",
+    "It spends its life within a few hundred meters",
+    "Beetles are more common than hawks",
+    "Beetles were counted in smaller plots"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A field that is a small gap for a hawk is a wide desert for a beetle.",
+    "options": [
+     "The radius tells how far around it matters, not how much forest is needed.",
+     "Right: what lies 2 km away hardly touches it.",
+     "Numbers do not set the scale.",
+     "The same 80 points were used for both."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-14",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study measured forest cover at 100 m only and reported: \"Hawks do not respond to forest.\" What went wrong?",
+   "stimulus": "landscape-patterns-s4",
+   "options": [
+    "It looked at a scale that does not fit hawks",
+    "It used too many points",
+    "It should have measured the ground beetles instead",
+    "A correlation of 0.12 proves that there is no effect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Results at one scale cannot simply be carried over to another.",
+    "options": [
+     "Right: at 2 km the link is strong.",
+     "More points make a study better.",
+     "The question was about hawks.",
+     "A weak link at one scale says nothing about others."
+    ]
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-15",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In France, a forest stands on land that was farmed in Roman times, almost 2,000 years ago. Complete the statement.",
+   "why": {
+    "correct": "Old fields, dams and roads can mark a landscape long after they are gone."
+   },
+   "specific": {
+    "frame": "The old fields still hold more ___, and other plants grow there than in the forest next to them. This is a landscape ___. It shows that the pattern of today depends partly on ___.",
+    "slots": {
+     "a": {
+      "label": "Soil",
+      "options": [
+       "phosphorus",
+       "salt from the sea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Manure left nutrients, not sea salt."
+      }
+     },
+     "b": {
+      "label": "Term",
+      "options": [
+       "legacy",
+       "matrix"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The matrix is the most common type of land."
+      }
+     },
+     "c": {
+      "label": "Depends on",
+      "options": [
+       "past land use",
+       "the size of the pixels"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That affects the map, not the forest."
+      }
+     }
+    },
+    "model": "The old fields still hold more phosphorus, and other plants grow there than in the forest next to them. This is a landscape legacy. It shows that the pattern of today depends partly on past land use."
+   }
+  },
+  {
+   "id": "eco-landscape-patterns-16",
+   "unit": "biogeography-landscapes",
+   "topic": "landscape-patterns",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions can a geographic information system answer by laying maps over each other? Select all that apply.",
+   "options": [
+    "Why a rare orchid needs a certain fungus",
+    "Which wetlands lie within 1 km of a road",
+    "How many eggs a frog lays",
+    "How much forest stands on steep slopes"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It finds patterns. Causes have to be tested in other ways.",
+    "options": [
+     "That takes experiments, not maps.",
+     "Right: combine the wetland layer and the road layer.",
+     "That is counted on frogs.",
+     "Right: combine the forest layer and the slope layer."
+    ]
+   }
+  }
+ ]
+}

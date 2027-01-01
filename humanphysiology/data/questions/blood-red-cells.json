@@ -1,0 +1,775 @@
+{
+ "stimuli": {
+  "blood-red-cells-s1": {
+   "kind": "quantitative",
+   "title": "Three spun tubes",
+   "text": "Blood is spun until the red cells pack at the bottom. Each tube holds a column 60 mm high. The plasma volume of each person was measured with a marker, as in Body fluid compartments. All three adults are of similar size.",
+   "invented": true,
+   "table": {
+    "caption": "Blood after spinning (invented data for practice)",
+    "cols": [
+     "Person",
+     "Red cells (mm)",
+     "Plasma volume (L)"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "27",
+      "2.75"
+     ],
+     [
+      "Ben",
+      "18",
+      "3.50"
+     ],
+     [
+      "Cal",
+      "33",
+      "1.80"
+     ]
+    ]
+   }
+  },
+  "blood-red-cells-s2": {
+   "kind": "quantitative",
+   "title": "Four blood reports",
+   "text": "Four adults feel tired. MCV is the mean volume of one red cell. Ferritin in the blood reflects the iron stores. Usual adult values are in the first row.",
+   "invented": true,
+   "table": {
+    "caption": "Blood results (invented data for practice)",
+    "cols": [
+     "Person",
+     "Hemoglobin (g/L)",
+     "MCV (fL)",
+     "Reticulocytes (%)",
+     "Ferritin (µg/L)",
+     "Erythropoietin",
+     "Bilirubin"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "120 to 170",
+      "80 to 100",
+      "0.5 to 2",
+      "20 to 250",
+      "Usual",
+      "Usual"
+     ],
+     [
+      "Pia",
+      "92",
+      "?",
+      "0.9",
+      "6",
+      "High",
+      "Usual"
+     ],
+     [
+      "Quin",
+      "95",
+      "118",
+      "0.6",
+      "140",
+      "High",
+      "Slightly high"
+     ],
+     [
+      "Rosa",
+      "90",
+      "98",
+      "11",
+      "210",
+      "High",
+      "High"
+     ],
+     [
+      "Sami",
+      "88",
+      "90",
+      "0.6",
+      "180",
+      "Low",
+      "Usual"
+     ]
+    ]
+   }
+  },
+  "blood-red-cells-s3": {
+   "kind": "quantitative",
+   "title": "After a blood donation",
+   "text": "A healthy adult gives 480 mL of blood and takes no iron tablets.",
+   "invented": true,
+   "table": {
+    "caption": "Blood values after a donation (invented data for practice)",
+    "cols": [
+     "Day",
+     "Hemoglobin (g/L)",
+     "Reticulocytes (%)",
+     "Ferritin (µg/L)"
+    ],
+    "rows": [
+     [
+      "0, before",
+      "150",
+      "1.0",
+      "60"
+     ],
+     [
+      "1",
+      "138",
+      "1.1",
+      "58"
+     ],
+     [
+      "8",
+      "139",
+      "2.9",
+      "33"
+     ],
+     [
+      "56",
+      "149",
+      "1.0",
+      "31"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "hph-blood-red-cells-1",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is most of the erythropoietin of an adult made?",
+   "options": [
+    "In the red bone marrow",
+    "In the anterior pituitary",
+    "In the kidneys",
+    "In old red blood cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The kidneys are a good place for the sensor. They get a large, steady blood flow, so a fall in their oxygen mostly means that the blood carries less.",
+    "options": [
+     "The marrow is the target. It has the receptors.",
+     "The pituitary makes hormones for several glands, but not this one.",
+     "Right: cells between the kidney tubules make most of it, and the liver makes a small part.",
+     "A red blood cell has no nucleus and cannot make proteins."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-2",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the hematocrit of Ben, in percent?",
+   "stimulus": "blood-red-cells-s1",
+   "why": {
+    "correct": "The red column is 18 mm of 60 mm: 18/60 = 0.30, or 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the share of plasma. The hematocrit is the share of red cells."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        42
+       ]
+      },
+      "why": "Divide by the whole column, not by the plasma above."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-3",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the total blood volume of Cal, in liters?",
+   "stimulus": "blood-red-cells-s1",
+   "why": {
+    "correct": "The hematocrit is 33/60 = 0.55, so plasma is 0.45 of the blood. 1.80/0.45 = 4.0 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.8,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          33,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.8,
+        0.55
+       ]
+      },
+      "why": "0.55 is the share of red cells. Plasma is the other 0.45."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.8,
+        1.55
+       ]
+      },
+      "why": "Plasma is 45% of the blood, so divide 1.80 by 0.45."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-4",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cal has the highest hematocrit. What explains it best?",
+   "stimulus": "blood-red-cells-s1",
+   "options": [
+    "Cal makes more red cells than Ana does",
+    "Cal has lost plasma, for example by sweating",
+    "Cal has lost blood in the last few minutes",
+    "Cal has larger blood vessels than Ana does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A hematocrit is a ratio. It can rise because the cells go up or because the plasma goes down, so check both volumes.",
+    "options": [
+     "The red cell volumes are almost equal: 0.55 × 4.0 = 2.2 L and 0.45 × 5.0 = 2.25 L.",
+     "Right: the volume of red cells is like that of Ana, but the plasma is about 1 L smaller.",
+     "Fresh bleeding removes cells and plasma together, so the hematocrit would not rise.",
+     "Cal has less blood in total, 4.0 L against 5.0 L."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-5",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hematocrit of Pia is 0.29, and there are 4.3 × 10<sup>12</sup> red cells in each liter of blood. What is the MCV in femtoliters? (1 L = 10<sup>15</sup> fL.)",
+   "stimulus": "blood-red-cells-s2",
+   "why": {
+    "correct": "One liter of blood holds 0.29 L of red cells. Shared among the cells: 0.29 × 10<sup>15</sup> fL / 4.3 × 10<sup>12</sup> = 67 fL. These cells are small."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.29,
+        1000000000000000.0
+       ]
+      },
+      4300000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "fL",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.71,
+          1000000000000000.0
+         ]
+        },
+        4300000000000.0
+       ]
+      },
+      "why": "That uses the plasma. The red cells fill 0.29 of the volume."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.3,
+          10
+         ]
+        },
+        0.29
+       ]
+      },
+      "why": "The division is upside down. Volume goes on top, the number of cells below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-6",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cause fits the results of Pia?",
+   "stimulus": "blood-red-cells-s2",
+   "options": [
+    "Too little iron, often from slow blood loss",
+    "Too little vitamin B<sub>12</sub>, which slows DNA copying",
+    "Too little of the kidney hormone for red cells",
+    "Red cells that break before their time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The order is: stores empty first, then hemoglobin falls, then the cells get small.",
+    "options": [
+     "Right: the stores are nearly empty, and cells with little hemoglobin turn out small.",
+     "That leads to large cells, as in Quin.",
+     "The erythropoietin of Pia is high. The signal arrives, but iron is missing.",
+     "Then the marrow would push out many reticulocytes, as in Rosa."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-7",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Rosa the share of reticulocytes is 11%. What does this say?",
+   "stimulus": "blood-red-cells-s2",
+   "options": [
+    "The marrow has run out of building material",
+    "The marrow gets no signal to work harder",
+    "The red cells stay in the blood for longer",
+    "The marrow works hard to replace lost cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reticulocytes separate two kinds of anemia. Many of them mean loss or breakdown. Few of them mean a problem with production.",
+    "options": [
+     "Then few young cells would appear.",
+     "Erythropoietin is high, and the marrow answers.",
+     "They stay for a shorter time, and new ones replace them.",
+     "Right: with the high bilirubin this points to red cells that break too early."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-8",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely chain of events in Sami?",
+   "stimulus": "blood-red-cells-s2",
+   "options": [
+    "Low iron stores, little hemoglobin in each cell, small red cells",
+    "Damaged kidneys, less erythropoietin, fewer new red cells",
+    "Early breakdown of red cells, more iron, less erythropoietin",
+    "Low vitamin B<sub>12</sub>, fewer cell divisions, large red cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why many people with long-lasting kidney failure have anemia.",
+    "options": [
+     "The ferritin is 180 µg/L, which is plenty.",
+     "Right: with a hemoglobin of 88 g/L the hormone should be high. That it is low points to its source.",
+     "Reticulocytes and bilirubin would be high.",
+     "The MCV of 90 fL is in the usual range."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-9",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much iron left with the donated blood? One gram of hemoglobin holds 3.4 mg of iron.",
+   "stimulus": "blood-red-cells-s3",
+   "why": {
+    "correct": "0.480 L × 150 g/L = 72 g of hemoglobin. 72 × 3.4 = 245 mg of iron."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.48,
+      150,
+      3.4
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is the hemoglobin in grams. Multiply by 3.4 mg of iron per gram."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        3.4
+       ]
+      },
+      "why": "That is the iron in a whole liter. Only 0.480 L was given."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-10",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hemoglobin has hardly changed from day 1 to day 8, but reticulocytes have tripled. Why the delay?",
+   "stimulus": "blood-red-cells-s3",
+   "options": [
+    "Erythropoietin has to be stored for a week first",
+    "The kidneys take a week to notice the lost blood",
+    "New red cells need several days to develop",
+    "Old red cells turn back into reticulocytes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The signal is fast. Building cells is slow.",
+    "options": [
+     "The hormone is released within hours.",
+     "They respond to less oxygen within hours.",
+     "Right: from the first steps in the marrow to a young cell in the blood takes about a week.",
+     "Cells mature in one direction only."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-11",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the weeks after, the person takes up 1.5 mg of iron a day more than is lost. How many days does it take to replace 245 mg?",
+   "stimulus": "blood-red-cells-s3",
+   "why": {
+    "correct": "245/1.5 = 163 days, more than five months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      245,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        245,
+        1.5
+       ]
+      },
+      "why": "Divide the amount by the daily gain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-12",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On day 56 the hemoglobin is back, but the ferritin is about half of what it was. What happened?",
+   "stimulus": "blood-red-cells-s3",
+   "options": [
+    "Stored iron went into new hemoglobin",
+    "Iron was lost in urine after the donation",
+    "The new red cells are made without iron",
+    "The gut stopped taking up iron"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is the reason blood services ask for a gap between donations.",
+    "options": [
+     "Right: the stores paid for the new cells, and food refills them slowly.",
+     "Very little iron leaves by the kidneys.",
+     "Hemoglobin cannot be made without iron.",
+     "With lower stores the gut takes up more."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-13",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has 2.6 × 10<sup>13</sup> red cells, and each lives for 120 days. How many million new cells are needed each second to hold the number steady?",
+   "why": {
+    "correct": "Steady state: production equals loss. 2.6 × 10<sup>13</sup> / 120 = 2.17 × 10<sup>11</sup> a day. Divided by 86,400 seconds: 2.5 × 10<sup>6</sup>, or 2.5 million a second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        26000000000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          120,
+          86400
+         ]
+        }
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          26000000000000.0,
+          120
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "That is the number for a whole day. Divide by 86,400 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-14",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person has had an inflamed bowel for months. Iron in the plasma is low, yet macrophages are full of iron. Which change explains both?",
+   "options": [
+    "More transferrin, which holds the iron in the plasma",
+    "Less erythropoietin, so the liver breaks down ferritin",
+    "Less hepcidin, so that ferroportin stays in place",
+    "More hepcidin, so that ferroportin is removed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long-lasting inflammation raises hepcidin. The marrow then lacks iron although the body has enough.",
+    "options": [
+     "Then plasma iron would not be low.",
+     "That does not trap iron in macrophages.",
+     "Then iron would leave the macrophages and enter the plasma.",
+     "Right: the gate is gone, so iron stays in macrophages and in gut cells."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-15",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes raise erythropoietin? Select all that apply.",
+   "options": [
+    "Moving from sea level to a town at 3,500 m",
+    "A transfusion of two units of red cells",
+    "Breathing extra oxygen for a week",
+    "Losing blood slowly from a stomach ulcer"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The kidneys do not count red cells. They respond to how much oxygen reaches them.",
+    "options": [
+     "Right: there is less oxygen in the blood that reaches the kidneys.",
+     "Not right: more oxygen reaches the kidneys, so the hormone falls.",
+     "Not right: the kidneys get more oxygen, not less.",
+     "Right: less hemoglobin carries less oxygen to the kidneys."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-16",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about old red cells is right? Select all that apply.",
+   "options": [
+    "Their iron leaves the body in urine",
+    "Macrophages take them up and break them down",
+    "They divide one last time before they die",
+    "Their heme is turned into new hemoglobin whole"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Globin becomes amino acids, iron goes back to transferrin, and the rest of heme becomes bilirubin.",
+    "options": [
+     "Not right: nearly all of it is used again.",
+     "Right: this happens mostly in the spleen, the liver and the marrow.",
+     "Not right: they have no nucleus and cannot divide.",
+     "Not right: heme is opened, the iron is saved, and the ring becomes bilirubin."
+    ]
+   }
+  },
+  {
+   "id": "hph-blood-red-cells-17",
+   "unit": "blood-immunity",
+   "topic": "blood-red-cells",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of iron from an old red cell to a new one.",
+   "why": {
+    "correct": "About 20 to 25 mg make this trip each day. Food adds just 1 to 2 mg."
+   },
+   "specific": {
+    "frame": "A macrophage frees the iron and sends it out through ___. In the plasma it rides on ___. Most of it goes to the ___.",
+    "slots": {
+     "a": {
+      "label": "Gate out of the cell",
+      "options": [
+       "ferroportin",
+       "ferritin",
+       "hepcidin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ferritin stores iron inside the cell.",
+       "2": "Hepcidin is the hormone that removes the gate."
+      }
+     },
+     "b": {
+      "label": "Carrier",
+      "options": [
+       "transferrin",
+       "bilirubin",
+       "albumin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bilirubin is the waste left from heme.",
+       "2": "Albumin carries many things. Iron has its own carrier."
+      }
+     },
+     "c": {
+      "label": "Goal",
+      "options": [
+       "red bone marrow",
+       "kidneys",
+       "liver"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The kidneys send the hormone. The cells are made elsewhere.",
+       "2": "The liver stores iron, but the larger flow goes to where cells are made."
+      }
+     }
+    },
+    "model": "A macrophage frees the iron and sends it out through ferroportin. In the plasma it rides on transferrin. Most of it goes to the red bone marrow."
+   }
+  }
+ ]
+}

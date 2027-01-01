@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "niches-ranges-s1": {
+   "kind": "quantitative",
+   "title": "A brine fish in the laboratory",
+   "text": "Pairs of a small fish are kept at different temperatures and salt contents. The table gives the mean number of offspring per parent that reach adulthood. No other fish are present.",
+   "invented": true,
+   "table": {
+    "caption": "Offspring per parent (invented data for practice)",
+    "cols": [
+     "Salt (g per kg of water)",
+     "10 °C",
+     "16 °C",
+     "22 °C",
+     "28 °C"
+    ],
+    "rows": [
+     [
+      "5",
+      "0.2",
+      "0.6",
+      "0.9",
+      "0.4"
+     ],
+     [
+      "20",
+      "0.5",
+      "1.3",
+      "1.6",
+      "0.9"
+     ],
+     [
+      "35",
+      "0.1",
+      "0.8",
+      "1.1",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  "niches-ranges-s2": {
+   "kind": "quantitative",
+   "title": "Planting beyond the edge",
+   "text": "A shrub grows up to a certain line on a plain. Researchers plant seedlings inside the range, at its edge and beyond it. They follow them for life.",
+   "invented": true,
+   "table": {
+    "caption": "Success of planted shrubs (invented data for practice)",
+    "cols": [
+     "Site",
+     "Does it grow there naturally?",
+     "Offspring per planted seedling"
+    ],
+    "rows": [
+     [
+      "100 km inside the edge",
+      "yes",
+      "1.7"
+     ],
+     [
+      "At the edge",
+      "yes",
+      "1.1"
+     ],
+     [
+      "10 km beyond the edge",
+      "no",
+      "1.2"
+     ],
+     [
+      "80 km beyond the edge",
+      "no",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "niches-ranges-s3": {
+   "kind": "quantitative",
+   "title": "Four plants, four ways to be rare",
+   "text": "For four wildflowers, ecologists note the size of the range, the habitats used and the mean density over the whole range.",
+   "invented": true,
+   "table": {
+    "caption": "Range, habitat and density (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Range (km²)",
+     "Habitats",
+     "Plants per km²"
+    ],
+    "rows": [
+     [
+      "Bay lavender",
+      "2,000,000",
+      "salt marsh and nothing else",
+      "900"
+     ],
+     [
+      "Hill pink",
+      "300",
+      "meadows, woods and roadsides",
+      "5,000"
+     ],
+     [
+      "Pale vetch",
+      "1,500,000",
+      "meadows, woods and roadsides",
+      "0.4"
+     ],
+     [
+      "Cliff bell",
+      "40",
+      "one kind of cliff",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "eco-niches-ranges-1",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement describes the niche of a species?",
+   "options": [
+    "The kind of place where it lives and breeds, such as a reedy pond",
+    "The area on a map where it has been found",
+    "The conditions and resources its populations need to last",
+    "The number of individuals that fit into its habitat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Habitat is an address. The niche says what the species needs and does.",
+    "options": [
+     "That is its habitat. One pond holds the niches of many species.",
+     "That is its geographic range.",
+     "Right: a niche belongs to a species, and it is not a place.",
+     "That concerns population size."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-2",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In how many of the 12 combinations could a population last?",
+   "stimulus": "niches-ranges-s1",
+   "why": {
+    "correct": "Each parent must be replaced, so the number must be at least 1: 1.3, 1.6 and 1.1. That is 3 combinations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Fish survive in all of them, but in most they do not replace themselves."
+     },
+     {
+      "value": 4,
+      "why": "0.9 is close, but such a population shrinks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-3",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What have the researchers measured?",
+   "stimulus": "niches-ranges-s1",
+   "options": [
+    "A part of the fundamental niche",
+    "The habitat of the fish",
+    "The geographic range of the fish",
+    "The population size of the fish in nature"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A full niche has many more axes: oxygen, food, shelter and so on.",
+    "options": [
+     "Right: two conditions were tested, with no rivals or enemies present.",
+     "A habitat is a place, and these are tanks.",
+     "No map is involved. The range also depends on what the fish can reach.",
+     "Tanks tell us about conditions, not about numbers in the wild."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-4",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A spring has 20 g of salt per kg and warms from 16 to 28 °C. What does the table predict for the fish there?",
+   "stimulus": "niches-ranges-s1",
+   "options": [
+    "It goes on growing, since it can live at 28 °C",
+    "It dies out within one generation",
+    "It is unchanged, since the salt is the same",
+    "It shrinks slowly unless fish arrive"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Living somewhere and lasting there are different things.",
+    "options": [
+     "Fish live there, but leave 0.9 offspring per parent.",
+     "0.9 per parent is a slow decline.",
+     "Temperature is a second axis of the niche.",
+     "Right: below 1 the population does not replace itself."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-5",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The fish is missing from a lake with 20 g of salt per kg and 22 °C all year. Which explanation is <i>ruled out</i> by the laboratory data?",
+   "stimulus": "niches-ranges-s1",
+   "options": [
+    "A larger fish eats its young there",
+    "The lake is too warm for it",
+    "It has not reached the lake so far",
+    "The lake lacks the plants on which it lays eggs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the conditions tested are fine, look at other conditions, at other species and at access.",
+    "options": [
+     "The laboratory had no predators, so this is possible.",
+     "Right: at 20 g per kg and 22 °C it does best of all.",
+     "The data say nothing about travel, so this is possible.",
+     "That is another axis of the niche, and it was not tested."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-6",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the shrub missing 10 km beyond the edge?",
+   "stimulus": "niches-ranges-s2",
+   "options": [
+    "The conditions there are outside its niche",
+    "It is eaten there by animals",
+    "Its seeds have not reached the place",
+    "It has adapted to the inside of its range"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some range edges mark the limit of the niche. Others mark the limit of travel.",
+    "options": [
+     "Planted shrubs replace themselves: 1.2 per seedling.",
+     "The planted shrubs were open to animals too, and did well.",
+     "Right: it can live there but has not arrived.",
+     "It does about as well beyond the edge as at the edge."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-7",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result 80 km beyond the edge show?",
+   "stimulus": "niches-ranges-s2",
+   "options": [
+    "Seeds arriving there would not found a population",
+    "No seed has reached the place in the past hundred years",
+    "The shrub would adapt within a few years",
+    "The planted seedlings died before they set seed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The niche limit lies somewhere between 10 and 80 km beyond the present edge.",
+    "options": [
+     "Right: 0.4 offspring per seedling is far below 1.",
+     "The experiment does not tell us that.",
+     "Nothing in the data shows change over time.",
+     "Some left offspring, 0.4 on average."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-8",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A population starts with 50 shrubs, 80 km beyond the edge. Each leaves 0.4 offspring. How many shrubs are expected after two generations?",
+   "stimulus": "niches-ranges-s2",
+   "why": {
+    "correct": "$50 \\times 0.4 \\times 0.4 = 8$ shrubs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      0.4,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "shrubs",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is after one generation."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        0.8
+       ]
+      },
+      "why": "Multiply by 0.4 twice. Do not double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-9",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hill pinks are there in all?",
+   "stimulus": "niches-ranges-s3",
+   "why": {
+    "correct": "$300 \\times 5{,}000 = 1{,}500{,}000$ plants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "plants",
+    "askUnit": false,
+    "tol": 5000,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        300
+       ]
+      },
+      "why": "Density times area gives the number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-10",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many pale vetches are there, compared with hill pinks?",
+   "stimulus": "niches-ranges-s3",
+   "options": [
+    "More, since their range is 5,000 times as large",
+    "Fewer: 600,000 against 1,500,000",
+    "About as many of each",
+    "Too little is known to say"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A plant can occur almost everywhere and be scarce at each place.",
+    "options": [
+     "Their density is 12,500 times lower.",
+     "Right: $1{,}500{,}000 \\times 0.4 = 600{,}000$.",
+     "They differ by a factor of 2.5.",
+     "Range and density are both given."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-11",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which plant would you check first for protection, and why?",
+   "stimulus": "niches-ranges-s3",
+   "options": [
+    "Bay lavender, because it lives in a single habitat",
+    "Hill pink, because its range is just 300 km²",
+    "Pale vetch, because it is the most thinly spread",
+    "Cliff bell, because it is rare in all three ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Small range, narrow habitat and low density: each adds risk, and together they add the most.",
+    "options": [
+     "A reason for care, but it is dense and widespread.",
+     "It is numerous and not fussy about habitat.",
+     "It has a huge range and many habitats.",
+     "Right: about 80 plants on one kind of cliff. One rockfall could end it."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-12",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A map is divided into squares of 10 km by 10 km. A lizard has been recorded in 27 squares. What is its area of occupancy, in km²?",
+   "why": {
+    "correct": "One square is $10 \\times 10 = 100$ km², so $27 \\times 100 = 2{,}700$ km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      27,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "km²",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "You multiplied by 10. The area of a square is 10 × 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-13",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With squares of 2 km by 2 km, the same lizard fills 95 squares. What is its area of occupancy now, in km²?",
+   "why": {
+    "correct": "$95 \\times 4 = 380$ km². Smaller squares leave out the empty land between the sites, so the figure drops. Always state the size of the squares."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      95,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "km²",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        95,
+        100
+       ]
+      },
+      "why": "The squares are now $2 \\times 2 = 4$ km² each."
+     },
+     {
+      "value": 190,
+      "why": "You multiplied by 2. The area of a square is 2 × 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-14",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At one site a moth lays 80 eggs on average, 1.5% of the eggs become adults, and half of the adults are female. How many daughters replace each female?",
+   "why": {
+    "correct": "$80 \\times 0.015 \\times 0.5 = 0.60$. That is below 1, so the site lies outside the niche."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      0.015,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        0.015
+       ]
+      },
+      "why": "That counts sons as well. Half of the adults are female."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        1.5,
+        0.5
+       ]
+      },
+      "why": "You used 1.5 for 1.5%. As a decimal it is 0.015."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-15",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A desert shrub grows twice as fast when it is watered. Adding fertilizer without water changes nothing. What does this show?",
+   "options": [
+    "Water is the limiting factor",
+    "The soil holds no nutrients",
+    "Fertilizer harms desert shrubs",
+    "The shrub lives outside its niche"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With water supplied, something else may become limiting, perhaps nutrients.",
+    "options": [
+     "Right: growth follows the need that is farthest from being met.",
+     "It holds enough for the growth that the water allows.",
+     "Growth did not fall. It stayed the same.",
+     "It grows there. It would grow more with more water."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-16",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these species are endemic to a region? Select all that apply.",
+   "options": [
+    "A lemur that lives in Madagascar and nowhere else",
+    "The peregrine falcon, found on six continents",
+    "A fish that is known from one desert spring",
+    "A palm planted in gardens around the world"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Endemic says \"here and nowhere else\". It does not say how many there are.",
+    "options": [
+     "Right: endemic to Madagascar.",
+     "It is close to cosmopolitan.",
+     "Right: a region can be very small.",
+     "Its planted places are many. Its native range may be small, but the statement does not say so."
+    ]
+   }
+  },
+  {
+   "id": "eco-niches-ranges-17",
+   "unit": "distribution-abundance",
+   "topic": "niches-ranges",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A model uses the climate at 400 known sites of a frog to map where it could live. It marks a valley where no frog has been found. Which reading is <i>least</i> justified?",
+   "options": [
+    "The valley may be cut off from the known sites",
+    "The records must be wrong, since the climate fits",
+    "Another species may keep the frog out",
+    "The frog may be there, not yet found"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such a map shows suitable climate. It is a place to start looking, not a list of where the frog lives.",
+    "options": [
+     "Possible: the model knows nothing about access.",
+     "Right, this is the least justified. Climate is one part of a niche.",
+     "Possible: the model did not include other species.",
+     "Possible: frogs are easy to miss."
+    ]
+   }
+  }
+ ]
+}

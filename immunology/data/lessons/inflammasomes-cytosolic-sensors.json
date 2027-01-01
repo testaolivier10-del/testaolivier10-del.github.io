@@ -1,0 +1,71 @@
+{
+ "topic": "inflammasomes-cytosolic-sensors",
+ "hook": "A bacterium escapes from its vesicle and swims in the cytoplasm of a macrophage. No surface receptor can see it now. The cell has one move left: burst, and take the hiding place away.",
+ "prereq": [
+  {
+   "q": "Which transcription factor do most Toll-like receptors release?",
+   "options": [
+    "NF-κB",
+    "MyD88",
+    "TRIF"
+   ],
+   "correct": 0,
+   "why": "MyD88 and TRIF are adaptors.",
+   "review": "toll-like-receptors"
+  },
+  {
+   "q": "What does IRF3 switch on?",
+   "options": [
+    "Type I interferon",
+    "Lysozyme",
+    "Histamine"
+   ],
+   "correct": 0,
+   "why": "IRF3 leads to the cytokines that warn about viruses.",
+   "review": "toll-like-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "inflammasome-two-signals",
+  "caption": "Signal 1 makes the parts. Signal 2 puts them together."
+ },
+ "chain": [
+  {
+   "cause": "A Toll-like receptor detects a microbe",
+   "effect": "the cell makes IL-1β precursor and waits"
+  },
+  {
+   "cause": "A second signal shows damage or entry",
+   "effect": "an inflammasome forms and activates caspase-1"
+  },
+  {
+   "cause": "Caspase-1 cuts the precursor and gasdermin D",
+   "effect": "IL-1β leaves through pores, and the cell may burst"
+  },
+  {
+   "cause": "RIG-I finds viral RNA, or cGAS finds DNA",
+   "effect": "IRF3 switches on type I interferon"
+  }
+ ],
+ "ideas": [
+  "NOD1 and NOD2: wall pieces, NF-κB. NLRP3 and relatives: inflammasomes.",
+  "Inflammasome to caspase-1 to IL-1β and pores.",
+  "RNA: RIG-I or MDA5, then MAVS. DNA: cGAS, cGAMP, then STING. Both end at IRF3.",
+  "Two signals keep a powerful cytokine from being released by mistake."
+ ],
+ "misconception": {
+  "wrong": "Pyroptosis is an accident: the cell is killed by the microbe.",
+  "right": "The cell carries out its own death program. It removes the microbe’s shelter and sounds an alarm."
+ },
+ "check": [
+  "imm-inflammasomes-cytosolic-sensors-1",
+  "imm-inflammasomes-cytosolic-sensors-2",
+  "imm-inflammasomes-cytosolic-sensors-3",
+  "imm-inflammasomes-cytosolic-sensors-4",
+  "imm-inflammasomes-cytosolic-sensors-5",
+  "imm-inflammasomes-cytosolic-sensors-7",
+  "imm-inflammasomes-cytosolic-sensors-8",
+  "imm-inflammasomes-cytosolic-sensors-14"
+ ],
+ "summary": "Sensors in the cytoplasm detect what surface receptors miss. NLRP3 and its relatives build inflammasomes, which activate caspase-1, release IL-1β and can end in pyroptosis. RIG-I and MDA5 detect viral RNA through MAVS. cGAS detects DNA and signals through cGAMP and STING. The RNA and DNA routes both lead to type I interferon."
+}

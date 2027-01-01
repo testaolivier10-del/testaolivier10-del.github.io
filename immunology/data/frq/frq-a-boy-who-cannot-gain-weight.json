@@ -1,0 +1,108 @@
+{
+ "id": "frq-a-boy-who-cannot-gain-weight",
+ "type": "problem",
+ "points": 8,
+ "title": "A boy who is not growing",
+ "units": [
+  "mucosal-immunity"
+ ],
+ "topics": [
+  "oral-tolerance",
+  "secretory-iga",
+  "mucosal-lymphoid-tissue"
+ ],
+ "practices": [
+  "1",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "text",
+  "title": "Tests in the clinic",
+  "source": "Invented case for practice",
+  "text": "Arvi is 7 years old, small for his age, often tired, and has loose stools. His doctor orders tests while he is still eating his usual food.",
+  "passage": "<p>His blood holds a raised amount of IgA against transglutaminase 2. His total IgA is normal. He carries HLA-DQ2. A biopsy of the small intestine shows flat villi and many lymphocytes between the lining cells. His iron is low. He has no IgE against wheat, and a skin test for wheat is negative. His sister, who has no symptoms, also carries HLA-DQ2, and her antibody test is negative.</p>"
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name the illness and explain, in three steps, why eating gluten leads to a reaction in him and not in most people.",
+   "rubric": [
+    {
+     "point": "Celiac disease.",
+     "accept": [
+      "celiac disease"
+     ]
+    },
+    {
+     "point": "Gluten peptides survive digestion, and transglutaminase 2 turns glutamines into glutamate.",
+     "accept": [
+      "deamidation by the enzyme"
+     ]
+    },
+    {
+     "point": "The changed peptides fit HLA-DQ2 or DQ8 and are shown to T cells; most carriers of these types never fall ill, so more than the HLA type is needed.",
+     "accept": [
+      "the peptide fits his HLA molecules"
+     ]
+    }
+   ],
+   "sample": "He has celiac disease. Gluten peptides are rich in proline, so they survive digestion as long pieces. Transglutaminase 2 in his gut wall turns some of their glutamines into glutamate, which is negatively charged. Those changed peptides fit the pocket of HLA-DQ2, so dendritic cells show them and his T cells react. Most people with HLA-DQ2, his sister among them, never fall ill, so the type is needed but not enough."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "His antibody is against one of his own proteins, although his T cells react to gluten. Explain how B cells against the enzyme get T cell help.",
+   "rubric": [
+    {
+     "point": "A B cell binds transglutaminase 2, which is holding a gluten peptide, and takes both in.",
+     "accept": [
+      "the two are linked"
+     ]
+    },
+    {
+     "point": "It shows gluten peptides on MHC class II, and T cells that know gluten help it, so the antibody is made against the enzyme.",
+     "accept": [
+      "linked recognition"
+     ]
+    }
+   ],
+   "sample": "The enzyme holds on to gluten while it works on it. A B cell whose receptor binds the enzyme takes in the pair, cuts it up and shows gluten peptides on MHC class II. T cells that know those peptides recognize them and give help. So the help is linked to gluten, and the antibody that is made binds the enzyme."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why do the doctors ask him to keep eating his usual food until the tests are done? And why does his low iron fit the biopsy?",
+   "rubric": [
+    {
+     "point": "Without gluten the antibody falls and the lining heals, so both tests can turn negative even though he has the illness.",
+     "accept": [
+      "testing needs gluten"
+     ]
+    },
+    {
+     "point": "Flat villi mean much less surface, and iron is taken up in this part of the small intestine.",
+     "accept": [
+      "less uptake"
+     ]
+    }
+   ],
+   "sample": "Both tests depend on an active reaction. Without gluten his antibody falls and the lining begins to heal, so the blood test and the biopsy can come back normal while he still has the illness. His low iron fits the flat villi: the surface for taking up food is largely lost, and iron is taken up in the upper small intestine."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The negative IgE test and skin test rule out one other explanation. Which one, and why does it matter for the treatment?",
+   "rubric": [
+    {
+     "point": "A wheat allergy of the quick, IgE kind; it is treated differently, so the two have to be told apart.",
+     "accept": [
+      "not an IgE reaction"
+     ]
+    }
+   ],
+   "sample": "They rule out wheat allergy, which runs through IgE on mast cells and gives quick reactions. Celiac disease runs through T cells and HLA molecules, and its treatment is a lifelong diet without gluten, so the two illnesses have to be told apart."
+  }
+ ]
+}

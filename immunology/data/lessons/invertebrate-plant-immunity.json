@@ -1,0 +1,72 @@
+{
+ "topic": "invertebrate-plant-immunity",
+ "hook": "An oak tree can live 800 years in a wood full of fungi, bacteria and insects, with no antibodies, no lymphocytes and no cells that travel to a wound. A fly lives in rotting fruit with the same equipment missing. Both are defended, and both are defended by parts you have already met under other names.",
+ "prereq": [
+  {
+   "q": "What does a pattern recognition receptor bind?",
+   "options": [
+    "A molecule shared by a whole group of microbes",
+    "A peptide on MHC class I",
+    "The Fc region of IgG"
+   ],
+   "correct": 0,
+   "why": "Shared and foreign is what makes a pattern useful.",
+   "review": "pattern-recognition-receptors"
+  },
+  {
+   "q": "What do NOD-like receptors in our cells do?",
+   "options": [
+    "Sense microbes and damage inside the cytosol",
+    "Carry peptides to the surface",
+    "Release perforin"
+   ],
+   "correct": 0,
+   "why": "They work inside the cell rather than at its surface.",
+   "review": "inflammasomes-cytosolic-sensors"
+  }
+ ],
+ "figure": {
+  "figure": "invertebrate-plant-immunity-fly",
+  "caption": "A fly defends itself with barriers, cells, signaling routes and peptides."
+ },
+ "chain": [
+  {
+   "cause": "A microbe crosses the cuticle of an insect",
+   "effect": "receptors in the hemolymph read which kind it is"
+  },
+  {
+   "cause": "The Toll or the Imd route is switched on",
+   "effect": "the fat body releases the matching antimicrobial peptides"
+  },
+  {
+   "cause": "Something too large to swallow arrives, such as a wasp egg",
+   "effect": "hemocytes wall it off and melanization hardens the capsule"
+  },
+  {
+   "cause": "A plant cell binds a shared microbial molecule, or an NLR finds an effector",
+   "effect": "the first or the second layer of plant defense starts, and infected cells may die"
+  }
+ ],
+ "ideas": [
+  "Invertebrates defend themselves with barriers, hemocytes, melanization and antimicrobial peptides.",
+  "In flies the Toll route answers molds and Gram-positive bacteria, the Imd route Gram-negative bacteria.",
+  "Plants have no mobile immune cells: every cell carries both layers of defense.",
+  "Pattern-triggered immunity reads shared molecules; effector-triggered immunity reads what a pathogen delivers.",
+  "Systemic acquired resistance raises readiness across a plant for weeks, without memory of one molecule."
+ ],
+ "misconception": {
+  "wrong": "Only vertebrates have an immune system.",
+  "right": "Every multicellular group that has been looked at defends itself. What vertebrates added is lymphocytes with rearranged receptors and long memory of particular molecules."
+ },
+ "check": [
+  "imm-invertebrate-plant-immunity-1",
+  "imm-invertebrate-plant-immunity-2",
+  "imm-invertebrate-plant-immunity-5",
+  "imm-invertebrate-plant-immunity-9",
+  "imm-invertebrate-plant-immunity-11",
+  "imm-invertebrate-plant-immunity-13",
+  "imm-invertebrate-plant-immunity-16",
+  "imm-invertebrate-plant-immunity-17"
+ ],
+ "summary": "Insects and other invertebrates defend themselves with a hard barrier, hemocytes that swallow and wall off, melanization, and antimicrobial peptides made in the fat body under the control of the Toll and Imd routes. Plants have no immune cells that travel, so every cell carries two layers: pattern-triggered immunity at the surface and effector-triggered immunity inside, which often kills the infected cells. A local infection then raises readiness across the whole plant for weeks."
+}

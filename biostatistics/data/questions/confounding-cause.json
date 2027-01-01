@@ -1,0 +1,727 @@
+{
+ "stimuli": {
+  "confounding-cause-s1": {
+   "kind": "quantitative",
+   "title": "Nest boxes with cameras",
+   "text": "A bird club puts up 120 nest boxes in a wood. Volunteers fit 50 of them with cameras, mostly where the power line runs, along the edge of the wood. A box is a success if at least one chick flies.",
+   "invented": true,
+   "table": {
+    "caption": "Success of 120 nest boxes (invented data for practice)",
+    "cols": [
+     "Place",
+     "Camera?",
+     "Boxes",
+     "Successes"
+    ],
+    "rows": [
+     [
+      "Edge",
+      "yes",
+      "40",
+      "30"
+     ],
+     [
+      "Edge",
+      "no",
+      "20",
+      "15"
+     ],
+     [
+      "Deep in the wood",
+      "yes",
+      "10",
+      "4"
+     ],
+     [
+      "Deep in the wood",
+      "no",
+      "50",
+      "20"
+     ]
+    ]
+   }
+  },
+  "confounding-cause-s2": {
+   "kind": "quantitative",
+   "title": "Hand gel and infections",
+   "text": "A hospital ward records its use of hand gel and its number of new stomach infections. A visitor points out that, over the months, more gel goes with more infections.",
+   "invented": true,
+   "table": {
+    "caption": "Six months on one ward (invented data for practice)",
+    "cols": [
+     "Month",
+     "New infections",
+     "Gel used (liters)"
+    ],
+    "rows": [
+     [
+      "1",
+      "4",
+      "20"
+     ],
+     [
+      "2",
+      "5",
+      "21"
+     ],
+     [
+      "3",
+      "14",
+      "22"
+     ],
+     [
+      "4",
+      "12",
+      "41"
+     ],
+     [
+      "5",
+      "6",
+      "38"
+     ],
+     [
+      "6",
+      "5",
+      "24"
+     ]
+    ]
+   }
+  },
+  "confounding-cause-s3": {
+   "kind": "quantitative",
+   "title": "Hormones and the heart",
+   "text": "In the 1990s, observational studies found 30 to 50% less heart disease among women who took hormones after menopause. The Women's Health Initiative then ran an experiment. Lots decided which women took estrogen plus progestin and which took pills without a drug. They were followed for 5.2 years on average.",
+   "source": "Women's Health Initiative, JAMA 288, 2002, pages 321 to 333",
+   "table": {
+    "caption": "Heart disease in the experiment",
+    "cols": [
+     "Group",
+     "Women",
+     "Heart disease (heart attack or death from it)"
+    ],
+    "rows": [
+     [
+      "Estrogen plus progestin",
+      "8,506",
+      "164"
+     ],
+     [
+      "Pills without a drug",
+      "8,102",
+      "122"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bst-confounding-cause-1",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What must a variable do to confound a comparison?",
+   "options": [
+    "Have an effect on the response and on nothing else",
+    "Be linked to the groups and also affect the response",
+    "Differ between the groups without affecting the response",
+    "Come after the response in time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two links are needed: one to the explanatory variable and one to the response.",
+    "options": [
+     "If it is unrelated to the groups being compared, it is just a source of scatter.",
+     "Right: it needs both, so that its effect shows up as a difference between the groups.",
+     "Then it does no harm. The color of a lab coat may differ and not matter.",
+     "Something that happens later cannot have produced the result."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-2",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Ignore the place. What proportion of all boxes with a camera are successes?",
+   "stimulus": "confounding-cause-s1",
+   "why": {
+    "correct": "$\\frac{30 + 4}{40 + 10} = \\frac{34}{50} = 0.68$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        30,
+        4
+       ]
+      },
+      50
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        35,
+        70
+       ]
+      },
+      "why": "That is the figure for boxes without a camera."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            30,
+            40
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            4,
+            10
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "You averaged 0.75 and 0.40. The two places hold different numbers of boxes, so add the counts first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-3",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What proportion of all boxes without a camera are successes?",
+   "stimulus": "confounding-cause-s1",
+   "why": {
+    "correct": "$\\frac{15 + 20}{20 + 50} = \\frac{35}{70} = 0.50$. It looks as if cameras help: 0.68 against 0.50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        15,
+        20
+       ]
+      },
+      70
+     ]
+    },
+    "prob": true,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.68,
+      "why": "That is the figure for boxes with a camera."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-4",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Now compare boxes with and without a camera within each place. What do you find?",
+   "stimulus": "confounding-cause-s1",
+   "options": [
+    "Cameras help at the edge and harm deep in the wood",
+    "Cameras help in both places, by the same amount",
+    "Cameras harm the chicks in both places",
+    "Cameras make no difference in either place"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Once like is compared with like, the difference is gone. Place produced all of it.",
+    "options": [
+     "The proportions within each place are the same, so there is neither help nor harm.",
+     "Work out the proportions: 30/40 and 15/20 at the edge.",
+     "Within a place, the success is the same with and without a camera.",
+     "Right: 0.75 and 0.75 at the edge, 0.40 and 0.40 deep in the wood."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-5",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does place confound the comparison?",
+   "stimulus": "confounding-cause-s1",
+   "options": [
+    "Edge boxes do better, and most cameras are at the edge",
+    "Edge boxes are fewer than boxes deep in the wood",
+    "Cameras change which place a box is in",
+    "Place was not written down by the club"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take away either link and the confounding stops. If the cameras had been spread evenly over both places, the overall figures would match.",
+    "options": [
+     "Right: place is linked to having a camera and it affects success.",
+     "The two places have 60 boxes each. Numbers are not the point.",
+     "Cameras were fitted to boxes that already hung there.",
+     "It was written down. That is why we can compare within places."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-6",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "setup",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the 70 boxes without a camera had been placed like the camera boxes: 56 at the edge and 14 deep in the wood. Write the setup for their expected proportion of successes, then give the number.",
+   "stimulus": "confounding-cause-s1",
+   "why": {
+    "correct": "$\\frac{56 \\times 0.75 + 14 \\times 0.40}{70} = \\frac{42 + 5.6}{70} = 0.68$. With the same mix of places, boxes without a camera do just as well."
+   },
+   "setup": {
+    "answer": "(56 * 0.75 + 14 * 0.40) / 70",
+    "mistakes": [
+     {
+      "expr": "(0.75 + 0.40) / 2",
+      "why": "The two places do not count equally here. 56 of the 70 boxes are at the edge."
+     },
+     {
+      "expr": "(20 * 0.75 + 50 * 0.40) / 70",
+      "why": "That is the real mix, which gives 0.50. The question changes the mix."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           56,
+           0.75
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           14,
+           0.4
+          ]
+         }
+        ]
+       },
+       70
+      ]
+     },
+     "prob": true,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bst-confounding-cause-7",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Infections jump first, and gel use jumps later. How many months later?",
+   "stimulus": "confounding-cause-s2",
+   "why": {
+    "correct": "Infections go from 5 to 14 in month 3. Gel goes from 22 to 41 liters in month 4, one month later."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "months",
+    "units": [
+     "month"
+    ],
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the month in which infections jump. Subtract it from the month in which gel use jumps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-8",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely reason for the association?",
+   "stimulus": "confounding-cause-s2",
+   "options": [
+    "Hand gel causes stomach infections",
+    "A third variable raised both in month 3",
+    "The outbreak led the staff to use more gel",
+    "The months were too few to show a link"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Firefighters are found near fires for the same reason. Check what came first.",
+    "options": [
+     "Gel use was still low when the infections jumped.",
+     "They did not rise together. Gel use followed one month later.",
+     "Right: this is reverse causation. The response came first and changed the other variable.",
+     "The table shows a link. The question is where it comes from."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-9",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which study would best test whether extra gel lowers infections?",
+   "stimulus": "confounding-cause-s2",
+   "options": [
+    "Record gel use and infections for six more months",
+    "Draw lots for which of 20 wards get extra gel",
+    "Give extra gel to the wards with the most infections",
+    "Ask the staff whether they think that gel helps"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When lots decide, the infections of a ward cannot influence how much gel it gets.",
+    "options": [
+     "The same tangle would come back: outbreaks lead to more gel.",
+     "Right: then gel use does not depend on how many infections a ward has.",
+     "Those wards would differ from the start, and in the very thing you measure.",
+     "Opinions are not infections."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-10",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the women in the hormone group had heart disease?",
+   "stimulus": "confounding-cause-s3",
+   "why": {
+    "correct": "$\\frac{164}{8506} \\times 100 = 1.93$ percent."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        164,
+        8506
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          122,
+          8102
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the figure for the pills without a drug."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        164,
+        8506
+       ]
+      },
+      "why": "That is the proportion. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-11",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the experiment show?",
+   "stimulus": "confounding-cause-s3",
+   "options": [
+    "Less heart disease with hormones, as had been expected",
+    "The same amount of heart disease in both groups",
+    "Too few women to say anything about heart disease",
+    "No protection, and somewhat more heart disease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The trial used one kind of pill in women aged 50 to 79. It does not speak for each age and each hormone.",
+    "options": [
+     "1.93% against 1.51%: the hormone group had more.",
+     "The figures are 1.93% and 1.51%.",
+     "More than 16,000 women took part.",
+     "Right: 1.93% against 1.51%, the opposite of the earlier studies."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-12",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which difference between women could best explain the good results of hormone users in the observational studies?",
+   "stimulus": "confounding-cause-s3",
+   "options": [
+    "Users were healthier and wealthier to begin with",
+    "Users were more likely to be asked about their pills",
+    "Users were fewer than those who took no hormones",
+    "Users had more heart disease before they started"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is often called the healthy user effect. People who choose a preventive treatment often look after themselves in other ways. Part of the gap may also come from the age at which women started.",
+    "options": [
+     "Right: women who get such a prescription tend to see doctors more, smoke less and exercise more.",
+     "Being asked does not change the heart.",
+     "Different group sizes do not create a difference between groups.",
+     "That would make hormones look worse, not better."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-13",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study asks whether shift work raises blood pressure. Which of these could confound the comparison? Select all that apply.",
+   "options": [
+    "Shift work shortens sleep, and short sleep raises blood pressure",
+    "Shift workers in this study are older, and blood pressure rises with age",
+    "Some of the people have green eyes, in both groups alike",
+    "The blood pressure cuff reads 4 units too high for everyone"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A step on the path from cause to effect is called a mediator. Removing it would remove part of the effect you want to measure.",
+    "options": [
+     "Not a confounder: this is a step on the path from shift work to blood pressure. It is part of the effect.",
+     "Right: age is linked to shift work and affects blood pressure by itself.",
+     "Eye color is linked neither to shift work nor to blood pressure.",
+     "That is measurement bias. It shifts both groups by the same amount."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-14",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Children with bigger shoes read better. Which explanation fits?",
+   "options": [
+    "Reading a great deal makes the feet of children grow",
+    "Big feet make it easier to learn to read",
+    "Age makes both shoes and reading skill go up",
+    "The link is due to luck in choosing the children"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare children of the same age, and the link disappears.",
+    "options": [
+     "There is no way for this to work, and no one proposes it.",
+     "Feet do not take part in reading.",
+     "Right: older children have larger feet and more years of school.",
+     "You would find it in each large group of children of mixed ages."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-15",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding gives the strongest support for the claim that a pesticide thins the eggshells of a hawk?",
+   "options": [
+    "One region with a great deal of pesticide has thin shells",
+    "In many regions, more pesticide goes with thinner shells",
+    "Shells were already thin in the years before the pesticide",
+    "Farmers near the nests say that the shells look thin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Consistency and a dose-response pattern both count in favor of a cause. So would an experiment on captive birds.",
+    "options": [
+     "One region can differ from others in many ways.",
+     "Right: the pattern repeats, and it follows the amount.",
+     "Then the pesticide cannot have started it. This speaks against the claim.",
+     "Impressions are weaker than measurements, and they say nothing about the cause."
+    ]
+   }
+  },
+  {
+   "id": "bst-confounding-cause-16",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "People who own a horse live longer on average than people who do not. Complete the statement.",
+   "why": {
+    "correct": "Name the variable, then check both links, then compare like with like."
+   },
+   "specific": {
+    "frame": "A likely confounder is ___. It is linked to owning a horse and it ___. If you compared people with ___, the difference would probably shrink.",
+    "slots": {
+     "a": {
+      "label": "Confounder",
+      "options": [
+       "income",
+       "the size of the horse",
+       "riding skill"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People without a horse have no such value, and it does not affect how long people live.",
+       "2": "That comes from owning a horse. It is not a difference that was there before."
+      }
+     },
+     "b": {
+      "label": "Second link",
+      "options": [
+       "affects how long people live",
+       "is caused by a long life"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Income comes first here. A confounder acts on the response."
+      }
+     },
+     "c": {
+      "label": "Fairer comparison",
+      "options": [
+       "similar incomes",
+       "similar horses"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would drop everyone without a horse."
+      }
+     }
+    },
+    "model": "A likely confounder is income. It is linked to owning a horse and it affects how long people live. If you compared people with similar incomes, the difference would probably shrink."
+   }
+  },
+  {
+   "id": "bst-confounding-cause-17",
+   "unit": "study-design",
+   "topic": "confounding-cause",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A team compares lung function in smokers and people who have never smoked. It knows that age matters, so it picks people of the same ages for both groups. What can still confound the result?",
+   "options": [
+    "Nothing, because age was the confounder",
+    "Age, because people were picked by age",
+    "Smoking, because it differs between the groups",
+    "Other differences, such as dust at work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the limit of observational studies: you can deal with the confounders you know about. Letting lots decide deals with the unknown ones as well.",
+    "options": [
+     "Age was one of them. There may be others.",
+     "Picking equal ages is what removes the effect of age.",
+     "Smoking is the explanatory variable. It is supposed to differ.",
+     "Right: you can balance just the variables that you know and measure."
+    ]
+   }
+  }
+ ]
+}
