@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Substitution — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The table of antiderivatives has a row for cos x , but none for cos (x³)⋅3x² .">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/u-substitution.html">
+<meta property="og:title" content="Substitution — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The table of antiderivatives has a row for cos x , but none for cos (x³)⋅3x² .">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/u-substitution.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/u-substitution.html#reading",
+      "name": "Substitution",
+      "url": "https://levlprep.com/collegecalculus/notes/u-substitution.html",
+      "description": "The table of antiderivatives has a row for cos x , but none for cos (x³)⋅3x² .",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "substitution explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The definite integral",
+          "item": "https://levlprep.com/collegecalculus/chapters/definite-integral.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Substitution: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/u-substitution.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="u-substitution" data-unit="definite-integral">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/definite-integral.html">The definite integral</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Substitution: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.8</p>
+<h1 class="deck bk-title" id="r3Title">Substitution</h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=u-substitution">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/u-substitution.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="u-substitution">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+    <a class="bk-toc-chap" href="../chapters/definite-integral.html"><span class="bk-toc-chap-n">10</span><span><b>The definite integral</b><small>10 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="definite-integral"><div class="tb-progress-row"><span><b>0</b> of 10 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sigma-notation"><a href="sigma-notation.html"><span class="bk-toc-n">10.1</span>Sigma notation</a></li><li data-toc-t="area-riemann-sums"><a href="area-riemann-sums.html"><span class="bk-toc-n">10.2</span>Area and Riemann sums</a></li><li data-toc-t="definite-integral-definition"><a href="definite-integral-definition.html"><span class="bk-toc-n">10.3</span>The definite integral</a></li><li data-toc-t="integral-properties"><a href="integral-properties.html"><span class="bk-toc-n">10.4</span>Properties of the integral</a></li><li data-toc-t="ftc-part-one"><a href="ftc-part-one.html"><span class="bk-toc-n">10.5</span>The fundamental theorem, part 1</a></li><li data-toc-t="ftc-part-two"><a href="ftc-part-two.html"><span class="bk-toc-n">10.6</span>The fundamental theorem, part 2</a></li><li data-toc-t="net-change"><a href="net-change.html"><span class="bk-toc-n">10.7</span>Net change, displacement and distance</a></li><li class="current" data-toc-t="u-substitution"><a href="#main" aria-current="page"><span class="bk-toc-n">10.8</span>Substitution</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-chain-rule-in-reverse">The chain rule in reverse</a><a href="#five-steps">Five steps</a><a href="#something-left-over">Something left over</a><a href="#families-worth-remembering">Families worth remembering</a><a href="#how-to-choose">How to choose</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="substitution-definite"><a href="substitution-definite.html"><span class="bk-toc-n">10.9</span>Substitution in definite integrals</a></li><li data-toc-t="average-value"><a href="average-value.html"><span class="bk-toc-n">10.10</span>The average value of a function</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/area-volume.html"><span class="bk-toc-n">11</span>Area and volume</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The table of <a class="gl" href="../notes/antiderivatives.html" data-c="antiderivative">antiderivatives</a> has a row for <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math>, but none for <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false">)</mo><mo>⋅</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\cos(x^3) \cdot 3x^2</annotation></semantics></math>. Still, if you know the <a class="gl" href="../notes/chain-rule.html" data-c="chain-rule">chain rule</a> well, you may see the answer at once: that is the <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> of <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sin(x^3)</annotation></semantics></math>. This page turns such lucky moments into a method.</p>
+
+<h2 id="the-chain-rule-in-reverse">The chain rule in reverse</h2>
+<p>Suppose <math class="ccl-m"><semantics><mrow><mrow><mi>F</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">F' = f</annotation></semantics></math>. The chain rule says that the derivative of <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(u(x))</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>⋅</mo><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(u(x)) \cdot u'(x)</annotation></semantics></math>. Read from right to left, this is the <b><span class="gl" tabindex="0" data-c="substitution-rule">substitution rule</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo largeop="true" movablelimits="false">∫</mo><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\int f(u(x))\,u'(x)\,dx = \int f(u)\,du = F(u(x)) + C</annotation></semantics></math></p>
+<p>It holds when <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> has a <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> derivative and <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous on the outputs of <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>. Other names are u-substitution and change of variable.</p>
+<p>In practice you treat <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du = u'(x)\,dx</annotation></semantics></math> as an equation between <a class="gl" href="../notes/differentials-error.html" data-c="differential">differentials</a>. The factor <math class="ccl-m"><semantics><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u'(x)</annotation></semantics></math> and the <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> disappear together, and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math> takes their place.</p>
+<figure id="fig-strips"  class="ccl-figure"><div class="ccl-figimg" data-fig="u-substitution-strips"><img src="../figures/u-substitution-strips.svg" alt="On the left the region under y = cos(x²) times 2x from 0 to 1.2, cut into six strips of equal width. On the right the region under y = cos u from 0 to 1.44, cut into six strips that get wider and wider. Strips with the same color and place have the same area." width="640" height="502" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> With u = x² the strips change their widths and heights. Height times width stays the same, and so does the sum. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The picture shows why the factor <math class="ccl-m"><semantics><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u'(x)</annotation></semantics></math> matters. Where <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> changes fast, a strip gets wider on the <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>-axis. The factor makes the original strip higher by the same factor.</p>
+
+<h2 id="five-steps">Five steps</h2>
+<ol>
+<li><b>Choose <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>.</b> Good candidates are the inside of a bracket, a root or an exponent, and the denominator.</li>
+<li><b>Find <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math>.</b></li>
+<li><b>Replace everything.</b> No <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> may remain.</li>
+<li><b>Integrate</b> with respect to <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>.</li>
+<li><b>Put <math class="ccl-m"><semantics><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u(x)</annotation></semantics></math> back.</b> This is called <b><span class="gl" tabindex="0" data-c="back-substitution">back-substitution</span></b>.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: a missing constant.</b> Find <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mi>x</mi><mrow><mo stretchy="false">(</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{x}{(5x^2 + 2)^3}\,dx</annotation></semantics></math>.</p>
+<p><b>1. Choose:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">u = 5x^2 + 2</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>10</mn><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du = 10x\,dx</annotation></semantics></math>.</p>
+<p><b>2. Repair:</b> the <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">integrand</a> has <math class="ccl-m"><semantics><mrow><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\,dx</annotation></semantics></math>, and that is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>10</mn></mfrac><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\frac{1}{10}du</annotation></semantics></math>.</p>
+<p><b>3. Integrate:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>10</mn></mfrac><mo largeop="true" movablelimits="false">∫</mo><msup><mi>u</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\frac{1}{10}\int u^{-3}\,du</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mo>⋅</mo><mfrac><msup><mi>u</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{10} \cdot \frac{u^{-2}}{-2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mrow><mn>20</mn><msup><mi>u</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= -\frac{1}{20u^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math>.</p>
+<p><b>4. Back:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mrow><mn>20</mn><mo stretchy="false">(</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">-\frac{1}{20(5x^2 + 2)^2} + C</annotation></semantics></math>.</p>
+<p><b>5. Check:</b> the derivative is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>2</mn><mo>⋅</mo><mn>10</mn><mi>x</mi></mrow><mrow><mn>20</mn><mo stretchy="false">(</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{2 \cdot 10x}{20(5x^2 + 2)^3}</annotation></semantics></math>, which is the integrand.</p>
+</div>
+<p>Look at what happened in step 2. The whole piece <math class="ccl-m"><semantics><mrow><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x\,dx</annotation></semantics></math> was exchanged at once, not <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math> one after the other. That is the safest way to work: solve the equation for <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math> for the piece that stands in your integral, and replace this piece as a block.</p>
+<p>A <b><span class="gl" tabindex="0" data-c="constant-repair">missing constant factor</span></b> is no problem, because constants may move in and out of an integral. A missing <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is a different matter. It cannot be added from outside.</p>
+
+<h2 id="something-left-over">Something left over</h2>
+<p>Not each integrand fits the pattern neatly. Sometimes an <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> remains after you have formed <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math>. Do not give up yet. Solve <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u = u(x)</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, or for the piece that is left.</p>
+<div class="worked">
+<p><b>Worked problem: trade the rest for u.</b> Find <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mi>x</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \frac{x}{(x + 3)^2}\,dx</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x \gt -3</annotation></semantics></math>.</p>
+<p><b>1. Choose:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u = x + 3</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du = dx</annotation></semantics></math>. On top there is still an <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p><b>2. Trade:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>u</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = u - 3</annotation></semantics></math>, so the integral is <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mrow><mi>u</mi><mo>−</mo><mn>3</mn></mrow><msup><mi>u</mi><mn>2</mn></msup></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int \frac{u - 3}{u^2}\,du</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo largeop="true" movablelimits="false">∫</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mi>u</mi></mfrac><mo>−</mo><mfrac><mn>3</mn><msup><mi>u</mi><mn>2</mn></msup></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">= \int \left(\frac{1}{u} - \frac{3}{u^2}\right)du</annotation></semantics></math>.</p>
+<p><b>3. Integrate:</b> <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>u</mi><mo stretchy="false">|</mo><mo>+</mo><mfrac><mn>3</mn><mi>u</mi></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln|u| + \frac{3}{u} + C</annotation></semantics></math>.</p>
+<p><b>4. Back:</b> <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>3</mn><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln(x + 3) + \frac{3}{x + 3} + C</annotation></semantics></math>.</p>
+</div>
+<p>To check, <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiate</a>: <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mo>−</mo><mfrac><mn>3</mn><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x + 3} - \frac{3}{(x + 3)^2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>3</mn><mo>−</mo><mn>3</mn></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{x + 3 - 3}{(x + 3)^2}</annotation></semantics></math>, and that is the integrand. The trick is that the sum has moved from the denominator to the top, where it can be split.</p>
+
+<h2 id="families-worth-remembering">Families worth remembering</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Pattern</th><th>Choose</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mfrac><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{u'(x)}{u(x)}</annotation></semantics></math></th><td>the denominator</td><td><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln|u(x)| + C</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mspace width="0.1667em"></mspace><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">e^{u(x)}\,u'(x)</annotation></semantics></math></th><td>the exponent</td><td><math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">e^{u(x)} + C</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{a^2 + x^2}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \gt 0</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mi>x</mi><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">u = \frac{x}{a}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>x</mi><mi>a</mi></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\frac{1}{a}\arctan\frac{x}{a} + C</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{\sqrt{a^2 - x^2}}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \gt 0</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mi>x</mi><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">u = \frac{x}{a}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>x</mi><mi>a</mi></mfrac><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\arcsin\frac{x}{a} + C</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\tan x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u = \cos x</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">|</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">-\ln|\cos x| + C</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>cot</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cot x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u = \sin x</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">|</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">\ln|\sin x| + C</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>The <b><span class="gl" tabindex="0" data-c="integral-of-tangent">integral of the tangent function</span></b> is a special case of the first row. Write it as <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\sin x}{\cos x}</annotation></semantics></math>, and the top is the derivative of the bottom, except for the sign. Because <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">|</mo><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>sec</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">-\ln|\cos x| = \ln|\sec x|</annotation></semantics></math>, many books print the second form.</p>
+
+<h2 id="how-to-choose">How to choose</h2>
+<p>There is no rule that always finds the best <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>. Try one, and if the integral in <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> is not simpler, go back and try another. Nothing is lost except a minute. Two students may choose differently and get answers that look different. If both are right, they differ by a constant.</p>
+<p>Three questions help. First: is there a <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> inside another one? That is the first candidate. Second: does its derivative appear as a factor, perhaps with a wrong number in front? If yes, you are nearly done. Third: if the derivative does not appear, is what remains easy to write in terms of <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>? This often works when <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> is a line such as <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x + 3</annotation></semantics></math>, since then <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">du</annotation></semantics></math> is just <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>.</p>
+<p>And there are integrals for which no substitution helps. <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int e^{x^2}\,dx</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \cos(x^2)\,dx</annotation></semantics></math> look harmless, but the factor <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is missing, and no trick brings it in. For a <a class="gl" href="../notes/definite-integral-definition.html" data-c="definite-integral">definite integral</a> of this kind you still have <a class="gl" href="../notes/area-riemann-sums.html" data-c="riemann-sum">Riemann sums</a> and bounds. Knowing when to stop is part of the skill.</p>
+<p>If the integrand is a <a class="gl" href="../notes/function-families.html" data-c="polynomial">polynomial</a>, multiply out. If it is a fraction with one term below, split it. Substitution is a tool, not a duty.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Mixing <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>.</b> In <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>x</mi><msup><mi>u</mi><mn>4</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\int xu^4\,du</annotation></semantics></math> something has been forgotten.</li>
+<li><b>Dropping <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math>.</b> Then you do not notice that the factor <math class="ccl-m"><semantics><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u'(x)</annotation></semantics></math> is missing.</li>
+<li><b>Multiplying where you should divide.</b> From <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>u</mi><mo>=</mo><mn>10</mn><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">du = 10x\,dx</annotation></semantics></math> follows <math class="ccl-m"><semantics><mrow><mi>x</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">x\,dx = \frac{1}{10}du</annotation></semantics></math>.</li>
+<li><b>Pulling out a variable.</b> Constants may leave the integral, <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2x}</annotation></semantics></math> may not.</li>
+<li><b>Leaving the answer in <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>.</b> The question was asked in <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:u-substitution">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="net-change.html"><span>&larr; Previous topic</span><b>Net change, displacement and distance</b></a><a class="tb-chapter-link next" href="substitution-definite.html"><span>Next topic &rarr;</span><b>Substitution in definite integrals</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/u-substitution.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:u-substitution">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

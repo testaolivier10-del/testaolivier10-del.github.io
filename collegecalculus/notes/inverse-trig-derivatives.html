@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivatives of inverse trig… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The arcsine, the arccosine and the arctangent turn a number into an angle. You might expect their slopes to be full of sines and cosines. They are not.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/inverse-trig-derivatives.html">
+<meta property="og:title" content="Derivatives of inverse trig… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The arcsine, the arccosine and the arctangent turn a number into an angle. You might expect their slopes to be full of sines and cosines. They are not.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/inverse-trig-derivatives.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/inverse-trig-derivatives.html#reading",
+      "name": "Derivatives of inverse trig functions",
+      "url": "https://levlprep.com/collegecalculus/notes/inverse-trig-derivatives.html",
+      "description": "The arcsine, the arccosine and the arctangent turn a number into an angle. You might expect their slopes to be full of sines and cosines. They are not.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "derivatives of inverse trig functions explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Implicit, inverse and logarithmic derivatives",
+          "item": "https://levlprep.com/collegecalculus/chapters/more-derivatives.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Derivatives of inverse trig functions: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/inverse-trig-derivatives.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="inverse-trig-derivatives" data-unit="more-derivatives">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/more-derivatives.html">Implicit, inverse and logarithmic derivatives</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Derivatives of inverse trig functions: notes</span></nav>
+<p class="issue">Chapter 6 <i></i> Topic 6.5</p>
+<h1 class="deck bk-title" id="r3Title">Derivatives of inverse <span>trig functions</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=inverse-trig-derivatives">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/inverse-trig-derivatives.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="inverse-trig-derivatives">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 6 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-rules.html"><span class="bk-toc-n">5</span>Derivative rules</a>
+    <a class="bk-toc-chap" href="../chapters/more-derivatives.html"><span class="bk-toc-chap-n">6</span><span><b>Implicit, inverse and logarithmic derivatives</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="more-derivatives"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="implicit-differentiation"><a href="implicit-differentiation.html"><span class="bk-toc-n">6.1</span>Implicit differentiation</a></li><li data-toc-t="log-derivatives"><a href="log-derivatives.html"><span class="bk-toc-n">6.2</span>Derivatives of logarithms and other bases</a></li><li data-toc-t="logarithmic-differentiation"><a href="logarithmic-differentiation.html"><span class="bk-toc-n">6.3</span>Logarithmic differentiation</a></li><li data-toc-t="inverse-function-derivatives"><a href="inverse-function-derivatives.html"><span class="bk-toc-n">6.4</span>Derivatives of inverse functions</a></li><li class="current" data-toc-t="inverse-trig-derivatives"><a href="#main" aria-current="page"><span class="bk-toc-n">6.5</span>Derivatives of inverse trig functions</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-arcsine">The arcsine</a><a href="#the-arccosine">The arccosine</a><a href="#the-arctangent">The arctangent</a><a href="#with-the-chain-rule">With the chain rule</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="hyperbolic-functions"><a href="hyperbolic-functions.html"><span class="bk-toc-n">6.6</span>Hyperbolic functions</a></li><li data-toc-t="inverse-hyperbolic-functions"><a href="inverse-hyperbolic-functions.html"><span class="bk-toc-n">6.7</span>Inverse hyperbolic functions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-applications.html"><span class="bk-toc-n">7</span>Rates and approximation</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The <a class="gl" href="../notes/inverse-trig-functions.html" data-c="arcsine">arcsine</a>, the <a class="gl" href="../notes/inverse-trig-functions.html" data-c="arccosine">arccosine</a> and the <a class="gl" href="../notes/inverse-trig-functions.html" data-c="arctangent">arctangent</a> turn a number into an angle. You might expect their slopes to be full of sines and cosines. They are not. All that is left are squares and square roots, and this makes these three functions far more useful than they look.</p>
+
+<h2 id="the-arcsine">The arcsine</h2>
+<p>The arcsine undoes the sine, so the <a class="gl" href="../notes/inverse-function-derivatives.html" data-c="inverse-function-rule">inverse function rule</a> applies. At the angle <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> the sine has the slope <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\cos y</annotation></semantics></math>. Its inverse therefore has the slope <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{\cos y}</annotation></semantics></math> at the matching number <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x = \sin y</annotation></semantics></math>.</p>
+<p>All that is left is to write <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\cos y</annotation></semantics></math> with the letter <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. Draw a right triangle with the angle <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and a longest side of 1. The side opposite the angle is <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, so the third side is <math class="ccl-m"><semantics><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{1 - x^2}</annotation></semantics></math>, and that is <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\cos y</annotation></semantics></math>. The arcsine returns angles from <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">-\frac{\pi}{2}</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{2}</annotation></semantics></math>. There the cosine is never negative, so the root needs no minus sign. The result:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mo>,</mo><mspace width="1em"></mspace><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(\arcsin x)' = \frac{1}{\sqrt{1 - x^2}}, \quad -1 \lt x \lt 1</annotation></semantics></math></p>
+<p>At <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> the slope is 1. Toward <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">±</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm 1</annotation></semantics></math> the bottom goes to 0 and the graph becomes vertical. This is why the endpoints are left out of the rule although they are in the <a class="gl" href="../notes/function-basics.html" data-c="domain">domain</a> of the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>.</p>
+
+<h2 id="the-arccosine">The arccosine</h2>
+<p>For an acute angle, the sine of the angle is the cosine of what is missing to 90 degrees. In formulas, <math class="ccl-m"><semantics><mrow><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>arccos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arcsin x + \arccos x</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\pi}{2}</annotation></semantics></math>. The sum is constant, so the two derivatives add up to 0:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>arccos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(\arccos x) = -\frac{1}{\sqrt{1 - x^2}}</annotation></semantics></math></p>
+<p>The minus sign fits the graph, which falls all the way from <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mi>π</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-1, \pi)</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 0)</annotation></semantics></math>.</p>
+
+<h2 id="the-arctangent">The arctangent</h2>
+<p>With <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y = \arctan x</annotation></semantics></math> we have <math class="ccl-m"><semantics><mrow><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\tan y = x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mi>sec</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sec^2 y \cdot \frac{dy}{dx} = 1</annotation></semantics></math>. Now <math class="ccl-m"><semantics><mrow><msup><mi>sec</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\sec^2 y</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">= 1 + \tan^2 y</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 1 + x^2</annotation></semantics></math>. So</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(\arctan x) = \frac{1}{1 + x^2}</annotation></semantics></math></p>
+<figure id="fig-arctan"  class="ccl-figure"><div class="ccl-figimg" data-fig="inverse-trig-derivatives-arctan"><img src="../figures/inverse-trig-derivatives-arctan.svg" alt="A green curve climbs from near minus pi over 2 to near pi over 2 and is steepest at 0. An orange bell shaped curve shows its slope, 1 at the center and close to 0 far away." width="640" height="488" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The arctangent climbs everywhere. It is steepest at 0 and flattens out as it gets close to its two horizontal asymptotes. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>This rule holds for every real <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, without any root and without any exception. You will meet the fraction <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{1 + x^2}</annotation></semantics></math> again and again when you learn to run derivatives backward.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Function</th><th>Derivative</th><th>Where</th><th>Slope at 0</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arcsin x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{\sqrt{1 - x^2}}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1 \lt x \lt 1</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>arccos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arccos x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">-\frac{1}{\sqrt{1 - x^2}}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1 \lt x \lt 1</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\arctan x</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{1 + x^2}</annotation></semantics></math></td><td>every real <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>Some classes also use the <b>arcsecant</b>. For <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x \gt 1</annotation></semantics></math> its <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> is <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>x</mi><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x\sqrt{x^2 - 1}}</annotation></semantics></math>. For negative <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> books disagree, because they choose different angles for the inverse. Many write <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{|x|\sqrt{x^2 - 1}}</annotation></semantics></math>, others leave out the bars. Follow the definition that your class uses.</p>
+
+<h2 id="with-the-chain-rule">With the chain rule</h2>
+<p>For an inside function <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math>, put <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> in the place of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and multiply by <math class="ccl-m"><semantics><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">u'</annotation></semantics></math>. The derivative of <math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">\arctan u</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{u'}{1 + u^2}</annotation></semantics></math>, and that of <math class="ccl-m"><semantics><mrow><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">\arcsin u</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{u'}{\sqrt{1 - u^2}}</annotation></semantics></math>. Remember that all of <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> gets squared.</p>
+<div class="worked">
+<p><b>Worked problem: a useful pattern.</b> <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiate</a> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>x</mi><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">y = \frac{1}{5}\arctan\frac{x}{5}</annotation></semantics></math>.</p>
+<p><b>1. Inside:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mi>x</mi><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">u = \frac{x}{5}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">u' = \frac{1}{5}</annotation></semantics></math>.</p>
+<p><b>2. Rule:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>25</mn></mfrac></mrow></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{5} \cdot \frac{1}{1 + \frac{x^2}{25}} \cdot \frac{1}{5}</annotation></semantics></math>.</p>
+<p><b>3. Tidy up:</b> the two fifths make <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>25</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{25}</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mn>25</mn><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>25</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mo>=</mo><mn>25</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">25\left(1 + \frac{x^2}{25}\right) = 25 + x^2</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>25</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx} = \frac{1}{25 + x^2}</annotation></semantics></math>.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: watching a kite.</b> A kite flies level at a height of 30 m. You see it at the angle <math class="ccl-m"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>30</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\theta = \arctan\frac{30}{x}</annotation></semantics></math> above the horizontal, where <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is its horizontal distance in meters. How does the angle respond to the distance at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">x = 40</annotation></semantics></math>?</p>
+<p><b>1. Inside:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mn>30</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">u = \frac{30}{x}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>u</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>30</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">u' = -\frac{30}{x^2}</annotation></semantics></math>.</p>
+<p><b>2. Rule:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d\theta}{dx}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mfrac><mn>900</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow></mfrac><mo>⋅</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>30</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= \frac{1}{1 + \frac{900}{x^2}} \cdot \left(-\frac{30}{x^2}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>30</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>900</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= -\frac{30}{x^2 + 900}</annotation></semantics></math>.</p>
+<p><b>3. At 40 m:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>30</mn><mn>2500</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.012</mn></mrow><annotation encoding="application/x-tex">-\frac{30}{2500} = -0.012</annotation></semantics></math> <a class="gl" href="../notes/trig-review.html" data-c="radian">radian</a> per meter.</p>
+<p><b>4. In degrees:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.012</mn><mo>⋅</mo><mfrac><mn>180</mn><mi>π</mi></mfrac><mo>≈</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.69</mn></mrow><annotation encoding="application/x-tex">-0.012 \cdot \frac{180}{\pi} \approx -0.69</annotation></semantics></math>. The kite stays at 30 m, but your angle of view drops by about 0.7 degree for each meter that it drifts away.</p>
+</div>
+<p>Notice step 4. The three rules hold for angles in <b>radians</b>. If you want degrees, multiply by <math class="ccl-m"><semantics><mrow><mfrac><mn>180</mn><mi>π</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{180}{\pi}</annotation></semantics></math> at the end.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Squaring half of the inside.</b> For <math class="ccl-m"><semantics><mrow><mi>arcsin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>3</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\arcsin(3x)</annotation></semantics></math> the root holds <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>9</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1 - 9x^2</annotation></semantics></math>.</li>
+<li><b>Reading <math class="ccl-m"><semantics><mrow><msup><mi>sin</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin^{-1} x</annotation></semantics></math> as <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{\sin x}</annotation></semantics></math>.</b> It is another name for the arcsine.</li>
+<li><b>Mixing up the two shapes.</b> Arcsine: root and minus. Arctangent: no root and plus.</li>
+<li><b>Losing the <a class="gl" href="../notes/chain-rule.html" data-c="inner-derivative">inner derivative</a>.</b> <math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>5</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\arctan(5x)</annotation></semantics></math> has a 5 on top.</li>
+<li><b>Using degrees.</b> <math class="ccl-m"><semantics><mrow><mi>arctan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\arctan 1</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{4}</annotation></semantics></math> here, not 45.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:inverse-trig-derivatives">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="inverse-function-derivatives.html"><span>&larr; Previous topic</span><b>Derivatives of inverse functions</b></a><a class="tb-chapter-link next" href="hyperbolic-functions.html"><span>Next topic &rarr;</span><b>Hyperbolic functions</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/inverse-trig-derivatives.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:inverse-trig-derivatives">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

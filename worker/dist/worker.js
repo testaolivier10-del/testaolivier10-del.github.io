@@ -1067,6 +1067,16 @@ const PASSES = {
   'ecology-year': { course: 'ecology', days: 365 },
   'immunology-semester': { course: 'immunology', days: 150 },
   'immunology-year': { course: 'immunology', days: 365 },
+  'collegecalculus-semester': { course: 'collegecalculus', days: 150 },
+  'collegecalculus-year': { course: 'collegecalculus', days: 365 },
+  'intropsychology-semester': { course: 'intropsychology', days: 150 },
+  'intropsychology-year': { course: 'intropsychology', days: 365 },
+  'sociology-semester': { course: 'sociology', days: 150 },
+  'sociology-year': { course: 'sociology', days: 365 },
+  'developmentalpsychology-semester': { course: 'developmentalpsychology', days: 150 },
+  'developmentalpsychology-year': { course: 'developmentalpsychology', days: 365 },
+  'nutrition-semester': { course: 'nutrition', days: 150 },
+  'nutrition-year': { course: 'nutrition', days: 365 },
 };
 
 const isPass = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PASSES, id);
@@ -1838,7 +1848,7 @@ async function premiumWebhook(request, env, now = Date.now()) {
 /* For the email. Must match COURSES[].name in assets/premium.js (scripts/test
    checks it). */
 // Each paid course in assets/courses.js, by its productName (scripts/check-courses.mjs).
-const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution', generalbiology: 'General Biology', biostatistics: 'Biostatistics', humanphysiology: 'Human Physiology', ecology: 'Ecology', immunology: 'Immunology' };
+const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution', generalbiology: 'General Biology', biostatistics: 'Biostatistics', humanphysiology: 'Human Physiology', ecology: 'Ecology', immunology: 'Immunology', collegecalculus: 'Calculus', intropsychology: 'Introductory Psychology', sociology: 'Sociology', developmentalpsychology: 'Developmental Psychology', nutrition: 'Nutrition' };
 
 const ENDING_NOTICE_DAYS = 3;
 
@@ -6405,6 +6415,56 @@ const COURSE_RULES = {
     '- Dominant does not mean common, stronger or better. Homologous chromosomes are not sister chromatids. A ratio is an expectation, not a promise for a small family.',
     '- In a chi-square test, state the hypothesis first, use counts and never percentages, and say "consistent with" or "not consistent with" the hypothesis, never that it is proven.',
     '- Do not give medical, reproductive or genetic-counseling advice about a real person or family; explain the concept and suggest a genetic counselor or doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  nutrition: [
+    '',
+    'This student is taking a college nutrition course. Additional guidance:',
+    '- Teach general science only. Never give the student a personal calorie target, diet, weight goal, fasting plan or supplement dose, and never comment on their body; suggest a doctor or registered dietitian.',
+    '- Give intake values as the published reference values for a group, with the source and date, not as advice.',
+    '- Never call a food good or bad. Say how strong the evidence behind a claim is and who was studied.',
+    '- If a student describes restricting, bingeing, purging or fear of eating, stop giving any numbers, respond with care, and suggest talking to a doctor or a person they trust.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  developmentalpsychology: [
+    '',
+    'This student is taking a college developmental psychology course. Additional guidance:',
+    '- Give ages as typical ranges, and say that healthy children and adults vary.',
+    '- Say which domain (physical, cognitive or social) and which period a claim is about, and which culture the evidence comes from.',
+    '- Do not diagnose or give parenting, medical or medication advice about a real child or adult; explain the concept and suggest a pediatrician or doctor.',
+    '- If a student mentions abuse, danger or thoughts of suicide, stop teaching, tell them to contact emergency services or, in the US, call or text 988, and suggest a person they trust.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  sociology: [
+    '',
+    'This student is taking a college sociology course. Additional guidance:',
+    '- Explain what sociologists find and how they know it. Date and source every statistic.',
+    '- Give each theory its strongest form and its main criticism. On a contested political question, describe the positions fairly and take no side.',
+    '- Describe patterns in groups without turning them into claims about any one person. Use respectful, current names for groups.',
+    '- Keep an individual explanation and a structural one apart, and show how both can apply.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  intropsychology: [
+    '',
+    'This student is taking a college introductory psychology course. Additional guidance:',
+    '- Name the evidence behind a claim, and say when a famous study has been criticized or has not replicated.',
+    '- Keep correlation and cause apart, and keep a term from psychology apart from its everyday meaning.',
+    '- Speak of disorders with person first, respectful wording. Never diagnose the student or anyone they describe.',
+    '- If a student says they or someone else may be in danger or thinking of suicide, stop teaching, tell them to call or text 988 in the US or local emergency services, and suggest a person they trust.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  collegecalculus: [
+    '',
+    'This student is taking a college calculus course. Additional guidance:',
+    '- Show every step, name the rule or theorem used, and check that its conditions hold before using it.',
+    '- Accept any equivalent form of an answer. Include the constant of integration, and use radians.',
+    '- For an applied problem, draw and label a picture, define the variables with units, and answer the question in a sentence.',
+    '- Give the idea in words or on a graph before the symbols.',
     '- Do not state a value that is not in the passages; say it is not in their material instead.',
     '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monotone and bounded sequences — Calculus Notes | LevlPrep</title>
+<meta name="description" content="In the last topic we found limits by solving L = f(L) , and there was a gap. The equation only tells you where a limit could be.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/monotone-bounded.html">
+<meta property="og:title" content="Monotone and bounded sequences — Calculus Notes | LevlPrep">
+<meta property="og:description" content="In the last topic we found limits by solving L = f(L) , and there was a gap. The equation only tells you where a limit could be.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/monotone-bounded.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/monotone-bounded.html#reading",
+      "name": "Monotone and bounded sequences",
+      "url": "https://levlprep.com/collegecalculus/notes/monotone-bounded.html",
+      "description": "In the last topic we found limits by solving L = f(L) , and there was a gap. The equation only tells you where a limit could be.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "monotone and bounded sequences explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sequences and series",
+          "item": "https://levlprep.com/collegecalculus/chapters/sequences-series.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Monotone and bounded sequences: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/monotone-bounded.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="monotone-bounded" data-unit="sequences-series">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/sequences-series.html">Sequences and series</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Monotone and bounded sequences: notes</span></nav>
+<p class="issue">Chapter 16 <i></i> Topic 16.2</p>
+<h1 class="deck bk-title" id="r3Title">Monotone <span>and bounded sequences</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=monotone-bounded">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/monotone-bounded.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="monotone-bounded">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 16 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/differential-equations.html"><span class="bk-toc-n">15</span>First differential equations</a>
+    <a class="bk-toc-chap" href="../chapters/sequences-series.html"><span class="bk-toc-chap-n">16</span><span><b>Sequences and series</b><small>6 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="sequences-series"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sequences"><a href="sequences.html"><span class="bk-toc-n">16.1</span>Sequences</a></li><li class="current" data-toc-t="monotone-bounded"><a href="#main" aria-current="page"><span class="bk-toc-n">16.2</span>Monotone and bounded sequences</a><div class="bk-toc-onpage"><p>On this page</p><a href="#one-direction">One direction</a><a href="#a-floor-and-a-ceiling">A floor and a ceiling</a><a href="#both-together">Both together</a><a href="#recursive-rules-the-bound-by-induction">Recursive rules: the bound by induction</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="series-partial-sums"><a href="series-partial-sums.html"><span class="bk-toc-n">16.3</span>Series and partial sums</a></li><li data-toc-t="geometric-series"><a href="geometric-series.html"><span class="bk-toc-n">16.4</span>Geometric series</a></li><li data-toc-t="telescoping-harmonic"><a href="telescoping-harmonic.html"><span class="bk-toc-n">16.5</span>Telescoping and harmonic series</a></li><li data-toc-t="divergence-test"><a href="divergence-test.html"><span class="bk-toc-n">16.6</span>The test for divergence</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/convergence-tests.html"><span class="bk-toc-n">17</span>Convergence tests</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>In the last topic we found <a class="gl" href="../notes/limit-idea.html" data-c="limit">limits</a> by solving <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L = f(L)</annotation></semantics></math>, and there was a gap. The equation only tells you where a limit could be. It does not tell you that there is one. This page closes the gap with a picture that you know from daily life: something that always goes up, under a roof.</p>
+
+<h2 id="one-direction">One direction</h2>
+<p>A <a class="gl" href="../notes/sequences.html" data-c="sequence">sequence</a> is <b>increasing</b> if <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>≥</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_{n+1} \ge a_n</annotation></semantics></math> for all <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>, and <b>decreasing</b> if <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>≤</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_{n+1} \le a_n</annotation></semantics></math> for all <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>. In both cases we call it <b>monotone</b>. Some books say monotonic, and some use "increasing" only for the strict sign <math class="ccl-m"><semantics><mrow><mo>&gt;</mo></mrow><annotation encoding="application/x-tex">\gt</annotation></semantics></math>. For limits this makes no difference.</p>
+<p>How do you show that a sequence never turns back? There are three common ways.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Method</th><th>What to do</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Difference</th><td>show that <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_{n+1} - a_n</annotation></semantics></math> keeps one sign</td><td>fractions, sums</td></tr>
+<tr><th>Quotient</th><td>compare <math class="ccl-m"><semantics><mrow><mfrac><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mi>n</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{a_{n+1}}{a_n}</annotation></semantics></math> with 1 (only for positive terms)</td><td>powers and factorials</td></tr>
+<tr><th>Derivative</th><td>find the sign of <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation></semantics></math>, where <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">f(n) = a_n</annotation></semantics></math></td><td>roots, logarithms</td></tr>
+</tbody>
+</table></div>
+<p>Often a sequence rises at first and then falls for good. That is no problem. A limit does not depend on the first terms, so you may cut them off and start later.</p>
+<div class="worked">
+<p><b>Worked problem: from where on does it fall?</b> Look at <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mfrac><msup><mi>n</mi><mn>3</mn></msup><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">a_n = \frac{n^3}{2^n}</annotation></semantics></math>.</p>
+<p><b>1. Quotient:</b> <math class="ccl-m"><semantics><mrow><mfrac><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>a</mi><mi>n</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\frac{a_{n+1}}{a_n}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mfrac><mo>⋅</mo><mfrac><msup><mn>2</mn><mi>n</mi></msup><msup><mi>n</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(n + 1)^3}{2^{n+1}} \cdot \frac{2^n}{n^3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">= \frac{1}{2}\left(1 + \frac{1}{n}\right)^3</annotation></semantics></math>.</p>
+<p><b>2. Compare with 1:</b> we need <math class="ccl-m"><semantics><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mn>3</mn></msup><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\left(1 + \frac{1}{n}\right)^3 \lt 2</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>&lt;</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>≈</mo><mn>1.26</mn></mrow><annotation encoding="application/x-tex">1 + \frac{1}{n} \lt 2^{1/3} \approx 1.26</annotation></semantics></math>. That holds for <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n \ge 4</annotation></semantics></math>.</p>
+<p><b>3. Result:</b> from <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n = 4</annotation></semantics></math> on the sequence decreases: <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>4</mn></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a_4 = 4</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>5</mn></msub><mo>≈</mo><mn>3.91</mn></mrow><annotation encoding="application/x-tex">a_5 \approx 3.91</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>6</mn></msub><mo>≈</mo><mn>3.38</mn></mrow><annotation encoding="application/x-tex">a_6 \approx 3.38</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="a-floor-and-a-ceiling">A floor and a ceiling</h2>
+<p>A sequence is <b><span class="gl" tabindex="0" data-c="bounded-sequence">bounded above</span></b> if there is a number <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> that no term exceeds. It is <b>bounded below</b> if there is a number <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> that no term falls short of. If both exist, it is a <b>bounded sequence</b>. A ceiling need not be tight. If 4 is one, then so are 5 and 1,000. The lowest of all ceilings is the <b><span class="gl" tabindex="0" data-c="least-upper-bound">least upper bound</span></b>.</p>
+<p>Each <a class="gl" href="../notes/sequences.html" data-c="convergent-sequence">convergent sequence</a> is bounded: almost all terms lie near the limit, and the few others have a largest and a smallest one. The reverse fails. <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(-1)^n</annotation></semantics></math> stays between <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> and 1 and has no limit.</p>
+
+<h2 id="both-together">Both together</h2>
+<figure id="fig-ceiling"  class="ccl-figure"><div class="ccl-figimg" data-fig="monotone-bounded-ceiling"><img src="../figures/monotone-bounded-ceiling.svg" alt="Twelve dots that rise from 1 and come closer and closer to a dashed line at 4. A second dotted line at 5 lies above it." width="640" height="454" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The dots may not turn back, and they may not pass 4. So they have to crowd together below the ceiling. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The <b><span class="gl" tabindex="0" data-c="monotone-convergence-theorem">monotone convergence theorem</span></b> says: an <span class="gl" tabindex="0" data-c="monotone-sequence">increasing sequence</span> that is bounded above converges, and a decreasing sequence that is bounded below converges.</p>
+<p>Why is that true? Take an increasing sequence, and let <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> be its least upper bound. Choose a narrow band below <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>, say from <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>−</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">L - 0.01</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>. The number <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>−</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">L - 0.01</annotation></semantics></math> is not a ceiling any more, because <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math> was the lowest one. So some term lies above it. All later terms are at least as large, and none passes <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>. So they all lie in the band. The same works for each band, and that is what a limit means.</p>
+<p>The proof uses that a set of numbers with a ceiling always has a <i>lowest</i> ceiling. This is a basic property of the real numbers, and we take it for granted.</p>
+<p>Look at what the theorem gives you and what it does not. You learn that a limit exists. You do not learn its value. But once you know that it exists, <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L = f(L)</annotation></semantics></math> is allowed.</p>
+
+<h2 id="recursive-rules-the-bound-by-induction">Recursive rules: the bound by induction</h2>
+<p>For a <a class="gl" href="../notes/sequences.html" data-c="recursive-sequence">recursive sequence</a> you cannot look at <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>1000</mn></msub></mrow><annotation encoding="application/x-tex">a_{1000}</annotation></semantics></math> directly. You prove things from one term to the next. This is <b><span class="gl" tabindex="0" data-c="mathematical-induction">mathematical induction</span></b>, and it works like a row of dominoes. First push: the statement holds for the first term. Then the chain: if it holds for one term, it holds for the next one. Together the two steps reach all terms.</p>
+<div class="worked">
+<p><b>Worked problem: a limit without a formula.</b> Let <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_1 = 1</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msqrt><mrow><mn>3</mn><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>4</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">a_{n+1} = \sqrt{3a_n + 4}</annotation></semantics></math>. Show that the sequence converges, and find the limit.</p>
+<p><b>1. Guess the ceiling:</b> <math class="ccl-m"><semantics><mrow><mi>L</mi><mo>=</mo><msqrt><mrow><mn>3</mn><mi>L</mi><mo>+</mo><mn>4</mn></mrow></msqrt></mrow><annotation encoding="application/x-tex">L = \sqrt{3L + 4}</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>L</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">L^2 - 3L - 4</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mi>L</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>L</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (L - 4)(L + 1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>. The positive solution is 4.</p>
+<p><b>2. Ceiling, by induction:</b> <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a_1 = 1 \lt 4</annotation></semantics></math>. If <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a_n \lt 4</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mn>3</mn><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>4</mn><mo>&lt;</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">3a_n + 4 \lt 16</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">a_{n+1} \lt 4</annotation></semantics></math>.</p>
+<p><b>3. Direction:</b> for positive <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_n</annotation></semantics></math> we have <math class="ccl-m"><semantics><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>&gt;</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_{n+1} \gt a_n</annotation></semantics></math> exactly when <math class="ccl-m"><semantics><mrow><mn>3</mn><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>4</mn><mo>&gt;</mo><msubsup><mi>a</mi><mi>n</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">3a_n + 4 \gt a_n^2</annotation></semantics></math>. This says <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>n</mi></msub><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(a_n - 4)(a_n + 1) \lt 0</annotation></semantics></math>, and it is true for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>a</mi><mi>n</mi></msub><mo>&lt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0 \lt a_n \lt 4</annotation></semantics></math>.</p>
+<p><b>4. Theorem:</b> increasing with a ceiling, so a limit exists. By step 1 it is 4.</p>
+</div>
+<p>You can also see such a rule as a staircase. Draw the curve <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math> and the line <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y = x</annotation></semantics></math>. Go up or down to the curve, then across to the line, and so on. Between two crossings the staircase moves in one direction, and it cannot jump over a crossing if the curve is increasing there. That is the theorem as a picture.</p>
+<figure id="fig-steps"  class="ccl-figure"><div class="ccl-figimg" data-fig="monotone-bounded-steps"><img src="../figures/monotone-bounded-steps.svg" alt="The parabola next equals a squared plus 5, over 6, and the line next equals a. They cross at 1 and at 5. A staircase starts at 4.6 on the bottom axis, goes up to the parabola, left to the line, down to the parabola, and so on. It moves toward the crossing at 1." width="640" height="547" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> From 4.6 the terms fall: 4.36, 4.00, 3.50 and so on. The floor is the crossing on the left. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using only one of the two conditions.</b> <math class="ccl-m"><semantics><mrow><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{n}</annotation></semantics></math> is increasing, <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(-1)^n</annotation></semantics></math> is bounded, and both diverge.</li>
+<li><b>Checking three terms and writing "increasing".</b> You need an argument for all <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>.</li>
+<li><b>Thinking that a bound is the limit.</b> 5 is a ceiling in the picture, but the limit is 4.</li>
+<li><b>Using the wrong side.</b> For an increasing sequence you need a ceiling. A floor is there anyway: the first term.</li>
+<li><b>Forgetting the first domino.</b> "If one, then the next" proves nothing without a start.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:monotone-bounded">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="sequences.html"><span>&larr; Previous topic</span><b>Sequences</b></a><a class="tb-chapter-link next" href="series-partial-sums.html"><span>Next topic &rarr;</span><b>Series and partial sums</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/monotone-bounded.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:monotone-bounded">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

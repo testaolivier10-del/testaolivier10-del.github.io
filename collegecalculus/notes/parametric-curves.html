@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parametric curves — Calculus Notes | LevlPrep</title>
+<meta name="description" content="So far a curve was mostly the graph of a function: put in x , get one y . That is not enough for a lot of curves. A circle has two heights for most x .">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/parametric-curves.html">
+<meta property="og:title" content="Parametric curves — Calculus Notes | LevlPrep">
+<meta property="og:description" content="So far a curve was mostly the graph of a function: put in x , get one y . That is not enough for a lot of curves. A circle has two heights for most x .">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/parametric-curves.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/parametric-curves.html#reading",
+      "name": "Parametric curves",
+      "url": "https://levlprep.com/collegecalculus/notes/parametric-curves.html",
+      "description": "So far a curve was mostly the graph of a function: put in x , get one y . That is not enough for a lot of curves. A circle has two heights for most x .",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "parametric curves explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Parametric and polar curves",
+          "item": "https://levlprep.com/collegecalculus/chapters/parametric-polar.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Parametric curves: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/parametric-curves.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="parametric-curves" data-unit="parametric-polar">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/parametric-polar.html">Parametric and polar curves</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Parametric curves: notes</span></nav>
+<p class="issue">Chapter 19 <i></i> Topic 19.1</p>
+<h1 class="deck bk-title" id="r3Title">Parametric <span>curves</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=parametric-curves">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/parametric-curves.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="parametric-curves">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 19 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/power-taylor-series.html"><span class="bk-toc-n">18</span>Power and Taylor series</a>
+    <a class="bk-toc-chap" href="../chapters/parametric-polar.html"><span class="bk-toc-chap-n">19</span><span><b>Parametric and polar curves</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="parametric-polar"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="parametric-curves"><a href="#main" aria-current="page"><span class="bk-toc-n">19.1</span>Parametric curves</a><div class="bk-toc-onpage"><p>On this page</p><a href="#two-functions-one-point">Two functions, one point</a><a href="#getting-rid-of-the-parameter">Getting rid of the parameter</a><a href="#circles-and-the-same-path-in">Circles, and the same path in many ways</a><a href="#a-curve-that-needs-a-parameter">A curve that needs a parameter: the cycloid</a><a href="#crossing-or-colliding">Crossing or colliding?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="parametric-calculus"><a href="parametric-calculus.html"><span class="bk-toc-n">19.2</span>Slopes and areas of parametric curves</a></li><li data-toc-t="parametric-length"><a href="parametric-length.html"><span class="bk-toc-n">19.3</span>Length and speed of parametric curves</a></li><li data-toc-t="polar-coordinates"><a href="polar-coordinates.html"><span class="bk-toc-n">19.4</span>Polar coordinates</a></li><li data-toc-t="polar-graphs"><a href="polar-graphs.html"><span class="bk-toc-n">19.5</span>Graphing polar curves</a></li><li data-toc-t="polar-tangents"><a href="polar-tangents.html"><span class="bk-toc-n">19.6</span>Tangents to polar curves</a></li><li data-toc-t="polar-area"><a href="polar-area.html"><span class="bk-toc-n">19.7</span>Area in polar coordinates</a></li><li data-toc-t="polar-length"><a href="polar-length.html"><span class="bk-toc-n">19.8</span>Length of polar curves</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>So far a curve was mostly the graph of a <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>: put in <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, get one <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>. That is not enough for a lot of curves. A circle has two heights for most <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. The path of a fly turns back and crosses itself. The way out is simple. Let <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> both depend on something else.</p>
+
+<h2 id="two-functions-one-point">Two functions, one point</h2>
+<p>Take a third variable <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> and two functions. The equations</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><mi>y</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = f(t), \qquad y = g(t)</annotation></semantics></math></p>
+<p>are called <b><span class="gl" tabindex="0" data-c="parametric-equations">parametric equations</span></b>, and <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> is the <b>parameter</b>. Each <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> gives one point <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(f(t), g(t))</annotation></semantics></math>. When <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> runs through an interval, the point draws a curve. Think of <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> as the time, and of the curve as the trace of a pen. (The parameter can also be an angle or anything else.)</p>
+<p>To draw a parametric curve, make a table. For <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x = 4 - t^2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = t + 1</annotation></semantics></math>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th><math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></th><th><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></th><th><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></th><td>0</td><td>3</td><td>4</td><td>3</td><td>0</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+</tbody>
+</table></div>
+<figure id="fig-dots"  class="ccl-figure"><div class="ccl-figimg" data-fig="parametric-curves-dots"><img src="../figures/parametric-curves-dots.svg" alt="The points of x equals 4 minus t squared, y equals t plus 1 for t from minus 2 to 2, joined to a parabola that opens to the left. Arrows show that the point moves upward as t grows." width="640" height="474" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Join the points in the order of t. The arrows show the direction. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>There is no axis for <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> in the picture. So write a few values of <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> next to the points, and draw arrows for the <b>direction</b> in which <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> grows.</p>
+
+<h2 id="getting-rid-of-the-parameter">Getting rid of the parameter</h2>
+<p>Often you want to know what kind of curve it is. Then <b><span class="gl" tabindex="0" data-c="eliminating-the-parameter">eliminate the parameter</span></b>. In the example, <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mi>y</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = y - 1</annotation></semantics></math>. Put this into the first equation: <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn><mo>−</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x = 4 - (y - 1)^2</annotation></semantics></math>. This is a parabola that opens to the left.</p>
+<p>With sines and cosines, do not solve for <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>. Use the <a class="gl" href="../notes/trig-review.html" data-c="pythagorean-identity">Pythagorean identity</a>.</p>
+<div class="worked">
+<p><b>Worked problem: which curve is it?</b> Let <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = 1 + 3\cos t</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y = 2\sin t</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le t \le \pi</annotation></semantics></math>.</p>
+<p><b>1. Isolate cosine and sine:</b> <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\cos t = \frac{x - 1}{3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>=</mo><mfrac><mi>y</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\sin t = \frac{y}{2}</annotation></semantics></math>.</p>
+<p><b>2. Square and add:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>9</mn></mfrac><mo>+</mo><mfrac><msup><mi>y</mi><mn>2</mn></msup><mn>4</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{(x - 1)^2}{9} + \frac{y^2}{4} = 1</annotation></semantics></math>. This is a stretched circle, an ellipse, around the point <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 0)</annotation></semantics></math>.</p>
+<p><b>3. Which part?</b> For <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le t \le \pi</annotation></semantics></math> the sine is not negative, so <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y \ge 0</annotation></semantics></math>. Only the upper half is drawn.</p>
+<p><b>4. Direction:</b> <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(4, 0)</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">t = \pi</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-2, 0)</annotation></semantics></math>. The point moves from right to left over the top.</p>
+</div>
+<p>Step 3 is easy to forget. The equation in <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> often describes more points than the parametric curve visits. And it says nothing about when the point is where.</p>
+
+<h2 id="circles-and-the-same-path-in">Circles, and the same path in many ways</h2>
+<p>The equations <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>h</mi><mo>+</mo><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = h + r\cos t</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mo>+</mo><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y = k + r\sin t</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le t \le 2\pi</annotation></semantics></math> run once around the circle with the center <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>h</mi><mo>,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(h, k)</annotation></semantics></math> and the radius <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>, counterclockwise. The start is at the right. If you swap sine and cosine, you start at the top and run clockwise. If you write <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">3t</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>, you run around three times.</p>
+<p>So one path has many parametric forms. A graph <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math> has a very simple one: <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = t</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(t)</annotation></semantics></math>. A straight line from <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_1, y_1)</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_2, y_2)</annotation></semantics></math> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi>t</mi><mo>,</mo><mspace width="2em"></mspace><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi>t</mi><mo>,</mo><mspace width="2em"></mspace><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn><mo>.</mo></mrow><annotation encoding="application/x-tex">x = x_1 + (x_2 - x_1)t, \qquad y = y_1 + (y_2 - y_1)t, \qquad 0 \le t \le 1.</annotation></semantics></math></p>
+<p>Check it at the ends: <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> gives the first point, and <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math> the second.</p>
+
+<h2 id="a-curve-that-needs-a-parameter">A curve that needs a parameter: the cycloid</h2>
+<p>A wheel with the radius <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> rolls along a road. A mark on its rim draws a curve called a <b><span class="gl" tabindex="0" data-c="cycloid">cycloid</span></b>. There is no handy formula for <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> in terms of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. With the angle <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> as the parameter it takes three lines.</p>
+<div class="worked">
+<p><b>Worked problem: the rolling wheel.</b> The mark starts at the origin, on the ground.</p>
+<p><b>1. The center:</b> when the wheel has turned through <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> radians, it has rolled off an arc of the length <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">rt</annotation></semantics></math>. So the center is at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>r</mi><mi>t</mi><mo>,</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(rt, r)</annotation></semantics></math>.</p>
+<p><b>2. From the center to the mark:</b> at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> the mark is straight below the center. After the turn it is <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">r\sin t</annotation></semantics></math> to the left of the center and <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">r\cos t</annotation></semantics></math> below it.</p>
+<p><b>3. Put together:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mi>t</mi><mo>−</mo><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = rt - r\sin t</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>r</mi><mo>−</mo><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y = r - r\cos t</annotation></semantics></math>.</p>
+<p><b>4. Check:</b> for <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">t = \pi</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>π</mi><mi>r</mi><mo>,</mo><mn>2</mn><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\pi r, 2r)</annotation></semantics></math>. The mark is on top, above the point where the wheel touches the road. For <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">t = 2\pi</annotation></semantics></math> it is on the ground again, one circumference further on.</p>
+</div>
+<figure id="fig-cycloid"  class="ccl-figure"><div class="ccl-figimg" data-fig="parametric-curves-cycloid"><img src="../figures/parametric-curves-cycloid.svg" alt="A wheel with radius 1 rolls to the right. The marked point on its rim starts on the ground, rises to height 2 at t equal to pi and comes back to the ground at 2 pi. Its path is an arch, the cycloid." width="640" height="355" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> One turn of the wheel gives one arch. The next page shows why the ends are so steep. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="crossing-or-colliding">Crossing or colliding?</h2>
+<p>Two moving points give a classic trap. Their paths can cross although the points never meet. For a crossing, the same place may be reached at two different times, so use two letters, <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math>. For a collision, both have to be there at the same <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>. First solve <math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_1(t) = x_2(t)</annotation></semantics></math>. Then test whether <math class="ccl-m"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_1(t) = y_2(t)</annotation></semantics></math> for this same <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Joining the points by their <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>.</b> The order of <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> counts, not the order from left to right.</li>
+<li><b>Forgetting the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limits</a>.</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = \sin t</annotation></semantics></math> can never leave the interval from <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> to 1.</li>
+<li><b>Half a square.</b> If <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mi>x</mi><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">t = \frac{x}{3}</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>9</mn></mfrac></mrow><annotation encoding="application/x-tex">t^2 = \frac{x^2}{9}</annotation></semantics></math>, not <math class="ccl-m"><semantics><mrow><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{x^2}{3}</annotation></semantics></math>.</li>
+<li><b>The wrong direction.</b> Test <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> and one more value before you draw an arrow.</li>
+<li><b>Degrees.</b> The rolled arc is <math class="ccl-m"><semantics><mrow><mi>r</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">rt</annotation></semantics></math> only if <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> is in radians.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:parametric-curves">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="using-taylor-series.html"><span>&larr; Previous topic</span><b>Using Taylor series</b></a><a class="tb-chapter-link next" href="parametric-calculus.html"><span>Next topic &rarr;</span><b>Slopes and areas of parametric curves</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/parametric-curves.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:parametric-curves">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

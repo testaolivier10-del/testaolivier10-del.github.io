@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 9 summary sheet — Calculus Chapter Sheet | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of optimization, newton's method and antiderivatives: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/chapter-sheets/optimization-newton.html">
+<meta property="og:title" content="Chapter 9 summary sheet — Calculus Chapter Sheet | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of optimization, newton's method and antiderivatives: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/chapter-sheets/optimization-newton.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/chapter-sheets/optimization-newton.html#sheet",
+      "name": "Optimization, Newton's method and antiderivatives summary sheet",
+      "url": "https://levlprep.com/collegecalculus/chapter-sheets/optimization-newton.html",
+      "description": "A one-page printable summary of optimization, newton's method and antiderivatives: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Optimization, Newton's method and antiderivatives",
+          "item": "https://levlprep.com/collegecalculus/chapters/optimization-newton.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/collegecalculus/chapter-sheets/optimization-newton.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ccl" data-unit="optimization-newton">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell ccl-sheet">
+  <nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/optimization-newton.html">Optimization, Newton's method and antiderivatives</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="ccl-sheet-head">
+    <p class="eyebrow">Chapter 9</p>
+    <h1>Optimization, Newton's method and antiderivatives: the one-page sheet</h1>
+    <div class="ccl-share ccl-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="ccl-share-btn" data-copy="https://levlprep.com/collegecalculus/chapter-sheets/optimization-newton.html">Copy link</button><button type="button" class="ccl-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="ccl-sheet-grid"><section class="ccl-sheet-topic" aria-labelledby="s-optimization-geometry"><h2 id="s-optimization-geometry"><span>9.1</span> Optimization problems</h2>
+      <p>An optimization problem has an objective and a constraint. Use the constraint to write the objective with one variable, note the interval, and find where the derivative is 0. Then show that you have the absolute maximum or minimum, and answer in words with units.</p>
+      <ul><li>Say in words what is to be made largest or smallest.</li><li>The constraint removes one variable. The objective gets the derivative.</li><li>The story sets the interval: lengths are not negative, and things have to fit.</li><li>Finish with a reason and with an answer to the question that was asked.</li></ul>
+      <p class="ccl-sheet-chain">you see what can vary <span aria-hidden="true">&rarr;</span> that is the objective <span aria-hidden="true">&rarr;</span> one variable is left <span aria-hidden="true">&rarr;</span> the best choice, with a reason</p>
+      <dl class="ccl-sheet-terms"><div><dt>optimization problem</dt><dd>A question that asks for the largest or smallest possible value of a quantity, under given conditions.</dd></div><div><dt>objective function</dt><dd>The quantity you want to push up or down as far as it will go. With the help of the constraint you write it in terms of a single variable.</dd></div><div><dt>constraint of an optimization problem</dt><dd>A condition that links the variables of a problem, such as a fixed area. It is used to remove a variable from the objective function.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-optimization-business-science"><h2 id="s-optimization-business-science"><span>9.2</span> Optimization in business and science</h2>
+      <p>Business and science problems use the same five moves. The objective is a profit, a cost, a rate or an amount of fuel. Profit peaks where marginal revenue equals marginal cost. Costs that pull in opposite directions balance at the lowest point of their sum. Then check the range and answer with units.</p>
+      <ul><li>Revenue is price times quantity. Profit is revenue minus cost.</li><li>Inside the range, the best quantity has equal marginal revenue and marginal cost.</li><li>A sum of a falling and a rising term has its lowest point where the two pulls balance.</li><li>Check the range: seats, storage or speed limits can move the answer to an end.</li></ul>
+      <p class="ccl-sheet-chain">sells more units <span aria-hidden="true">&rarr;</span> raise both revenue and cost <span aria-hidden="true">&rarr;</span> the profit grows <span aria-hidden="true">&rarr;</span> the profit is at its peak</p>
+      <dl class="ccl-sheet-terms"><div><dt>demand function</dt><dd>The price p(q) at which exactly q units can be sold. It usually falls as q grows.</dd></div><div><dt>profit function</dt><dd>Revenue minus cost, written as a function of the number of units: P(q) = R(q) − C(q).</dd></div><div><dt>marginal profit rule</dt><dd>Where profit is largest inside the possible range, marginal revenue equals marginal cost.</dd></div><div><dt>order size model</dt><dd>A model for how much to order at a time: large orders mean high storage cost, small orders mean many deliveries. The total cost is least in between.</dd></div><div><dt>trade-off model</dt><dd>A function that is the sum of one term that falls and one term that rises. Its lowest point balances the two.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-newtons-method"><h2 id="s-newtons-method"><span>9.3</span> Newton's method</h2>
+      <p>Replace the curve by its tangent line and see where the line meets the axis. That is the next guess. With a good start a few steps give many decimals. Watch out for slopes near 0 and for starts far from the root, and check the result in the original equation.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">x_{n+1}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">= x_n - \frac{f(x_n)}{f'(x_n)}</annotation></semantics></math>: height divided by slope is how far to step.</li><li>Write the equation as <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) = 0</annotation></semantics></math> first.</li><li>Choose the start from a sketch or a change of sign, away from places with slope 0.</li><li>Keep all decimals while you work and round at the end.</li></ul>
+      <p class="ccl-sheet-chain">the line has a root near the root of the curve <span aria-hidden="true">&rarr;</span> is easy to compute <span aria-hidden="true">&rarr;</span> it is usually much closer <span aria-hidden="true">&rarr;</span> the number of correct decimals about doubles each time</p>
+      <dl class="ccl-sheet-terms"><div><dt>Newton's method</dt><dd>A way to find a root of f with great accuracy: follow the tangent line down to the axis, take the point where it lands as the next guess, and repeat.</dd></div><div><dt>iterate</dt><dd>One of the guesses that a repeated calculation produces. Each iterate is computed from the one before.</dd></div><div><dt>starting guess</dt><dd>The first number that you put into the method. A sketch or a change of sign helps you to choose it close to the root.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-antiderivatives"><h2 id="s-antiderivatives"><span>9.4</span> Antiderivatives</h2>
+      <p>An antiderivative of f is a function whose derivative is f. All antiderivatives on an interval differ by a constant, so we write F(x) + C and call it the indefinite integral. Read each derivative rule backward, rewrite products and quotients first, and check by differentiating.</p>
+      <ul><li>Guess a function, differentiate it, and repair the constant factor.</li><li>Powers: add 1 to the exponent, divide by the new exponent. For <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> use <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\ln|x|</annotation></semantics></math>.</li><li>Take sums and constant factors apart. Products and quotients have to be rewritten first.</li><li>Write <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math> for the whole family, and check by differentiating.</li></ul>
+      <p class="ccl-sheet-chain">you know the slope of F at each input <span aria-hidden="true">&rarr;</span> but not the height <span aria-hidden="true">&rarr;</span> F(x) + C <span aria-hidden="true">&rarr;</span> picks one member of the family</p>
+      <dl class="ccl-sheet-terms"><div><dt>antiderivative</dt><dd>A function F is an antiderivative of f on an interval if the derivative of F is f there.</dd></div><div><dt>constant of integration</dt><dd>The constant C that is added to one antiderivative to describe all of them. The result F(x) + C is called the general antiderivative.</dd></div><div><dt>indefinite integral</dt><dd>The symbol for the general antiderivative of a function: the integral sign, the function, and dx.</dd></div><div><dt>integrand</dt><dd>The function between the integral sign and dx, the one whose antiderivative you want.</dd></div><div><dt>reverse power rule</dt><dd>To find an antiderivative of a power of x, add 1 to the exponent and divide by the new exponent. It works for every exponent except −1.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-initial-value-motion"><h2 id="s-initial-value-motion"><span>9.5</span> Initial value problems and motion</h2>
+      <p>An initial value problem gives a derivative and one value. Find the antiderivative with its constant, put in the value, and solve for the constant. For motion do this twice, from acceleration to velocity and from velocity to position. The known values are the start velocity and the start position.</p>
+      <ul><li>First find the general antiderivative, then use the known value to find the constant.</li><li>Each step back needs one known value. From acceleration to position you need two.</li><li>Choose a positive direction and keep it. With up as positive, gravity is −9.8 m/s².</li><li>The highest point is where <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v = 0</annotation></semantics></math>. The ground is where <math class="ccl-m"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s = 0</annotation></semantics></math>.</li></ul>
+      <p class="ccl-sheet-chain">an antiderivative gives the velocity, up to a constant <span aria-hidden="true">&rarr;</span> the first constant is fixed <span aria-hidden="true">&rarr;</span> gives the position, up to a constant <span aria-hidden="true">&rarr;</span> everything is fixed</p>
+      <dl class="ccl-sheet-terms"><div><dt>initial value problem</dt><dd>A derivative together with a known value of the function. You find the function that fits both.</dd></div><div><dt>initial condition</dt><dd>The known value of a function at one input, such as y(0) = 5. It fixes the constant of integration.</dd></div><div><dt>motion with constant acceleration</dt><dd>Motion with the same acceleration a all the time. Then v = v(0) + at and s = s(0) + v(0)t + at²/2.</dd></div><div><dt>free fall</dt><dd>Motion under gravity alone, without air resistance. Near the ground the acceleration is about 9.8 m/s² downward, or 32 ft/s².</dd></div></dl>
+    </section></div>
+</main>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="sheet:optimization-newton">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

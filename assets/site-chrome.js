@@ -154,6 +154,11 @@
     { key: 'humanphysiology', short: 'Physiology', dir: 'humanphysiology' },
     { key: 'ecology', short: 'Ecology', dir: 'ecology' },
     { key: 'immunology', short: 'Immunology', dir: 'immunology' },
+    { key: 'collegecalculus', short: 'Calculus', dir: 'collegecalculus' },
+    { key: 'intropsychology', short: 'Intro Psych', dir: 'intropsychology' },
+    { key: 'sociology', short: 'Sociology', dir: 'sociology' },
+    { key: 'developmentalpsychology', short: 'Dev Psych', dir: 'developmentalpsychology' },
+    { key: 'nutrition', short: 'Nutrition', dir: 'nutrition' },
   ];
   // courses:end
   var COURSE_SHORT = {};

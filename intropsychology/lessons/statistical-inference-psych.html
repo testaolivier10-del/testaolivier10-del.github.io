@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Significance and… size — Introductory Psychology | LevlPrep</title>
+<meta name="description" content="Inferential statistics ask whether a result could be luck. The p value says how often luck alone would give a result at least this large.">
+<link rel="canonical" href="https://levlprep.com/intropsychology/lessons/statistical-inference-psych.html">
+<meta property="og:title" content="Significance and… size — Introductory Psychology | LevlPrep">
+<meta property="og:description" content="Inferential statistics ask whether a result could be luck. The p value says how often luck alone would give a result at least this large.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/intropsychology/lessons/statistical-inference-psych.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/intropsychology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ips.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/intropsychology/lessons/statistical-inference-psych.html#lesson",
+      "name": "Significance and effect size",
+      "url": "https://levlprep.com/intropsychology/lessons/statistical-inference-psych.html",
+      "description": "Inferential statistics ask whether a result could be luck. The p value says how often luck alone would give a result at least this large.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "inferential statistics"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "null hypothesis"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "p value"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "statistical significance"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "effect size"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "confidence interval"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "false positive"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "false negative"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "statistical power"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/intropsychology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Introductory Psychology",
+          "item": "https://levlprep.com/intropsychology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Research methods",
+          "item": "https://levlprep.com/intropsychology/chapters/research-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Significance and effect size",
+          "item": "https://levlprep.com/intropsychology/lessons/statistical-inference-psych.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ips" data-topic="statistical-inference-psych" data-unit="research-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="intropsychology">
+<section class="band short r3-lband" aria-label="Introductory Psychology: Learn"><div class="hwrap"><div>
+<nav class="ips-crumb ips-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Introductory Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/research-methods.html">Research methods</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Significance and effect size</span></nav>
+<p class="issue">Introductory Psychology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/intropsychology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="intropsychology">
+<button type="button" class="tb-toc-btn" aria-controls="ips-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail ips-nav-ref" id="ips-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="ips-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 130 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychology-science"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Psychology as a science</span><span class="tb-toc-count" data-toc-ch="psychology-science">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#research-methods"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Research methods</span><span class="tb-toc-count" data-toc-ch="research-methods">0/10</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/scientific-method-psych.html" data-toc-t="scientific-method-psych"><span class="tb-toc-tick"></span>Theories, hypotheses and operational definitions</a><a class="tb-toc-topic" href="../lessons/descriptive-research.html" data-toc-t="descriptive-research"><span class="tb-toc-tick"></span>Case studies, surveys and observation</a><a class="tb-toc-topic" href="../lessons/sampling-people.html" data-toc-t="sampling-people"><span class="tb-toc-tick"></span>Samples and populations</a><a class="tb-toc-topic" href="../lessons/correlational-research.html" data-toc-t="correlational-research"><span class="tb-toc-tick"></span>Correlation</a><a class="tb-toc-topic" href="../lessons/experimental-design.html" data-toc-t="experimental-design"><span class="tb-toc-tick"></span>Experiments</a><a class="tb-toc-topic" href="../lessons/confounds-bias.html" data-toc-t="confounds-bias"><span class="tb-toc-tick"></span>Confounds, placebos and bias</a><a class="tb-toc-topic" href="../lessons/describing-data-psych.html" data-toc-t="describing-data-psych"><span class="tb-toc-tick"></span>Describing data</a><a class="tb-toc-topic on" href="../lessons/statistical-inference-psych.html" data-toc-t="statistical-inference-psych" aria-current="page"><span class="tb-toc-tick"></span>Significance and effect size</a><a class="tb-toc-topic" href="../lessons/replication-open-science.html" data-toc-t="replication-open-science"><span class="tb-toc-tick"></span>Reliability, validity and replication</a><a class="tb-toc-topic" href="../lessons/research-ethics.html" data-toc-t="research-ethics"><span class="tb-toc-tick"></span>Research ethics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#brain-behavior"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Brain and behavior</span><span class="tb-toc-count" data-toc-ch="brain-behavior">0/12</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sensation-perception"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Sensation and perception</span><span class="tb-toc-count" data-toc-ch="sensation-perception">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#consciousness"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Consciousness</span><span class="tb-toc-count" data-toc-ch="consciousness">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#learning"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Learning</span><span class="tb-toc-count" data-toc-ch="learning">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#memory"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Memory</span><span class="tb-toc-count" data-toc-ch="memory">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#thinking-language"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Thinking, language and intelligence</span><span class="tb-toc-count" data-toc-ch="thinking-language">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#development"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Development across life</span><span class="tb-toc-count" data-toc-ch="development">0/9</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#motivation-emotion"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Motivation and emotion</span><span class="tb-toc-count" data-toc-ch="motivation-emotion">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#stress-health"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Stress, health and work</span><span class="tb-toc-count" data-toc-ch="stress-health">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#personality"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Personality</span><span class="tb-toc-count" data-toc-ch="personality">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-psychology"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Social psychology</span><span class="tb-toc-count" data-toc-ch="social-psychology">0/10</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#psychological-disorders"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Psychological disorders</span><span class="tb-toc-count" data-toc-ch="psychological-disorders">0/11</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#treatment"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Treatment</span><span class="tb-toc-count" data-toc-ch="treatment">0/8</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="ips-ls cx-ls ips-stepped" data-course="intropsychology" data-next-title="Reliability, validity and replication" data-next-unit="research-methods" data-next-free="1">
+  <main id="main" class="ips-ls-main ips-lesson ls-main">
+  <header class="ips-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.8</div>
+    <h1>Significance and effect size</h1>
+    <p class="lede">Inferential statistics ask whether a result could be luck.</p>
+    <p class="ips-tags ips-nav-ref"><span class="ips-tag">Explain a concept</span><span class="ips-tag">Apply a concept to a situation</span><span class="ips-tag">Interpret data</span><span class="ips-tag">Tell a claim from the evidence</span></p>
+  </header>
+  <aside class="ips-ls-rail ips-nav-ref" aria-label="Lesson parts">
+    <p class="ips-ls-k cx-ls-k">Chapter 2 · Research methods</p>
+    <p class="ips-ls-links"><a href="../chapters/research-methods.html">&larr; Back to the chapter</a><a href="../notes/statistical-inference-psych.html">Read the notes</a></p>
+    <div class="ips-ls-prog cx-ls-prog"><div class="ips-ls-track"><div class="ips-ls-fill"></div></div><span class="ips-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="ips-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="ips-ls-card">
+  <section class="ips-part ips-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="ips-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="ips-step-body ips-hook">Flip a coin ten times and get seven heads. Is the coin crooked, or was it luck? Each time a study finds a difference, researchers face the same question. Happily, luck is predictable.</div>
+  </section>
+  <section class="ips-part ips-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="ips-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Earlier topics"><ul class="ips-links"><li><a href="../notes/scientific-method-psych.html">Theories, hypotheses and operational definitions</a></li><li><a href="../notes/sampling-people.html">Samples and populations</a></li><li><a href="../notes/describing-data-psych.html">Describing data</a></li></ul></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="ips-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="ips-step-body"><div class="ips-qs" data-set="prereq"><div class="ips-q" data-qid="statistical-inference-psych-pre-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> Two groups have means of 14 and 18, and the standard deviation is 8. How far apart are they in standard deviations?</p><ol class="ips-opts"><li>0.5</li><li>4</li><li>2</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>(18 − 14) ÷ 8 = 0.5. That is an effect size, and it works just like a z score.</p><ul><li><b>Correct:</b> 0.5: </li><li>4: </li><li>2: </li></ul></details></div><div class="ips-q" data-qid="statistical-inference-psych-pre-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> Groups formed by random assignment differ a little even before the treatment. Why?</p><ol class="ips-opts"><li>Chance never makes them exactly alike</li><li>The experimenter chose badly</li><li>The control group knows what is coming</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>So a small difference at the end might be luck too. This topic shows how to judge it.</p><ul><li><b>Correct:</b> Chance never makes them exactly alike: </li><li>The experimenter chose badly: </li><li>The control group knows what is coming: </li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="figure" aria-labelledby="h-figure">
+    <p class="ips-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="ips-step-body"><figure class="ips-figure ips-lesson-fig"><div class="ips-figimg" data-fig="inference-shuffle-luck"><img src="../figures/inference-shuffle-luck.svg" alt="A histogram of 1,000 differences made by dealing 40 waiting times into two groups by chance. It is centered on 0 and most differences lie within 3 minutes. The study’s own difference of 5.0 minutes lies in the far right tail. Only 12 of the 1,000 deals were that far from 0 in either direction." width="640" height="458" loading="lazy" decoding="async"></div><figcaption>Deal the same 40 numbers again and again, and you see what luck can do. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="ips-part ips-step" id="chain" aria-labelledby="h-chain">
+    <p class="ips-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="ips-step-body"><ol class="ips-chain"><li><span class="ips-cause">A study finds a difference between groups</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">it might be real, or it might be luck</span></li><li><span class="ips-cause">Assume for a moment that there is no effect</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">you can work out how large luck’s differences usually are</span></li><li><span class="ips-cause">The study’s difference is larger than luck usually gives</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">the <span class="gl" tabindex="0" data-c="p-value">p value</span> is small, and the result is <span class="gl" tabindex="0" data-c="statistical-significance">statistically significant</span></span></li><li><span class="ips-cause">The <span class="gl" tabindex="0" data-c="effect-size">effect size</span> is worked out as well</span><span class="ips-arrow" aria-hidden="true">→</span><span class="ips-effect">you know whether the difference is large enough to matter</span></li></ol></div>
+  </section>
+  <section class="ips-part ips-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="ips-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="ips-step-body"><ul class="ips-ideas"><li><i>p</i> <b>value</b>: if there were no effect, how often would luck give a result this large?</li><li><b>Statistically significant</b> (usually <i>p</i> &lt; 0.05) does not mean large or important.</li><li><b>Effect size</b> tells how large. <b><span class="gl" tabindex="0" data-c="confidence-interval">Confidence interval</span></b>: which values fit the data.</li><li><b><span class="gl" tabindex="0" data-c="false-positive">False positive</span></b>: an effect that is not there. <b><span class="gl" tabindex="0" data-c="false-negative">False negative</span></b>: a real one that was missed.</li></ul></div>
+  </section>
+  <section class="ips-part ips-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="ips-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="ips-step-body ips-misconception"><p class="ips-wrong"><b>The wrong idea:</b> p = 0.03 means that there is a 3% chance that the result is wrong.</p><p class="ips-right"><b>What actually happens:</b> It means that <i>if</i> there were no effect, results this large would come up 3% of the time. How likely the idea is to be true depends on more than that.</p></div>
+  </section>
+  <section class="ips-part ips-step" id="check" aria-labelledby="h-check">
+    <p class="ips-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="ips-step-body"><p class="ips-hint">Anything you miss goes into your review queue.</p><div class="ips-qs" data-set="check"><div class="ips-set"><section class="ips-stim" data-stim="statistical-inference-psych-s1" aria-labelledby="stim-statistical-inference-psych-s1"><p class="ips-stim-k">Data</p><h3 id="stim-statistical-inference-psych-s1">Hold the line</h3><div class="ips-stim-text">Forty callers are put on hold. By chance, 20 are told how long the wait will be and 20 are not. The informed callers stay on the line 5.0 minutes longer on average. To see what luck can do, a computer mixes the 40 times and deals them into two groups of 20, over and over, 1,000 times.</div><div class="table-wrap" tabindex="0" role="region" aria-label="What luck alone gives, in either direction (invented data for practice)"><table class="ips-data"><caption>What luck alone gives, in either direction (invented data for practice)</caption><thead><tr><th scope="col">Difference between the two dealt groups</th><th scope="col">How many of the 1,000 deals</th></tr></thead><tbody><tr><th scope="row">2 minutes or more</th><td>321</td></tr><tr><th scope="row">3 minutes or more</th><td>130</td></tr><tr><th scope="row">4 minutes or more</th><td>42</td></tr><tr><th scope="row">5 minutes or more</th><td>12</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-statistical-inference-psych-1"><p class="ips-q-stem"><span class="ips-q-n">1.</span> In what fraction of the deals was the difference 5 minutes or more? Give a decimal.</p><p class="ips-small">Type a number.</p><details class="ips-q-key"><summary>Show the answer</summary><p>12 ÷ 1,000 = 0.012. This is an estimate of the <i>p</i> value.</p><ul><li>Answer: 0.012</li></ul></details></div><div class="ips-q" data-qid="ips-statistical-inference-psych-2"><p class="ips-q-stem"><span class="ips-q-n">2.</span> What does that number mean?</p><ol class="ips-opts"><li>The chance that telling callers the wait has no effect is 1.2%</li><li>Telling callers the wait works for 98.8% of them</li><li>If the message had no effect, luck would give a gap this large about 1% of the time</li><li>The callers stayed 1.2% longer when they were told</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A <i>p</i> value is always "if there were no effect, how often...?"</p><ul><li>The chance that telling callers the wait has no effect is 1.2%: This turns it around. The dealing <i>assumed</i> no effect, so it cannot give the chance of it.</li><li>Telling callers the wait works for 98.8% of them: It says nothing about how many callers were affected.</li><li><b>Correct:</b> If the message had no effect, luck would give a gap this large about 1% of the time: Right: the computer’s deals show a world in which only luck is at work.</li><li>The callers stayed 1.2% longer when they were told: They stayed 5.0 minutes longer. The number is about luck, not about time.</li></ul></details></div><div class="ips-q" data-qid="ips-statistical-inference-psych-3"><p class="ips-q-stem"><span class="ips-q-n">3.</span> With the usual cutoff of 0.05, what should the researchers report?</p><ol class="ips-opts"><li>A statistically significant difference</li><li>A difference that is not statistically significant</li><li>Proof that the message works</li><li>That the null hypothesis is true</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>"Significant" is short for "luck alone would rarely do this".</p><ul><li><b>Correct:</b> A statistically significant difference: Right: 0.012 is below 0.05.</li><li>A difference that is not statistically significant: That would need a <i>p</i> value of 0.05 or more.</li><li>Proof that the message works: Luck is unlikely, not impossible. One study is not proof.</li><li>That the null hypothesis is true: The result speaks against it.</li></ul></details></div></div><div class="ips-set"><section class="ips-stim" data-stim="statistical-inference-psych-s2" aria-labelledby="stim-statistical-inference-psych-s2"><p class="ips-stim-k">Data</p><h3 id="stim-statistical-inference-psych-s2">Three trials of a memory course</h3><div class="ips-stim-text">Three studies test the same kind of course. Each compares a course group with a control group. The number of words recalled has a standard deviation of 5.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Three studies (invented data for practice)"><table class="ips-data"><caption>Three studies (invented data for practice)</caption><thead><tr><th scope="col">Study</th><th scope="col">People in all</th><th scope="col">Course group ahead by</th><th scope="col"><i>p</i> value</th></tr></thead><tbody><tr><th scope="row">1</th><td>50</td><td>2.5 words</td><td>0.08</td></tr><tr><th scope="row">2</th><td>200</td><td>2.5 words</td><td>below 0.001</td></tr><tr><th scope="row">3</th><td>12,000</td><td>0.2 words</td><td>0.03</td></tr></tbody></table></div><p class="ips-small ips-stim-src">Data made up for practice.</p></section><div class="ips-q" data-qid="ips-statistical-inference-psych-6"><p class="ips-q-stem"><span class="ips-q-n">4.</span> Studies 1 and 2 found the same difference. Why is only study 2 statistically significant?</p><ol class="ips-opts"><li>Its course was twice as good</li><li>Its people had better memories to start with</li><li>Its standard deviation was much smaller</li><li>Its larger groups leave less room for luck</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>The same effect gives a smaller <i>p</i> value in a larger study.</p><ul><li>Its course was twice as good: The gain was 2.5 words in both.</li><li>Its people had better memories to start with: The table gives no sign of that, and chance formed the groups.</li><li>Its standard deviation was much smaller: It was 5 in all three studies.</li><li><b>Correct:</b> Its larger groups leave less room for luck: Right: with 200 people, a gap of 2.5 words is hard to get by luck.</li></ul></details></div><div class="ips-q" data-qid="ips-statistical-inference-psych-7"><p class="ips-q-stem"><span class="ips-q-n">5.</span> A company wants to advertise with study 3: "Significant improvement in memory!" What is the most honest comment?</p><ol class="ips-opts"><li>It is false, since the <i>p</i> value is above 0.01</li><li>It is real but tiny: a fifth of a word</li><li>It is the best evidence, since the study is the largest</li><li>It shows that the course works for each of the 12,000 people</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>Ask two questions: Is it luck? And is it big enough to care about?</p><ul><li>It is false, since the <i>p</i> value is above 0.01: The usual cutoff is 0.05, so the word is used correctly.</li><li><b>Correct:</b> It is real but tiny: a fifth of a word: Right: statistically significant, and of no practical use.</li><li>It is the best evidence, since the study is the largest: The size of the study makes the estimate exact. What it shows exactly is a very small effect.</li><li>It shows that the course works for each of the 12,000 people: An average difference says nothing about each person.</li></ul></details></div></div><div class="ips-q" data-qid="ips-statistical-inference-psych-11"><p class="ips-q-stem"><span class="ips-q-n">6.</span> What does the null hypothesis say?</p><ol class="ips-opts"><li>That there is no real effect</li><li>That the study has been done badly</li><li>That the effect is large</li><li>That the sample is random</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>"Null" means nothing. Researchers ask whether the data fit badly with "nothing".</p><ul><li><b>Correct:</b> That there is no real effect: Right: any difference in the sample is put down to luck.</li><li>That the study has been done badly: It is an assumption about the world, not about quality.</li><li>That the effect is large: It says the opposite: zero.</li><li>That the sample is random: That is a matter of method.</li></ul></details></div><div class="ips-q" data-qid="ips-statistical-inference-psych-12"><p class="ips-q-stem"><span class="ips-q-n">7.</span> Two reading programs differ by 6 points on a test. The 95% confidence interval for the difference runs from 1 to 11 points. What does this tell you?</p><ol class="ips-opts"><li>That 95% of children gained between 1 and 11 points</li><li>That the difference may well be zero</li><li>That the true difference is 6 points</li><li>That average differences from 1 to 11 points fit the data</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>An interval gives the size and the uncertainty at once.</p><ul><li>That 95% of children gained between 1 and 11 points: The interval is about the average difference, not about each child.</li><li>That the difference may well be zero: Zero lies outside the interval.</li><li>That the true difference is 6 points: Six is the best estimate. The true value may be higher or lower.</li><li><b>Correct:</b> That average differences from 1 to 11 points fit the data: Right: 6 is the best guess, and the interval shows how sure we are.</li></ul></details></div><div class="ips-q" data-qid="ips-statistical-inference-psych-15"><p class="ips-q-stem"><span class="ips-q-n">8.</span> Two studies of the same training find the same average gain of 4 points. The 95% confidence interval is 3 to 5 in study A and −6 to 14 in study B. Which statement is right?</p><ol class="ips-opts"><li>Study B shows a larger gain, since its interval reaches 14</li><li>Study A is more precise, and only A rules out zero</li><li>Both studies show that the training works</li><li>Study B shows that the training is useless</li></ol><details class="ips-q-key"><summary>Show the answer</summary><p>A wide interval usually means few people or a noisy measure.</p><ul><li>Study B shows a larger gain, since its interval reaches 14: The best guess is 4 points in both. The width shows uncertainty.</li><li><b>Correct:</b> Study A is more precise, and only A rules out zero: Right: 3 to 5 is narrow and does not include 0.</li><li>Both studies show that the training works: Study B’s interval includes 0 and even a loss of 6 points.</li><li>Study B shows that the training is useless: Its interval fits a loss, no change and a large gain. It leaves the question open.</li></ul></details></div></div></div>
+  </section>
+  <section class="ips-part ips-step" id="summary" aria-labelledby="h-summary">
+    <p class="ips-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="ips-step-body"><span class="gl" tabindex="0" data-c="inferential-statistics">Inferential statistics</span> ask whether a result could be luck. The p value says how often luck alone would give a result at least this large. Below 0.05 it is usually called statistically significant. That says nothing about size, so look at the effect size and the confidence interval too. Errors go both ways: false alarms and missed effects.</div>
+  </section>
+  <section class="ips-part ips-step" id="next" aria-labelledby="h-next">
+    <p class="ips-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="ips-step-body"><nav class="ips-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="replication-open-science.html">Reliability, validity and replication &rarr;</a></p></nav></div>
+  </section>
+  <section class="ips-part ips-step" id="connections" aria-labelledby="h-connections">
+    <p class="ips-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="ips-step-body"><ul class="ips-links ips-nav-ref"><li><a href="../notes/sampling-people.html">Back: Samples and populations (2.3)</a></li><li><a href="../notes/describing-data-psych.html">Back: Describing data (2.7)</a></li><li><a href="replication-open-science.html">Next: Reliability, validity and replication (2.9)</a></li></ul></div>
+  </section>
+    <div class="ips-ls-actions ips-nav-ref"><button type="button" class="ips-ls-back">&larr; Previous</button><button type="button" class="ips-ls-go">Continue &rarr;</button><a class="ips-ls-go" hidden href="replication-open-science.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.ips-ls'),p=s&&s.querySelectorAll('.ips-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.ips-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('intropsychology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="ips-foot xshell">
+  <p class="ips-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ips-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="lesson:statistical-inference-psych">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="ips-page-data">{"topic":"statistical-inference-psych","unit":"research-methods","free":true,"prereq":[{"id":"statistical-inference-psych-pre-1","type":"single","unit":"research-methods","topic":"statistical-inference-psych","q":"Two groups have means of 14 and 18, and the standard deviation is 8. How far apart are they in standard deviations?","options":["0.5","4","2"],"correct":0,"why":{"correct":"(18 − 14) ÷ 8 = 0.5. That is an effect size, and it works just like a z score.","options":["","",""]},"reviewHref":"../notes/describing-data-psych.html","reviewTitle":"Describing data"},{"id":"statistical-inference-psych-pre-2","type":"single","unit":"research-methods","topic":"statistical-inference-psych","q":"Groups formed by random assignment differ a little even before the treatment. Why?","options":["Chance never makes them exactly alike","The experimenter chose badly","The control group knows what is coming"],"correct":0,"why":{"correct":"So a small difference at the end might be luck too. This topic shows how to judge it.","options":["","",""]},"reviewHref":"../notes/experimental-design.html","reviewTitle":"Experiments"}],"check":[{"id":"ips-statistical-inference-psych-1","type":"numeric","unit":"research-methods","topic":"statistical-inference-psych","practice":"4","level":"apply","diff":1,"stimulus":"statistical-inference-psych-s1","q":"In what fraction of the deals was the difference 5 minutes or more? Give a decimal.","numeric":{"from":{"fn":"div","args":[12,1000]},"prob":false,"tol":0.0006,"mistakes":[{"from":{"fn":"div","args":[42,1000]},"why":"That is for 4 minutes or more. The study found 5.0.","value":0.042},{"value":12,"why":"That is the count. Divide it by 1,000."}],"answer":0.012},"why":{"correct":"12 ÷ 1,000 = 0.012. This is an estimate of the \u003ci>p\u003c/i> value."}},{"id":"ips-statistical-inference-psych-2","type":"single","unit":"research-methods","topic":"statistical-inference-psych","practice":"6","level":"apply","diff":2,"stimulus":"statistical-inference-psych-s1","q":"What does that number mean?","options":["The chance that telling callers the wait has no effect is 1.2%","Telling callers the wait works for 98.8% of them","If the message had no effect, luck would give a gap this large about 1% of the time","The callers stayed 1.2% longer when they were told"],"correct":2,"why":{"correct":"A \u003ci>p\u003c/i> value is always \"if there were no effect, how often...?\"","options":["This turns it around. The dealing \u003ci>assumed\u003c/i> no effect, so it cannot give the chance of it.","It says nothing about how many callers were affected.","Right: the computer’s deals show a world in which only luck is at work.","They stayed 5.0 minutes longer. The number is about luck, not about time."]}},{"id":"ips-statistical-inference-psych-3","type":"single","unit":"research-methods","topic":"statistical-inference-psych","practice":"6","level":"apply","diff":1,"stimulus":"statistical-inference-psych-s1","q":"With the usual cutoff of 0.05, what should the researchers report?","options":["A statistically significant difference","A difference that is not statistically significant","Proof that the message works","That the null hypothesis is true"],"correct":0,"why":{"correct":"\"Significant\" is short for \"luck alone would rarely do this\".","options":["Right: 0.012 is below 0.05.","That would need a \u003ci>p\u003c/i> value of 0.05 or more.","Luck is unlikely, not impossible. One study is not proof.","The result speaks against it."]}},{"id":"ips-statistical-inference-psych-6","type":"single","unit":"research-methods","topic":"statistical-inference-psych","practice":"6","level":"analyze","diff":2,"stimulus":"statistical-inference-psych-s2","q":"Studies 1 and 2 found the same difference. Why is only study 2 statistically significant?","options":["Its course was twice as good","Its people had better memories to start with","Its standard deviation was much smaller","Its larger groups leave less room for luck"],"correct":3,"why":{"correct":"The same effect gives a smaller \u003ci>p\u003c/i> value in a larger study.","options":["The gain was 2.5 words in both.","The table gives no sign of that, and chance formed the groups.","It was 5 in all three studies.","Right: with 200 people, a gap of 2.5 words is hard to get by luck."]}},{"id":"ips-statistical-inference-psych-7","type":"single","unit":"research-methods","topic":"statistical-inference-psych","practice":"6","level":"analyze","diff":3,"stimulus":"statistical-inference-psych-s2","q":"A company wants to advertise with study 3: \"Significant improvement in memory!\" What is the most honest comment?","options":["It is false, since the \u003ci>p\u003c/i> value is above 0.01","It is real but tiny: a fifth of a word","It is the best evidence, since the study is the largest","It shows that the course works for each of the 12,000 people"],"correct":1,"why":{"correct":"Ask two questions: Is it luck? And is it big enough to care about?","options":["The usual cutoff is 0.05, so the word is used correctly.","Right: statistically significant, and of no practical use.","The size of the study makes the estimate exact. What it shows exactly is a very small effect.","An average difference says nothing about each person."]}},{"id":"ips-statistical-inference-psych-11","type":"single","unit":"research-methods","topic":"statistical-inference-psych","practice":"1","level":"recall","diff":1,"q":"What does the null hypothesis say?","options":["That there is no real effect","That the study has been done badly","That the effect is large","That the sample is random"],"correct":0,"why":{"correct":"\"Null\" means nothing. Researchers ask whether the data fit badly with \"nothing\".","options":["Right: any difference in the sample is put down to luck.","It is an assumption about the world, not about quality.","It says the opposite: zero.","That is a matter of method."]}},{"id":"ips-statistical-inference-psych-12","type":"single","unit":"research-methods","topic":"statistical-inference-psych","practice":"2","level":"apply","diff":2,"q":"Two reading programs differ by 6 points on a test. The 95% confidence interval for the difference runs from 1 to 11 points. What does this tell you?","options":["That 95% of children gained between 1 and 11 points","That the difference may well be zero","That the true difference is 6 points","That average differences from 1 to 11 points fit the data"],"correct":3,"why":{"correct":"An interval gives the size and the uncertainty at once.","options":["The interval is about the average difference, not about each child.","Zero lies outside the interval.","Six is the best estimate. The true value may be higher or lower.","Right: 6 is the best guess, and the interval shows how sure we are."]}},{"id":"ips-statistical-inference-psych-15","type":"single","unit":"research-methods","topic":"statistical-inference-psych","practice":"4","level":"analyze","diff":2,"q":"Two studies of the same training find the same average gain of 4 points. The 95% confidence interval is 3 to 5 in study A and −6 to 14 in study B. Which statement is right?","options":["Study B shows a larger gain, since its interval reaches 14","Study A is more precise, and only A rules out zero","Both studies show that the training works","Study B shows that the training is useless"],"correct":1,"why":{"correct":"A wide interval usually means few people or a noisy measure.","options":["The best guess is 4 points in both. The width shows uncertainty.","Right: 3 to 5 is narrow and does not include 0.","Study B’s interval includes 0 and even a loss of 6 points.","Its interval fits a loss, no change and a large gain. It leaves the question open."]}}],"stimuli":{"statistical-inference-psych-s1":{"kind":"quantitative","title":"Hold the line","html":"\u003cdiv class=\"ips-stim-text\">Forty callers are put on hold. By chance, 20 are told how long the wait will be and 20 are not. The informed callers stay on the line 5.0 minutes longer on average. To see what luck can do, a computer mixes the 40 times and deals them into two groups of 20, over and over, 1,000 times.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"What luck alone gives, in either direction (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>What luck alone gives, in either direction (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Difference between the two dealt groups\u003c/th>\u003cth scope=\"col\">How many of the 1,000 deals\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">2 minutes or more\u003c/th>\u003ctd>321\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3 minutes or more\u003c/th>\u003ctd>130\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4 minutes or more\u003c/th>\u003ctd>42\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5 minutes or more\u003c/th>\u003ctd>12\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"},"statistical-inference-psych-s2":{"kind":"quantitative","title":"Three trials of a memory course","html":"\u003cdiv class=\"ips-stim-text\">Three studies test the same kind of course. Each compares a course group with a control group. The number of words recalled has a standard deviation of 5.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Three studies (invented data for practice)\">\u003ctable class=\"ips-data\">\u003ccaption>Three studies (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Study\u003c/th>\u003cth scope=\"col\">People in all\u003c/th>\u003cth scope=\"col\">Course group ahead by\u003c/th>\u003cth scope=\"col\">\u003ci>p\u003c/i> value\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>50\u003c/td>\u003ctd>2.5 words\u003c/td>\u003ctd>0.08\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>200\u003c/td>\u003ctd>2.5 words\u003c/td>\u003ctd>below 0.001\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>12,000\u003c/td>\u003ctd>0.2 words\u003c/td>\u003ctd>0.03\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"ips-small ips-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.IpsSection = 'learn'; window.IpsBase = '../';</script>
+<script src="../assets/ips-curriculum.js" defer></script>
+<script src="../assets/ips-core.js" defer></script>
+<script src="../assets/ips-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ips-expr.js" defer></script>
+<script src="../assets/ips-math.js" defer></script>
+<script src="../assets/ips-calc.js" defer></script>
+<script src="../assets/ips-grade.js" defer></script>
+<script src="../assets/ips-questions.js" defer></script>
+<script src="../assets/ips-lesson.js" defer></script>
+<script src="../assets/ips-toc.js" defer></script>
+</body>
+</html>

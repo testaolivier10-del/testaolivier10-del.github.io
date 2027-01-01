@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Length and speed of parametric… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="You already know the length of a graph y = f(x) : it is ∫ √(1 + f′(x)²) dx .">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/parametric-length.html">
+<meta property="og:title" content="Length and speed of parametric… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="You already know the length of a graph y = f(x) : it is ∫ √(1 + f′(x)²) dx .">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/parametric-length.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/parametric-length.html#reading",
+      "name": "Length and speed of parametric curves",
+      "url": "https://levlprep.com/collegecalculus/notes/parametric-length.html",
+      "description": "You already know the length of a graph y = f(x) : it is ∫ √(1 + f′(x)²) dx .",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "length and speed of parametric curves explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Parametric and polar curves",
+          "item": "https://levlprep.com/collegecalculus/chapters/parametric-polar.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Length and speed of parametric curves: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/parametric-length.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="parametric-length" data-unit="parametric-polar">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/parametric-polar.html">Parametric and polar curves</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Length and speed of parametric curves: notes</span></nav>
+<p class="issue">Chapter 19 <i></i> Topic 19.3</p>
+<h1 class="deck bk-title" id="r3Title">Length and speed <span>of parametric curves</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=parametric-length">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/parametric-length.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="parametric-length">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 19 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/power-taylor-series.html"><span class="bk-toc-n">18</span>Power and Taylor series</a>
+    <a class="bk-toc-chap" href="../chapters/parametric-polar.html"><span class="bk-toc-chap-n">19</span><span><b>Parametric and polar curves</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="parametric-polar"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="parametric-curves"><a href="parametric-curves.html"><span class="bk-toc-n">19.1</span>Parametric curves</a></li><li data-toc-t="parametric-calculus"><a href="parametric-calculus.html"><span class="bk-toc-n">19.2</span>Slopes and areas of parametric curves</a></li><li class="current" data-toc-t="parametric-length"><a href="#main" aria-current="page"><span class="bk-toc-n">19.3</span>Length and speed of parametric curves</a><div class="bk-toc-onpage"><p>On this page</p><a href="#speed">Speed</a><a href="#length">Length</a><a href="#distance-traveled-and-straight-distance">Distance traveled and straight distance</a><a href="#surfaces">Surfaces</a><a href="#if-the-integral-cannot-be-done">If the integral cannot be done</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="polar-coordinates"><a href="polar-coordinates.html"><span class="bk-toc-n">19.4</span>Polar coordinates</a></li><li data-toc-t="polar-graphs"><a href="polar-graphs.html"><span class="bk-toc-n">19.5</span>Graphing polar curves</a></li><li data-toc-t="polar-tangents"><a href="polar-tangents.html"><span class="bk-toc-n">19.6</span>Tangents to polar curves</a></li><li data-toc-t="polar-area"><a href="polar-area.html"><span class="bk-toc-n">19.7</span>Area in polar coordinates</a></li><li data-toc-t="polar-length"><a href="polar-length.html"><span class="bk-toc-n">19.8</span>Length of polar curves</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You already know the length of a graph <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(x)</annotation></semantics></math>: it is <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int \sqrt{1 + f'(x)^2}\,dx</annotation></semantics></math>. For a circle this formula makes trouble, because a circle is not a graph, and at its sides the tangent is vertical. With a parameter there is no such trouble, and the formula even looks nicer.</p>
+
+<h2 id="speed">Speed</h2>
+<p>A point moves with <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = f(t)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = g(t)</annotation></semantics></math>. In a tiny time <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dt</annotation></semantics></math> it moves <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>x</mi><mo>=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dx = f'(t)\,dt</annotation></semantics></math> to the side and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>y</mi><mo>=</mo><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dy = g'(t)\,dt</annotation></semantics></math> up. By the Pythagorean theorem the step has the length</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><msqrt><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">ds = \sqrt{dx^2 + dy^2} = \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt.</annotation></semantics></math></p>
+<p>The root is the rate at which the distance grows: the <b>speed</b>. On a line, speed was the absolute value of the velocity. The formula fits this, since for <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dt} = 0</annotation></semantics></math> the root is <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">|</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo fence="true" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">\left|\frac{dx}{dt}\right|</annotation></semantics></math>.</p>
+<figure id="fig-steps"  class="ccl-figure"><div class="ccl-figimg" data-fig="parametric-length-steps"><img src="../figures/parametric-length-steps.svg" alt="A curve with nine points that are half a second apart. The points lie closer together where the motion is slow and farther apart where it is fast. Below, one tiny step is a right triangle with the sides dx and dy and the long side ds." width="640" height="496" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The points are half a second apart. Bigger gaps mean a higher speed. Each tiny step is the long side of a right triangle. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="length">Length</h2>
+<p>Add up the steps. If <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">g'</annotation></semantics></math> are <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a>, then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>α</mi><mi>β</mi></msubsup><msqrt><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">L = \int_{\alpha}^{\beta} \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt</annotation></semantics></math></p>
+<p>is the distance traveled from <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">t = \alpha</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">t = \beta</annotation></semantics></math>, with <math class="ccl-m"><semantics><mrow><mi>α</mi><mo>&lt;</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha \lt \beta</annotation></semantics></math>. If the point covers the curve just once, it is also the <a class="gl" href="../notes/arc-length.html" data-c="arc-length-graph">length of the curve</a>. For <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = t</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(t)</annotation></semantics></math> the first part is 1, and you are back at the old formula.</p>
+<p>Take the circle <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = r\cos t</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y = r\sin t</annotation></semantics></math>. The root is <math class="ccl-m"><semantics><mrow><msqrt><mrow><msup><mi>r</mi><mn>2</mn></msup><msup><mi>sin</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>+</mo><msup><mi>r</mi><mn>2</mn></msup><msup><mi>cos</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{r^2\sin^2 t + r^2\cos^2 t}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">= r</annotation></semantics></math>, a constant. Over <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le t \le 2\pi</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">2\pi r</annotation></semantics></math>, as it should be. Over <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>4</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le t \le 4\pi</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mn>4</mn><mi>π</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">4\pi r</annotation></semantics></math>. The circle has not become longer. The point has run around it twice.</p>
+<div class="worked">
+<p><b>Worked problem: how far does the mark on the wheel travel?</b> For one arch, <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>r</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x = r(t - \sin t)</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>r</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = r(1 - \cos t)</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le t \le 2\pi</annotation></semantics></math>.</p>
+<p><b>1. Derivatives:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>x</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>r</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x' = r(1 - \cos t)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y' = r\sin t</annotation></semantics></math>.</p>
+<p><b>2. Square and add:</b> <math class="ccl-m"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r^2(1 - 2\cos t + \cos^2 t + \sin^2 t)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 2r^2(1 - \cos t)</annotation></semantics></math>.</p>
+<p><b>3. Remove the root:</b> the <a class="gl" href="../notes/trig-integrals.html" data-c="power-reducing-identity">power-reducing identity</a> gives <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>=</mo><mn>2</mn><msup><mi>sin</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>t</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">1 - \cos t = 2\sin^2\frac{t}{2}</annotation></semantics></math>. So the speed is <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>t</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">2r\sin\frac{t}{2}</annotation></semantics></math>. It is not negative on this interval.</p>
+<p><b>4. Integrate:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mn>2</mn><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int_0^{2\pi} 2r\sin\frac{t}{2}\,dt</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msubsup><mrow><mo fence="true" stretchy="true">[</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mi>r</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>t</mi><mn>2</mn></mfrac></mrow><mo fence="true" stretchy="true">]</mo></mrow><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">= \left[-4r\cos\frac{t}{2}\right]_0^{2\pi}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>8</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">= 8r</annotation></semantics></math>.</p>
+<p>The result has no <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math> in it, although it comes from a rolling circle. The mark travels <math class="ccl-m"><semantics><mrow><mn>8</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">8r</annotation></semantics></math>, while the bike moves only <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>r</mi><mo>≈</mo><mn>6.28</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2\pi r \approx 6.28r</annotation></semantics></math>.</p>
+</div>
+<figure id="fig-cyc"  class="ccl-figure"><div class="ccl-figimg" data-fig="parametric-length-cycloid"><img src="../figures/parametric-length-cycloid.svg" alt="One arch of the path of a mark on a wheel of radius 1. Below it are two bars: the road under the arch is about 6.28 long, and the arch itself is 8 long." width="640" height="394" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The path of the mark is about 27% longer than the road below it. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Look at the speed <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>r</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>t</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">2r\sin\frac{t}{2}</annotation></semantics></math> once more. It is 0 when the mark touches the road, and <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">2r</annotation></semantics></math> at the top. The top of a rolling wheel moves twice as fast as the bike, and the point on the road stands still for a moment.</p>
+
+<h2 id="distance-traveled-and-straight-distance">Distance traveled and straight distance</h2>
+<p>Do not mix up two questions. "How far did the point travel?" asks for the integral of the speed. "How far is it from the start?" asks for the straight line between two points: <math class="ccl-m"><semantics><mrow><msqrt><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{(\Delta x)^2 + (\Delta y)^2}</annotation></semantics></math>, where <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\Delta y</annotation></semantics></math> are the net changes. The first number is never smaller than the second.</p>
+
+<h2 id="surfaces">Surfaces</h2>
+<p>If the curve turns about an axis, each piece <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ds</annotation></semantics></math> makes a <a class="gl" href="../notes/surface-area-revolution.html" data-c="band-of-surface">thin band</a> with the circumference <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math> times the distance from the axis. So</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>α</mi><mi>β</mi></msubsup><mn>2</mn><mi>π</mi><mi>y</mi><mspace width="0.1667em"></mspace><msqrt><mrow><mrow><mi>x</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mspace width="1em"></mspace><mo stretchy="false">(</mo><mi>x</mi><mtext>-axis</mtext><mo stretchy="false">)</mo><mo>.</mo></mrow><annotation encoding="application/x-tex">S = \int_{\alpha}^{\beta} 2\pi y\,\sqrt{x'(t)^2 + y'(t)^2}\,dt \quad (x\text{-axis}).</annotation></semantics></math></p>
+<p>For the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis, write <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> instead of <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>. Both need a curve that stays on one side of the axis.</p>
+<div class="worked">
+<p><b>Worked problem: a sphere again.</b> The half circle <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>R</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x = R\cos t</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>R</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">y = R\sin t</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">0 \le t \le \pi</annotation></semantics></math>, turns about the <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>-axis.</p>
+<p><b>1. <a class="gl" href="../notes/arc-length.html" data-c="length-element">Length element</a>:</b> <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>s</mi><mo>=</mo><mi>R</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">ds = R\,dt</annotation></semantics></math>.</p>
+<p><b>2. Integral:</b> <math class="ccl-m"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mi>π</mi></msubsup><mn>2</mn><mi>π</mi><mi>R</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>⋅</mo><mi>R</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">= \int_0^{\pi} 2\pi R\sin t \cdot R\,dt</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><msubsup><mrow><mo fence="true" stretchy="true">[</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><mo fence="true" stretchy="true">]</mo></mrow><mn>0</mn><mi>π</mi></msubsup></mrow><annotation encoding="application/x-tex">= 2\pi R^2\left[-\cos t\right]_0^{\pi}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">= 4\pi R^2</annotation></semantics></math>.</p>
+<p>With <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">y = \sqrt{R^2 - x^2}</annotation></semantics></math> the same result took a longer calculation.</p>
+</div>
+
+<h2 id="if-the-integral-cannot-be-done">If the integral cannot be done</h2>
+<p>Few of these roots simplify. Even for an ellipse there is no <a class="gl" href="../notes/integration-strategy.html" data-c="elementary-function">elementary antiderivative</a>. Then use <a class="gl" href="../notes/simpsons-rule.html" data-c="simpsons-rule">Simpson's rule</a> or a calculator. Often you do not have a formula at all, but a list of measured velocities. Find the speed at each time first, and then add up.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2 + y^2</annotation></semantics></math> instead of the derivatives.</b> That gives the distance from the origin, not the speed.</li>
+<li><b>Too many rounds.</b> Check that the interval covers the curve once.</li>
+<li><b>A lost absolute value.</b> <math class="ccl-m"><semantics><mrow><msqrt><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>u</mi></mrow></msqrt><mo>=</mo><mo stretchy="false">|</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>u</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\sqrt{\sin^2 u} = |\sin u|</annotation></semantics></math>. Look at the sign on your interval.</li>
+<li><b>Adding the lengths in <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>.</b> Combine the two rates first, then integrate.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:parametric-length">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="parametric-calculus.html"><span>&larr; Previous topic</span><b>Slopes and areas of parametric curves</b></a><a class="tb-chapter-link next" href="polar-coordinates.html"><span>Next topic &rarr;</span><b>Polar coordinates</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/parametric-length.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:parametric-length">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

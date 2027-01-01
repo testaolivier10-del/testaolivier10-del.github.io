@@ -443,6 +443,11 @@
     { key: 'humanphysiology', rankLabel: 'Human Physiology rank' },
     { key: 'ecology', rankLabel: 'Ecology rank' },
     { key: 'immunology', rankLabel: 'Immunology rank' },
+    { key: 'collegecalculus', rankLabel: 'Calculus rank' },
+    { key: 'intropsychology', rankLabel: 'Introductory Psychology rank' },
+    { key: 'sociology', rankLabel: 'Sociology rank' },
+    { key: 'developmentalpsychology', rankLabel: 'Developmental Psychology rank' },
+    { key: 'nutrition', rankLabel: 'Nutrition rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };

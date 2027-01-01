@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where a derivative fails to… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="A derivative is a limit, and a limit can fail to exist. When it does, you can usually see the reason in the graph.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/differentiability.html">
+<meta property="og:title" content="Where a derivative fails to… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="A derivative is a limit, and a limit can fail to exist. When it does, you can usually see the reason in the graph.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/differentiability.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/differentiability.html#reading",
+      "name": "Where a derivative fails to exist",
+      "url": "https://levlprep.com/collegecalculus/notes/differentiability.html",
+      "description": "A derivative is a limit, and a limit can fail to exist. When it does, you can usually see the reason in the graph.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "where a derivative fails to exist explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The derivative",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-idea.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Where a derivative fails to exist: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/differentiability.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="differentiability" data-unit="derivative-idea">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-idea.html">The derivative</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Where a derivative fails to exist: notes</span></nav>
+<p class="issue">Chapter 4 <i></i> Topic 4.3</p>
+<h1 class="deck bk-title" id="r3Title">Where a derivative <span>fails to exist</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=differentiability">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/differentiability.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="differentiability">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 4 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/continuity.html"><span class="bk-toc-n">3</span>Continuity</a>
+    <a class="bk-toc-chap" href="../chapters/derivative-idea.html"><span class="bk-toc-chap-n">4</span><span><b>The derivative</b><small>4 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="derivative-idea"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="derivative-at-point"><a href="derivative-at-point.html"><span class="bk-toc-n">4.1</span>The derivative at a point</a></li><li data-toc-t="derivative-function"><a href="derivative-function.html"><span class="bk-toc-n">4.2</span>The derivative as a function</a></li><li class="current" data-toc-t="differentiability"><a href="#main" aria-current="page"><span class="bk-toc-n">4.3</span>Where a derivative fails to exist</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-differentiable-asks-for">What &quot;differentiable&quot; asks for</a><a href="#four-places-without-a-slope">Four places without a slope</a><a href="#a-slope-needs-an-unbroken-graph">A slope needs an unbroken graph</a><a href="#smooth-joins">Smooth joins</a><a href="#on-an-interval">On an interval</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="rates-of-change"><a href="rates-of-change.html"><span class="bk-toc-n">4.4</span>Rates of change in science and economics</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-rules.html"><span class="bk-toc-n">5</span>Derivative rules</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>A <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> is a <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a>, and a limit can fail to exist. When it does, you can usually see the reason in the graph. This page collects the places to be careful with, and the one theorem that connects slopes and <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuity</a>.</p>
+
+<h2 id="what-differentiable-asks-for">What "differentiable" asks for</h2>
+<p><math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is <b><span class="gl" tabindex="0" data-c="differentiable">differentiable</span></b> at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> when <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(a)</annotation></semantics></math> exists as a number. The step <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> can be positive or negative, so there are two <b>one-sided derivatives</b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>h</mi><mo>→</mo><msup><mn>0</mn><mo>−</mo></msup></mrow></munder><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac><mspace width="2em"></mspace><munder><mo movablelimits="false">lim</mo><mrow><mi>h</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\lim_{h \to 0^-} \frac{f(a + h) - f(a)}{h} \qquad \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}</annotation></semantics></math></p>
+<p>The first is the slope as you arrive from the left and the second is the slope as you leave to the right. If they are the same number, that is <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(a)</annotation></semantics></math>.</p>
+<p>Zooming in gives a quick picture. Near a point where <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is differentiable, the graph looks like a straight line that is not vertical.</p>
+
+<h2 id="four-places-without-a-slope">Four places without a slope</h2>
+<figure id="fig-four"  class="ccl-figure"><div class="ccl-figimg" data-fig="differentiability-four-places"><img src="../figures/differentiability-four-places.svg" alt="Four small graphs around an input a. Corner: two straight pieces meet in a point. Cusp: a curve comes down steeply from both sides to a sharp point. Vertical tangent: a curve passes straight up through the point, along an upright line. Discontinuity: the curve breaks into two pieces at different heights." width="640" height="595" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The first three graphs are unbroken. A pen would not leave the paper. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>At <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></th><th>What the slopes do</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Corner</th><td>left and right slopes are different, at least one of them a number</td><td><math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math> at 0: −1 and 1</td></tr>
+<tr><th><b>Cusp</b></th><td>they go to <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math> on one side and <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math> on the other</td><td><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{2/3}</annotation></semantics></math> at 0</td></tr>
+<tr><th><b>Vertical tangent</b></th><td>they go to <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\infty</annotation></semantics></math> on both sides, or to <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math> on both</td><td><math class="ccl-m"><semantics><mrow><mroot><mi>x</mi><mn>3</mn></mroot></mrow><annotation encoding="application/x-tex">\sqrt[3]{x}</annotation></semantics></math> at 0</td></tr>
+<tr><th>Discontinuity</th><td>at least one quotient has no finite limit</td><td>any jump</td></tr>
+</tbody>
+</table></div>
+<p>Some books call a <span class="gl" tabindex="0" data-c="cusp">cusp</span> a kind of <span class="gl" tabindex="0" data-c="vertical-tangent">vertical tangent</span>, since both sides become vertical. In either case there is no derivative.</p>
+<div class="worked">
+<p><b>Worked problem: a corner in an absolute value.</b> Is <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">|</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>6</mn><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">f(x) = |2x - 6|</annotation></semantics></math> differentiable at 3?</p>
+<p><b>1. Quotient:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(3) = 0</annotation></semantics></math>, so it is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">|</mo><mn>2</mn><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mn>6</mn><mo stretchy="false">|</mo></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{|2(3 + h) - 6|}{h}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">|</mo><mn>2</mn><mi>h</mi><mo stretchy="false">|</mo></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{|2h|}{h}</annotation></semantics></math>.</p>
+<p><b>2. Right side:</b> for <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h \gt 0</annotation></semantics></math> this is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>h</mi></mrow><mi>h</mi></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\frac{2h}{h} = 2</annotation></semantics></math>.</p>
+<p><b>3. Left side:</b> for <math class="ccl-m"><semantics><mrow><mi>h</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h \lt 0</annotation></semantics></math> this is <math class="ccl-m"><semantics><mrow><mfrac><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>h</mi></mrow><mi>h</mi></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\frac{-2h}{h} = -2</annotation></semantics></math>.</p>
+<p><b>4. Compare:</b> 2 and −2 differ, so <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(3)</annotation></semantics></math> does not exist. There is a corner at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3, 0)</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="a-slope-needs-an-unbroken-graph">A slope needs an unbroken graph</h2>
+<p><b>Theorem.</b> If <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is differentiable at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</p>
+<p>The reason takes one line. For <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x \ne a</annotation></semantics></math>,</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo>⋅</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x) - f(a) = \frac{f(x) - f(a)}{x - a} \cdot (x - a)</annotation></semantics></math></p>
+<p>As <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>→</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x \to a</annotation></semantics></math> the fraction approaches the number <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(a)</annotation></semantics></math> and the second factor approaches 0. So the product approaches 0, and <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> approaches <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math>.</p>
+<p>Use the theorem in two ways. If you know a derivative exists, you get continuity for free. If you see a break, you can say "not differentiable" without any calculation. What you may not do is run it backward: <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math> is continuous at 0 and has no derivative there. There are even functions that are continuous everywhere and have a corner-like wiggle at every single point, so that no derivative exists anywhere. Weierstrass presented one in 1872.</p>
+
+<h2 id="smooth-joins">Smooth joins</h2>
+<p>Roads, rails and the letters on this screen are made of pieces that must join without a kink. In formulas this means two conditions at the join: same height and same slope. Two conditions can fix two unknown constants.</p>
+<div class="worked">
+<p><b>Worked problem: two constants.</b> Find <math class="ccl-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math> so that <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo stretchy="true">{</mo><mtable columnalign="left left" columnspacing="1em"><mtr><mtd><mrow><mn>5</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mtd><mtd><mrow><mi>x</mi><mo>≤</mo><mn>1</mn></mrow></mtd></mtr><mtr><mtd><mrow><mi>p</mi><mi>x</mi><mo>+</mo><mi>q</mi></mrow></mtd><mtd><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">= \begin{cases} 5x - x^2 &amp; x \le 1 \\ px + q &amp; x \gt 1 \end{cases}</annotation></semantics></math> is differentiable at 1.</p>
+<p><b>1. Slope on the left:</b> the quotient of <math class="ccl-m"><semantics><mrow><mn>5</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">5x - x^2</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mn>5</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">5 - 2x - h</annotation></semantics></math>, so the slope is <math class="ccl-m"><semantics><mrow><mn>5</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">5 - 2x</annotation></semantics></math>. At 1 that is 3.</p>
+<p><b>2. Slope on the right:</b> the line has slope <math class="ccl-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p = 3</annotation></semantics></math>.</p>
+<p><b>3. Heights:</b> the left piece gives <math class="ccl-m"><semantics><mrow><mn>5</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">5 - 1 = 4</annotation></semantics></math> and the right piece gives <math class="ccl-m"><semantics><mrow><mi>p</mi><mo>+</mo><mi>q</mi><mo>=</mo><mn>3</mn><mo>+</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p + q = 3 + q</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q = 1</annotation></semantics></math>.</p>
+<p><b>4. Check:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3x + 1</annotation></semantics></math> passes through <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 4)</annotation></semantics></math> with slope 3. It is the <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a> of the parabola at that point.</p>
+</div>
+
+<h2 id="on-an-interval">On an interval</h2>
+<p><math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is differentiable on an open interval <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math> when it is differentiable at each point inside. At the end of a closed interval there is only one side to come from, so only a <span class="gl" tabindex="0" data-c="one-sided-derivative">one-sided derivative</span> makes sense. Many theorems later in the course ask for "continuous on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> and differentiable on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math>" for exactly this reason.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>"It is continuous, so it has a derivative."</b> The arrow goes from differentiable to continuous, not back.</li>
+<li><b>Matching slopes and forgetting heights.</b> Check that the pieces meet before you compare slopes.</li>
+<li><b>Calling a horizontal tangent "no slope".</b> Its slope is 0, and 0 is a number.</li>
+<li><b>Assuming that each absolute value makes a corner.</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x^2 + 1|</annotation></semantics></math> has none, because the inside is never 0. And <math class="ccl-m"><semantics><mrow><mi>x</mi><mo stretchy="false">|</mo><mi>x</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">x|x|</annotation></semantics></math> is smooth at 0.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:differentiability">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="derivative-function.html"><span>&larr; Previous topic</span><b>The derivative as a function</b></a><a class="tb-chapter-link next" href="rates-of-change.html"><span>Next topic &rarr;</span><b>Rates of change in science and economics</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/differentiability.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:differentiability">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

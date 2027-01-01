@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arc length and curvature — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Two questions about a curve in space are still open. How long is it? And how sharply does it bend? The first one takes one line.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/curvature.html">
+<meta property="og:title" content="Arc length and curvature — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Two questions about a curve in space are still open. How long is it? And how sharply does it bend? The first one takes one line.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/curvature.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/curvature.html#reading",
+      "name": "Arc length and curvature",
+      "url": "https://levlprep.com/collegecalculus/notes/curvature.html",
+      "description": "Two questions about a curve in space are still open. How long is it? And how sharply does it bend? The first one takes one line.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "arc length and curvature explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Into three dimensions",
+          "item": "https://levlprep.com/collegecalculus/chapters/three-dimensions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Arc length and curvature: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/curvature.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="curvature" data-unit="three-dimensions">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/three-dimensions.html">Into three dimensions</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Arc length and curvature: notes</span></nav>
+<p class="issue">Chapter 21 <i></i> Topic 21.7</p>
+<h1 class="deck bk-title" id="r3Title">Arc length <span>and curvature</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=curvature">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/curvature.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="curvature">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 21 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/conics-vectors.html"><span class="bk-toc-n">20</span>Conic sections and plane vectors</a>
+    <a class="bk-toc-chap" href="../chapters/three-dimensions.html"><span class="bk-toc-chap-n">21</span><span><b>Into three dimensions</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="three-dimensions"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="space-vectors"><a href="space-vectors.html"><span class="bk-toc-n">21.1</span>Points and vectors in space</a></li><li data-toc-t="dot-product"><a href="dot-product.html"><span class="bk-toc-n">21.2</span>The dot product</a></li><li data-toc-t="cross-product"><a href="cross-product.html"><span class="bk-toc-n">21.3</span>The cross product</a></li><li data-toc-t="lines-planes"><a href="lines-planes.html"><span class="bk-toc-n">21.4</span>Lines and planes</a></li><li data-toc-t="quadric-surfaces"><a href="quadric-surfaces.html"><span class="bk-toc-n">21.5</span>Surfaces in space</a></li><li data-toc-t="space-curves"><a href="space-curves.html"><span class="bk-toc-n">21.6</span>Space curves</a></li><li class="current" data-toc-t="curvature"><a href="#main" aria-current="page"><span class="bk-toc-n">21.7</span>Arc length and curvature</a><div class="bk-toc-onpage"><p>On this page</p><a href="#length">Length</a><a href="#turning-per-length">Turning per length</a><a href="#formulas-for-daily-use">Formulas for daily use</a><a href="#the-direction-of-the-bend">The direction of the bend</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="first-partial-derivatives"><a href="first-partial-derivatives.html"><span class="bk-toc-n">21.8</span>A first look at partial derivatives</a></li></ol></nav>
+    
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Two questions about a <a class="gl" href="../notes/space-curves.html" data-c="space-curve">curve in space</a> are still open. How long is it? And how sharply does it bend? The first one takes one line. The second leads to a new idea, and to a number that road engineers use every day.</p>
+
+<h2 id="length">Length</h2>
+<p>The length is the integral of the speed, as in the plane. The root just gets a third square:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><msqrt><mrow><mrow><mi>x</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mrow><mi>z</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">L = \int_a^b |\mathbf{r}'(t)|\,dt = \int_a^b \sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}\,dt</annotation></semantics></math></p>
+<p>The components of <math class="ccl-m"><semantics><mrow><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}'</annotation></semantics></math> have to be <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a>, and the curve should be run once.</p>
+<p>If you let the upper end move, you get the <a class="gl" href="../notes/arc-length.html" data-c="arc-length-function">arc length function</a> <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>t</mi></msubsup><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">= \int_a^t |\mathbf{r}'(u)|\,du</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>s</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\frac{ds}{dt} = |\mathbf{r}'(t)|</annotation></semantics></math>. Sometimes one describes a curve by <math class="ccl-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math> itself. "The place 200 m down the road" makes sense whether you walk or drive. With the parameter <math class="ccl-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math> the speed is 1 everywhere.</p>
+
+<h2 id="turning-per-length">Turning per length</h2>
+<p>To measure the bend, look only at the direction. Divide the velocity by its <a class="gl" href="../notes/plane-vectors.html" data-c="vector-magnitude">magnitude</a>. This gives the <b><span class="gl" tabindex="0" data-c="unit-tangent-vector">unit tangent vector</span></b></p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">T</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}.</annotation></semantics></math></p>
+<p>Its length is always 1. So if it changes, it can only turn.</p>
+<figure id="fig-turning"  class="ccl-figure"><div class="ccl-figimg" data-fig="curvature-turning"><img src="../figures/curvature-turning.svg" alt="A curve with a hump that runs out almost straight. Arrows of the same length show the direction at points with equal distances along the curve. At the hump the arrows turn quickly, on the straight part they hardly turn." width="640" height="330" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The arrows start at equal distances along the curve. At the hump the direction changes a lot from one to the next. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The <b><span class="gl" tabindex="0" data-c="curvature-of-a-curve">curvature</span></b> <math class="ccl-m"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math> (kappa) is the rate at which <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">T</mi></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math> changes per unit of length:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>κ</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">|</mo><mfrac><mrow><mi>d</mi><mi mathvariant="bold">T</mi></mrow><mrow><mi>d</mi><mi>s</mi></mrow></mfrac><mo fence="true" stretchy="true">|</mo></mrow><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">T</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\kappa = \left|\frac{d\mathbf{T}}{ds}\right| = \frac{|\mathbf{T}'(t)|}{|\mathbf{r}'(t)|}</annotation></semantics></math></p>
+<p>Why per length and not per second? Because the bend belongs to the road, not to the driver. If you drive twice as fast, the direction changes twice as fast in time, but the road is the same.</p>
+<div class="worked">
+<p><b>Worked problem: a circle.</b> Take <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>R</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>,</mo><mi>R</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}(t) = \left\langle R\cos t, R\sin t \right\rangle</annotation></semantics></math>.</p>
+<p><b>1. Speed:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">|</mo><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">|\mathbf{r}'| = R</annotation></semantics></math>.</p>
+<p><b>2. Unit tangent:</b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">T</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>,</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{T} = \left\langle -\sin t, \cos t \right\rangle</annotation></semantics></math>.</p>
+<p><b>3. <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">Derivative</a>:</b> <math class="ccl-m"><semantics><mrow><mrow><mi mathvariant="bold">T</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{T}' = \left\langle -\cos t, -\sin t \right\rangle</annotation></semantics></math>, with the magnitude 1.</p>
+<p><b>4. Curvature:</b> <math class="ccl-m"><semantics><mrow><mi>κ</mi><mo>=</mo><mfrac><mn>1</mn><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">\kappa = \frac{1}{R}</annotation></semantics></math>. A small circle bends sharply, a huge one hardly at all. That fits what we want.</p>
+</div>
+<p>For each other curve, <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>κ</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{\kappa}</annotation></semantics></math> is called the <b><span class="gl" tabindex="0" data-c="radius-of-curvature">radius of curvature</span></b>. It is the radius of the circle that fits the curve best at this point, the osculating circle ("kissing circle").</p>
+<figure id="fig-circles"  class="ccl-figure"><div class="ccl-figimg" data-fig="curvature-circles"><img src="../figures/curvature-circles.svg" alt="The parabola y equals one half x squared with two circles. At the vertex, where the bend is sharp, the circle that fits best has the radius 1. Farther out, at x equal to 1.2, the parabola is flatter, and the circle has the radius 3.8." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> At the vertex a small circle fits. Farther out you need a larger one. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="formulas-for-daily-use">Formulas for daily use</h2>
+<p><a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiating</a> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">T</mi></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math> is often messy, because of the root in the bottom. These two formulas avoid it:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>κ</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>×</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><msup><mo stretchy="false">|</mo><mn>3</mn></msup></mrow></mfrac><mspace width="2em"></mspace><mtext>and for a graph </mtext><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>:</mtext><mspace width="2em"></mspace><mi>κ</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mo fence="true" stretchy="true">)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">\kappa = \frac{|\mathbf{r}' \times \mathbf{r}''|}{|\mathbf{r}'|^3} \qquad \text{and for a graph } y = f(x)\text{:} \qquad \kappa = \frac{|f''(x)|}{\left(1 + f'(x)^2\right)^{3/2}}</annotation></semantics></math></p>
+<p>The second follows from the first with <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>x</mi><mo>,</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mn>0</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r} = \left\langle x, f(x), 0 \right\rangle</annotation></semantics></math>. Then the <a class="gl" href="../notes/cross-product.html" data-c="cross-product-def">cross product</a> is <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 0, 0, f''(x) \right\rangle</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: a curve in space.</b> Find the curvature of <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo><mn>2</mn><mi>t</mi></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}(t) = \left\langle t, t^2, 2t \right\rangle</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> and at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>.</p>
+<p><b>1. Derivatives:</b> <math class="ccl-m"><semantics><mrow><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mi>t</mi><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}' = \left\langle 1, 2t, 2 \right\rangle</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">″</mo></mrow><mo>=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{r}'' = \left\langle 0, 2, 0 \right\rangle</annotation></semantics></math>.</p>
+<p><b>2. Cross product:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mn>2</mn><mi>t</mi><mo>⋅</mo><mn>0</mn><mo>−</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>0</mn><mo>,</mo><mspace width="0.25em"></mspace><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">\left\langle 2t \cdot 0 - 2 \cdot 2,\ 0,\ 2 \right\rangle</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mo fence="true" stretchy="true">⟨</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><mo fence="true" stretchy="true">⟩</mo></mrow></mrow><annotation encoding="application/x-tex">= \left\langle -4, 0, 2 \right\rangle</annotation></semantics></math>, with the magnitude <math class="ccl-m"><semantics><mrow><msqrt><mn>20</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{20}</annotation></semantics></math>.</p>
+<p><b>3. Speed:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">|</mo><mo>=</mo><msqrt><mrow><mn>5</mn><mo>+</mo><mn>4</mn><msup><mi>t</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">|\mathbf{r}'| = \sqrt{5 + 4t^2}</annotation></semantics></math>.</p>
+<p><b>4. At <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><msqrt><mn>20</mn></msqrt><mrow><mn>5</mn><msqrt><mn>5</mn></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\sqrt{20}}{5\sqrt{5}}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2}{5}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">= 0.4</annotation></semantics></math>.</p>
+<p><b>5. At <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t = 1</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mi>κ</mi><mo>=</mo><mfrac><msqrt><mn>20</mn></msqrt><mn>27</mn></mfrac><mo>≈</mo><mn>0.17</mn></mrow><annotation encoding="application/x-tex">\kappa = \frac{\sqrt{20}}{27} \approx 0.17</annotation></semantics></math>. The curve gets flatter.</p>
+</div>
+
+<h2 id="the-direction-of-the-bend">The direction of the bend</h2>
+<p><math class="ccl-m"><semantics><mrow><mi mathvariant="bold">T</mi></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math> has a constant length, so <math class="ccl-m"><semantics><mrow><mrow><mi mathvariant="bold">T</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{T}'</annotation></semantics></math> is <a class="gl" href="../notes/dot-product.html" data-c="orthogonal-vectors">orthogonal</a> to <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">T</mi></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math>. (You saw this argument with the <a class="gl" href="../notes/dot-product.html" data-c="dot-product-def">dot product</a>.) The <a class="gl" href="../notes/plane-vectors.html" data-c="unit-vector">unit vector</a> in this direction is the <b><span class="gl" tabindex="0" data-c="unit-normal-vector">unit normal vector</span></b> <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">N</mi><mo>=</mo><mfrac><mrow><mi mathvariant="bold">T</mi><mo lspace="0" rspace="0">′</mo></mrow><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">T</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathbf{N} = \frac{\mathbf{T}'}{|\mathbf{T}'|}</annotation></semantics></math>. It points to the inside of the bend.</p>
+<p>With <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">T</mi></mrow><annotation encoding="application/x-tex">\mathbf{T}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="bold">N</mi></mrow><annotation encoding="application/x-tex">\mathbf{N}</annotation></semantics></math> you can split the <a class="gl" href="../notes/higher-derivatives.html" data-c="acceleration">acceleration</a> of a moving point into the two parts that you met before. If <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> is the speed, then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi mathvariant="bold">a</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mspace width="0.1667em"></mspace><mi mathvariant="bold">T</mi><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mi>κ</mi><mspace width="0.1667em"></mspace><mi mathvariant="bold">N</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\mathbf{a} = \frac{dv}{dt}\,\mathbf{T} + v^2\kappa\,\mathbf{N}.</annotation></semantics></math></p>
+<p>The first part makes you faster or slower. The second one is what presses you to the side in a bend. It grows with the <i>square</i> of the speed. If you enter a bend at twice the speed, the push to the side is four times as strong.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking the <a class="gl" href="../notes/higher-derivatives.html" data-c="second-derivative">second derivative</a> for the curvature.</b> That works only where the slope is 0.</li>
+<li><b>Forgetting to divide by the speed.</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">T</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\mathbf{T}'(t)|</annotation></semantics></math> is the turning per unit of <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>, not per unit of length.</li>
+<li><b>Mixing up <math class="ccl-m"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math>.</b> A large curvature means a small radius.</li>
+<li><b>The wrong power.</b> It is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mrow><mi mathvariant="bold">r</mi><mo lspace="0" rspace="0">′</mo></mrow><msup><mo stretchy="false">|</mo><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">|\mathbf{r}'|^3</annotation></semantics></math> with the cross product, and the exponent <math class="ccl-m"><semantics><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{2}</annotation></semantics></math> for a graph.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:curvature">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="space-curves.html"><span>&larr; Previous topic</span><b>Space curves</b></a><a class="tb-chapter-link next" href="first-partial-derivatives.html"><span>Next topic &rarr;</span><b>A first look at partial derivatives</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/curvature.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:curvature">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

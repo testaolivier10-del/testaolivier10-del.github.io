@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Significance and… — Introductory Psychology Notes | LevlPrep</title>
+<meta name="description" content="A town changes its bus signs, and in the next week 12 fewer people get lost. Is it the signs? Numbers go up and down every week.">
+<link rel="canonical" href="https://levlprep.com/intropsychology/notes/statistical-inference-psych.html">
+<meta property="og:title" content="Significance and… — Introductory Psychology Notes | LevlPrep">
+<meta property="og:description" content="A town changes its bus signs, and in the next week 12 fewer people get lost. Is it the signs? Numbers go up and down every week.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/intropsychology/notes/statistical-inference-psych.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/intropsychology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ips.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/intropsychology/notes/statistical-inference-psych.html#reading",
+      "name": "Significance and effect size",
+      "url": "https://levlprep.com/intropsychology/notes/statistical-inference-psych.html",
+      "description": "A town changes its bus signs, and in the next week 12 fewer people get lost. Is it the signs? Numbers go up and down every week.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "significance and effect size explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/intropsychology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Introductory Psychology",
+          "item": "https://levlprep.com/intropsychology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Research methods",
+          "item": "https://levlprep.com/intropsychology/chapters/research-methods.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Significance and effect size: notes",
+          "item": "https://levlprep.com/intropsychology/notes/statistical-inference-psych.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ips" data-topic="statistical-inference-psych" data-unit="research-methods">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="intropsychology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ips-crumb ips-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Introductory Psychology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/research-methods.html">Research methods</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Significance and effect size: notes</span></nav>
+<p class="issue">Chapter 2 <i></i> Topic 2.8</p>
+<h1 class="deck bk-title" id="r3Title">Significance <span>and effect size</span></h1>
+<p class="hand ips-nav-ref">why did they do that?</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=statistical-inference-psych">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/intropsychology/notes/statistical-inference-psych.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ips-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="statistical-inference-psych">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/intropsychology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="intropsychology">
+  <button type="button" class="tb-toc-btn" aria-controls="ips-rail" aria-expanded="false">&#9776; Chapter 2 contents</button>
+  <aside class="tb-rail ips-nav-ref bk-rail" id="ips-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/psychology-science.html"><span class="bk-toc-n">1</span>Psychology as a science</a>
+    <a class="bk-toc-chap" href="../chapters/research-methods.html"><span class="bk-toc-chap-n">2</span><span><b>Research methods</b><small>10 topics</small></span></a>
+    <div class="ips-toc-prog" data-toc-prog="research-methods"><div class="tb-progress-row"><span><b>0</b> of 10 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="scientific-method-psych"><a href="scientific-method-psych.html"><span class="bk-toc-n">2.1</span>Theories, hypotheses and operational definitions</a></li><li data-toc-t="descriptive-research"><a href="descriptive-research.html"><span class="bk-toc-n">2.2</span>Case studies, surveys and observation</a></li><li data-toc-t="sampling-people"><a href="sampling-people.html"><span class="bk-toc-n">2.3</span>Samples and populations</a></li><li data-toc-t="correlational-research"><a href="correlational-research.html"><span class="bk-toc-n">2.4</span>Correlation</a></li><li data-toc-t="experimental-design"><a href="experimental-design.html"><span class="bk-toc-n">2.5</span>Experiments</a></li><li data-toc-t="confounds-bias"><a href="confounds-bias.html"><span class="bk-toc-n">2.6</span>Confounds, placebos and bias</a></li><li data-toc-t="describing-data-psych"><a href="describing-data-psych.html"><span class="bk-toc-n">2.7</span>Describing data</a></li><li class="current" data-toc-t="statistical-inference-psych"><a href="#main" aria-current="page"><span class="bk-toc-n">2.8</span>Significance and effect size</a><div class="bk-toc-onpage"><p>On this page</p><a href="#could-it-be-luck">Could it be luck?</a><a href="#what-p-does-not-say">What p does not say</a><a href="#how-large-is-it">How large is it?</a><a href="#a-range-is-better-than-a">A range is better than a yes or no</a><a href="#two-ways-to-be-wrong">Two ways to be wrong</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="replication-open-science"><a href="replication-open-science.html"><span class="bk-toc-n">2.9</span>Reliability, validity and replication</a></li><li data-toc-t="research-ethics"><a href="research-ethics.html"><span class="bk-toc-n">2.10</span>Research ethics</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/brain-behavior.html"><span class="bk-toc-n">3</span>Brain and behavior</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ips-prose bk-prose">
+<p>A town changes its bus signs, and in the next week 12 fewer people get lost. Is it the signs? Numbers go up and down every week. Before anyone celebrates, someone should ask, "How much do they move when nothing has changed?"</p>
+<p><b><span class="gl" tabindex="0" data-c="inferential-statistics">Inferential statistics</span></b> answer that question. They help us go from a <a class="gl" href="../notes/sampling-people.html" data-c="sample">sample</a> to the <a class="gl" href="../notes/sampling-people.html" data-c="population">population</a>, with an honest statement of doubt.</p>
+
+<h2 id="could-it-be-luck">Could it be luck?</h2>
+<p>Start with the dull possibility: the <b><span class="gl" tabindex="0" data-c="null-hypothesis">null hypothesis</span></b> says that there is no real effect and that any difference is luck. Then ask how surprising the data would be if that were so.</p>
+<p>Here is a way to see it. Forty callers are put on hold. Half are told how long the wait will be, and they stay 5.0 minutes longer on average. Now write the 40 waiting times on cards, shuffle them, and deal two piles of 20. The difference between the piles is pure luck. Do this 1,000 times.</p>
+<figure id="fig-luck"  class="ips-figure"><div class="ips-figimg" data-fig="inference-shuffle-luck"><img src="../figures/inference-shuffle-luck.svg" alt="A histogram of 1,000 differences made by dealing 40 waiting times into two groups by chance. It is centered on 0 and most differences lie within 3 minutes. The study’s own difference of 5.0 minutes lies in the far right tail. Only 12 of the 1,000 deals were that far from 0 in either direction." width="640" height="458" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> An invented study and a real computer simulation of 1,000 deals. Red bars are at least as far from 0 as the study’s own result. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Only 12 of 1,000 deals gave a difference of 5 minutes or more, in either direction. So the <b><i>p</i> value</b> is about 0.012. It is the chance of a result at least this large <i>if the null <a class="gl" href="../notes/scientific-method-psych.html" data-c="hypothesis">hypothesis</a> were true</i>.</p>
+<p>By custom, a result with <i>p</i> below 0.05 is called <b><span class="gl" tabindex="0" data-c="statistical-significance">statistically significant</span></b>. The line at 0.05 is a <a class="gl" href="../notes/health-behavior.html" data-c="habit">habit</a>, not a law of nature. A result at 0.049 and one at 0.051 say nearly the same thing.</p>
+
+<h2 id="what-p-does-not-say">What <i>p</i> does not say</h2>
+<ul>
+<li>It is <b>not</b> the chance that the result is luck, and not the chance that the null hypothesis is true.</li>
+<li>It does <b>not</b> tell you how large the effect is.</li>
+<li>A large <i>p</i> does <b>not</b> show that there is no effect. The study may have been too small to see it.</li>
+</ul>
+
+<h2 id="how-large-is-it">How large is it?</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="effect-size">effect size</span></b> answers this. For a difference between two means, a common one is Cohen’s <i>d</i>:</p>
+<p><math class="ips-m" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mfrac><mrow><mtext>mean of one group</mtext><mo>−</mo><mtext>mean of the other</mtext></mrow><mtext>standard deviation</mtext></mfrac></mrow><annotation encoding="application/x-tex">d = \frac{\text{mean of one group} - \text{mean of the other}}{\text{standard deviation}}</annotation></semantics></math></p>
+<figure id="fig-sizes"  class="ips-figure"><div class="ips-figimg" data-fig="inference-effect-sizes"><img src="../figures/inference-effect-sizes.svg" alt="Three pairs of bell curves, a control group and a treatment group. With d of 0.2 the curves overlap by 92%, with 0.5 by 80% and with 0.8 by 69%." width="640" height="605" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Even with a "large" effect, the two groups overlap a great deal. A difference between averages is not a difference between everyone. <span class="ips-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Jacob Cohen suggested calling 0.2 small, 0.5 medium and 0.8 large, and he warned against using the labels blindly. A small effect on heart attacks, spread over millions of people, matters a lot. For <a class="gl" href="../notes/correlational-research.html" data-c="correlation">correlations</a>, <i>r</i> itself is an effect size.</p>
+<div class="worked">
+<p><b>Worked problem: significant and small.</b> A sleep app is tested on 10,000 people. The app group sleeps 3 minutes longer a night. The <a class="gl" href="../notes/describing-data-psych.html" data-c="standard-deviation">standard deviation</a> is 60 minutes, and <i>p</i> = 0.01. Should you be impressed?</p>
+<p><b>1. Luck?</b> 0.01 is below 0.05, so the result is statistically significant. Luck is an unlikely explanation.</p>
+<p><b>2. Size?</b> <i>d</i> = 3 ÷ 60 = 0.05. That is tiny.</p>
+<p><b>3. Meaning?</b> Three minutes a night will hardly be noticed.</p>
+<p><b>4. Why so significant, then?</b> With 10,000 people, even a very small difference stands out from luck.</p>
+</div>
+
+<h2 id="a-range-is-better-than-a">A range is better than a yes or no</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="confidence-interval">confidence interval</span></b> gives a range of values that fit the data. "The course adds 4 points, 95% confidence interval 1 to 7" tells you the best guess (4), the uncertainty (1 to 7), and that zero does not fit well. A narrow interval means a precise study.</p>
+
+<h2 id="two-ways-to-be-wrong">Two ways to be wrong</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>There is no effect</th><th>There is an effect</th></tr></thead>
+<tbody>
+<tr><th>Result is significant</th><td><b><span class="gl" tabindex="0" data-c="false-positive">False positive</span></b> (Type I error)</td><td>Correct</td></tr>
+<tr><th>Result is not significant</th><td>Correct</td><td><b><span class="gl" tabindex="0" data-c="false-negative">False negative</span></b> (Type II error)</td></tr>
+</tbody>
+</table></div>
+<p>A cutoff of 0.05 means that when there is no effect, about 1 study in 20 will still say that there is. <b><span class="gl" tabindex="0" data-c="statistical-power">Statistical power</span></b> is the chance of finding an effect that is there. Larger samples and better measures raise it.</p>
+<div class="worked">
+<p><b>Worked problem: one hit out of twenty.</b> A company tests whether 20 different colors of a button change clicks. None of them really does. How many "significant" results should it expect, and what should it do with one?</p>
+<p><b>1. Chance of a false positive in each test.</b> 0.05.</p>
+<p><b>2. Expected number in 20 tests.</b> 20 × 0.05 = 1.</p>
+<p><b>3. So one "winning" color is just what luck would give.</b></p>
+<p><b>4. What to do.</b> Test that one color again with new visitors. If it was luck, it will most likely fail.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading "significant" as "important".</b> Ask for the effect size.</li>
+<li><b>"We proved the null hypothesis."</b> You can only fail to find evidence against it.</li>
+<li><b>Mixing up the two errors.</b> False <i>positive</i>: you said yes and were wrong. False <i>negative</i>: you said no and were wrong.</li>
+<li><b>Forgetting the "if".</b> A <i>p</i> value always begins with "if there were no effect".</li>
+</ul>
+
+    </article>
+    <p class="ips-report-page ips-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="notes:statistical-inference-psych">Report a problem</button></p>
+    <nav class="tb-chapter-nav ips-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="describing-data-psych.html"><span>&larr; Previous topic</span><b>Describing data</b></a><a class="tb-chapter-link next" href="replication-open-science.html"><span>Next topic &rarr;</span><b>Reliability, validity and replication</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/statistical-inference-psych.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ips-foot xshell">
+  <p class="ips-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ips-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="intropsychology" data-report-question="notes:statistical-inference-psych">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.IpsSection = 'learn'; window.IpsBase = '../';</script>
+<script src="../assets/ips-curriculum.js" defer></script>
+<script src="../assets/ips-core.js" defer></script>
+<script src="../assets/ips-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ips-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

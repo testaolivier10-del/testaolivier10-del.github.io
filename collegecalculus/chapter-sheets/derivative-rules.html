@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5 summary sheet — Calculus Chapter Sheet | LevlPrep</title>
+<meta name="description" content="A one-page printable summary of derivative rules: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/chapter-sheets/derivative-rules.html">
+<meta property="og:title" content="Chapter 5 summary sheet — Calculus Chapter Sheet | LevlPrep">
+<meta property="og:description" content="A one-page printable summary of derivative rules: every topic's key ideas, steps and terms on a single sheet, free to print.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/chapter-sheets/derivative-rules.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/chapter-sheets/derivative-rules.html#sheet",
+      "name": "Derivative rules summary sheet",
+      "url": "https://levlprep.com/collegecalculus/chapter-sheets/derivative-rules.html",
+      "description": "A one-page printable summary of derivative rules: every topic's key ideas, steps and terms on a single sheet, free to print.",
+      "learningResourceType": "Summary",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Derivative rules",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chapter sheet",
+          "item": "https://levlprep.com/collegecalculus/chapter-sheets/derivative-rules.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ccl" data-unit="derivative-rules">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<main id="main" class="xshell ccl-sheet">
+  <nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-rules.html">Derivative rules</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chapter sheet</span></nav>
+  <header class="ccl-sheet-head">
+    <p class="eyebrow">Chapter 5</p>
+    <h1>Derivative rules: the one-page sheet</h1>
+    <div class="ccl-share ccl-nav-ref" role="group" aria-label="Share or print this chapter sheet"><button type="button" class="ccl-share-btn" data-copy="https://levlprep.com/collegecalculus/chapter-sheets/derivative-rules.html">Copy link</button><button type="button" class="ccl-share-btn" data-print>Print</button></div>
+  </header>
+  <div class="ccl-sheet-grid"><section class="ccl-sheet-topic" aria-labelledby="s-power-sum-rules"><h2 id="s-power-sum-rules"><span>5.1</span> Power, constant and sum rules</h2>
+      <p>Write every term as a constant times a power of x . Then bring the exponent down, lower it by 1, and add up the terms. Constants alone give 0. With these rules, finding where a curve is level or has a given slope becomes an equation to solve.</p>
+      <ul><li>Power rule: <math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><msup><mi>x</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(x^n) = nx^{n - 1}</annotation></semantics></math> for any fixed number <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math>.</li><li>Constants: <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>c</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(c)' = 0</annotation></semantics></math>, but a constant factor stays: <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>c</mi><mi>f</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>c</mi><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">(c f)' = c f'</annotation></semantics></math>.</li><li>Sums go term by term: <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">(f + g)' = f' + g'</annotation></semantics></math>. Products do not.</li><li>Horizontal tangents: solve <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(x) = 0</annotation></semantics></math>. A slope of 5: solve <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">f'(x) = 5</annotation></semantics></math>.</li></ul>
+      <p class="ccl-sheet-chain">the rules can be used <span aria-hidden="true">&rarr;</span> you have the new coefficient <span aria-hidden="true">&rarr;</span> you have the new power <span aria-hidden="true">&rarr;</span> you have the derivative of the whole sum</p>
+      <dl class="ccl-sheet-terms"><div><dt>constant rule</dt><dd>A constant function has the derivative 0, since its graph is a horizontal line.</dd></div><div><dt>power rule</dt><dd>The derivative of xⁿ is n times x to the power n − 1, for any fixed real number n.</dd></div><div><dt>constant multiple rule</dt><dd>A constant factor stays in front: the derivative of c·f(x) is c·f′(x).</dd></div><div><dt>sum rule for derivatives</dt><dd>The derivative of a sum is the sum of the derivatives, and the same holds for a difference.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-exponential-derivative"><h2 id="s-exponential-derivative"><span>5.2</span> The derivative of e to the x</h2>
+      <p>For any base, the derivative of a^x is a^x times the slope of the graph at 0. For the base e that slope is 1, so e^x is its own derivative: its slope equals its height at each point. Keep the power rule for a variable base and the exponential rule for a variable exponent.</p>
+      <ul><li>For each base, slope = (slope at 0) · (height).</li><li><math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><msup><mi>e</mi><mi>x</mi></msup><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(e^x) = e^x</annotation></semantics></math>, because <math class="ccl-m"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msup><mi>e</mi><mi>h</mi></msup><mo>−</mo><mn>1</mn></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\lim_{h \to 0} \frac{e^h - 1}{h}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= 1</annotation></semantics></math>.</li><li><math class="ccl-m"><semantics><mrow><mi>C</mi><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">Ce^x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>x</mi><mo>+</mo><mi>c</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{x + c}</annotation></semantics></math> are also equal to their own derivatives.</li><li>Base <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, fixed exponent: power rule. Exponent <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, fixed base: exponential rule.</li></ul>
+      <p class="ccl-sheet-chain">the factor a^x comes out <span aria-hidden="true">&rarr;</span> its limit is a constant, the slope at 0 <span aria-hidden="true">&rarr;</span> you have found e <span aria-hidden="true">&rarr;</span> e^x is its own derivative</p>
+      <dl class="ccl-sheet-terms"><div><dt>natural exponential function</dt><dd>The function eˣ: the exponential function whose graph has the slope 1 at x = 0.</dd></div><div><dt>slope at zero of an exponential</dt><dd>The limit of (aʰ − 1)/h as h goes to 0. It is the slope of y = aˣ at x = 0, and the constant in the derivative of aˣ.</dd></div><div><dt>natural exponential rule</dt><dd>The function eˣ is its own derivative.</dd></div><div><dt>slope proportional to height</dt><dd>What each exponential function does: at each point its slope is the same constant times its height.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-product-rule"><h2 id="s-product-rule"><span>5.3</span> The product rule</h2>
+      <p>When both factors of a product change, the change has two parts: f′g from the first factor and fg′ from the second. Add them, never multiply the derivatives. Simplify the product first if algebra allows it, and factor the derivative if you need its zeros.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mi>g</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>g</mi><mo>+</mo><mi>f</mi><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">(fg)' = f'g + fg'</annotation></semantics></math>, if <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> are differentiable.</li><li>With numbers from a table, write down <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">g'</annotation></semantics></math> and put them in.</li><li>Factor the result, for example <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math>, before you look for zeros.</li><li>Three factors give three terms, with one factor differentiated in each.</li></ul>
+      <p class="ccl-sheet-chain">both factors change <span aria-hidden="true">&rarr;</span> you get the term f′g <span aria-hidden="true">&rarr;</span> you get the term fg′ <span aria-hidden="true">&rarr;</span> you have (fg)′</p>
+      <dl class="ccl-sheet-terms"><div><dt>product rule</dt><dd>The derivative of a product: (fg)′ = f′g + fg′. Each factor takes one turn at being differentiated.</dd></div><div><dt>product rule for three factors</dt><dd>(fgk)′ = f′gk + fg′k + fgk′: one term for each factor.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-quotient-rule"><h2 id="s-quotient-rule"><span>5.4</span> The quotient rule</h2>
+      <p>For a quotient, take the derivative of the top times the bottom, minus the top times the derivative of the bottom, over the bottom squared. Keep that order, keep the brackets, and leave the bottom as a square. Before you start, look for a simpler form.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mrow><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mi>f</mi><mi>g</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>g</mi><mo>−</mo><mi>f</mi><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><msup><mi>g</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}</annotation></semantics></math>, where <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> is not 0.</li><li>Top is 1: <math class="ccl-m"><semantics><mrow><mrow><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>1</mn><mi>g</mi></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><msup><mi>g</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\left(\frac{1}{g}\right)' = -\frac{g'}{g^2}</annotation></semantics></math>.</li><li>The bottom is a square, so the sign of the derivative comes from its top.</li><li>One term in the bottom? Divide first. It is quicker.</li></ul>
+      <p class="ccl-sheet-chain">a quotient becomes a product <span aria-hidden="true">&rarr;</span> you get f′ = q′g + qg′ <span aria-hidden="true">&rarr;</span> you get (f′g − fg′)/g² <span aria-hidden="true">&rarr;</span> you know if the quotient rises or falls</p>
+      <dl class="ccl-sheet-terms"><div><dt>quotient rule</dt><dd>The derivative of a quotient: (f/g)′ = (f′g − fg′)/g², where g is not 0.</dd></div><div><dt>reciprocal rule</dt><dd>The derivative of 1/g is −g′/g², where g is not 0.</dd></div><div><dt>average and marginal cost comparison</dt><dd>The average cost falls while the next item costs less than the average, and rises while it costs more.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-trig-derivatives"><h2 id="s-trig-derivatives"><span>5.5</span> Derivatives of trig functions</h2>
+      <p>In radians, the sine has the derivative cosine, and the cosine has the derivative minus sine. The other four follow from the quotient rule, and the ones that start with "co" carry the minus. For level points, set the derivative to 0 and collect every solution in the interval.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(\sin x)' = \cos x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(\cos x)' = -\sin x</annotation></semantics></math>, with <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> in radians.</li><li><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><msup><mi>sec</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(\tan x)' = \sec^2 x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>sec</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>sec</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mi>tan</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(\sec x)' = \sec x\tan x</annotation></semantics></math>.</li><li>The functions that start with "co" have a minus sign in their derivative.</li><li>A swinging weight is fastest in the middle and stands still at the ends.</li></ul>
+      <p class="ccl-sheet-chain">the point moves the distance h along the unit circle <span aria-hidden="true">&rarr;</span> the sine has the derivative cos x <span aria-hidden="true">&rarr;</span> the cosine has the derivative −sin x <span aria-hidden="true">&rarr;</span> you get the other four derivatives</p>
+      <dl class="ccl-sheet-terms"><div><dt>derivative of the sine</dt><dd>The derivative of sin x is cos x, with x in radians.</dd></div><div><dt>derivative of the cosine</dt><dd>The derivative of cos x is −sin x, with x in radians.</dd></div><div><dt>derivative of the tangent function</dt><dd>The derivative of tan x is sec² x. It follows from the quotient rule.</dd></div><div><dt>simple harmonic motion</dt><dd>Back-and-forth motion whose position is a sine or cosine of time, such as a weight bobbing on a spring.</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-chain-rule"><h2 id="s-chain-rule"><span>5.6</span> The chain rule</h2>
+      <p>When one function sits inside another, their rates multiply. Differentiate the outer function, leave the inside alone, and multiply by the inner derivative. With more layers, go on inward, one factor for each layer.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">)</mo></mrow><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">\left(f(g(x))\right)'</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>⋅</mo><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f'(g(x)) \cdot g'(x)</annotation></semantics></math>: outer derivative at the inside, times inner derivative.</li><li>The outer function is what you would do last on a calculator.</li><li><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(e^{kx})' = ke^{kx}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>k</mi><mi>x</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>k</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>k</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">(\sin kx)' = k\cos kx</annotation></semantics></math>.</li><li>Several rules at once: start with the outermost structure.</li></ul>
+      <p class="ccl-sheet-chain">u takes a step about du/dx times as large <span aria-hidden="true">&rarr;</span> y takes a step about dy/du times as large <span aria-hidden="true">&rarr;</span> you have dy/dx = dy/du ⋅du/dx</p>
+      <dl class="ccl-sheet-terms"><div><dt>chain rule</dt><dd>The derivative of a composite function: the derivative of f(g(x)) is f′(g(x)) · g′(x). In Leibniz notation, dy/dx = dy/du · du/dx.</dd></div><div><dt>inner derivative</dt><dd>The factor g′(x) in the chain rule: how fast the inner function changes.</dd></div><div><dt>general power rule</dt><dd>The chain rule for a power: the derivative of [g(x)]ⁿ is n[g(x)]ⁿ⁻¹ · g′(x).</dd></div></dl>
+    </section>
+  <section class="ccl-sheet-topic" aria-labelledby="s-higher-derivatives"><h2 id="s-higher-derivatives"><span>5.7</span> Higher derivatives and motion</h2>
+      <p>Differentiate the derivative and you get the second derivative, which tells how the slope itself changes. For motion it is the acceleration. Compare its sign with that of the velocity to see if something gets faster or slower. You can go on to the third derivative, the jerk, and beyond.</p>
+      <ul><li><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> is the derivative of <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>. In Leibniz notation it is <math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^2y}{dx^2}</annotation></semantics></math>.</li><li><math class="ccl-m"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>s</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a(t) = v'(t) = s''(t)</annotation></semantics></math>, for example in m/s².</li><li>Speed grows when <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> have the same sign, and drops when the signs differ.</li><li>For a high derivative, write out a few and look for a pattern.</li></ul>
+      <p class="ccl-sheet-chain">you have the velocity, with its direction <span aria-hidden="true">&rarr;</span> you have the acceleration <span aria-hidden="true">&rarr;</span> same signs mean faster, opposite signs mean slower <span aria-hidden="true">&rarr;</span> you have the jerk, which you feel as a jolt</p>
+      <dl class="ccl-sheet-terms"><div><dt>second derivative</dt><dd>The derivative of the derivative, f″. It tells how fast the slope changes.</dd></div><div><dt>higher derivative</dt><dd>A derivative taken several times in a row: f″, f‴, f⁽⁴⁾ and so on.</dd></div><div><dt>acceleration</dt><dd>The derivative of velocity, so the second derivative of position. Unit: m/s per second, or m/s².</dd></div><div><dt>jerk</dt><dd>The derivative of acceleration, so the third derivative of position. It is what you feel as a jolt.</dd></div></dl>
+    </section></div>
+</main>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="sheet:derivative-rules">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+</body>
+</html>

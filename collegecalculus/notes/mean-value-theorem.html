@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rolle's theorem and the mean… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="You drive 150 km in two hours, so your average speed is 75 km/h. At some moment your speedometer showed exactly 75. That sounds obvious, and it is a theorem.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/mean-value-theorem.html">
+<meta property="og:title" content="Rolle's theorem and the mean… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="You drive 150 km in two hours, so your average speed is 75 km/h. At some moment your speedometer showed exactly 75. That sounds obvious, and it is a theorem.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/mean-value-theorem.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/mean-value-theorem.html#reading",
+      "name": "Rolle's theorem and the mean value theorem",
+      "url": "https://levlprep.com/collegecalculus/notes/mean-value-theorem.html",
+      "description": "You drive 150 km in two hours, so your average speed is 75 km/h. At some moment your speedometer showed exactly 75. That sounds obvious, and it is a theorem.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "rolle's theorem and the mean value theorem explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What derivatives say about a graph",
+          "item": "https://levlprep.com/collegecalculus/chapters/graph-behavior.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Rolle's theorem and the mean value theorem: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/mean-value-theorem.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="mean-value-theorem" data-unit="graph-behavior">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graph-behavior.html">What derivatives say about a graph</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Rolle's theorem and the mean value theorem: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.2</p>
+<h1 class="deck bk-title" id="r3Title">Rolle's theorem <span>and the mean value theorem</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=mean-value-theorem">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/mean-value-theorem.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="mean-value-theorem">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-applications.html"><span class="bk-toc-n">7</span>Rates and approximation</a>
+    <a class="bk-toc-chap" href="../chapters/graph-behavior.html"><span class="bk-toc-chap-n">8</span><span><b>What derivatives say about a graph</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="graph-behavior"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="extreme-values"><a href="extreme-values.html"><span class="bk-toc-n">8.1</span>Extreme values and critical numbers</a></li><li class="current" data-toc-t="mean-value-theorem"><a href="#main" aria-current="page"><span class="bk-toc-n">8.2</span>Rolle's theorem and the mean value theorem</a><div class="bk-toc-onpage"><p>On this page</p><a href="#first-the-level-case-rolle-s">First the level case: Rolle's theorem</a><a href="#now-tilt-the-picture">Now tilt the picture</a><a href="#when-a-condition-fails">When a condition fails</a><a href="#what-it-is-good-for">What it is good for</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="first-derivative-test"><a href="first-derivative-test.html"><span class="bk-toc-n">8.3</span>Increasing, decreasing and the first derivative test</a></li><li data-toc-t="concavity-second-test"><a href="concavity-second-test.html"><span class="bk-toc-n">8.4</span>Concavity and the second derivative test</a></li><li data-toc-t="curve-sketching"><a href="curve-sketching.html"><span class="bk-toc-n">8.5</span>Curve sketching</a></li><li data-toc-t="lhospital-rule"><a href="lhospital-rule.html"><span class="bk-toc-n">8.6</span>L'Hôpital's rule</a></li><li data-toc-t="other-indeterminate-forms"><a href="other-indeterminate-forms.html"><span class="bk-toc-n">8.7</span>Other indeterminate forms</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You drive 150 km in two hours, so your average speed is 75 km/h. At some moment your speedometer showed exactly 75. That sounds obvious, and it is a theorem. It turns out to be the tool that lets a <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> say something about its <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>.</p>
+
+<h2 id="first-the-level-case-rolle-s">First the level case: Rolle's theorem</h2>
+<p>Suppose a smooth curve starts and ends at the same height. Then somewhere between, its <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a> is horizontal.</p>
+<p><b><span class="gl" tabindex="0" data-c="rolles-theorem">Rolle's theorem</span>.</b> Let <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> be <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> and <a class="gl" href="../notes/differentiability.html" data-c="differentiable">differentiable</a> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math>, with <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a) = f(b)</annotation></semantics></math>. Then there is a <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> in <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(c) = 0</annotation></semantics></math>.</p>
+<p>The reason uses the last topic. A continuous function on a closed interval has a largest and a smallest output. If one of them is inside the interval, the slope there is 0 by <a class="gl" href="../notes/extreme-values.html" data-c="fermats-theorem">Fermat's theorem</a>. If both are at the ends, then the largest and the smallest output are equal, so <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is constant and the slope is 0 everywhere.</p>
+
+<h2 id="now-tilt-the-picture">Now tilt the picture</h2>
+<figure id="fig-parallel"  class="ccl-figure"><div class="ccl-figimg" data-fig="mean-value-theorem-parallel"><img src="../figures/mean-value-theorem-parallel.svg" alt="A curve joins a dot at input a to a dot at input b. A dashed secant line joins the same dots. At two inputs between a and b, marked c one and c two, a short tangent line runs parallel to the secant line." width="640" height="493" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Here two inputs do the job. The theorem promises at least one. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p><b><span class="gl" tabindex="0" data-c="mean-value-theorem">Mean value theorem</span></b> (MVT for short)<b>.</b> Let <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> be continuous on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> and differentiable on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math>. Then there is a <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> in <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math> with</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">f'(c) = \frac{f(b) - f(a)}{b - a}</annotation></semantics></math></p>
+<p>The right side is the slope of the <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="secant-line">secant line</a>. The left side is the slope of a tangent line. So the theorem says that some tangent line is parallel to the secant line.</p>
+<p>Why is it true? Let <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> be the slope of the secant line and look at <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>m</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">g(x) = f(x) - mx</annotation></semantics></math>. Its two end values are equal, because <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>m</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(b) - f(a) = m(b - a)</annotation></semantics></math>. Rolle's theorem gives a <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(c) = 0</annotation></semantics></math>. Since <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">g'(x) = f'(x) - m</annotation></semantics></math>, that means <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">f'(c) = m</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: find the number.</b> Let <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x) = x^3 - 2x^2</annotation></semantics></math> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 3]</annotation></semantics></math>. Which <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> does the theorem promise?</p>
+<p><b>1. Conditions:</b> a <a class="gl" href="../notes/function-families.html" data-c="polynomial">polynomial</a> is continuous and differentiable everywhere.</p>
+<p><b>2. Average rate:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mrow><mn>3</mn><mo>−</mo><mn>0</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{f(3) - f(0)}{3 - 0}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>9</mn><mo>−</mo><mn>0</mn></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{9 - 0}{3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">= 3</annotation></semantics></math>.</p>
+<p><b>3. Equation:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>c</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f'(c) = 3c^2 - 4c = 3</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>c</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3c^2 - 4c - 3 = 0</annotation></semantics></math>.</p>
+<p><b>4. Solve:</b> <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>4</mn><mo>±</mo><msqrt><mrow><mn>16</mn><mo>+</mo><mn>36</mn></mrow></msqrt></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{4 \pm \sqrt{16 + 36}}{6}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>2</mn><mo>±</mo><msqrt><mn>13</mn></msqrt></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{2 \pm \sqrt{13}}{3}</annotation></semantics></math>. The minus sign gives a negative number, outside the interval. So <math class="ccl-m"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><msqrt><mn>13</mn></msqrt></mrow><mn>3</mn></mfrac><mo>≈</mo><mn>1.87</mn></mrow><annotation encoding="application/x-tex">c = \frac{2 + \sqrt{13}}{3} \approx 1.87</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="when-a-condition-fails">When a condition fails</h2>
+<p>With one corner or one jump the conclusion can be false. A function that rises with slope 1 and then falls with slope −1 has an average slope between these two, and no tangent line has it. The table shows what to check.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Rolle</th><th>Mean value</th></tr></thead>
+<tbody>
+<tr><th>Continuous on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math></th><td>needed</td><td>needed</td></tr>
+<tr><th>Differentiable on <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math></th><td>needed</td><td>needed</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a) = f(b)</annotation></semantics></math></th><td>needed</td><td>not needed</td></tr>
+<tr><th>Promise</th><td><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(c) = 0</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(c)</annotation></semantics></math> is the average rate</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="what-it-is-good-for">What it is good for</h2>
+<p>You will rarely need the number <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> itself. The theorem matters because it lets us argue from slopes to outputs. Here are three uses.</p>
+<p><b>Slope 0 means constant.</b> Suppose <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(x) = 0</annotation></semantics></math> on an interval. Take two inputs <math class="ccl-m"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> there. Then <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(v) - f(u)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f'(c)(v - u)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">= 0</annotation></semantics></math>, so all outputs are equal. We call this the <b><span class="gl" tabindex="0" data-c="zero-derivative-theorem">zero derivative theorem</span></b>. It has a useful partner: if <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x) = g'(x)</annotation></semantics></math> on an interval, then <math class="ccl-m"><semantics><mrow><mi>f</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f - g</annotation></semantics></math> has derivative 0, so <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">f(x) = g(x) + C</annotation></semantics></math> for some constant <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math>. <span class="gl" tabindex="0" data-c="constant-difference">Functions with the same derivative</span> differ by a constant.</p>
+<p><b>A bound on the slope is a bound on the change.</b> If a car never goes above 90 km/h, it covers at most 45 km in half an hour. In symbols, if <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">f'(x) \le M</annotation></semantics></math> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>, then <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>M</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(b) - f(a) \le M(b - a)</annotation></semantics></math>. For the sine, whose slopes lie between −1 and 1, this gives <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>b</mi><mo>−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>a</mi><mo stretchy="false">|</mo><mo>≤</mo><mo stretchy="false">|</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|\sin b - \sin a| \le |b - a|</annotation></semantics></math>.</p>
+<p><b>Counting roots.</b> Between two roots of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> there is a root of <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>. So if <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> is never 0, then <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has at most one root.</p>
+<div class="worked">
+<p><b>Worked problem: exactly one solution.</b> Show that <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>5</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x^5 + 2x = 4</annotation></semantics></math> has exactly one real solution.</p>
+<p><b>1. One side:</b> let <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>5</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">f(x) = x^5 + 2x - 4</annotation></semantics></math>.</p>
+<p><b>2. At least one:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous, <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(1) = -1</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">f(2) = 32</annotation></semantics></math>. By the <a class="gl" href="../notes/intermediate-value-theorem.html" data-c="intermediate-value-theorem">intermediate value theorem</a> there is a root between 1 and 2.</p>
+<p><b>3. At most one:</b> suppose there were two roots. Then <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> would have the same value 0 at both, and Rolle's theorem would give a <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> between them with <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(c) = 0</annotation></semantics></math>.</p>
+<p><b>4. Contradiction:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f'(x) = 5x^4 + 2</annotation></semantics></math> is at least 2 for each <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. So a second root is impossible.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Skipping the conditions.</b> Name them and say why they hold. One line is enough.</li>
+<li><b>Keeping a solution outside <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math>.</b> The promise is about a number between the ends.</li>
+<li><b>Taking the midpoint for <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math>.</b> That works for parabolas and lines.</li>
+<li><b>Mixing up the two value theorems.</b> The intermediate value theorem is about heights. This one is about slopes.</li>
+<li><b>Using "slope 0 means constant" across a gap.</b> The rule needs one interval. A function that is 1 for negative <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> and 2 for positive <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> has derivative 0 wherever it is defined, and it is not constant.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:mean-value-theorem">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="extreme-values.html"><span>&larr; Previous topic</span><b>Extreme values and critical numbers</b></a><a class="tb-chapter-link next" href="first-derivative-test.html"><span>Next topic &rarr;</span><b>Increasing, decreasing and the first derivative test</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/mean-value-theorem.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:mean-value-theorem">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

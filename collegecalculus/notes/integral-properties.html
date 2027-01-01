@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Properties of the integral — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Suppose a friend tells you two facts: the integral of f from 0 to 9 is 5, and the integral from 0 to 4 is 12. You do not know f at all.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/integral-properties.html">
+<meta property="og:title" content="Properties of the integral — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Suppose a friend tells you two facts: the integral of f from 0 to 9 is 5, and the integral from 0 to 4 is 12. You do not know f at all.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/integral-properties.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/integral-properties.html#reading",
+      "name": "Properties of the integral",
+      "url": "https://levlprep.com/collegecalculus/notes/integral-properties.html",
+      "description": "Suppose a friend tells you two facts: the integral of f from 0 to 9 is 5, and the integral from 0 to 4 is 12. You do not know f at all.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "properties of the integral explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The definite integral",
+          "item": "https://levlprep.com/collegecalculus/chapters/definite-integral.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Properties of the integral: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/integral-properties.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="integral-properties" data-unit="definite-integral">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/definite-integral.html">The definite integral</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Properties of the integral: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.4</p>
+<h1 class="deck bk-title" id="r3Title">Properties <span>of the integral</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=integral-properties">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/integral-properties.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="integral-properties">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+    <a class="bk-toc-chap" href="../chapters/definite-integral.html"><span class="bk-toc-chap-n">10</span><span><b>The definite integral</b><small>10 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="definite-integral"><div class="tb-progress-row"><span><b>0</b> of 10 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sigma-notation"><a href="sigma-notation.html"><span class="bk-toc-n">10.1</span>Sigma notation</a></li><li data-toc-t="area-riemann-sums"><a href="area-riemann-sums.html"><span class="bk-toc-n">10.2</span>Area and Riemann sums</a></li><li data-toc-t="definite-integral-definition"><a href="definite-integral-definition.html"><span class="bk-toc-n">10.3</span>The definite integral</a></li><li class="current" data-toc-t="integral-properties"><a href="#main" aria-current="page"><span class="bk-toc-n">10.4</span>Properties of the integral</a><div class="bk-toc-onpage"><p>On this page</p><a href="#rules-for-the-integrand">Rules for the integrand</a><a href="#rules-for-the-limits">Rules for the limits</a><a href="#comparing-and-bounding">Comparing and bounding</a><a href="#absolute-values">Absolute values</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="ftc-part-one"><a href="ftc-part-one.html"><span class="bk-toc-n">10.5</span>The fundamental theorem, part 1</a></li><li data-toc-t="ftc-part-two"><a href="ftc-part-two.html"><span class="bk-toc-n">10.6</span>The fundamental theorem, part 2</a></li><li data-toc-t="net-change"><a href="net-change.html"><span class="bk-toc-n">10.7</span>Net change, displacement and distance</a></li><li data-toc-t="u-substitution"><a href="u-substitution.html"><span class="bk-toc-n">10.8</span>Substitution</a></li><li data-toc-t="substitution-definite"><a href="substitution-definite.html"><span class="bk-toc-n">10.9</span>Substitution in definite integrals</a></li><li data-toc-t="average-value"><a href="average-value.html"><span class="bk-toc-n">10.10</span>The average value of a function</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/area-volume.html"><span class="bk-toc-n">11</span>Area and volume</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Suppose a friend tells you two facts: the integral of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> from 0 to 9 is 5, and the integral from 0 to 4 is 12. You do not know <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> at all. But you can already answer dozens of other questions about it. The rules on this page are the reason. None of them needs a long proof, because each is a rule about sums that survives the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a>.</p>
+
+<h2 id="rules-for-the-integrand">Rules for the integrand</h2>
+<p>In a <a class="gl" href="../notes/area-riemann-sums.html" data-c="riemann-sum">Riemann sum</a> you can take out a common factor and split a sum of terms. So the same holds for integrals:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mi>c</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>d</mi><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">)</mo></mrow><mi>d</mi><mi>x</mi><mo>=</mo><mi>c</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><mi>d</mi><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b \left(cf(x) + dg(x)\right)dx = c\int_a^b f(x)\,dx + d\int_a^b g(x)\,dx</annotation></semantics></math></p>
+<p>This is the <b><span class="gl" tabindex="0" data-c="integral-linearity">linearity of the integral</span></b>. A special case is a constant <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>. Its graph is a horizontal line, so <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>c</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b c\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>c</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= c(b - a)</annotation></semantics></math>, a box.</p>
+<p>For products and quotients there is nothing of this kind. Even <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>x</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b x f(x)\,dx</annotation></semantics></math> cannot be found from <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b f(x)\,dx</annotation></semantics></math>, because <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> weights the strips on the right more than those on the left.</p>
+
+<h2 id="rules-for-the-limits">Rules for the limits</h2>
+<p>Put two regions side by side, and their areas add up. That is <b><span class="gl" tabindex="0" data-c="interval-additivity">additivity over intervals</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>b</mi><mi>c</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>c</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b f(x)\,dx + \int_b^c f(x)\,dx = \int_a^c f(x)\,dx</annotation></semantics></math></p>
+<figure id="fig-split"  class="ccl-figure"><div class="ccl-figimg" data-fig="integral-properties-split"><img src="../figures/integral-properties-split.svg" alt="The region under a wavy curve from a to c is cut by a vertical line at b into a green part and an orange part." width="640" height="419" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The end of the first interval has to be the start of the second one. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>So far <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> was smaller than <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math>. What should an integral from 5 down to 2 mean? We go through the interval backward, so each step <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math> is negative. That gives the rule for <b><span class="gl" tabindex="0" data-c="reversed-limits">reversed limits of integration</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>b</mi><mi>a</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mspace width="2em"></mspace><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>a</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx \qquad \int_a^a f(x)\,dx = 0</annotation></semantics></math></p>
+<p>With these two agreements additivity holds for each order of <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math>. You never have to check which one is the largest.</p>
+<div class="worked">
+<p><b>Worked problem: a puzzle with given pieces.</b> You know <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>7</mn></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^7 f(x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">= 6</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>3</mn><mn>7</mn></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_3^7 f(x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">= 10</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>3</mn></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^3 g(x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= 1</annotation></semantics></math>. Find <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>3</mn><mn>0</mn></msubsup><mo stretchy="false">(</mo><mn>2</mn><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_3^0 (2f(x) + g(x) - 4)\,dx</annotation></semantics></math>.</p>
+<p><b>1. Missing piece:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>3</mn></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^3 f(x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>6</mn><mo>−</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">= 6 - 10</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">= -4</annotation></semantics></math>.</p>
+<p><b>2. Forward:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>3</mn></msubsup><mo stretchy="false">(</mo><mn>2</mn><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^3 (2f(x) + g(x) - 4)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mo>⋅</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 2 \cdot (-4)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>1</mn><mo>−</mo><mn>4</mn><mo>⋅</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">+ 1 - 4 \cdot 3</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">= -19</annotation></semantics></math>.</p>
+<p><b>3. Backward:</b> the limits are reversed, so the answer is 19.</p>
+</div>
+<p>Additivity also helps when a function has different rules on different intervals, or when it contains an absolute value. Cut the interval where the rule changes, and treat each part by itself. For <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x - 1|</annotation></semantics></math> the cut is at 1.</p>
+
+<h2 id="comparing-and-bounding">Comparing and bounding</h2>
+<p>If <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x) \le g(x)</annotation></semantics></math> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>, then each strip under <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is at most as high as the strip under <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math>. Added up, this gives the <b><span class="gl" tabindex="0" data-c="comparison-property">comparison property of integrals</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> on </mtext><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>≤</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mspace width="2em"></mspace><mo stretchy="false">(</mo><mi>a</mi><mo>≤</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x) \le g(x) \text{ on } [a, b] \quad \Rightarrow \quad \int_a^b f(x)\,dx \le \int_a^b g(x)\,dx \qquad (a \le b)</annotation></semantics></math></p>
+<p>The most useful case compares <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> with constants. If <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> is the smallest output on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math> the largest, then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≤</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>≤</mo><mi>M</mi><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)</annotation></semantics></math></p>
+<p>In the picture, a small box fits into the region, and a large box contains it.</p>
+<figure id="fig-boxes"  class="ccl-figure"><div class="ccl-figimg" data-fig="integral-properties-boxes"><img src="../figures/integral-properties-boxes.svg" alt="The curve rises from height 1 at 0 to height 3 at 2. A green box of height 1 fits under it. A box of height 3 with an orange top contains the whole region under the curve." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The area of the small box is a lower bound for the integral, and the area of the large box is an upper bound. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: an estimate you can prove.</b> Show that <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1 e^{-x^2}\,dx</annotation></semantics></math> lies between 0.36 and 1, and then improve the bounds.</p>
+<p><b>1. Extremes:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-x^2}</annotation></semantics></math> falls on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 1]</annotation></semantics></math>, from 1 to <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup><mo>≈</mo><mn>0.368</mn></mrow><annotation encoding="application/x-tex">e^{-1} \approx 0.368</annotation></semantics></math>. The width is 1, so the integral lies between 0.368 and 1.</p>
+<p><b>2. Cut at 0.5:</b> there the function is <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.25</mn></mrow></msup><mo>≈</mo><mn>0.779</mn></mrow><annotation encoding="application/x-tex">e^{-0.25} \approx 0.779</annotation></semantics></math>.</p>
+<p><b>3. New lower bound:</b> <math class="ccl-m"><semantics><mrow><mn>0.5</mn><mo>⋅</mo><mn>0.779</mn><mo>+</mo><mn>0.5</mn><mo>⋅</mo><mn>0.368</mn></mrow><annotation encoding="application/x-tex">0.5 \cdot 0.779 + 0.5 \cdot 0.368</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>0.573</mn></mrow><annotation encoding="application/x-tex">\approx 0.573</annotation></semantics></math>. Round it down to 0.57.</p>
+<p><b>4. New upper bound:</b> <math class="ccl-m"><semantics><mrow><mn>0.5</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>0.5</mn><mo>⋅</mo><mn>0.779</mn></mrow><annotation encoding="application/x-tex">0.5 \cdot 1 + 0.5 \cdot 0.779</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>0.889</mn></mrow><annotation encoding="application/x-tex">\approx 0.889</annotation></semantics></math>. Round it up to 0.89.</p>
+</div>
+<p>Those are of course nothing else than a <a class="gl" href="../notes/area-riemann-sums.html" data-c="left-right-sum">right sum</a> and a left sum. More cuts give better bounds.</p>
+<p>Why bother, if a calculator gives you 0.7468 in a second? Because you can mistype a formula, and a calculator will not complain. If the display shows 1.46, the bounds tell you that something went wrong. The habit takes a few seconds: look at the interval, look at the smallest and the largest height, and ask whether the answer fits between the two boxes. Bounds are also the way mathematicians prove things about functions that have no formula at all. You will see that in the next topic.</p>
+
+<h2 id="absolute-values">Absolute values</h2>
+<p>For each <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> that is <a class="gl" href="../notes/definite-integral-definition.html" data-c="integrable">integrable</a>, <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">|</mo><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><mo fence="true" stretchy="true">|</mo></mrow><mo>≤</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false">|</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\left|\int_a^b f(x)\,dx\right| \le \int_a^b |f(x)|\,dx</annotation></semantics></math>. On the left, parts above and below the axis may cancel. On the right they cannot. The two sides are equal if <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> does not change its sign. For <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = x</annotation></semantics></math> from −1 to 1 the left side is 0, since the two triangles cancel. The right side is 1, the area of both triangles together.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Adding a constant without the width.</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>2</mn><mn>6</mn></msubsup><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_2^6 (f(x) + 3)\,dx</annotation></semantics></math> has a box of 12, not 3.</li>
+<li><b>Splitting products.</b> There is no such rule.</li>
+<li><b>Taking a variable factor out.</b> Constants may leave the integral. <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> may not.</li>
+<li><b>Reading a comparison backward.</b> From <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>f</mi><mo>≤</mo><mo largeop="true" movablelimits="false">∫</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">\int f \le \int g</annotation></semantics></math> you cannot conclude that <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x) \le g(x)</annotation></semantics></math> at each input.</li>
+<li><b>Comparing powers by habit.</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^3</annotation></semantics></math> is smaller than <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> between 0 and 1, and larger after 1.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integral-properties">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="definite-integral-definition.html"><span>&larr; Previous topic</span><b>The definite integral</b></a><a class="tb-chapter-link next" href="ftc-part-one.html"><span>Next topic &rarr;</span><b>The fundamental theorem, part 1</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/integral-properties.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:integral-properties">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exponential growth and decay — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Ten people who tell a story can tell it to ten others in an hour. A thousand people can tell it to a thousand.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/growth-decay.html">
+<meta property="og:title" content="Exponential growth and decay — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Ten people who tell a story can tell it to ten others in an hour. A thousand people can tell it to a thousand.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/growth-decay.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/growth-decay.html#reading",
+      "name": "Exponential growth and decay",
+      "url": "https://levlprep.com/collegecalculus/notes/growth-decay.html",
+      "description": "Ten people who tell a story can tell it to ten others in an hour. A thousand people can tell it to a thousand.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "exponential growth and decay explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rates and approximation",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-applications.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Exponential growth and decay: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/growth-decay.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="growth-decay" data-unit="derivative-applications">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-applications.html">Rates and approximation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Exponential growth and decay: notes</span></nav>
+<p class="issue">Chapter 7 <i></i> Topic 7.4</p>
+<h1 class="deck bk-title" id="r3Title">Exponential growth <span>and decay</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=growth-decay">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/growth-decay.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="growth-decay">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 7 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/more-derivatives.html"><span class="bk-toc-n">6</span>Implicit, inverse and logarithmic derivatives</a>
+    <a class="bk-toc-chap" href="../chapters/derivative-applications.html"><span class="bk-toc-chap-n">7</span><span><b>Rates and approximation</b><small>4 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="derivative-applications"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="related-rates"><a href="related-rates.html"><span class="bk-toc-n">7.1</span>Related rates</a></li><li data-toc-t="linear-approximation"><a href="linear-approximation.html"><span class="bk-toc-n">7.2</span>Linear approximation</a></li><li data-toc-t="differentials-error"><a href="differentials-error.html"><span class="bk-toc-n">7.3</span>Differentials and error</a></li><li class="current" data-toc-t="growth-decay"><a href="#main" aria-current="page"><span class="bk-toc-n">7.4</span>Exponential growth and decay</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-rate-proportional-to-the-amount">A rate proportional to the amount</a><a href="#doubling-time-and-half-life">Doubling time and half-life</a><a href="#reading-age-from-carbon">Reading age from carbon</a><a href="#interest-at-every-moment">Interest at every moment</a><a href="#where-the-model-ends">Where the model ends</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/graph-behavior.html"><span class="bk-toc-n">8</span>What derivatives say about a graph</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Ten people who tell a story can tell it to ten others in an hour. A thousand people can tell it to a thousand. The more there are, the faster the number grows. In a radioactive sample it is the other way round: the fewer atoms are left, the fewer decay in the next second. One short equation covers both.</p>
+
+<h2 id="a-rate-proportional-to-the-amount">A rate proportional to the amount</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> be the amount at time <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>. If its rate of change is proportional to the amount itself, then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dt} = ky</annotation></semantics></math></p>
+<p>with a constant <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math>. This is an equation for an unknown <a class="gl" href="../notes/function-basics.html" data-c="function">function</a>. Which function is, up to a factor, its own <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a>? You know one: <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">e^t</annotation></semantics></math>. Try <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>C</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y = Ce^{kt}</annotation></semantics></math>. The <a class="gl" href="../notes/chain-rule.html" data-c="chain-rule">chain rule</a> gives <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>C</mi><mo>⋅</mo><mi>k</mi><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup><mo>=</mo><mi>k</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dt} = C \cdot ke^{kt} = ky</annotation></semantics></math>. It works for any constant <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math>. At <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> we get <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">y = C</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> is the starting amount <math class="ccl-m"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">y_0</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y = y_0e^{kt}</annotation></semantics></math></p>
+<p>There are no other solutions. (If <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> is one, the derivative of <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>⋅</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>k</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y \cdot e^{-kt}</annotation></semantics></math> turns out to be 0, so that product is constant.) For <math class="ccl-m"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k \gt 0</annotation></semantics></math> this is <b><span class="gl" tabindex="0" data-c="exponential-growth-decay">exponential growth</span></b>, for <math class="ccl-m"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k \lt 0</annotation></semantics></math> <b>exponential decay</b>. The number <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> is the <b><span class="gl" tabindex="0" data-c="growth-constant">growth constant</span></b>. Because <math class="ccl-m"><semantics><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>y</mi></mfrac></mrow><annotation encoding="application/x-tex">k = \frac{y'}{y}</annotation></semantics></math>, it is the <a class="gl" href="../notes/logarithmic-differentiation.html" data-c="relative-rate-of-change">relative rate of change</a>, and its unit is "per hour" or "per year".</p>
+<figure id="fig-factor"  class="ccl-figure"><div class="ccl-figimg" data-fig="growth-decay-factor-step"><img src="../figures/growth-decay-factor-step.svg" alt="Two graphs that start at height 2 and meet again at height 4. The dashed line keeps climbing by equal steps. The green curve doubles again to 8 and pulls away." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> In equal times the line gains equal amounts and the curve gains equal factors. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="doubling-time-and-half-life">Doubling time and half-life</h2>
+<p>How long does it take to double? Solve <math class="ccl-m"><semantics><mrow><msub><mi>y</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup><mo>=</mo><mn>2</mn><msub><mi>y</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">y_0e^{kt} = 2y_0</annotation></semantics></math>. The starting amount cancels, and <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><mi>k</mi></mfrac></mrow><annotation encoding="application/x-tex">t = \frac{\ln 2}{k}</annotation></semantics></math>. This is the <b><span class="gl" tabindex="0" data-c="doubling-time">doubling time</span></b>. It does not depend on how much you have. For decay the <b><span class="gl" tabindex="0" data-c="half-life">half-life</span></b> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><mrow><mo stretchy="false">|</mo><mi>k</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">t_{1/2} = \frac{\ln 2}{|k|}</annotation></semantics></math></p>
+<p>If you know the half-life <math class="ccl-m"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math>, you can skip <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> and write <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mrow><mi>t</mi><mo>/</mo><mi>H</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y = y_0\left(\frac{1}{2}\right)^{t/H}</annotation></semantics></math>. It is the same function in other letters.</p>
+<figure id="fig-tracer"  class="ccl-figure"><div class="ccl-figimg" data-fig="growth-decay-tracer"><img src="../figures/growth-decay-tracer.svg" alt="A falling curve that starts at 800 and passes through 400 at 110 minutes, 200 at 220 minutes and 100 at 330 minutes. Each step of 110 minutes halves the height." width="640" height="525" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Fluorine-18, a tracer for scans. The loss gets smaller and smaller, but the time for half of it stays 110 minutes. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from two data points.</b> A yeast culture weighs 3.0 g at noon and 4.2 g at 14:00. Assume exponential growth. When does it reach 10 g?</p>
+<p><b>1. Start:</b> count <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> in hours from noon, so <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y = 3e^{kt}</annotation></semantics></math>.</p>
+<p><b>2. Find <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mo>=</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">3e^{2k} = 4.2</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>1.4</mn></mrow><mn>2</mn></mfrac><mo>≈</mo><mn>0.168</mn></mrow><annotation encoding="application/x-tex">k = \frac{\ln 1.4}{2} \approx 0.168</annotation></semantics></math> per hour.</p>
+<p><b>3. Solve for the time:</b> <math class="ccl-m"><semantics><mrow><mn>3</mn><msup><mi>e</mi><mrow><mi>k</mi><mi>t</mi></mrow></msup><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">3e^{kt} = 10</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>10</mn><mn>3</mn></mfrac></mrow><mi>k</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\ln\frac{10}{3}}{k}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mfrac><mn>1.204</mn><mn>0.168</mn></mfrac></mrow><annotation encoding="application/x-tex">\approx \frac{1.204}{0.168}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>7.2</mn></mrow><annotation encoding="application/x-tex">\approx 7.2</annotation></semantics></math> hours.</p>
+<p><b>4. Answer:</b> shortly after 19:00, if food and space last that long.</p>
+</div>
+
+<h2 id="reading-age-from-carbon">Reading age from carbon</h2>
+<p>Living things take in carbon-14 from the air, so their share of it stays steady. When they die, no new carbon-14 comes in, and what is there decays with a half-life of about 5,730 years.</p>
+<div class="worked">
+<p><b>Worked problem: a wooden bowl.</b> A bowl has 58% of the carbon-14 of living wood. How old is the wood?</p>
+<p><b>1. Model:</b> <math class="ccl-m"><semantics><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mrow><mi>t</mi><mo>/</mo><mn>5730</mn></mrow></msup><mo>=</mo><mn>0.58</mn></mrow><annotation encoding="application/x-tex">\left(\frac{1}{2}\right)^{t/5730} = 0.58</annotation></semantics></math>.</p>
+<p><b>2. Take logs:</b> <math class="ccl-m"><semantics><mrow><mfrac><mi>t</mi><mn>5730</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>0.58</mn></mrow><annotation encoding="application/x-tex">\frac{t}{5730}\ln\frac{1}{2} = \ln 0.58</annotation></semantics></math>.</p>
+<p><b>3. Solve:</b> <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>5730</mn><mo>⋅</mo><mfrac><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>0.58</mn></mrow><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>0.5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= 5730 \cdot \frac{\ln 0.58}{\ln 0.5}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>5730</mn><mo>⋅</mo><mn>0.786</mn></mrow><annotation encoding="application/x-tex">\approx 5730 \cdot 0.786</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>4500</mn></mrow><annotation encoding="application/x-tex">\approx 4500</annotation></semantics></math> years.</p>
+<p><b>4. Does it fit?</b> A bit more than half is left, so a bit less than one half-life has passed. Yes.</p>
+</div>
+<p>Real laboratories correct this number, because the share of carbon-14 in the air has not always been the same.</p>
+
+<h2 id="interest-at-every-moment">Interest at every moment</h2>
+<p>With yearly interest at the rate <math class="ccl-m"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>, an amount <math class="ccl-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math> grows to <math class="ccl-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">P(1 + r)^t</annotation></semantics></math> after <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> years. If the bank adds a twelfth of the interest each month, you get <math class="ccl-m"><semantics><mrow><mi>P</mi><msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mi>r</mi><mn>12</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow><mrow><mn>12</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P\left(1 + \frac{r}{12}\right)^{12t}</annotation></semantics></math>, which is a little more. Split the year more and more finely, and the amount comes close to</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi>P</mi><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A = Pe^{rt}</annotation></semantics></math></p>
+<p>This is <b><span class="gl" tabindex="0" data-c="continuous-compounding">continuous compounding</span></b>. The money satisfies <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">\frac{dA}{dt} = rA</annotation></semantics></math>, so it is exponential growth with <math class="ccl-m"><semantics><mrow><mi>k</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">k = r</annotation></semantics></math>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>1,000 dollars, 6% a year, 10 years</th><th>Formula</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>Simple interest</th><td><math class="ccl-m"><semantics><mrow><mn>1000</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>0.06</mn><mo>⋅</mo><mn>10</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1000(1 + 0.06 \cdot 10)</annotation></semantics></math></td><td>1,600.00</td></tr>
+<tr><th>Yearly</th><td><math class="ccl-m"><semantics><mrow><mn>1000</mn><mo>⋅</mo><msup><mn>1.06</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">1000 \cdot 1.06^{10}</annotation></semantics></math></td><td>1,790.85</td></tr>
+<tr><th>Monthly</th><td><math class="ccl-m"><semantics><mrow><mn>1000</mn><mo>⋅</mo><msup><mn>1.005</mn><mn>120</mn></msup></mrow><annotation encoding="application/x-tex">1000 \cdot 1.005^{120}</annotation></semantics></math></td><td>1,819.40</td></tr>
+<tr><th>Continuous</th><td><math class="ccl-m"><semantics><mrow><mn>1000</mn><msup><mi>e</mi><mn>0.6</mn></msup></mrow><annotation encoding="application/x-tex">1000e^{0.6}</annotation></semantics></math></td><td>1,822.12</td></tr>
+</tbody>
+</table></div>
+<p>The largest jump comes from earning interest on interest at all. After that, adding it more often changes little.</p>
+
+<h2 id="where-the-model-ends">Where the model ends</h2>
+<p>Nothing grows exponentially forever. A pond fills up, food runs out, a rumor runs out of people. The equation <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dt} = ky</annotation></semantics></math> describes the early phase. Later in the course you will meet a model that has a <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> built in, and others in which something flows in while it decays.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dividing the time in proportion.</b> If half is gone after 110 minutes, a quarter is not gone after 55. About 29% is.</li>
+<li><b>Mixing up <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> and the yearly percent.</b> <math class="ccl-m"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">k = 0.05</annotation></semantics></math> means a factor <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mn>0.05</mn></msup></mrow><annotation encoding="application/x-tex">e^{0.05}</annotation></semantics></math> per year, or 5.13%.</li>
+<li><b>Losing the minus sign.</b> For decay <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> is negative.</li>
+<li><b>Mixing time units.</b> If <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> is per minute, <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> has to be in minutes.</li>
+<li><b>Rounding <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> too early.</b> It sits in an exponent, so a small error grows.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:growth-decay">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="differentials-error.html"><span>&larr; Previous topic</span><b>Differentials and error</b></a><a class="tb-chapter-link next" href="extreme-values.html"><span>Next topic &rarr;</span><b>Extreme values and critical numbers</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/growth-decay.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:growth-decay">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

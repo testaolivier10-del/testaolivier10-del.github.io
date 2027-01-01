@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability density functions — Calculus Notes | LevlPrep</title>
+<meta name="description" content="How long will you wait for the next train? How heavy is the next apple? Such numbers depend on chance, and they can be anything in some interval.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/probability-density.html">
+<meta property="og:title" content="Probability density functions — Calculus Notes | LevlPrep">
+<meta property="og:description" content="How long will you wait for the next train? How heavy is the next apple? Such numbers depend on chance, and they can be anything in some interval.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/probability-density.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/probability-density.html#reading",
+      "name": "Probability density functions",
+      "url": "https://levlprep.com/collegecalculus/notes/probability-density.html",
+      "description": "How long will you wait for the next train? How heavy is the next apple? Such numbers depend on chance, and they can be anything in some interval.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "probability density functions explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Numerical integrals, improper integrals and probability",
+          "item": "https://levlprep.com/collegecalculus/chapters/numerical-improper.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Probability density functions: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/probability-density.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="probability-density" data-unit="numerical-improper">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/numerical-improper.html">Numerical integrals, improper integrals and probability</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Probability density functions: notes</span></nav>
+<p class="issue">Chapter 14 <i></i> Topic 14.7</p>
+<h1 class="deck bk-title" id="r3Title">Probability density <span>functions</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=probability-density">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/probability-density.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="probability-density">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 14 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/integration-techniques.html"><span class="bk-toc-n">13</span>Techniques of integration</a>
+    <a class="bk-toc-chap" href="../chapters/numerical-improper.html"><span class="bk-toc-chap-n">14</span><span><b>Numerical integrals, improper integrals and probability</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="numerical-improper"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="trapezoid-midpoint"><a href="trapezoid-midpoint.html"><span class="bk-toc-n">14.1</span>The midpoint and trapezoidal rules</a></li><li data-toc-t="simpsons-rule"><a href="simpsons-rule.html"><span class="bk-toc-n">14.2</span>Simpson's rule</a></li><li data-toc-t="integration-error"><a href="integration-error.html"><span class="bk-toc-n">14.3</span>Error in numerical integration</a></li><li data-toc-t="improper-infinite-interval"><a href="improper-infinite-interval.html"><span class="bk-toc-n">14.4</span>Improper integrals on infinite intervals</a></li><li data-toc-t="improper-discontinuity"><a href="improper-discontinuity.html"><span class="bk-toc-n">14.5</span>Improper integrals with discontinuities</a></li><li data-toc-t="improper-comparison"><a href="improper-comparison.html"><span class="bk-toc-n">14.6</span>Comparing improper integrals</a></li><li class="current" data-toc-t="probability-density"><a href="#main" aria-current="page"><span class="bk-toc-n">14.7</span>Probability density functions</a><div class="bk-toc-onpage"><p>On this page</p><a href="#chance-as-an-area">Chance as an area</a><a href="#mean-and-median">Mean and median</a><a href="#waiting-times">Waiting times</a><a href="#the-bell-shaped-curve">The bell-shaped curve</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/differential-equations.html"><span class="bk-toc-n">15</span>First differential equations</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>How long will you wait for the next train? How heavy is the next apple? Such numbers depend on chance, and they can be anything in some interval. With a die you can list the outcomes and give each a probability. Here you cannot: there are endlessly many possible waiting times. What you can do is to describe where the values crowd. And then an integral does the counting.</p>
+
+<h2 id="chance-as-an-area">Chance as an area</h2>
+<p>A quantity of this kind is a <b><span class="gl" tabindex="0" data-c="continuous-random-variable">continuous random variable</span></b>, usually written as a capital <math class="ccl-m"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math>. Its <b><span class="gl" tabindex="0" data-c="probability-density-function">probability density function</span></b> <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has two properties:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn><mspace width="2em"></mspace><mtext>and</mtext><mspace width="2em"></mspace><msubsup><mo largeop="true" movablelimits="false">∫</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x) \ge 0 \qquad \text{and} \qquad \int_{-\infty}^{\infty} f(x)\,dx = 1</annotation></semantics></math></p>
+<p>The probability that <math class="ccl-m"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math> falls between <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> is the area over that interval:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo>≤</mo><mi>X</mi><mo>≤</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">P(a \le X \le b) = \int_a^b f(x)\,dx</annotation></semantics></math></p>
+<figure id="fig-tram"  class="ccl-figure"><div class="ccl-figimg" data-fig="probability-density-tram"><img src="../figures/probability-density-tram.svg" alt="A line for the density (12 minus x) over 72 falls from one sixth at x = 0 to 0 at x = 12. The region from 6 to 12 is shaded and labeled share one fourth. A dashed line marks the mean at 4." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Small delays are common, long ones rare. The dashed line is the mean, the balance point of the region. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Compare it with a rod of uneven material. The mass density tells how much mass there is per meter, and the integral gives the mass of a piece. Here the total "mass" is 1, or 100%. That is also why a height is not a probability. It is a probability per unit of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, and it may well be larger than 1.</p>
+<p>One value alone has the probability 0, since there is no area over a point. So it does not matter whether you write <math class="ccl-m"><semantics><mrow><mo>&lt;</mo></mrow><annotation encoding="application/x-tex">\lt</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mo>≤</mo></mrow><annotation encoding="application/x-tex">\le</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: from a shape to a density.</b> The share of a phone battery that is left in the evening is modeled by <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>c</mi><mi>x</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x) = cx(1 - x)</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0 \le x \le 1</annotation></semantics></math>. Find <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math>, and the probability that less than a quarter is left.</p>
+<p><b>1. Total area:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>1</mn></msubsup><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^1 (x - x^2)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{2} - \frac{1}{3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{6}</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>c</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">c = 6</annotation></semantics></math>.</p>
+<p><b>2. Area up to <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4}</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msubsup><mn>6</mn><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^{1/4} 6(x - x^2)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mn>0</mn><mrow><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">= \Big[3x^2 - 2x^3\Big]_0^{1/4}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>3</mn><mn>16</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>32</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{3}{16} - \frac{1}{32}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>5</mn><mn>32</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{5}{32}</annotation></semantics></math>.</p>
+<p><b>3. Answer:</b> about 0.16, or 16% of the evenings.</p>
+</div>
+
+<h2 id="mean-and-median">Mean and median</h2>
+<p>To find the average of many values, you weigh each value with how often it comes. For a density this gives the <b><span class="gl" tabindex="0" data-c="mean-of-a-density">mean of a density</span></b>, also called the expected value:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>μ</mi><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>x</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\mu = \int_{-\infty}^{\infty} x f(x)\,dx</annotation></semantics></math></p>
+<p>It is the same formula as for the <a class="gl" href="../notes/center-of-mass.html" data-c="center-of-mass">center of mass</a>. If you cut the region under the graph out of cardboard, it balances at <math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math>. (The Greek letter <math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math> is read "mew".)</p>
+<p>The <b><span class="gl" tabindex="0" data-c="median-of-a-density">median of a density</span></b> is the number <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math> with half of the area on each side: <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">∞</mi></mrow><mi>m</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{-\infty}^m f(x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{2}</annotation></semantics></math>. For a symmetric graph the two agree. A long tail on the right pulls the mean to the right, while the median hardly moves. This is why reports on income prefer the median.</p>
+
+<h2 id="waiting-times">Waiting times</h2>
+<p>Drops on a window, calls at a help desk, clicks of a Geiger counter: events that come at random, at a steady average rate. The time from one to the next is described by the <b><span class="gl" tabindex="0" data-c="exponential-density">exponential density</span></b> with the mean <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo>/</mo><mi>m</mi></mrow></msup><mspace width="1em"></mspace><mtext>for </mtext><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x) = \frac{1}{m}e^{-x/m} \quad \text{for } x \ge 0</annotation></semantics></math></p>
+<p>For negative <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> the density is 0. Some books write <math class="ccl-m"><semantics><mrow><mi>λ</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>λ</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda e^{-\lambda x}</annotation></semantics></math> with the rate <math class="ccl-m"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac></mrow><annotation encoding="application/x-tex">\lambda = \frac{1}{m}</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: why the mean is m.</b> Find <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><mfrac><mi>x</mi><mi>m</mi></mfrac><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo>/</mo><mi>m</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^\infty \frac{x}{m}e^{-x/m}\,dx</annotation></semantics></math>.</p>
+<p><b>1. Parts:</b> <math class="ccl-m"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u = x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>d</mi><mi>v</mi><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo>/</mo><mi>m</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dv = \frac{1}{m}e^{-x/m}\,dx</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo>/</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v = -e^{-x/m}</annotation></semantics></math>.</p>
+<p><b>2. Up to <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mo>−</mo><mi>x</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo>/</mo><mi>m</mi></mrow></msup><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mn>0</mn><mi>b</mi></msubsup></mrow><annotation encoding="application/x-tex">\Big[-xe^{-x/m}\Big]_0^b</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mi>b</mi></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo>/</mo><mi>m</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+ \int_0^b e^{-x/m}\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>b</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>b</mi><mo>/</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">= -be^{-b/m}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mi>m</mi><mo>−</mo><mi>m</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>b</mi><mo>/</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">+ m - me^{-b/m}</annotation></semantics></math>.</p>
+<p><b>3. <a class="gl" href="../notes/limit-idea.html" data-c="limit">Limit</a>:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>b</mi><mo>/</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{b/m}</annotation></semantics></math> grows faster than <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>b</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>b</mi><mo>/</mo><mi>m</mi></mrow></msup><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">be^{-b/m} \to 0</annotation></semantics></math>. The value is <math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math>.</p>
+</div>
+<figure id="fig-rain"  class="ccl-figure"><div class="ccl-figimg" data-fig="probability-density-raindrops"><img src="../figures/probability-density-raindrops.svg" alt="The curve one fourth times e to the minus x over 4 falls from 0.25 at x = 0 toward the axis. The region to the right of x = 4 is shaded." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The gaps between raindrops, with the mean 4 seconds. The shaded tail holds the gaps that are longer than the mean. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A useful form is <math class="ccl-m"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>t</mi><mo>/</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(X \gt t) = e^{-t/m}</annotation></semantics></math>. This density has no memory. However long you have waited, the rest of your wait looks just like a fresh start.</p>
+
+<h2 id="the-bell-shaped-curve">The bell-shaped curve</h2>
+<p>Heights, errors of measurement and filled jars often crowd around a middle value in the same way on both sides. The usual model is the <b><span class="gl" tabindex="0" data-c="normal-density">normal density</span></b></p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow><annotation encoding="application/x-tex">f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x - \mu)^2}{2\sigma^2}}</annotation></semantics></math></p>
+<p>Its top is at the mean <math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math>. The number <math class="ccl-m"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> (sigma, the standard deviation) is the distance from the top to each <a class="gl" href="../notes/concavity-second-test.html" data-c="inflection-point">inflection point</a>. There is no <a class="gl" href="../notes/integration-strategy.html" data-c="elementary-function">elementary antiderivative</a>, so the areas come from <a class="gl" href="../notes/trapezoid-midpoint.html" data-c="numerical-integration">numerical integration</a>: about 68% within one <math class="ccl-m"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> of the mean, about 95% within two, and about 99.7% within three.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Density</th><th>Formula</th><th>Mean</th><th>Median</th></tr></thead>
+<tbody>
+<tr><th>level on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math></th><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{b - a}</annotation></semantics></math></td><td>the middle</td><td>the middle</td></tr>
+<tr><th>exponential</th><td><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi><mo>/</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{1}{m}e^{-x/m}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>m</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ln 2</annotation></semantics></math></td></tr>
+<tr><th>normal</th><td>see above</td><td><math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading a height as a probability.</b> Integrate.</li>
+<li><b>Forgetting the <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> in the mean.</b> Without it the integral is 1.</li>
+<li><b>Integrating over the wrong interval.</b> If the density is 0 outside <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>10</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 10]</annotation></semantics></math>, the limits are 0 and 10.</li>
+<li><b>Taking the mean for the median.</b> They agree only if both sides balance.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:probability-density">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="improper-comparison.html"><span>&larr; Previous topic</span><b>Comparing improper integrals</b></a><a class="tb-chapter-link next" href="differential-equation-solutions.html"><span>Next topic &rarr;</span><b>What a differential equation is</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/probability-density.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:probability-density">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

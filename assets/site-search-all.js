@@ -51,6 +51,11 @@
     { key: 'humanphysiology', searchLabel: 'Human Physiology', name: 'Human Physiology', dir: 'humanphysiology', aliases: ['physiology', 'human-phys', 'hph'], status: 'live' },
     { key: 'ecology', searchLabel: 'Ecology', name: 'Ecology', dir: 'ecology', aliases: ['general-ecology', 'eco'], status: 'live' },
     { key: 'immunology', searchLabel: 'Immunology', name: 'Immunology', dir: 'immunology', aliases: ['immuno', 'immunobiology', 'imm'], status: 'live' },
+    { key: 'collegecalculus', searchLabel: 'Calculus', name: 'Calculus', dir: 'collegecalculus', aliases: ['college-calculus', 'calculus-1', 'calculus-2', 'calc-1', 'calc-2', 'ccl'], status: 'live' },
+    { key: 'intropsychology', searchLabel: 'Introductory Psychology', name: 'Introductory Psychology', dir: 'intropsychology', aliases: ['intro-psych', 'introduction-to-psychology', 'general-psychology', 'ips'], status: 'live' },
+    { key: 'sociology', searchLabel: 'Sociology', name: 'Sociology', dir: 'sociology', aliases: ['introduction-to-sociology', 'intro-sociology', 'sgy'], status: 'live' },
+    { key: 'developmentalpsychology', searchLabel: 'Developmental Psychology', name: 'Developmental Psychology', dir: 'developmentalpsychology', aliases: ['lifespan-development', 'human-development', 'dev-psych', 'dvp'], status: 'live' },
+    { key: 'nutrition', searchLabel: 'Nutrition', name: 'Nutrition', dir: 'nutrition', aliases: ['human-nutrition', 'intro-nutrition', 'ntr'], status: 'live' },
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The intermediate value theorem — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Some equations cannot be solved with algebra. Try cos x = x³ . Before you spend an evening on it, you would like to know that a solution exists.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/intermediate-value-theorem.html">
+<meta property="og:title" content="The intermediate value theorem — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Some equations cannot be solved with algebra. Try cos x = x³ . Before you spend an evening on it, you would like to know that a solution exists.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/intermediate-value-theorem.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/intermediate-value-theorem.html#reading",
+      "name": "The intermediate value theorem",
+      "url": "https://levlprep.com/collegecalculus/notes/intermediate-value-theorem.html",
+      "description": "Some equations cannot be solved with algebra. Try cos x = x³ . Before you spend an evening on it, you would like to know that a solution exists.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the intermediate value theorem explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Continuity",
+          "item": "https://levlprep.com/collegecalculus/chapters/continuity.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The intermediate value theorem: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/intermediate-value-theorem.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="intermediate-value-theorem" data-unit="continuity">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/continuity.html">Continuity</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The intermediate value theorem: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.3</p>
+<h1 class="deck bk-title" id="r3Title">The intermediate <span>value theorem</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=intermediate-value-theorem">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/intermediate-value-theorem.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="intermediate-value-theorem">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/limits.html"><span class="bk-toc-n">2</span>Limits</a>
+    <a class="bk-toc-chap" href="../chapters/continuity.html"><span class="bk-toc-chap-n">3</span><span><b>Continuity</b><small>3 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="continuity"><div class="tb-progress-row"><span><b>0</b> of 3 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="continuity-point"><a href="continuity-point.html"><span class="bk-toc-n">3.1</span>Continuity at a point</a></li><li data-toc-t="types-discontinuity"><a href="types-discontinuity.html"><span class="bk-toc-n">3.2</span>Types of discontinuity</a></li><li class="current" data-toc-t="intermediate-value-theorem"><a href="#main" aria-current="page"><span class="bk-toc-n">3.3</span>The intermediate value theorem</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-theorem">The theorem</a><a href="#what-it-promises-and-what-it">What it promises and what it does not</a><a href="#trapping-a-root">Trapping a root</a><a href="#from-exists-to-a-number">From &quot;exists&quot; to a number</a><a href="#a-surprising-use">A surprising use</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-idea.html"><span class="bk-toc-n">4</span>The derivative</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Some equations cannot be solved with algebra. Try <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\cos x = x^3</annotation></semantics></math>. Before you spend an evening on it, you would like to know that a solution exists. <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">Continuity</a> answers that kind of question.</p>
+
+<h2 id="the-theorem">The theorem</h2>
+<p>Put a dot at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, f(a))</annotation></semantics></math> and another at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>,</mo><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b, f(b))</annotation></semantics></math>. Draw a horizontal line at some height <math class="ccl-m"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math> between them. Now join the dots with an unbroken curve. You have to cross the line.</p>
+<figure id="fig-cross"  class="ccl-figure"><div class="ccl-figimg" data-fig="intermediate-value-theorem-crossing"><img src="../figures/intermediate-value-theorem-crossing.svg" alt="A continuous curve runs from a low dot at input a to a higher dot at input b. A horizontal line at a height N between them crosses the curve 3 times, at inputs marked c on the horizontal axis." width="640" height="515" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The curve may cross more than once. It cannot cross zero times. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>That is the <b><span class="gl" tabindex="0" data-c="intermediate-value-theorem">intermediate value theorem</span></b>, or IVT:</p>
+<p><b>Condition:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous on the closed interval <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math> is a number between <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(b)</annotation></semantics></math>.</p>
+<p><b>Conclusion:</b> there is at least one <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> in <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">f(c) = N</annotation></semantics></math>.</p>
+<p>The picture makes it look obvious. A full proof rests on the fact that the real number line has no gaps, and books on analysis give it. If you allow only fractions as inputs, the theorem is false: <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x^2 - 2</annotation></semantics></math> goes from −1 at 1 to 2 at 2, and no fraction makes it 0.</p>
+
+<h2 id="what-it-promises-and-what-it">What it promises and what it does not</h2>
+<p>The IVT is an <b><span class="gl" tabindex="0" data-c="existence-theorem">existence theorem</span></b>. It tells you that a <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> is there. Compare:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Claim</th><th>Does the IVT give it?</th></tr></thead>
+<tbody>
+<tr><th>At least one <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">f(c) = N</annotation></semantics></math></th><td>yes</td></tr>
+<tr><th>Exactly one such <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></th><td>no, there could be three or thirty</td></tr>
+<tr><th>The value of <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></th><td>no</td></tr>
+<tr><th>Heights outside <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(a)</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(b)</annotation></semantics></math> are not reached</th><td>no, the curve may go higher or lower in between</td></tr>
+<tr><th>Anything at all when <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has a break in <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math></th><td>no</td></tr>
+</tbody>
+</table></div>
+<p>The last row deserves an example. For <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x) = \frac{1}{x - 3}</annotation></semantics></math> we have <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(2) = -1</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">f(5) = \frac{1}{2}</annotation></semantics></math>. The outputs change sign, and still <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is nowhere 0. The asymptote at 3 lets the graph change sides without crossing.</p>
+
+<h2 id="trapping-a-root">Trapping a root</h2>
+<p>Most often the target is <math class="ccl-m"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N = 0</annotation></semantics></math>. If a continuous <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> is negative at one end and positive at the other, it has a root between them. To use this for an equation, move everything to one side first.</p>
+<div class="worked">
+<p><b>Worked problem: does a solution exist?</b> Show that <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\cos x = x^3</annotation></semantics></math> has a solution.</p>
+<p><b>1. One side:</b> let <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">g(x) = \cos x - x^3</annotation></semantics></math>. A solution of the equation is a root of <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math>.</p>
+<p><b>2. Condition:</b> cosine and <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^3</annotation></semantics></math> are continuous everywhere, so <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> is continuous on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0, 1]</annotation></semantics></math>.</p>
+<p><b>3. Ends:</b> <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g(0) = 1 - 0 = 1</annotation></semantics></math>, which is positive. <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>≈</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.46</mn></mrow><annotation encoding="application/x-tex">g(1) = \cos 1 - 1 \approx -0.46</annotation></semantics></math>, which is negative. (Radians, as always in calculus.)</p>
+<p><b>4. Conclusion:</b> 0 lies between these, so by the IVT there is a <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> in <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 1)</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(c) = 0</annotation></semantics></math>, that is, <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>c</mi><mo>=</mo><msup><mi>c</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\cos c = c^3</annotation></semantics></math>.</p>
+</div>
+<p>How do you find the interval? Try easy inputs such as 0, 1, −1 and 2 until the sign changes. If you find none, that proves nothing. The function may have no root, or you may have stepped over two at once.</p>
+
+<h2 id="from-exists-to-a-number">From "exists" to a number</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="bisection-method">bisection method</span></b> squeezes the root. Cut the interval in half and find the sign at the middle. One of the halves still has a sign change, so it still holds a root. Keep it and cut again.</p>
+<figure id="fig-halves"  class="ccl-figure"><div class="ccl-figimg" data-fig="intermediate-value-theorem-bisection"><img src="../figures/intermediate-value-theorem-bisection.svg" alt="Five bars, one under the other. The first runs from 1 to 2. Each next bar is half as long and lies inside the one above, always with a minus sign at its left end and a plus sign at its right end. The last bar runs from 1.5625 to 1.625." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> After four halvings the root is known to within 0.0625. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three halvings.</b> Find an interval of width 0.125 that holds a root of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">f(x) = x^3 + x - 4</annotation></semantics></math>.</p>
+<p><b>1. Start:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(1) = -2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">f(2) = 6</annotation></semantics></math>. The root is in <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1, 2]</annotation></semantics></math>.</p>
+<p><b>2. Middle 1.5:</b> <math class="ccl-m"><semantics><mrow><mn>3.375</mn><mo>+</mo><mn>1.5</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>0.875</mn></mrow><annotation encoding="application/x-tex">3.375 + 1.5 - 4 = 0.875</annotation></semantics></math>, positive. Keep <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1, 1.5]</annotation></semantics></math>.</p>
+<p><b>3. Middle 1.25:</b> <math class="ccl-m"><semantics><mrow><mn>1.953</mn><mo>+</mo><mn>1.25</mn><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1.953 + 1.25 - 4</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.797</mn></mrow><annotation encoding="application/x-tex">= -0.797</annotation></semantics></math>, negative. Keep <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>1.25</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1.25, 1.5]</annotation></semantics></math>.</p>
+<p><b>4. Middle 1.375:</b> <math class="ccl-m"><semantics><mrow><mn>2.600</mn><mo>+</mo><mn>1.375</mn><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2.600 + 1.375 - 4</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.025</mn></mrow><annotation encoding="application/x-tex">= -0.025</annotation></semantics></math>, negative. Keep <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>1.375</mn><mo>,</mo><mn>1.5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1.375, 1.5]</annotation></semantics></math>.</p>
+<p>After <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> halvings the width is the first width divided by <math class="ccl-m"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math>. Ten halvings make it about a thousand times shorter.</p>
+</div>
+
+<h2 id="a-surprising-use">A surprising use</h2>
+<p>At this moment there are two points on the equator, exactly opposite each other, with the same air temperature. Pick a point and let <math class="ccl-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> be its temperature minus the temperature opposite. Walk halfway around: now the two points have swapped places, so <math class="ccl-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> has changed its sign. Temperature varies continuously from place to place, so somewhere on the walk <math class="ccl-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> was 0.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Not mentioning continuity.</b> Without it the argument has no reason. Say why <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous.</li>
+<li><b>Using ends with the same sign to rule out a root.</b> The theorem stays silent there.</li>
+<li><b>Claiming exactly one root.</b> You need an extra reason, such as a function that keeps rising.</li>
+<li><b>Checking the sign of the wrong function.</b> For <math class="ccl-m"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(x) = k(x)</annotation></semantics></math>, test the difference <math class="ccl-m"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>k</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(x) - k(x)</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:intermediate-value-theorem">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="types-discontinuity.html"><span>&larr; Previous topic</span><b>Types of discontinuity</b></a><a class="tb-chapter-link next" href="derivative-at-point.html"><span>Next topic &rarr;</span><b>The derivative at a point</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/intermediate-value-theorem.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:intermediate-value-theorem">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

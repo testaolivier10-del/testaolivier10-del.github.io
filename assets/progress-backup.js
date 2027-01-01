@@ -58,6 +58,11 @@
     { storagePrefix: 'humanphysiology_' },
     { storagePrefix: 'ecology_' },
     { storagePrefix: 'immunology_' },
+    { storagePrefix: 'collegecalculus_' },
+    { storagePrefix: 'intropsychology_' },
+    { storagePrefix: 'sociology_' },
+    { storagePrefix: 'developmentalpsychology_' },
+    { storagePrefix: 'nutrition_' },
   ];
   // courses:end
   var PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }));

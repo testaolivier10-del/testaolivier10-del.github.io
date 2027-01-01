@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear first-order equations — Calculus Notes | LevlPrep</title>
+<meta name="description" content="You cannot sort the letters in y′ + y = x . Whatever you do, a sum stays in the way.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/linear-first-order.html">
+<meta property="og:title" content="Linear first-order equations — Calculus Notes | LevlPrep">
+<meta property="og:description" content="You cannot sort the letters in y′ + y = x . Whatever you do, a sum stays in the way.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/linear-first-order.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/linear-first-order.html#reading",
+      "name": "Linear first-order equations",
+      "url": "https://levlprep.com/collegecalculus/notes/linear-first-order.html",
+      "description": "You cannot sort the letters in y′ + y = x . Whatever you do, a sum stays in the way.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "linear first-order equations explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "First differential equations",
+          "item": "https://levlprep.com/collegecalculus/chapters/differential-equations.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Linear first-order equations: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/linear-first-order.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="linear-first-order" data-unit="differential-equations">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/differential-equations.html">First differential equations</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Linear first-order equations: notes</span></nav>
+<p class="issue">Chapter 15 <i></i> Topic 15.7</p>
+<h1 class="deck bk-title" id="r3Title">Linear first-order <span>equations</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=linear-first-order">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/linear-first-order.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="linear-first-order">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 15 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/numerical-improper.html"><span class="bk-toc-n">14</span>Numerical integrals, improper integrals and probability</a>
+    <a class="bk-toc-chap" href="../chapters/differential-equations.html"><span class="bk-toc-chap-n">15</span><span><b>First differential equations</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="differential-equations"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="differential-equation-solutions"><a href="differential-equation-solutions.html"><span class="bk-toc-n">15.1</span>What a differential equation is</a></li><li data-toc-t="slope-fields"><a href="slope-fields.html"><span class="bk-toc-n">15.2</span>Slope fields</a></li><li data-toc-t="eulers-method"><a href="eulers-method.html"><span class="bk-toc-n">15.3</span>Euler's method</a></li><li data-toc-t="separable-equations"><a href="separable-equations.html"><span class="bk-toc-n">15.4</span>Separable equations</a></li><li data-toc-t="mixing-cooling"><a href="mixing-cooling.html"><span class="bk-toc-n">15.5</span>Mixing and cooling problems</a></li><li data-toc-t="logistic-growth"><a href="logistic-growth.html"><span class="bk-toc-n">15.6</span>Logistic growth</a></li><li class="current" data-toc-t="linear-first-order"><a href="#main" aria-current="page"><span class="bk-toc-n">15.7</span>Linear first-order equations</a><div class="bk-toc-onpage"><p>On this page</p><a href="#linear-equations">Linear equations</a><a href="#the-integrating-factor">The integrating factor</a><a href="#what-the-solution-looks-like">What the solution looks like</a><a href="#tanks-with-a-changing-volume">Tanks with a changing volume</a><a href="#a-simple-circuit">A simple circuit</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="second-order-linear"><a href="second-order-linear.html"><span class="bk-toc-n">15.8</span>Second-order linear equations</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/sequences-series.html"><span class="bk-toc-n">16</span>Sequences and series</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>You cannot sort the letters in <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' + y = x</annotation></semantics></math>. Whatever you do, a sum stays in the way. But look at an equation that is just as mixed and still easy: <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2y' + 2xy = \cos x</annotation></semantics></math>. The left side is <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math> times <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math> plus <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math> times <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>. That is the <a class="gl" href="../notes/product-rule.html" data-c="product-rule">product rule</a>! So the equation says <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(x^2y)' = \cos x</annotation></semantics></math>, and one integration gives <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mi>y</mi><mo>=</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x^2y = \sin x + C</annotation></semantics></math>.</p>
+<p>It would be nice if each left side were a finished product rule. It seldom is. But you can make it one.</p>
+
+<h2 id="linear-equations">Linear equations</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="linear-first-order-equation">linear first-order equation</span></b> contains <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math> only to the first power and never multiplied together. If you divide by the factor in front of <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math>, you get the <b>standard form</b></p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>y</mi><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y' + p(x)y = q(x)</annotation></semantics></math></p>
+<p>What <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> does is not important. <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup><mi>y</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">y' + x^3y = e^x</annotation></semantics></math> is linear, <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' + y^2 = x</annotation></semantics></math> is not.</p>
+
+<h2 id="the-integrating-factor">The integrating factor</h2>
+<p>We look for a <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> <math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math> (the Greek letter mu) with which the left side becomes a product rule. We want</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>μ</mi><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mi>μ</mi><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mi>μ</mi><mi>y</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>μ</mi><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mrow><mi>μ</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">\mu y' + \mu p(x)y = (\mu y)' = \mu y' + \mu' y</annotation></semantics></math></p>
+<p>Compare the terms with <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>: we need <math class="ccl-m"><semantics><mrow><mrow><mi>μ</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu' = p(x)\mu</annotation></semantics></math>. That is <a class="gl" href="../notes/separable-equations.html" data-c="separable-equation">separable</a>, and a solution is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>μ</mi><mo>=</mo><msup><mi>e</mi><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\mu = e^{\int p(x)\,dx}</annotation></semantics></math></p>
+<p>This is the <b>integrating factor</b>. Any <a class="gl" href="../notes/antiderivatives.html" data-c="antiderivative">antiderivative</a> of <math class="ccl-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> will do, so leave out the constant. Then the equation reads <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>μ</mi><mi>y</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>μ</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">(\mu y)' = \mu q</annotation></semantics></math>. Integrate and divide by <math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: the method in four steps.</b> Solve <math class="ccl-m"><semantics><mrow><mi>x</mi><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>−</mo><mn>2</mn><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">xy' - 2y = x^3\sin x</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \gt 0</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y(\pi) = 0</annotation></semantics></math>.</p>
+<p><b>1. Standard form:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>−</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' - \frac{2}{x}y = x^2\sin x</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>2</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">p(x) = -\frac{2}{x}</annotation></semantics></math>.</p>
+<p><b>2. Factor:</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\int -\frac{2}{x}\,dx = -2\ln x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>μ</mi><mo>=</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></msup><mo>=</mo><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mu = e^{-2\ln x} = x^{-2}</annotation></semantics></math>.</p>
+<p><b>3. Multiply and integrate:</b> <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup><mi>y</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">(x^{-2}y)' = \sin x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup><mi>y</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x^{-2}y = -\cos x + C</annotation></semantics></math>.</p>
+<p><b>4. Solve for <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and use the condition:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>C</mi><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = x^2(C - \cos x)</annotation></semantics></math>. At <math class="ccl-m"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math>: <math class="ccl-m"><semantics><mrow><msup><mi>π</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>C</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\pi^2(C + 1) = 0</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>C</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C = -1</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = -x^2(1 + \cos x)</annotation></semantics></math>.</p>
+</div>
+<p>Do not simplify <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2\ln x}</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">-2x</annotation></semantics></math>. The factor in front of the <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a> goes into the exponent: <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup></mrow></msup><mo>=</mo><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^{\ln x^{-2}} = x^{-2}</annotation></semantics></math>.</p>
+
+<h2 id="what-the-solution-looks-like">What the solution looks like</h2>
+<p>For <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' + y = x</annotation></semantics></math> the factor is <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math>, and you get <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>+</mo><mi>C</mi><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">y = x - 1 + Ce^{-x}</annotation></semantics></math>. The result has two parts. One, <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x - 1</annotation></semantics></math>, does not depend on the start. The other one contains <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> and dies away.</p>
+<figure id="fig-family"  class="ccl-figure"><div class="ccl-figimg" data-fig="linear-first-order-family"><img src="../figures/linear-first-order-family.svg" alt="Four solutions of y prime plus y equals x. All of them come closer and closer to the dashed line y = x − 1. The one through (0, 1) is drawn thick." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Four starts, one fate. The part with C fades, and what is left follows the right side with a delay of 1. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>This is typical if <math class="ccl-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> is positive. The <a class="gl" href="../notes/mixing-cooling.html" data-c="gap-equation">gap equation</a> of the last topics is the simplest case: <math class="ccl-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math> are constant.</p>
+
+<h2 id="tanks-with-a-changing-volume">Tanks with a changing volume</h2>
+<p>If inflow and outflow differ, the volume is <math class="ccl-m"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mo>+</mo><mo stretchy="false">(</mo><mtext>in</mtext><mo>−</mo><mtext>out</mtext><mo stretchy="false">)</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">V(t) = V_0 + (\text{in} - \text{out})t</annotation></semantics></math>, and the concentration in the tank is <math class="ccl-m"><semantics><mrow><mfrac><mi>S</mi><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{S}{V(t)}</annotation></semantics></math>. This is <b><span class="gl" tabindex="0" data-c="mixing-with-changing-volume">mixing with a changing volume</span></b>.</p>
+<figure id="fig-tank"  class="ccl-figure"><div class="ccl-figimg" data-fig="linear-first-order-rising-tank"><img src="../figures/linear-first-order-rising-tank.svg" alt="A tank is partly full with 100 plus 2t liters and S(t) kilograms of salt. An arrow in is labeled 6 liters per minute with 0.1 kilograms per liter, an arrow out 4 liters per minute. A small arrow shows that the level rises." width="640" height="451" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The volume grows by 2 liters each minute. The equation holds until the tank is full. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a tank that runs low.</b> A tank holds 60 liters of water with 3 kg of sugar. Pure water comes in at 1 liter per minute, and 3 liters per minute flow out. How much sugar is left after 20 minutes?</p>
+<p><b>1. Volume:</b> <math class="ccl-m"><semantics><mrow><mi>V</mi><mo>=</mo><mn>60</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">V = 60 - 2t</annotation></semantics></math>. It is empty after 30 minutes.</p>
+<p><b>2. Equation:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>S</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn><mo>−</mo><mfrac><mrow><mn>3</mn><mi>S</mi></mrow><mrow><mn>60</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">S' = 0 - \frac{3S}{60 - 2t}</annotation></semantics></math>, or <math class="ccl-m"><semantics><mrow><mrow><mi>S</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mfrac><mn>3</mn><mrow><mn>60</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow></mfrac><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S' + \frac{3}{60 - 2t}S = 0</annotation></semantics></math>.</p>
+<p><b>3. Factor:</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mfrac><mn>3</mn><mrow><mn>60</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int \frac{3}{60 - 2t}\,dt</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>60</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= -\frac{3}{2}\ln(60 - 2t)</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>μ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>60</mn><mo>−</mo><mn>2</mn><mi>t</mi><msup><mo stretchy="false">)</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mu = (60 - 2t)^{-3/2}</annotation></semantics></math>.</p>
+<p><b>4. Solution:</b> <math class="ccl-m"><semantics><mrow><mi>S</mi><mo>=</mo><mi>C</mi><mo stretchy="false">(</mo><mn>60</mn><mo>−</mo><mn>2</mn><mi>t</mi><msup><mo stretchy="false">)</mo><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">S = C(60 - 2t)^{3/2}</annotation></semantics></math> with <math class="ccl-m"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>3</mn><msup><mn>60</mn><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mfrac></mrow><annotation encoding="application/x-tex">C = \frac{3}{60^{3/2}}</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(20)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>3</mn><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>20</mn><mn>60</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= 3\left(\frac{20}{60}\right)^{3/2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>0.58</mn></mrow><annotation encoding="application/x-tex">\approx 0.58</annotation></semantics></math> kg.</p>
+</div>
+
+<h2 id="a-simple-circuit">A simple circuit</h2>
+<p>A coil resists changes of the current. With the inductance <math class="ccl-m"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math>, the resistance <math class="ccl-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> and the voltage <math class="ccl-m"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math>, the current satisfies <math class="ccl-m"><semantics><mrow><mi>L</mi><mrow><mi>I</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mi>R</mi><mi>I</mi><mo>=</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">LI' + RI = V</annotation></semantics></math>. The standard form is <math class="ccl-m"><semantics><mrow><mrow><mi>I</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mfrac><mi>R</mi><mi>L</mi></mfrac><mi>I</mi><mo>=</mo><mfrac><mi>V</mi><mi>L</mi></mfrac></mrow><annotation encoding="application/x-tex">I' + \frac{R}{L}I = \frac{V}{L}</annotation></semantics></math>, and the factor is <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>R</mi><mi>t</mi><mo>/</mo><mi>L</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{Rt/L}</annotation></semantics></math>. For a constant voltage and <math class="ccl-m"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I(0) = 0</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mi>I</mi><mo>=</mo><mfrac><mi>V</mi><mi>R</mi></mfrac><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>R</mi><mi>t</mi><mo>/</mo><mi>L</mi></mrow></msup></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">I = \frac{V}{R}\left(1 - e^{-Rt/L}\right)</annotation></semantics></math>. The current climbs toward <math class="ccl-m"><semantics><mrow><mfrac><mi>V</mi><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{V}{R}</annotation></semantics></math>, the value that Ohm's law gives without the coil.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Equation</th><th>Method</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = x^2</annotation></semantics></math></th><td>integrate</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = xy^2</annotation></semantics></math></th><td>separate (it is not linear)</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mi>x</mi><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' + xy = x</annotation></semantics></math></th><td>both ways work</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>+</mo><mi>y</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' + y = x</annotation></semantics></math></th><td>integrating factor (it is not separable)</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>x</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = x + y^2</annotation></semantics></math></th><td>neither: use a <a class="gl" href="../notes/slope-fields.html" data-c="slope-field">slope field</a> or <a class="gl" href="../notes/eulers-method.html" data-c="eulers-method">Euler's method</a></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Skipping the standard form.</b> The factor in front of <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math> has to be 1 before you read <math class="ccl-m"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(x)</annotation></semantics></math>.</li>
+<li><b>Losing a minus sign.</b> In <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>−</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y' - 5y = 2x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math>.</li>
+<li><b>Multiplying one side only.</b></li>
+<li><b>Dividing everything but the constant.</b> <math class="ccl-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math> is divided by <math class="ccl-m"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math> as well.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:linear-first-order">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="logistic-growth.html"><span>&larr; Previous topic</span><b>Logistic growth</b></a><a class="tb-chapter-link next" href="second-order-linear.html"><span>Next topic &rarr;</span><b>Second-order linear equations</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/linear-first-order.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:linear-first-order">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The fundamental theorem, part 2 — Calculus Notes | LevlPrep</title>
+<meta name="description" content="By now you can find an integral in three ways: with rectangles, with geometry and with a limit of sums. All three are slow, or work for a few functions.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/ftc-part-two.html">
+<meta property="og:title" content="The fundamental theorem, part 2 — Calculus Notes | LevlPrep">
+<meta property="og:description" content="By now you can find an integral in three ways: with rectangles, with geometry and with a limit of sums. All three are slow, or work for a few functions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/ftc-part-two.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/ftc-part-two.html#reading",
+      "name": "The fundamental theorem, part 2",
+      "url": "https://levlprep.com/collegecalculus/notes/ftc-part-two.html",
+      "description": "By now you can find an integral in three ways: with rectangles, with geometry and with a limit of sums. All three are slow, or work for a few functions.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the fundamental theorem part 2 explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The definite integral",
+          "item": "https://levlprep.com/collegecalculus/chapters/definite-integral.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The fundamental theorem, part 2: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/ftc-part-two.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="ftc-part-two" data-unit="definite-integral">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/definite-integral.html">The definite integral</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The fundamental theorem, part 2: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.6</p>
+<h1 class="deck bk-title" id="r3Title">The fundamental theorem, <span>part 2</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=ftc-part-two">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/ftc-part-two.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="ftc-part-two">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+    <a class="bk-toc-chap" href="../chapters/definite-integral.html"><span class="bk-toc-chap-n">10</span><span><b>The definite integral</b><small>10 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="definite-integral"><div class="tb-progress-row"><span><b>0</b> of 10 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sigma-notation"><a href="sigma-notation.html"><span class="bk-toc-n">10.1</span>Sigma notation</a></li><li data-toc-t="area-riemann-sums"><a href="area-riemann-sums.html"><span class="bk-toc-n">10.2</span>Area and Riemann sums</a></li><li data-toc-t="definite-integral-definition"><a href="definite-integral-definition.html"><span class="bk-toc-n">10.3</span>The definite integral</a></li><li data-toc-t="integral-properties"><a href="integral-properties.html"><span class="bk-toc-n">10.4</span>Properties of the integral</a></li><li data-toc-t="ftc-part-one"><a href="ftc-part-one.html"><span class="bk-toc-n">10.5</span>The fundamental theorem, part 1</a></li><li class="current" data-toc-t="ftc-part-two"><a href="#main" aria-current="page"><span class="bk-toc-n">10.6</span>The fundamental theorem, part 2</a><div class="bk-toc-onpage"><p>On this page</p><a href="#from-rate-to-total">From rate to total</a><a href="#why-it-is-true">Why it is true</a><a href="#how-to-use-it">How to use it</a><a href="#check-the-condition">Check the condition</a><a href="#is-the-answer-plausible">Is the answer plausible?</a><a href="#both-parts-together">Both parts together</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="net-change"><a href="net-change.html"><span class="bk-toc-n">10.7</span>Net change, displacement and distance</a></li><li data-toc-t="u-substitution"><a href="u-substitution.html"><span class="bk-toc-n">10.8</span>Substitution</a></li><li data-toc-t="substitution-definite"><a href="substitution-definite.html"><span class="bk-toc-n">10.9</span>Substitution in definite integrals</a></li><li data-toc-t="average-value"><a href="average-value.html"><span class="bk-toc-n">10.10</span>The average value of a function</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/area-volume.html"><span class="bk-toc-n">11</span>Area and volume</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>By now you can find an integral in three ways: with rectangles, with geometry and with a <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> of sums. All three are slow, or work for a few functions. The fourth way is short, and it works whenever you know an <a class="gl" href="../notes/antiderivatives.html" data-c="antiderivative">antiderivative</a>.</p>
+
+<h2 id="from-rate-to-total">From rate to total</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="ftc-2">fundamental theorem of calculus, part 2</span></b> says: if <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math> is any antiderivative of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> there, then</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\int_a^b f(x)\,dx = F(b) - F(a)</annotation></semantics></math></p>
+<p>Some books call it the evaluation theorem. The right side is often written with an <b><span class="gl" tabindex="0" data-c="evaluation-bracket">evaluation bracket</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mi>a</mi><mi>b</mi></msubsup><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Big[F(x)\Big]_a^b = F(b) - F(a)</annotation></semantics></math></p>
+<p>Others use a vertical bar with the two limits, <math class="ccl-m"><semantics><mrow><msubsup><mrow><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo fence="true" stretchy="true">|</mo></mrow><mi>a</mi><mi>b</mi></msubsup></mrow><annotation encoding="application/x-tex">\left.F(x)\right|_a^b</annotation></semantics></math>. The meaning is the same.</p>
+<figure id="fig-rise"  class="ccl-figure"><div class="ccl-figimg" data-fig="ftc-part-two-rise"><img src="../figures/ftc-part-two-rise.svg" alt="On the left the region under the parabola x squared from 1 to 3 is shaded. On the right its antiderivative, x cubed over 3, climbs from one third at 1 to 9 at 3. An orange bar marks this rise." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The area under f from 1 to 3 is how much F climbs from 1 to 3. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="why-it-is-true">Why it is true</h2>
+<p>Part 1 gave us one antiderivative of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>, the <a class="gl" href="../notes/ftc-part-one.html" data-c="accumulation-function">accumulation function</a> <math class="ccl-m"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">= \int_a^x f(t)\,dt</annotation></semantics></math>. Your <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math> is perhaps a different one, but it can differ only by a constant: <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">F(x) = A(x) + C</annotation></semantics></math>. In a difference this constant cancels:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>A</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mo>−</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F(b) - F(a) = A(b) - A(a) = \int_a^b f(t)\,dt - 0</annotation></semantics></math></p>
+<p>That is the whole proof. There is also a picture for it. Cut <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> into small pieces. On each piece <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math> changes by about slope times width, which is <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x_k)\,\Delta x</annotation></semantics></math>. So the <a class="gl" href="../notes/area-riemann-sums.html" data-c="riemann-sum">Riemann sum</a> adds up all the little changes of <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math>. In the total the neighbors cancel, and the change from start to end remains. You have seen this before: it is a <a class="gl" href="../notes/sigma-notation.html" data-c="telescoping-sum">telescoping sum</a>.</p>
+<p>Now it is also clear why antiderivatives and areas share the symbol <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo></mrow><annotation encoding="application/x-tex">\int</annotation></semantics></math>.</p>
+
+<h2 id="how-to-use-it">How to use it</h2>
+<div class="worked">
+<p><b>Worked problem: powers and roots.</b> Find <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mn>4</mn></msubsup><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn></mrow><msqrt><mi>x</mi></msqrt></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^4 \frac{x^2 - 6}{\sqrt{x}}\,dx</annotation></semantics></math>.</p>
+<p><b>1. Condition:</b> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1, 4]</annotation></semantics></math> the denominator is not 0, so the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> is continuous.</p>
+<p><b>2. Rewrite:</b> <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{3/2} - 6x^{-1/2}</annotation></semantics></math>.</p>
+<p><b>3. Antiderivative:</b> <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><msup><mi>x</mi><mrow><mn>5</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>12</mn><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">= \frac{2}{5}x^{5/2} - 12\sqrt{x}</annotation></semantics></math>.</p>
+<p><b>4. Values:</b> <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>64</mn><mn>5</mn></mfrac><mo>−</mo><mn>24</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>11.2</mn></mrow><annotation encoding="application/x-tex">F(4) = \frac{64}{5} - 24 = -11.2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mo>−</mo><mn>12</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>11.6</mn></mrow><annotation encoding="application/x-tex">F(1) = \frac{2}{5} - 12 = -11.6</annotation></semantics></math>.</p>
+<p><b>5. Subtract:</b> <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>11.2</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>11.6</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">-11.2 - (-11.6) = 0.4</annotation></semantics></math>.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: with an absolute value.</b> Find <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>2</mn></msubsup><mo stretchy="false">|</mo><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>2</mn><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^2 |e^x - 2|\,dx</annotation></semantics></math>.</p>
+<p><b>1. Cut:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e^x = 2</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mo>≈</mo><mn>0.693</mn></mrow><annotation encoding="application/x-tex">x = \ln 2 \approx 0.693</annotation></semantics></math>. Before that the inside is negative, after that positive.</p>
+<p><b>2. First part:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow></msubsup><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><msup><mi>e</mi><mi>x</mi></msup><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_0^{\ln 2} (2 - e^x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>e</mi><mi>x</mi></msup><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mn>0</mn><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow></msubsup></mrow><annotation encoding="application/x-tex">= \Big[2x - e^x\Big]_0^{\ln 2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>0</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (2\ln 2 - 2) - (0 - 1)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= 2\ln 2 - 1</annotation></semantics></math>.</p>
+<p><b>3. Second part:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><mn>2</mn></msubsup><mo stretchy="false">(</mo><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{\ln 2}^{2} (e^x - 2)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>2</mn><mi>x</mi><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">= \Big[e^x - 2x\Big]_{\ln 2}^{2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><msup><mi>e</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (e^2 - 4) - (2 - 2\ln 2)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>e</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">= e^2 - 6</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>2</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">+ 2\ln 2</annotation></semantics></math>.</p>
+<p><b>4. Total:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mo>+</mo><mn>4</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>2</mn><mo>≈</mo><mn>3.16</mn></mrow><annotation encoding="application/x-tex">e^2 - 7 + 4\ln 2 \approx 3.16</annotation></semantics></math>.</p>
+</div>
+<p>You do not write <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">+ C</annotation></semantics></math> in a <a class="gl" href="../notes/definite-integral-definition.html" data-c="definite-integral">definite integral</a>. If you did, it would cancel in the last step anyway.</p>
+
+<h2 id="check-the-condition">Check the condition</h2>
+<p>The theorem has one condition, and the <b><span class="gl" tabindex="0" data-c="ftc-2-condition">continuity condition for evaluation</span></b> is easy to forget, because the calculation runs smoothly without it. Take <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{-1}^{1} \frac{1}{x^2}\,dx</annotation></semantics></math>. With <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">F(x) = -\frac{1}{x}</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-1 - 1 = -2</annotation></semantics></math>. But the function is positive, so the answer makes no sense. The reason is the <a class="gl" href="../notes/infinite-limits.html" data-c="vertical-asymptote">vertical asymptote</a> at 0, in the middle of the interval. <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math> is an antiderivative on each side of 0, but not across it. What such an integral means, if anything, is a question for a later chapter.</p>
+<p>A jump is less dangerous. Cut the interval there and treat the parts one by one. Each part has its own antiderivative, and the single value at the jump does not matter.</p>
+<p>So make it a habit to look at the <a class="gl" href="../notes/antiderivatives.html" data-c="integrand">integrand</a> before you start. Is there a denominator? Then ask where it is 0. Is there a <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a> or a root? Then ask where its input is negative. Is there a tangent or a secant? Then look for odd multiples of <math class="ccl-m"><semantics><mrow><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\pi}{2}</annotation></semantics></math>. If one of these places lies in <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>, stop.</p>
+
+<h2 id="is-the-answer-plausible">Is the answer plausible?</h2>
+<p>A quick look at the graph catches most errors. If the function is positive on the interval, the integral has to be positive. If it is positive and never higher than 5 on an interval of length 2, the integral is at most 10. In the first worked problem the integrand is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x = 4</annotation></semantics></math>, so the parts nearly cancel, and a small number like 0.4 is what you would expect. If you had got 40, you would know that something is wrong, even without finding the error.</p>
+<p>You can also check the antiderivative by itself. <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiate</a> <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math>. If you do not get the integrand back, the rest of the work is wasted, no matter how carefully you subtract.</p>
+
+<h2 id="both-parts-together">Both parts together</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Part 1</th><th>Part 2</th></tr></thead>
+<tbody>
+<tr><th>Says</th><td><math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dx}\int_a^x f(t)\,dt</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= f(x)</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>F</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b F'(x)\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= F(b) - F(a)</annotation></semantics></math></td></tr>
+<tr><th>In words</th><td>integrate, then differentiate: you are back at <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></td><td>differentiate, then integrate: you get the change of <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></td></tr>
+<tr><th>Good for</th><td>derivatives of functions defined by an integral</td><td>finding the number</td></tr>
+<tr><th>Needs</th><td><math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> continuous</td><td><math class="ccl-m"><semantics><mrow><mrow><mi>F</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">F'</annotation></semantics></math> continuous on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Losing the brackets.</b> <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(b) - F(a)</annotation></semantics></math> with a negative <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(a)</annotation></semantics></math> turns into a sum.</li>
+<li><b>Assuming that <math class="ccl-m"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F(0) = 0</annotation></semantics></math>.</b> For <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math> the value at 0 is 1.</li>
+<li><b>Putting the limits into <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>.</b> First the antiderivative, then the values.</li>
+<li><b>Running over an asymptote.</b> Look for zeros in each denominator.</li>
+<li><b>Calling the result an area</b> when the graph crosses the axis.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:ftc-part-two">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="ftc-part-one.html"><span>&larr; Previous topic</span><b>The fundamental theorem, part 1</b></a><a class="tb-chapter-link next" href="net-change.html"><span>Next topic &rarr;</span><b>Net change, displacement and distance</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/ftc-part-two.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:ftc-part-two">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

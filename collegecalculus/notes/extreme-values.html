@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extreme values and critical… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="What is the most, what is the least, and when does it happen? A large part of applied calculus comes down to these questions.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/extreme-values.html">
+<meta property="og:title" content="Extreme values and critical… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="What is the most, what is the least, and when does it happen? A large part of applied calculus comes down to these questions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/extreme-values.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/extreme-values.html#reading",
+      "name": "Extreme values and critical numbers",
+      "url": "https://levlprep.com/collegecalculus/notes/extreme-values.html",
+      "description": "What is the most, what is the least, and when does it happen? A large part of applied calculus comes down to these questions.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "extreme values and critical numbers explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What derivatives say about a graph",
+          "item": "https://levlprep.com/collegecalculus/chapters/graph-behavior.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Extreme values and critical numbers: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/extreme-values.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="extreme-values" data-unit="graph-behavior">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/graph-behavior.html">What derivatives say about a graph</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Extreme values and critical numbers: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.1</p>
+<h1 class="deck bk-title" id="r3Title">Extreme values <span>and critical numbers</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=extreme-values">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/extreme-values.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="extreme-values">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-applications.html"><span class="bk-toc-n">7</span>Rates and approximation</a>
+    <a class="bk-toc-chap" href="../chapters/graph-behavior.html"><span class="bk-toc-chap-n">8</span><span><b>What derivatives say about a graph</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="graph-behavior"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="extreme-values"><a href="#main" aria-current="page"><span class="bk-toc-n">8.1</span>Extreme values and critical numbers</a><div class="bk-toc-onpage"><p>On this page</p><a href="#two-kinds-of-high-and-low">Two kinds of high and low</a><a href="#when-you-can-be-sure-they">When you can be sure they exist</a><a href="#where-to-look">Where to look</a><a href="#the-closed-interval-method">The closed interval method</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="mean-value-theorem"><a href="mean-value-theorem.html"><span class="bk-toc-n">8.2</span>Rolle's theorem and the mean value theorem</a></li><li data-toc-t="first-derivative-test"><a href="first-derivative-test.html"><span class="bk-toc-n">8.3</span>Increasing, decreasing and the first derivative test</a></li><li data-toc-t="concavity-second-test"><a href="concavity-second-test.html"><span class="bk-toc-n">8.4</span>Concavity and the second derivative test</a></li><li data-toc-t="curve-sketching"><a href="curve-sketching.html"><span class="bk-toc-n">8.5</span>Curve sketching</a></li><li data-toc-t="lhospital-rule"><a href="lhospital-rule.html"><span class="bk-toc-n">8.6</span>L'Hôpital's rule</a></li><li data-toc-t="other-indeterminate-forms"><a href="other-indeterminate-forms.html"><span class="bk-toc-n">8.7</span>Other indeterminate forms</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>What is the most, what is the least, and when does it happen? A large part of applied calculus comes down to these questions. This page finds the answer on an interval with two ends. You need one <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> and a short list.</p>
+
+<h2 id="two-kinds-of-high-and-low">Two kinds of high and low</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="absolute-maximum">absolute maximum</span></b> of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> on an interval is the largest output there. The <b>absolute minimum</b> is the smallest. Some books say global instead of absolute.</p>
+<p>A <b><span class="gl" tabindex="0" data-c="local-maximum">local maximum</span></b> is more modest. It is an output that no input close by can beat. Think of a hill: it is the highest place around, though a mountain may stand in the next county. A <b>local minimum</b> is the bottom of a valley. Many books say relative instead of local. Extreme value means either a maximum or a minimum.</p>
+<figure id="fig-map"  class="ccl-figure"><div class="ccl-figimg" data-fig="extreme-values-map"><img src="../figures/extreme-values-map.svg" alt="A curve from input a to input b. It rises to a rounded top at c one, falls to a rounded bottom at c two, and climbs to its highest dot at the end b. Short horizontal tangent lines touch the top and the bottom." width="640" height="499" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The local maximum at the first critical number is not the largest output. The right end is higher. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>We compare a local extreme value with inputs on both sides, so an end of the interval does not count as local here. Some books do count ends. The absolute ones are the same for everybody.</p>
+
+<h2 id="when-you-can-be-sure-they">When you can be sure they exist</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="extreme-value-theorem">extreme value theorem</span></b> says:</p>
+<p><b>Conditions:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a>, and the interval <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math> is closed, so it includes both ends.</p>
+<p><b>Conclusion:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has an absolute maximum and an absolute minimum on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>.</p>
+<figure id="fig-none"  class="ccl-figure"><div class="ccl-figimg" data-fig="extreme-values-no-maximum"><img src="../figures/extreme-values-no-maximum.svg" alt="Three small graphs. The first is a rising line that ends in an open dot. The second rises to an open dot and then jumps down. The third goes up without end on both sides of a dashed vertical line." width="640" height="390" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Take away one condition and the largest output can be missing. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In the first picture the outputs get as close to 2.85 as you like and never reach it. Whatever output you name, there is a larger one. If a condition fails, the theorem makes no promise. There may still be a maximum, as for <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4 - x^2</annotation></semantics></math> on the open interval <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-1, 1)</annotation></semantics></math>.</p>
+
+<h2 id="where-to-look">Where to look</h2>
+<p>Stand on the top of a smooth hill. The ground under your feet is level. If it sloped, one direction would lead higher. That is the idea of <b><span class="gl" tabindex="0" data-c="fermats-theorem">Fermat's theorem</span></b>: if <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> has a local maximum or minimum at <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(c)</annotation></semantics></math> exists, then <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(c) = 0</annotation></semantics></math>.</p>
+<p>In symbols, for a maximum: when <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> is small and positive, <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>c</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{f(c + h) - f(c)}{h}</annotation></semantics></math> has a top that is 0 or negative. So the <a class="gl" href="../notes/one-sided-limits.html" data-c="right-hand-limit">right-hand limit</a> is at most 0. When <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math> is negative the quotient is 0 or positive, so the <a class="gl" href="../notes/one-sided-limits.html" data-c="left-hand-limit">left-hand limit</a> is at least 0. The derivative is both <a class="gl" href="../notes/limit-idea.html" data-c="limit">limits</a> at once, and so it is 0.</p>
+<p>A sharp peak has no slope, so the theorem says nothing about it. We need both kinds of place. A <b><span class="gl" tabindex="0" data-c="critical-number">critical number</span></b> of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is a number <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math> in the <a class="gl" href="../notes/function-basics.html" data-c="domain">domain</a> of <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> where <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(c) = 0</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(c)</annotation></semantics></math> does not exist.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Function</th><th>Critical number</th><th>What happens there</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x - 1)^2</annotation></semantics></math></th><td>1, slope 0</td><td>a minimum</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|x + 2|</annotation></semantics></math></th><td>−2, no slope</td><td>a minimum at a corner</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^3</annotation></semantics></math></th><td>0, slope 0</td><td>nothing: the graph keeps rising</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math></th><td>none</td><td>0 is not in the domain</td></tr>
+</tbody>
+</table></div>
+<p>The third row is a warning. Each local extreme value is at a critical number, but a critical number need not give one.</p>
+
+<h2 id="the-closed-interval-method">The closed interval method</h2>
+<p>An absolute extreme value is at an end or inside. If it is inside, it is also local, so it is at a critical number. That leaves a short list:</p>
+<ol>
+<li>Check that <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is continuous on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>.</li>
+<li>Find the critical numbers inside <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a, b)</annotation></semantics></math>. Drop the ones outside.</li>
+<li>Work out <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> at these numbers and at <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math>.</li>
+<li>The largest output is the absolute maximum, and the smallest is the absolute minimum.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: a <a class="gl" href="../notes/function-families.html" data-c="polynomial">polynomial</a>.</b> Find the absolute extreme values of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>8</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">f(x) = x^4 - 8x^2 + 5</annotation></semantics></math> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-1, 3]</annotation></semantics></math>.</p>
+<p><b>1. Condition:</b> a polynomial is continuous, and the interval is closed.</p>
+<p><b>2. Derivative:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>16</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">= 4x^3 - 16x</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>4</mn><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 4x(x - 2)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x + 2)</annotation></semantics></math>, which is 0 at −2, 0 and 2. Drop −2, since it is outside.</p>
+<p><b>3. Outputs:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(-1) = -2</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">f(0) = 5</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">f(2) = -11</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">f(3) = 14</annotation></semantics></math>.</p>
+<p><b>4. Answer:</b> the absolute maximum is 14, at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 3</annotation></semantics></math>. The absolute minimum is −11, at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = 2</annotation></semantics></math>.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: a place without a slope.</b> Do the same for <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(x) = x^{1/3}(8 - x)</annotation></semantics></math> on <math class="ccl-m"><semantics><mrow><mo stretchy="false">[</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mn>8</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-1, 8]</annotation></semantics></math>.</p>
+<p><b>1. Derivative:</b> write <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>8</mn><msup><mi>x</mi><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>−</mo><msup><mi>x</mi><mrow><mn>4</mn><mo>/</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= 8x^{1/3} - x^{4/3}</annotation></semantics></math>. Then <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g'(x)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>8</mn><mn>3</mn></mfrac><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>−</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msup><mi>x</mi><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= \frac{8}{3}x^{-2/3} - \frac{4}{3}x^{1/3}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>3</mn><msup><mi>x</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{4(2 - x)}{3x^{2/3}}</annotation></semantics></math>.</p>
+<p><b>2. Critical numbers:</b> the top is 0 at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = 2</annotation></semantics></math>. The bottom is 0 at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(0)</annotation></semantics></math> exists, so 0 counts as well.</p>
+<p><b>3. Outputs:</b> <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">g(-1) = -9</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(0) = 0</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mroot><mn>2</mn><mn>3</mn></mroot><mo>≈</mo><mn>7.56</mn></mrow><annotation encoding="application/x-tex">g(2) = 6\sqrt[3]{2} \approx 7.56</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(8) = 0</annotation></semantics></math>.</p>
+<p><b>4. Answer:</b> the absolute maximum is <math class="ccl-m"><semantics><mrow><mn>6</mn><mroot><mn>2</mn><mn>3</mn></mroot></mrow><annotation encoding="application/x-tex">6\sqrt[3]{2}</annotation></semantics></math>, at 2. The absolute minimum is −9, at −1.</p>
+</div>
+<p>Combining the two terms into one fraction, as in the first step, shows both kinds of critical number at a glance.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the ends.</b> In both problems above, one of the answers was at an end.</li>
+<li><b>Keeping a critical number outside the interval.</b> It is not a candidate.</li>
+<li><b>Comparing slopes.</b> Put the candidates into <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>, not into <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>.</li>
+<li><b>Answering with the input.</b> "The maximum value" is the output. "Where" asks for the input.</li>
+<li><b>Dividing by a factor that can be 0.</b> From <math class="ccl-m"><semantics><mrow><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><mn>16</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">4x^3 = 16x</annotation></semantics></math>, dividing by <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> loses the solution 0. Factor instead.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:extreme-values">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="growth-decay.html"><span>&larr; Previous topic</span><b>Exponential growth and decay</b></a><a class="tb-chapter-link next" href="mean-value-theorem.html"><span>Next topic &rarr;</span><b>Rolle's theorem and the mean value theorem</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/extreme-values.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:extreme-values">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

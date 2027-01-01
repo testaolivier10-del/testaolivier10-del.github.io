@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telescoping and harmonic series — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Two series that look alike: ∑ 1/(n(n + 1)) and ∑ 1/n . In both the terms shrink to 0. The first has the sum 1, and you can prove it in three lines.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/telescoping-harmonic.html">
+<meta property="og:title" content="Telescoping and harmonic series — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Two series that look alike: ∑ 1/(n(n + 1)) and ∑ 1/n . In both the terms shrink to 0. The first has the sum 1, and you can prove it in three lines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/telescoping-harmonic.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/telescoping-harmonic.html#reading",
+      "name": "Telescoping and harmonic series",
+      "url": "https://levlprep.com/collegecalculus/notes/telescoping-harmonic.html",
+      "description": "Two series that look alike: ∑ 1/(n(n + 1)) and ∑ 1/n . In both the terms shrink to 0. The first has the sum 1, and you can prove it in three lines.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "telescoping and harmonic series explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sequences and series",
+          "item": "https://levlprep.com/collegecalculus/chapters/sequences-series.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Telescoping and harmonic series: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/telescoping-harmonic.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="telescoping-harmonic" data-unit="sequences-series">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/sequences-series.html">Sequences and series</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Telescoping and harmonic series: notes</span></nav>
+<p class="issue">Chapter 16 <i></i> Topic 16.5</p>
+<h1 class="deck bk-title" id="r3Title">Telescoping <span>and harmonic series</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=telescoping-harmonic">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/telescoping-harmonic.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="telescoping-harmonic">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 16 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/differential-equations.html"><span class="bk-toc-n">15</span>First differential equations</a>
+    <a class="bk-toc-chap" href="../chapters/sequences-series.html"><span class="bk-toc-chap-n">16</span><span><b>Sequences and series</b><small>6 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="sequences-series"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sequences"><a href="sequences.html"><span class="bk-toc-n">16.1</span>Sequences</a></li><li data-toc-t="monotone-bounded"><a href="monotone-bounded.html"><span class="bk-toc-n">16.2</span>Monotone and bounded sequences</a></li><li data-toc-t="series-partial-sums"><a href="series-partial-sums.html"><span class="bk-toc-n">16.3</span>Series and partial sums</a></li><li data-toc-t="geometric-series"><a href="geometric-series.html"><span class="bk-toc-n">16.4</span>Geometric series</a></li><li class="current" data-toc-t="telescoping-harmonic"><a href="#main" aria-current="page"><span class="bk-toc-n">16.5</span>Telescoping and harmonic series</a><div class="bk-toc-onpage"><p>On this page</p><a href="#sums-that-fold-up">Sums that fold up</a><a href="#the-harmonic-series">The harmonic series</a><a href="#what-to-take-away">What to take away</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="divergence-test"><a href="divergence-test.html"><span class="bk-toc-n">16.6</span>The test for divergence</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/convergence-tests.html"><span class="bk-toc-n">17</span>Convergence tests</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Two <a class="gl" href="../notes/series-partial-sums.html" data-c="infinite-series">series</a> that look alike: <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n(n + 1)}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n}</annotation></semantics></math>. In both the terms shrink to 0. The first has the sum 1, and you can prove it in three lines. The second has no sum at all, although it takes 12,367 terms just to reach 10. These two are the model cases for everything that follows, so learn them well.</p>
+
+<h2 id="sums-that-fold-up">Sums that fold up</h2>
+<p>You met <a class="gl" href="../notes/sigma-notation.html" data-c="telescoping-sum">telescoping sums</a> with <a class="gl" href="../notes/sigma-notation.html" data-c="sigma-notation">sigma notation</a>. A <b><span class="gl" tabindex="0" data-c="telescoping-series">telescoping series</span></b> is the same idea without an end. If the term is a difference <math class="ccl-m"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>−</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">b_n - b_{n+1}</annotation></semantics></math>, then in the <a class="gl" href="../notes/series-partial-sums.html" data-c="partial-sum">partial sum</a> each piece in the middle appears twice, with opposite signs:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msub><mi>S</mi><mi>N</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>−</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mn>2</mn></msub><mo>−</mo><msub><mi>b</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mo>…</mo><mo>+</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mi>N</mi></msub><mo>−</mo><msub><mi>b</mi><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>b</mi><mn>1</mn></msub><mo>−</mo><msub><mi>b</mi><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">S_N = (b_1 - b_2) + (b_2 - b_3) + \dots + (b_N - b_{N+1}) = b_1 - b_{N+1}</annotation></semantics></math></p>
+<p>So the <a class="gl" href="../notes/series-partial-sums.html" data-c="convergent-series">series converges</a> exactly when <math class="ccl-m"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">b_n</annotation></semantics></math> has a <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a>.</p>
+<figure id="fig-gaps"  class="ccl-figure"><div class="ccl-figimg" data-fig="telescoping-harmonic-gaps"><img src="../figures/telescoping-harmonic-gaps.svg" alt="A bar from 0 to 1, cut at one half, one third, one quarter and so on. The pieces have the lengths 1 minus one half, one half minus one third, one third minus one quarter. Together they fill the bar." width="640" height="320" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> 1/(n(n + 1)) is the gap between 1/n and 1/(n + 1). The gaps lie side by side and fill the unit. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The difference is often hidden. <a class="gl" href="../notes/partial-fractions-linear.html" data-c="partial-fractions">Partial fractions</a> bring it out if the bottom splits into factors. For a <a class="gl" href="../notes/exponentials-logs.html" data-c="logarithm">logarithm</a> of a quotient, use <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mi>p</mi><mi>q</mi></mfrac><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>p</mi><mo>−</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">\ln\frac{p}{q} = \ln p - \ln q</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: a gap of two.</b> Find <math class="ccl-m"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>2</mn><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum_{n=1}^{\infty} \frac{2}{(n + 2)(n + 4)}</annotation></semantics></math>.</p>
+<p><b>1. Split:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>2</mn><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{2}{(n + 2)(n + 4)}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mn>4</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{n + 2} - \frac{1}{n + 4}</annotation></semantics></math>.</p>
+<p><b>2. Write out terms:</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(\frac{1}{3} - \frac{1}{5}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">+ \left(\frac{1}{4} - \frac{1}{6}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>7</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">+ \left(\frac{1}{5} - \frac{1}{7}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">+ \left(\frac{1}{6} - \frac{1}{8}\right)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">+ \dots</annotation></semantics></math></p>
+<p><b>3. What has no partner?</b> At the start <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4}</annotation></semantics></math>. At the end <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mrow><mi>N</mi><mo>+</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">-\frac{1}{N + 3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><mrow><mi>N</mi><mo>+</mo><mn>4</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">-\frac{1}{N + 4}</annotation></semantics></math>.</p>
+<p><b>4. Limit:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo><mn>0</mn><mo>−</mo><mn>0</mn><mo>=</mo><mfrac><mn>7</mn><mn>12</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{3} + \frac{1}{4} - 0 - 0 = \frac{7}{12}</annotation></semantics></math>.</p>
+</div>
+<p>Always write out at least three or four terms. With a gap of two, a piece meets its partner two terms later. If you guess, you will lose one of them.</p>
+<p>And do not stop at "it telescopes". The series <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\sum \ln\frac{n + 1}{n}</annotation></semantics></math> telescopes as well, but <math class="ccl-m"><semantics><mrow><msub><mi>S</mi><mi>N</mi></msub><mo>=</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S_N = \ln(N + 1)</annotation></semantics></math> grows without bound. So this series diverges.</p>
+
+<h2 id="the-harmonic-series">The harmonic series</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="harmonic-series">harmonic series</span></b> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munderover><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">\sum_{n=1}^{\infty} \frac{1}{n} = 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \dots</annotation></semantics></math></p>
+<p>Its name comes from music: a string can also vibrate in halves, thirds and quarters. Its partial sums <math class="ccl-m"><semantics><mrow><msub><mi>H</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">H_n</annotation></semantics></math> are called <b>harmonic numbers</b>. Look at them, and you may well think that they settle: <math class="ccl-m"><semantics><mrow><msub><mi>H</mi><mn>10</mn></msub><mo>≈</mo><mn>2.9</mn></mrow><annotation encoding="application/x-tex">H_{10} \approx 2.9</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msub><mi>H</mi><mn>100</mn></msub><mo>≈</mo><mn>5.2</mn></mrow><annotation encoding="application/x-tex">H_{100} \approx 5.2</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msub><mi>H</mi><mn>1000</mn></msub><mo>≈</mo><mn>7.5</mn></mrow><annotation encoding="application/x-tex">H_{1000} \approx 7.5</annotation></semantics></math>. A pocket calculator will not help you decide.</p>
+<p>An old idea does. It goes back to Nicole Oresme in the 14th century. Do not look at single terms. Take them in <b><span class="gl" tabindex="0" data-c="doubling-blocks">doubling blocks</span></b>.</p>
+<figure id="fig-blocks"  class="ccl-figure"><div class="ccl-figimg" data-fig="telescoping-harmonic-blocks"><img src="../figures/telescoping-harmonic-blocks.svg" alt="Sixteen bars with the heights 1, one half, one third, down to one sixteenth. They are grouped into blocks: the bar one half, the next two bars, the next four, and the next eight. Each block after the first adds up to more than one half." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Block by block: 1/3 + 1/4 is more than 2 · 1/4. The next four terms are more than 4 · 1/8. The next eight are more than 8 · 1/16. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In each block, replace all terms by the last and smallest one. The block with <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>7</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{5}, \frac{1}{6}, \frac{1}{7}, \frac{1}{8}</annotation></semantics></math> has four terms, and none is below <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{8}</annotation></semantics></math>. So it adds up to more than <math class="ccl-m"><semantics><mrow><mfrac><mn>4</mn><mn>8</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{4}{8} = \frac{1}{2}</annotation></semantics></math>. The next block has twice as many terms, each at least half as large. Again you get at least <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math>, and so on without an end. The sum of the first <math class="ccl-m"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">2^k</annotation></semantics></math> terms is at least <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mi>k</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">1 + \frac{k}{2}</annotation></semantics></math>. This has no ceiling, so the harmonic series <b>diverges</b>.</p>
+<div class="worked">
+<p><b>Worked problem: how many terms for a sum of 5?</b></p>
+<p><b>1. With blocks:</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mi>k</mi><mn>2</mn></mfrac><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1 + \frac{k}{2} \ge 5</annotation></semantics></math> gives <math class="ccl-m"><semantics><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">k = 8</annotation></semantics></math>. So <math class="ccl-m"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">2^8 = 256</annotation></semantics></math> terms are surely enough.</p>
+<p><b>2. With the logarithm:</b> for large <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> one has <math class="ccl-m"><semantics><mrow><msub><mi>H</mi><mi>n</mi></msub><mo>≈</mo><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>n</mi><mo>+</mo><mn>0.577</mn></mrow><annotation encoding="application/x-tex">H_n \approx \ln n + 0.577</annotation></semantics></math>. (The next chapter shows why a logarithm appears.) From <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>n</mi><mo>+</mo><mn>0.577</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\ln n + 0.577 = 5</annotation></semantics></math> we get <math class="ccl-m"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>e</mi><mn>4.423</mn></msup><mo>≈</mo><mn>83</mn></mrow><annotation encoding="application/x-tex">n = e^{4.423} \approx 83</annotation></semantics></math>.</p>
+<p><b>3. Compare:</b> exactly, <math class="ccl-m"><semantics><mrow><msub><mi>H</mi><mn>82</mn></msub><mo>≈</mo><mn>4.990</mn></mrow><annotation encoding="application/x-tex">H_{82} \approx 4.990</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><msub><mi>H</mi><mn>83</mn></msub><mo>≈</mo><mn>5.002</mn></mrow><annotation encoding="application/x-tex">H_{83} \approx 5.002</annotation></semantics></math>. The blocks give a safe number, the logarithm a precise one.</p>
+</div>
+
+<h2 id="what-to-take-away">What to take away</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n(n + 1)}</annotation></semantics></math></th><th><math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n}</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><th>Terms</th><td>go to 0</td><td>go to 0</td></tr>
+<tr><th>1,000th term</th><td>about 0.000001</td><td>0.001</td></tr>
+<tr><th>Partial sums</th><td><math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">1 - \frac{1}{N + 1}</annotation></semantics></math></td><td>about <math class="ccl-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>N</mi><mo>+</mo><mn>0.577</mn></mrow><annotation encoding="application/x-tex">\ln N + 0.577</annotation></semantics></math></td></tr>
+<tr><th>Result</th><td>converges to 1</td><td>diverges</td></tr>
+</tbody>
+</table></div>
+<p>Both lists of terms go to 0. The difference is the speed. From now on, the question behind each series is: do the terms shrink <i>fast enough</i>?</p>
+<p>How slow is this growth? To raise the partial sum by 1, you have to multiply the number of terms by about <math class="ccl-m"><semantics><mrow><mi>e</mi><mo>≈</mo><mn>2.7</mn></mrow><annotation encoding="application/x-tex">e \approx 2.7</annotation></semantics></math>. From 10 to 11 takes some 21,000 more terms, and from 20 to 21 takes hundreds of millions. A computer that adds terms for a whole day will see a sum that hardly moves. It will tell you that the series converges, and it will be wrong. That is why we need proofs here, and not only tables.</p>
+<p>The harmonic series also works in disguise. <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mrow><mn>5</mn><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{5n}</annotation></semantics></math> is one fifth of it, and <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>9</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mo>+</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">\frac{1}{8} + \frac{1}{9} + \frac{1}{10} + \dots</annotation></semantics></math> is its tail. Both diverge.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Canceling one piece too many.</b> Write out both ends of the partial sum.</li>
+<li><b>Splitting the series instead of the partial sum.</b> <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>−</mo><mo largeop="true" movablelimits="false">∑</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sum \frac{1}{n} - \sum \frac{1}{n + 1}</annotation></semantics></math> is infinity minus infinity.</li>
+<li><b>Forgetting the last piece.</b> It goes to 0 only if <math class="ccl-m"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">b_n</annotation></semantics></math> does.</li>
+<li><b>Trusting small terms.</b> The harmonic series is the standing warning.</li>
+<li><b>Mixing up two series.</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8}</annotation></semantics></math> is geometric, <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4}</annotation></semantics></math> is harmonic.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:telescoping-harmonic">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="geometric-series.html"><span>&larr; Previous topic</span><b>Geometric series</b></a><a class="tb-chapter-link next" href="divergence-test.html"><span>Next topic &rarr;</span><b>The test for divergence</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/telescoping-harmonic.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:telescoping-harmonic">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

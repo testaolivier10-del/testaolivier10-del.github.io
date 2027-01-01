@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Higher derivatives and motion — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The derivative of a function is a function again, so nothing stops you from differentiating it once more.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/higher-derivatives.html">
+<meta property="og:title" content="Higher derivatives and motion — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The derivative of a function is a function again, so nothing stops you from differentiating it once more.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/higher-derivatives.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/higher-derivatives.html#reading",
+      "name": "Higher derivatives and motion",
+      "url": "https://levlprep.com/collegecalculus/notes/higher-derivatives.html",
+      "description": "The derivative of a function is a function again, so nothing stops you from differentiating it once more.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "higher derivatives and motion explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Derivative rules",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Higher derivatives and motion: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/higher-derivatives.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="higher-derivatives" data-unit="derivative-rules">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-rules.html">Derivative rules</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Higher derivatives and motion: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.7</p>
+<h1 class="deck bk-title" id="r3Title">Higher derivatives <span>and motion</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=higher-derivatives">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/higher-derivatives.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="higher-derivatives">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-idea.html"><span class="bk-toc-n">4</span>The derivative</a>
+    <a class="bk-toc-chap" href="../chapters/derivative-rules.html"><span class="bk-toc-chap-n">5</span><span><b>Derivative rules</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="derivative-rules"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="power-sum-rules"><a href="power-sum-rules.html"><span class="bk-toc-n">5.1</span>Power, constant and sum rules</a></li><li data-toc-t="exponential-derivative"><a href="exponential-derivative.html"><span class="bk-toc-n">5.2</span>The derivative of e to the x</a></li><li data-toc-t="product-rule"><a href="product-rule.html"><span class="bk-toc-n">5.3</span>The product rule</a></li><li data-toc-t="quotient-rule"><a href="quotient-rule.html"><span class="bk-toc-n">5.4</span>The quotient rule</a></li><li data-toc-t="trig-derivatives"><a href="trig-derivatives.html"><span class="bk-toc-n">5.5</span>Derivatives of trig functions</a></li><li data-toc-t="chain-rule"><a href="chain-rule.html"><span class="bk-toc-n">5.6</span>The chain rule</a></li><li class="current" data-toc-t="higher-derivatives"><a href="#main" aria-current="page"><span class="bk-toc-n">5.7</span>Higher derivatives and motion</a><div class="bk-toc-onpage"><p>On this page</p><a href="#once-more-and-once-more">Once more, and once more</a><a href="#position-velocity-acceleration">Position, velocity, acceleration</a><a href="#faster-or-slower">Faster or slower?</a><a href="#beyond-motion">Beyond motion</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/more-derivatives.html"><span class="bk-toc-n">6</span>Implicit, inverse and logarithmic derivatives</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> of a <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> is a function again, so nothing stops you from <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiating</a> it once more. The <span class="gl" tabindex="0" data-c="second-derivative">second derivative</span> tells you how the slope changes. In motion it has a name everybody knows, <span class="gl" tabindex="0" data-c="acceleration">acceleration</span>, and you can feel it in your back when a train starts.</p>
+
+<h2 id="once-more-and-once-more">Once more, and once more</h2>
+<p>The derivative of <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> is the <b>second derivative</b>, written <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math>. Differentiate again and you have the <span class="gl" tabindex="0" data-c="higher-derivative">third derivative</span> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">‴</mo></mrow></mrow><annotation encoding="application/x-tex">f'''</annotation></semantics></math>. From the fourth on, the primes give way to a number in brackets: <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f^{(4)}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f^{(5)}</annotation></semantics></math> and so on. All of them are called <b>higher derivatives</b>, and <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f^{(n)}</annotation></semantics></math> is the nth derivative.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>First</th><th>Second</th><th>Third</th><th>nth</th></tr></thead>
+<tbody>
+<tr><th>Prime notation</th><td><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'(x)</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f''(x)</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">‴</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f'''(x)</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f^{(n)}(x)</annotation></semantics></math></td></tr>
+<tr><th>Leibniz notation</th><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^2y}{dx^2}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>3</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^3y}{dx^3}</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mi>n</mi></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mi>n</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^ny}{dx^n}</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>The brackets matter: <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f^{(4)}</annotation></semantics></math> is a derivative, while <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">f^4</annotation></semantics></math> is a fourth power. And <math class="ccl-m"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>y</mi></mrow><mrow><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d^2y}{dx^2}</annotation></semantics></math> is not the square of <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math>.</p>
+<div class="worked">
+<p><b>Worked problem: down to zero.</b> Find all derivatives of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(x) = x^4 - 5x^2 + 3</annotation></semantics></math>.</p>
+<p><b>1.</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>10</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f'(x) = 4x^3 - 10x</annotation></semantics></math></p>
+<p><b>2.</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">f''(x) = 12x^2 - 10</annotation></semantics></math></p>
+<p><b>3.</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">‴</mo></mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>24</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">f'''(x) = 24x</annotation></semantics></math></p>
+<p><b>4.</b> <math class="ccl-m"><semantics><mrow><msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">f^{(4)}(x) = 24</annotation></semantics></math>, and each one after that is 0.</p>
+<p>Every <a class="gl" href="../notes/function-families.html" data-c="polynomial">polynomial</a> ends this way, because each step lowers the degree by 1.</p>
+</div>
+<p>Other functions never run out, but many show a pattern. <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> stays the same. The sine goes through <math class="ccl-m"><semantics><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">-\sin x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">-\cos x</annotation></semantics></math> and comes back to <math class="ccl-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math> after four steps. <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mi>k</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{kx}</annotation></semantics></math> gains a factor <math class="ccl-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> each time. For <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x}</annotation></semantics></math> you get <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">-\frac{1}{x^2}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mfrac><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{2}{x^3}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>6</mn><msup><mi>x</mi><mn>4</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">-\frac{6}{x^4}</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mfrac><mn>24</mn><msup><mi>x</mi><mn>5</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{24}{x^5}</annotation></semantics></math>: the signs alternate, and the numbers on top are 1, 2, <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3 \cdot 2</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4 \cdot 3 \cdot 2</annotation></semantics></math>. To find a pattern, write out three or four derivatives without multiplying the numbers together.</p>
+<p>Simplify before you differentiate again. A tidy first derivative can save half of the work in the second one.</p>
+
+<h2 id="position-velocity-acceleration">Position, velocity, acceleration</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math> be the position of something that moves along a line. Then <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>s</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(t) = s'(t)</annotation></semantics></math> is its velocity, and the derivative of the velocity is its <b>acceleration</b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>v</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>s</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a(t) = v'(t) = s''(t)</annotation></semantics></math></p>
+<p>If the velocity is in meters per second, the acceleration is in meters per second, per second. That is written m/s². An acceleration of 2 m/s² means that the velocity grows by 2 m/s in each second.</p>
+<figure id="fig-train"  class="ccl-figure"><div class="ccl-figimg" data-fig="higher-derivatives-train"><img src="../figures/higher-derivatives-train.svg" alt="Three graphs over the same 60 seconds. Position climbs in an S shape, velocity rises to a top at 30 seconds and returns to 0, and acceleration falls in a straight line from 1.2 to negative 1.2." width="640" height="744" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Each graph shows the slopes of the one above it. At 30 seconds the train is fastest, and its acceleration is 0. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Read the picture from top to bottom. The position climbs all the time, steeply in the middle. The velocity is largest there. In the second half the train still moves forward, but the acceleration is negative, since it brakes.</p>
+<p>The derivative of the acceleration is called the <b><span class="gl" tabindex="0" data-c="jerk">jerk</span></b>. A driver who presses the brake smoothly keeps it small. A sudden jolt means a large jerk, and that is what makes standing passengers stumble.</p>
+
+<h2 id="faster-or-slower">Faster or slower?</h2>
+<p>A negative acceleration does not always mean slowing down. It means that the velocity moves in the negative direction. What that does to the speed depends on which way the object is going.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th><math class="ccl-m"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \gt 0</annotation></semantics></math></th><th><math class="ccl-m"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \lt 0</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \gt 0</annotation></semantics></math> (forward)</th><td>gets faster</td><td>gets slower</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>v</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \lt 0</annotation></semantics></math> (backward)</th><td>gets slower</td><td>gets faster</td></tr>
+</tbody>
+</table></div>
+<p>Same signs: the speed grows. Opposite signs: the speed drops.</p>
+<div class="worked">
+<p><b>Worked problem: up and down a ramp.</b> A skateboard rolls up a ramp and back. Its distance from the foot of the ramp is <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mi>t</mi><mo>−</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s(t) = 12t - 3t^2</annotation></semantics></math> meters for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0 \le t \le 4</annotation></semantics></math> seconds. Describe the ride.</p>
+<p><b>1. Derivatives:</b> <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mo>−</mo><mn>6</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v(t) = 12 - 6t</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">a(t) = -6</annotation></semantics></math> m/s².</p>
+<p><b>2. Turning point:</b> <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v = 0</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t = 2</annotation></semantics></math>, and <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">s(2) = 12</annotation></semantics></math> m.</p>
+<p><b>3. First two seconds:</b> <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \gt 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \lt 0</annotation></semantics></math>. The board rolls up and slows down.</p>
+<p><b>4. Last two seconds:</b> <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \lt 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \lt 0</annotation></semantics></math>. It rolls down and gets faster, with the same acceleration as before.</p>
+<p><b>5. At the top:</b> the velocity is 0 for an instant, but the acceleration is still −6 m/s². If it were 0 too, the board would stay up there.</p>
+</div>
+
+<h2 id="beyond-motion">Beyond motion</h2>
+<p>The second derivative answers one question everywhere: is the change itself growing or shrinking? If a town's population has <math class="ccl-m"><semantics><mrow><mrow><mi>P</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P' \gt 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>P</mi><mo lspace="0" rspace="0">″</mo></mrow><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P'' \lt 0</annotation></semantics></math>, it grows, but by less each year. Newspapers talk about second derivatives a lot, without the word. "The rise in rents is slowing" does not say that rents are falling.</p>
+<p>Many laws of nature link a function with its own second derivative. For a weight on a spring with <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>3</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">s(t) = \cos 3t</annotation></semantics></math>, you get <math class="ccl-m"><semantics><mrow><mrow><mi>s</mi><mo lspace="0" rspace="0">″</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s''(t)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>3</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">= -9\cos 3t</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= -9s(t)</annotation></semantics></math>. The farther the weight is from the middle, the harder it is pulled back. That is the signature of <a class="gl" href="../notes/trig-derivatives.html" data-c="simple-harmonic-motion">simple harmonic motion</a>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Stopping too early.</b> Write <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">″</mo></mrow></mrow><annotation encoding="application/x-tex">f''</annotation></semantics></math> on separate lines with their names.</li>
+<li><b>Forgetting the <a class="gl" href="../notes/product-rule.html" data-c="product-rule">product rule</a> in the second step.</b> The first derivative of <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup></mrow><annotation encoding="application/x-tex">e^{x^2}</annotation></semantics></math> is <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>x</mi><msup><mi>e</mi><msup><mi>x</mi><mn>2</mn></msup></msup></mrow><annotation encoding="application/x-tex">2xe^{x^2}</annotation></semantics></math>. That is a product now.</li>
+<li><b>Reading "negative acceleration" as "slower".</b> Compare the signs of <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</li>
+<li><b>Thinking that <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v = 0</annotation></semantics></math> forces <math class="ccl-m"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a = 0</annotation></semantics></math>.</b> At a turning point the velocity is changing from one sign to the other.</li>
+<li><b>Mixing up the graphs.</b> Check first if the vertical axis shows <math class="ccl-m"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> or <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:higher-derivatives">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="chain-rule.html"><span>&larr; Previous topic</span><b>The chain rule</b></a><a class="tb-chapter-link next" href="implicit-differentiation.html"><span>Next topic &rarr;</span><b>Implicit differentiation</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/higher-derivatives.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:higher-derivatives">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

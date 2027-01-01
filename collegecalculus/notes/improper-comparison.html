@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparing improper integrals — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Does ∫ from 1 to ∞ of e^(−x²) dx converge? You cannot answer with the definition, because e^(−x²) has no elementary antiderivative.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/improper-comparison.html">
+<meta property="og:title" content="Comparing improper integrals — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Does ∫ from 1 to ∞ of e^(−x²) dx converge? You cannot answer with the definition, because e^(−x²) has no elementary antiderivative.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/improper-comparison.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/improper-comparison.html#reading",
+      "name": "Comparing improper integrals",
+      "url": "https://levlprep.com/collegecalculus/notes/improper-comparison.html",
+      "description": "Does ∫ from 1 to ∞ of e^(−x²) dx converge? You cannot answer with the definition, because e^(−x²) has no elementary antiderivative.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "comparing improper integrals explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Numerical integrals, improper integrals and probability",
+          "item": "https://levlprep.com/collegecalculus/chapters/numerical-improper.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Comparing improper integrals: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/improper-comparison.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="improper-comparison" data-unit="numerical-improper">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/numerical-improper.html">Numerical integrals, improper integrals and probability</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Comparing improper integrals: notes</span></nav>
+<p class="issue">Chapter 14 <i></i> Topic 14.6</p>
+<h1 class="deck bk-title" id="r3Title">Comparing improper <span>integrals</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=improper-comparison">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/improper-comparison.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="improper-comparison">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 14 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/integration-techniques.html"><span class="bk-toc-n">13</span>Techniques of integration</a>
+    <a class="bk-toc-chap" href="../chapters/numerical-improper.html"><span class="bk-toc-chap-n">14</span><span><b>Numerical integrals, improper integrals and probability</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="numerical-improper"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="trapezoid-midpoint"><a href="trapezoid-midpoint.html"><span class="bk-toc-n">14.1</span>The midpoint and trapezoidal rules</a></li><li data-toc-t="simpsons-rule"><a href="simpsons-rule.html"><span class="bk-toc-n">14.2</span>Simpson's rule</a></li><li data-toc-t="integration-error"><a href="integration-error.html"><span class="bk-toc-n">14.3</span>Error in numerical integration</a></li><li data-toc-t="improper-infinite-interval"><a href="improper-infinite-interval.html"><span class="bk-toc-n">14.4</span>Improper integrals on infinite intervals</a></li><li data-toc-t="improper-discontinuity"><a href="improper-discontinuity.html"><span class="bk-toc-n">14.5</span>Improper integrals with discontinuities</a></li><li class="current" data-toc-t="improper-comparison"><a href="#main" aria-current="page"><span class="bk-toc-n">14.6</span>Comparing improper integrals</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-ceiling-or-a-floor">A ceiling or a floor</a><a href="#first-guess-then-prove">First guess, then prove</a><a href="#comparing-by-a-quotient">Comparing by a quotient</a><a href="#how-much-do-i-lose-if">How much do I lose if I stop?</a><a href="#spikes-and-signs">Spikes and signs</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="probability-density"><a href="probability-density.html"><span class="bk-toc-n">14.7</span>Probability density functions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/differential-equations.html"><span class="bk-toc-n">15</span>First differential equations</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Does <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^\infty e^{-x^2}\,dx</annotation></semantics></math> converge? You cannot answer with the definition, because <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-x^2}</annotation></semantics></math> has no <a class="gl" href="../notes/integration-strategy.html" data-c="elementary-function">elementary antiderivative</a>. But you do not need the value to answer. It is enough to put the <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> next to one that you know.</p>
+
+<h2 id="a-ceiling-or-a-floor">A ceiling or a floor</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> be <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a> with <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">0 \le f(x) \le g(x)</annotation></semantics></math> for all <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x \ge a</annotation></semantics></math>. The region under <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> lies inside the region under <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math>. This gives the <b><span class="gl" tabindex="0" data-c="comparison-of-improper-integrals">comparison of improper integrals</span></b>:</p>
+<ul>
+<li>If <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi mathvariant="normal">∞</mi></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^\infty g(x)\,dx</annotation></semantics></math> converges, then <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^\infty f(x)\,dx</annotation></semantics></math> converges. What fits under a finite area is finite.</li>
+<li>If <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^\infty f(x)\,dx</annotation></semantics></math> diverges, then <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi mathvariant="normal">∞</mi></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^\infty g(x)\,dx</annotation></semantics></math> diverges. What covers an infinite area is infinite.</li>
+</ul>
+<p>Why is that true? Since <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> is not negative, the area up to <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> can only grow with <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math>. If it stays below a fixed number, it has to settle somewhere.</p>
+<figure id="fig-ceiling"  class="ccl-figure"><div class="ccl-figimg" data-fig="improper-comparison-ceiling-floor"><img src="../figures/improper-comparison-ceiling-floor.svg" alt="Left: a green curve runs below the dashed curve 1 over x squared, and the region under it is shaded. Right: a dashed wavy curve runs above the curve 1 over x, whose region is shaded." width="640" height="451" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Left: 1/(x² + √x) under the ceiling 1/x². Right: (2 + sin x)/x above the floor 1/x. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>known integral converges</th><th>known integral diverges</th></tr></thead>
+<tbody>
+<tr><th>your function is smaller</th><td>yours converges</td><td>no information</td></tr>
+<tr><th>your function is larger</th><td>no information</td><td>yours diverges</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: the bell-shaped curve.</b> Show that <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^\infty e^{-x^2}\,dx</annotation></semantics></math> converges.</p>
+<p><b>1. Compare exponents:</b> for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x \ge 1</annotation></semantics></math> we have <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2 \ge x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mo>≤</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-x^2} \le e^{-x}</annotation></semantics></math>.</p>
+<p><b>2. Ceiling:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>1</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>x</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_1^\infty e^{-x}\,dx</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= e^{-1}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">≈</mo><mn>0.37</mn></mrow><annotation encoding="application/x-tex">\approx 0.37</annotation></semantics></math>.</p>
+<p><b>3. Conclusion:</b> the <a class="gl" href="../notes/improper-infinite-interval.html" data-c="convergent-improper-integral">integral converges</a>, and its value is at most 0.37. (It is about 0.14.)</p>
+</div>
+<figure id="fig-tail"  class="ccl-figure"><div class="ccl-figimg" data-fig="improper-comparison-bell-tail"><img src="../figures/improper-comparison-bell-tail.svg" alt="The curves e to the minus x squared and e to the minus x meet at x = 1. To the right of 1 the first one runs below the second one. The region under the first curve from 1 on is shaded." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Between 0 and 1 the order is the other way round. That does not matter: a finite piece at the start cannot spoil anything. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="first-guess-then-prove">First guess, then prove</h2>
+<p>For large <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> only the largest terms count. In <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^2 + \sqrt{x}}</annotation></semantics></math> the square rules, so the function behaves like <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^2}</annotation></semantics></math>, and you expect that the integral converges. Then look for the inequality. A larger denominator makes a smaller fraction, so dropping <math class="ccl-m"><semantics><mrow><msqrt><mi>x</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{x}</annotation></semantics></math> gives a ceiling.</p>
+<p>Sometimes the easy inequality points the wrong way. <math class="ccl-m"><semantics><mrow><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>−</mo><mn>3</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{x^2}{x^4 - 3}</annotation></semantics></math> behaves like <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^2}</annotation></semantics></math>, but it is a bit larger. Then take a quotient.</p>
+
+<h2 id="comparing-by-a-quotient">Comparing by a quotient</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> be positive and continuous for <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x \ge a</annotation></semantics></math>. If</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><munder><mo movablelimits="false">lim</mo><mrow><mi>x</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mi>L</mi><mspace width="1em"></mspace><mtext>with</mtext><mspace width="1em"></mspace><mn>0</mn><mo>&lt;</mo><mi>L</mi><mo>&lt;</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\lim_{x \to \infty} \frac{f(x)}{g(x)} = L \quad \text{with} \quad 0 \lt L \lt \infty</annotation></semantics></math></p>
+<p>then both integrals converge, or both diverge. This is the <b><span class="gl" tabindex="0" data-c="quotient-comparison">quotient comparison of integrals</span></b>. (Books also call it the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> comparison test.) The reason: far out, <math class="ccl-m"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math> lies between <math class="ccl-m"><semantics><mrow><mfrac><mi>L</mi><mn>2</mn></mfrac><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{L}{2}g(x)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>L</mi><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2Lg(x)</annotation></semantics></math>. So a constant times <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> is a ceiling, and another one is a floor.</p>
+<div class="worked">
+<p><b>Worked problem: an awkward sign.</b> Does <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>2</mn><mi mathvariant="normal">∞</mi></msubsup><mfrac><msqrt><mrow><mi>x</mi><mo>+</mo><mn>7</mn></mrow></msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi></mrow></mfrac><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_2^\infty \frac{\sqrt{x + 7}}{x^2 - x}\,dx</annotation></semantics></math> converge?</p>
+<p><b>1. Guess:</b> the top behaves like <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{1/2}</annotation></semantics></math> and the bottom like <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math>. So take <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">g(x) = x^{-3/2}</annotation></semantics></math>.</p>
+<p><b>2. Quotient:</b> <math class="ccl-m"><semantics><mrow><mfrac><msqrt><mrow><mi>x</mi><mo>+</mo><mn>7</mn></mrow></msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi></mrow></mfrac><mo>⋅</mo><msup><mi>x</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{\sqrt{x + 7}}{x^2 - x} \cdot x^{3/2}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><msqrt><mrow><mi>x</mi><mo>+</mo><mn>7</mn></mrow></msqrt><msqrt><mi>x</mi></msqrt></mfrac><mo>⋅</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi></mrow></mfrac><mo>→</mo><mn>1</mn><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= \frac{\sqrt{x + 7}}{\sqrt{x}} \cdot \frac{x^2}{x^2 - x} \to 1 \cdot 1</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= 1</annotation></semantics></math>.</p>
+<p><b>3. Known integral:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>2</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>x</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_2^\infty x^{-3/2}\,dx</annotation></semantics></math> converges, since <math class="ccl-m"><semantics><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\frac{3}{2} \gt 1</annotation></semantics></math>.</p>
+<p><b>4. Conclusion:</b> the integral converges. The value is not known by this, but often you only want to know that there is one.</p>
+</div>
+
+<h2 id="how-much-do-i-lose-if">How much do I lose if I stop?</h2>
+<p>A computer cannot integrate to infinity. It stops at some <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math>, and what lies beyond is the <b><span class="gl" tabindex="0" data-c="tail-of-an-integral">tail of an integral</span></b>. A ceiling gives you a bound for the tail. For <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-x^2}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>≥</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x \ge b</annotation></semantics></math> we have <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mi>b</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2 \ge bx</annotation></semantics></math>, so</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>b</mi><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>≤</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>b</mi><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>b</mi><mi>x</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msup><mi>b</mi></mfrac></mrow><annotation encoding="application/x-tex">\int_b^\infty e^{-x^2}\,dx \le \int_b^\infty e^{-bx}\,dx = \frac{e^{-b^2}}{b}</annotation></semantics></math></p>
+<p>For <math class="ccl-m"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b = 2</annotation></semantics></math> that is about 0.009, for <math class="ccl-m"><semantics><mrow><mi>b</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">b = 4</annotation></semantics></math> only 0.00000003. So a piece up to a modest <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> and a good rule such as Simpson's give you the whole integral to several decimals. Tables of the bell curve in statistics can be made this way.</p>
+
+<h2 id="spikes-and-signs">Spikes and signs</h2>
+<p>Everything works in the same way near a <a class="gl" href="../notes/infinite-limits.html" data-c="vertical-asymptote">vertical asymptote</a>. Compare with <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mi>p</mi></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^p}</annotation></semantics></math> near 0, and remember that there the integral converges for <math class="ccl-m"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p \lt 1</annotation></semantics></math>.</p>
+<p>If <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> takes both signs, look at <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|f(x)|</annotation></semantics></math>. If <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi mathvariant="normal">∞</mi></msubsup><mo stretchy="false">|</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^\infty |f(x)|\,dx</annotation></semantics></math> converges, then <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^\infty f(x)\,dx</annotation></semantics></math> converges too. For <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><msup><mi>x</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{\cos x}{x^3}</annotation></semantics></math> the ceiling <math class="ccl-m"><semantics><mrow><mfrac><mn>1</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{x^3}</annotation></semantics></math> settles it.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using the empty boxes of the table.</b> "Smaller than infinite" and "larger than finite" prove nothing.</li>
+<li><b>Turning the inequality of a fraction around.</b> A larger denominator gives a smaller fraction.</li>
+<li><b>Forgetting that both functions must be positive.</b></li>
+<li><b>Checking the inequality at one point.</b> It has to hold from some number on, all the way out.</li>
+<li><b>Taking the ceiling for the value.</b> It is an upper bound.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:improper-comparison">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="improper-discontinuity.html"><span>&larr; Previous topic</span><b>Improper integrals with discontinuities</b></a><a class="tb-chapter-link next" href="probability-density.html"><span>Next topic &rarr;</span><b>Probability density functions</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/improper-comparison.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:improper-comparison">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

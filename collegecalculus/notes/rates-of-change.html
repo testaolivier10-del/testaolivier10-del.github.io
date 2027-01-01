@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rates of change in science and… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The same limit turns up in physics, biology, chemistry and economics, each time with a new name. If you can read one of them, you can read them all.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/rates-of-change.html">
+<meta property="og:title" content="Rates of change in science and… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The same limit turns up in physics, biology, chemistry and economics, each time with a new name. If you can read one of them, you can read them all.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/rates-of-change.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/rates-of-change.html#reading",
+      "name": "Rates of change in science and economics",
+      "url": "https://levlprep.com/collegecalculus/notes/rates-of-change.html",
+      "description": "The same limit turns up in physics, biology, chemistry and economics, each time with a new name. If you can read one of them, you can read them all.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "rates of change in science and economics explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The derivative",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-idea.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Rates of change in science and economics: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/rates-of-change.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="rates-of-change" data-unit="derivative-idea">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-idea.html">The derivative</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Rates of change in science and economics: notes</span></nav>
+<p class="issue">Chapter 4 <i></i> Topic 4.4</p>
+<h1 class="deck bk-title" id="r3Title">Rates of change <span>in science and economics</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=rates-of-change">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/rates-of-change.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="rates-of-change">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 4 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/continuity.html"><span class="bk-toc-n">3</span>Continuity</a>
+    <a class="bk-toc-chap" href="../chapters/derivative-idea.html"><span class="bk-toc-chap-n">4</span><span><b>The derivative</b><small>4 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="derivative-idea"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="derivative-at-point"><a href="derivative-at-point.html"><span class="bk-toc-n">4.1</span>The derivative at a point</a></li><li data-toc-t="derivative-function"><a href="derivative-function.html"><span class="bk-toc-n">4.2</span>The derivative as a function</a></li><li data-toc-t="differentiability"><a href="differentiability.html"><span class="bk-toc-n">4.3</span>Where a derivative fails to exist</a></li><li class="current" data-toc-t="rates-of-change"><a href="#main" aria-current="page"><span class="bk-toc-n">4.4</span>Rates of change in science and economics</a><div class="bk-toc-onpage"><p>On this page</p><a href="#reading-any-rate">Reading any rate</a><a href="#motion-along-a-line">Motion along a line</a><a href="#marginal-cost-and-marginal-revenue">Marginal cost and marginal revenue</a><a href="#the-same-idea-elsewhere">The same idea elsewhere</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/derivative-rules.html"><span class="bk-toc-n">5</span>Derivative rules</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The same <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> turns up in physics, biology, chemistry and economics, each time with a new name. If you can read one of them, you can read them all. The skill is to turn <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f'(a) = -3</annotation></semantics></math> into a sentence that a person in that field would say.</p>
+
+<h2 id="reading-any-rate">Reading any rate</h2>
+<p>For an output <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and an input <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}</annotation></semantics></math> has the unit "unit of <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> per unit of <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>". Use this checklist for the sentence:</p>
+<ul>
+<li><b>When or where:</b> the input <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>.</li>
+<li><b>What:</b> the output quantity.</li>
+<li><b>Which way:</b> growing if the <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> is positive, falling if it is negative.</li>
+<li><b>How fast:</b> the size, with its unit.</li>
+</ul>
+<p>If <math class="ccl-m"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(t)</annotation></semantics></math> is the temperature of an oven in °C after <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> minutes, then <math class="ccl-m"><semantics><mrow><mrow><mi>H</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">H'(5) = -7</annotation></semantics></math> becomes: "Five minutes in, the oven is cooling at 7 °C per minute."</p>
+
+<h2 id="motion-along-a-line">Motion along a line</h2>
+<p>If <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(t)</annotation></semantics></math> is a position on a line, the velocity is <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi>s</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(t) = s'(t)</annotation></semantics></math>. A positive velocity means moving toward larger positions and a negative one means moving toward smaller ones. The <b>speed</b> is <math class="ccl-m"><semantics><mrow><mo stretchy="false">|</mo><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">|v(t)|</annotation></semantics></math>. A car's dial shows speed. It does not know which way is positive.</p>
+<div class="worked">
+<p><b>Worked problem: up and down a cliff path.</b> A drone flies straight up and down beside a cliff. Its height above the launch pad is <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn><mi>t</mi><mo>−</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s(t) = 18t - 3t^2</annotation></semantics></math> meters for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">0 \le t \le 7</annotation></semantics></math> seconds. When does it turn around, and how far does it travel?</p>
+<p><b>1. Velocity:</b> <math class="ccl-m"><semantics><mrow><mfrac><mrow><mn>18</mn><mi>h</mi><mo>−</mo><mn>6</mn><mi>t</mi><mi>h</mi><mo>−</mo><mn>3</mn><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{18h - 6th - 3h^2}{h}</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>18</mn><mo>−</mo><mn>6</mn><mi>t</mi><mo>−</mo><mn>3</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">= 18 - 6t - 3h</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn><mo>−</mo><mn>6</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v(t) = 18 - 6t</annotation></semantics></math> meters per second.</p>
+<p><b>2. Turning point:</b> <math class="ccl-m"><semantics><mrow><mn>18</mn><mo>−</mo><mn>6</mn><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">18 - 6t = 0</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t = 3</annotation></semantics></math>. Before that <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \gt 0</annotation></semantics></math> (rising), after that <math class="ccl-m"><semantics><mrow><mi>v</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \lt 0</annotation></semantics></math> (sinking).</p>
+<p><b>3. Heights:</b> <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s(0) = 0</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">s(3) = 27</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>7</mn><mo stretchy="false">)</mo><mo>=</mo><mn>126</mn><mo>−</mo><mn>147</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">s(7) = 126 - 147 = -21</annotation></semantics></math>.</p>
+<p><b>4. Distance:</b> up 27 m, then down <math class="ccl-m"><semantics><mrow><mn>27</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>21</mn><mo stretchy="false">)</mo><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">27 - (-21) = 48</annotation></semantics></math> m. In total 75 m.</p>
+<p>At the end the drone is 21 m below the pad. Distance traveled and change in position are different numbers whenever something turns around.</p>
+</div>
+
+<h2 id="marginal-cost-and-marginal-revenue">Marginal cost and marginal revenue</h2>
+<p>Economists call a derivative "marginal". If <math class="ccl-m"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(q)</annotation></semantics></math> is the cost of making <math class="ccl-m"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math> items, the <b><span class="gl" tabindex="0" data-c="marginal-cost">marginal cost</span></b> is <math class="ccl-m"><semantics><mrow><mrow><mi>C</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C'(q)</annotation></semantics></math>. With a step of one item, the <a class="gl" href="../notes/derivative-at-point.html" data-c="difference-quotient">difference quotient</a> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>C</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><mn>1</mn></mfrac><mo>≈</mo><mrow><mi>C</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{C(q + 1) - C(q)}{1} \approx C'(q)</annotation></semantics></math></p>
+<p>so <math class="ccl-m"><semantics><mrow><mrow><mi>C</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C'(q)</annotation></semantics></math> is close to the cost of the next item. For large runs one item is a tiny step, and the two numbers hardly differ. Some courses define marginal cost as the exact difference <math class="ccl-m"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>C</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(q + 1) - C(q)</annotation></semantics></math>. In a calculus course it is nearly always the derivative.</p>
+<figure id="fig-marginal"  class="ccl-figure"><div class="ccl-figimg" data-fig="rates-of-change-marginal-cost"><img src="../figures/rates-of-change-marginal-cost.svg" alt="A cost curve that rises and bends slightly downward. A tangent line touches it at q. A blue vertical bar at q + 1 shows how much the cost rises for one more item. The tangent line rises by almost the same amount." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The blue bar is the true cost of one more item. The orange line climbs by almost as much. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: should we make one more?</b> A workshop makes <math class="ccl-m"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math> stools a week at a cost of <math class="ccl-m"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mn>300</mn><mo>+</mo><mn>20</mn><mi>q</mi><mo>+</mo><mn>0.1</mn><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">C(q) = 300 + 20q + 0.1q^2</annotation></semantics></math> dollars and sells each for 32 dollars. Now <math class="ccl-m"><semantics><mrow><mi>q</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">q = 50</annotation></semantics></math>.</p>
+<p><b>1. Marginal cost:</b> the quotient is <math class="ccl-m"><semantics><mrow><mn>20</mn><mo>+</mo><mn>0.2</mn><mi>q</mi><mo>+</mo><mn>0.1</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">20 + 0.2q + 0.1h</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mrow><mi>C</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mn>20</mn><mo>+</mo><mn>0.2</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">C'(q) = 20 + 0.2q</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>C</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mn>50</mn><mo stretchy="false">)</mo><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">C'(50) = 30</annotation></semantics></math> dollars per stool.</p>
+<p><b>2. <span class="gl" tabindex="0" data-c="marginal-revenue">Marginal revenue</span>:</b> each stool brings 32 dollars, so <math class="ccl-m"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mn>32</mn><mi>q</mi></mrow><annotation encoding="application/x-tex">R(q) = 32q</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>R</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">R'(q) = 32</annotation></semantics></math>.</p>
+<p><b>3. Compare:</b> one more stool brings 32 and costs about 30. The profit grows by about 2 dollars, so one more pays.</p>
+<p><b>4. Where it stops:</b> <math class="ccl-m"><semantics><mrow><mn>20</mn><mo>+</mo><mn>0.2</mn><mi>q</mi><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">20 + 0.2q = 32</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>q</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">q = 60</annotation></semantics></math>. After that, each extra stool costs more than it brings.</p>
+</div>
+<p>Notice what we did not use: the average cost per stool. At 50 stools it is <math class="ccl-m"><semantics><mrow><mfrac><mn>1550</mn><mn>50</mn></mfrac><mo>=</mo><mn>31</mn></mrow><annotation encoding="application/x-tex">\frac{1550}{50} = 31</annotation></semantics></math> dollars, and it answers a different question.</p>
+
+<h2 id="the-same-idea-elsewhere">The same idea elsewhere</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Field</th><th>Function</th><th>Its derivative</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><th>Physics</th><td>mass <math class="ccl-m"><semantics><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m(x)</annotation></semantics></math> of the first <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> cm of a rod</td><td><b><span class="gl" tabindex="0" data-c="linear-density">linear density</span></b></td><td>g/cm</td></tr>
+<tr><th>Chemistry</th><td>concentration <math class="ccl-m"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(t)</annotation></semantics></math> of a substance</td><td><math class="ccl-m"><semantics><mrow><mrow><mi>c</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c'(t)</annotation></semantics></math>. The <b><span class="gl" tabindex="0" data-c="rate-of-reaction">rate of reaction</span></b> is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mrow><mi>c</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-c'(t)</annotation></semantics></math> for a substance used up.</td><td>mol/L per s</td></tr>
+<tr><th>Biology</th><td>number <math class="ccl-m"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">N(t)</annotation></semantics></math> in a population</td><td>growth rate</td><td>individuals per day</td></tr>
+<tr><th>Earth science</th><td>temperature <math class="ccl-m"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(d)</annotation></semantics></math> at depth <math class="ccl-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></td><td>temperature gradient</td><td>°C per m</td></tr>
+<tr><th>Engineering</th><td>volume <math class="ccl-m"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(t)</annotation></semantics></math> in a tank</td><td>flow rate</td><td>L/min</td></tr>
+</tbody>
+</table></div>
+<p>In chemistry, one reaction can use up two units of one substance for each unit of another. Books then divide by those counts so that the reaction has one single rate.</p>
+<p>A population is made of whole individuals, so its true graph has tiny steps and no derivative. With thousands of individuals, a smooth curve through the steps is a very good model, and we <a class="gl" href="../notes/derivative-function.html" data-c="differentiation">differentiate</a> the model.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading a rate as a total.</b> 7 °C per minute at one instant is not a drop of 7 °C since the start.</li>
+<li><b>Leaving out "per".</b> The unit of a derivative always has two parts.</li>
+<li><b>Saying "falling at −7 °C per minute".</b> The word "falling" already holds the minus sign.</li>
+<li><b>Calling a negative velocity slow.</b> At −20 m/s something moves faster than at 5 m/s.</li>
+<li><b>Mixing up average cost and marginal cost.</b> One looks back at all items, the other looks at the next one.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:rates-of-change">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="differentiability.html"><span>&larr; Previous topic</span><b>Where a derivative fails to exist</b></a><a class="tb-chapter-link next" href="power-sum-rules.html"><span>Next topic &rarr;</span><b>Power, constant and sum rules</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/rates-of-change.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:rates-of-change">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net change, displacement and… — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Water meters, rain gauges and bank accounts all rely on this sentence. Let Q(t) be any quantity, and suppose that its rate of change Q′(t) is continuous.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/net-change.html">
+<meta property="og:title" content="Net change, displacement and… — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Water meters, rain gauges and bank accounts all rely on this sentence. Let Q(t) be any quantity, and suppose that its rate of change Q′(t) is continuous.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/net-change.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/net-change.html#reading",
+      "name": "Net change, displacement and distance",
+      "url": "https://levlprep.com/collegecalculus/notes/net-change.html",
+      "description": "Water meters, rain gauges and bank accounts all rely on this sentence. Let Q(t) be any quantity, and suppose that its rate of change Q′(t) is continuous.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "net change displacement and distance explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The definite integral",
+          "item": "https://levlprep.com/collegecalculus/chapters/definite-integral.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Net change, displacement and distance: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/net-change.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="net-change" data-unit="definite-integral">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/definite-integral.html">The definite integral</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Net change, displacement and distance: notes</span></nav>
+<p class="issue">Chapter 10 <i></i> Topic 10.7</p>
+<h1 class="deck bk-title" id="r3Title">Net change, displacement <span>and distance</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=net-change">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/net-change.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="net-change">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 10 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/optimization-newton.html"><span class="bk-toc-n">9</span>Optimization, Newton's method and antiderivatives</a>
+    <a class="bk-toc-chap" href="../chapters/definite-integral.html"><span class="bk-toc-chap-n">10</span><span><b>The definite integral</b><small>10 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="definite-integral"><div class="tb-progress-row"><span><b>0</b> of 10 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="sigma-notation"><a href="sigma-notation.html"><span class="bk-toc-n">10.1</span>Sigma notation</a></li><li data-toc-t="area-riemann-sums"><a href="area-riemann-sums.html"><span class="bk-toc-n">10.2</span>Area and Riemann sums</a></li><li data-toc-t="definite-integral-definition"><a href="definite-integral-definition.html"><span class="bk-toc-n">10.3</span>The definite integral</a></li><li data-toc-t="integral-properties"><a href="integral-properties.html"><span class="bk-toc-n">10.4</span>Properties of the integral</a></li><li data-toc-t="ftc-part-one"><a href="ftc-part-one.html"><span class="bk-toc-n">10.5</span>The fundamental theorem, part 1</a></li><li data-toc-t="ftc-part-two"><a href="ftc-part-two.html"><span class="bk-toc-n">10.6</span>The fundamental theorem, part 2</a></li><li class="current" data-toc-t="net-change"><a href="#main" aria-current="page"><span class="bk-toc-n">10.7</span>Net change, displacement and distance</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-integral-of-a-rate">The integral of a rate</a><a href="#displacement-and-distance">Displacement and distance</a><a href="#two-rates-at-once">Two rates at once</a><a href="#say-it-in-words">Say it in words</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="u-substitution"><a href="u-substitution.html"><span class="bk-toc-n">10.8</span>Substitution</a></li><li data-toc-t="substitution-definite"><a href="substitution-definite.html"><span class="bk-toc-n">10.9</span>Substitution in definite integrals</a></li><li data-toc-t="average-value"><a href="average-value.html"><span class="bk-toc-n">10.10</span>The average value of a function</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/area-volume.html"><span class="bk-toc-n">11</span>Area and volume</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The <a class="gl" href="../notes/ftc-part-one.html" data-c="ftc-1">fundamental theorem</a> is about functions. But read it once more with the eyes of a scientist: if you know how fast something changes, you know by how much it has changed. Water meters, rain gauges and bank accounts all rely on this sentence.</p>
+
+<h2 id="the-integral-of-a-rate">The integral of a rate</h2>
+<p>Let <math class="ccl-m"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q(t)</annotation></semantics></math> be any quantity, and suppose that its rate of change <math class="ccl-m"><semantics><mrow><mrow><mi>Q</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Q'(t)</annotation></semantics></math> is <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a>. Since <math class="ccl-m"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math> is an <a class="gl" href="../notes/antiderivatives.html" data-c="antiderivative">antiderivative</a> of <math class="ccl-m"><semantics><mrow><mrow><mi>Q</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">Q'</annotation></semantics></math>, part 2 gives the <b><span class="gl" tabindex="0" data-c="net-change-theorem">net change theorem</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>Q</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\int_a^b Q'(t)\,dt = Q(b) - Q(a)</annotation></semantics></math></p>
+<p>"Net" means that gains and losses are balanced against each other. Often you want the amount and not just its change. Then bring the start value to the other side:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>Q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mrow><mi>Q</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">Q(b) = Q(a) + \int_a^b Q'(t)\,dt</annotation></semantics></math></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Rate</th><th>Its integral from <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></th></tr></thead>
+<tbody>
+<tr><th>velocity (m/s)</th><td>change in position (m)</td></tr>
+<tr><th>acceleration (m/s²)</th><td>change in velocity (m/s)</td></tr>
+<tr><th>flow into a tank minus flow out (L/min)</th><td>change in volume (L)</td></tr>
+<tr><th>births minus deaths (people per year)</th><td>change in population from these two causes (people)</td></tr>
+<tr><th>marginal cost (dollars per item)</th><td>extra cost for making <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> and not <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> items (dollars)</td></tr>
+<tr><th>linear density (g/cm)</th><td>mass of the piece from <math class="ccl-m"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math class="ccl-m"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> (g)</td></tr>
+</tbody>
+</table></div>
+<p>The last two rows show that the variable does not have to be time. It can be a number of items or a place on a rod.</p>
+<div class="worked">
+<p><b>Worked problem: melting ice.</b> A block of ice weighs 50 kg. It loses mass at a rate of <math class="ccl-m"><semantics><mrow><mn>6</mn><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">6 + 2t</annotation></semantics></math> kg per hour, with <math class="ccl-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> in hours. How much is left after 3 hours?</p>
+<p><b>1. Rate with sign:</b> the mass goes down, so <math class="ccl-m"><semantics><mrow><mrow><mi>m</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m'(t) = -(6 + 2t)</annotation></semantics></math>.</p>
+<p><b>2. Net change:</b> <math class="ccl-m"><semantics><mrow><msubsup><mo largeop="true" movablelimits="false">∫</mo><mn>0</mn><mn>3</mn></msubsup><mo>−</mo><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int_0^3 -(6 + 2t)\,dt</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">[</mo><mn>6</mn><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><msubsup><mo stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">]</mo><mn>0</mn><mn>3</mn></msubsup></mrow><annotation encoding="application/x-tex">= -\Big[6t + t^2\Big]_0^3</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><mn>18</mn><mo>+</mo><mn>9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= -(18 + 9)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">= -27</annotation></semantics></math> kg.</p>
+<p><b>3. Add the start:</b> <math class="ccl-m"><semantics><mrow><mi>m</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>50</mn><mo>−</mo><mn>27</mn><mo>=</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">m(3) = 50 - 27 = 23</annotation></semantics></math> kg.</p>
+</div>
+
+<h2 id="displacement-and-distance">Displacement and distance</h2>
+<p>For motion on a line the net change of the position has its own name: <b><span class="gl" tabindex="0" data-c="displacement">displacement</span></b>. It is the integral of the velocity:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mi>s</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">s(b) - s(a) = \int_a^b v(t)\,dt</annotation></semantics></math></p>
+<p>When the object moves backward, <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> is negative, and the integral shrinks. That is right for a displacement. But if you want to know how much tire you have worn off, the way back counts too. The <b><span class="gl" tabindex="0" data-c="total-distance">total distance</span></b> is the integral of the speed:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mtext>total distance</mtext><mo>=</mo><msubsup><mo largeop="true" movablelimits="false">∫</mo><mi>a</mi><mi>b</mi></msubsup><mo stretchy="false">|</mo><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">|</mo><mspace width="0.1667em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\text{total distance} = \int_a^b |v(t)|\,dt</annotation></semantics></math></p>
+<p>There is no antiderivative rule for absolute values, so cut the interval at each time where <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> changes its sign. Between two such times the object moves in one direction.</p>
+<figure id="fig-keeper"  class="ccl-figure"><div class="ccl-figimg" data-fig="net-change-keeper"><img src="../figures/net-change-keeper.svg" alt="At the top is the velocity curve, positive until 1 second, negative until 3 seconds, then positive again. Below, three arrows show the way: four thirds of a meter to the right, the same way back, and to the right again." width="640" height="547" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> A goalkeeper on the goal line. Regions above the axis are steps to the right, the region below is the way back. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the goalkeeper.</b> A goalkeeper starts on the center line and moves along the goal line with the velocity <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">v(t) = t^2 - 4t + 3</annotation></semantics></math> m/s for 4 seconds, positive to the right. Find the displacement and the total distance.</p>
+<p><b>1. Antiderivative:</b> <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mi>t</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo>−</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">s(t) = \frac{t^3}{3} - 2t^2 + 3t</annotation></semantics></math>, with <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s(0) = 0</annotation></semantics></math>.</p>
+<p><b>2. Displacement:</b> <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(4)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>64</mn><mn>3</mn></mfrac><mo>−</mo><mn>32</mn><mo>+</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">= \frac{64}{3} - 32 + 12</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{4}{3}</annotation></semantics></math> m, to the right.</p>
+<p><b>3. Turns:</b> <math class="ccl-m"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(t) = (t - 1)(t - 3)</annotation></semantics></math> changes its sign at 1 and at 3.</p>
+<p><b>4. Positions there:</b> <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>−</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">s(1) = \frac{1}{3} - 2 + 3 = \frac{4}{3}</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>9</mn><mo>−</mo><mn>18</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s(3) = 9 - 18 + 9 = 0</annotation></semantics></math>.</p>
+<p><b>5. Total distance:</b> <math class="ccl-m"><semantics><mrow><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{4}{3} + \frac{4}{3} + \frac{4}{3} = 4</annotation></semantics></math> m.</p>
+</div>
+<p>The displacement can never be larger in size than the total distance. If your results say otherwise, look for a lost sign.</p>
+
+<h2 id="two-rates-at-once">Two rates at once</h2>
+<p>Often something comes in while something else goes out. Work with the net rate, in minus out. The amount grows while the net rate is positive and is largest or smallest where the net rate changes its sign, or at an end of the time interval. A common mistake is to look for the time when the inflow is largest. But the tank does not care about records. It fills as long as more comes in than goes out.</p>
+<p>If the rates come from a table, replace the integral by a <a class="gl" href="../notes/area-riemann-sums.html" data-c="riemann-sum">Riemann sum</a>. The meaning is the same, and the units still tell you what you have found.</p>
+
+<h2 id="say-it-in-words">Say it in words</h2>
+<p>An answer such as "−27" is half an answer. A full sentence names the quantity, the time span, the direction and the unit: "In the first 3 hours the block loses 27 kg." Compare this with "<math class="ccl-m"><semantics><mrow><mrow><mi>m</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">m'(3) = -12</annotation></semantics></math>", which means "3 hours in, the block is losing 12 kg per hour". An integral is about a span, a <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> about a moment.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Giving the change when the amount is asked.</b> Add the start value.</li>
+<li><b>Taking the absolute value too late.</b> <math class="ccl-m"><semantics><mrow><mrow><mo fence="true" stretchy="true">|</mo><mrow><mo largeop="true" movablelimits="false">∫</mo><mi>v</mi></mrow><mo fence="true" stretchy="true">|</mo></mrow></mrow><annotation encoding="application/x-tex">\left|\int v\right|</annotation></semantics></math> is not <math class="ccl-m"><semantics><mrow><mo largeop="true" movablelimits="false">∫</mo><mo stretchy="false">|</mo><mi>v</mi><mo stretchy="false">|</mo></mrow><annotation encoding="application/x-tex">\int |v|</annotation></semantics></math>.</li>
+<li><b>Cutting where <math class="ccl-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math> is 0 but keeps its sign.</b> It does no harm, but it is not a turn.</li>
+<li><b>Mixing time units.</b> Kilometers per hour times minutes gives nothing useful.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:net-change">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="ftc-part-two.html"><span>&larr; Previous topic</span><b>The fundamental theorem, part 2</b></a><a class="tb-chapter-link next" href="u-substitution.html"><span>Next topic &rarr;</span><b>Substitution</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/net-change.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:net-change">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

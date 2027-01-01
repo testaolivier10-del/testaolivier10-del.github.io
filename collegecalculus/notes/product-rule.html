@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The product rule — Calculus Notes | LevlPrep</title>
+<meta name="description" content="The derivative of a sum is the sum of the derivatives. It would be nice if products worked the same way, but they do not.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/product-rule.html">
+<meta property="og:title" content="The product rule — Calculus Notes | LevlPrep">
+<meta property="og:description" content="The derivative of a sum is the sum of the derivatives. It would be nice if products worked the same way, but they do not.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/product-rule.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/product-rule.html#reading",
+      "name": "The product rule",
+      "url": "https://levlprep.com/collegecalculus/notes/product-rule.html",
+      "description": "The derivative of a sum is the sum of the derivatives. It would be nice if products worked the same way, but they do not.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the product rule explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Derivative rules",
+          "item": "https://levlprep.com/collegecalculus/chapters/derivative-rules.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The product rule: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/product-rule.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="product-rule" data-unit="derivative-rules">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/derivative-rules.html">Derivative rules</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The product rule: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.3</p>
+<h1 class="deck bk-title" id="r3Title">The product <span>rule</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=product-rule">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/product-rule.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="product-rule">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/derivative-idea.html"><span class="bk-toc-n">4</span>The derivative</a>
+    <a class="bk-toc-chap" href="../chapters/derivative-rules.html"><span class="bk-toc-chap-n">5</span><span><b>Derivative rules</b><small>7 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="derivative-rules"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="power-sum-rules"><a href="power-sum-rules.html"><span class="bk-toc-n">5.1</span>Power, constant and sum rules</a></li><li data-toc-t="exponential-derivative"><a href="exponential-derivative.html"><span class="bk-toc-n">5.2</span>The derivative of e to the x</a></li><li class="current" data-toc-t="product-rule"><a href="#main" aria-current="page"><span class="bk-toc-n">5.3</span>The product rule</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-rectangle-with-two-moving-sides">A rectangle with two moving sides</a><a href="#using-the-rule">Using the rule</a><a href="#when-you-do-not-need-it">When you do not need it</a><a href="#three-factors">Three factors</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="quotient-rule"><a href="quotient-rule.html"><span class="bk-toc-n">5.4</span>The quotient rule</a></li><li data-toc-t="trig-derivatives"><a href="trig-derivatives.html"><span class="bk-toc-n">5.5</span>Derivatives of trig functions</a></li><li data-toc-t="chain-rule"><a href="chain-rule.html"><span class="bk-toc-n">5.6</span>The chain rule</a></li><li data-toc-t="higher-derivatives"><a href="higher-derivatives.html"><span class="bk-toc-n">5.7</span>Higher derivatives and motion</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/more-derivatives.html"><span class="bk-toc-n">6</span>Implicit, inverse and logarithmic derivatives</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>The <a class="gl" href="../notes/derivative-at-point.html" data-c="derivative-at-a-point">derivative</a> of a sum is the sum of the derivatives. It would be nice if products worked the same way, but they do not. For <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>x</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x^2 = x \cdot x</annotation></semantics></math>, multiplying the two derivatives gives <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1 \cdot 1 = 1</annotation></semantics></math>, and the correct answer is <math class="ccl-m"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>. This page shows what really happens when both factors change at once.</p>
+
+<h2 id="a-rectangle-with-two-moving-sides">A rectangle with two moving sides</h2>
+<p>Think of <math class="ccl-m"><semantics><mrow><mi>f</mi><mo>⋅</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f \cdot g</annotation></semantics></math> as the area of a rectangle with the sides <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math>. Both sides depend on <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>. When <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> moves a little, by <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>, the sides change by <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\Delta f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\Delta g</annotation></semantics></math>.</p>
+<figure id="fig-rect"  class="ccl-figure"><div class="ccl-figimg" data-fig="product-rule-rectangle"><img src="../figures/product-rule-rectangle.svg" alt="A rectangle with sides f and g gains a strip delta f times g on the right, a strip f times delta g on top and a small corner delta f times delta g." width="640" height="496" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Growth on the right: <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>⋅</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">\Delta f \cdot g</annotation></semantics></math>. Growth on top: <math class="ccl-m"><semantics><mrow><mi>f</mi><mo>⋅</mo><mi mathvariant="normal">Δ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">f \cdot \Delta g</annotation></semantics></math>. The corner is tiny. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The area gains a strip on the right, a strip on top and a corner. Divide each piece by <math class="ccl-m"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><mi>h</mi></mfrac><mo>⋅</mo><mi>g</mi><mo>+</mo><mi>f</mi><mo>⋅</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>g</mi></mrow><mi>h</mi></mfrac><mo>+</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><mi>h</mi></mfrac><mo>⋅</mo><mi mathvariant="normal">Δ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\frac{\Delta f}{h} \cdot g + f \cdot \frac{\Delta g}{h} + \frac{\Delta f}{h} \cdot \Delta g</annotation></semantics></math></p>
+<p>In the <a class="gl" href="../notes/limit-idea.html" data-c="limit">limit</a> the first two quotients become <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">g'</annotation></semantics></math>. In the corner term, one factor becomes <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math> and the other factor <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\Delta g</annotation></semantics></math> goes to 0, so the term is gone. What is left is the <b><span class="gl" tabindex="0" data-c="product-rule">product rule</span></b>:</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mi>g</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>g</mi><mo>+</mo><mi>f</mi><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">(fg)' = f'g + fg'</annotation></semantics></math></p>
+<p>In <a class="gl" href="../notes/derivative-function.html" data-c="leibniz-notation">Leibniz notation</a>, <math class="ccl-m"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo stretchy="false">(</mo><mi>u</mi><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{d}{dx}(uv)</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mspace width="0.1667em"></mspace><mi>v</mi><mo>+</mo><mi>u</mi><mspace width="0.1667em"></mspace><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{du}{dx}\,v + u\,\frac{dv}{dx}</annotation></semantics></math>. Two terms, and in each of them one factor is differentiated while the other one waits its turn.</p>
+<p><b>Conditions.</b> Both <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> have to be <a class="gl" href="../notes/differentiability.html" data-c="differentiable">differentiable</a> at the input. We used this twice: for the two quotients, and for <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>g</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta g \to 0</annotation></semantics></math>, since a differentiable <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> is <a class="gl" href="../notes/continuity-point.html" data-c="continuous-at-point">continuous</a>. If a side shrinks, its <math class="ccl-m"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> is negative and the strip is taken away. The formula stays the same.</p>
+
+<h2 id="using-the-rule">Using the rule</h2>
+<div class="worked">
+<p><b>Worked problem: find the level points.</b> Where does <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">y = (x^2 - 3x + 3)e^x</annotation></semantics></math> have a horizontal <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a>?</p>
+<p><b>1. Name the factors:</b> <math class="ccl-m"><semantics><mrow><mi>f</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f = x^2 - 3x + 3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>g</mi><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">g = e^x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f' = 2x - 3</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">g' = e^x</annotation></semantics></math>.</p>
+<p><b>2. Rule:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">= (2x - 3)e^x</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">+ (x^2 - 3x + 3)e^x</annotation></semantics></math>.</p>
+<p><b>3. Factor out <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">y'</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">= (x^2 - x)e^x</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">= x(x - 1)e^x</annotation></semantics></math>.</p>
+<p><b>4. Solve:</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> is positive for each <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math>, so <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y' = 0</annotation></semantics></math> at <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math>.</p>
+</div>
+<p>Step 3 is worth the effort. A sum of two terms does not show its zeros. A product does.</p>
+<p>When only a number is asked, do not tidy up at all. Write the four pieces <math class="ccl-m"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">g'</annotation></semantics></math> at that input and put them in. That is also how you work from a table, when there is no formula to simplify.</p>
+<div class="worked">
+<p><b>Worked problem: a business with two trends.</b> A ferry carries <math class="ccl-m"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math> passengers a day and earns <math class="ccl-m"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math> dollars from each. Today <math class="ccl-m"><semantics><mrow><mi>N</mi><mo>=</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">N = 900</annotation></semantics></math> and falls by 10 a week. <math class="ccl-m"><semantics><mrow><mi>E</mi><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">E = 14</annotation></semantics></math> dollars and rises by 0.25 dollars a week. How does the daily income <math class="ccl-m"><semantics><mrow><mi>I</mi><mo>=</mo><mi>N</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">I = NE</annotation></semantics></math> change?</p>
+<p><b>1. Rule:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>I</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mi>N</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>E</mi><mo>+</mo><mi>N</mi><mrow><mi>E</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">I' = N'E + NE'</annotation></semantics></math>.</p>
+<p><b>2. Numbers:</b> <math class="ccl-m"><semantics><mrow><mrow><mi>I</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">I'</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>10</mn><mo>⋅</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">= -10 \cdot 14</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>900</mn><mo>⋅</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">+ 900 \cdot 0.25</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>140</mn></mrow><annotation encoding="application/x-tex">= -140</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">+</mo><mn>225</mn></mrow><annotation encoding="application/x-tex">+ 225</annotation></semantics></math><wbr><math class="ccl-m"><semantics><mrow><mo form="infix">=</mo><mn>85</mn></mrow><annotation encoding="application/x-tex">= 85</annotation></semantics></math>.</p>
+<p><b>3. Unit:</b> passengers per week times dollars per passenger gives dollars per week, in both terms.</p>
+<p><b>4. Sentence:</b> the daily income is growing by about 85 dollars each week. Fewer passengers cost 140 of it, and higher fares bring 225.</p>
+</div>
+<p>The units give a good check. Both terms have to carry the same unit, or you could not add them. The false rule <math class="ccl-m"><semantics><mrow><mrow><mi>N</mi><mo lspace="0" rspace="0">′</mo></mrow><mrow><mi>E</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">N'E'</annotation></semantics></math> gives passengers per week times dollars per passenger per week, which is not a rate of income at all.</p>
+
+<h2 id="when-you-do-not-need-it">When you do not need it</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Product</th><th>Quicker way</th></tr></thead>
+<tbody>
+<tr><th><math class="ccl-m"><semantics><mrow><mn>7</mn><mo>⋅</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">7 \cdot e^x</annotation></semantics></math></th><td>constant factor: <math class="ccl-m"><semantics><mrow><mn>7</mn><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">7e^x</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>⋅</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">x^4 \cdot x^3</annotation></semantics></math></th><td>add the exponents: <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>7</mn></msup></mrow><annotation encoding="application/x-tex">x^7</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(x^2 - 5)</annotation></semantics></math></th><td>multiply out: <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">x^3 - 5x</annotation></semantics></math></td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">x^3 e^x</annotation></semantics></math></th><td>none: use the product rule</td></tr>
+<tr><th><math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(x^2 + 1)^2</annotation></semantics></math></th><td>multiply out, or use the rule with two equal factors</td></tr>
+</tbody>
+</table></div>
+<p>The rule is never wrong for these. It is just longer. If you have time in a test, do a problem both ways and compare.</p>
+
+<h2 id="three-factors">Three factors</h2>
+<p>Group two of them, use the rule twice, and you find a pattern that is easy to keep in mind. The <b><span class="gl" tabindex="0" data-c="triple-product-rule">product rule for three factors</span></b> is</p>
+<p><math class="ccl-m" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mi>g</mi><mi>k</mi><mrow><mo stretchy="false">)</mo><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>g</mi><mi>k</mi><mo>+</mo><mi>f</mi><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mi>k</mi><mo>+</mo><mi>f</mi><mi>g</mi><mrow><mi>k</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">(fgk)' = f'gk + fg'k + fgk'</annotation></semantics></math></p>
+<p>There are three terms, and in each one exactly one factor is differentiated. For <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">y = x(x + 2)e^x</annotation></semantics></math> this gives <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>x</mi><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">(x + 2)e^x + xe^x + x(x + 2)e^x</annotation></semantics></math>, which collects to <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">(x^2 + 4x + 2)e^x</annotation></semantics></math>. Think of a box with three moving sides. It gains three slabs, one for each side.</p>
+<p>The same pattern explains the <a class="gl" href="../notes/power-sum-rules.html" data-c="power-rule">power rule</a> once more. <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">x^n</annotation></semantics></math> is a product of <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> equal factors. Each factor takes its turn, has the derivative 1, and leaves <math class="ccl-m"><semantics><mrow><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">x^{n - 1}</annotation></semantics></math> behind. That makes <math class="ccl-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> equal terms.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Multiplying the derivatives.</b> <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">f'g'</annotation></semantics></math> is the most common mistake in this chapter. Test it on <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x \cdot x</annotation></semantics></math> and you see why it fails.</li>
+<li><b><a class="gl" href="../notes/derivative-function.html" data-c="differentiation">Differentiating</a> both factors in one term.</b> Each term keeps one factor as it was.</li>
+<li><b>Losing brackets.</b> In <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x^2 + 1)(-2x)</annotation></semantics></math> the bracket holds the whole first factor.</li>
+<li><b>Dividing by <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> and losing it.</b> <math class="ccl-m"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math> is a factor of the derivative. When you look for zeros you may ignore it, but it belongs in the formula.</li>
+<li><b>Thinking that <math class="ccl-m"><semantics><mrow><mrow><mi>f</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f' = 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g' = 0</annotation></semantics></math> are needed for a level point.</b> The two terms can also cancel each other.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:product-rule">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="exponential-derivative.html"><span>&larr; Previous topic</span><b>The derivative of e to the x</b></a><a class="tb-chapter-link next" href="quotient-rule.html"><span>Next topic &rarr;</span><b>The quotient rule</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/product-rule.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:product-rule">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

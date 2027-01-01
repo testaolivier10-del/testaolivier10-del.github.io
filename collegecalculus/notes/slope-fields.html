@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slope fields — Calculus Notes | LevlPrep</title>
+<meta name="description" content="Many differential equations have no solution that you can write with the usual functions.">
+<link rel="canonical" href="https://levlprep.com/collegecalculus/notes/slope-fields.html">
+<meta property="og:title" content="Slope fields — Calculus Notes | LevlPrep">
+<meta property="og:description" content="Many differential equations have no solution that you can write with the usual functions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegecalculus/notes/slope-fields.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegecalculus/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/ccl.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegecalculus/notes/slope-fields.html#reading",
+      "name": "Slope fields",
+      "url": "https://levlprep.com/collegecalculus/notes/slope-fields.html",
+      "description": "Many differential equations have no solution that you can write with the usual functions.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "slope fields explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegecalculus/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculus",
+          "item": "https://levlprep.com/collegecalculus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "First differential equations",
+          "item": "https://levlprep.com/collegecalculus/chapters/differential-equations.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Slope fields: notes",
+          "item": "https://levlprep.com/collegecalculus/notes/slope-fields.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="ccl" data-topic="slope-fields" data-unit="differential-equations">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegecalculus">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="ccl-crumb ccl-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Calculus</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/differential-equations.html">First differential equations</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Slope fields: notes</span></nav>
+<p class="issue">Chapter 15 <i></i> Topic 15.2</p>
+<h1 class="deck bk-title" id="r3Title">Slope <span>fields</span></h1>
+<p class="hand ccl-nav-ref">one small step at a time</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=slope-fields">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegecalculus/notes/slope-fields.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta ccl-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="slope-fields">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegecalculus.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegecalculus">
+  <button type="button" class="tb-toc-btn" aria-controls="ccl-rail" aria-expanded="false">&#9776; Chapter 15 contents</button>
+  <aside class="tb-rail ccl-nav-ref bk-rail" id="ccl-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/numerical-improper.html"><span class="bk-toc-n">14</span>Numerical integrals, improper integrals and probability</a>
+    <a class="bk-toc-chap" href="../chapters/differential-equations.html"><span class="bk-toc-chap-n">15</span><span><b>First differential equations</b><small>8 topics</small></span></a>
+    <div class="ccl-toc-prog" data-toc-prog="differential-equations"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="differential-equation-solutions"><a href="differential-equation-solutions.html"><span class="bk-toc-n">15.1</span>What a differential equation is</a></li><li class="current" data-toc-t="slope-fields"><a href="#main" aria-current="page"><span class="bk-toc-n">15.2</span>Slope fields</a><div class="bk-toc-onpage"><p>On this page</p><a href="#one-segment-for-each-point">One segment for each point</a><a href="#follow-the-segments">Follow the segments</a><a href="#reading-the-equation-from-the-picture">Reading the equation from the picture</a><a href="#constant-solutions">Constant solutions</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="eulers-method"><a href="eulers-method.html"><span class="bk-toc-n">15.3</span>Euler's method</a></li><li data-toc-t="separable-equations"><a href="separable-equations.html"><span class="bk-toc-n">15.4</span>Separable equations</a></li><li data-toc-t="mixing-cooling"><a href="mixing-cooling.html"><span class="bk-toc-n">15.5</span>Mixing and cooling problems</a></li><li data-toc-t="logistic-growth"><a href="logistic-growth.html"><span class="bk-toc-n">15.6</span>Logistic growth</a></li><li data-toc-t="linear-first-order"><a href="linear-first-order.html"><span class="bk-toc-n">15.7</span>Linear first-order equations</a></li><li data-toc-t="second-order-linear"><a href="second-order-linear.html"><span class="bk-toc-n">15.8</span>Second-order linear equations</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/sequences-series.html"><span class="bk-toc-n">16</span>Sequences and series</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="ccl-prose bk-prose">
+<p>Many <a class="gl" href="../notes/differential-equation-solutions.html" data-c="differential-equation">differential equations</a> have no solution that you can write with the usual functions. But the equation itself tells you something at each point of the plane. Take <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>y</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = y - x^2</annotation></semantics></math>. If a solution passes through <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 3)</annotation></semantics></math>, its slope there must be <math class="ccl-m"><semantics><mrow><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3 - 1 = 2</annotation></semantics></math>. You know this without any solution. So draw it.</p>
+
+<h2 id="one-segment-for-each-point">One segment for each point</h2>
+<p>Choose a grid of points. At each one compute the slope and draw a short segment with that slope. The picture is a <b><span class="gl" tabindex="0" data-c="slope-field">slope field</span></b>, also called a direction field. Each segment is a piece of the <a class="gl" href="../notes/tangent-velocity-problems.html" data-c="tangent-line">tangent line</a> to the solution through that point.</p>
+<div class="worked">
+<p><b>Worked problem: a few segments by hand.</b> Find the slopes of <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>y</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = y - x^2</annotation></semantics></math> at some points.</p>
+<p><b>1. On the <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>-axis:</b> <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math>, so the slope is <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math>. At <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 2)</annotation></semantics></math> it is 2, at <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, -1)</annotation></semantics></math> it is <math class="ccl-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>.</p>
+<p><b>2. At <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 1)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2, 4)</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1 - 1 = 0</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mn>4</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4 - 4 = 0</annotation></semantics></math>. Level segments.</p>
+<p><b>3. At <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2, 1)</annotation></semantics></math>:</b> <math class="ccl-m"><semantics><mrow><mn>1</mn><mo>−</mo><mn>4</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1 - 4 = -3</annotation></semantics></math>, steep and falling.</p>
+<p><b>4. The pattern:</b> the slope is 0 on the whole parabola <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = x^2</annotation></semantics></math>, positive above and negative below it.</p>
+</div>
+<p>A curve on which all segments have the same slope is an <b><span class="gl" tabindex="0" data-c="isocline">isocline</span></b>. The one with slope 0 is the most useful. It divides the plane into a part where solutions rise and a part where they fall.</p>
+
+<h2 id="follow-the-segments">Follow the segments</h2>
+<p>To sketch a solution, start at the given point and move so that the curve always runs along the segments.</p>
+<figure id="fig-curves"  class="ccl-figure"><div class="ccl-figimg" data-fig="slope-fields-two-curves"><img src="../figures/slope-fields-two-curves.svg" alt="The same field with two solution curves. The one through (0, 1) rises, turns level where it meets the dashed parabola y = x squared near x = 1.7 and falls after that. The one through (0, 2.3) keeps rising." width="640" height="509" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Two starts, two fates. The curve through (0, 1) meets the dashed parabola and turns down. The one through (0, 2.3) stays above it. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A small change at the start can matter a lot here. The solutions through <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1.9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 1.9)</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>2.1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 2.1)</annotation></semantics></math> stay close for a while. Then one of them turns down and the other one shoots up. (Between them runs the solution <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y = x^2 + 2x + 2</annotation></semantics></math>.)</p>
+<p>Can two <a class="gl" href="../notes/differential-equation-solutions.html" data-c="solution-of-a-differential-equation">solution curves</a> cross? At a crossing point the equation would allow only one slope, so they would have to touch, not cross. If <math class="ccl-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math> is smooth, they cannot even touch: through each point runs exactly one solution. That is a theorem from later courses, but you can use it as a fact here.</p>
+
+<h2 id="reading-the-equation-from-the-picture">Reading the equation from the picture</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>You see</th><th>So the right side</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>segments in each column are parallel</th><td>contains only <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' = \cos x</annotation></semantics></math></td></tr>
+<tr><th>segments in each row are parallel</th><td>contains only <math class="ccl-m"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></td><td><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = y^2</annotation></semantics></math></td></tr>
+<tr><th>level segments on a curve</th><td>is 0 on that curve</td><td><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>y</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y' = y - x^2</annotation></semantics></math></td></tr>
+<tr><th>steeper and steeper toward a line</th><td>grows without bound there</td><td><math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">y' = \frac{1}{x}</annotation></semantics></math> near <math class="ccl-m"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></td></tr>
+</tbody>
+</table></div>
+<p>To match a field with an equation, test two or three points where the candidates differ. The sign alone often settles it.</p>
+
+<h2 id="constant-solutions">Constant solutions</h2>
+<p>An equation <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y' = g(y)</annotation></semantics></math>, in which the input does not appear, is called <b><span class="gl" tabindex="0" data-c="autonomous-equation">autonomous</span></b>. The law does not change with time. Many laws of nature are like that. If <math class="ccl-m"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(c) = 0</annotation></semantics></math>, then the constant <a class="gl" href="../notes/function-basics.html" data-c="function">function</a> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">y = c</annotation></semantics></math> is a solution, since both sides are 0. It is an <b><span class="gl" tabindex="0" data-c="equilibrium-solution">equilibrium solution</span></b>: whoever starts there stays there.</p>
+<p>More interesting is what the neighbors do. An equilibrium is stable if solutions that start near it come closer. It is unstable if they move away, and semistable if one side comes closer and the other moves away.</p>
+<figure id="fig-colony"  class="ccl-figure"><div class="ccl-figimg" data-fig="slope-fields-colony"><img src="../figures/slope-fields-colony.svg" alt="A slope field that looks the same in each column. Dashed level lines at y = 1 and y = 4. A curve that starts at 0.8 sinks to 0, one that starts at 1.2 rises to 4, one that starts at 5 falls to 4." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A model for a colony of seabirds, in thousands. The dashed lines are constant solutions. Watch what the neighbors do. <span class="ccl-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: find and sort the equilibria.</b> Take <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>y</mi><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y' = y(y - 2)(y - 5)</annotation></semantics></math> for <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y \ge 0</annotation></semantics></math>.</p>
+<p><b>1. Zeros:</b> <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y = 2</annotation></semantics></math> and <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y = 5</annotation></semantics></math>.</p>
+<p><b>2. Signs between them:</b> for <math class="ccl-m"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0 \lt y \lt 2</annotation></semantics></math> positive (test 1), for <math class="ccl-m"><semantics><mrow><mn>2</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2 \lt y \lt 5</annotation></semantics></math> negative (test 3), for <math class="ccl-m"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">y \gt 5</annotation></semantics></math> positive (test 6).</p>
+<p><b>3. Neighbors:</b> around 2, solutions rise from below and fall from above. So 2 is stable. Around 5, they move away on both sides. So 5 is unstable. And just above 0 they move away from 0.</p>
+</div>
+<p>There is a shortcut. If <math class="ccl-m"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math> falls through 0 at <math class="ccl-m"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math>, that is <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(c) \lt 0</annotation></semantics></math>, the equilibrium is stable. If <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(c) \gt 0</annotation></semantics></math>, it is unstable. If <math class="ccl-m"><semantics><mrow><mrow><mi>g</mi><mo lspace="0" rspace="0">′</mo></mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g'(c) = 0</annotation></semantics></math>, look at the signs.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Swapping the coordinates.</b> At <math class="ccl-m"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3, -1)</annotation></semantics></math>, <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> is 3.</li>
+<li><b>Taking the curve of level segments for a solution.</b> A solution has to follow the segments, not collect the level ones.</li>
+<li><b>Drawing through an equilibrium.</b> Solutions come close to it and do not cross it.</li>
+<li><b>Looking for equilibria where <math class="ccl-m"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> appears.</b> In <math class="ccl-m"><semantics><mrow><mrow><mi>y</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y' = y - x</annotation></semantics></math> the slope is 0 on a line that is not level. No constant solves it.</li>
+</ul>
+
+    </article>
+    <p class="ccl-report-page ccl-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:slope-fields">Report a problem</button></p>
+    <nav class="tb-chapter-nav ccl-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="differential-equation-solutions.html"><span>&larr; Previous topic</span><b>What a differential equation is</b></a><a class="tb-chapter-link next" href="eulers-method.html"><span>Next topic &rarr;</span><b>Euler's method</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/slope-fields.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="ccl-foot xshell">
+  <p class="ccl-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="ccl-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegecalculus" data-report-question="notes:slope-fields">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CclSection = 'learn'; window.CclBase = '../';</script>
+<script src="../assets/ccl-curriculum.js" defer></script>
+<script src="../assets/ccl-core.js" defer></script>
+<script src="../assets/ccl-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/ccl-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

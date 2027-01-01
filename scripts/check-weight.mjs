@@ -282,7 +282,7 @@ const SHELL_BUDGETS = [
      today); measured 364.6 KB. */
   /* 366 -> 366.5 for registering General Chemistry, College Physics and Evolution (docs/college-science-courses.md):
      their rows in each shared course list and their color rules. Measured 366.9 KB live, with their Premium entries. */
-  ['site', 369 /* 367 -> 369: five more college courses in the registry copies (367.9 KB) */], // Student test fixes (2026-12-23, docs/open-work.md).
+  ['site', 371 /* 369 -> 371: the five courses of 2027-01-01 live, with their Premium entries (369.9 KB); */ /* 367 -> 369: five more college courses in the registry copies (367.9 KB) */], // Student test fixes (2026-12-23, docs/open-work.md).
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -662,7 +662,7 @@ const SHELL_BUDGETS = [
   ['developmentalpsychology', GEN_SHELL],
   ['sociology', GEN_SHELL],
   ['intropsychology', GEN_SHELL],
-  ['collegecalculus', GEN_SHELL],
+  ['collegecalculus', 95], // measured 94.3: the math keyboard and the symbolic grader
   ['generalbiology', GEN_SHELL],
   ['immunology', GEN_SHELL],
   ['biostatistics', GEN_SHELL + 2], // the statistics calculator: measured 93.1 KB
@@ -1798,6 +1798,66 @@ function weigh(pageRel) {
     if (sheet) BUDGETS.push([`immunology/chapter-sheets/${sheet}`, 14]);
   }
 }
+/* The same for Calculus (collegecalculus/assets/notes-index.json, build-collegecalculus.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'collegecalculus', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`collegecalculus/lessons/${id}.html`, 22], [`collegecalculus/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'collegecalculus', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`collegecalculus/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Introductory Psychology (intropsychology/assets/notes-index.json, build-intropsychology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'intropsychology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`intropsychology/lessons/${id}.html`, 22], [`intropsychology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'intropsychology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`intropsychology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Sociology (sociology/assets/notes-index.json, build-sociology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'sociology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`sociology/lessons/${id}.html`, 22], [`sociology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'sociology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`sociology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Developmental Psychology (developmentalpsychology/assets/notes-index.json, build-developmentalpsychology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'developmentalpsychology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`developmentalpsychology/lessons/${id}.html`, 22], [`developmentalpsychology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'developmentalpsychology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`developmentalpsychology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Nutrition (nutrition/assets/notes-index.json, build-nutrition.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'nutrition', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`nutrition/lessons/${id}.html`, 22], [`nutrition/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'nutrition', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`nutrition/chapter-sheets/${sheet}`, 14]);
+  }
+}
 /* The same for AP® Calculus AB (calculus/assets/notes-index.json, build-apcalc.mjs).
    Math is MathML on the page, so a calculus page is heavier than its text. */
 {
@@ -2055,6 +2115,41 @@ if (existsSync(IMM_BANK_DIR)) {
   }
 }
 DATA_BUDGETS.push(['immunology/assets/glossary.json', 150], ['immunology/assets/notes-index.json', 4], ['immunology/assets/summaries.json', 40]);
+const CCL_BANK_DIR = join(ROOT, 'collegecalculus', 'assets', 'bank');
+if (existsSync(CCL_BANK_DIR)) {
+  for (const f of readdirSync(CCL_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`collegecalculus/assets/bank/${f}`, f === 'index.json' ? 10 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['collegecalculus/assets/glossary.json', 150], ['collegecalculus/assets/notes-index.json', 4], ['collegecalculus/assets/summaries.json', 40]);
+const IPS_BANK_DIR = join(ROOT, 'intropsychology', 'assets', 'bank');
+if (existsSync(IPS_BANK_DIR)) {
+  for (const f of readdirSync(IPS_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`intropsychology/assets/bank/${f}`, f === 'index.json' ? 10 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['intropsychology/assets/glossary.json', 150], ['intropsychology/assets/notes-index.json', 4], ['intropsychology/assets/summaries.json', 40]);
+const SGY_BANK_DIR = join(ROOT, 'sociology', 'assets', 'bank');
+if (existsSync(SGY_BANK_DIR)) {
+  for (const f of readdirSync(SGY_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`sociology/assets/bank/${f}`, f === 'index.json' ? 10.5 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['sociology/assets/glossary.json', 150], ['sociology/assets/notes-index.json', 4], ['sociology/assets/summaries.json', 40]);
+const DVP_BANK_DIR = join(ROOT, 'developmentalpsychology', 'assets', 'bank');
+if (existsSync(DVP_BANK_DIR)) {
+  for (const f of readdirSync(DVP_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`developmentalpsychology/assets/bank/${f}`, f === 'index.json' ? 10 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['developmentalpsychology/assets/glossary.json', 150], ['developmentalpsychology/assets/notes-index.json', 4], ['developmentalpsychology/assets/summaries.json', 40]);
+const NTR_BANK_DIR = join(ROOT, 'nutrition', 'assets', 'bank');
+if (existsSync(NTR_BANK_DIR)) {
+  for (const f of readdirSync(NTR_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`nutrition/assets/bank/${f}`, f === 'index.json' ? 11.5 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['nutrition/assets/glossary.json', 150], ['nutrition/assets/notes-index.json', 4], ['nutrition/assets/summaries.json', 40]);
 
 const dataRows = [];
 for (const [rel, budgetKb] of DATA_BUDGETS) {

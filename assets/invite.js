@@ -52,6 +52,11 @@
     { key: 'humanphysiology', path: '/humanphysiology/', productName: 'Human Physiology' },
     { key: 'ecology', path: '/ecology/', productName: 'Ecology' },
     { key: 'immunology', path: '/immunology/', productName: 'Immunology' },
+    { key: 'collegecalculus', path: '/collegecalculus/', productName: 'Calculus' },
+    { key: 'intropsychology', path: '/intropsychology/', productName: 'Introductory Psychology' },
+    { key: 'sociology', path: '/sociology/', productName: 'Sociology' },
+    { key: 'developmentalpsychology', path: '/developmentalpsychology/', productName: 'Developmental Psychology' },
+    { key: 'nutrition', path: '/nutrition/', productName: 'Nutrition' },
   ];
   // courses:end
 
