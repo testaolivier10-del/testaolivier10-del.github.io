@@ -15,7 +15,7 @@
   "2",
   "5"
  ],
- "stimulus": "Let $f(x) = \\ln x + \\arctan x$ for $x \\gt 0$.",
+ "stimulus": "Let $f(x) = 2x + \\arctan(\\ln x)$ for $x \\gt 0$.",
  "parts": [
   {
    "label": "a",
@@ -23,7 +23,7 @@
    "prompt": "Find $f'(x)$ and explain why $f$ has an inverse.",
    "rubric": [
     {
-     "point": "$f'(x) = \\frac{1}{x} + \\frac{1}{1 + x^2}$.",
+     "point": "Chain rule: $f'(x) = 2 + \\frac{1}{x\\left(1 + (\\ln x)^2\\right)}$.",
      "accept": [
       "an equal form"
      ]
@@ -35,27 +35,27 @@
      ]
     }
    ],
-   "sample": "$f'(x) = \\frac{1}{x} + \\frac{1}{1 + x^2}$. For $x \\gt 0$ both terms are positive, so $f$ climbs on its whole domain. It takes no value twice, so it is one-to-one and has an inverse."
+   "sample": "The chain rule gives $f'(x) = 2 + \\frac{1}{1 + (\\ln x)^2} \\cdot \\frac{1}{x} = 2 + \\frac{1}{x\\left(1 + (\\ln x)^2\\right)}$. For $x \\gt 0$ both terms are positive, so $f$ climbs on its whole domain. It takes no value twice, so it is one-to-one and has an inverse."
   },
   {
    "label": "b",
    "points": 2,
-   "prompt": "Find the exact value of $(f^{-1})'\\left(\\frac{\\pi}{4}\\right)$.",
+   "prompt": "Find the exact value of $(f^{-1})'(2)$.",
    "rubric": [
     {
-     "point": "Finds the matching input: $f(1) = 0 + \\frac{\\pi}{4}$.",
+     "point": "Finds the matching input: $f(1) = 2 + \\arctan 0 = 2$.",
      "accept": [
-      "$f^{-1}\\left(\\frac{\\pi}{4}\\right) = 1$"
+      "$f^{-1}(2) = 1$"
      ]
     },
     {
-     "point": "$\\frac{1}{f'(1)} = \\frac{1}{1 + \\frac{1}{2}} = \\frac{2}{3}$.",
+     "point": "$\\frac{1}{f'(1)} = \\frac{1}{2 + 1} = \\frac{1}{3}$.",
      "accept": [
-      "2/3"
+      "1/3"
      ]
     }
    ],
-   "sample": "$f(1) = \\ln 1 + \\arctan 1 = \\frac{\\pi}{4}$, so the matching input is 1. $f'(1) = 1 + \\frac{1}{2} = \\frac{3}{2}$, and $(f^{-1})'\\left(\\frac{\\pi}{4}\\right) = \\frac{2}{3}$.",
+   "sample": "$f(1) = 2 + \\arctan(\\ln 1) = 2 + \\arctan 0 = 2$, so the matching input is 1. $f'(1) = 2 + \\frac{1}{1 \\cdot (1 + 0)} = 3$, and $(f^{-1})'(2) = \\frac{1}{3}$.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -63,61 +63,23 @@
       "fn": "div",
       "args": [
        1,
-       1.5
+       3
       ]
      },
      "prob": false,
-     "tol": 0.002,
+     "tol": 0.004,
      "mistakes": [
       {
-       "value": 1.5,
+       "value": 3,
        "why": "That is $f'(1)$. The inverse has the reciprocal slope."
       },
       {
-       "from": {
-        "fn": "div",
-        "args": [
-         1,
-         {
-          "fn": "add",
-          "args": [
-           {
-            "fn": "div",
-            "args": [
-             4,
-             3.141592653589793
-            ]
-           },
-           {
-            "fn": "div",
-            "args": [
-             1,
-             {
-              "fn": "add",
-              "args": [
-               1,
-               {
-                "fn": "pow",
-                "args": [
-                 {
-                  "fn": "div",
-                  "args": [
-                   3.141592653589793,
-                   4
-                  ]
-                 },
-                 2
-                ]
-               }
-              ]
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       },
-       "why": "You put $\\frac{\\pi}{4}$ into $f'$. Find the $x$ with $f(x) = \\frac{\\pi}{4}$ first."
+       "value": 0.42776,
+       "why": "You put 2 into $f'$. Find the $x$ with $f(x) = 2$ first."
+      },
+      {
+       "value": 0.5,
+       "why": "The arctangent changes too. At $x = 1$ it adds 1 to the slope of $f$."
       }
      ]
     }
@@ -126,17 +88,17 @@
   {
    "label": "c",
    "points": 1,
-   "prompt": "Write an equation of the tangent line to the graph of $f^{-1}$ at $x = \\frac{\\pi}{4}$.",
+   "prompt": "Write an equation of the tangent line to the graph of $f^{-1}$ at $x = 2$.",
    "rubric": [
     {
-     "point": "$y = 1 + \\frac{2}{3}\\left(x - \\frac{\\pi}{4}\\right)$.",
+     "point": "$y = 1 + \\frac{1}{3}(x - 2)$.",
      "accept": [
       "any equivalent equation",
       "a correct line from a wrong slope in part b"
      ]
     }
    ],
-   "sample": "The point is $\\left(\\frac{\\pi}{4}, 1\\right)$ and the slope $\\frac{2}{3}$, so $y = 1 + \\frac{2}{3}\\left(x - \\frac{\\pi}{4}\\right)$."
+   "sample": "The point is $(2, 1)$ and the slope $\\frac{1}{3}$, so $y = 1 + \\frac{1}{3}(x - 2)$."
   },
   {
    "label": "d",
@@ -156,35 +118,33 @@
      ]
     },
     {
-     "point": "$g(1) = 1$ and $\\ln 1 = 0$, so $g'(1) = f(1) = \\frac{\\pi}{4}$.",
+     "point": "$g(1) = 1$ and $\\ln 1 = 0$, so $g'(1) = f(1) = 2$.",
      "accept": [
-      "about 0.785, with the exact value shown"
+      "2, with the steps shown"
      ]
     }
    ],
-   "sample": "$\\ln g(x) = f(x)\\ln x$. The product rule gives $\\frac{g'(x)}{g(x)} = f'(x)\\ln x + \\frac{f(x)}{x}$. At $x = 1$: $\\ln 1 = 0$, $f(1) = \\frac{\\pi}{4}$ and $g(1) = 1^{f(1)} = 1$. So $g'(1) = \\frac{\\pi}{4}$.",
+   "sample": "$\\ln g(x) = f(x)\\ln x$. The product rule gives $\\frac{g'(x)}{g(x)} = f'(x)\\ln x + \\frac{f(x)}{x}$. At $x = 1$: $\\ln 1 = 0$, $f(1) = 2$ and $g(1) = 1^{f(1)} = 1$. So $g'(1) = 2$.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "div",
+      "fn": "add",
       "args": [
-       3.141592653589793,
-       4
+       2,
+       0
       ]
      },
      "prob": false,
-     "tol": 0.001,
+     "tol": 0.01,
      "mistakes": [
       {
-       "from": {
-        "fn": "mul",
-        "args": [
-         1,
-         0
-        ]
-       },
+       "value": 0,
        "why": "The first term is 0 at $x = 1$, but $\\frac{f(1)}{1}$ is not."
+      },
+      {
+       "value": 3,
+       "why": "That is $f'(1)$. In the product rule it is multiplied by $\\ln 1 = 0$."
       }
      ]
     }
