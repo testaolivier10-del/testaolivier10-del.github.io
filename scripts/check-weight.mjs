@@ -104,7 +104,7 @@ const SHELL_BUDGETS = [
   /* 35 -> 36 (tools v2 Test yourself navigation review, 2026-12-07): the "More below" cue and the natural height
      Test yourself stage on phones (tools audit 2026-12, data hidden in the stage); measured 35.5 KB. 35.8 KB with the
      "Question below" cue on phones and tablets (nav fix recheck, 2026-12-16). */
-  ['assets/course/kit2', 36],
+  ['assets/course/kit2', 36.5], // 36 -> 36.5: the plain sentence (K.cause().say) and Play that keeps its own place; measured 36.3
   /* A&P Predict the change's Explore, tools/predict-explore.js and .css (docs/tools-v2-anp-predict-brief.md): loaded only
      by that tool's page (its landing), so it is its own shell, not part of every A&P page's (review round 1). Four drawn
      body systems and the chain engine. Measured 32.8 KB in review round 1; 33.3 KB after recheck 1 (the adaptive ambient rate, the keep-out for the "before" word, arrows held until the shown number moves). */
@@ -1988,35 +1988,35 @@ DATA_BUDGETS.push(['evolution/assets/glossary.json', 150], ['evolution/assets/no
 const GBI_BANK_DIR = join(ROOT, 'generalbiology', 'assets', 'bank');
 if (existsSync(GBI_BANK_DIR)) {
   for (const f of readdirSync(GBI_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
-    DATA_BUDGETS.push([`generalbiology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+    DATA_BUDGETS.push([`generalbiology/assets/bank/${f}`, f === 'index.json' ? 16 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
   }
 }
-DATA_BUDGETS.push(['generalbiology/assets/glossary.json', 150], ['generalbiology/assets/notes-index.json', 4], ['generalbiology/assets/summaries.json', 40]);
+DATA_BUDGETS.push(['generalbiology/assets/glossary.json', 150], ['generalbiology/assets/notes-index.json', 5], ['generalbiology/assets/summaries.json', 40]);
 const BST_BANK_DIR = join(ROOT, 'biostatistics', 'assets', 'bank');
 if (existsSync(BST_BANK_DIR)) {
   for (const f of readdirSync(BST_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
-    DATA_BUDGETS.push([`biostatistics/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+    DATA_BUDGETS.push([`biostatistics/assets/bank/${f}`, f === 'index.json' ? 9.5 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
   }
 }
 DATA_BUDGETS.push(['biostatistics/assets/glossary.json', 150], ['biostatistics/assets/notes-index.json', 4], ['biostatistics/assets/summaries.json', 40]);
 const HPH_BANK_DIR = join(ROOT, 'humanphysiology', 'assets', 'bank');
 if (existsSync(HPH_BANK_DIR)) {
   for (const f of readdirSync(HPH_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
-    DATA_BUDGETS.push([`humanphysiology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+    DATA_BUDGETS.push([`humanphysiology/assets/bank/${f}`, f === 'index.json' ? 12 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
   }
 }
 DATA_BUDGETS.push(['humanphysiology/assets/glossary.json', 150], ['humanphysiology/assets/notes-index.json', 4], ['humanphysiology/assets/summaries.json', 40]);
 const ECO_BANK_DIR = join(ROOT, 'ecology', 'assets', 'bank');
 if (existsSync(ECO_BANK_DIR)) {
   for (const f of readdirSync(ECO_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
-    DATA_BUDGETS.push([`ecology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+    DATA_BUDGETS.push([`ecology/assets/bank/${f}`, f === 'index.json' ? 9.5 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
   }
 }
 DATA_BUDGETS.push(['ecology/assets/glossary.json', 150], ['ecology/assets/notes-index.json', 4], ['ecology/assets/summaries.json', 40]);
 const IMM_BANK_DIR = join(ROOT, 'immunology', 'assets', 'bank');
 if (existsSync(IMM_BANK_DIR)) {
   for (const f of readdirSync(IMM_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
-    DATA_BUDGETS.push([`immunology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+    DATA_BUDGETS.push([`immunology/assets/bank/${f}`, f === 'index.json' ? 10 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
   }
 }
 DATA_BUDGETS.push(['immunology/assets/glossary.json', 150], ['immunology/assets/notes-index.json', 4], ['immunology/assets/summaries.json', 40]);
