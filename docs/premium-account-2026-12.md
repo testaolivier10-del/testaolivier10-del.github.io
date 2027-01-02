@@ -10,8 +10,10 @@ with the price and button in view, and the Account page is built for someone wit
 
 ## Premium (premium.html, written by scripts/build-pricing.mjs; card in scripts/lib/pricing-section.mjs cardSection)
 - Hero: "Free to learn. Pay once for more." and the founding offer line.
-- Chips for all 15 courses; one card at a time. The course is ?course=, #key, the course page that linked here, the
-  course with the most XP on this device (`hub_xp_v1`), else NREMT.
+- One course showing, with "Change course" (owner 2027-01-02, replaces the chips: 32 in one pile, and on phones the
+  picked one was off screen). The button opens a search box and the courses by subject, names only (`PICK_GROUPS` in
+  build-pricing.mjs; a new course on sale must be added or the build fails). The course is ?course=, #key, the course
+  page that linked here, the course with the most XP on this device (`hub_xp_v1`), else NREMT with the list open.
 - Card: the rows Premium changes (Free vs Premium), the rows the same in both as one "Free in both" line, Pass-or-extend
   (NREMT), the comparison line and the fine print; the buy column with the price or the two pass lengths, founding
   note (never a struck-through price, FTC 16 CFR 233), per-day price, Unlock, the three promises, "Keep studying free".

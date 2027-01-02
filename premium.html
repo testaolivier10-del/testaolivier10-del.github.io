@@ -38,18 +38,44 @@
   .pm-offer{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--panel);color:#fff;font:800 14px var(--font-ui)}
   .pm-top .pm-offer{margin:0;color:#fff;font:800 14px/1.4 var(--font-ui);max-width:none}
   .pm-offer b{color:#FFD23F}
-  .pm-pick{display:flex;flex-direction:column;gap:10px}
-  .pm-pick-k{margin:0;font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .pm-chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-  .pm-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 14px 6px 6px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;white-space:nowrap}
-  .pm-chip img{width:44px;height:28px;border-radius:999px;object-fit:cover;background:var(--panel)}
-  .pm-chip[aria-current="true"]{background:var(--panel);color:#fff;box-shadow:none}
-  .pm-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  .pm-sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+  /* One course showing, every other one behind "Change course" (owner 2027-01-02): a search box and the courses by
+     subject, names only. Without JavaScript the list and every card show. */
+  .pm-box{--pm-soft:#EEF3F9;--pm-hover:#E6EDF5;--pm-edge:#D3DCE9;display:grid;gap:24px;scroll-margin-top:calc(var(--chrome-row1-h) + 16px)}
+  html[data-theme="dark"] .pm-box{--pm-soft:rgba(255,255,255,.1);--pm-hover:rgba(255,255,255,.1);--pm-edge:rgba(255,255,255,.26)}
+  .pm-js .pm-box{display:block;background:var(--white);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(11,26,51,.06);overflow:hidden}
+  .pm-head,.pm-find{display:none}
+  .pm-js .pm-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 32px;border-bottom:1px solid var(--line)}
+  .pm-chg{display:flex;align-items:center;gap:10px;flex:none;min-height:46px;padding:0 18px;border:0;border-radius:14px;background:var(--pm-soft);color:var(--ink);font:900 15px var(--font-ui);cursor:pointer}
+  .pm-chg svg{flex:none}
+  .pm-chg[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .pm-chg:focus-visible,.pm-find input:focus-visible,.pm-names a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .pm-list{padding:22px 32px 28px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .pm-list[hidden],.pm-list [hidden]{display:none}
+  .pm-js .pm-find{display:block;position:relative;width:300px;max-width:100%;margin:0 0 16px}
+  .pm-find svg{position:absolute;left:14px;top:14px;color:var(--muted);pointer-events:none}
+  .pm-find input[type="text"]{width:100%;height:46px;box-sizing:border-box;margin:0;padding:0 14px 0 40px;border:1.5px solid var(--pm-edge);border-radius:14px;background:var(--white);color:var(--ink);font:700 16px var(--font-ui)}
+  .pm-groups{display:flex;gap:18px;align-items:flex-start}
+  .pm-group{flex:1.1;min-width:0}
+  .pm-group.s{flex:1}
+  .pm-group.two{flex:1.75}
+  .pm-group p{margin:0 0 4px;padding:0 10px;font:900 13px/1.4 var(--font-ui);color:var(--muted);white-space:nowrap}
+  .pm-names{list-style:none;margin:0;padding:0}
+  .pm-group.two .pm-names{columns:2;column-gap:0}
+  .pm-names li{break-inside:avoid}
+  .pm-names a{display:flex;align-items:center;min-height:34px;box-sizing:border-box;padding:7px 10px;border-radius:10px;font:800 14px/1.3 var(--font-ui);color:var(--ink);text-decoration:none}
+  .pm-names a:hover{background:var(--pm-hover)}
+  .pm-names a[aria-current="true"]{background:var(--panel);color:#fff}
+  html[data-theme="dark"] .pm-names a[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+  .pm-js .pm-t tbody th{width:42%}.pm-js .pm-t td.f{width:27%}
+  .pm-none{margin:0;padding:8px 10px;font:700 15px var(--font-ui);color:var(--muted)}
   .pm-cards{display:grid;gap:24px}
   .pm-js .pm-card:not(.on){display:none}
+  .pm-js .pm-card .pm-cmp-h{display:none}
   .pm-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);background:var(--white);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(11,26,51,.06);overflow:hidden;scroll-margin-top:calc(var(--chrome-row1-h) + 16px)}
   .pm-cmp{padding:30px 32px;display:flex;flex-direction:column;gap:14px}
+  /* A #key link lands on the card; its name and button sit above it in .pm-head (97px, 116px on a phone). */
+  .pm-js .pm-card{border-radius:0;box-shadow:none;scroll-margin-top:calc(var(--chrome-row1-h) + 113px)}
+  .pm-js .pm-cmp{padding:18px 32px 28px}
   .pm-cmp-h{display:flex;align-items:center;gap:14px}
   .pm-cmp-h img{width:96px;height:48px;border-radius:12px;object-fit:cover;background:var(--panel)}
   .pm-cmp-h h2{margin:0;font:900 28px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink)}
@@ -105,16 +131,31 @@
   .pm-teach a{font-weight:900;color:var(--accent-text)}
   .pm-mob{display:none}
   @media (max-width:860px){.pp-faq .sp-qa{columns:1}}
+  @media (min-width:761px) and (max-width:1080px){
+    .pm-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
+    .pm-group.two{grid-column:1/-1}
+    .pm-group.two .pm-names{columns:4;column-gap:12px}
+  }
   @media (max-width:760px){
     .pm{gap:28px;padding-top:16px}
     .pm-offer{display:block;border-radius:16px;line-height:1.5}
-    .pm-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
+    .pm-js .pm-head{flex-direction:column;align-items:stretch;gap:14px;padding:20px 18px 0;border-bottom:0}
+    .pm-chg{justify-content:space-between}
+    .pm-list{padding:14px 18px 22px;background:none;border-bottom:0}
+    .pm-js .pm-find{width:auto}
+    .pm-groups{flex-direction:column;align-items:stretch;gap:16px}
+    .pm-group,.pm-group.s,.pm-group.two{flex:none}
+    .pm-names,.pm-group.two .pm-names{display:grid;grid-template-columns:1fr 1fr;column-gap:6px;columns:auto}
+    .pm-names a{min-height:44px;height:100%;font-size:15px}
+    .pm-js .pm-box.open .pm-cards{display:none}
     .pm-card{grid-template-columns:minmax(0,1fr)}
     .pm-cmp{padding:22px 18px}
+    .pm-js .pm-cmp{padding:12px 18px 22px}
+    .pm-js .pm-card{scroll-margin-top:calc(var(--chrome-row1-h) + 132px)}
     .pm-cmp-h img{width:72px;height:36px}
     .pm-cmp-h h2{font-size:22px}
     .pm-t .f{display:none}
-    .pm-t tbody th{width:auto}
+    .pm-t tbody th,.pm-js .pm-t tbody th{width:auto}
     .pm-buy{padding:22px 18px}
     .pm-price{font-size:44px}
     .pm-teach{flex-direction:column;align-items:flex-start}
@@ -1389,9 +1430,20 @@
   <section class="pm-top" aria-labelledby="ppTitle"><div><h1 id="ppTitle">Free to learn. <span>Pay once</span> for more.</h1><p>Every note stays free in every course. Premium is one payment for one course, and it never renews.</p></div>
     <p class="pm-offer" data-founding-until="2027-01-31">Founding price: <b>30% off every pass</b> until January 31</p></section>
 
-  <nav class="pm-pick" aria-labelledby="pmPickK"><p class="pm-pick-k" id="pmPickK">Pick your course</p><ul class="pm-chips"><li><a class="pm-chip" href="#nremt" data-pick="nremt"><img src="assets/covers/thumb/nremt.svg" alt="" width="640" height="320" loading="lazy" decoding="async">NREMT</a></li><li><a class="pm-chip" href="#ochem" data-pick="ochem"><img src="assets/covers/thumb/ochem.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Org Chem</a></li><li><a class="pm-chip" href="#anp" data-pick="anp"><img src="assets/covers/thumb/anp.svg" alt="" width="640" height="320" loading="lazy" decoding="async">A&amp;P</a></li><li class="pm-sep" aria-hidden="true"></li><li><a class="pm-chip" href="#apbio" data-pick="apbio"><img src="assets/covers/thumb/apbio.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Biology</a></li><li><a class="pm-chip" href="#apchem" data-pick="apchem"><img src="assets/covers/thumb/apchem.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Chemistry</a></li><li><a class="pm-chip" href="#apphys" data-pick="apphys"><img src="assets/covers/thumb/apphys.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Physics 1</a></li><li><a class="pm-chip" href="#apcalc" data-pick="apcalc"><img src="assets/covers/thumb/apcalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Calc AB</a></li><li><a class="pm-chip" href="#apstat" data-pick="apstat"><img src="assets/covers/thumb/apstat.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Statistics</a></li><li><a class="pm-chip" href="#apenv" data-pick="apenv"><img src="assets/covers/thumb/apenv.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Env Sci</a></li><li><a class="pm-chip" href="#appsych" data-pick="appsych"><img src="assets/covers/thumb/appsych.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Psychology</a></li><li><a class="pm-chip" href="#apprecalc" data-pick="apprecalc"><img src="assets/covers/thumb/apprecalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Precalc</a></li><li><a class="pm-chip" href="#apcalcbc" data-pick="apcalcbc"><img src="assets/covers/thumb/apcalcbc.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Calc BC</a></li><li><a class="pm-chip" href="#apmacro" data-pick="apmacro"><img src="assets/covers/thumb/apmacro.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Macro</a></li><li><a class="pm-chip" href="#apmicro" data-pick="apmicro"><img src="assets/covers/thumb/apmicro.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Micro</a></li><li><a class="pm-chip" href="#aphug" data-pick="aphug"><img src="assets/covers/thumb/aphug.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Human Geo</a></li><li><a class="pm-chip" href="#genetics" data-pick="genetics"><img src="assets/covers/thumb/genetics.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Genetics</a></li><li><a class="pm-chip" href="#biochemistry" data-pick="biochemistry"><img src="assets/covers/thumb/biochemistry.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Biochemistry</a></li><li><a class="pm-chip" href="#microbiology" data-pick="microbiology"><img src="assets/covers/thumb/microbiology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Microbiology</a></li><li><a class="pm-chip" href="#cellbiology" data-pick="cellbiology"><img src="assets/covers/thumb/cellbiology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Cell and Molecular Biology</a></li><li><a class="pm-chip" href="#generalchemistry" data-pick="generalchemistry"><img src="assets/covers/thumb/generalchemistry.svg" alt="" width="640" height="320" loading="lazy" decoding="async">General Chemistry</a></li><li><a class="pm-chip" href="#collegephysics" data-pick="collegephysics"><img src="assets/covers/thumb/collegephysics.svg" alt="" width="640" height="320" loading="lazy" decoding="async">College Physics</a></li><li><a class="pm-chip" href="#evolution" data-pick="evolution"><img src="assets/covers/thumb/evolution.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Evolution</a></li><li><a class="pm-chip" href="#generalbiology" data-pick="generalbiology"><img src="assets/covers/thumb/generalbiology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">General Biology</a></li><li><a class="pm-chip" href="#biostatistics" data-pick="biostatistics"><img src="assets/covers/thumb/biostatistics.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Biostatistics</a></li><li><a class="pm-chip" href="#humanphysiology" data-pick="humanphysiology"><img src="assets/covers/thumb/humanphysiology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Human Physiology</a></li><li><a class="pm-chip" href="#ecology" data-pick="ecology"><img src="assets/covers/thumb/ecology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Ecology</a></li><li><a class="pm-chip" href="#immunology" data-pick="immunology"><img src="assets/covers/thumb/immunology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Immunology</a></li><li><a class="pm-chip" href="#collegecalculus" data-pick="collegecalculus"><img src="assets/covers/thumb/collegecalculus.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Calc</a></li><li><a class="pm-chip" href="#intropsychology" data-pick="intropsychology"><img src="assets/covers/thumb/intropsychology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Introductory Psychology</a></li><li><a class="pm-chip" href="#sociology" data-pick="sociology"><img src="assets/covers/thumb/sociology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Sociology</a></li><li><a class="pm-chip" href="#developmentalpsychology" data-pick="developmentalpsychology"><img src="assets/covers/thumb/developmentalpsychology.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Developmental Psychology</a></li><li><a class="pm-chip" href="#nutrition" data-pick="nutrition"><img src="assets/covers/thumb/nutrition.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Nutrition</a></li></ul></nav>
-
-  <div class="pm-cards" id="courses">
+  <div class="pm-box" id="pmBox">
+    <div class="pm-head"><div class="pm-cmp-h"><img id="pmHeadI" src="assets/covers/thumb/nremt.svg" alt="" width="640" height="320" decoding="async"><h2 id="pmHeadN" aria-live="polite">NREMT-EMT Prep</h2></div><button type="button" class="pm-chg" id="pmChg" aria-expanded="false" aria-controls="pmList"><span>Change course</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <nav class="pm-list" id="pmList" aria-label="Courses">
+      <div class="pm-find"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input type="text" id="pmFind" aria-label="Find a course" placeholder="Find a course" autocomplete="off" spellcheck="false"></div>
+      <div class="pm-groups">
+        <div class="pm-group two"><p>AP®</p><ul class="pm-names"><li data-find="ap biology ap biology"><a href="#apbio" data-pick="apbio"><span class="sr-only">AP® </span><span>Biology</span></a></li><li data-find="ap chemistry ap chemistry"><a href="#apchem" data-pick="apchem"><span class="sr-only">AP® </span><span>Chemistry</span></a></li><li data-find="ap physics 1 ap physics 1"><a href="#apphys" data-pick="apphys"><span class="sr-only">AP® </span><span>Physics 1</span></a></li><li data-find="ap calculus ab ap calc ab"><a href="#apcalc" data-pick="apcalc"><span class="sr-only">AP® </span><span>Calculus AB</span></a></li><li data-find="ap statistics ap statistics stats"><a href="#apstat" data-pick="apstat"><span class="sr-only">AP® </span><span>Statistics</span></a></li><li data-find="ap environmental science ap env sci apes"><a href="#apenv" data-pick="apenv"><span class="sr-only">AP® </span><span>Environmental</span></a></li><li data-find="ap psychology ap psychology"><a href="#appsych" data-pick="appsych"><span class="sr-only">AP® </span><span>Psychology</span></a></li><li data-find="ap precalculus ap precalc"><a href="#apprecalc" data-pick="apprecalc"><span class="sr-only">AP® </span><span>Precalculus</span></a></li><li data-find="ap calculus bc ap calc bc"><a href="#apcalcbc" data-pick="apcalcbc"><span class="sr-only">AP® </span><span>Calculus BC</span></a></li><li data-find="ap macroeconomics ap macro economics"><a href="#apmacro" data-pick="apmacro"><span class="sr-only">AP® </span><span>Macroeconomics</span></a></li><li data-find="ap microeconomics ap micro economics"><a href="#apmicro" data-pick="apmicro"><span class="sr-only">AP® </span><span>Microeconomics</span></a></li><li data-find="ap human geography ap human geo hug"><a href="#aphug" data-pick="aphug"><span class="sr-only">AP® </span><span>Human Geography</span></a></li></ul></div>
+        <div class="pm-group"><p>Biology</p><ul class="pm-names"><li data-find="general biology general biology gen bio"><a href="#generalbiology" data-pick="generalbiology"><span>General Biology</span></a></li><li data-find="cell and molecular biology cell and molecular biology"><a href="#cellbiology" data-pick="cellbiology"><span>Cell and Molecular Biology</span></a></li><li data-find="genetics genetics"><a href="#genetics" data-pick="genetics"><span>Genetics</span></a></li><li data-find="biochemistry biochemistry"><a href="#biochemistry" data-pick="biochemistry"><span>Biochemistry</span></a></li><li data-find="microbiology microbiology"><a href="#microbiology" data-pick="microbiology"><span>Microbiology</span></a></li><li data-find="immunology immunology"><a href="#immunology" data-pick="immunology"><span>Immunology</span></a></li><li data-find="evolution evolution"><a href="#evolution" data-pick="evolution"><span>Evolution</span></a></li><li data-find="ecology ecology"><a href="#ecology" data-pick="ecology"><span>Ecology</span></a></li></ul></div>
+        <div class="pm-group s"><p>Health</p><ul class="pm-names"><li data-find="nremt-emt prep nremt emt"><a href="#nremt" data-pick="nremt"><span>NREMT</span></a></li><li data-find="anatomy and physiology a&amp;p"><a href="#anp" data-pick="anp"><span>Anatomy &amp; Physiology</span></a></li><li data-find="human physiology human physiology"><a href="#humanphysiology" data-pick="humanphysiology"><span>Human Physiology</span></a></li><li data-find="nutrition nutrition"><a href="#nutrition" data-pick="nutrition"><span>Nutrition</span></a></li></ul></div>
+        <div class="pm-group"><p>Chemistry, physics, math</p><ul class="pm-names"><li data-find="general chemistry general chemistry gen chem"><a href="#generalchemistry" data-pick="generalchemistry"><span>General Chemistry</span></a></li><li data-find="organic chemistry org chem orgo"><a href="#ochem" data-pick="ochem"><span>Organic Chemistry</span></a></li><li data-find="college physics college physics"><a href="#collegephysics" data-pick="collegephysics"><span>College Physics</span></a></li><li data-find="calculus calc"><a href="#collegecalculus" data-pick="collegecalculus"><span>Calculus</span></a></li><li data-find="biostatistics biostatistics stats"><a href="#biostatistics" data-pick="biostatistics"><span>Biostatistics</span></a></li></ul></div>
+        <div class="pm-group s"><p>Social sciences</p><ul class="pm-names"><li data-find="introductory psychology introductory psychology"><a href="#intropsychology" data-pick="intropsychology"><span>Introductory Psychology</span></a></li><li data-find="developmental psychology developmental psychology"><a href="#developmentalpsychology" data-pick="developmentalpsychology"><span>Developmental Psychology</span></a></li><li data-find="sociology sociology"><a href="#sociology" data-pick="sociology"><span>Sociology</span></a></li></ul></div>
+      </div>
+      <p class="pm-none" id="pmNone" role="status" hidden>No course by that name.</p>
+    </nav>
+    <div class="pm-cards" id="courses">
 
       <section class="pm-card pp-body" id="nremt" data-path="/nremt/" aria-labelledby="pm-nremt" data-premium-scope>
         <div class="pm-cmp">
@@ -1904,6 +1956,7 @@
           <ul class="pm-trust"><li>Refund within 7 days</li><li>Never renews</li></ul>
         </div>
       </section>
+    </div>
   </div>
 
   <section class="sp-faq pp-faq" aria-labelledby="ppRules">
@@ -1932,16 +1985,33 @@
 
 <script>
 // One course at a time (owner 2026-12-12): ?course= (a key or its folder), a #key link, the course page that
-// linked here, else the course with the most XP on this device, else the first. The chips switch it.
+// linked here, else the course with the most XP on this device, else the first with the course list open.
 (function(){
   var cards = [].slice.call(document.querySelectorAll('.pm-card')), chips = [].slice.call(document.querySelectorAll('[data-pick]'));
   if(!cards.length) return;
   document.documentElement.classList.add('pm-js');
   function byKey(k){ return k && document.getElementById(k); }
-  function pick(card, scroll){
+  var box = document.getElementById('pmBox'), chg = document.getElementById('pmChg'), list = document.getElementById('pmList'), find = document.getElementById('pmFind');
+  function filter(){
+    var v = find.value.trim().toLowerCase(), any = false;
+    [].forEach.call(list.querySelectorAll('.pm-group'), function(g){
+      var n = 0;
+      [].forEach.call(g.querySelectorAll('li'), function(li){ li.hidden = !!v && li.getAttribute('data-find').indexOf(v) < 0; if(!li.hidden) n++; });
+      g.hidden = !n; if(n) any = true;
+    });
+    document.getElementById('pmNone').hidden = any;
+  }
+  function open(yes){
+    list.hidden = !yes; box.classList.toggle('open', yes);
+    chg.setAttribute('aria-expanded', yes ? 'true' : 'false');
+    chg.querySelector('span').textContent = yes ? 'Close' : 'Change course';
+    find.value = ''; filter(); mob();
+  }
+  function pick(card){
     cards.forEach(function(c){ c.classList.toggle('on', c === card); });
     chips.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('data-pick') === card.id ? 'true' : 'false'); });
-    if(scroll) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    document.getElementById('pmHeadN').textContent = card.querySelector('h2').textContent;
+    document.getElementById('pmHeadI').src = card.querySelector('.pm-cmp-h img').getAttribute('src');
     mob();
   }
   var want = null, q = null, ref = '', h = location.hash.replace('#', '');
@@ -1950,9 +2020,17 @@
   cards.forEach(function(c){ var folder = c.getAttribute('data-path').split('/').join(''); if(!want && q && (q === c.id || q === folder)) want = c; });
   if(!want && h && byKey(h) && byKey(h).classList.contains('pm-card')) want = byKey(h);
   if(!want && ref) cards.forEach(function(c){ if(!want && ref.indexOf(c.getAttribute('data-path')) === 0) want = c; });
-  if(!want){ try { var xp = JSON.parse(localStorage.getItem('hub_xp_v1') || 'null'), best = 0; if(xp && xp.subjects) cards.forEach(function(c){ var n = +xp.subjects[c.id] || 0; if(n > best){ best = n; want = c; } }); if(want) document.getElementById('pmPickK').textContent = 'Your course · the one you study most'; } catch(e){} }
-  pick(want || cards[0], false);
-  chips.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var c = byKey(a.getAttribute('data-pick')); if(c){ pick(c, false); try { history.replaceState(null, '', '#' + c.id); } catch(x){} } }); });
+  if(!want){ try { var xp = JSON.parse(localStorage.getItem('hub_xp_v1') || 'null'), best = 0; if(xp && xp.subjects) cards.forEach(function(c){ var n = +xp.subjects[c.id] || 0; if(n > best){ best = n; want = c; } }); } catch(e){} }
+  pick(want || cards[0]);
+  chips.forEach(function(a){ a.addEventListener('click', function(e){
+    e.preventDefault(); var c = byKey(a.getAttribute('data-pick')); if(!c) return;
+    pick(c); open(false); chg.focus({ preventScroll: true });
+    if(box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
+    try { history.replaceState(null, '', '#' + c.id); } catch(x){}
+  }); });
+  chg.addEventListener('click', function(){ open(list.hidden); });
+  find.addEventListener('input', filter);
+  list.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ open(false); chg.focus(); } });
   // Phone: the price and Unlock stay at the bottom until the buy column is on screen.
   var bar = document.getElementById('pmMob'), seen = false;
   function on(){ return cards.filter(function(c){ return c.classList.contains('on'); })[0]; }
@@ -1961,8 +2039,9 @@
     var price = c.querySelector('.pm-opt input:checked'), pr = price ? price.closest('.pm-opt').querySelector('.pm-op') : c.querySelector('.pm-price');
     document.getElementById('pmMobP').textContent = pr ? [].filter.call(pr.querySelectorAll('span'), function(s){ return !s.hidden; }).map(function(s){ return s.textContent; })[0] || pr.textContent : '';
     document.getElementById('pmMobS').textContent = c.querySelector('h2').textContent + ' · never renews';
-    bar.classList.toggle('on', !seen);
+    bar.classList.toggle('on', !seen && list.hidden);
   }
+  open(!want);
   document.getElementById('pmMobGo').addEventListener('click', function(){ var c = on(); var b = c && c.querySelector('[data-premium-buy]'); if(b) b.click(); });
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){ seen = es.some(function(e){ return e.isIntersecting && e.target.closest('.pm-card').classList.contains('on'); }); mob(); });
