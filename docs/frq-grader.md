@@ -4,7 +4,7 @@ Status file for "Grade my answer" on the FRQ pages of AP® Biology, Chemistry, P
 Statistics and Environmental Science. **LIVE for Premium since 2026-12-09** (owner: every Premium student, no
 limit they can feel) in the six courses whose eval passed (`LIVE_COURSES` in the Worker, `LIVE` in the page
 component). Macro, Micro and Human Geography grade for the owner only until their eval cases are run; Psychology,
-Precalculus and Calculus BC are not in `FRQ_COURSES` yet. The daily cap is now a hidden fair-use guard of 50.
+Precalculus and Calculus BC are in `FRQ_COURSES` since 2026-12-26, for the owner only until their eval is run. The daily cap is now a hidden fair-use guard of 50.
 
 ## Owner's decisions (2026-10-20)
 
@@ -123,6 +123,22 @@ confusions), a calibration example (`frq-population-policy-none` C and G) and fo
 partial, weak, injection; 28 rubric points) on two no-stimulus FRQs. Its seven one-point parts per question are a
 new shape for the grader (needs-author `frq-grader`): the eval must be rerun with these cases before the grader is
 switched on for it. The grader stays off.
+
+**2026-12-26: the last three courses, and two faults found before any eval ran.** `appsych`, `apprecalc` and
+`apcalcbc` joined `FRQ_COURSES` with conventions, a calibration example each (`frq-sleep-ebq`,
+`frq-q2-exponential-depreciation`, `frq-u10-geometric-tests`) and five eval cases each (49-63). Not live. Found on the way:
+
+1. `questionText` sent only `stimulus`. AP® Macro and Micro keep their text in `scenario`, Human Geography and
+   Psychology in `readings`, Precalculus Q4s in `intro`, so the grader would have scored those answers without seeing
+   the question. All are sent now, with Psychology's `restricted` terms; tested on every FRQ of the six courses.
+   A question with only a stimulus gives the same text as before (cached grades stand).
+2. `validateGrade` stripped brackets from the model's label only, so every question with a part like "B(i)" came back
+   invalid. Both sides are compared without brackets now.
+
+The six live courses' prompts do not change. **Next: run the eval for the six and add each course that passes to both
+live lists** (`LIVE_COURSES` in the Worker, `LIVE` in the page component), with the owner's OK. Each course must now
+also reach 90% on its own. Needs the key on the owner's laptop:
+`node scripts/frq-eval/run.mjs --courses apmacro,apmicro,aphug,appsych,apprecalc,apcalcbc --key-file <path> --out scripts/frq-eval/results/new-courses-haiku.json`
 
 ```
 node scripts/frq-eval/run.mjs --dry-run                                   # sizes and a cost ceiling, no call
